@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opentanuki.com/schemas/v1/graph.schema.json",
+  "title": "Open TANUKI proof graph",
+  "description": "Catalogue record of one proof graph, stored as graph.yml beside the manifest that the proof graph tool builds from and the graph that it built.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "slug", "project", "summary", "contributors"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^G(?:[0-9]{6}|[1-9][0-9]{6,})$(?![\\s\\S])",
+      "description": "Permanent identifier of the graph, such as G000001, by which catalogue records cite it."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$(?![\\s\\S])",
+      "description": "Name of the graph's directory and of its page on the website."
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$(?![\\s\\S])",
+      "description": "Name of the directory in projects/ that describes the Lean project the graph is built from."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the graph covers, in one or two sentences, for the graph's listing on the website."
+    },
+    "contributors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/contributor" },
+      "description": "People who wrote and maintain the manifest, credited separately from the authors of the proofs."
+    }
+  },
+  "$defs": {
+    "contributor": {
+      "description": "Person or organization, named either in parts, with given and family names, or as a single name, where a handle may accompany either form or stand alone.",
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [
+        { "required": ["given"] },
+        { "required": ["family"] },
+        { "required": ["name"] },
+        { "required": ["handle"] }
+      ],
+      "not": { "required": ["name"], "anyOf": [{ "required": ["given"] }, { "required": ["family"] }] },
+      "properties": {
+        "given": { "type": "string", "minLength": 1, "description": "Given names or initials as credited." },
+        "family": { "type": "string", "minLength": 1, "description": "Family name, including any particles." },
+        "name": { "type": "string", "minLength": 1, "description": "Organization name or personal name recorded as a single unit." },
+        "handle": { "type": "string", "minLength": 1, "description": "Public username or pseudonym, such as algebraity." },
+        "github": { "type": "string", "minLength": 1, "description": "GitHub username without the leading @ sign." },
+        "orcid": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$(?![\\s\\S])", "description": "Hyphenated ORCID identifier without the URL prefix." }
+      }
+    }
+  }
+}

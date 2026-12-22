@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "title": "Tensor rank and border rank of split octonion multiplication in characteristic two",
+  "lean": {
+    "project": "../../checkouts/char2-octonion-rank",
+    "modules": [
+      "OctonionRank.Results.UnconditionalExactRank",
+      "OctonionRank.BorderRank.Exact",
+      "OctonionRank.Results.F2",
+      "OctonionRank.Results.CharacteristicTwoUpper",
+      "OctonionRank.LowerBound.QuaternionRestriction",
+      "OctonionRank.LowerBound.RegularQuaternion",
+      "OctonionRank.LowerBound.UniformLower",
+      "OctonionRank.Reductions.AlgebraicallyClosed",
+      "OctonionRank.Results.FivePencilNoFiveCircuit",
+      "OctonionRank.LowerBound.SingularSixCircuitUnconditional",
+      "OctonionRank.LowerBound.SixCircuitComplete",
+      "OctonionRank.LowerBound.SixWiseFlatExclusion",
+      "OctonionRank.Results.ExactRank",
+      "OctonionRank.LowerBound.FourActiveExclusion",
+      "OctonionRank.LowerBound.DeletedPlaneMixedPair",
+      "OctonionRank.LowerBound.MixedCoefficientRelations",
+      "OctonionRank.BorderRank.Degeneration"
+    ],
+    "repository": {
+      "url": "https://github.com/TANUKI-CD/char2-octonion-rank",
+      "rev": "7dcc0eadbc03b2aa7ff27030ff7079984898ae89"
+    }
+  },
+  "nodes": [
+    {
+      "id": "rank-19",
+      "title": "Theorem 1: the tensor rank is 19 in characteristic two",
+      "statement": "OctonionRank.rank_eq_19_characteristicTwo",
+      "sources": [
+        {
+          "label": "Guide to the written proofs",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+        },
+        {
+          "label": "Verification note UnconditionalExactRank.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UnconditionalExactRank.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "border-rank-16",
+      "title": "Theorem 2: the border rank is 16 in characteristic two",
+      "statement": "OctonionRank.borderRank_eq_16_characteristicTwo",
+      "sources": [
+        {
+          "label": "Written proof: border apolarity",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
+        },
+        {
+          "label": "Verification note ExactBorderRank.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "least-degeneration-16",
+      "title": "Theorem 2: the least degeneration length is 16",
+      "statement": "OctonionRank.zorn_least_laurent_length",
+      "sources": [
+        {
+          "label": "Written proof: border apolarity",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
+        },
+        {
+          "label": "Verification note ExactBorderRank.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "rank-f2-le-19",
+      "title": "19 terms over F_2",
+      "statement": "OctonionRank.rank_F2_le_19",
+      "sources": [
+        {
+          "label": "Verification note CharacteristicTwoUpper.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/CharacteristicTwoUpper.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "rank-le-19",
+      "title": "19 terms over every field of characteristic two",
+      "statement": "OctonionRank.rank_le_19_characteristicTwo",
+      "sources": [
+        {
+          "label": "Verification note CharacteristicTwoUpper.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/CharacteristicTwoUpper.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "quaternion-restriction",
+      "title": "Rank at least 14 on the standard quaternions",
+      "statement": "OctonionRank.zorn_standard_quaternion_restriction_lower",
+      "sources": [
+        {
+          "label": "Written proof: lower bound eighteen",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
+        },
+        {
+          "label": "Verification note QuaternionRestriction.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/QuaternionRestriction.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "regular-restriction",
+      "title": "Rank at least 14 on every regular four-space",
+      "statement": "OctonionRank.zorn_regular_restriction_lower",
+      "sources": [
+        {
+          "label": "Written proof: lower bound eighteen",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
+        },
+        {
+          "label": "Verification note UniformLower.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UniformLower.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "hypotheses": [
+        "OctonionRank.ZornPolarRegular"
+      ]
+    },
+    {
+      "id": "rank-ge-18",
+      "title": "Rank at least 18",
+      "statement": "OctonionRank.rank_ge_18_characteristicTwo",
+      "sources": [
+        {
+          "label": "Written proof: lower bound eighteen",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
+        },
+        {
+          "label": "Verification note UniformLower.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UniformLower.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "algebraic-closure-reduction",
+      "title": "Reduction to the algebraic closure of F_2",
+      "statement": "OctonionRank.rank_eq_19_characteristicTwo_of_no_eighteen",
+      "sources": [
+        {
+          "label": "Verification note AlgebraicallyClosed.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/AlgebraicallyClosed.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "hypotheses": [
+        "OctonionRank.HasDecomposition"
+      ]
+    },
+    {
+      "id": "no-five-circuit",
+      "title": "Every five coefficients independent",
+      "statement": "OctonionRank.zorn_no_five_circuit_unconditional",
+      "sources": [
+        {
+          "label": "Written proof: five-circuit compression",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/five_circuit_compression.pdf"
+        },
+        {
+          "label": "Verification note FivePencilNoFiveCircuit.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/FivePencilNoFiveCircuit.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "no-singular-six-circuit",
+      "title": "No dependent six coefficients with a totally singular annihilator",
+      "statement": "OctonionRank.zorn_no_singular_six_circuit_unconditional",
+      "sources": [
+        {
+          "label": "Written proof: singular six-circuit supports",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/singular_six_circuit_supports.pdf"
+        },
+        {
+          "label": "Verification note SingularSixCircuitUnconditional.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/SingularSixCircuitUnconditional.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "six-wise-independent",
+      "title": "Every six coefficients independent, in every family",
+      "statement": "OctonionRank.zorn_all_modes_six_wise_independent_of_five_wise_and_no_singular_six",
+      "sources": [
+        {
+          "label": "Written proof: smooth six-circuit two short roots",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/smooth_six_circuit_two_short_roots.pdf"
+        },
+        {
+          "label": "Verification note SixCircuitComplete.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/SixCircuitComplete.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "hypotheses": [
+        "OctonionRank.ZornFiveIndependentNoSingularSix"
+      ]
+    },
+    {
+      "id": "ten-flat-annihilator",
+      "title": "The annihilator of a ten-label flat is regular",
+      "statement": "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular",
+      "sources": [
+        {
+          "label": "Guide to the written proofs",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+        },
+        {
+          "label": "Verification note RegularTenFlatStages.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/RegularTenFlatStages.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "hypotheses": [
+        "OctonionRank.SixWiseFlat.ZornSixWise"
+      ]
+    },
+    {
+      "id": "no-regular-ten-flat",
+      "title": "No ten labels span six dimensions",
+      "statement": "OctonionRank.zorn_no_regular_ten_flat",
+      "sources": [
+        {
+          "label": "Guide to the written proofs",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+        },
+        {
+          "label": "Verification note RegularTenFlatStages.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/RegularTenFlatStages.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "no-four-active",
+      "title": "No input active on exactly four labels",
+      "statement": "OctonionRank.SixWiseFlat.zorn_no_second_short",
+      "sources": [
+        {
+          "label": "Written proof: no ten-flat mixed covectors",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
+        },
+        {
+          "label": "Verification note FourActiveExclusion.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/FourActiveExclusion.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "hypotheses": [
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat"
+      ]
+    },
+    {
+      "id": "mixed-pair-relations",
+      "title": "Relations for the mixed forms",
+      "statement": "OctonionRank.SixWiseFlat.zorn_noTenFlat_impossible_of_no_short",
+      "sources": [
+        {
+          "label": "Written proof: no ten-flat mixed covectors",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
+        },
+        {
+          "label": "Verification note DeletedPlaneMixedPair.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/DeletedPlaneMixedPair.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "hypotheses": [
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornNoShort"
+      ]
+    },
+    {
+      "id": "mixed-coefficients",
+      "title": "The final rank contradiction",
+      "statement": "OctonionRank.SixWiseFlat.mixed_coefficients_impossible",
+      "sources": [
+        {
+          "label": "Written proof: no ten-flat mixed covectors",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
+        },
+        {
+          "label": "Verification note MixedCoefficientRelations.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/MixedCoefficientRelations.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "hypotheses": [
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornNoShort"
+      ]
+    },
+    {
+      "id": "no-eighteen",
+      "title": "No 18 terms over an algebraically closed field of characteristic two",
+      "statement": "OctonionRank.zorn_no_eighteen",
+      "sources": [
+        {
+          "label": "Guide to the written proofs",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+        },
+        {
+          "label": "Verification note UnconditionalExactRank.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UnconditionalExactRank.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "border-rank-le-16",
+      "title": "Border rank at most 16",
+      "statement": "OctonionRank.borderRank_le_16_characteristicTwo",
+      "sources": [
+        {
+          "label": "Written proof: border-rank degeneration",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_rank_degeneration.pdf"
+        },
+        {
+          "label": "Verification note ExactBorderRank.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    },
+    {
+      "id": "border-rank-gt-15",
+      "title": "Border rank greater than 15",
+      "statement": "OctonionRank.zorn_not_borderRankLE_fifteen",
+      "sources": [
+        {
+          "label": "Written proof: border apolarity",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
+        },
+        {
+          "label": "Verification note ExactBorderRank.md",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
+        }
+      ],
+      "catalogue": [
+        "P000002"
+      ]
+    }
+  ]
+}

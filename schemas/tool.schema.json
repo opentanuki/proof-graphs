@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opentanuki.com/schemas/v1/tool.schema.json",
+  "title": "Proof graph tool revision",
+  "description": "The revision of the proof graph tool that builds every graph in the repository, stored as proof-graph.yml at the repository root.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["repository", "revision", "exporter_sha256"],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$(?![\\s\\S])",
+      "description": "HTTPS address of the tool's repository."
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$(?![\\s\\S])",
+      "description": "Full Git commit ID of the tool."
+    },
+    "exporter_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+      "description": "SHA-256 digest of the Lean exporter at that revision, which every graph's build record must match."
+    }
+  }
+}
