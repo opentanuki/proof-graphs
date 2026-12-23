@@ -1,0 +1,2633 @@
+{
+  "build": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
+    "lake_manifest_sha256": "3d7a641fcb628a75e5c8ac83452d97eda72a277016b994f84cdae826ce6eb36c",
+    "lakefiles": {
+      "lakefile.toml": "3bdda439f23e57342b8d2c270894f063e69d84e945cad92a0cb1cd3794b2088c"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "manifest_sha256": "243f2bd04496435b332f80cb4032ebfbd5ad20010dc06cf0cd175bdddd3e796b",
+    "modules": [
+      "QuaternionComplexity.Addition",
+      "QuaternionComplexity.Totals",
+      "QuaternionComplexity.Norm",
+      "QuaternionComplexity.Square.Front"
+    ],
+    "packages": [
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4.git"
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    ],
+    "prebuilt": true,
+    "repository": {
+      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6",
+      "url": "https://github.com/algebraity/quaternion-complexity"
+    },
+    "sources": {
+      "QuaternionComplexity.Addition": "e6745a595638d189facc5f8b0aa4bb17e9818fe6f112769f7d585de481b10f28",
+      "QuaternionComplexity.Cone": "eb7dec259dd243e432fa077d7076768dde9cf547b4fb4f9ddcb320efd7c3a431",
+      "QuaternionComplexity.Count": "1c5e9447b87c354af2136126201880f4127d61d19ed02d0a0eb570ec098e061b",
+      "QuaternionComplexity.Cross.Front": "d3fc2dcbf8d0e3d08ebff531983fa1128d1eea3f5c748184481052888ac65f95",
+      "QuaternionComplexity.Cross.Plane": "eef6b658826c47cc1b1d750309627a6a2573387b614446d2066bb72fcef33d40",
+      "QuaternionComplexity.Decomposition": "eebc8b1a5275d6b29df3de7695996506eada97b1dec06bfe1a954ff42646da9c",
+      "QuaternionComplexity.Dot": "92463fb220df6e6f217dc75372f86cc273c5f73eba3419d8369032e2c036172e",
+      "QuaternionComplexity.Eleven.Chain": "03e2861488475609539dc7f21aa58f3d5b8fa18862db91d7a50d0696b462f1d9",
+      "QuaternionComplexity.Eleven.Connect": "4fca1d98b5edbfdc136bc3202dc8c175a83dc049cb27a7ab7a1b2702e39a8774",
+      "QuaternionComplexity.Eleven.Crowding": "4db6b6ae766ff9949a6a11bf06a6873ee3e11aec39e61600d6cb52a0aab032e5",
+      "QuaternionComplexity.Eleven.Cuts": "4bb09249dafd025ff94c7634a3c457b7e0161b13c5c0bc53ca7425fcfe79e47b",
+      "QuaternionComplexity.Eleven.Disconnected": "d6c97dac9d5e90536d47134fa0e7c0d74bb2ae2f3763c43b3ac3e0345765389b",
+      "QuaternionComplexity.Eleven.Frequency": "53a8a4845427c60022861526e7fb2447499a46c3db4424974d59b8d0f95a2d8f",
+      "QuaternionComplexity.Eleven.Global": "93aa4aa50a292ac8b3b3b3bc64b31262cc37d4e448af8c618d8c4317a7e9a7c3",
+      "QuaternionComplexity.Eleven.Labels": "56a6b9f8ded59aa8fa6b0a4c91dff7212cc56102d8f442f776108c5c4e7e77f4",
+      "QuaternionComplexity.Eleven.Pivots": "742218d1e08b17be4812f1bfe126f170f22804fa992ebfa9e758504b51372517",
+      "QuaternionComplexity.Eleven.ProfileA": "593f769ad100845c903a07976b1b40527db713b9448c82e30aac4764e3f9d9f5",
+      "QuaternionComplexity.Eleven.Profiles": "71f3dbf12c27b584964b22104e084941a367e7660d7adca17b1856e458b3863b",
+      "QuaternionComplexity.Eleven.Row": "0e6711a5bb235c70aad1f3d3dd4a050396951ec42402e2192688b66ceb961b0a",
+      "QuaternionComplexity.Eleven.Shape": "a8f58249253034789f4f18cfc52d5ac9069038ee40020364b993f916d63b79e3",
+      "QuaternionComplexity.Eleven.Sides": "35336fdd15e14660ee9832acd6ab48b2902d8a488091931c13f09083e213270d",
+      "QuaternionComplexity.Eleven.Singular": "39797166c53358f8717c0174e3fce5a0ebd7f8dd04d3e99508ed238e31aea5e5",
+      "QuaternionComplexity.Front": "4cd7949f33372f438cd23b91bf46f2dd74e35231f251479522fc9c640e4da1bb",
+      "QuaternionComplexity.Hamilton.Algebra": "82b64c97973547dfcf9c59b56be5f03ed10a8ac11ed95f2ea6007645512915f2",
+      "QuaternionComplexity.Hamilton.Capacity": "8ce5bb36a94f38a546fe8038d5dd3cb5f62d2b9f6fe65b9808685756414a27d1",
+      "QuaternionComplexity.Hamilton.Doubles": "5a043e5a4ccba55078d609879fe7d376e473e27dbe9785b8883464b1876a2b53",
+      "QuaternionComplexity.Hamilton.Gates": "450618c1c4164ddfef2f43481f2624a1f1e71d6d7d1a01e0087fbf5010f53e69",
+      "QuaternionComplexity.Hamilton.Helpers": "aab32bd3dad8e8c6880595f78f85d1d4c645fc8146914798f85ea10aa6bcda88",
+      "QuaternionComplexity.Hamilton.Incidence": "0f9c33a8a03351b4fb1824a917a883c0491269fda706fe8a12dccc33737dc291",
+      "QuaternionComplexity.Hamilton.Low": "a901d0afbf4148f4a41644c2c6b7ef806a6633b533265a16e55dff0bdf52b00a",
+      "QuaternionComplexity.Hamilton.Pencil": "2d80064081bd482e5d5ff8f0c5e7891ef0e88d2fa0b0b610a39ab3badc49326f",
+      "QuaternionComplexity.Hamilton.Planes": "8cf0f9e4f809fdd4c22901659532510153f3708f9069546da00ba8ce99975d95",
+      "QuaternionComplexity.Hamilton.Rectangle": "9462c6883e3975cefe0486c0bb10b4408b0201f975a011431e1618ccccfef523",
+      "QuaternionComplexity.Hamilton.Slice": "ff3de3c917ff4c75183b0e47b3304f2037b056ab2947442d8e044791113ed840",
+      "QuaternionComplexity.Hamilton.Symmetry": "954176a3e1fccce9ddd654d489a98508648797109173de31e4539fc705c5453c",
+      "QuaternionComplexity.Hamilton.Ten": "7a5131111aba67c22afab96958a9497c54bc197bff98fe3a763d79a7403cbfef",
+      "QuaternionComplexity.Hamilton.ThreeTerms": "a08b15d77f74fa257378a9880df785bd6173a8eac7541e80af5887482c4f58c2",
+      "QuaternionComplexity.Hamilton.Tight": "aa07e704c58a76a912773b7440591273321428f3dde3ddafde220b4d24985abc",
+      "QuaternionComplexity.Hamilton.Transfer": "e1b02cb2e5d80f1c33c1f2f6c7cbac0f0691d2bfca0895e7ed0a38658a114226",
+      "QuaternionComplexity.High.Align": "0bf7d7a92a81692f60658b8742a741143f81febea364b3d7ec12bf7378a89c16",
+      "QuaternionComplexity.High.Budget": "6b4ec9d26e2e0a7e747e0b29c1cae6831f25043347050ef3874fb1342745435d",
+      "QuaternionComplexity.High.Coords": "cd72da9301d399d3581e05a777510c0ed12afab4dd58115ba654ccd4f6f87950",
+      "QuaternionComplexity.High.Counts": "c386ac3250ee019f24105d641f3725792707265455af725dbcc1a5c0364dc318",
+      "QuaternionComplexity.High.Fixed": "54b33787527dc593535e6c1cc2e8f6e7a7ed35a230d82b947f09f0a5b8119b6c",
+      "QuaternionComplexity.High.Mixed": "09b60fc1546b882063a3429ff2b4d330a20c4dece070608f93b6183c35107763",
+      "QuaternionComplexity.High.Optimal": "be7708b5f8125f013ba801b93549399e5969b449b3c9c0ebba9ca60685830619",
+      "QuaternionComplexity.High.Output": "453763b20b59ef0702e9f05d6576ea60b9db7f1130b4ae68d921e5cd24db4bcb",
+      "QuaternionComplexity.High.Partitions": "ae5f7e462c1c8c90a9b7fc81214f5cfb434f9a456541c4addae22e857eda22ab",
+      "QuaternionComplexity.High.Patterns": "181a544d2f3e10a559fa079fe23997a1a7d476e18fa433b82e25b4b94f6e5e11",
+      "QuaternionComplexity.High.Rectangles": "807bc0ce1ef1285ca7c0eae5c56e1be95d1c36f06b391e2001dc6637c90eb0ff",
+      "QuaternionComplexity.High.Rewire": "a4fcb91ffde34e228276b4ffda31c5475a573738c271c2bd8cc92d8dcee241f2",
+      "QuaternionComplexity.High.Slots": "9eb64bb9b7788468533fef17fbed61b321993bc2c9fa674736efdab96c32074c",
+      "QuaternionComplexity.High.Tail": "29d4f2d701973d344742d16ff8b32a7322ea66188b1944c31d760c548a8065d7",
+      "QuaternionComplexity.Ledger": "53f59f50b5034e12cbcae924c7001a315438e87e9b140be343740be2c4a9d568",
+      "QuaternionComplexity.Linear": "ff5dfa4819fcc447bc035ad095bbe848c348e5607c6769ac0e326005006f5bb5",
+      "QuaternionComplexity.Maps": "b81fe1894756e1f2cb97c51982cd30d846cfedafc759580762229c25453aa4ef",
+      "QuaternionComplexity.Model": "86ed257f2ce403e13deea1f78c69f2a2674aa979e5667c929836c880712fa24b",
+      "QuaternionComplexity.Norm": "602562dc25e734df3906968c3e6cb4ca2ae712dd84ce6631a9389f77e7d28c29",
+      "QuaternionComplexity.Pareto": "9b8e878277a647f904e072edfd5ad72542a88fa6fdf14f8819f22f2497631ee7",
+      "QuaternionComplexity.Polynomial": "50038e7b0fd2636f5c1fe92ea83976577f30809f108bf6b2844692d8cc641730",
+      "QuaternionComplexity.Projection": "ee3940038b821fd43319d4a918d95fbd42d0c6a3a890679587dbfe6e3ecac8ee",
+      "QuaternionComplexity.Rank": "564fd75333d9fbde440db8e6f86c0d7f564594e350854a1daf0079ee4af035ec",
+      "QuaternionComplexity.Restriction": "e8a339fda03d3b97f28009ed782053afe47f29a70952ff875019ef84caa7cd75",
+      "QuaternionComplexity.Square.Factor": "ea0da74f11537f6981de4a33056f6eb2841c232ff0992cf73f2596d2442179c8",
+      "QuaternionComplexity.Square.Front": "13cd347eb5001aa1095266551c0e47bd0299eda052f5126bd9699604c467bb6c",
+      "QuaternionComplexity.Square.Gates": "ef9803ccf673af7147be3ca0b8f200f87b8dab6feb6ce762a0679053396b1458",
+      "QuaternionComplexity.Square.Products": "2c886ef5cdb84a3f42354509195f1a3858372f00e56f2c4182c44b7f5393ee22",
+      "QuaternionComplexity.Square.Sign": "6c799fa616be9962915be2f59f38eae9febd50e5de571039870ee7241daed2a1",
+      "QuaternionComplexity.Totals": "5ebca27daec80cadc1f7233ba6205a6bda4f5c27d402aec018e1e40ddccab2b2",
+      "QuaternionComplexity.Transpose": "ebc97e514f96c0607adfaac045e52f2e64d576acbd82dad73c3c454131508183",
+      "QuaternionComplexity.Witness.Add4": "cd7deb9c7499369414433d84597193042113d7832f8cf455ef68da79c78bee4a",
+      "QuaternionComplexity.Witness.Comm5": "87a8885f2611c110a33bf9ec1aa3383d8ce59a3f5227cd7e0bbbda68cc5218ef",
+      "QuaternionComplexity.Witness.Comm6": "5a03d8a04a336715340abe927f483d927d2df4cff09d5959825b711e3bb3fb79",
+      "QuaternionComplexity.Witness.Cross5": "3b698f21e3117c76be53fe7da2d038202bb183bccedfa2f1727e4f078f6e5fab",
+      "QuaternionComplexity.Witness.Cross6": "e1cb753e93e088e97985a96c6f49b394de7c11a2fedb88aca23520c7137e28ab",
+      "QuaternionComplexity.Witness.Dot3": "4b58e828aa947cdcca5710f47258bbc29bfdb2b7dab7728fa685f865784b95f5",
+      "QuaternionComplexity.Witness.Dot4": "8eb9a8cb2cb6fa48a6ddb90b803f7db24d994c8066dc86a5b4f071bf3ed4aec6",
+      "QuaternionComplexity.Witness.Mul12": "2e0d63c7f36ebcdbc239e7f3e10eb84e735b3c115bd7048e6eeb7b2abc342239",
+      "QuaternionComplexity.Witness.Mul13": "21a8264f92e215d3cac08bd673ed90dbcd6ae80deaddbdd33f1e1aa124d47308",
+      "QuaternionComplexity.Witness.Mul14": "8bd85e511151b93b838138919f4128064bff7f9b002b99f51351cec137c2fe38",
+      "QuaternionComplexity.Witness.Mul15": "a66798387a814b406bec0c2325c75c6d9ac5ad661922e8d8cf17cefc1f0b200f",
+      "QuaternionComplexity.Witness.Mul16": "dd48722211db79cae990e5c48dae7be1c867d03b22e02c199e029db747cfae1c",
+      "QuaternionComplexity.Witness.Norm4": "1219a83d750a2d1e1389a08fd854e760c4b9da513bbce15c449634da2485e095",
+      "QuaternionComplexity.Witness.Square6": "747b569f584e148331fa2c585eb28a9e70a0f5c6e91c891f7833e728ed9b1e0c",
+      "QuaternionComplexity.Witness.Square7": "09ca8df1d1b90e6e4f5a4a3b0f5ed756242bd9303f6cdd2464b896b9c8b763bc"
+    },
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "declarations": {
+    "QuaternionComplexity.GeneralAt": {
+      "display_name": "QuaternionComplexity.GeneralAt",
+      "doc": null,
+      "external": [
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 119,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.GeneralAt",
+      "private": false,
+      "sha256": "52d86274e0b6a04a0595cdac538cbf942ec8e437de685067f44620b738a23c84",
+      "signature": "QuaternionComplexity.GeneralAt.{u_1} {d n : ℕ} {F : Type u_1} [Field F]\n  (f : QuaternionComplexity.Vec n F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "source": "def GeneralAt (f : Vec n F → Vec d F) (p g : ℕ) : Prop :=\n  ∃ c : Program n d p g, ∀ x, c.run x = f x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L119",
+      "used_by": [
+        "QuaternionComplexity.addition_4",
+        "QuaternionComplexity.addition_front",
+        "QuaternionComplexity.conjugation_0",
+        "QuaternionComplexity.conjugation_front",
+        "QuaternionComplexity.normSq_7",
+        "QuaternionComplexity.normSq_front",
+        "QuaternionComplexity.square_11",
+        "QuaternionComplexity.square_front"
+      ],
+      "uses": [
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.IsFront": {
+      "display_name": "QuaternionComplexity.IsFront",
+      "doc": "A front describes the full region of achievable upper budgets.\nRedundancy of the list is ruled out by the minimality condition. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "List",
+          "origin": "lean"
+        },
+        {
+          "name": "List.instMembership",
+          "origin": "lean"
+        },
+        {
+          "name": "Membership.mem",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 122,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.IsFront",
+      "private": false,
+      "sha256": "0a488e666b7e81fe0e91d36b8f1ec44c6c421872e345fcfa8df4b3e9e8e3e037",
+      "signature": "QuaternionComplexity.IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop",
+      "source": "/-- A front describes the full region of achievable upper budgets.\nRedundancy of the list is ruled out by the minimality condition. -/\nstructure IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop where\n  realizes : ∀ x ∈ points, atCost x.1 x.2\n  covers : ∀ p g, atCost p g → ∃ x ∈ points, x.1 ≤ p ∧ x.2 ≤ g\n  minimal : ∀ x ∈ points, ∀ y ∈ points, x.1 ≤ y.1 → x.2 ≤ y.2 → x = y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L122",
+      "used_by": [
+        "QuaternionComplexity.addition_front",
+        "QuaternionComplexity.conjugation_front",
+        "QuaternionComplexity.normSq_front",
+        "QuaternionComplexity.square_front"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Net": {
+      "display_name": "QuaternionComplexity.Net",
+      "doc": "General division-free straight-line program. Products may use any two\nearlier wires, including products and sums of mixed degrees. The indices\nare current width, number of products and number of linear gates. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "PUnit",
+          "origin": "lean"
+        },
+        {
+          "name": "PUnit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "inductive",
+      "line": 88,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Net",
+      "private": false,
+      "sha256": "ef234844976f4e61b83c10e6e0bf7be31047147f124d9e56899843d81ce59eda",
+      "signature": "QuaternionComplexity.Net (n : ℕ) : ℕ → ℕ → ℕ → Type",
+      "source": "/-- General division-free straight-line program. Products may use any two\nearlier wires, including products and sums of mixed degrees. The indices\nare current width, number of products and number of linear gates. -/\ninductive Net (n : ℕ) : ℕ → ℕ → ℕ → Type where\n  | start : Net n n 0 0\n  | gate {m p g : ℕ} (prev : Net n m p g) (a : Weight) (i : Fin m)\n      (b : Weight) (j : Fin m) : Net n (m+1) p (g+1)\n  | mul {m p g : ℕ} (prev : Net n m p g) (i j : Fin m) : Net n (m+1) (p+1) g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L88",
+      "used_by": [
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Program"
+      ],
+      "uses": [
+        "QuaternionComplexity.Weight"
+      ]
+    },
+    "QuaternionComplexity.Net.run": {
+      "display_name": "QuaternionComplexity.Net.run",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.ndrec",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.refl",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.symm",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.cons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HEq",
+          "origin": "lean"
+        },
+        {
+          "name": "HEq.refl",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "eq_of_heq",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 97,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Net.run",
+      "private": false,
+      "sha256": "d1f9a5743194c62c266a65b214fdf9f889bbcaa973651e2dd37a7923e2e809b7",
+      "signature": "QuaternionComplexity.Net.run.{u_1} {n : ℕ} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec n F) {m p g : ℕ} :\n  QuaternionComplexity.Net n m p g → QuaternionComplexity.Vec m F",
+      "source": "def Net.run (x : Vec n F) : {m p g : ℕ} → Net n m p g → Vec m F\n  | _, _, _, .start => x\n  | _, _, _, .gate prev a i b j =>\n    let v := Net.run x prev\n    Fin.cons (a.act (v i) + b.act (v j)) v\n  | _, _, _, .mul prev i j =>\n    let v := Net.run x prev\n    Fin.cons (v i * v j) v",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L97",
+      "used_by": [
+        "QuaternionComplexity.Program.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act"
+      ]
+    },
+    "QuaternionComplexity.OptimalTotal": {
+      "display_name": "QuaternionComplexity.OptimalTotal",
+      "doc": null,
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 10,
+      "module": "QuaternionComplexity.High.Optimal",
+      "name": "QuaternionComplexity.OptimalTotal",
+      "private": false,
+      "sha256": "bb4533a2c1d54dfffbd68005ddb062c8e5912f87d977421ef7b09b04f2fa029d",
+      "signature": "QuaternionComplexity.OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "source": "structure OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop where\n  lower : ∀ p g, A p g → k ≤ p + g\n  attains : ∃ p g, A p g ∧ p + g = k",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean#L10",
+      "used_by": [
+        "QuaternionComplexity.addition_4",
+        "QuaternionComplexity.conjugation_0",
+        "QuaternionComplexity.normSq_7",
+        "QuaternionComplexity.square_11"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Program": {
+      "display_name": "QuaternionComplexity.Program",
+      "doc": null,
+      "external": [
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 106,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Program",
+      "private": false,
+      "sha256": "d152aca7e7db443dd9aa8679d4623c7ecab35a979660bf5e7a4be8e500e0bd88",
+      "signature": "QuaternionComplexity.Program (n d p g : ℕ) : Type",
+      "source": "structure Program (n d p g : ℕ) where\n  steps : Net n (n+p+g) p g\n  ports : Fin d → Bool × Fin (n+p+g)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L106",
+      "used_by": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.Program.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Net"
+      ]
+    },
+    "QuaternionComplexity.Program.run": {
+      "display_name": "QuaternionComplexity.Program.run",
+      "doc": null,
+      "external": [
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 110,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Program.run",
+      "private": false,
+      "sha256": "1f7379cab7e378dd68b4c125a2de0ae3ae70460ef158ef69550bb282edd7dac5",
+      "signature": "QuaternionComplexity.Program.run.{u_1} {d n p g : ℕ} {F : Type u_1} [Field F] (c : QuaternionComplexity.Program n d p g)\n  (x : QuaternionComplexity.Vec n F) (k : Fin d) : F",
+      "source": "def Program.run (c : Program n d p g) (x : Vec n F) (k : Fin d) : F :=\n  signed (c.ports k).1 (c.steps.run x (c.ports k).2)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L110",
+      "used_by": [
+        "QuaternionComplexity.GeneralAt"
+      ],
+      "uses": [
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.signed"
+      ]
+    },
+    "QuaternionComplexity.Vec": {
+      "display_name": "QuaternionComplexity.Vec",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 18,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Vec",
+      "private": false,
+      "sha256": "1971be43e0e07a84a1d65c188104bc3df56ea751ba8437c224cb10f6591e69dd",
+      "signature": "QuaternionComplexity.Vec.{u_1} (n : ℕ) (F : Type u_1) : Type u_1",
+      "source": "abbrev Vec (n : ℕ) (F : Type*) := Fin n → F",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L18",
+      "used_by": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.add",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.square"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Weight": {
+      "display_name": "QuaternionComplexity.Weight",
+      "doc": null,
+      "external": [],
+      "kind": "inductive",
+      "line": 20,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Weight",
+      "private": false,
+      "sha256": "3a4e692d53632fe952e40e6ec79e8bb260068be12c17a655028b2671ecb47609",
+      "signature": "QuaternionComplexity.Weight : Type",
+      "source": "inductive Weight where\n  | pos | neg | twice | negTwice | half | negHalf\n  deriving DecidableEq",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L20",
+      "used_by": [
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Weight.act"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Weight.act": {
+      "display_name": "QuaternionComplexity.Weight.act",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 26,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Weight.act",
+      "private": false,
+      "sha256": "7ab77ec73d1f89898985b8d2f22c8e2410be1a7485b387767a654c4fe6fd2e66",
+      "signature": "QuaternionComplexity.Weight.act.{u_1} {F : Type u_1} [Field F] (w : QuaternionComplexity.Weight) (x : F) : F",
+      "source": "def Weight.act (w : Weight) (x : F) : F :=\n  match w with\n  | .pos => x\n  | .neg => -x\n  | .twice => 2*x\n  | .negTwice => -(2*x)\n  | .half => x/2\n  | .negHalf => -(x/2)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L26",
+      "used_by": [
+        "QuaternionComplexity.Net.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Weight"
+      ]
+    },
+    "QuaternionComplexity.add": {
+      "display_name": "QuaternionComplexity.add",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.castAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.natAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 32,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.add",
+      "private": false,
+      "sha256": "b367db5d4653cc74c05945b35a877734b4c9e090590814da3ca64b49af1f8e4e",
+      "signature": "QuaternionComplexity.add.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 8 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def add (x : Vec 8 F) : Vec 4 F := fun i => x (i.castAdd 4) + x (i.natAdd 4)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L32",
+      "used_by": [
+        "QuaternionComplexity.addition_4",
+        "QuaternionComplexity.addition_front"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.addition_4": {
+      "display_name": "QuaternionComplexity.addition_4",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 28,
+      "module": "QuaternionComplexity.Totals",
+      "name": "QuaternionComplexity.addition_4",
+      "private": false,
+      "sha256": "83852f9a25a6d05fc9193ab145ee17e00365e70bb9723aca6ed282da1cbbe216",
+      "signature": "QuaternionComplexity.addition_4.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt QuaternionComplexity.add) 4",
+      "source": "theorem addition_4 : OptimalTotal (GeneralAt (add (F := F))) 4",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L28",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.add"
+      ]
+    },
+    "QuaternionComplexity.addition_front": {
+      "display_name": "QuaternionComplexity.addition_front",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 74,
+      "module": "QuaternionComplexity.Addition",
+      "name": "QuaternionComplexity.addition_front",
+      "private": false,
+      "sha256": "2f933dde03ab24fbf1d044738341fb3c966f6e774d3b9d9b62ed7b7566257e03",
+      "signature": "QuaternionComplexity.addition_front.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.add) [(0, 4)]",
+      "source": "theorem addition_front (F : Type*) [Field F] [CharZero F] :\n    IsFront (GeneralAt (add (F := F))) [(0,4)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean#L74",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.add"
+      ]
+    },
+    "QuaternionComplexity.conjQ": {
+      "display_name": "QuaternionComplexity.conjQ",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 33,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.conjQ",
+      "private": false,
+      "sha256": "fd10b11ac6fb6a075710db1d8c8117426131a7e802a79f1a00a147643fdfbb9d",
+      "signature": "QuaternionComplexity.conjQ.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def conjQ (x : Vec 4 F) : Vec 4 F := ![x 0, -x 1, -x 2, -x 3]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L33",
+      "used_by": [
+        "QuaternionComplexity.conjugation_0",
+        "QuaternionComplexity.conjugation_front"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.hamilton"
+      ]
+    },
+    "QuaternionComplexity.conjugation_0": {
+      "display_name": "QuaternionComplexity.conjugation_0",
+      "doc": null,
+      "external": [
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 23,
+      "module": "QuaternionComplexity.Totals",
+      "name": "QuaternionComplexity.conjugation_0",
+      "private": false,
+      "sha256": "d7e61c038bd431333708b44b26dc58285ec20dd31538df7cbd1f4151c2e9120a",
+      "signature": "QuaternionComplexity.conjugation_0.{u_1} (F : Type u_1) [Field F] :\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt QuaternionComplexity.conjQ) 0",
+      "source": "theorem conjugation_0 : OptimalTotal (GeneralAt (conjQ (F := F))) 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L23",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.conjQ"
+      ]
+    },
+    "QuaternionComplexity.conjugation_front": {
+      "display_name": "QuaternionComplexity.conjugation_front",
+      "doc": null,
+      "external": [
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 12,
+      "module": "QuaternionComplexity.Addition",
+      "name": "QuaternionComplexity.conjugation_front",
+      "private": false,
+      "sha256": "a5bb38af11c043c33922e19e68b95ec575b159acca8402003333515cf76a223f",
+      "signature": "QuaternionComplexity.conjugation_front.{u_1} (F : Type u_1) [Field F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.conjQ) [(0, 0)]",
+      "source": "theorem conjugation_front (F : Type*) [Field F] :\n    IsFront (GeneralAt (conjQ (F := F))) [(0,0)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean#L12",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.conjQ"
+      ]
+    },
+    "QuaternionComplexity.dot": {
+      "display_name": "QuaternionComplexity.dot",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 10,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.dot",
+      "private": false,
+      "sha256": "f03ab81370ed12dd24e51b5fec5cabfa94e375f7cc5780dcd4343c8a6867fc7a",
+      "signature": "QuaternionComplexity.dot.{u_1} {n : ℕ} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec n F) :\n  QuaternionComplexity.Vec 1 F",
+      "source": "def dot (x y : Vec n F) : Vec 1 F := fun _ => pairing x y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L10",
+      "used_by": [
+        "QuaternionComplexity.normSq"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.pairing"
+      ]
+    },
+    "QuaternionComplexity.hamilton": {
+      "display_name": "QuaternionComplexity.hamilton",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.hamilton",
+      "private": false,
+      "sha256": "3c2d34b4d203868c5edd2130d40b02b8890571a204a3a088090f03a2ba319ed2",
+      "signature": "QuaternionComplexity.hamilton.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def hamilton (x y : Vec 4 F) : Vec 4 F :=\n  ![x 0*y 0 - x 1*y 1 - x 2*y 2 - x 3*y 3,\n    x 0*y 1 + x 1*y 0 + x 2*y 3 - x 3*y 2,\n    x 0*y 2 - x 1*y 3 + x 2*y 0 + x 3*y 1,\n    x 0*y 3 + x 1*y 2 - x 2*y 1 + x 3*y 0]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L12",
+      "used_by": [
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.square"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.normSq": {
+      "display_name": "QuaternionComplexity.normSq",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 34,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.normSq",
+      "private": false,
+      "sha256": "25f0386bc44b17f40c8ca1a810db664dd773d7d60b8636e2d636dda28e371017",
+      "signature": "QuaternionComplexity.normSq.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 1 F",
+      "source": "def normSq (x : Vec 4 F) : Vec 1 F := dot x x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L34",
+      "used_by": [
+        "QuaternionComplexity.normSq_7",
+        "QuaternionComplexity.normSq_front"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.dot"
+      ]
+    },
+    "QuaternionComplexity.normSq_7": {
+      "display_name": "QuaternionComplexity.normSq_7",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 31,
+      "module": "QuaternionComplexity.Totals",
+      "name": "QuaternionComplexity.normSq_7",
+      "private": false,
+      "sha256": "658eddd9294c0c7f3d8498630356610266518c4cd1ba2aa5a57925cdd430ff1a",
+      "signature": "QuaternionComplexity.normSq_7.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt QuaternionComplexity.normSq) 7",
+      "source": "theorem normSq_7 : OptimalTotal (GeneralAt (normSq (F := F))) 7",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L31",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.normSq"
+      ]
+    },
+    "QuaternionComplexity.normSq_front": {
+      "display_name": "QuaternionComplexity.normSq_front",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 37,
+      "module": "QuaternionComplexity.Norm",
+      "name": "QuaternionComplexity.normSq_front",
+      "private": false,
+      "sha256": "bccf39a1401e1f0c96d17f69b7a16563914edcf733960f661bf79746da17bbfa",
+      "signature": "QuaternionComplexity.normSq_front.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.normSq) [(4, 3)]",
+      "source": "theorem normSq_front (F : Type*) [Field F] [CharZero F] :\n    IsFront (GeneralAt (normSq (F := F))) [(4,3)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Norm.lean#L37",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.normSq"
+      ]
+    },
+    "QuaternionComplexity.pairing": {
+      "display_name": "QuaternionComplexity.pairing",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 8,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.pairing",
+      "private": false,
+      "sha256": "5290a419ca6d94c1776ddd061e80073c9d4ecc4cfe396c2a62cf8cb71593bd47",
+      "signature": "QuaternionComplexity.pairing.{u_1} {n : ℕ} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec n F) : F",
+      "source": "def pairing (x y : Vec n F) : F := ∑ i, x i * y i",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L8",
+      "used_by": [
+        "QuaternionComplexity.dot"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.signed": {
+      "display_name": "QuaternionComplexity.signed",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Bool.true",
+          "origin": "lean"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqBool",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 35,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.signed",
+      "private": false,
+      "sha256": "eed7c5642ca1911d1c7d30c0e9d2ceb654451bf34aa25c3e841f01b4986d6320",
+      "signature": "QuaternionComplexity.signed.{u_1} {F : Type u_1} [Field F] (negative : Bool) (x : F) : F",
+      "source": "def signed (negative : Bool) (x : F) : F := if negative then -x else x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L35",
+      "used_by": [
+        "QuaternionComplexity.Program.run"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.square": {
+      "display_name": "QuaternionComplexity.square",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 35,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.square",
+      "private": false,
+      "sha256": "fd550d2bacfbbdf8a99aa389506eee4c4512c60421ca9465a7969ae80d97b440",
+      "signature": "QuaternionComplexity.square.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def square (x : Vec 4 F) : Vec 4 F := hamilton x x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L35",
+      "used_by": [
+        "QuaternionComplexity.square_11",
+        "QuaternionComplexity.square_front"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.hamilton"
+      ]
+    },
+    "QuaternionComplexity.square_11": {
+      "display_name": "QuaternionComplexity.square_11",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 40,
+      "module": "QuaternionComplexity.Totals",
+      "name": "QuaternionComplexity.square_11",
+      "private": false,
+      "sha256": "cec9505239640836f6601b299bf7789ce92aedd0d36db2906210159b18f06110",
+      "signature": "QuaternionComplexity.square_11.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt QuaternionComplexity.square) 11",
+      "source": "theorem square_11 : OptimalTotal (GeneralAt (square (F := F))) 11",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L40",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.square"
+      ]
+    },
+    "QuaternionComplexity.square_front": {
+      "display_name": "QuaternionComplexity.square_front",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 17,
+      "module": "QuaternionComplexity.Square.Front",
+      "name": "QuaternionComplexity.square_front",
+      "private": false,
+      "sha256": "6bff4e29008df0545bd9e8f91c3fa5ef27a5f25e9990fe4491f400513fc858c0",
+      "signature": "QuaternionComplexity.square_front.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.square) [(6, 5), (7, 4)]",
+      "source": "theorem square_front (F : Type*) [Field F] [CharZero F] :\n    IsFront (GeneralAt (square (F := F))) [(6,5),(7,4)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Square/Front.lean#L17",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.square"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.addition_4",
+        "QuaternionComplexity.addition_front"
+      ],
+      "source": "addition-front",
+      "target": "addition-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.conjugation_0",
+        "QuaternionComplexity.conjugation_front"
+      ],
+      "source": "conjugation-front",
+      "target": "conjugation-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.normSq_7",
+        "QuaternionComplexity.normSq_front"
+      ],
+      "source": "norm-front",
+      "target": "norm-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.square_11",
+        "QuaternionComplexity.square_front"
+      ],
+      "source": "square-front",
+      "target": "square-total"
+    }
+  ],
+  "lemmas": {
+    "QuaternionComplexity.IsFront.optimalTotal": {
+      "display_name": "QuaternionComplexity.IsFront.optimalTotal",
+      "doc": null,
+      "kind": "theorem",
+      "line": 10,
+      "module": "QuaternionComplexity.Totals",
+      "name": "QuaternionComplexity.IsFront.optimalTotal",
+      "private": false,
+      "signature": "QuaternionComplexity.IsFront.optimalTotal {A : ℕ → ℕ → Prop} {P : List (ℕ × ℕ)} {n : ℕ}\n  (h : QuaternionComplexity.IsFront A P) (lb : ∀ x ∈ P, n ≤ x.1 + x.2) (ub : ∃ x ∈ P, x.1 + x.2 = n) :\n  QuaternionComplexity.OptimalTotal A n",
+      "source": "theorem IsFront.optimalTotal {A : ℕ → ℕ → Prop} {P : List (ℕ × ℕ)} {n : ℕ} (h : IsFront A P)\n    (lb : ∀ x ∈ P, n ≤ x.1 + x.2) (ub : ∃ x ∈ P, x.1 + x.2 = n) :\n    OptimalTotal A n where\n  lower",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L10"
+    },
+    "QuaternionComplexity.Witness.add4_attains": {
+      "display_name": "QuaternionComplexity.Witness.add4_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 43,
+      "module": "QuaternionComplexity.Witness.Add4",
+      "name": "QuaternionComplexity.Witness.add4_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.add4_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.GeneralAt QuaternionComplexity.add 0 4",
+      "source": "theorem add4_attains (F : Type*) [Field F] [CharZero F] :\n    GeneralAt (add (F := F)) 0 4",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Add4.lean#L43"
+    },
+    "QuaternionComplexity.Witness.norm4_attains": {
+      "display_name": "QuaternionComplexity.Witness.norm4_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 49,
+      "module": "QuaternionComplexity.Witness.Norm4",
+      "name": "QuaternionComplexity.Witness.norm4_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.norm4_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.GeneralAt QuaternionComplexity.normSq 4 3",
+      "source": "theorem norm4_attains (F : Type*) [Field F] [CharZero F] :\n    GeneralAt (normSq (F := F)) 4 3",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Norm4.lean#L49"
+    },
+    "QuaternionComplexity.Witness.square6_attains": {
+      "display_name": "QuaternionComplexity.Witness.square6_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 57,
+      "module": "QuaternionComplexity.Witness.Square6",
+      "name": "QuaternionComplexity.Witness.square6_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.square6_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.GeneralAt QuaternionComplexity.square 6 5",
+      "source": "theorem square6_attains (F : Type*) [Field F] [CharZero F] :\n    GeneralAt (square (F := F)) 6 5",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Square6.lean#L57"
+    },
+    "QuaternionComplexity.Witness.square7_attains": {
+      "display_name": "QuaternionComplexity.Witness.square7_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 57,
+      "module": "QuaternionComplexity.Witness.Square7",
+      "name": "QuaternionComplexity.Witness.square7_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.square7_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.GeneralAt QuaternionComplexity.square 7 4",
+      "source": "theorem square7_attains (F : Type*) [Field F] [CharZero F] :\n    GeneralAt (square (F := F)) 7 4",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Square7.lean#L57"
+    },
+    "QuaternionComplexity.addition_bounds": {
+      "display_name": "QuaternionComplexity.addition_bounds",
+      "doc": null,
+      "kind": "theorem",
+      "line": 59,
+      "module": "QuaternionComplexity.Addition",
+      "name": "QuaternionComplexity.addition_bounds",
+      "private": false,
+      "signature": "QuaternionComplexity.addition_bounds.{u_1} {F : Type u_1} [Field F] [CharZero F] {p g : ℕ}\n  (h : QuaternionComplexity.GeneralAt QuaternionComplexity.add p g) : 4 ≤ g",
+      "source": "theorem addition_bounds {F : Type*} [Field F] [CharZero F] {p g : ℕ}\n    (h : GeneralAt (add (F := F)) p g) : 4 ≤ g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean#L59"
+    },
+    "QuaternionComplexity.addition_front": {
+      "display_name": "QuaternionComplexity.addition_front",
+      "doc": null,
+      "kind": "theorem",
+      "line": 74,
+      "module": "QuaternionComplexity.Addition",
+      "name": "QuaternionComplexity.addition_front",
+      "private": false,
+      "signature": "QuaternionComplexity.addition_front.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.add) [(0, 4)]",
+      "source": "theorem addition_front (F : Type*) [Field F] [CharZero F] :\n    IsFront (GeneralAt (add (F := F))) [(0,4)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean#L74"
+    },
+    "QuaternionComplexity.conjugation_front": {
+      "display_name": "QuaternionComplexity.conjugation_front",
+      "doc": null,
+      "kind": "theorem",
+      "line": 12,
+      "module": "QuaternionComplexity.Addition",
+      "name": "QuaternionComplexity.conjugation_front",
+      "private": false,
+      "signature": "QuaternionComplexity.conjugation_front.{u_1} (F : Type u_1) [Field F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.conjQ) [(0, 0)]",
+      "source": "theorem conjugation_front (F : Type*) [Field F] :\n    IsFront (GeneralAt (conjQ (F := F))) [(0,0)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean#L12"
+    },
+    "QuaternionComplexity.front_pair": {
+      "display_name": "QuaternionComplexity.front_pair",
+      "doc": null,
+      "kind": "theorem",
+      "line": 5,
+      "module": "QuaternionComplexity.Front",
+      "name": "QuaternionComplexity.front_pair",
+      "private": false,
+      "signature": "QuaternionComplexity.front_pair {A : ℕ → ℕ → Prop} {a b c d : ℕ} (h : A a b) (k : A c d) (hac : a < c) (hdb : d < b)\n  (hl : ∀ (p g : ℕ), A p g → a ≤ p ∧ b ≤ g ∨ c ≤ p ∧ d ≤ g) : QuaternionComplexity.IsFront A [(a, b), (c, d)]",
+      "source": "theorem front_pair {A : ℕ → ℕ → Prop} {a b c d : ℕ}\n    (h : A a b) (k : A c d) (hac : a < c) (hdb : d < b)\n    (hl : ∀ p g, A p g → (a ≤ p ∧ b ≤ g) ∨ (c ≤ p ∧ d ≤ g)) :\n    IsFront A [(a,b),(c,d)] where\n  realizes",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Front.lean#L5"
+    },
+    "QuaternionComplexity.front_single": {
+      "display_name": "QuaternionComplexity.front_single",
+      "doc": null,
+      "kind": "theorem",
+      "line": 29,
+      "module": "QuaternionComplexity.Dot",
+      "name": "QuaternionComplexity.front_single",
+      "private": false,
+      "signature": "QuaternionComplexity.front_single {A : ℕ → ℕ → Prop} {a b : ℕ} (h : A a b) (hl : ∀ (p g : ℕ), A p g → a ≤ p ∧ b ≤ g) :\n  QuaternionComplexity.IsFront A [(a, b)]",
+      "source": "theorem front_single {A : ℕ → ℕ → Prop} {a b : ℕ} (h : A a b)\n    (hl : ∀ p g, A p g → a ≤ p ∧ b ≤ g) : IsFront A [(a,b)] where\n  realizes",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Dot.lean#L29"
+    },
+    "QuaternionComplexity.normSq_front": {
+      "display_name": "QuaternionComplexity.normSq_front",
+      "doc": null,
+      "kind": "theorem",
+      "line": 37,
+      "module": "QuaternionComplexity.Norm",
+      "name": "QuaternionComplexity.normSq_front",
+      "private": false,
+      "signature": "QuaternionComplexity.normSq_front.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.normSq) [(4, 3)]",
+      "source": "theorem normSq_front (F : Type*) [Field F] [CharZero F] :\n    IsFront (GeneralAt (normSq (F := F))) [(4,3)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Norm.lean#L37"
+    },
+    "QuaternionComplexity.norm_bounds": {
+      "display_name": "QuaternionComplexity.norm_bounds",
+      "doc": null,
+      "kind": "theorem",
+      "line": 28,
+      "module": "QuaternionComplexity.Norm",
+      "name": "QuaternionComplexity.norm_bounds",
+      "private": false,
+      "signature": "QuaternionComplexity.norm_bounds.{u_1} {n p g : ℕ} {F : Type u_1} [Field F] [CharZero F]\n  (h : QuaternionComplexity.GeneralAt (fun x => QuaternionComplexity.dot x x) p g) : n ≤ p ∧ n ≤ g + 1",
+      "source": "theorem norm_bounds (h : GeneralAt (fun x : Vec n F => dot x x) p g) :\n    n ≤ p ∧ n ≤ g + 1",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Norm.lean#L28"
+    },
+    "QuaternionComplexity.square_bounds": {
+      "display_name": "QuaternionComplexity.square_bounds",
+      "doc": null,
+      "kind": "theorem",
+      "line": 8,
+      "module": "QuaternionComplexity.Square.Front",
+      "name": "QuaternionComplexity.square_bounds",
+      "private": false,
+      "signature": "QuaternionComplexity.square_bounds.{u_1} {F : Type u_1} [Field F] [CharZero F] {p g : ℕ}\n  (h : QuaternionComplexity.GeneralAt QuaternionComplexity.square p g) : 6 ≤ p ∧ 5 ≤ g ∨ 7 ≤ p ∧ 4 ≤ g",
+      "source": "theorem square_bounds {F : Type*} [Field F] [CharZero F] {p g : ℕ}\n    (h : GeneralAt (square (F := F)) p g) :\n    (6 ≤ p ∧ 5 ≤ g) ∨ (7 ≤ p ∧ 4 ≤ g)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Square/Front.lean#L8"
+    },
+    "QuaternionComplexity.square_front": {
+      "display_name": "QuaternionComplexity.square_front",
+      "doc": null,
+      "kind": "theorem",
+      "line": 17,
+      "module": "QuaternionComplexity.Square.Front",
+      "name": "QuaternionComplexity.square_front",
+      "private": false,
+      "signature": "QuaternionComplexity.square_front.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt QuaternionComplexity.square) [(6, 5), (7, 4)]",
+      "source": "theorem square_front (F : Type*) [Field F] [CharZero F] :\n    IsFront (GeneralAt (square (F := F))) [(6,5),(7,4)]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Square/Front.lean#L17"
+    }
+  },
+  "nodes": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000009"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "conjugation-front",
+      "lemmas": [
+        "QuaternionComplexity.front_single"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.conjugation_front",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.signed"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Addition.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.conjugation_front",
+      "statement_declaration": "QuaternionComplexity.conjugation_front",
+      "statement_module": "QuaternionComplexity.Addition",
+      "statement_sha256": "a5bb38af11c043c33922e19e68b95ec575b159acca8402003333515cf76a223f",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.conjQ.{u_1})\n    (List.cons.{0} (Prod.mk.{0, 0} 0 0) List.nil.{0})",
+      "status": "proved",
+      "title": "Conjugation needs no operations",
+      "witness": "QuaternionComplexity.conjugation_front",
+      "witness_module": "QuaternionComplexity.Addition",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.conjQ.{u_1})\n    (List.cons.{0} (Prod.mk.{0, 0} 0 0) List.nil.{0})"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000010"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "conjugation-total",
+      "lemmas": [
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.conjugation_front"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.conjugation_0",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.signed"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.conjugation_0",
+      "statement_declaration": "QuaternionComplexity.conjugation_0",
+      "statement_module": "QuaternionComplexity.Totals",
+      "statement_sha256": "d7e61c038bd431333708b44b26dc58285ec20dd31538df7cbd1f4151c2e9120a",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.conjQ.{u_1}) 0",
+      "status": "proved",
+      "title": "Conjugation costs 0",
+      "witness": "QuaternionComplexity.conjugation_0",
+      "witness_module": "QuaternionComplexity.Totals",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.conjQ.{u_1}) 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000011"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "addition-front",
+      "lemmas": [
+        "QuaternionComplexity.Witness.add4_attains",
+        "QuaternionComplexity.addition_bounds",
+        "QuaternionComplexity.front_single"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.add",
+        "QuaternionComplexity.addition_front",
+        "QuaternionComplexity.signed"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Addition.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.addition_front",
+      "statement_declaration": "QuaternionComplexity.addition_front",
+      "statement_module": "QuaternionComplexity.Addition",
+      "statement_sha256": "2f933dde03ab24fbf1d044738341fb3c966f6e774d3b9d9b62ed7b7566257e03",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.add.{u_1})\n    (List.cons.{0} (Prod.mk.{0, 0} 0 4) List.nil.{0})",
+      "status": "proved",
+      "title": "Addition needs four additions and no products",
+      "witness": "QuaternionComplexity.addition_front",
+      "witness_module": "QuaternionComplexity.Addition",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.add.{u_1})\n    (List.cons.{0} (Prod.mk.{0, 0} 0 4) List.nil.{0})"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000012"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "addition-total",
+      "lemmas": [
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.addition_front"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.add",
+        "QuaternionComplexity.addition_4",
+        "QuaternionComplexity.signed"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.addition_4",
+      "statement_declaration": "QuaternionComplexity.addition_4",
+      "statement_module": "QuaternionComplexity.Totals",
+      "statement_sha256": "83852f9a25a6d05fc9193ab145ee17e00365e70bb9723aca6ed282da1cbbe216",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.add.{u_1}) 4",
+      "status": "proved",
+      "title": "Addition costs 4",
+      "witness": "QuaternionComplexity.addition_4",
+      "witness_module": "QuaternionComplexity.Totals",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.add.{u_1}) 4"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000013"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "norm-front",
+      "lemmas": [
+        "QuaternionComplexity.Witness.norm4_attains",
+        "QuaternionComplexity.front_single",
+        "QuaternionComplexity.norm_bounds"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.normSq_front",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.signed"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Norm.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Norm.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.normSq_front",
+      "statement_declaration": "QuaternionComplexity.normSq_front",
+      "statement_module": "QuaternionComplexity.Norm",
+      "statement_sha256": "bccf39a1401e1f0c96d17f69b7a16563914edcf733960f661bf79746da17bbfa",
+      "statement_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_2} QuaternionComplexity.normSq.{u_2})\n    (List.cons.{0} (Prod.mk.{0, 0} 4 3) List.nil.{0})",
+      "status": "proved",
+      "title": "The squared norm needs four products and three additions",
+      "witness": "QuaternionComplexity.normSq_front",
+      "witness_module": "QuaternionComplexity.Norm",
+      "witness_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_2} QuaternionComplexity.normSq.{u_2})\n    (List.cons.{0} (Prod.mk.{0, 0} 4 3) List.nil.{0})"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000014"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "norm-total",
+      "lemmas": [
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.normSq_front"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.normSq_7",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.signed"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.normSq_7",
+      "statement_declaration": "QuaternionComplexity.normSq_7",
+      "statement_module": "QuaternionComplexity.Totals",
+      "statement_sha256": "658eddd9294c0c7f3d8498630356610266518c4cd1ba2aa5a57925cdd430ff1a",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.normSq.{u_1}) 7",
+      "status": "proved",
+      "title": "The squared norm costs 7",
+      "witness": "QuaternionComplexity.normSq_7",
+      "witness_module": "QuaternionComplexity.Totals",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.normSq.{u_1}) 7"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000007"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "square-front",
+      "lemmas": [
+        "QuaternionComplexity.Witness.square6_attains",
+        "QuaternionComplexity.Witness.square7_attains",
+        "QuaternionComplexity.front_pair",
+        "QuaternionComplexity.square_bounds"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.square",
+        "QuaternionComplexity.square_front"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Square/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Square/Front.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.square_front",
+      "statement_declaration": "QuaternionComplexity.square_front",
+      "statement_module": "QuaternionComplexity.Square.Front",
+      "statement_sha256": "6bff4e29008df0545bd9e8f91c3fa5ef27a5f25e9990fe4491f400513fc858c0",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.square.{u_1})\n    (List.cons.{0} (Prod.mk.{0, 0} 6 5) (List.cons.{0} (Prod.mk.{0, 0} 7 4) List.nil.{0}))",
+      "status": "proved",
+      "title": "The Pareto front of squaring",
+      "witness": "QuaternionComplexity.square_front",
+      "witness_module": "QuaternionComplexity.Square.Front",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.square.{u_1})\n    (List.cons.{0} (Prod.mk.{0, 0} 6 5) (List.cons.{0} (Prod.mk.{0, 0} 7 4) List.nil.{0}))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000008"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "square-total",
+      "lemmas": [
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.square_front"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.Net",
+        "QuaternionComplexity.Net.run",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.square",
+        "QuaternionComplexity.square_11"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.square_11",
+      "statement_declaration": "QuaternionComplexity.square_11",
+      "statement_module": "QuaternionComplexity.Totals",
+      "statement_sha256": "cec9505239640836f6601b299bf7789ce92aedd0d36db2906210159b18f06110",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.square.{u_1}) 11",
+      "status": "proved",
+      "title": "Squaring costs 11",
+      "witness": "QuaternionComplexity.square_11",
+      "witness_module": "QuaternionComplexity.Totals",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.square.{u_1}) 11"
+    }
+  ],
+  "reference_evidence": {
+    "QuaternionComplexity.addition_4": {
+      "type_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.add"
+      ],
+      "value_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.add",
+        "QuaternionComplexity.addition_front"
+      ]
+    },
+    "QuaternionComplexity.conjugation_0": {
+      "type_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.conjQ"
+      ],
+      "value_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.conjugation_front"
+      ]
+    },
+    "QuaternionComplexity.normSq_7": {
+      "type_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.normSq"
+      ],
+      "value_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.normSq_front"
+      ]
+    },
+    "QuaternionComplexity.square_11": {
+      "type_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.square"
+      ],
+      "value_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.square",
+        "QuaternionComplexity.square_front"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "title": "Operation counts of conjugation, addition, the squared norm, and squaring"
+}

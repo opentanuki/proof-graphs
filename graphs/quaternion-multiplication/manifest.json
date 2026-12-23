@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "title": "The tensor rank and the operation counts of quaternion multiplication",
+  "lean": {
+    "project": "../../checkouts/quaternion-complexity",
+    "modules": [
+      "QuaternionComplexity.TensorRank",
+      "QuaternionComplexity.Hamilton.Front",
+      "QuaternionComplexity.High.Optimal",
+      "QuaternionComplexity.Hamilton.Counts",
+      "QuaternionComplexity.Coordinates",
+      "QuaternionComplexity.Split.Front",
+      "QuaternionComplexity.Split.Division",
+      "QuaternionComplexity.Split.Strassen",
+      "QuaternionComplexity.Split.Matrix"
+    ],
+    "repository": {
+      "url": "https://github.com/algebraity/quaternion-complexity",
+      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+    }
+  },
+  "nodes": [
+    {
+      "id": "tensor-rank-real",
+      "title": "Tensor rank 8 over the real numbers",
+      "statement": "QuaternionComplexity.tensorRank_real",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000003"
+      ]
+    },
+    {
+      "id": "tensor-rank-ordered",
+      "title": "Tensor rank 8 over every ordered field",
+      "statement": "QuaternionComplexity.tensorRank_ordered",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000004"
+      ]
+    },
+    {
+      "id": "tensor-rank-not-sum-sq",
+      "title": "Tensor rank 8 when -1 is not a sum of two squares",
+      "statement": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Division.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Division.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000059"
+      ]
+    },
+    {
+      "id": "matrix-two-rank",
+      "title": "Tensor rank 7 for 2 by 2 matrix multiplication over every field",
+      "statement": "QuaternionComplexity.matrix_two_tensorRank",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Strassen.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Strassen.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000065"
+      ]
+    },
+    {
+      "id": "tensor-rank-sum-sq",
+      "title": "Tensor rank 7 when -1 is a sum of two squares",
+      "statement": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Matrix.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Matrix.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000058"
+      ]
+    },
+    {
+      "id": "tensor-rank-field",
+      "title": "Tensor rank 7 or 8 over every field of characteristic other than 2",
+      "statement": "QuaternionComplexity.hamilton_tensorRank_field",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Front.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004"
+      ]
+    },
+    {
+      "id": "tensor-rank-complex",
+      "title": "Tensor rank 7 over the complex numbers",
+      "statement": "QuaternionComplexity.hamilton_tensorRank_complex",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Front.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000057"
+      ]
+    },
+    {
+      "id": "front",
+      "title": "The Pareto front of products and additions",
+      "statement": "QuaternionComplexity.hamilton_front",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Hamilton/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Front.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000005"
+      ]
+    },
+    {
+      "id": "total",
+      "title": "At least 28 operations in total, and 28 suffice",
+      "statement": "QuaternionComplexity.hamilton_28",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/High/Optimal.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000006"
+      ]
+    },
+    {
+      "id": "exact",
+      "title": "The least number of additions at each number of products",
+      "statement": "QuaternionComplexity.hamilton_exact",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Hamilton/Counts.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004"
+      ]
+    },
+    {
+      "id": "live",
+      "title": "The least number of additions when every product is used",
+      "statement": "QuaternionComplexity.hamilton_live_iff",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Hamilton/Counts.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004"
+      ]
+    },
+    {
+      "id": "mathlib",
+      "title": "Circuits for the product of Mathlib's quaternions",
+      "statement": "QuaternionComplexity.hamilton_iff_mul",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Coordinates.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Coordinates.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004"
+      ]
+    }
+  ]
+}

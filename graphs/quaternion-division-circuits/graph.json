@@ -1,0 +1,3430 @@
+{
+  "build": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
+    "lake_manifest_sha256": "3d7a641fcb628a75e5c8ac83452d97eda72a277016b994f84cdae826ce6eb36c",
+    "lakefiles": {
+      "lakefile.toml": "3bdda439f23e57342b8d2c270894f063e69d84e945cad92a0cb1cd3794b2088c"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "manifest_sha256": "f744657792ea8ea3ff166bfe05631799402281e77281d18ceb228d2c1bb0ced1",
+    "modules": [
+      "QuaternionComplexity.Division.Inverse",
+      "QuaternionComplexity.Division.Sandwich"
+    ],
+    "packages": [
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4.git"
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    ],
+    "prebuilt": true,
+    "repository": {
+      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6",
+      "url": "https://github.com/algebraity/quaternion-complexity"
+    },
+    "sources": {
+      "QuaternionComplexity.Division.Homogeneity": "37f77bd32fd57feef31cd5f025eb0f36aa4b8d995c2b7cbd0fa28423d306adbf",
+      "QuaternionComplexity.Division.Inverse": "726588fcd3c2c5bd545c8a1defbb5fb5aa1e1c4938e1a6797feb05e10b0d6875",
+      "QuaternionComplexity.Division.Model": "f62bdbe31a293645c32615f0c5234f380d0327205bc8e0391a80508b4cc30cfe",
+      "QuaternionComplexity.Division.Poles": "b17cc4fe2f53148dd883bee8deb623fbf4ec8ec93e07592983c7be75fbc569a6",
+      "QuaternionComplexity.Division.Sandwich": "99f17cff878b12329adf2f477d2f162ab9ec5d1eceb45b90ba56e1c4d7cb3129",
+      "QuaternionComplexity.Division.Substitution": "d6ff6dcc7301b2646711118c4ea1df04856db0722eac3d8d9138e9b64d7f6fde",
+      "QuaternionComplexity.Maps": "b81fe1894756e1f2cb97c51982cd30d846cfedafc759580762229c25453aa4ef",
+      "QuaternionComplexity.Model": "86ed257f2ce403e13deea1f78c69f2a2674aa979e5667c929836c880712fa24b"
+    },
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "declarations": {
+    "QuaternionComplexity.DivNet": {
+      "display_name": "QuaternionComplexity.DivNet",
+      "doc": "A dyadic straight-line program with divisions. The indices are the current width, the\nnumber of products, the number of linear gates and the number of divisions. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "PUnit",
+          "origin": "lean"
+        },
+        {
+          "name": "PUnit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "inductive",
+      "line": 20,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.DivNet",
+      "private": false,
+      "sha256": "9ab250b483b1d84f7ee3b026a59955541e9a9ed0352a09ce842d5d0ee80c5418",
+      "signature": "QuaternionComplexity.DivNet (n : ℕ) : ℕ → ℕ → ℕ → ℕ → Type",
+      "source": "/-- A dyadic straight-line program with divisions. The indices are the current width, the\nnumber of products, the number of linear gates and the number of divisions. -/\ninductive DivNet (n : ℕ) : ℕ → ℕ → ℕ → ℕ → Type where\n  | start : DivNet n n 0 0 0\n  | gate {m p g D : ℕ} (prev : DivNet n m p g D) (a : Weight) (i : Fin m) (b : Weight)\n      (j : Fin m) : DivNet n (m + 1) p (g + 1) D\n  | mul {m p g D : ℕ} (prev : DivNet n m p g D) (i j : Fin m) : DivNet n (m + 1) (p + 1) g D\n  | div {m p g D : ℕ} (prev : DivNet n m p g D) (i j : Fin m) : DivNet n (m + 1) p g (D + 1)\n  | inv {m p g D : ℕ} (prev : DivNet n m p g D) (j : Fin m) : DivNet n (m + 1) p g (D + 1)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L20",
+      "used_by": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram"
+      ],
+      "uses": [
+        "QuaternionComplexity.Weight"
+      ]
+    },
+    "QuaternionComplexity.DivNet.Defined": {
+      "display_name": "QuaternionComplexity.DivNet.Defined",
+      "doc": "Every divisor of the program is nonzero on the inputs `x`. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ne",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "True",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 49,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.DivNet.Defined",
+      "private": false,
+      "sha256": "77097c929fd82b64d0616af6ba5d48623f51cbfa7c6e485fed4e764db7bad41c",
+      "signature": "QuaternionComplexity.DivNet.Defined.{u_1} {n : ℕ} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec n F)\n  {m p g D : ℕ} : QuaternionComplexity.DivNet n m p g D → Prop",
+      "source": "/-- Every divisor of the program is nonzero on the inputs `x`. -/\ndef DivNet.Defined (x : Vec n F) : {m p g D : ℕ} → DivNet n m p g D → Prop\n  | _, _, _, _, .start => True\n  | _, _, _, _, .gate prev _ _ _ _ => prev.Defined x\n  | _, _, _, _, .mul prev _ _ => prev.Defined x\n  | _, _, _, _, .div prev _ j => prev.Defined x ∧ prev.run x j ≠ 0\n  | _, _, _, _, .inv prev j => prev.Defined x ∧ prev.run x j ≠ 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L49",
+      "used_by": [
+        "QuaternionComplexity.DivisionAt"
+      ],
+      "uses": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight"
+      ]
+    },
+    "QuaternionComplexity.DivNet.run": {
+      "display_name": "QuaternionComplexity.DivNet.run",
+      "doc": "The values of all wires. In a field, division by zero gives zero, so the values are\nalways defined; `DivNet.Defined` records that no divisor is zero. ",
+      "external": [
+        {
+          "name": "CommGroupWithZero.toDivisionCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvOneMonoid.toInvOneClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionCommMonoid.toDivisionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionMonoid.toDivInvOneMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.ndrec",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.refl",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.symm",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.cons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HEq",
+          "origin": "lean"
+        },
+        {
+          "name": "HEq.refl",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "InvOneClass.toInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommGroupWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "eq_of_heq",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 32,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.DivNet.run",
+      "private": false,
+      "sha256": "34bf26dc9427b47cf9c39d4525ee36cb5634691451398d405884f40eae619afa",
+      "signature": "QuaternionComplexity.DivNet.run.{u_1} {n : ℕ} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec n F)\n  {m p g D : ℕ} : QuaternionComplexity.DivNet n m p g D → QuaternionComplexity.Vec m F",
+      "source": "/-- The values of all wires. In a field, division by zero gives zero, so the values are\nalways defined; `DivNet.Defined` records that no divisor is zero. -/\ndef DivNet.run (x : Vec n F) : {m p g D : ℕ} → DivNet n m p g D → Vec m F\n  | _, _, _, _, .start => x\n  | _, _, _, _, .gate prev a i b j =>\n    let v := DivNet.run x prev\n    Fin.cons (a.act (v i) + b.act (v j)) v\n  | _, _, _, _, .mul prev i j =>\n    let v := DivNet.run x prev\n    Fin.cons (v i * v j) v\n  | _, _, _, _, .div prev i j =>\n    let v := DivNet.run x prev\n    Fin.cons (v i / v j) v\n  | _, _, _, _, .inv prev j =>\n    let v := DivNet.run x prev\n    Fin.cons (v j)⁻¹ v",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L32",
+      "used_by": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivProgram.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act"
+      ]
+    },
+    "QuaternionComplexity.DivProgram": {
+      "display_name": "QuaternionComplexity.DivProgram",
+      "doc": "A program with `p` products, `g` linear gates, `D` divisions and `d` signed output\nports. ",
+      "external": [
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 57,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.DivProgram",
+      "private": false,
+      "sha256": "f78f2339d9d892f302bfebc1b2259eb9d43e6c1f5b454bdb5cd5cb05cb001af6",
+      "signature": "QuaternionComplexity.DivProgram (n d p g D : ℕ) : Type",
+      "source": "/-- A program with `p` products, `g` linear gates, `D` divisions and `d` signed output\nports. -/\nstructure DivProgram (n d p g D : ℕ) where\n  steps : DivNet n (n + p + g + D) p g D\n  ports : Fin d → Bool × Fin (n + p + g + D)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L57",
+      "used_by": [
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt"
+      ],
+      "uses": [
+        "QuaternionComplexity.DivNet"
+      ]
+    },
+    "QuaternionComplexity.DivProgram.run": {
+      "display_name": "QuaternionComplexity.DivProgram.run",
+      "doc": "The outputs of a program. ",
+      "external": [
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 63,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.DivProgram.run",
+      "private": false,
+      "sha256": "a1b2b715324e0869df15928d324558d68416caddb4870478c3f270cd29cb1751",
+      "signature": "QuaternionComplexity.DivProgram.run.{u_1} {n d p g D : ℕ} {F : Type u_1} [Field F]\n  (c : QuaternionComplexity.DivProgram n d p g D) (x : QuaternionComplexity.Vec n F) (k : Fin d) : F",
+      "source": "/-- The outputs of a program. -/\ndef DivProgram.run (c : DivProgram n d p g D) (x : Vec n F) (k : Fin d) : F :=\n  signed (c.ports k).1 (c.steps.run x (c.ports k).2)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L63",
+      "used_by": [
+        "QuaternionComplexity.DivisionAt"
+      ],
+      "uses": [
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.signed"
+      ]
+    },
+    "QuaternionComplexity.DivisionAt": {
+      "display_name": "QuaternionComplexity.DivisionAt",
+      "doc": "A program computes `f` with exactly `p` products, `g` linear gates and `D` divisions:\nit is defined on the variables, and its outputs equal `f` of the variables as rational\nfunctions. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "IsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 79,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.DivisionAt",
+      "private": false,
+      "sha256": "f9c2ae62f5779fc9120845428a5f29159c4881c5559e1857b18a3adade910965",
+      "signature": "QuaternionComplexity.DivisionAt.{u_1} {n d : ℕ} {F : Type u_1} [Field F]\n  (f :\n    QuaternionComplexity.Vec n (QuaternionComplexity.RatFun n F) →\n      QuaternionComplexity.Vec d (QuaternionComplexity.RatFun n F))\n  (p g D : ℕ) : Prop",
+      "source": "/-- A program computes `f` with exactly `p` products, `g` linear gates and `D` divisions:\nit is defined on the variables, and its outputs equal `f` of the variables as rational\nfunctions. -/\ndef DivisionAt (f : Vec n (RatFun n F) → Vec d (RatFun n F)) (p g D : ℕ) : Prop :=\n  ∃ c : DivProgram n d p g D, c.steps.Defined (vars n F) ∧ c.run (vars n F) = f (vars n F)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L79",
+      "used_by": [
+        "QuaternionComplexity.inverse_11",
+        "QuaternionComplexity.inverse_attains",
+        "QuaternionComplexity.inverse_bounds",
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.sandwich_bounds",
+        "QuaternionComplexity.sandwich_total"
+      ],
+      "uses": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.vars"
+      ]
+    },
+    "QuaternionComplexity.OptimalDivTotal": {
+      "display_name": "QuaternionComplexity.OptimalDivTotal",
+      "doc": "The least total `p + g + D` over the feasible counts is `k`. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 85,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.OptimalDivTotal",
+      "private": false,
+      "sha256": "4f7205dd2ed2a39519f1586ed54e10c91c998a5788da4ae9a4eab23a34a4f974",
+      "signature": "QuaternionComplexity.OptimalDivTotal (A : ℕ → ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "source": "/-- The least total `p + g + D` over the feasible counts is `k`. -/\nstructure OptimalDivTotal (A : ℕ → ℕ → ℕ → Prop) (k : ℕ) : Prop where\n  lower : ∀ p g D, A p g D → k ≤ p + g + D\n  attains : ∃ p g D, A p g D ∧ p + g + D = k",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L85",
+      "used_by": [
+        "QuaternionComplexity.inverse_11"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.RatFun": {
+      "display_name": "QuaternionComplexity.RatFun",
+      "doc": "The field of rational functions in `n` variables over `F`. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 71,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.RatFun",
+      "private": false,
+      "sha256": "e18fbe8b5fa4728ebaf3a6a8f5e2eec209b64fc802e62bf127c3383109e08c9f",
+      "signature": "QuaternionComplexity.RatFun.{u_1} (n : ℕ) (F : Type u_1) [Field F] : Type u_1",
+      "source": "/-- The field of rational functions in `n` variables over `F`. -/\nabbrev RatFun := FractionRing (MvPolynomial (Fin n) F)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L71",
+      "used_by": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.inverse_11",
+        "QuaternionComplexity.inverse_attains",
+        "QuaternionComplexity.inverse_bounds",
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.sandwich_bounds",
+        "QuaternionComplexity.sandwich_total",
+        "QuaternionComplexity.vars"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Vec": {
+      "display_name": "QuaternionComplexity.Vec",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 18,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Vec",
+      "private": false,
+      "sha256": "1971be43e0e07a84a1d65c188104bc3df56ea751ba8437c224cb10f6591e69dd",
+      "signature": "QuaternionComplexity.Vec.{u_1} (n : ℕ) (F : Type u_1) : Type u_1",
+      "source": "abbrev Vec (n : ℕ) (F : Type*) := Fin n → F",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L18",
+      "used_by": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.im",
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.pureQ",
+        "QuaternionComplexity.qPart",
+        "QuaternionComplexity.sandwich",
+        "QuaternionComplexity.vPart",
+        "QuaternionComplexity.vars"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Weight": {
+      "display_name": "QuaternionComplexity.Weight",
+      "doc": null,
+      "external": [],
+      "kind": "inductive",
+      "line": 20,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Weight",
+      "private": false,
+      "sha256": "3a4e692d53632fe952e40e6ec79e8bb260068be12c17a655028b2671ecb47609",
+      "signature": "QuaternionComplexity.Weight : Type",
+      "source": "inductive Weight where\n  | pos | neg | twice | negTwice | half | negHalf\n  deriving DecidableEq",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L20",
+      "used_by": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.Weight.act"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Weight.act": {
+      "display_name": "QuaternionComplexity.Weight.act",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 26,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Weight.act",
+      "private": false,
+      "sha256": "7ab77ec73d1f89898985b8d2f22c8e2410be1a7485b387767a654c4fe6fd2e66",
+      "signature": "QuaternionComplexity.Weight.act.{u_1} {F : Type u_1} [Field F] (w : QuaternionComplexity.Weight) (x : F) : F",
+      "source": "def Weight.act (w : Weight) (x : F) : F :=\n  match w with\n  | .pos => x\n  | .neg => -x\n  | .twice => 2*x\n  | .negTwice => -(2*x)\n  | .half => x/2\n  | .negHalf => -(x/2)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L26",
+      "used_by": [
+        "QuaternionComplexity.DivNet.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Weight"
+      ]
+    },
+    "QuaternionComplexity.conjQ": {
+      "display_name": "QuaternionComplexity.conjQ",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 33,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.conjQ",
+      "private": false,
+      "sha256": "fd10b11ac6fb6a075710db1d8c8117426131a7e802a79f1a00a147643fdfbb9d",
+      "signature": "QuaternionComplexity.conjQ.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def conjQ (x : Vec 4 F) : Vec 4 F := ![x 0, -x 1, -x 2, -x 3]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L33",
+      "used_by": [
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.sandwich"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.hamilton"
+      ]
+    },
+    "QuaternionComplexity.cross": {
+      "display_name": "QuaternionComplexity.cross",
+      "doc": null,
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 18,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.cross",
+      "private": false,
+      "sha256": "ae7e2d018dd6525a9d660abd78c34e7ef643eccab0226dfbb2291bbf5c0e5a66",
+      "signature": "QuaternionComplexity.cross.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 3 F) :\n  QuaternionComplexity.Vec 3 F",
+      "source": "def cross (x y : Vec 3 F) : Vec 3 F :=\n  ![x 1*y 2 - x 2*y 1, x 2*y 0 - x 0*y 2, x 0*y 1 - x 1*y 0]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L18",
+      "used_by": [
+        "QuaternionComplexity.pureQ"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.dot": {
+      "display_name": "QuaternionComplexity.dot",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 10,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.dot",
+      "private": false,
+      "sha256": "f03ab81370ed12dd24e51b5fec5cabfa94e375f7cc5780dcd4343c8a6867fc7a",
+      "signature": "QuaternionComplexity.dot.{u_1} {n : ℕ} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec n F) :\n  QuaternionComplexity.Vec 1 F",
+      "source": "def dot (x y : Vec n F) : Vec 1 F := fun _ => pairing x y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L10",
+      "used_by": [
+        "QuaternionComplexity.normSq"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.pairing"
+      ]
+    },
+    "QuaternionComplexity.hamilton": {
+      "display_name": "QuaternionComplexity.hamilton",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.hamilton",
+      "private": false,
+      "sha256": "3c2d34b4d203868c5edd2130d40b02b8890571a204a3a088090f03a2ba319ed2",
+      "signature": "QuaternionComplexity.hamilton.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def hamilton (x y : Vec 4 F) : Vec 4 F :=\n  ![x 0*y 0 - x 1*y 1 - x 2*y 2 - x 3*y 3,\n    x 0*y 1 + x 1*y 0 + x 2*y 3 - x 3*y 2,\n    x 0*y 2 - x 1*y 3 + x 2*y 0 + x 3*y 1,\n    x 0*y 3 + x 1*y 2 - x 2*y 1 + x 3*y 0]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L12",
+      "used_by": [
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.sandwich"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.im": {
+      "display_name": "QuaternionComplexity.im",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.succ",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 21,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.im",
+      "private": false,
+      "sha256": "b49ed6b44473c6dac0e3345ca944553471a99377eafd6aa9e9263a7078b53ba7",
+      "signature": "QuaternionComplexity.im.{u_1} {F : Type u_1} (x : QuaternionComplexity.Vec 4 F) : QuaternionComplexity.Vec 3 F",
+      "source": "def im (x : Vec 4 F) : Vec 3 F := fun i => x i.succ",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L21",
+      "used_by": [
+        "QuaternionComplexity.sandwich"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.inverse": {
+      "display_name": "QuaternionComplexity.inverse",
+      "doc": "The quaternion inverse `q⁻¹ = q̄ / |q|²`. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 25,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse",
+      "private": false,
+      "sha256": "6c96b67eaeaf4c937a4da11dbb24fc6d710bd5020eb4e2a6e000a2f3e3a3001e",
+      "signature": "QuaternionComplexity.inverse.{u_1} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "/-- The quaternion inverse `q⁻¹ = q̄ / |q|²`. -/\ndef inverse (x : Vec 4 F) : Vec 4 F := fun k => conjQ x k / normSq x 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L25",
+      "used_by": [
+        "QuaternionComplexity.inverse_11",
+        "QuaternionComplexity.inverse_attains",
+        "QuaternionComplexity.inverse_bounds"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.normSq"
+      ]
+    },
+    "QuaternionComplexity.inverse_11": {
+      "display_name": "QuaternionComplexity.inverse_11",
+      "doc": "The least total cost of the quaternion inverse with divisions is 11. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsOrderedCancelAddMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsOrderedCancelAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.partialOrder",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 255,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse_11",
+      "private": false,
+      "sha256": "07413aea3ac2704855094d75c7dd2ea0c853c50e90a6426c20f1281f9ff48077",
+      "signature": "QuaternionComplexity.inverse_11 :\n  QuaternionComplexity.OptimalDivTotal (QuaternionComplexity.DivisionAt QuaternionComplexity.inverse) 11",
+      "source": "/-- The least total cost of the quaternion inverse with divisions is 11. -/\ntheorem inverse_11 : OptimalDivTotal (DivisionAt (inverse (F := RatFun 4 ℝ))) 11 where\n  lower",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L255",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.OptimalDivTotal",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse"
+      ]
+    },
+    "QuaternionComplexity.inverse_attains": {
+      "display_name": "QuaternionComplexity.inverse_attains",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsOrderedCancelAddMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsOrderedCancelAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.partialOrder",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 83,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse_attains",
+      "private": false,
+      "sha256": "b090fa276b811d31d041f6890f3c8e2430a2f332d013b3593a84a8cb515ef7bb",
+      "signature": "QuaternionComplexity.inverse_attains : QuaternionComplexity.DivisionAt QuaternionComplexity.inverse 4 3 4",
+      "source": "theorem inverse_attains : DivisionAt (inverse (F := RatFun 4 ℝ)) 4 3 4",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L83",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse"
+      ]
+    },
+    "QuaternionComplexity.inverse_bounds": {
+      "display_name": "QuaternionComplexity.inverse_bounds",
+      "doc": "Every program for the inverse has at least eight products and divisions and at least three\ngates. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "IsOrderedCancelAddMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsOrderedCancelAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.partialOrder",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 264,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse_bounds",
+      "private": false,
+      "sha256": "1faac2169298f980ce42282bcb6fea5c5096104e46034dc336331eedc885d353",
+      "signature": "QuaternionComplexity.inverse_bounds {p g D : ℕ}\n  (h : QuaternionComplexity.DivisionAt QuaternionComplexity.inverse p g D) : 8 ≤ p + D ∧ 3 ≤ g",
+      "source": "/-- Every program for the inverse has at least eight products and divisions and at least three\ngates. -/\ntheorem inverse_bounds {p g D : ℕ} (h : DivisionAt (inverse (F := RatFun 4 ℝ)) p g D) :\n    8 ≤ p + D ∧ 3 ≤ g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L264",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse"
+      ]
+    },
+    "QuaternionComplexity.normSq": {
+      "display_name": "QuaternionComplexity.normSq",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 34,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.normSq",
+      "private": false,
+      "sha256": "25f0386bc44b17f40c8ca1a810db664dd773d7d60b8636e2d636dda28e371017",
+      "signature": "QuaternionComplexity.normSq.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 1 F",
+      "source": "def normSq (x : Vec 4 F) : Vec 1 F := dot x x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L34",
+      "used_by": [
+        "QuaternionComplexity.inverse"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.dot"
+      ]
+    },
+    "QuaternionComplexity.pairing": {
+      "display_name": "QuaternionComplexity.pairing",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 8,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.pairing",
+      "private": false,
+      "sha256": "5290a419ca6d94c1776ddd061e80073c9d4ecc4cfe396c2a62cf8cb71593bd47",
+      "signature": "QuaternionComplexity.pairing.{u_1} {n : ℕ} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec n F) : F",
+      "source": "def pairing (x y : Vec n F) : F := ∑ i, x i * y i",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L8",
+      "used_by": [
+        "QuaternionComplexity.dot"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.pureQ": {
+      "display_name": "QuaternionComplexity.pureQ",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 22,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.pureQ",
+      "private": false,
+      "sha256": "ae3bcb86d7f11b91118846d27b45e1adfa87d4c72cef2124e7a53f0f82a5fc60",
+      "signature": "QuaternionComplexity.pureQ.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 3 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def pureQ (x : Vec 3 F) : Vec 4 F := ![0, x 0, x 1, x 2]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L22",
+      "used_by": [
+        "QuaternionComplexity.sandwich"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.cross"
+      ]
+    },
+    "QuaternionComplexity.qPart": {
+      "display_name": "QuaternionComplexity.qPart",
+      "doc": "The quaternion part of seven coordinates. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 26,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.qPart",
+      "private": false,
+      "sha256": "eb948a94d86de0493a53386b15f347650668f28423490f2bfb31b2a1313f030c",
+      "signature": "QuaternionComplexity.qPart.{u_1} {F : Type u_1} (x : QuaternionComplexity.Vec 7 F) : QuaternionComplexity.Vec 4 F",
+      "source": "/-- The quaternion part of seven coordinates. -/\ndef qPart (x : Vec 7 F) : Vec 4 F := ![x 0, x 1, x 2, x 3]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L26",
+      "used_by": [
+        "QuaternionComplexity.sandwich",
+        "QuaternionComplexity.vPart"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.sandwich": {
+      "display_name": "QuaternionComplexity.sandwich",
+      "doc": "The sandwich product `q v q̄` of a quaternion `q` and a pure quaternion `v`, as its three\nimaginary coordinates. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 32,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich",
+      "private": false,
+      "sha256": "7f606030172c0378319badd7d3b114de435b73f114ca6aa6962817d6e6cfec40",
+      "signature": "QuaternionComplexity.sandwich.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 7 F) :\n  QuaternionComplexity.Vec 3 F",
+      "source": "/-- The sandwich product `q v q̄` of a quaternion `q` and a pure quaternion `v`, as its three\nimaginary coordinates. -/\ndef sandwich (x : Vec 7 F) : Vec 3 F :=\n  im (hamilton (hamilton (qPart x) (pureQ (vPart x))) (conjQ (qPart x)))",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L32",
+      "used_by": [
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.sandwich_bounds",
+        "QuaternionComplexity.sandwich_total"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.im",
+        "QuaternionComplexity.pureQ",
+        "QuaternionComplexity.qPart",
+        "QuaternionComplexity.vPart"
+      ]
+    },
+    "QuaternionComplexity.sandwich_attains": {
+      "display_name": "QuaternionComplexity.sandwich_attains",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "OreLocalization.instCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "theorem",
+      "line": 167,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich_attains",
+      "private": false,
+      "sha256": "db268dbc0ac304ae063ea310bf6fb1aef276c380fa660e8387cfc10aa6a793e8",
+      "signature": "QuaternionComplexity.sandwich_attains : QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich 22 14 0",
+      "source": "theorem sandwich_attains : DivisionAt (sandwich (F := RatFun 7 ℝ)) 22 14 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L167",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.sandwich"
+      ]
+    },
+    "QuaternionComplexity.sandwich_bounds": {
+      "display_name": "QuaternionComplexity.sandwich_bounds",
+      "doc": "Bounds for the sandwich product: every program has at least four products and divisions and\nat least five gates, and the program `sand_pure_eaw` uses 22 products, 14 gates and no\ndivisions. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "OreLocalization.instCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "theorem",
+      "line": 301,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich_bounds",
+      "private": false,
+      "sha256": "17b8700ce59b6201e65f2a441a4989357ae18815c812f964ac919a119a2bf63a",
+      "signature": "QuaternionComplexity.sandwich_bounds :\n  (∀ (p g D : ℕ), QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich p g D → 4 ≤ p + D ∧ 5 ≤ g) ∧\n    QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich 22 14 0",
+      "source": "/-- Bounds for the sandwich product: every program has at least four products and divisions and\nat least five gates, and the program `sand_pure_eaw` uses 22 products, 14 gates and no\ndivisions. -/\ntheorem sandwich_bounds :\n    (∀ p g D, DivisionAt (sandwich (F := RatFun 7 ℝ)) p g D → 4 ≤ p + D ∧ 5 ≤ g) ∧\n      DivisionAt (sandwich (F := RatFun 7 ℝ)) 22 14 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L301",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.sandwich"
+      ]
+    },
+    "QuaternionComplexity.sandwich_total": {
+      "display_name": "QuaternionComplexity.sandwich_total",
+      "doc": "The least total cost of the sandwich product with divisions lies between 9 and 36. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "OreLocalization.instCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "theorem",
+      "line": 310,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich_total",
+      "private": false,
+      "sha256": "8f34468809d148a87ecc9afe8101e482246df1bb2ac9b3e30a752b1eedf2a124",
+      "signature": "QuaternionComplexity.sandwich_total :\n  (∀ (p g D : ℕ), QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich p g D → 9 ≤ p + g + D) ∧\n    ∃ p g D, QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich p g D ∧ p + g + D = 36",
+      "source": "/-- The least total cost of the sandwich product with divisions lies between 9 and 36. -/\ntheorem sandwich_total :\n    (∀ p g D, DivisionAt (sandwich (F := RatFun 7 ℝ)) p g D → 9 ≤ p + g + D) ∧\n      ∃ p g D, DivisionAt (sandwich (F := RatFun 7 ℝ)) p g D ∧ p + g + D = 36",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L310",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.sandwich"
+      ]
+    },
+    "QuaternionComplexity.signed": {
+      "display_name": "QuaternionComplexity.signed",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Bool.true",
+          "origin": "lean"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqBool",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 35,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.signed",
+      "private": false,
+      "sha256": "eed7c5642ca1911d1c7d30c0e9d2ceb654451bf34aa25c3e841f01b4986d6320",
+      "signature": "QuaternionComplexity.signed.{u_1} {F : Type u_1} [Field F] (negative : Bool) (x : F) : F",
+      "source": "def signed (negative : Bool) (x : F) : F := if negative then -x else x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L35",
+      "used_by": [
+        "QuaternionComplexity.DivProgram.run"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.vPart": {
+      "display_name": "QuaternionComplexity.vPart",
+      "doc": "The pure quaternion part of seven coordinates. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 29,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.vPart",
+      "private": false,
+      "sha256": "b21d01be9608724025cf046b1e563ef86bbdc2a218887627854e7ea5e57371a7",
+      "signature": "QuaternionComplexity.vPart.{u_1} {F : Type u_1} (x : QuaternionComplexity.Vec 7 F) : QuaternionComplexity.Vec 3 F",
+      "source": "/-- The pure quaternion part of seven coordinates. -/\ndef vPart (x : Vec 7 F) : Vec 3 F := ![x 4, x 5, x 6]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L29",
+      "used_by": [
+        "QuaternionComplexity.sandwich"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.qPart"
+      ]
+    },
+    "QuaternionComplexity.vars": {
+      "display_name": "QuaternionComplexity.vars",
+      "doc": "The variables, as elements of the field of rational functions. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.algebraMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.X",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 75,
+      "module": "QuaternionComplexity.Division.Model",
+      "name": "QuaternionComplexity.vars",
+      "private": false,
+      "sha256": "82dbcd94faab2d34f7dd346d83bc12058d484a718a9f3bb60e2f906e999e8ac9",
+      "signature": "QuaternionComplexity.vars.{u_1} (n : ℕ) (F : Type u_1) [Field F] :\n  QuaternionComplexity.Vec n (QuaternionComplexity.RatFun n F)",
+      "source": "/-- The variables, as elements of the field of rational functions. -/\nnoncomputable def vars : Vec n (RatFun n F) :=\n  fun i => algebraMap (MvPolynomial (Fin n) F) (RatFun n F) (X i)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L75",
+      "used_by": [
+        "QuaternionComplexity.DivisionAt"
+      ],
+      "uses": [
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.inverse_11",
+        "QuaternionComplexity.inverse_attains"
+      ],
+      "source": "inverse-attains",
+      "target": "inverse-11"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.sandwich_bounds",
+        "QuaternionComplexity.sandwich_attains"
+      ],
+      "source": "sandwich-attains",
+      "target": "sandwich-bounds"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.sandwich_total",
+        "QuaternionComplexity.sandwich_attains"
+      ],
+      "source": "sandwich-attains",
+      "target": "sandwich-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.sandwich_total",
+        "QuaternionComplexity.sandwich_bounds"
+      ],
+      "source": "sandwich-bounds",
+      "target": "sandwich-total"
+    }
+  ],
+  "lemmas": {
+    "QuaternionComplexity.DivNet.defined_of_noDiv": {
+      "display_name": "QuaternionComplexity.DivNet.defined_of_noDiv",
+      "doc": "Every program without divisions is defined. ",
+      "kind": "theorem",
+      "line": 160,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.DivNet.defined_of_noDiv",
+      "private": false,
+      "signature": "QuaternionComplexity.DivNet.defined_of_noDiv.{u_1} {n m p g : ℕ} {K : Type u_1} [Field K]\n  (x : QuaternionComplexity.Vec n K) (c : QuaternionComplexity.DivNet n m p g 0) :\n  QuaternionComplexity.DivNet.Defined x c",
+      "source": "/-- Every program without divisions is defined. -/\ntheorem DivNet.defined_of_noDiv {n m p g : ℕ} {K : Type*} [Field K] (x : Vec n K) :\n    ∀ c : DivNet n m p g 0, c.Defined x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L160"
+    },
+    "QuaternionComplexity.inv443_defined": {
+      "display_name": "QuaternionComplexity.inv443_defined",
+      "doc": null,
+      "kind": "theorem",
+      "line": 74,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inv443_defined",
+      "private": false,
+      "signature": "QuaternionComplexity.inv443_defined :\n  QuaternionComplexity.DivNet.Defined (QuaternionComplexity.vars 4 ℝ) QuaternionComplexity.inv443.steps",
+      "source": "theorem inv443_defined : inv443.steps.Defined (vars 4 ℝ)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L74"
+    },
+    "QuaternionComplexity.inv443_run": {
+      "display_name": "QuaternionComplexity.inv443_run",
+      "doc": null,
+      "kind": "theorem",
+      "line": 59,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inv443_run",
+      "private": false,
+      "signature": "QuaternionComplexity.inv443_run.{u_1} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.inv443.run x = QuaternionComplexity.inverse x",
+      "source": "theorem inv443_run (x : Vec 4 F) : inv443.run x = inverse x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L59"
+    },
+    "QuaternionComplexity.inverse_attains": {
+      "display_name": "QuaternionComplexity.inverse_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 83,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.inverse_attains : QuaternionComplexity.DivisionAt QuaternionComplexity.inverse 4 3 4",
+      "source": "theorem inverse_attains : DivisionAt (inverse (F := RatFun 4 ℝ)) 4 3 4",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L83"
+    },
+    "QuaternionComplexity.inverse_gates": {
+      "display_name": "QuaternionComplexity.inverse_gates",
+      "doc": null,
+      "kind": "theorem",
+      "line": 136,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse_gates",
+      "private": false,
+      "signature": "QuaternionComplexity.inverse_gates {p g D : ℕ} (c : QuaternionComplexity.DivProgram 4 4 p g D)\n  (hd : QuaternionComplexity.DivNet.Defined (QuaternionComplexity.vars 4 ℝ) c.steps)\n  (hc : c.run (QuaternionComplexity.vars 4 ℝ) = QuaternionComplexity.inverse (QuaternionComplexity.vars 4 ℝ)) : 3 ≤ g",
+      "source": "theorem inverse_gates {p g D : ℕ} (c : DivProgram 4 4 p g D)\n    (hd : c.steps.Defined (vars 4 ℝ)) (hc : c.run (vars 4 ℝ) = inverse (vars 4 ℝ)) : 3 ≤ g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L136"
+    },
+    "QuaternionComplexity.inverse_products": {
+      "display_name": "QuaternionComplexity.inverse_products",
+      "doc": null,
+      "kind": "theorem",
+      "line": 229,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse_products",
+      "private": false,
+      "signature": "QuaternionComplexity.inverse_products {p g D : ℕ} (c : QuaternionComplexity.DivProgram 4 4 p g D)\n  (hd : QuaternionComplexity.DivNet.Defined (QuaternionComplexity.vars 4 ℝ) c.steps)\n  (hc : c.run (QuaternionComplexity.vars 4 ℝ) = QuaternionComplexity.inverse (QuaternionComplexity.vars 4 ℝ)) :\n  8 ≤ p + D",
+      "source": "theorem inverse_products {p g D : ℕ} (c : DivProgram 4 4 p g D)\n    (hd : c.steps.Defined (vars 4 ℝ)) (hc : c.run (vars 4 ℝ) = inverse (vars 4 ℝ)) :\n    8 ≤ p + D",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L229"
+    },
+    "QuaternionComplexity.sand2214_run": {
+      "display_name": "QuaternionComplexity.sand2214_run",
+      "doc": null,
+      "kind": "theorem",
+      "line": 153,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sand2214_run",
+      "private": false,
+      "signature": "QuaternionComplexity.sand2214_run.{u_1} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec 7 F) :\n  QuaternionComplexity.sand2214.run x = QuaternionComplexity.sandwich x",
+      "source": "theorem sand2214_run (x : Vec 7 F) : sand2214.run x = sandwich x",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L153"
+    },
+    "QuaternionComplexity.sandwich_attains": {
+      "display_name": "QuaternionComplexity.sandwich_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 167,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.sandwich_attains : QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich 22 14 0",
+      "source": "theorem sandwich_attains : DivisionAt (sandwich (F := RatFun 7 ℝ)) 22 14 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L167"
+    },
+    "QuaternionComplexity.sandwich_bounds": {
+      "display_name": "QuaternionComplexity.sandwich_bounds",
+      "doc": "Bounds for the sandwich product: every program has at least four products and divisions and\nat least five gates, and the program `sand_pure_eaw` uses 22 products, 14 gates and no\ndivisions. ",
+      "kind": "theorem",
+      "line": 301,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich_bounds",
+      "private": false,
+      "signature": "QuaternionComplexity.sandwich_bounds :\n  (∀ (p g D : ℕ), QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich p g D → 4 ≤ p + D ∧ 5 ≤ g) ∧\n    QuaternionComplexity.DivisionAt QuaternionComplexity.sandwich 22 14 0",
+      "source": "/-- Bounds for the sandwich product: every program has at least four products and divisions and\nat least five gates, and the program `sand_pure_eaw` uses 22 products, 14 gates and no\ndivisions. -/\ntheorem sandwich_bounds :\n    (∀ p g D, DivisionAt (sandwich (F := RatFun 7 ℝ)) p g D → 4 ≤ p + D ∧ 5 ≤ g) ∧\n      DivisionAt (sandwich (F := RatFun 7 ℝ)) 22 14 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L301"
+    },
+    "QuaternionComplexity.sandwich_gates": {
+      "display_name": "QuaternionComplexity.sandwich_gates",
+      "doc": null,
+      "kind": "theorem",
+      "line": 213,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich_gates",
+      "private": false,
+      "signature": "QuaternionComplexity.sandwich_gates {p g D : ℕ} (c : QuaternionComplexity.DivProgram 7 3 p g D)\n  (hd : QuaternionComplexity.DivNet.Defined (QuaternionComplexity.vars 7 ℝ) c.steps)\n  (hc : c.run (QuaternionComplexity.vars 7 ℝ) = QuaternionComplexity.sandwich (QuaternionComplexity.vars 7 ℝ)) : 5 ≤ g",
+      "source": "theorem sandwich_gates {p g D : ℕ} (c : DivProgram 7 3 p g D)\n    (hd : c.steps.Defined (vars 7 ℝ)) (hc : c.run (vars 7 ℝ) = sandwich (vars 7 ℝ)) :\n    5 ≤ g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L213"
+    },
+    "QuaternionComplexity.sandwich_products": {
+      "display_name": "QuaternionComplexity.sandwich_products",
+      "doc": null,
+      "kind": "theorem",
+      "line": 238,
+      "module": "QuaternionComplexity.Division.Sandwich",
+      "name": "QuaternionComplexity.sandwich_products",
+      "private": false,
+      "signature": "QuaternionComplexity.sandwich_products {p g D : ℕ} (c : QuaternionComplexity.DivProgram 7 3 p g D)\n  (hd : QuaternionComplexity.DivNet.Defined (QuaternionComplexity.vars 7 ℝ) c.steps)\n  (hc : c.run (QuaternionComplexity.vars 7 ℝ) = QuaternionComplexity.sandwich (QuaternionComplexity.vars 7 ℝ)) :\n  4 ≤ p + D",
+      "source": "theorem sandwich_products {p g D : ℕ} (c : DivProgram 7 3 p g D)\n    (hd : c.steps.Defined (vars 7 ℝ)) (hc : c.run (vars 7 ℝ) = sandwich (vars 7 ℝ)) :\n    4 ≤ p + D",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L238"
+    }
+  },
+  "nodes": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "inverse-attains",
+      "lemmas": [
+        "QuaternionComplexity.inv443_defined",
+        "QuaternionComplexity.inv443_run"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.inverse_attains",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.inverse_attains",
+      "statement_declaration": "QuaternionComplexity.inverse_attains",
+      "statement_module": "QuaternionComplexity.Division.Inverse",
+      "statement_sha256": "b090fa276b811d31d041f6890f3c8e2430a2f332d013b3593a84a8cb515ef7bb",
+      "statement_type": "QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.inverse.{0} 4 3 4",
+      "status": "proved",
+      "title": "Four products, three additions, and four divisions invert a quaternion",
+      "witness": "QuaternionComplexity.inverse_attains",
+      "witness_module": "QuaternionComplexity.Division.Inverse",
+      "witness_type": "QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.inverse.{0} 4 3 4"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [
+        "QuaternionComplexity.DivisionAt"
+      ],
+      "id": "inverse-bounds",
+      "lemmas": [
+        "QuaternionComplexity.inverse_gates",
+        "QuaternionComplexity.inverse_products"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.inverse_bounds",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.inverse_bounds",
+      "statement_declaration": "QuaternionComplexity.inverse_bounds",
+      "statement_module": "QuaternionComplexity.Division.Inverse",
+      "statement_sha256": "1faac2169298f980ce42282bcb6fea5c5096104e46034dc336331eedc885d353",
+      "statement_type": "∀ {p g D : ℕ},\n  QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.inverse.{0} p g D →\n    LE.le.{0} 8 (HAdd.hAdd.{0, 0, 0} p D) ∧ LE.le.{0} 3 g",
+      "status": "proved",
+      "title": "Every inverse circuit has at least 8 products and divisions and 3 additions",
+      "witness": "QuaternionComplexity.inverse_bounds",
+      "witness_module": "QuaternionComplexity.Division.Inverse",
+      "witness_type": "∀ {p g D : ℕ},\n  QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.inverse.{0} p g D →\n    LE.le.{0} 8 (HAdd.hAdd.{0, 0, 0} p D) ∧ LE.le.{0} 3 g"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000062"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "inverse-11",
+      "lemmas": [
+        "QuaternionComplexity.inverse_attains",
+        "QuaternionComplexity.inverse_gates",
+        "QuaternionComplexity.inverse_products"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.OptimalDivTotal",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.inverse_11",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.inverse_11",
+      "statement_declaration": "QuaternionComplexity.inverse_11",
+      "statement_module": "QuaternionComplexity.Division.Inverse",
+      "statement_sha256": "07413aea3ac2704855094d75c7dd2ea0c853c50e90a6426c20f1281f9ff48077",
+      "statement_type": "QuaternionComplexity.OptimalDivTotal (QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.inverse.{0}) 11",
+      "status": "proved",
+      "title": "The inverse takes exactly 11 operations",
+      "witness": "QuaternionComplexity.inverse_11",
+      "witness_module": "QuaternionComplexity.Division.Inverse",
+      "witness_type": "QuaternionComplexity.OptimalDivTotal (QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.inverse.{0}) 11"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "sandwich-attains",
+      "lemmas": [
+        "QuaternionComplexity.DivNet.defined_of_noDiv",
+        "QuaternionComplexity.sand2214_run"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.cross",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.im",
+        "QuaternionComplexity.pureQ",
+        "QuaternionComplexity.qPart",
+        "QuaternionComplexity.sandwich",
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.vPart",
+        "QuaternionComplexity.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.sandwich_attains",
+      "statement_declaration": "QuaternionComplexity.sandwich_attains",
+      "statement_module": "QuaternionComplexity.Division.Sandwich",
+      "statement_sha256": "db268dbc0ac304ae063ea310bf6fb1aef276c380fa660e8387cfc10aa6a793e8",
+      "statement_type": "QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} 22 14 0",
+      "status": "proved",
+      "title": "22 products and 14 additions compute the sandwich product",
+      "witness": "QuaternionComplexity.sandwich_attains",
+      "witness_module": "QuaternionComplexity.Division.Sandwich",
+      "witness_type": "QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} 22 14 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "sandwich-bounds",
+      "lemmas": [
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.sandwich_gates",
+        "QuaternionComplexity.sandwich_products"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.cross",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.im",
+        "QuaternionComplexity.pureQ",
+        "QuaternionComplexity.qPart",
+        "QuaternionComplexity.sandwich",
+        "QuaternionComplexity.sandwich_bounds",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.vPart",
+        "QuaternionComplexity.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.sandwich_bounds",
+      "statement_declaration": "QuaternionComplexity.sandwich_bounds",
+      "statement_module": "QuaternionComplexity.Division.Sandwich",
+      "statement_sha256": "17b8700ce59b6201e65f2a441a4989357ae18815c812f964ac919a119a2bf63a",
+      "statement_type": "(∀ (p g D : ℕ),\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D →\n      LE.le.{0} 4 (HAdd.hAdd.{0, 0, 0} p D) ∧ LE.le.{0} 5 g) ∧\n  QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} 22 14 0",
+      "status": "proved",
+      "title": "Every sandwich circuit has at least 4 products and divisions and 5 additions",
+      "witness": "QuaternionComplexity.sandwich_bounds",
+      "witness_module": "QuaternionComplexity.Division.Sandwich",
+      "witness_type": "(∀ (p g D : ℕ),\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D →\n      LE.le.{0} 4 (HAdd.hAdd.{0, 0, 0} p D) ∧ LE.le.{0} 5 g) ∧\n  QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} 22 14 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000063",
+        "R000064"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "sandwich-total",
+      "lemmas": [
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.sandwich_bounds"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.cross",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.im",
+        "QuaternionComplexity.pureQ",
+        "QuaternionComplexity.qPart",
+        "QuaternionComplexity.sandwich",
+        "QuaternionComplexity.sandwich_total",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.vPart",
+        "QuaternionComplexity.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.sandwich_total",
+      "statement_declaration": "QuaternionComplexity.sandwich_total",
+      "statement_module": "QuaternionComplexity.Division.Sandwich",
+      "statement_sha256": "8f34468809d148a87ecc9afe8101e482246df1bb2ac9b3e30a752b1eedf2a124",
+      "statement_type": "(∀ (p g D : ℕ),\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D →\n      LE.le.{0} 9 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p g) D)) ∧\n  ∃ p g D,\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D ∧\n      Eq.{1} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p g) D) 36",
+      "status": "proved",
+      "title": "The sandwich product takes between 9 and 36 operations",
+      "witness": "QuaternionComplexity.sandwich_total",
+      "witness_module": "QuaternionComplexity.Division.Sandwich",
+      "witness_type": "(∀ (p g D : ℕ),\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D →\n      LE.le.{0} 9 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p g) D)) ∧\n  ∃ p g D,\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D ∧\n      Eq.{1} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p g) D) 36"
+    }
+  ],
+  "reference_evidence": {
+    "QuaternionComplexity.inverse_11": {
+      "type_references": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.OptimalDivTotal",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse"
+      ],
+      "value_references": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivProgram.steps",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.DivisionAt._proof_1",
+        "QuaternionComplexity.OptimalDivTotal.mk",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.inverse_11._proof_1",
+        "QuaternionComplexity.inverse_attains",
+        "QuaternionComplexity.inverse_gates",
+        "QuaternionComplexity.inverse_products",
+        "QuaternionComplexity.vars"
+      ]
+    },
+    "QuaternionComplexity.sandwich_bounds": {
+      "type_references": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.sandwich"
+      ],
+      "value_references": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivProgram.steps",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.DivisionAt._proof_1",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.sandwich",
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.sandwich_bounds.match_1",
+        "QuaternionComplexity.sandwich_gates",
+        "QuaternionComplexity.sandwich_products",
+        "QuaternionComplexity.vars"
+      ]
+    },
+    "QuaternionComplexity.sandwich_total": {
+      "type_references": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.sandwich"
+      ],
+      "value_references": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.sandwich",
+        "QuaternionComplexity.sandwich_attains",
+        "QuaternionComplexity.sandwich_bounds",
+        "QuaternionComplexity.sandwich_total._proof_1"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "title": "The quaternion inverse and the sandwich product in circuits with divisions"
+}

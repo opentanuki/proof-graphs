@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "title": "Tensor ranks and operation counts of dot products, the cross product, the commutator, and the product of pure quaternions",
+  "lean": {
+    "project": "../../checkouts/quaternion-complexity",
+    "modules": [
+      "QuaternionComplexity.TensorRank",
+      "QuaternionComplexity.TensorRank.Quaternion",
+      "QuaternionComplexity.TensorRank.Coordinates",
+      "QuaternionComplexity.Dot",
+      "QuaternionComplexity.Totals",
+      "QuaternionComplexity.Cross.Front",
+      "QuaternionComplexity.Imag.Front"
+    ],
+    "repository": {
+      "url": "https://github.com/algebraity/quaternion-complexity",
+      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+    }
+  },
+  "nodes": [
+    {
+      "id": "dot4-rank",
+      "title": "The quaternion dot product has tensor rank 4 over every field",
+      "statement": "QuaternionComplexity.quaternionDot_tensorRank",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Quaternion.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000035"
+      ]
+    },
+    {
+      "id": "dot3-rank",
+      "title": "The dot product of pure quaternions has tensor rank 3 over every field",
+      "statement": "QuaternionComplexity.pureDot_tensorRank",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Quaternion.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000034"
+      ]
+    },
+    {
+      "id": "cross-rank",
+      "title": "The cross product has tensor rank 5 over every field",
+      "statement": "QuaternionComplexity.pureCross_tensorRank",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Quaternion.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000033"
+      ]
+    },
+    {
+      "id": "commutator-rank",
+      "title": "The commutator has tensor rank 5 over every field in which 2 is nonzero",
+      "statement": "QuaternionComplexity.commutator_tensorRank",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Coordinates.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Coordinates.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000036"
+      ]
+    },
+    {
+      "id": "commutator-rank-char-two",
+      "title": "The commutator vanishes over fields of characteristic 2",
+      "statement": "QuaternionComplexity.commutator_tensorRank_charTwo",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Coordinates.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Coordinates.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000037"
+      ]
+    },
+    {
+      "id": "imag-rank-ordered",
+      "title": "The product of pure quaternions has tensor rank 6 over every ordered field",
+      "statement": "QuaternionComplexity.pureProduct_tensorRank",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Quaternion.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000038"
+      ]
+    },
+    {
+      "id": "imag-rank-five",
+      "title": "The product of pure quaternions has tensor rank 5 when 2 is nonzero and -1 is a sum of two squares",
+      "statement": "QuaternionComplexity.pureProduct_tensorRank_of_sum_sq",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Quaternion.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000039"
+      ]
+    },
+    {
+      "id": "imag-rank-char-two",
+      "title": "The product of pure quaternions has tensor rank 6 over fields of characteristic 2",
+      "statement": "QuaternionComplexity.pureProduct_tensorRank_charTwo",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Quaternion.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000040"
+      ]
+    },
+    {
+      "id": "imag-rank-six",
+      "title": "The product of pure quaternions has tensor rank 6 exactly when 2 is zero or -1 is not a sum of two squares",
+      "statement": "QuaternionComplexity.pureProduct_tensorRank_six_iff",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank/Quaternion.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000041"
+      ]
+    },
+    {
+      "id": "ranks-field",
+      "title": "The five tensor ranks over an arbitrary field",
+      "statement": "QuaternionComplexity.tensorRanks_field",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004"
+      ]
+    },
+    {
+      "id": "dot4-front",
+      "title": "The quaternion dot product needs four products and three additions",
+      "statement": "QuaternionComplexity.dot4_front",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Dot.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Dot.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000015"
+      ]
+    },
+    {
+      "id": "dot4-total",
+      "title": "The quaternion dot product costs 7",
+      "statement": "QuaternionComplexity.dot4_7",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000016"
+      ]
+    },
+    {
+      "id": "dot3-front",
+      "title": "The dot product of pure quaternions needs three products and two additions",
+      "statement": "QuaternionComplexity.dot3_front",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Dot.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Dot.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000017"
+      ]
+    },
+    {
+      "id": "dot3-total",
+      "title": "The dot product of pure quaternions costs 5",
+      "statement": "QuaternionComplexity.dot3_5",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000018"
+      ]
+    },
+    {
+      "id": "cross-front",
+      "title": "The Pareto front of the cross product",
+      "statement": "QuaternionComplexity.cross_front",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Cross/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Cross/Front.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000019"
+      ]
+    },
+    {
+      "id": "cross-total",
+      "title": "The cross product costs 9",
+      "statement": "QuaternionComplexity.cross_9",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000020"
+      ]
+    },
+    {
+      "id": "commutator-front",
+      "title": "The Pareto front of the commutator",
+      "statement": "QuaternionComplexity.commutator_front",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Cross/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Cross/Front.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000021"
+      ]
+    },
+    {
+      "id": "commutator-total",
+      "title": "The commutator costs 9",
+      "statement": "QuaternionComplexity.commutator_9",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Totals.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000022"
+      ]
+    },
+    {
+      "id": "pure-product-front",
+      "title": "The Pareto front of the product of pure quaternions",
+      "statement": "QuaternionComplexity.imagProduct_front",
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Imag/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Imag/Front.lean"
+        }
+      ],
+      "catalogue": [
+        "P000004",
+        "R000023",
+        "R000024"
+      ]
+    }
+  ]
+}

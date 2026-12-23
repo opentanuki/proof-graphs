@@ -1,0 +1,4488 @@
+{
+  "build": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
+    "lake_manifest_sha256": "3d7a641fcb628a75e5c8ac83452d97eda72a277016b994f84cdae826ce6eb36c",
+    "lakefiles": {
+      "lakefile.toml": "3bdda439f23e57342b8d2c270894f063e69d84e945cad92a0cb1cd3794b2088c"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "manifest_sha256": "f5c636f3bbb2572306ff6c982b6bfd83b1fc0e4d71c11adabd3b718c030b5288",
+    "modules": [
+      "QuaternionComplexity.TensorRank",
+      "QuaternionComplexity.Hamilton.Front",
+      "QuaternionComplexity.High.Optimal",
+      "QuaternionComplexity.Hamilton.Counts",
+      "QuaternionComplexity.Coordinates",
+      "QuaternionComplexity.Split.Front",
+      "QuaternionComplexity.Split.Division",
+      "QuaternionComplexity.Split.Strassen",
+      "QuaternionComplexity.Split.Matrix"
+    ],
+    "packages": [
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4.git"
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    ],
+    "prebuilt": true,
+    "repository": {
+      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6",
+      "url": "https://github.com/algebraity/quaternion-complexity"
+    },
+    "sources": {
+      "QuaternionComplexity.Cone": "eb7dec259dd243e432fa077d7076768dde9cf547b4fb4f9ddcb320efd7c3a431",
+      "QuaternionComplexity.Coordinates": "f1862a044ef3f6930fa562d37d20f87becc886085f3bbe9253b21407e6ca221d",
+      "QuaternionComplexity.Count": "1c5e9447b87c354af2136126201880f4127d61d19ed02d0a0eb570ec098e061b",
+      "QuaternionComplexity.Cross.Front": "d3fc2dcbf8d0e3d08ebff531983fa1128d1eea3f5c748184481052888ac65f95",
+      "QuaternionComplexity.Cross.Plane": "eef6b658826c47cc1b1d750309627a6a2573387b614446d2066bb72fcef33d40",
+      "QuaternionComplexity.Decomposition": "eebc8b1a5275d6b29df3de7695996506eada97b1dec06bfe1a954ff42646da9c",
+      "QuaternionComplexity.Dot": "92463fb220df6e6f217dc75372f86cc273c5f73eba3419d8369032e2c036172e",
+      "QuaternionComplexity.Eight.Bands": "586ab6287f665b1cc7c3e599e3b12557579760db9275086696bbcfbd5a5b8641",
+      "QuaternionComplexity.Eight.Before": "a9fbbc0c1ca1ecef6dd66950fd165c1b4e466e4c3f63fdeee1f32a293024fe1f",
+      "QuaternionComplexity.Eight.Cases": "80e953954271e81e15f7db1491e402fb310580e95c908aa737917910fb49818c",
+      "QuaternionComplexity.Eight.Coordinates": "8501cb46a1eaa03851fad9f99e9b600aa4386cb319f61b5f953f01e8f341cf86",
+      "QuaternionComplexity.Eight.Edge": "f300aca3c4df1f511e87fc1094939867cbafca80b5fbedd9e54310b58745786b",
+      "QuaternionComplexity.Eight.Growth": "d465e002e2ad3a9a0f8ddfca2efba3829aca6bc2c212340708de04de9d580665",
+      "QuaternionComplexity.Eight.Helpers": "cbf30aff97cf1c2444f8af6b01bd29920552dd22b34f27b649c571f750f3f471",
+      "QuaternionComplexity.Eight.Mirror": "68af100475c8191b27b06ac4fd40e9fb5dc92a9a3a848383afbee8c74abcb5ad",
+      "QuaternionComplexity.Eight.Modulo": "f8b2e1dfc10951e32a27a645db8dcff1dd1b1ed8c91203d8784fc2d69dc22156",
+      "QuaternionComplexity.Eight.Normal": "853f101f8c6e6cf04ea9604a29ace3c43c67a0f610071684626659a6e05b6422",
+      "QuaternionComplexity.Eight.Orthogonal": "7ef9a84ce0cbdb61dafcdb4a0b16d857aa0a49eb590c6552d7b6535aa96f36f1",
+      "QuaternionComplexity.Eight.Pairs": "644bc2ffc2744c2c4016b0e3fdbeffa47d2d2290f09fe5253c82676d38d66e4c",
+      "QuaternionComplexity.Eight.Partners": "f13c4bb7a27cbe2fa238c50a4a2ffa55edb18dc7362237bb1fa3dd76626ee53a",
+      "QuaternionComplexity.Eight.Pieces": "e6428674d65b68ea8e9302e21609e8a52bcedd663cf40601122c20320f6e06b9",
+      "QuaternionComplexity.Eight.Reflection": "95de3c89a701a0b634d765f5dde7e26b21f088bdc294c2bfbdece80269be56ce",
+      "QuaternionComplexity.Eight.Sharp": "ad6dc8406e43d7c8ad16ef5e2b4ef8711aebd06b01a60d3a03d0357d97fce993",
+      "QuaternionComplexity.Eight.Twist": "be6032cb5373e6571fe8b9a2e620a12fb5ff85f07335cab772bdb3556143edbb",
+      "QuaternionComplexity.Eleven.Chain": "03e2861488475609539dc7f21aa58f3d5b8fa18862db91d7a50d0696b462f1d9",
+      "QuaternionComplexity.Eleven.Connect": "4fca1d98b5edbfdc136bc3202dc8c175a83dc049cb27a7ab7a1b2702e39a8774",
+      "QuaternionComplexity.Eleven.Crowding": "4db6b6ae766ff9949a6a11bf06a6873ee3e11aec39e61600d6cb52a0aab032e5",
+      "QuaternionComplexity.Eleven.Cuts": "4bb09249dafd025ff94c7634a3c457b7e0161b13c5c0bc53ca7425fcfe79e47b",
+      "QuaternionComplexity.Eleven.Disconnected": "d6c97dac9d5e90536d47134fa0e7c0d74bb2ae2f3763c43b3ac3e0345765389b",
+      "QuaternionComplexity.Eleven.Frequency": "53a8a4845427c60022861526e7fb2447499a46c3db4424974d59b8d0f95a2d8f",
+      "QuaternionComplexity.Eleven.Global": "93aa4aa50a292ac8b3b3b3bc64b31262cc37d4e448af8c618d8c4317a7e9a7c3",
+      "QuaternionComplexity.Eleven.Labels": "56a6b9f8ded59aa8fa6b0a4c91dff7212cc56102d8f442f776108c5c4e7e77f4",
+      "QuaternionComplexity.Eleven.Pivots": "742218d1e08b17be4812f1bfe126f170f22804fa992ebfa9e758504b51372517",
+      "QuaternionComplexity.Eleven.ProfileA": "593f769ad100845c903a07976b1b40527db713b9448c82e30aac4764e3f9d9f5",
+      "QuaternionComplexity.Eleven.Profiles": "71f3dbf12c27b584964b22104e084941a367e7660d7adca17b1856e458b3863b",
+      "QuaternionComplexity.Eleven.Row": "0e6711a5bb235c70aad1f3d3dd4a050396951ec42402e2192688b66ceb961b0a",
+      "QuaternionComplexity.Eleven.Shape": "a8f58249253034789f4f18cfc52d5ac9069038ee40020364b993f916d63b79e3",
+      "QuaternionComplexity.Eleven.Sides": "35336fdd15e14660ee9832acd6ab48b2902d8a488091931c13f09083e213270d",
+      "QuaternionComplexity.Eleven.Singular": "39797166c53358f8717c0174e3fce5a0ebd7f8dd04d3e99508ed238e31aea5e5",
+      "QuaternionComplexity.Front": "4cd7949f33372f438cd23b91bf46f2dd74e35231f251479522fc9c640e4da1bb",
+      "QuaternionComplexity.Hamilton.Algebra": "82b64c97973547dfcf9c59b56be5f03ed10a8ac11ed95f2ea6007645512915f2",
+      "QuaternionComplexity.Hamilton.Capacity": "8ce5bb36a94f38a546fe8038d5dd3cb5f62d2b9f6fe65b9808685756414a27d1",
+      "QuaternionComplexity.Hamilton.Counts": "60451ade134771e9bd1e5d33dc89ed05c4989114eaa60d455c9e65f2cd4c77db",
+      "QuaternionComplexity.Hamilton.Doubles": "5a043e5a4ccba55078d609879fe7d376e473e27dbe9785b8883464b1876a2b53",
+      "QuaternionComplexity.Hamilton.Front": "1eb4af26ceddfddd948cd96261933b156f4a9d9d2dd1602648196d4f8e6aeb83",
+      "QuaternionComplexity.Hamilton.Gates": "450618c1c4164ddfef2f43481f2624a1f1e71d6d7d1a01e0087fbf5010f53e69",
+      "QuaternionComplexity.Hamilton.Helpers": "aab32bd3dad8e8c6880595f78f85d1d4c645fc8146914798f85ea10aa6bcda88",
+      "QuaternionComplexity.Hamilton.Incidence": "0f9c33a8a03351b4fb1824a917a883c0491269fda706fe8a12dccc33737dc291",
+      "QuaternionComplexity.Hamilton.Low": "a901d0afbf4148f4a41644c2c6b7ef806a6633b533265a16e55dff0bdf52b00a",
+      "QuaternionComplexity.Hamilton.Ordered": "7afe35f6a8087b4c11318302468befbf4917529e45be3af83b2fc1a8d9af5503",
+      "QuaternionComplexity.Hamilton.Pencil": "2d80064081bd482e5d5ff8f0c5e7891ef0e88d2fa0b0b610a39ab3badc49326f",
+      "QuaternionComplexity.Hamilton.Planes": "8cf0f9e4f809fdd4c22901659532510153f3708f9069546da00ba8ce99975d95",
+      "QuaternionComplexity.Hamilton.Rectangle": "9462c6883e3975cefe0486c0bb10b4408b0201f975a011431e1618ccccfef523",
+      "QuaternionComplexity.Hamilton.Slice": "ff3de3c917ff4c75183b0e47b3304f2037b056ab2947442d8e044791113ed840",
+      "QuaternionComplexity.Hamilton.Symmetry": "954176a3e1fccce9ddd654d489a98508648797109173de31e4539fc705c5453c",
+      "QuaternionComplexity.Hamilton.Ten": "7a5131111aba67c22afab96958a9497c54bc197bff98fe3a763d79a7403cbfef",
+      "QuaternionComplexity.Hamilton.ThreeTerms": "a08b15d77f74fa257378a9880df785bd6173a8eac7541e80af5887482c4f58c2",
+      "QuaternionComplexity.Hamilton.Tight": "aa07e704c58a76a912773b7440591273321428f3dde3ddafde220b4d24985abc",
+      "QuaternionComplexity.Hamilton.Transfer": "e1b02cb2e5d80f1c33c1f2f6c7cbac0f0691d2bfca0895e7ed0a38658a114226",
+      "QuaternionComplexity.High.Align": "0bf7d7a92a81692f60658b8742a741143f81febea364b3d7ec12bf7378a89c16",
+      "QuaternionComplexity.High.Budget": "6b4ec9d26e2e0a7e747e0b29c1cae6831f25043347050ef3874fb1342745435d",
+      "QuaternionComplexity.High.Coords": "cd72da9301d399d3581e05a777510c0ed12afab4dd58115ba654ccd4f6f87950",
+      "QuaternionComplexity.High.Counts": "c386ac3250ee019f24105d641f3725792707265455af725dbcc1a5c0364dc318",
+      "QuaternionComplexity.High.Fixed": "54b33787527dc593535e6c1cc2e8f6e7a7ed35a230d82b947f09f0a5b8119b6c",
+      "QuaternionComplexity.High.Mixed": "09b60fc1546b882063a3429ff2b4d330a20c4dece070608f93b6183c35107763",
+      "QuaternionComplexity.High.Optimal": "be7708b5f8125f013ba801b93549399e5969b449b3c9c0ebba9ca60685830619",
+      "QuaternionComplexity.High.Output": "453763b20b59ef0702e9f05d6576ea60b9db7f1130b4ae68d921e5cd24db4bcb",
+      "QuaternionComplexity.High.Partitions": "ae5f7e462c1c8c90a9b7fc81214f5cfb434f9a456541c4addae22e857eda22ab",
+      "QuaternionComplexity.High.Patterns": "181a544d2f3e10a559fa079fe23997a1a7d476e18fa433b82e25b4b94f6e5e11",
+      "QuaternionComplexity.High.Rectangles": "807bc0ce1ef1285ca7c0eae5c56e1be95d1c36f06b391e2001dc6637c90eb0ff",
+      "QuaternionComplexity.High.Rewire": "a4fcb91ffde34e228276b4ffda31c5475a573738c271c2bd8cc92d8dcee241f2",
+      "QuaternionComplexity.High.Slots": "9eb64bb9b7788468533fef17fbed61b321993bc2c9fa674736efdab96c32074c",
+      "QuaternionComplexity.High.Tail": "29d4f2d701973d344742d16ff8b32a7322ea66188b1944c31d760c548a8065d7",
+      "QuaternionComplexity.Imag.Assemble": "7aab0aba64c5a3c6165a07b13cb0260aa914e1b6cba6ea7643a748be26f9ee72",
+      "QuaternionComplexity.Imag.Budget": "e3a4addb0513e2918a15506bdd5960703b1af81f329023c782a20b87305b033e",
+      "QuaternionComplexity.Imag.Catalog": "b21b4c72f20b541cf8df6d2a7c8b53187e757334a8e93a0e526ed96faafbe19f",
+      "QuaternionComplexity.Imag.Charts": "637cce70d0fba2574a442889b1cdb3f6af4fd9a5246f2535bb6775b83f0f5b5d",
+      "QuaternionComplexity.Imag.Code": "0bba8ccbc542d00fb900f01fbe501e3059531b03446cadcdb63711c0aba84caa",
+      "QuaternionComplexity.Imag.Dual": "d1c7e349bb06622e822290a0f19a2850dbfd7f35c00e496800e307c2e4355049",
+      "QuaternionComplexity.Imag.Extraction": "4393c040c2ee755802bdc318366d27547acb4966213886e8ea2ca673fbf2ba80",
+      "QuaternionComplexity.Imag.Input": "4860a560e4a92d52529ccf16d8076cdc2640b6babf4382539591034005ace3ff",
+      "QuaternionComplexity.Imag.Joins4": "cdead2f362e3012ee2a92a306385d61abe9edbf53458214c9390658cb465a4f6",
+      "QuaternionComplexity.Imag.Output": "e624718720dab0e468d88289c0bab1b6534bbe8d15de6980121707f2c853653a",
+      "QuaternionComplexity.Imag.Paths40": "74ba39d62156533d9986265b9447dd5ead2a21b480e3cc04b3d974d64ba26fe6",
+      "QuaternionComplexity.Imag.Paths41": "99fe140ba7cbb2db9d852bacfffd6f033cc42c1426252b37aa253e093f536f68",
+      "QuaternionComplexity.Imag.Paths42": "91513fbd899dcee00f77299d6ec98c945c1b566e1379719e21b9fa654966c7ea",
+      "QuaternionComplexity.Imag.Paths43": "35f6b3e5e9df21b86fab8743f2019e77971f31e31a507a5385c3161f5520cd64",
+      "QuaternionComplexity.Imag.Paths44": "ca39c48f2dcebab7f2e7a9845b751814dbff1abce11e9ee31f7df7dc78fb9ee7",
+      "QuaternionComplexity.Imag.Probe": "62d4a64bec11e929538a18f65a37c475ac509eb2e76f6b10df13ac6b01af080e",
+      "QuaternionComplexity.Imag.Rank": "e9fcfde00bd8b3d75f16e934564c53925714c6f530876ae3eff04dd98dd7a05f",
+      "QuaternionComplexity.Imag.Reduction": "616f0863176f07fb9022ab033869cf2d2b67c44b0edd3cc22086e19009e3c8e1",
+      "QuaternionComplexity.Imag.Trit": "c3de246e808313a5a0910596d9f55f2b4685aa3d6f076e310f1d3c01d83adfc2",
+      "QuaternionComplexity.Imag.Units": "e84547a097b574934045d32541dd297d3d0f800a4182fce301c4bac16e0fdeb5",
+      "QuaternionComplexity.Ledger": "53f59f50b5034e12cbcae924c7001a315438e87e9b140be343740be2c4a9d568",
+      "QuaternionComplexity.Linear": "ff5dfa4819fcc447bc035ad095bbe848c348e5607c6769ac0e326005006f5bb5",
+      "QuaternionComplexity.Maps": "b81fe1894756e1f2cb97c51982cd30d846cfedafc759580762229c25453aa4ef",
+      "QuaternionComplexity.Model": "86ed257f2ce403e13deea1f78c69f2a2674aa979e5667c929836c880712fa24b",
+      "QuaternionComplexity.Norm": "602562dc25e734df3906968c3e6cb4ca2ae712dd84ce6631a9389f77e7d28c29",
+      "QuaternionComplexity.Pareto": "9b8e878277a647f904e072edfd5ad72542a88fa6fdf14f8819f22f2497631ee7",
+      "QuaternionComplexity.Polynomial": "50038e7b0fd2636f5c1fe92ea83976577f30809f108bf6b2844692d8cc641730",
+      "QuaternionComplexity.Projection": "ee3940038b821fd43319d4a918d95fbd42d0c6a3a890679587dbfe6e3ecac8ee",
+      "QuaternionComplexity.Rank": "564fd75333d9fbde440db8e6f86c0d7f564594e350854a1daf0079ee4af035ec",
+      "QuaternionComplexity.Residue.Bits": "461deadfa1c8c2cfceb55588e3e3919a3720b084adfc4e1a522a3dbfc95e8e44",
+      "QuaternionComplexity.Residue.Costs": "d86c808c35c89dcb82a1bd9a022fc58a2011cdc50ec806debad371defd4f7b6f",
+      "QuaternionComplexity.Residue.Cover": "f809f9841b1b0ea532c5866a47505226ab3b8702f079c8162b0c51fcf6e6c0af",
+      "QuaternionComplexity.Residue.Force": "8e4569d11de030d61bbb2bd91d8651f8eef8b0b3d194e19d209557e5b4b54bef",
+      "QuaternionComplexity.Residue.Join": "8991593b3fad5b39be79f8481521875c0db19b42a3a8f748337da8b2a0369db8",
+      "QuaternionComplexity.Residue.Links": "a5eadec97803fe2c747653f0ba808956df776b7b427fc4cc7de47dcd96e59882",
+      "QuaternionComplexity.Residue.Masks": "a8e670c55be3e7af75e173ea1a669f926f94a9dd1176f5e3e40ecee564d6233e",
+      "QuaternionComplexity.Residue.Moves": "d52f013e682233c6630f5e5d64c0f0b9e5ce93777294d14e3a2dfc38612c63f0",
+      "QuaternionComplexity.Residue.Orient": "cba2e61797ffea142a386bbbad8d2b31c901ac6928139d93904411796a74297f",
+      "QuaternionComplexity.Residue.Pairs": "937b448c7bfab9285da192a455bed5e7f6fb551e6170bdfa419d331000116006",
+      "QuaternionComplexity.Residue.Profiles": "25cb3460c249ec323580e75b61b6a0a4824ea1063aa3a49305795d8d6744389c",
+      "QuaternionComplexity.Residue.Reduce": "365915049a03d5478ed22d3afcce714445d0d78783cab08e4793ac94c5b0e6c5",
+      "QuaternionComplexity.Residue.Search": "0a9ee00048287d883f787ba2bfdd156d62b01420b21e52286a978fe96b7b2503",
+      "QuaternionComplexity.Residue.Sharp": "46230e91094f826685955e0138291b18b97534f24da5b8be215c579c13d4f5da",
+      "QuaternionComplexity.Residue.Sound": "7433b6822bb97876d7e823b06a42956e998edeabdf956dc6cc0ce332095818de",
+      "QuaternionComplexity.Residue.Sources": "89431ff86a2b83f40ab7de153946a6d7b05e09c4ae66c017e7b517fef732fc11",
+      "QuaternionComplexity.Residue.Spot": "0d51ad95b9dadfbb400afbe1289193b59336be677c1b7d903327604cfbe226e2",
+      "QuaternionComplexity.Residue.Stars": "3c2472c4a98aa48ed35bd233045bfe7988fe551aaa3c5f046fc0505174119c90",
+      "QuaternionComplexity.Residue.Symmetry": "913564aab801afcb0aed366a990a6c5fa21ff99b1caf56e7afec8aad941effb1",
+      "QuaternionComplexity.Residue.Twins": "733f725f7894d124d9cdf057b94787ecfaf2093432d4d5063540ed2b25efa206",
+      "QuaternionComplexity.Residue.Units": "fcbf61336a920a43e11b62373a7336f8ea8b81986d1e965a0a913a0470ec714f",
+      "QuaternionComplexity.Restriction": "e8a339fda03d3b97f28009ed782053afe47f29a70952ff875019ef84caa7cd75",
+      "QuaternionComplexity.Shape.Actions": "b9e5527b164b6a76914fb433a33d4e8850b6ae482b543735fee91a070eee7b97",
+      "QuaternionComplexity.Shape.Bags": "ae1d6a8a027309e299ec7e53a7d24f97accaee9969e85cf064c8840330cfd89e",
+      "QuaternionComplexity.Shape.Complete": "e0b026860f477a13e7f11a13a6bf2302a48b92456401b3d7ad963ab4b952aa12",
+      "QuaternionComplexity.Shape.Cut": "8467f84f12b1822c13ae3782db9f78a6035e569ba11fe118ccb0bf1d6fed5683",
+      "QuaternionComplexity.Shape.Extend": "573f43e703fce3b9a179e542759d2cc7b19668a4eb0cd599dcf522cc25d17b57",
+      "QuaternionComplexity.Shape.GraphsD10": "909d5151ab15fdbc00af3bf938692870adbd229c3d7839b84de5fd2e4fd84acc",
+      "QuaternionComplexity.Shape.GraphsD9": "11ec97fc269f8696349106c4edeaa29218d07e67e6d3194a0e10114f709a6e25",
+      "QuaternionComplexity.Shape.GraphsT10": "3effa71df30b2208f56f885f40af1b5f96cfd548faa00234afe00d0609e585da",
+      "QuaternionComplexity.Shape.GraphsU10": "bfec6bc583b59276fa54f8807eed1233a5765871f7a05dadff49713c9821a14e",
+      "QuaternionComplexity.Shape.GraphsU9": "dd3f91b3795c51cfb639a8dc2e1f7d87b8685c4ca69d7681151091334f046d54",
+      "QuaternionComplexity.Shape.Mask": "247aa7d63248b8f8d4800bef469c864d275cb56b463c7b57b2b2a48f96dd642d",
+      "QuaternionComplexity.Shape.Orbit": "c77e47f59f3d6b1d13680da704db294bc2437b9814c884115a4e823aa57ab9de",
+      "QuaternionComplexity.Shape.PlaceD10": "eeac2d79557a9338c037cb7c1abe728c409689c8fb055430e8e0de0306b0e271",
+      "QuaternionComplexity.Shape.PlaceD9": "1a5c5f5646deb08b5d150c361d8c41fb773e2895c1198bf8c5d3a8083f2627c8",
+      "QuaternionComplexity.Shape.PlaceT10": "01b11d5b4b38386fdd15b16505d79344040cc8284a21504ac9329f94b9845ba2",
+      "QuaternionComplexity.Shape.PlaceU10": "e417af65aee11ad84e25e225f7497b1cffc6b84fe0acfde46739258e499dc63b",
+      "QuaternionComplexity.Shape.PlaceU9": "fa2da5b2a27131e58ac8f581f9670e2efe4fc2210a488debf7c2dd99bbef5aad",
+      "QuaternionComplexity.Shape.Plan": "bbe878342ae6cbffb1e76ccf44a94c464b0107061e8c2693e1ec86fcdb455731",
+      "QuaternionComplexity.Shape.Propagate": "88e5f9dcfe560ad22783a5663f36615ec70383dec96f804d8c00c05f68ac3b50",
+      "QuaternionComplexity.Shape.Solution": "2e1e31e72572d6b32b5f74ce97d774497ea90cf8dc5a382883ce62b0ae4ce419",
+      "QuaternionComplexity.Shape.Source": "a77275b66986e9116ce44ea4eaee1f8cb493f6b913a6fcf03ecef39d92645168",
+      "QuaternionComplexity.Shape.Trace": "9f2046e92622d23cc6be7453f4edef03ccb19ed0a47dd49419b9cb2cd0de405e",
+      "QuaternionComplexity.Shape.Triple": "ffe720404b593ebcfd3ca7e8b57489b58de3b030c40f94fa427ff8a6e4ca4409",
+      "QuaternionComplexity.Shape.Weights": "78d230037d1722f9b22f12d797e180f95f2f15e426200a600a71e0be00748b4e",
+      "QuaternionComplexity.Slice.Allowance": "80eb314a7fbac27e8df4705741241b207ac58339b1d254cdfd9e7b012acd7266",
+      "QuaternionComplexity.Slice.Batch": "376b44d347c55a75a1141938c7c92c472c93df40897cf3ab0b775574689f7480",
+      "QuaternionComplexity.Slice.Budget": "03340464bcd836443ce857a7c6fd346500ecfef997a79e5791335ca6189c507b",
+      "QuaternionComplexity.Slice.Closure": "48d068b0354904b6b53e7691db4934fad1f27eb8a70723bf1d7a4a364a6246ba",
+      "QuaternionComplexity.Slice.Credit": "7dc450f087013eea3930c5df9f576700c0a576b8961dadb25f1680fce7c5d74e",
+      "QuaternionComplexity.Slice.Digits": "793f9df8b57ad86d0ef7430918bce8c95f6a5f036ac69a4fc8e6c08c66fd0b00",
+      "QuaternionComplexity.Slice.Expand": "2184bc04b4960e106559b55928f3d96656d207b03bdf1b756392d97c3271f5bc",
+      "QuaternionComplexity.Slice.Five": "1c85a7047e2d63cfc7f7ee58cea5d08320396118bc2c1fd72bbb2424cdc62a5a",
+      "QuaternionComplexity.Slice.Nine": "dfdf43862a867302a773824bad3372482ebc69d49202181918f1f1b0304e437b",
+      "QuaternionComplexity.Slice.Options": "f1466b6322322e83eca9aff67a12120416ba99888a3ba2cf7d9e72e31cadb646",
+      "QuaternionComplexity.Slice.Parallel": "29fa56374cfc644374dde4b2d173b4bc40ff75cff18413e7829f3bc777c28def",
+      "QuaternionComplexity.Slice.Pivot": "2da04be211b777a2c6b1ff3750a5b035f802925d41d14c8b3bc1dad1f90a2a01",
+      "QuaternionComplexity.Slice.Projection": "c05a4b9d2dec0684c64a7965b8eacfbcc982885e9df2dd509b720e84ee4a0e0b",
+      "QuaternionComplexity.Slice.Residual": "99ede7ee350ce77d3852d0486ce11a39ef0dc7ce78b9571946fec7a038c1465f",
+      "QuaternionComplexity.Slice.Scatter": "3392e8311d6d4e71387b34b89fda9f348a2997cdb2dc5328407945c294f7c85e",
+      "QuaternionComplexity.Slice.Search": "0652ede64b4c82e24e4f92eb6dc87013a76dcf880d1c1dfba25671fb1705708d",
+      "QuaternionComplexity.Slice.Sharp": "4912499990132a87af0c1815974b29ace2453094adc75fb3531d7d7f947c0388",
+      "QuaternionComplexity.Slice.Sieve": "425f6f17943eb3318fb26a9be48419699b449d013c420d5cff38938bdbc6657a",
+      "QuaternionComplexity.Slice.Sound": "f0fb152fe6ad46ed30731d2736fd418cdd34c7f97da211dc9829e1c9d37325f5",
+      "QuaternionComplexity.Slice.Tables": "b9275e7b8fa07c834ec80f5d6d31ba5a1f1833683b2c5ab0447a547e4de562a9",
+      "QuaternionComplexity.Slice.Ten": "99b5cec422d1c0d72a10feac459d03eae1e76ccc1edb434ed108155a590a2c68",
+      "QuaternionComplexity.Slice.Term": "b0c66043f479517d0bf2cedc2e59a0fb7aea46ab611cfabbfda55736d6d51a8a",
+      "QuaternionComplexity.Slice.Twist": "d6d9c268d2cef4b282ee1bff919201ad889027c66562ffe2402aaa89351dd781",
+      "QuaternionComplexity.Slice.Visit": "5e4cb2b15bb568af8af9b9614dd6ed81f6a059f07f413039e2dccfb3e66d64ba",
+      "QuaternionComplexity.Split.Division": "68a2d59d8406de24cd15cf6020f7ff8c49753f0ad967c01c042dce59de25e940",
+      "QuaternionComplexity.Split.Front": "78d076d06ca7d1cebd96c085daf7ecc318709e3b9cfa46e674048fd17f1b3cb3",
+      "QuaternionComplexity.Split.Lower": "6e5471786a64567749f66d7b4f838e77791e485ad206dc1ea784483f87467dc2",
+      "QuaternionComplexity.Split.Matrix": "b74ee6e17b5346c2c3c6ba51a1398eec9d5d4bfe443d5f9d1bf23f324fdfb33d",
+      "QuaternionComplexity.Split.Strassen": "a523f1a2f7e0937ab9add087032673fc25f9e56c88d85f8b2d255038dc525a81",
+      "QuaternionComplexity.TensorRank": "a9f1da27c4eae48e723d668a16a7d2445888e8923695bbc5d4aef50e73f9322e",
+      "QuaternionComplexity.TensorRank.Basic": "335b53b00dd06e91d1d89cfb6395f4eadf69034f9b42e4cddb15441a390c38fe",
+      "QuaternionComplexity.TensorRank.Coordinates": "0b16b8912eff62647d191970b6dbedf953773b815d15609217a4d3099912ce02",
+      "QuaternionComplexity.TensorRank.Diagonal": "20bd0a14e16280f45e597ad45eea15ee3837975242d6179f745fbbe984f2ad6d",
+      "QuaternionComplexity.TensorRank.Five": "9b57ea6c97dabe2889680e3c2e19c5afa6282a96ef5f6f8d47d8bf1ab7a35aa2",
+      "QuaternionComplexity.TensorRank.Quaternion": "1cc65099783651a009e2c18b4b7649e11855b1a4a82e39aa8d5a5ec352dc7936",
+      "QuaternionComplexity.Transpose": "ebc97e514f96c0607adfaac045e52f2e64d576acbd82dad73c3c454131508183",
+      "QuaternionComplexity.Witness.Comm5": "87a8885f2611c110a33bf9ec1aa3383d8ce59a3f5227cd7e0bbbda68cc5218ef",
+      "QuaternionComplexity.Witness.Comm6": "5a03d8a04a336715340abe927f483d927d2df4cff09d5959825b711e3bb3fb79",
+      "QuaternionComplexity.Witness.Cross5": "3b698f21e3117c76be53fe7da2d038202bb183bccedfa2f1727e4f078f6e5fab",
+      "QuaternionComplexity.Witness.Cross6": "e1cb753e93e088e97985a96c6f49b394de7c11a2fedb88aca23520c7137e28ab",
+      "QuaternionComplexity.Witness.Dot3": "4b58e828aa947cdcca5710f47258bbc29bfdb2b7dab7728fa685f865784b95f5",
+      "QuaternionComplexity.Witness.Dot4": "8eb9a8cb2cb6fa48a6ddb90b803f7db24d994c8066dc86a5b4f071bf3ed4aec6",
+      "QuaternionComplexity.Witness.Imag6": "7e6ea3ddf32071a390d842a25c52926f90a2e8267226230a4cece24078ab830f",
+      "QuaternionComplexity.Witness.Mul10": "30303ba5db3202edd1770b479eade74812dba50c7777bcfb2f61268b96949734",
+      "QuaternionComplexity.Witness.Mul11": "fceda9c265939be0d403d504d9b558534fa5f069f0c6bf42a570b4afa5a30d1d",
+      "QuaternionComplexity.Witness.Mul12": "2e0d63c7f36ebcdbc239e7f3e10eb84e735b3c115bd7048e6eeb7b2abc342239",
+      "QuaternionComplexity.Witness.Mul13": "21a8264f92e215d3cac08bd673ed90dbcd6ae80deaddbdd33f1e1aa124d47308",
+      "QuaternionComplexity.Witness.Mul14": "8bd85e511151b93b838138919f4128064bff7f9b002b99f51351cec137c2fe38",
+      "QuaternionComplexity.Witness.Mul15": "a66798387a814b406bec0c2325c75c6d9ac5ad661922e8d8cf17cefc1f0b200f",
+      "QuaternionComplexity.Witness.Mul16": "dd48722211db79cae990e5c48dae7be1c867d03b22e02c199e029db747cfae1c",
+      "QuaternionComplexity.Witness.Mul8": "739c60130d955474cff6bf2940daa1aa6f9b890152c0e254cb2c1b246e33f6d4",
+      "QuaternionComplexity.Witness.Mul9": "088a777aa8879af0ddbcbc13d009beeac802c39dcc96f156dd6a530a3b93d7a1",
+      "QuaternionComplexity.Witness.Norm4": "1219a83d750a2d1e1389a08fd854e760c4b9da513bbce15c449634da2485e095"
+    },
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "declarations": {
+    "QuaternionComplexity.BilinearAt": {
+      "display_name": "QuaternionComplexity.BilinearAt",
+      "doc": "Feasibility at *exactly* the given counts, including redundant work. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 115,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.BilinearAt",
+      "private": false,
+      "sha256": "c63b87d7180afe6c80fe4ee0329207917d944404c33f94cb7c0ab2c77820feea",
+      "signature": "QuaternionComplexity.BilinearAt.{u_1} {a b d : ℕ} {F : Type u_1} [Field F]\n  (f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "source": "/-- Feasibility at *exactly* the given counts, including redundant work. -/\ndef BilinearAt (f : Vec a F → Vec b F → Vec d F) (p g : ℕ) : Prop :=\n  ∃ l r o, ∃ c : Circuit a b d l r p o, c.gates = g ∧ ∀ x y, c.run x y = f x y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L115",
+      "used_by": [
+        "QuaternionComplexity.hamilton_28",
+        "QuaternionComplexity.hamilton_exact",
+        "QuaternionComplexity.hamilton_front",
+        "QuaternionComplexity.hamilton_iff_mul"
+      ],
+      "uses": [
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.BilinearLiveAt": {
+      "display_name": "QuaternionComplexity.BilinearLiveAt",
+      "doc": null,
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "QuaternionComplexity.High.Fixed",
+      "name": "QuaternionComplexity.BilinearLiveAt",
+      "private": false,
+      "sha256": "5091a6c588df5a273cc8fd8a73b2d4e26c4aa1ef86cb2de1804d9dd5592add0b",
+      "signature": "QuaternionComplexity.BilinearLiveAt.{u_1} {F : Type u_1} [Field F] {a b d : ℕ}\n  (f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "source": "def BilinearLiveAt (f : Vec a F → Vec b F → Vec d F) (p g : ℕ) : Prop :=\n  ∃ l r o, ∃ c : Circuit a b d l r p o, c.live ∧ c.gates = g ∧ ∀ x y, c.run x y = f x y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Fixed.lean#L12",
+      "used_by": [
+        "QuaternionComplexity.hamilton_live_iff"
+      ],
+      "uses": [
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.live",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.Circuit": {
+      "display_name": "QuaternionComplexity.Circuit",
+      "doc": "Separated bilinear program. The last four parameters count the\nleft gates, right gates, products and output gates, respectively. ",
+      "external": [
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 57,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Circuit",
+      "private": false,
+      "sha256": "cdb1845bd708f66b31391a6aa07116cc55c0c2139b39ae3bcae76066afdbc03a",
+      "signature": "QuaternionComplexity.Circuit (a b d l r p o : ℕ) : Type",
+      "source": "/-- Separated bilinear program. The last four parameters count the\nleft gates, right gates, products and output gates, respectively. -/\nstructure Circuit (a b d l r p o : ℕ) where\n  left : Stage a (a+l)\n  right : Stage b (b+r)\n  products : Fin p → Fin (a+l) × Fin (b+r)\n  output : Stage p (p+o)\n  ports : Fin d → Bool × Fin (p+o)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L57",
+      "used_by": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.live",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.hamilton_iff_mul"
+      ],
+      "uses": [
+        "QuaternionComplexity.Stage"
+      ]
+    },
+    "QuaternionComplexity.Circuit.expand": {
+      "display_name": "QuaternionComplexity.Circuit.expand",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Bool.true",
+          "origin": "lean"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqBool",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 69,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Circuit.expand",
+      "private": false,
+      "sha256": "1aeabf4dee0a82e78b8f4f00867d806f206c45b42257f0957bb81bf474f834b5",
+      "signature": "QuaternionComplexity.Circuit.expand.{u_1} {a b d p l r o : ℕ} {F : Type u_1} [Field F]\n  (c : QuaternionComplexity.Circuit a b d l r p o) (t : QuaternionComplexity.Vec p F) (k : Fin d) : F",
+      "source": "def Circuit.expand (c : Circuit a b d l r p o) (t : Vec p F) (k : Fin d) : F :=\n  let q := c.ports k\n  if q.1 then -(c.output.run t q.2) else c.output.run t q.2",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L69",
+      "used_by": [
+        "QuaternionComplexity.Circuit.live",
+        "QuaternionComplexity.Circuit.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.Circuit.gates": {
+      "display_name": "QuaternionComplexity.Circuit.gates",
+      "doc": null,
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 66,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Circuit.gates",
+      "private": false,
+      "sha256": "644088e1df95e705a8d7650b600e46fb390c7158f7d7b40514946ea16811827f",
+      "signature": "QuaternionComplexity.Circuit.gates {a b d p l r o : ℕ} : QuaternionComplexity.Circuit a b d l r p o → ℕ",
+      "source": "def Circuit.gates (_ : Circuit a b d l r p o) := l + r + o",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L66",
+      "used_by": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.hamilton_iff_mul"
+      ],
+      "uses": [
+        "QuaternionComplexity.Circuit"
+      ]
+    },
+    "QuaternionComplexity.Circuit.live": {
+      "display_name": "QuaternionComplexity.Circuit.live",
+      "doc": "This is the used-column convention for an exact product count. ",
+      "external": [
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ne",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Rat",
+          "origin": "lean"
+        },
+        {
+          "name": "Rat.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Rat.instOfNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 80,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Circuit.live",
+      "private": false,
+      "sha256": "05af26d068156395e351b8544c4f184f1c2ceb465101ae358762b904d5235e66",
+      "signature": "QuaternionComplexity.Circuit.live {a b d p l r o : ℕ} (c : QuaternionComplexity.Circuit a b d l r p o) : Prop",
+      "source": "/-- This is the used-column convention for an exact product count. -/\ndef Circuit.live (c : Circuit a b d l r p o) : Prop :=\n  ∀ i, ∃ k, c.expand (axis i : Vec p ℚ) k ≠ 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L80",
+      "used_by": [
+        "QuaternionComplexity.BilinearLiveAt"
+      ],
+      "uses": [
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.axis"
+      ]
+    },
+    "QuaternionComplexity.Circuit.run": {
+      "display_name": "QuaternionComplexity.Circuit.run",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 73,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Circuit.run",
+      "private": false,
+      "sha256": "9fa202dd75333158878aea0880a1305c5699788acf38ede4b33458b853aa44d4",
+      "signature": "QuaternionComplexity.Circuit.run.{u_1} {a b d p l r o : ℕ} {F : Type u_1} [Field F]\n  (c : QuaternionComplexity.Circuit a b d l r p o) (x : QuaternionComplexity.Vec a F)\n  (y : QuaternionComplexity.Vec b F) : QuaternionComplexity.Vec d F",
+      "source": "def Circuit.run (c : Circuit a b d l r p o) (x : Vec a F) (y : Vec b F) : Vec d F :=\n  let u := c.left.run x\n  let v := c.right.run y\n  c.expand fun i => u (c.products i).1 * v (c.products i).2",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L73",
+      "used_by": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.hamilton_iff_mul"
+      ],
+      "uses": [
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.HasDecomposition": {
+      "display_name": "QuaternionComplexity.HasDecomposition",
+      "doc": "Quaternion multiplication over `R` is a sum of `n` terms, each the product of\na linear form in the first factor and a linear form in the second, times a fixed\nquaternion. The tensor rank is the least such `n`. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Quaternion",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "QuaternionComplexity.TensorRank",
+      "name": "QuaternionComplexity.HasDecomposition",
+      "private": false,
+      "sha256": "efbaf0c785836e780602d0411f697afa7eaf05dbfe4d1be4c239407742ec7085",
+      "signature": "QuaternionComplexity.HasDecomposition.{u_1} (R : Type u_1) [CommRing R] (n : ℕ) : Prop",
+      "source": "/-- Quaternion multiplication over `R` is a sum of `n` terms, each the product of\na linear form in the first factor and a linear form in the second, times a fixed\nquaternion. The tensor rank is the least such `n`. -/\ndef HasDecomposition (R : Type*) [CommRing R] (n : ℕ) : Prop :=\n  HasTensorDecomposition R (fun x y : ℍ[R] => x * y) n",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean#L12",
+      "used_by": [
+        "QuaternionComplexity.tensorRank_ordered",
+        "QuaternionComplexity.tensorRank_real"
+      ],
+      "uses": [
+        "QuaternionComplexity.HasTensorDecomposition"
+      ]
+    },
+    "QuaternionComplexity.HasTensorDecomposition": {
+      "display_name": "QuaternionComplexity.HasTensorDecomposition",
+      "doc": "A sum of `n` simple tensors representing `f`, with no restriction on\nthe coefficients of the linear forms or the output vectors. ",
+      "external": [
+        {
+          "name": "AddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZero.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZeroClass.toAddZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribMulAction.toDistribSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribSMul.toSMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSMul.hSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SMulZeroClass.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "QuaternionComplexity.TensorRank.Basic",
+      "name": "QuaternionComplexity.HasTensorDecomposition",
+      "private": false,
+      "sha256": "6c1dd2d25ca9d7357bbdf6443ae29ae65e37c635817c86ba0af8a13260849b73",
+      "signature": "QuaternionComplexity.HasTensorDecomposition.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2}\n  {Y : Type u_3} {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X]\n  [_root_.Module R Y] [_root_.Module R Z] (f : X → Y → Z) (n : ℕ) : Prop",
+      "source": "/-- A sum of `n` simple tensors representing `f`, with no restriction on\nthe coefficients of the linear forms or the output vectors. -/\ndef HasTensorDecomposition (f : X → Y → Z) (n : ℕ) : Prop :=\n  ∃ (a : Fin n → X →ₗ[R] R) (b : Fin n → Y →ₗ[R] R) (c : Fin n → Z),\n    ∀ x y, f x y = ∑ t, (a t x * b t y) • c t",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Basic.lean#L12",
+      "used_by": [
+        "QuaternionComplexity.HasDecomposition",
+        "QuaternionComplexity.HasTensorRank"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.HasTensorRank": {
+      "display_name": "QuaternionComplexity.HasTensorRank",
+      "doc": "The least possible length of a decomposition of `f` is `r`. ",
+      "external": [
+        {
+          "name": "AddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsLeast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Set.ofPred",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 18,
+      "module": "QuaternionComplexity.TensorRank.Basic",
+      "name": "QuaternionComplexity.HasTensorRank",
+      "private": false,
+      "sha256": "2c0ecd63baec30fcf510262fbbf4743329ffb63dbcd512ca43e1ec4e5d2b6496",
+      "signature": "QuaternionComplexity.HasTensorRank.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2} {Y : Type u_3}\n  {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X] [_root_.Module R Y]\n  [_root_.Module R Z] (f : X → Y → Z) (r : ℕ) : Prop",
+      "source": "/-- The least possible length of a decomposition of `f` is `r`. -/\nabbrev HasTensorRank (f : X → Y → Z) (r : ℕ) : Prop :=\n  IsLeast {n | HasTensorDecomposition R f n} r",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Basic.lean#L18",
+      "used_by": [
+        "QuaternionComplexity.hamilton_tensorRank_complex",
+        "QuaternionComplexity.hamilton_tensorRank_field",
+        "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+        "QuaternionComplexity.matrix_two_tensorRank"
+      ],
+      "uses": [
+        "QuaternionComplexity.HasTensorDecomposition"
+      ]
+    },
+    "QuaternionComplexity.IsFront": {
+      "display_name": "QuaternionComplexity.IsFront",
+      "doc": "A front describes the full region of achievable upper budgets.\nRedundancy of the list is ruled out by the minimality condition. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "List",
+          "origin": "lean"
+        },
+        {
+          "name": "List.instMembership",
+          "origin": "lean"
+        },
+        {
+          "name": "Membership.mem",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 122,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.IsFront",
+      "private": false,
+      "sha256": "0a488e666b7e81fe0e91d36b8f1ec44c6c421872e345fcfa8df4b3e9e8e3e037",
+      "signature": "QuaternionComplexity.IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop",
+      "source": "/-- A front describes the full region of achievable upper budgets.\nRedundancy of the list is ruled out by the minimality condition. -/\nstructure IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop where\n  realizes : ∀ x ∈ points, atCost x.1 x.2\n  covers : ∀ p g, atCost p g → ∃ x ∈ points, x.1 ≤ p ∧ x.2 ≤ g\n  minimal : ∀ x ∈ points, ∀ y ∈ points, x.1 ≤ y.1 → x.2 ≤ y.2 → x = y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L122",
+      "used_by": [
+        "QuaternionComplexity.hamilton_front"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.OptimalTotal": {
+      "display_name": "QuaternionComplexity.OptimalTotal",
+      "doc": null,
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 10,
+      "module": "QuaternionComplexity.High.Optimal",
+      "name": "QuaternionComplexity.OptimalTotal",
+      "private": false,
+      "sha256": "bb4533a2c1d54dfffbd68005ddb062c8e5912f87d977421ef7b09b04f2fa029d",
+      "signature": "QuaternionComplexity.OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "source": "structure OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop where\n  lower : ∀ p g, A p g → k ≤ p + g\n  attains : ∃ p g, A p g ∧ p + g = k",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean#L10",
+      "used_by": [
+        "QuaternionComplexity.hamilton_28"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Stage": {
+      "display_name": "QuaternionComplexity.Stage",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "PUnit",
+          "origin": "lean"
+        },
+        {
+          "name": "PUnit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "inductive",
+      "line": 37,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Stage",
+      "private": false,
+      "sha256": "31860e99a280382d5646d7c1fc99be8e98ff6a314d6ca18b99ecd7252993d008",
+      "signature": "QuaternionComplexity.Stage (n : ℕ) : ℕ → Type",
+      "source": "inductive Stage (n : ℕ) : ℕ → Type where\n  | axes : Stage n n\n  | gate {m : ℕ} (prev : Stage n m) (a : Weight) (i : Fin m)\n      (b : Weight) (j : Fin m) : Stage n (m+1)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L37",
+      "used_by": [
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Stage.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Weight"
+      ]
+    },
+    "QuaternionComplexity.Stage.run": {
+      "display_name": "QuaternionComplexity.Stage.run",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.ndrec",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.refl",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq.symm",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.cons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HEq",
+          "origin": "lean"
+        },
+        {
+          "name": "HEq.refl",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "eq_of_heq",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 42,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Stage.run",
+      "private": false,
+      "sha256": "f1884d91298febd7d87dfade0f90e5bda6988077f00bff994aa4c130491508d9",
+      "signature": "QuaternionComplexity.Stage.run.{u_1} {n : ℕ} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec n F) {m : ℕ} :\n  QuaternionComplexity.Stage n m → QuaternionComplexity.Vec m F",
+      "source": "def Stage.run (x : Vec n F) : {m : ℕ} → Stage n m → Vec m F\n  | _, .axes => x\n  | _, .gate prev a i b j =>\n    let v := Stage.run x prev\n    Fin.cons (a.act (v i) + b.act (v j)) v",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L42",
+      "used_by": [
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act"
+      ]
+    },
+    "QuaternionComplexity.Vec": {
+      "display_name": "QuaternionComplexity.Vec",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 18,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Vec",
+      "private": false,
+      "sha256": "1971be43e0e07a84a1d65c188104bc3df56ea751ba8437c224cb10f6591e69dd",
+      "signature": "QuaternionComplexity.Vec.{u_1} (n : ℕ) (F : Type u_1) : Type u_1",
+      "source": "abbrev Vec (n : ℕ) (F : Type*) := Fin n → F",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L18",
+      "used_by": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_iff_mul"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Weight": {
+      "display_name": "QuaternionComplexity.Weight",
+      "doc": null,
+      "external": [],
+      "kind": "inductive",
+      "line": 20,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Weight",
+      "private": false,
+      "sha256": "3a4e692d53632fe952e40e6ec79e8bb260068be12c17a655028b2671ecb47609",
+      "signature": "QuaternionComplexity.Weight : Type",
+      "source": "inductive Weight where\n  | pos | neg | twice | negTwice | half | negHalf\n  deriving DecidableEq",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L20",
+      "used_by": [
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Weight.act"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.Weight.act": {
+      "display_name": "QuaternionComplexity.Weight.act",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 26,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.Weight.act",
+      "private": false,
+      "sha256": "7ab77ec73d1f89898985b8d2f22c8e2410be1a7485b387767a654c4fe6fd2e66",
+      "signature": "QuaternionComplexity.Weight.act.{u_1} {F : Type u_1} [Field F] (w : QuaternionComplexity.Weight) (x : F) : F",
+      "source": "def Weight.act (w : Weight) (x : F) : F :=\n  match w with\n  | .pos => x\n  | .neg => -x\n  | .twice => 2*x\n  | .negTwice => -(2*x)\n  | .half => x/2\n  | .negHalf => -(x/2)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L26",
+      "used_by": [
+        "QuaternionComplexity.Stage.run"
+      ],
+      "uses": [
+        "QuaternionComplexity.Weight"
+      ]
+    },
+    "QuaternionComplexity.axis": {
+      "display_name": "QuaternionComplexity.axis",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 78,
+      "module": "QuaternionComplexity.Model",
+      "name": "QuaternionComplexity.axis",
+      "private": false,
+      "sha256": "3707f9aac29a419fd0ac8772eb47d65a96566da9b6c88fd1fe4027a10ed5006b",
+      "signature": "QuaternionComplexity.axis.{u_1} {n : ℕ} {F : Type u_1} [Field F] (i j : Fin n) : F",
+      "source": "def axis (i : Fin n) (j : Fin n) : F := if i = j then 1 else 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L78",
+      "used_by": [
+        "QuaternionComplexity.Circuit.live"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.hamilton": {
+      "display_name": "QuaternionComplexity.hamilton",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.hamilton",
+      "private": false,
+      "sha256": "3c2d34b4d203868c5edd2130d40b02b8890571a204a3a088090f03a2ba319ed2",
+      "signature": "QuaternionComplexity.hamilton.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "source": "def hamilton (x y : Vec 4 F) : Vec 4 F :=\n  ![x 0*y 0 - x 1*y 1 - x 2*y 2 - x 3*y 3,\n    x 0*y 1 + x 1*y 0 + x 2*y 3 - x 3*y 2,\n    x 0*y 2 - x 1*y 3 + x 2*y 0 + x 3*y 1,\n    x 0*y 3 + x 1*y 2 - x 2*y 1 + x 3*y 0]",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L12",
+      "used_by": [
+        "QuaternionComplexity.hamilton_28",
+        "QuaternionComplexity.hamilton_exact",
+        "QuaternionComplexity.hamilton_front",
+        "QuaternionComplexity.hamilton_iff_mul",
+        "QuaternionComplexity.hamilton_live_iff"
+      ],
+      "uses": [
+        "QuaternionComplexity.Vec"
+      ]
+    },
+    "QuaternionComplexity.hamiltonGates": {
+      "display_name": "QuaternionComplexity.hamiltonGates",
+      "doc": "The least gate count when redundant products are allowed, for p ≥ 8. ",
+      "external": [
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.decLt",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 8,
+      "module": "QuaternionComplexity.Hamilton.Counts",
+      "name": "QuaternionComplexity.hamiltonGates",
+      "private": false,
+      "sha256": "5ec46535680392cd43368e4ab7ca958aab8734ea8abdcf0553b7107a1415f941",
+      "signature": "QuaternionComplexity.hamiltonGates (p : ℕ) : ℕ",
+      "source": "/-- The least gate count when redundant products are allowed, for p ≥ 8. -/\ndef hamiltonGates (p : ℕ) : ℕ :=\n  if p < 12 then 41 - 2*p else if p < 15 then 16 else if p < 16 then 15 else 12",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean#L8",
+      "used_by": [
+        "QuaternionComplexity.hamilton_exact"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.hamiltonLiveGates": {
+      "display_name": "QuaternionComplexity.hamiltonLiveGates",
+      "doc": "The least gate count when every product has a nonzero output column, for p ≥ 8. ",
+      "external": [
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.decLt",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "QuaternionComplexity.Hamilton.Counts",
+      "name": "QuaternionComplexity.hamiltonLiveGates",
+      "private": false,
+      "sha256": "1719f39812e6159af3addfa3005dded2f75d6bedc1079e25898d09fe360c3cfc",
+      "signature": "QuaternionComplexity.hamiltonLiveGates (p : ℕ) : ℕ",
+      "source": "/-- The least gate count when every product has a nonzero output column, for p ≥ 8. -/\ndef hamiltonLiveGates (p : ℕ) : ℕ :=\n  if p < 12 then 41 - 2*p else if p = 12 then 16 else if p < 16 then 30 - p else p - 4",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean#L12",
+      "used_by": [
+        "QuaternionComplexity.hamilton_live_iff"
+      ],
+      "uses": []
+    },
+    "QuaternionComplexity.hamilton_28": {
+      "display_name": "QuaternionComplexity.hamilton_28",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 20,
+      "module": "QuaternionComplexity.High.Optimal",
+      "name": "QuaternionComplexity.hamilton_28",
+      "private": false,
+      "sha256": "50feaec434715c8f5b1f9c162a418db826503a98c0513763e7e1a724843dbb32",
+      "signature": "QuaternionComplexity.hamilton_28.{u_1} (F : Type u_1) [Field F] [CharZero F] :\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton) 28",
+      "source": "theorem hamilton_28 (F : Type*) [Field F] [CharZero F] :\n    OptimalTotal (BilinearAt (hamilton (F := F))) 28",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean#L20",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.hamilton"
+      ]
+    },
+    "QuaternionComplexity.hamilton_exact": {
+      "display_name": "QuaternionComplexity.hamilton_exact",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Iff",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 47,
+      "module": "QuaternionComplexity.Hamilton.Counts",
+      "name": "QuaternionComplexity.hamilton_exact",
+      "private": false,
+      "sha256": "70f6025f02510d0f6bb45c91935e0fdbabc352d9a054f953525faf1e0fafe7c2",
+      "signature": "QuaternionComplexity.hamilton_exact.{u_1} (F : Type u_1) [Field F] [CharZero F] (p g : ℕ) :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g ↔ 8 ≤ p ∧ QuaternionComplexity.hamiltonGates p ≤ g",
+      "source": "theorem hamilton_exact (p g : ℕ) :\n    BilinearAt (hamilton (F := F)) p g ↔ 8 ≤ p ∧ hamiltonGates p ≤ g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean#L47",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonGates"
+      ]
+    },
+    "QuaternionComplexity.hamilton_front": {
+      "display_name": "QuaternionComplexity.hamilton_front",
+      "doc": "Every Pareto point, with product count followed by linear gates. ",
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 28,
+      "module": "QuaternionComplexity.Hamilton.Front",
+      "name": "QuaternionComplexity.hamilton_front",
+      "private": false,
+      "sha256": "14c43e32252bc33056a80901d53583069f97667cfa788be60316f9693f853dcc",
+      "signature": "QuaternionComplexity.hamilton_front.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.IsFront (QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton)\n    [(8, 25), (9, 23), (10, 21), (11, 19), (12, 16), (15, 15), (16, 12)]",
+      "source": "/-- Every Pareto point, with product count followed by linear gates. -/\ntheorem hamilton_front (F : Type*) [Field F] [CharZero F] :\n    IsFront (BilinearAt (hamilton (F := F)))\n      [(8,25),(9,23),(10,21),(11,19),(12,16),(15,15),(16,12)] where\n  realizes",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Front.lean#L28",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.hamilton"
+      ]
+    },
+    "QuaternionComplexity.hamilton_iff_mul": {
+      "display_name": "QuaternionComplexity.hamilton_iff_mul",
+      "doc": "The cost relation used throughout the multiplication proof can\nequivalently be stated by running the circuit on mathlib quaternions. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Equiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.instEquivLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "EquivLike.toFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Iff",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Quaternion",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Quaternion.equivTuple",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 71,
+      "module": "QuaternionComplexity.Coordinates",
+      "name": "QuaternionComplexity.hamilton_iff_mul",
+      "private": false,
+      "sha256": "ad225d6bab1a9b4dd928790a5a2e7a1c80eb6441c50e09aa4a51de1a1ede454e",
+      "signature": "QuaternionComplexity.hamilton_iff_mul.{u_2} {F : Type u_2} [Field F] (p g : ℕ) :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g ↔\n    ∃ l r o c,\n      c.gates = g ∧\n        ∀ (a b : Quaternion F),\n          c.run ((Quaternion.equivTuple F) a) ((Quaternion.equivTuple F) b) = (Quaternion.equivTuple F) (a * b)",
+      "source": "/-- The cost relation used throughout the multiplication proof can\nequivalently be stated by running the circuit on mathlib quaternions. -/\ntheorem hamilton_iff_mul {F : Type*} [Field F] (p g : ℕ) :\n    BilinearAt (hamilton (F := F)) p g ↔\n      ∃ l r o, ∃ c : Circuit 4 4 4 l r p o, c.gates = g ∧ ∀ a b : ℍ[F],\n        c.run (equivTuple F a) (equivTuple F b) = equivTuple F (a*b)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Coordinates.lean#L71",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.hamilton"
+      ]
+    },
+    "QuaternionComplexity.hamilton_live_iff": {
+      "display_name": "QuaternionComplexity.hamilton_live_iff",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Iff",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 38,
+      "module": "QuaternionComplexity.Hamilton.Counts",
+      "name": "QuaternionComplexity.hamilton_live_iff",
+      "private": false,
+      "sha256": "1a52b44e29813bcabcf2f5c13d13c14510c3f9ea7d57966c1cd814c5219371d6",
+      "signature": "QuaternionComplexity.hamilton_live_iff.{u_1} (F : Type u_1) [Field F] [CharZero F] (p g : ℕ) :\n  QuaternionComplexity.BilinearLiveAt QuaternionComplexity.hamilton p g ↔\n    8 ≤ p ∧ QuaternionComplexity.hamiltonLiveGates p ≤ g",
+      "source": "theorem hamilton_live_iff (p g : ℕ) :\n    BilinearLiveAt (hamilton (F := F)) p g ↔ 8 ≤ p ∧ hamiltonLiveGates p ≤ g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean#L38",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonLiveGates"
+      ]
+    },
+    "QuaternionComplexity.hamilton_tensorRank_complex": {
+      "display_name": "QuaternionComplexity.hamilton_tensorRank_complex",
+      "doc": "Over the complex numbers quaternion multiplication has tensor rank seven. ",
+      "external": [
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Quaternion",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 34,
+      "module": "QuaternionComplexity.Split.Front",
+      "name": "QuaternionComplexity.hamilton_tensorRank_complex",
+      "private": false,
+      "sha256": "5f8e71a0e75b1d84c95ecd1874ed182e52ccca05f0a87ec1a0a212a3efbcb28f",
+      "signature": "QuaternionComplexity.hamilton_tensorRank_complex : QuaternionComplexity.HasTensorRank ℂ (fun x y => x * y) 7",
+      "source": "/-- Over the complex numbers quaternion multiplication has tensor rank seven. -/\ntheorem hamilton_tensorRank_complex : HasTensorRank ℂ (fun x y : ℍ[ℂ] => x * y) 7",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Front.lean#L34",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank"
+      ]
+    },
+    "QuaternionComplexity.hamilton_tensorRank_field": {
+      "display_name": "QuaternionComplexity.hamilton_tensorRank_field",
+      "doc": "Over a field with `2 ≠ 0`, quaternion multiplication has tensor rank seven\nif `-1` is a sum of two squares and eight otherwise. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Classical.propDecidable",
+          "origin": "lean"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAtLeastTwoHAddOfNat",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "Ne",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Quaternion",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 14,
+      "module": "QuaternionComplexity.Split.Front",
+      "name": "QuaternionComplexity.hamilton_tensorRank_field",
+      "private": false,
+      "sha256": "307bb446fff18c6d7a2ae52358f84bd07108c7246de56dd43b689d48d4e0e084",
+      "signature": "QuaternionComplexity.hamilton_tensorRank_field.{u_1} (F : Type u_1) [Field F] (h2 : 2 ≠ 0) :\n  QuaternionComplexity.HasTensorRank F (fun x y => x * y) (if ∃ u v, u ^ 2 + v ^ 2 = -1 then 7 else 8)",
+      "source": "/-- Over a field with `2 ≠ 0`, quaternion multiplication has tensor rank seven\nif `-1` is a sum of two squares and eight otherwise. -/\ntheorem hamilton_tensorRank_field (h2 : (2 : F) ≠ 0) :\n    HasTensorRank F (fun x y : ℍ[F] => x * y)\n      (if ∃ u v : F, u ^ 2 + v ^ 2 = -1 then 7 else 8)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Front.lean#L14",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank"
+      ]
+    },
+    "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq": {
+      "display_name": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "doc": "If `-1` is not a sum of two squares in `F`, then quaternion multiplication\nover `F` has tensor rank eight. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Not",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Quaternion",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 74,
+      "module": "QuaternionComplexity.Split.Division",
+      "name": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "private": false,
+      "sha256": "d1cc23f88a66f5a4f98298b7d3bd9e36e411ee1e4bfcdee647776838e72296e2",
+      "signature": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq.{u_1} {F : Type u_1} [Field F] (h : ¬∃ u v, u ^ 2 + v ^ 2 = -1) :\n  QuaternionComplexity.HasTensorRank F (fun x y => x * y) 8",
+      "source": "/-- If `-1` is not a sum of two squares in `F`, then quaternion multiplication\nover `F` has tensor rank eight. -/\ntheorem hamilton_tensorRank_of_not_sum_sq (h : ¬ ∃ u v : F, u ^ 2 + v ^ 2 = -1) :\n    HasTensorRank F (fun x y : ℍ[F] => x * y) 8",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Division.lean#L74",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank"
+      ]
+    },
+    "QuaternionComplexity.hamilton_tensorRank_of_sum_sq": {
+      "display_name": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "doc": "When `2 ≠ 0` and `-1` is a sum of two squares, quaternion multiplication\nhas tensor rank seven. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAtLeastTwoHAddOfNat",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "Ne",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Quaternion",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 65,
+      "module": "QuaternionComplexity.Split.Matrix",
+      "name": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "private": false,
+      "sha256": "139092d1f3113a1f14937cbf87a2c02006793814b6c05e67663e681af2966b16",
+      "signature": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq.{u_1} {F : Type u_1} [Field F] (h2 : 2 ≠ 0)\n  (h : ∃ u v, u ^ 2 + v ^ 2 = -1) : QuaternionComplexity.HasTensorRank F (fun x y => x * y) 7",
+      "source": "/-- When `2 ≠ 0` and `-1` is a sum of two squares, quaternion multiplication\nhas tensor rank seven. -/\ntheorem hamilton_tensorRank_of_sum_sq (h2 : (2 : F) ≠ 0)\n    (h : ∃ u v : F, u ^ 2 + v ^ 2 = -1) :\n    HasTensorRank F (fun x y : ℍ[F] => x * y) 7",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Matrix.lean#L65",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank"
+      ]
+    },
+    "QuaternionComplexity.matrix_two_tensorRank": {
+      "display_name": "QuaternionComplexity.matrix_two_tensorRank",
+      "doc": "The tensor rank of `2 × 2` matrix multiplication over every field is seven. ",
+      "external": [
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 44,
+      "module": "QuaternionComplexity.Split.Strassen",
+      "name": "QuaternionComplexity.matrix_two_tensorRank",
+      "private": false,
+      "sha256": "a882992c7341e902b088f8900da46da676d61fda8d73dd4d5be1e502aabc2458",
+      "signature": "QuaternionComplexity.matrix_two_tensorRank.{u_2} (F : Type u_2) [Field F] :\n  QuaternionComplexity.HasTensorRank F (fun X Y => X * Y) 7",
+      "source": "/-- The tensor rank of `2 × 2` matrix multiplication over every field is seven. -/\ntheorem matrix_two_tensorRank (F : Type*) [Field F] :\n    HasTensorRank F (fun X Y : Matrix (Fin 2) (Fin 2) F => X * Y) 7",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Strassen.lean#L44",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank"
+      ]
+    },
+    "QuaternionComplexity.tensorRank_ordered": {
+      "display_name": "QuaternionComplexity.tensorRank_ordered",
+      "doc": "The tensor rank of quaternion multiplication over every ordered field is eight. ",
+      "external": [
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribLattice.toLattice",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsLeast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsStrictOrderedRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Lattice.toSemilatticeInf",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearOrder",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SemilatticeInf.toPartialOrder",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Set.ofPred",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribLatticeOfLinearOrder",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 46,
+      "module": "QuaternionComplexity.TensorRank",
+      "name": "QuaternionComplexity.tensorRank_ordered",
+      "private": false,
+      "sha256": "857969a104ff3316a4cb1a01a40534d34a72aac3384442a4c3f142dd4c938b08",
+      "signature": "QuaternionComplexity.tensorRank_ordered.{u_2} (F : Type u_2) [Field F] [LinearOrder F] [IsStrictOrderedRing F] :\n  IsLeast {n | QuaternionComplexity.HasDecomposition F n} 8",
+      "source": "/-- The tensor rank of quaternion multiplication over every ordered field is eight. -/\ntheorem tensorRank_ordered (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F] :\n    IsLeast {n | HasDecomposition F n} 8",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean#L46",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasDecomposition"
+      ]
+    },
+    "QuaternionComplexity.tensorRank_real": {
+      "display_name": "QuaternionComplexity.tensorRank_real",
+      "doc": "The tensor rank of the multiplication of the real quaternions is eight. ",
+      "external": [
+        {
+          "name": "IsLeast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Set.ofPred",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 51,
+      "module": "QuaternionComplexity.TensorRank",
+      "name": "QuaternionComplexity.tensorRank_real",
+      "private": false,
+      "sha256": "d2880b823bfe002027be8a7bffe781839d538b9f17df5c3bb1da31404f30582d",
+      "signature": "QuaternionComplexity.tensorRank_real : IsLeast {n | QuaternionComplexity.HasDecomposition ℝ n} 8",
+      "source": "/-- The tensor rank of the multiplication of the real quaternions is eight. -/\ntheorem tensorRank_real : IsLeast {n | HasDecomposition ℝ n} 8",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean#L51",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasDecomposition"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_exact",
+        "QuaternionComplexity.hamilton_iff_budget",
+        "QuaternionComplexity.hamilton_front"
+      ],
+      "source": "front",
+      "target": "exact"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+        "QuaternionComplexity.matrix_two_tensorRank"
+      ],
+      "source": "matrix-two-rank",
+      "target": "tensor-rank-sum-sq"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_tensorRank_field",
+        "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq"
+      ],
+      "source": "tensor-rank-not-sum-sq",
+      "target": "tensor-rank-field"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.tensorRank_real",
+        "QuaternionComplexity.tensorRank_ordered"
+      ],
+      "source": "tensor-rank-ordered",
+      "target": "tensor-rank-real"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_tensorRank_complex",
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
+      ],
+      "source": "tensor-rank-sum-sq",
+      "target": "tensor-rank-complex"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_tensorRank_field",
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
+      ],
+      "source": "tensor-rank-sum-sq",
+      "target": "tensor-rank-field"
+    }
+  ],
+  "lemmas": {
+    "QuaternionComplexity.BilinearAt.raise_counts": {
+      "display_name": "QuaternionComplexity.BilinearAt.raise_counts",
+      "doc": null,
+      "kind": "theorem",
+      "line": 98,
+      "module": "QuaternionComplexity.Pareto",
+      "name": "QuaternionComplexity.BilinearAt.raise_counts",
+      "private": false,
+      "signature": "QuaternionComplexity.BilinearAt.raise_counts.{u_1} {F : Type u_1} [Field F] {a b d p g m k : ℕ}\n  {f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F}\n  (h : QuaternionComplexity.BilinearAt f p g) (hp : 0 < p) (hm : p ≤ m) (hg : g ≤ k) :\n  QuaternionComplexity.BilinearAt f m k",
+      "source": "theorem BilinearAt.raise_counts (h : BilinearAt f p g) (hp : 0 < p) (hm : p ≤ m) (hg : g ≤ k) :\n    BilinearAt f m k",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Pareto.lean#L98"
+    },
+    "QuaternionComplexity.BilinearLiveAt.feasible": {
+      "display_name": "QuaternionComplexity.BilinearLiveAt.feasible",
+      "doc": null,
+      "kind": "theorem",
+      "line": 15,
+      "module": "QuaternionComplexity.High.Fixed",
+      "name": "QuaternionComplexity.BilinearLiveAt.feasible",
+      "private": false,
+      "signature": "QuaternionComplexity.BilinearLiveAt.feasible.{u_1} {F : Type u_1} [Field F] {a b d p g : ℕ}\n  {f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F}\n  (h : QuaternionComplexity.BilinearLiveAt f p g) : QuaternionComplexity.BilinearAt f p g",
+      "source": "theorem BilinearLiveAt.feasible {f : Vec a F → Vec b F → Vec d F} (h : BilinearLiveAt f p g) :\n    BilinearAt f p g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Fixed.lean#L15"
+    },
+    "QuaternionComplexity.BilinearLiveAt.raise_gates": {
+      "display_name": "QuaternionComplexity.BilinearLiveAt.raise_gates",
+      "doc": null,
+      "kind": "theorem",
+      "line": 89,
+      "module": "QuaternionComplexity.Pareto",
+      "name": "QuaternionComplexity.BilinearLiveAt.raise_gates",
+      "private": false,
+      "signature": "QuaternionComplexity.BilinearLiveAt.raise_gates.{u_1} {F : Type u_1} [Field F] {a b d p g k : ℕ}\n  {f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F}\n  (h : QuaternionComplexity.BilinearLiveAt f p g) (hp : 0 < p) (hg : g ≤ k) : QuaternionComplexity.BilinearLiveAt f p k",
+      "source": "theorem BilinearLiveAt.raise_gates (h : BilinearLiveAt f p g) (hp : 0 < p) (hg : g ≤ k) :\n    BilinearLiveAt f p k",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Pareto.lean#L89"
+    },
+    "QuaternionComplexity.HasDecomposition.eight_le": {
+      "display_name": "QuaternionComplexity.HasDecomposition.eight_le",
+      "doc": "Over every ordered field, every decomposition has at least eight terms. ",
+      "kind": "theorem",
+      "line": 40,
+      "module": "QuaternionComplexity.TensorRank",
+      "name": "QuaternionComplexity.HasDecomposition.eight_le",
+      "private": false,
+      "signature": "QuaternionComplexity.HasDecomposition.eight_le.{u_1} {F : Type u_1} [Field F] {n : ℕ} [LinearOrder F]\n  [IsStrictOrderedRing F] (h : QuaternionComplexity.HasDecomposition F n) : 8 ≤ n",
+      "source": "/-- Over every ordered field, every decomposition has at least eight terms. -/\ntheorem HasDecomposition.eight_le [LinearOrder F] [IsStrictOrderedRing F]\n    (h : HasDecomposition F n) : 8 ≤ n",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean#L40"
+    },
+    "QuaternionComplexity.HasTensorRank.of_equiv": {
+      "display_name": "QuaternionComplexity.HasTensorRank.of_equiv",
+      "doc": null,
+      "kind": "theorem",
+      "line": 78,
+      "module": "QuaternionComplexity.TensorRank.Basic",
+      "name": "QuaternionComplexity.HasTensorRank.of_equiv",
+      "private": false,
+      "signature": "QuaternionComplexity.HasTensorRank.of_equiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} [CommRing R] {n : ℕ}\n  {X : Type u_2} {Y : Type u_3} {Z : Type u_4} {X' : Type u_5} {Y' : Type u_6} {Z' : Type u_7} [AddCommGroup X]\n  [AddCommGroup Y] [AddCommGroup Z] [AddCommGroup X'] [AddCommGroup Y'] [AddCommGroup Z'] [_root_.Module R X]\n  [_root_.Module R Y] [_root_.Module R Z] [_root_.Module R X'] [_root_.Module R Y'] [_root_.Module R Z'] {f : X → Y → Z}\n  {g : X' → Y' → Z'} (h : QuaternionComplexity.HasTensorRank R g n) (l : X ≃ₗ[R] X') (r : Y ≃ₗ[R] Y') (p : Z ≃ₗ[R] Z')\n  (e : ∀ (x : X) (y : Y), p (f x y) = g (l x) (r y)) : QuaternionComplexity.HasTensorRank R f n",
+      "source": "theorem HasTensorRank.of_equiv (h : HasTensorRank R g n)\n    (l : X ≃ₗ[R] X') (r : Y ≃ₗ[R] Y') (p : Z ≃ₗ[R] Z')\n    (e : ∀ x y, p (f x y) = g (l x) (r y)) : HasTensorRank R f n",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Basic.lean#L78"
+    },
+    "QuaternionComplexity.Witness.mul10_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul10_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 105,
+      "module": "QuaternionComplexity.Witness.Mul10",
+      "name": "QuaternionComplexity.Witness.mul10_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul10_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 10 21",
+      "source": "theorem mul10_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 10 21",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul10.lean#L105"
+    },
+    "QuaternionComplexity.Witness.mul11_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul11_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 102,
+      "module": "QuaternionComplexity.Witness.Mul11",
+      "name": "QuaternionComplexity.Witness.mul11_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul11_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 11 19",
+      "source": "theorem mul11_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 11 19",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul11.lean#L102"
+    },
+    "QuaternionComplexity.Witness.mul12_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul12_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 97,
+      "module": "QuaternionComplexity.Witness.Mul12",
+      "name": "QuaternionComplexity.Witness.mul12_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul12_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 12 16",
+      "source": "theorem mul12_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 12 16",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul12.lean#L97"
+    },
+    "QuaternionComplexity.Witness.mul15_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul15_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 98,
+      "module": "QuaternionComplexity.Witness.Mul15",
+      "name": "QuaternionComplexity.Witness.mul15_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul15_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 15 15",
+      "source": "theorem mul15_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 15 15",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul15.lean#L98"
+    },
+    "QuaternionComplexity.Witness.mul16_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul16_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 89,
+      "module": "QuaternionComplexity.Witness.Mul16",
+      "name": "QuaternionComplexity.Witness.mul16_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul16_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 16 12",
+      "source": "theorem mul16_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 16 12",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul16.lean#L89"
+    },
+    "QuaternionComplexity.Witness.mul8_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul8_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 111,
+      "module": "QuaternionComplexity.Witness.Mul8",
+      "name": "QuaternionComplexity.Witness.mul8_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul8_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 8 25",
+      "source": "theorem mul8_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 8 25",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul8.lean#L111"
+    },
+    "QuaternionComplexity.Witness.mul9_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul9_attains",
+      "doc": null,
+      "kind": "theorem",
+      "line": 108,
+      "module": "QuaternionComplexity.Witness.Mul9",
+      "name": "QuaternionComplexity.Witness.mul9_attains",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul9_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 9 23",
+      "source": "theorem mul9_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 9 23",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul9.lean#L108"
+    },
+    "QuaternionComplexity.hamilton_eq_mul": {
+      "display_name": "QuaternionComplexity.hamilton_eq_mul",
+      "doc": null,
+      "kind": "theorem",
+      "line": 12,
+      "module": "QuaternionComplexity.Coordinates",
+      "name": "QuaternionComplexity.hamilton_eq_mul",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_eq_mul.{u_1} {R : Type u_1} [CommRing R] (a b : Quaternion R) :\n  QuaternionComplexity.hamilton ((Quaternion.equivTuple R) a) ((Quaternion.equivTuple R) b) =\n    (Quaternion.equivTuple R) (a * b)",
+      "source": "theorem hamilton_eq_mul (a b : ℍ[R]) :\n    hamilton (equivTuple R a) (equivTuple R b) = equivTuple R (a*b)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Coordinates.lean#L12"
+    },
+    "QuaternionComplexity.hamilton_high_cover": {
+      "display_name": "QuaternionComplexity.hamilton_high_cover",
+      "doc": null,
+      "kind": "theorem",
+      "line": 68,
+      "module": "QuaternionComplexity.High.Fixed",
+      "name": "QuaternionComplexity.hamilton_high_cover",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_high_cover.{u_1} {F : Type u_1} [Field F] {p g : ℕ} [CharZero F]\n  (h : QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g) (hp : 12 ≤ p) :\n  12 ≤ p ∧ 16 ≤ g ∨ 15 ≤ p ∧ 15 ≤ g ∨ 16 ≤ p ∧ 12 ≤ g",
+      "source": "theorem hamilton_high_cover (h : BilinearAt (hamilton (F := F)) p g) (hp : 12 ≤ p) :\n    (12 ≤ p ∧ 16 ≤ g) ∨ (15 ≤ p ∧ 15 ≤ g) ∨ (16 ≤ p ∧ 12 ≤ g)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Fixed.lean#L68"
+    },
+    "QuaternionComplexity.hamilton_iff_budget": {
+      "display_name": "QuaternionComplexity.hamilton_iff_budget",
+      "doc": "A direct decision criterion for simultaneous upper budgets. ",
+      "kind": "theorem",
+      "line": 55,
+      "module": "QuaternionComplexity.Hamilton.Front",
+      "name": "QuaternionComplexity.hamilton_iff_budget",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_iff_budget.{u_2} (F : Type u_2) [Field F] [CharZero F] (m k : ℕ) :\n  (∃ p g, QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g ∧ p ≤ m ∧ g ≤ k) ↔\n    8 ≤ m ∧ 25 ≤ k ∨\n      9 ≤ m ∧ 23 ≤ k ∨ 10 ≤ m ∧ 21 ≤ k ∨ 11 ≤ m ∧ 19 ≤ k ∨ 12 ≤ m ∧ 16 ≤ k ∨ 15 ≤ m ∧ 15 ≤ k ∨ 16 ≤ m ∧ 12 ≤ k",
+      "source": "/-- A direct decision criterion for simultaneous upper budgets. -/\ntheorem hamilton_iff_budget (F : Type*) [Field F] [CharZero F] (m k : ℕ) :\n    (∃ p g, BilinearAt (hamilton (F := F)) p g ∧ p ≤ m ∧ g ≤ k) ↔\n      (8 ≤ m ∧ 25 ≤ k) ∨ (9 ≤ m ∧ 23 ≤ k) ∨ (10 ≤ m ∧ 21 ≤ k) ∨ (11 ≤ m ∧ 19 ≤ k) ∨\n      (12 ≤ m ∧ 16 ≤ k) ∨ (15 ≤ m ∧ 15 ≤ k) ∨ (16 ≤ m ∧ 12 ≤ k)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Front.lean#L55"
+    },
+    "QuaternionComplexity.hamilton_live_min": {
+      "display_name": "QuaternionComplexity.hamilton_live_min",
+      "doc": null,
+      "kind": "theorem",
+      "line": 23,
+      "module": "QuaternionComplexity.Hamilton.Counts",
+      "name": "QuaternionComplexity.hamilton_live_min",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_live_min.{u_1} (F : Type u_1) [Field F] [CharZero F] (p : ℕ) (hp : 8 ≤ p) :\n  QuaternionComplexity.IsGateMin (QuaternionComplexity.BilinearLiveAt QuaternionComplexity.hamilton) p\n    (QuaternionComplexity.hamiltonLiveGates p)",
+      "source": "theorem hamilton_live_min (p : ℕ) (hp : 8 ≤ p) :\n    IsGateMin (BilinearLiveAt (hamilton (F := F))) p (hamiltonLiveGates p)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean#L23"
+    },
+    "QuaternionComplexity.hamilton_low_cover": {
+      "display_name": "QuaternionComplexity.hamilton_low_cover",
+      "doc": null,
+      "kind": "theorem",
+      "line": 14,
+      "module": "QuaternionComplexity.Hamilton.Front",
+      "name": "QuaternionComplexity.hamilton_low_cover",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_low_cover.{u_1} {F : Type u_1} [Field F] [CharZero F] {p g : ℕ}\n  (h : QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g) (hp : p ≤ 11) :\n  8 ≤ p ∧ 25 ≤ g ∨ 9 ≤ p ∧ 23 ≤ g ∨ 10 ≤ p ∧ 21 ≤ g ∨ 11 ≤ p ∧ 19 ≤ g",
+      "source": "theorem hamilton_low_cover (h : BilinearAt (hamilton (F := F)) p g) (hp : p ≤ 11) :\n    (8 ≤ p ∧ 25 ≤ g) ∨ (9 ≤ p ∧ 23 ≤ g) ∨\n    (10 ≤ p ∧ 21 ≤ g) ∨ (11 ≤ p ∧ 19 ≤ g)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Front.lean#L14"
+    },
+    "QuaternionComplexity.hamilton_lower": {
+      "display_name": "QuaternionComplexity.hamilton_lower",
+      "doc": null,
+      "kind": "theorem",
+      "line": 14,
+      "module": "QuaternionComplexity.High.Optimal",
+      "name": "QuaternionComplexity.hamilton_lower",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_lower.{u_1} {F : Type u_1} [Field F] [CharZero F] {p g : ℕ}\n  (h : QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g) : 28 ≤ p + g",
+      "source": "theorem hamilton_lower {F : Type*} [Field F] [CharZero F] {p g : ℕ}\n    (h : BilinearAt (hamilton (F := F)) p g) : 28 ≤ p+g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean#L14"
+    },
+    "QuaternionComplexity.hamilton_min_products": {
+      "display_name": "QuaternionComplexity.hamilton_min_products",
+      "doc": null,
+      "kind": "theorem",
+      "line": 26,
+      "module": "QuaternionComplexity.Hamilton.Low",
+      "name": "QuaternionComplexity.hamilton_min_products",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_min_products.{u_1} {F : Type u_1} [Field F] [CharZero F] {p g : ℕ}\n  (h : QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g) : 8 ≤ p",
+      "source": "theorem hamilton_min_products (h : BilinearAt (hamilton (F := F)) p g) : 8 ≤ p",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Low.lean#L26"
+    },
+    "QuaternionComplexity.hamilton_tensorRank_of_anisotropic": {
+      "display_name": "QuaternionComplexity.hamilton_tensorRank_of_anisotropic",
+      "doc": "If the sum of four squares is anisotropic, then quaternion multiplication\nhas tensor rank eight. ",
+      "kind": "theorem",
+      "line": 65,
+      "module": "QuaternionComplexity.Split.Division",
+      "name": "QuaternionComplexity.hamilton_tensorRank_of_anisotropic",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_tensorRank_of_anisotropic.{u_1} {F : Type u_1} [Field F]\n  (hF : QuaternionComplexity.SumSqAnisotropic F 4) : QuaternionComplexity.HasTensorRank F (fun x y => x * y) 8",
+      "source": "/-- If the sum of four squares is anisotropic, then quaternion multiplication\nhas tensor rank eight. -/\ntheorem hamilton_tensorRank_of_anisotropic (hF : SumSqAnisotropic F 4) :\n    HasTensorRank F (fun x y : ℍ[F] => x * y) 8",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Division.lean#L65"
+    },
+    "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq": {
+      "display_name": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "doc": "If `-1` is not a sum of two squares in `F`, then quaternion multiplication\nover `F` has tensor rank eight. ",
+      "kind": "theorem",
+      "line": 74,
+      "module": "QuaternionComplexity.Split.Division",
+      "name": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq.{u_1} {F : Type u_1} [Field F] (h : ¬∃ u v, u ^ 2 + v ^ 2 = -1) :\n  QuaternionComplexity.HasTensorRank F (fun x y => x * y) 8",
+      "source": "/-- If `-1` is not a sum of two squares in `F`, then quaternion multiplication\nover `F` has tensor rank eight. -/\ntheorem hamilton_tensorRank_of_not_sum_sq (h : ¬ ∃ u v : F, u ^ 2 + v ^ 2 = -1) :\n    HasTensorRank F (fun x y : ℍ[F] => x * y) 8",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Division.lean#L74"
+    },
+    "QuaternionComplexity.hamilton_tensorRank_of_sum_sq": {
+      "display_name": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "doc": "When `2 ≠ 0` and `-1` is a sum of two squares, quaternion multiplication\nhas tensor rank seven. ",
+      "kind": "theorem",
+      "line": 65,
+      "module": "QuaternionComplexity.Split.Matrix",
+      "name": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "private": false,
+      "signature": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq.{u_1} {F : Type u_1} [Field F] (h2 : 2 ≠ 0)\n  (h : ∃ u v, u ^ 2 + v ^ 2 = -1) : QuaternionComplexity.HasTensorRank F (fun x y => x * y) 7",
+      "source": "/-- When `2 ≠ 0` and `-1` is a sum of two squares, quaternion multiplication\nhas tensor rank seven. -/\ntheorem hamilton_tensorRank_of_sum_sq (h2 : (2 : F) ≠ 0)\n    (h : ∃ u v : F, u ^ 2 + v ^ 2 = -1) :\n    HasTensorRank F (fun x y : ℍ[F] => x * y) 7",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Matrix.lean#L65"
+    },
+    "QuaternionComplexity.hasDecomposition_eight": {
+      "display_name": "QuaternionComplexity.hasDecomposition_eight",
+      "doc": "Eight terms suffice over every field of characteristic zero. ",
+      "kind": "theorem",
+      "line": 36,
+      "module": "QuaternionComplexity.TensorRank",
+      "name": "QuaternionComplexity.hasDecomposition_eight",
+      "private": false,
+      "signature": "QuaternionComplexity.hasDecomposition_eight.{u_1} {F : Type u_1} [Field F] [CharZero F] :\n  QuaternionComplexity.HasDecomposition F 8",
+      "source": "/-- Eight terms suffice over every field of characteristic zero. -/\ntheorem hasDecomposition_eight [CharZero F] : HasDecomposition F 8",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean#L36"
+    },
+    "QuaternionComplexity.matrix_two_decomposition_seven": {
+      "display_name": "QuaternionComplexity.matrix_two_decomposition_seven",
+      "doc": "Strassen's algorithm: seven products suffice over every commutative ring. ",
+      "kind": "theorem",
+      "line": 34,
+      "module": "QuaternionComplexity.Split.Strassen",
+      "name": "QuaternionComplexity.matrix_two_decomposition_seven",
+      "private": false,
+      "signature": "QuaternionComplexity.matrix_two_decomposition_seven.{u_1} {R : Type u_1} [CommRing R] :\n  QuaternionComplexity.HasTensorDecomposition R (fun X Y => X * Y) 7",
+      "source": "/-- Strassen's algorithm: seven products suffice over every commutative ring. -/\ntheorem matrix_two_decomposition_seven :\n    HasTensorDecomposition R (fun X Y : Matrix (Fin 2) (Fin 2) R => X * Y) 7",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Strassen.lean#L34"
+    },
+    "QuaternionComplexity.matrix_two_seven_le": {
+      "display_name": "QuaternionComplexity.matrix_two_seven_le",
+      "doc": "Every decomposition of the product of `2 × 2` matrices over a field has at\nleast seven terms. A change of basis `Y ↦ Y U`, `Z ↦ Z U⁻¹` first makes the\noutput of one term have first row `(0, 1)`. ",
+      "kind": "theorem",
+      "line": 175,
+      "module": "QuaternionComplexity.Split.Lower",
+      "name": "QuaternionComplexity.matrix_two_seven_le",
+      "private": false,
+      "signature": "QuaternionComplexity.matrix_two_seven_le.{u_1} {F : Type u_1} [Field F] {n : ℕ}\n  (h : QuaternionComplexity.HasTensorDecomposition F (fun X Y => X * Y) n) : 7 ≤ n",
+      "source": "/-- Every decomposition of the product of `2 × 2` matrices over a field has at\nleast seven terms. A change of basis `Y ↦ Y U`, `Z ↦ Z U⁻¹` first makes the\noutput of one term have first row `(0, 1)`. -/\ntheorem matrix_two_seven_le\n    (h : HasTensorDecomposition F (fun X Y : Matrix (Fin 2) (Fin 2) F => X * Y) n) :\n    7 ≤ n",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Lower.lean#L175"
+    },
+    "QuaternionComplexity.matrix_two_tensorRank": {
+      "display_name": "QuaternionComplexity.matrix_two_tensorRank",
+      "doc": "The tensor rank of `2 × 2` matrix multiplication over every field is seven. ",
+      "kind": "theorem",
+      "line": 44,
+      "module": "QuaternionComplexity.Split.Strassen",
+      "name": "QuaternionComplexity.matrix_two_tensorRank",
+      "private": false,
+      "signature": "QuaternionComplexity.matrix_two_tensorRank.{u_2} (F : Type u_2) [Field F] :\n  QuaternionComplexity.HasTensorRank F (fun X Y => X * Y) 7",
+      "source": "/-- The tensor rank of `2 × 2` matrix multiplication over every field is seven. -/\ntheorem matrix_two_tensorRank (F : Type*) [Field F] :\n    HasTensorRank F (fun X Y : Matrix (Fin 2) (Fin 2) F => X * Y) 7",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Strassen.lean#L44"
+    },
+    "QuaternionComplexity.splitMatrix_mul": {
+      "display_name": "QuaternionComplexity.splitMatrix_mul",
+      "doc": null,
+      "kind": "theorem",
+      "line": 28,
+      "module": "QuaternionComplexity.Split.Matrix",
+      "name": "QuaternionComplexity.splitMatrix_mul",
+      "private": false,
+      "signature": "QuaternionComplexity.splitMatrix_mul.{u_1} {F : Type u_1} [Field F] {u v : F} (h : u ^ 2 + v ^ 2 = -1)\n  (x y : Quaternion F) :\n  QuaternionComplexity.splitMatrix u v (x * y) =\n    QuaternionComplexity.splitMatrix u v x * QuaternionComplexity.splitMatrix u v y",
+      "source": "theorem splitMatrix_mul {u v : F} (h : u ^ 2 + v ^ 2 = -1) (x y : ℍ[F]) :\n    splitMatrix u v (x * y) = splitMatrix u v x * splitMatrix u v y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Matrix.lean#L28"
+    },
+    "QuaternionComplexity.sumSqAnisotropic_of_not_sum_sq": {
+      "display_name": "QuaternionComplexity.sumSqAnisotropic_of_not_sum_sq",
+      "doc": "If `-1` is not a sum of two squares, then the sum of four squares vanishes\nonly at zero. A nonzero coordinate of a zero would write `-1` as a sum of three\nsquares. ",
+      "kind": "theorem",
+      "line": 25,
+      "module": "QuaternionComplexity.Split.Division",
+      "name": "QuaternionComplexity.sumSqAnisotropic_of_not_sum_sq",
+      "private": false,
+      "signature": "QuaternionComplexity.sumSqAnisotropic_of_not_sum_sq.{u_1} {F : Type u_1} [Field F] (h : ¬∃ u v, u ^ 2 + v ^ 2 = -1) :\n  QuaternionComplexity.SumSqAnisotropic F 4",
+      "source": "/-- If `-1` is not a sum of two squares, then the sum of four squares vanishes\nonly at zero. A nonzero coordinate of a zero would write `-1` as a sum of three\nsquares. -/\ntheorem sumSqAnisotropic_of_not_sum_sq (h : ¬ ∃ u v : F, u ^ 2 + v ^ 2 = -1) :\n    SumSqAnisotropic F 4",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Division.lean#L25"
+    },
+    "QuaternionComplexity.tensorRank_ordered": {
+      "display_name": "QuaternionComplexity.tensorRank_ordered",
+      "doc": "The tensor rank of quaternion multiplication over every ordered field is eight. ",
+      "kind": "theorem",
+      "line": 46,
+      "module": "QuaternionComplexity.TensorRank",
+      "name": "QuaternionComplexity.tensorRank_ordered",
+      "private": false,
+      "signature": "QuaternionComplexity.tensorRank_ordered.{u_2} (F : Type u_2) [Field F] [LinearOrder F] [IsStrictOrderedRing F] :\n  IsLeast {n | QuaternionComplexity.HasDecomposition F n} 8",
+      "source": "/-- The tensor rank of quaternion multiplication over every ordered field is eight. -/\ntheorem tensorRank_ordered (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F] :\n    IsLeast {n | HasDecomposition F n} 8",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean#L46"
+    }
+  },
+  "nodes": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000003"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-real",
+      "lemmas": [
+        "QuaternionComplexity.tensorRank_ordered"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasDecomposition",
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.tensorRank_real"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.tensorRank_real",
+      "statement_declaration": "QuaternionComplexity.tensorRank_real",
+      "statement_module": "QuaternionComplexity.TensorRank",
+      "statement_sha256": "d2880b823bfe002027be8a7bffe781839d538b9f17df5c3bb1da31404f30582d",
+      "statement_type": "IsLeast.{0} (Set.ofPred.{0} fun n => QuaternionComplexity.HasDecomposition.{0} ℝ n) 8",
+      "status": "proved",
+      "title": "Tensor rank 8 over the real numbers",
+      "witness": "QuaternionComplexity.tensorRank_real",
+      "witness_module": "QuaternionComplexity.TensorRank",
+      "witness_type": "IsLeast.{0} (Set.ofPred.{0} fun n => QuaternionComplexity.HasDecomposition.{0} ℝ n) 8"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-ordered",
+      "lemmas": [
+        "QuaternionComplexity.HasDecomposition.eight_le",
+        "QuaternionComplexity.hasDecomposition_eight"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasDecomposition",
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.tensorRank_ordered"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/TensorRank.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.tensorRank_ordered",
+      "statement_declaration": "QuaternionComplexity.tensorRank_ordered",
+      "statement_module": "QuaternionComplexity.TensorRank",
+      "statement_sha256": "857969a104ff3316a4cb1a01a40534d34a72aac3384442a4c3f142dd4c938b08",
+      "statement_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [inst_1 : LinearOrder.{u_2} F] [IsStrictOrderedRing.{u_2} F],\n  IsLeast.{0} (Set.ofPred.{0} fun n => QuaternionComplexity.HasDecomposition.{u_2} F n) 8",
+      "status": "proved",
+      "title": "Tensor rank 8 over every ordered field",
+      "witness": "QuaternionComplexity.tensorRank_ordered",
+      "witness_module": "QuaternionComplexity.TensorRank",
+      "witness_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [inst_1 : LinearOrder.{u_2} F] [IsStrictOrderedRing.{u_2} F],\n  IsLeast.{0} (Set.ofPred.{0} fun n => QuaternionComplexity.HasDecomposition.{u_2} F n) 8"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000059"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-not-sum-sq",
+      "lemmas": [
+        "QuaternionComplexity.hamilton_tensorRank_of_anisotropic",
+        "QuaternionComplexity.sumSqAnisotropic_of_not_sum_sq"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Division.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Division.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "statement_declaration": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "statement_module": "QuaternionComplexity.Split.Division",
+      "statement_sha256": "d1cc23f88a66f5a4f98298b7d3bd9e36e411ee1e4bfcdee647776838e72296e2",
+      "statement_type": "∀ {F : Type u_1} [inst : Field.{u_1} F],\n  (¬∃ u v, Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1)) →\n    IsLeast.{0}\n      (Set.ofPred.{0} fun n =>\n        QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F (fun x y => HMul.hMul.{u_1, u_1, u_1} x y) n)\n      8",
+      "status": "proved",
+      "title": "Tensor rank 8 when -1 is not a sum of two squares",
+      "witness": "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+      "witness_module": "QuaternionComplexity.Split.Division",
+      "witness_type": "∀ {F : Type u_1} [inst : Field.{u_1} F],\n  (¬∃ u v, Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1)) →\n    IsLeast.{0}\n      (Set.ofPred.{0} fun n =>\n        QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F (fun x y => HMul.hMul.{u_1, u_1, u_1} x y) n)\n      8"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000065"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "matrix-two-rank",
+      "lemmas": [
+        "QuaternionComplexity.matrix_two_decomposition_seven",
+        "QuaternionComplexity.matrix_two_seven_le"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.matrix_two_tensorRank"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Strassen.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Strassen.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.matrix_two_tensorRank",
+      "statement_declaration": "QuaternionComplexity.matrix_two_tensorRank",
+      "statement_module": "QuaternionComplexity.Split.Strassen",
+      "statement_sha256": "a882992c7341e902b088f8900da46da676d61fda8d73dd4d5be1e502aabc2458",
+      "statement_type": "∀ (F : Type u_2) [inst : Field.{u_2} F],\n  IsLeast.{0}\n    (Set.ofPred.{0} fun n =>\n      QuaternionComplexity.HasTensorDecomposition.{u_2, u_2, u_2, u_2} F (fun X Y => HMul.hMul.{u_2, u_2, u_2} X Y) n)\n    7",
+      "status": "proved",
+      "title": "Tensor rank 7 for 2 by 2 matrix multiplication over every field",
+      "witness": "QuaternionComplexity.matrix_two_tensorRank",
+      "witness_module": "QuaternionComplexity.Split.Strassen",
+      "witness_type": "∀ (F : Type u_2) [inst : Field.{u_2} F],\n  IsLeast.{0}\n    (Set.ofPred.{0} fun n =>\n      QuaternionComplexity.HasTensorDecomposition.{u_2, u_2, u_2, u_2} F (fun X Y => HMul.hMul.{u_2, u_2, u_2} X Y) n)\n    7"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000058"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-sum-sq",
+      "lemmas": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.matrix_two_tensorRank",
+        "QuaternionComplexity.splitMatrix_mul"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Matrix.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Matrix.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "statement_declaration": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "statement_module": "QuaternionComplexity.Split.Matrix",
+      "statement_sha256": "139092d1f3113a1f14937cbf87a2c02006793814b6c05e67663e681af2966b16",
+      "statement_type": "∀ {F : Type u_1} [inst : Field.{u_1} F],\n  Ne.{u_1 + 1} 2 0 →\n    (∃ u v, Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1)) →\n      IsLeast.{0}\n        (Set.ofPred.{0} fun n =>\n          QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F (fun x y => HMul.hMul.{u_1, u_1, u_1} x y)\n            n)\n        7",
+      "status": "proved",
+      "title": "Tensor rank 7 when -1 is a sum of two squares",
+      "witness": "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
+      "witness_module": "QuaternionComplexity.Split.Matrix",
+      "witness_type": "∀ {F : Type u_1} [inst : Field.{u_1} F],\n  Ne.{u_1 + 1} 2 0 →\n    (∃ u v, Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1)) →\n      IsLeast.{0}\n        (Set.ofPred.{0} fun n =>\n          QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F (fun x y => HMul.hMul.{u_1, u_1, u_1} x y)\n            n)\n        7"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-field",
+      "lemmas": [
+        "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.hamilton_tensorRank_field"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Front.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_tensorRank_field",
+      "statement_declaration": "QuaternionComplexity.hamilton_tensorRank_field",
+      "statement_module": "QuaternionComplexity.Split.Front",
+      "statement_sha256": "307bb446fff18c6d7a2ae52358f84bd07108c7246de56dd43b689d48d4e0e084",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  Ne.{u_1 + 1} 2 0 →\n    IsLeast.{0}\n      (Set.ofPred.{0} fun n =>\n        QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F (fun x y => HMul.hMul.{u_1, u_1, u_1} x y) n)\n      (ite.{1}\n        (∃ u v,\n          Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1))\n        7 8)",
+      "status": "proved",
+      "title": "Tensor rank 7 or 8 over every field of characteristic other than 2",
+      "witness": "QuaternionComplexity.hamilton_tensorRank_field",
+      "witness_module": "QuaternionComplexity.Split.Front",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  Ne.{u_1 + 1} 2 0 →\n    IsLeast.{0}\n      (Set.ofPred.{0} fun n =>\n        QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F (fun x y => HMul.hMul.{u_1, u_1, u_1} x y) n)\n      (ite.{1}\n        (∃ u v,\n          Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1))\n        7 8)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000057"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-complex",
+      "lemmas": [
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.hamilton_tensorRank_complex"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Split/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Split/Front.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_tensorRank_complex",
+      "statement_declaration": "QuaternionComplexity.hamilton_tensorRank_complex",
+      "statement_module": "QuaternionComplexity.Split.Front",
+      "statement_sha256": "5f8e71a0e75b1d84c95ecd1874ed182e52ccca05f0a87ec1a0a212a3efbcb28f",
+      "statement_type": "IsLeast.{0}\n  (Set.ofPred.{0} fun n =>\n    QuaternionComplexity.HasTensorDecomposition.{0, 0, 0, 0} ℂ (fun x y => HMul.hMul.{0, 0, 0} x y) n)\n  7",
+      "status": "proved",
+      "title": "Tensor rank 7 over the complex numbers",
+      "witness": "QuaternionComplexity.hamilton_tensorRank_complex",
+      "witness_module": "QuaternionComplexity.Split.Front",
+      "witness_type": "IsLeast.{0}\n  (Set.ofPred.{0} fun n =>\n    QuaternionComplexity.HasTensorDecomposition.{0, 0, 0, 0} ℂ (fun x y => HMul.hMul.{0, 0, 0} x y) n)\n  7"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000005"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "front",
+      "lemmas": [
+        "QuaternionComplexity.Witness.mul10_attains",
+        "QuaternionComplexity.Witness.mul11_attains",
+        "QuaternionComplexity.Witness.mul12_attains",
+        "QuaternionComplexity.Witness.mul15_attains",
+        "QuaternionComplexity.Witness.mul16_attains",
+        "QuaternionComplexity.Witness.mul8_attains",
+        "QuaternionComplexity.Witness.mul9_attains",
+        "QuaternionComplexity.hamilton_high_cover",
+        "QuaternionComplexity.hamilton_low_cover"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_front"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Hamilton/Front.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Front.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_front",
+      "statement_declaration": "QuaternionComplexity.hamilton_front",
+      "statement_module": "QuaternionComplexity.Hamilton.Front",
+      "statement_sha256": "14c43e32252bc33056a80901d53583069f97667cfa788be60316f9693f853dcc",
+      "statement_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.hamilton.{u_2})\n    (List.cons.{0} (Prod.mk.{0, 0} 8 25)\n      (List.cons.{0} (Prod.mk.{0, 0} 9 23)\n        (List.cons.{0} (Prod.mk.{0, 0} 10 21)\n          (List.cons.{0} (Prod.mk.{0, 0} 11 19)\n            (List.cons.{0} (Prod.mk.{0, 0} 12 16)\n              (List.cons.{0} (Prod.mk.{0, 0} 15 15) (List.cons.{0} (Prod.mk.{0, 0} 16 12) List.nil.{0})))))))",
+      "status": "proved",
+      "title": "The Pareto front of products and additions",
+      "witness": "QuaternionComplexity.hamilton_front",
+      "witness_module": "QuaternionComplexity.Hamilton.Front",
+      "witness_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.hamilton.{u_2})\n    (List.cons.{0} (Prod.mk.{0, 0} 8 25)\n      (List.cons.{0} (Prod.mk.{0, 0} 9 23)\n        (List.cons.{0} (Prod.mk.{0, 0} 10 21)\n          (List.cons.{0} (Prod.mk.{0, 0} 11 19)\n            (List.cons.{0} (Prod.mk.{0, 0} 12 16)\n              (List.cons.{0} (Prod.mk.{0, 0} 15 15) (List.cons.{0} (Prod.mk.{0, 0} 16 12) List.nil.{0})))))))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004",
+        "R000006"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "total",
+      "lemmas": [
+        "QuaternionComplexity.Witness.mul12_attains",
+        "QuaternionComplexity.hamilton_lower"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_28"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/High/Optimal.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_28",
+      "statement_declaration": "QuaternionComplexity.hamilton_28",
+      "statement_module": "QuaternionComplexity.High.Optimal",
+      "statement_sha256": "50feaec434715c8f5b1f9c162a418db826503a98c0513763e7e1a724843dbb32",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.BilinearAt.{u_1} QuaternionComplexity.hamilton.{u_1}) 28",
+      "status": "proved",
+      "title": "At least 28 operations in total, and 28 suffice",
+      "witness": "QuaternionComplexity.hamilton_28",
+      "witness_module": "QuaternionComplexity.High.Optimal",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.BilinearAt.{u_1} QuaternionComplexity.hamilton.{u_1}) 28"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "exact",
+      "lemmas": [
+        "QuaternionComplexity.BilinearAt.raise_counts",
+        "QuaternionComplexity.hamilton_iff_budget",
+        "QuaternionComplexity.hamilton_min_products"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonGates",
+        "QuaternionComplexity.hamilton_exact"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Hamilton/Counts.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_exact",
+      "statement_declaration": "QuaternionComplexity.hamilton_exact",
+      "statement_module": "QuaternionComplexity.Hamilton.Counts",
+      "statement_sha256": "70f6025f02510d0f6bb45c91935e0fdbabc352d9a054f953525faf1e0fafe7c2",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F] (p g : ℕ),\n  QuaternionComplexity.BilinearAt.{u_1} QuaternionComplexity.hamilton.{u_1} p g ↔\n    LE.le.{0} 8 p ∧ LE.le.{0} (QuaternionComplexity.hamiltonGates p) g",
+      "status": "proved",
+      "title": "The least number of additions at each number of products",
+      "witness": "QuaternionComplexity.hamilton_exact",
+      "witness_module": "QuaternionComplexity.Hamilton.Counts",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F] (p g : ℕ),\n  QuaternionComplexity.BilinearAt.{u_1} QuaternionComplexity.hamilton.{u_1} p g ↔\n    LE.le.{0} 8 p ∧ LE.le.{0} (QuaternionComplexity.hamiltonGates p) g"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "live",
+      "lemmas": [
+        "QuaternionComplexity.BilinearLiveAt.feasible",
+        "QuaternionComplexity.BilinearLiveAt.raise_gates",
+        "QuaternionComplexity.hamilton_live_min",
+        "QuaternionComplexity.hamilton_min_products"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.live",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.axis",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonLiveGates",
+        "QuaternionComplexity.hamilton_live_iff"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Hamilton/Counts.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Counts.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_live_iff",
+      "statement_declaration": "QuaternionComplexity.hamilton_live_iff",
+      "statement_module": "QuaternionComplexity.Hamilton.Counts",
+      "statement_sha256": "1a52b44e29813bcabcf2f5c13d13c14510c3f9ea7d57966c1cd814c5219371d6",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F] (p g : ℕ),\n  QuaternionComplexity.BilinearLiveAt.{u_1} QuaternionComplexity.hamilton.{u_1} p g ↔\n    LE.le.{0} 8 p ∧ LE.le.{0} (QuaternionComplexity.hamiltonLiveGates p) g",
+      "status": "proved",
+      "title": "The least number of additions when every product is used",
+      "witness": "QuaternionComplexity.hamilton_live_iff",
+      "witness_module": "QuaternionComplexity.Hamilton.Counts",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F] (p g : ℕ),\n  QuaternionComplexity.BilinearLiveAt.{u_1} QuaternionComplexity.hamilton.{u_1} p g ↔\n    LE.le.{0} 8 p ∧ LE.le.{0} (QuaternionComplexity.hamiltonLiveGates p) g"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "mathlib",
+      "lemmas": [
+        "QuaternionComplexity.hamilton_eq_mul"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_iff_mul"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity/Coordinates.lean",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Coordinates.lean"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_iff_mul",
+      "statement_declaration": "QuaternionComplexity.hamilton_iff_mul",
+      "statement_module": "QuaternionComplexity.Coordinates",
+      "statement_sha256": "ad225d6bab1a9b4dd928790a5a2e7a1c80eb6441c50e09aa4a51de1a1ede454e",
+      "statement_type": "∀ {F : Type u_2} [inst : Field.{u_2} F] (p g : ℕ),\n  QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.hamilton.{u_2} p g ↔\n    ∃ l r o c,\n      Eq.{1} c.gates g ∧\n        ∀ (a b : Quaternion.{u_2} F),\n          Eq.{u_2 + 1}\n            (QuaternionComplexity.Circuit.run.{u_2} c ((Quaternion.equivTuple.{u_2} F) a)\n              ((Quaternion.equivTuple.{u_2} F) b))\n            ((Quaternion.equivTuple.{u_2} F) (HMul.hMul.{u_2, u_2, u_2} a b))",
+      "status": "proved",
+      "title": "Circuits for the product of Mathlib's quaternions",
+      "witness": "QuaternionComplexity.hamilton_iff_mul",
+      "witness_module": "QuaternionComplexity.Coordinates",
+      "witness_type": "∀ {F : Type u_2} [inst : Field.{u_2} F] (p g : ℕ),\n  QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.hamilton.{u_2} p g ↔\n    ∃ l r o c,\n      Eq.{1} c.gates g ∧\n        ∀ (a b : Quaternion.{u_2} F),\n          Eq.{u_2 + 1}\n            (QuaternionComplexity.Circuit.run.{u_2} c ((Quaternion.equivTuple.{u_2} F) a)\n              ((Quaternion.equivTuple.{u_2} F) b))\n            ((Quaternion.equivTuple.{u_2} F) (HMul.hMul.{u_2, u_2, u_2} a b))"
+    }
+  ],
+  "reference_evidence": {
+    "QuaternionComplexity.hamilton_exact": {
+      "type_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonGates"
+      ],
+      "value_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.BilinearAt.raise_counts",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonGates",
+        "QuaternionComplexity.hamilton_exact._proof_1",
+        "QuaternionComplexity.hamilton_exact._proof_2",
+        "QuaternionComplexity.hamilton_exact._proof_3",
+        "QuaternionComplexity.hamilton_exact._proof_4",
+        "QuaternionComplexity.hamilton_exact._proof_5",
+        "QuaternionComplexity.hamilton_iff_budget",
+        "QuaternionComplexity.hamilton_min_products"
+      ]
+    },
+    "QuaternionComplexity.hamilton_iff_budget": {
+      "type_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.hamilton"
+      ],
+      "value_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.IsFront.iff_budget",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_front"
+      ]
+    },
+    "QuaternionComplexity.hamilton_tensorRank_complex": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank"
+      ],
+      "value_references": [
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
+      ]
+    },
+    "QuaternionComplexity.hamilton_tensorRank_field": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
+        "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
+      ]
+    },
+    "QuaternionComplexity.hamilton_tensorRank_of_sum_sq": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.matrix_two_tensorRank",
+        "QuaternionComplexity.splitEquiv",
+        "QuaternionComplexity.splitMatrix_mul"
+      ]
+    },
+    "QuaternionComplexity.tensorRank_real": {
+      "type_references": [
+        "QuaternionComplexity.HasDecomposition"
+      ],
+      "value_references": [
+        "QuaternionComplexity.tensorRank_ordered"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "title": "The tensor rank and the operation counts of quaternion multiplication"
+}
