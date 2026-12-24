@@ -1,0 +1,821 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the number fields and their extensions",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Support.Rings",
+   "Catalogue.Properties.QuadraticFields",
+   "Catalogue.Properties.CyclotomicFields",
+   "Catalogue.Properties.NumberFields",
+   "Catalogue.Properties.CubicFieldDiscriminantMinus23",
+   "Catalogue.Properties.CubicFieldDiscriminant49",
+   "Catalogue.Properties.NumberFieldExtensions"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-finite",
+   "title": "Finite ring",
+   "declaration": "Catalogue.Properties.IsFiniteRing",
+   "informal": "A ring $A$ is finite when its underlying set is finite."
+  },
+  {
+   "id": "def-field",
+   "title": "Field",
+   "declaration": "Catalogue.Properties.IsField",
+   "informal": "A ring $A$ is a field when it is commutative, has an element other than $0$, and every nonzero element has a multiplicative inverse."
+  },
+  {
+   "id": "def-simple",
+   "title": "Simple",
+   "declaration": "Catalogue.Properties.IsSimple",
+   "informal": "A ring $A$ is simple when it is not zero and its only two-sided ideals are $0$ and $A$."
+  },
+  {
+   "id": "def-separable",
+   "title": "Separable extension",
+   "declaration": "Catalogue.Properties.IsSeparableExtension",
+   "informal": "A field extension $E$ of $F$ is separable when every element of $E$ is algebraic over $F$ with a minimal polynomial that has distinct roots."
+  },
+  {
+   "id": "def-galois",
+   "title": "Galois extension",
+   "declaration": "Catalogue.Properties.IsGaloisExtension",
+   "informal": "A field extension $E$ of $F$ is Galois when it is separable and normal, that is, the minimal polynomial over $F$ of every element of $E$ splits into linear factors over $E$."
+  },
+  {
+   "id": "def-quadratic-fields",
+   "title": "Quadratic field",
+   "declaration": "Catalogue.QuadraticFields",
+   "informal": "For an integer $d$, the ring $\\mathbb{Q}(\\sqrt{d}) \\coloneqq \\mathbb{Q}[x]/(x^2 - d)$ is the rational vector space with basis $1, \\sqrt{d}$ and the product with $\\sqrt{d}^2 \\coloneqq d$."
+  },
+  {
+   "id": "def-cyclotomic-fields",
+   "title": "Cyclotomic field",
+   "declaration": "Catalogue.CyclotomicFields",
+   "informal": "For a natural number $n$, the ring $\\mathbb{Q}(\\zeta_n) \\coloneqq \\mathbb{Q}[x]/(\\Phi_n)$ is the quotient of $\\mathbb{Q}[x]$ by the $n$-th cyclotomic polynomial $\\Phi_n$, on the coordinates in the power basis $1, \\zeta_n, \\ldots, \\zeta_n^{\\varphi(n) - 1}$."
+  },
+  {
+   "id": "def-number-fields",
+   "title": "Number field",
+   "declaration": "Catalogue.NumberFields",
+   "informal": "For a polynomial $f$ over $\\mathbb{Q}$, the ring $\\mathbb{Q}[x]/(f)$ is the quotient of the polynomial ring by $f$, a number field of degree $n$ when $f$ is irreducible of degree $n$."
+  },
+  {
+   "id": "def-cubic-23",
+   "title": "Cubic field of discriminant -23",
+   "declaration": "Catalogue.CubicFieldDiscriminantMinus23",
+   "informal": "The ring $\\mathbb{Q}[x]/(x^3 - x^2 + 1)$ is the quotient of $\\mathbb{Q}[x]$ by $x^3 - x^2 + 1$."
+  },
+  {
+   "id": "def-cubic-49",
+   "title": "Cubic field of discriminant 49",
+   "declaration": "Catalogue.CubicFieldDiscriminant49",
+   "informal": "The ring $\\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$ is the quotient of $\\mathbb{Q}[x]$ by $x^3 - x^2 - 2x + 1$."
+  },
+  {
+   "id": "def-number-field-extensions",
+   "title": "Extension of a number field",
+   "declaration": "Catalogue.NumberFieldExtensions",
+   "informal": "For a number field $K$ and a polynomial $g$ over $K$, the ring $K[x]/(g)$ is the quotient of $K[x]$ by $g$, an extension of $K$ of degree $m$ when $g$ is irreducible of degree $m$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "qf-field",
+   "title": "Field",
+   "informal": "Let $d$ be an integer that is not a square. Then $\\mathbb{Q}(\\sqrt{d})$ is a field.",
+   "statement": "Catalogue.QuadraticFields.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-unital",
+   "title": "Unital",
+   "informal": "Let $d$ be an integer. Then $\\mathbb{Q}(\\sqrt{d})$ is unital, with identity $1$.",
+   "statement": "Catalogue.QuadraticFields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-associative",
+   "title": "Associative",
+   "informal": "Let $d$ be an integer. Then $\\mathbb{Q}(\\sqrt{d})$ is associative.",
+   "statement": "Catalogue.QuadraticFields.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-commutative",
+   "title": "Commutative",
+   "informal": "Let $d$ be an integer. Then $\\mathbb{Q}(\\sqrt{d})$ is commutative.",
+   "statement": "Catalogue.QuadraticFields.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-simple",
+   "title": "Simple",
+   "informal": "Let $d$ be an integer that is not a square. Then $\\mathbb{Q}(\\sqrt{d})$ is simple.",
+   "statement": "Catalogue.QuadraticFields.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-perfect",
+   "title": "Perfect field",
+   "informal": "Let $d$ be an integer that is not a square. Then $\\mathbb{Q}(\\sqrt{d})$ is a perfect field.",
+   "statement": "Catalogue.QuadraticFields.perfectField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-separable",
+   "title": "Separable",
+   "informal": "Let $d$ be an integer that is not a square. Then $\\mathbb{Q}(\\sqrt{d})$ is a separable extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.QuadraticFields.isSeparableExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-galois",
+   "title": "Galois",
+   "informal": "Let $d$ be an integer that is not a square. Then $\\mathbb{Q}(\\sqrt{d})$ is a Galois extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.QuadraticFields.isGaloisExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-infinite",
+   "title": "Infinite",
+   "informal": "Let $d$ be an integer that is not a square. Then $\\mathbb{Q}(\\sqrt{d})$ is infinite.",
+   "statement": "Catalogue.QuadraticFields.not_isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000957"
+   ]
+  },
+  {
+   "id": "qf-certificate",
+   "title": "The square-class certificate",
+   "informal": "Let $d$ be an integer that is not a square. Then the square-class certificate $\\mathtt{checkSquareClasses}(d) = \\mathtt{true}$ of the model of $\\mathbb{Q}(\\sqrt{d})$ holds, so that the model is a field.",
+   "statement": "Catalogue.QuadraticFields.checkSquareClasses_eq_true",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuadraticFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "cf-field",
+   "title": "Field",
+   "informal": "Let $n \\ge 1$. Then $\\mathbb{Q}(\\zeta_n)$ is a field.",
+   "statement": "Catalogue.CyclotomicFields.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-unital",
+   "title": "Unital",
+   "informal": "Let $n$ be a natural number. Then $\\mathbb{Q}(\\zeta_n)$ is unital, with identity $1$.",
+   "statement": "Catalogue.CyclotomicFields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-associative",
+   "title": "Associative",
+   "informal": "Let $n$ be a natural number. Then $\\mathbb{Q}(\\zeta_n)$ is associative.",
+   "statement": "Catalogue.CyclotomicFields.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-commutative",
+   "title": "Commutative",
+   "informal": "Let $n$ be a natural number. Then $\\mathbb{Q}(\\zeta_n)$ is commutative.",
+   "statement": "Catalogue.CyclotomicFields.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-simple",
+   "title": "Simple",
+   "informal": "Let $n \\ge 1$. Then $\\mathbb{Q}(\\zeta_n)$ is simple.",
+   "statement": "Catalogue.CyclotomicFields.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-perfect",
+   "title": "Perfect field",
+   "informal": "Let $n \\ge 1$. Then $\\mathbb{Q}(\\zeta_n)$ is a perfect field.",
+   "statement": "Catalogue.CyclotomicFields.perfectField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-separable",
+   "title": "Separable",
+   "informal": "Let $n \\ge 1$. Then $\\mathbb{Q}(\\zeta_n)$ is a separable extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.CyclotomicFields.isSeparableExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-infinite",
+   "title": "Infinite",
+   "informal": "Let $n \\ge 1$. Then $\\mathbb{Q}(\\zeta_n)$ is infinite.",
+   "statement": "Catalogue.CyclotomicFields.not_isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "cf-galois",
+   "title": "Galois",
+   "informal": "Let $n \\ge 1$. Then $\\mathbb{Q}(\\zeta_n)$ is a Galois extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.CyclotomicFields.isGaloisExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclotomicFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000960"
+   ]
+  },
+  {
+   "id": "nf-field",
+   "title": "Field",
+   "informal": "Let $f$ be an irreducible polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is a field.",
+   "statement": "Catalogue.NumberFields.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "nf-unital",
+   "title": "Unital",
+   "informal": "Let $f$ be a polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is unital, with identity $1$.",
+   "statement": "Catalogue.NumberFields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "nf-associative",
+   "title": "Associative",
+   "informal": "Let $f$ be a polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is associative.",
+   "statement": "Catalogue.NumberFields.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "nf-commutative",
+   "title": "Commutative",
+   "informal": "Let $f$ be a polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is commutative.",
+   "statement": "Catalogue.NumberFields.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "nf-simple",
+   "title": "Simple",
+   "informal": "Let $f$ be an irreducible polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is simple.",
+   "statement": "Catalogue.NumberFields.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "nf-perfect",
+   "title": "Perfect field",
+   "informal": "Let $f$ be an irreducible polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is a perfect field.",
+   "statement": "Catalogue.NumberFields.perfectField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "nf-separable",
+   "title": "Separable",
+   "informal": "Let $f$ be an irreducible polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is a separable extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.NumberFields.isSeparableExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "nf-infinite",
+   "title": "Infinite",
+   "informal": "Let $f$ be an irreducible polynomial over $\\mathbb{Q}$. Then $\\mathbb{Q}[x]/(f)$ is infinite.",
+   "statement": "Catalogue.NumberFields.not_isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000962"
+   ]
+  },
+  {
+   "id": "c23-irreducible",
+   "title": "The cubic is irreducible",
+   "informal": "Let $f \\coloneqq x^3 - x^2 + 1 \\in \\mathbb{Q}[x]$. Then $f$ is irreducible over $\\mathbb{Q}$.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ]
+  },
+  {
+   "id": "c23-field",
+   "title": "Field",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 + 1)$. Then $K$ is a field.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ],
+   "catalogue": [
+    "O000963"
+   ]
+  },
+  {
+   "id": "c23-unital",
+   "title": "Unital",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 + 1)$. Then $K$ is unital, with identity $1$.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ],
+   "catalogue": [
+    "O000963"
+   ]
+  },
+  {
+   "id": "c23-associative",
+   "title": "Associative",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 + 1)$. Then $K$ is associative.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ],
+   "catalogue": [
+    "O000963"
+   ]
+  },
+  {
+   "id": "c23-commutative",
+   "title": "Commutative",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 + 1)$. Then $K$ is commutative.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ],
+   "catalogue": [
+    "O000963"
+   ]
+  },
+  {
+   "id": "c23-separable",
+   "title": "Separable",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 + 1)$. Then $K$ is a separable extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.isSeparableExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ],
+   "catalogue": [
+    "O000963"
+   ]
+  },
+  {
+   "id": "c23-not-galois",
+   "title": "Not Galois",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 + 1)$. Then $K$ is not a Galois extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.not_isGaloisExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ],
+   "catalogue": [
+    "O000963"
+   ]
+  },
+  {
+   "id": "c23-perfect",
+   "title": "Perfect field",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 + 1)$. Then $K$ is a perfect field.",
+   "statement": "Catalogue.CubicFieldDiscriminantMinus23.perfectField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminantMinus23.lean"
+    }
+   ],
+   "catalogue": [
+    "O000963"
+   ]
+  },
+  {
+   "id": "c49-irreducible",
+   "title": "The cubic is irreducible",
+   "informal": "Let $f \\coloneqq x^3 - x^2 - 2x + 1 \\in \\mathbb{Q}[x]$. Then $f$ is irreducible over $\\mathbb{Q}$.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ]
+  },
+  {
+   "id": "c49-roots",
+   "title": "The cubic splits",
+   "informal": "Let $\\theta$ be the class of $x$ in $\\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $x^3 - x^2 - 2x + 1 = (x - \\theta)(x - (2 - \\theta^2))(x - (\\theta^2 - \\theta - 1))$ over $\\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.map_eq_prod",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ]
+  },
+  {
+   "id": "c49-field",
+   "title": "Field",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $K$ is a field.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ],
+   "catalogue": [
+    "O000964"
+   ]
+  },
+  {
+   "id": "c49-unital",
+   "title": "Unital",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $K$ is unital, with identity $1$.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ],
+   "catalogue": [
+    "O000964"
+   ]
+  },
+  {
+   "id": "c49-associative",
+   "title": "Associative",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $K$ is associative.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ],
+   "catalogue": [
+    "O000964"
+   ]
+  },
+  {
+   "id": "c49-commutative",
+   "title": "Commutative",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $K$ is commutative.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ],
+   "catalogue": [
+    "O000964"
+   ]
+  },
+  {
+   "id": "c49-separable",
+   "title": "Separable",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $K$ is a separable extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.isSeparableExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ],
+   "catalogue": [
+    "O000964"
+   ]
+  },
+  {
+   "id": "c49-galois",
+   "title": "Galois",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $K$ is a Galois extension of $\\mathbb{Q}$.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.isGaloisExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ],
+   "catalogue": [
+    "O000964"
+   ]
+  },
+  {
+   "id": "c49-perfect",
+   "title": "Perfect field",
+   "informal": "Let $K \\coloneqq \\mathbb{Q}[x]/(x^3 - x^2 - 2x + 1)$. Then $K$ is a perfect field.",
+   "statement": "Catalogue.CubicFieldDiscriminant49.perfectField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CubicFieldDiscriminant49.lean"
+    }
+   ],
+   "catalogue": [
+    "O000964"
+   ]
+  },
+  {
+   "id": "cubic-mod-two",
+   "title": "Irreducibility by reduction modulo 2",
+   "informal": "Let $f$ be a monic polynomial over $\\mathbb{Z}$ whose reduction $\\bar f$ modulo $2$ has degree between $1$ and $3$ and no root in $\\mathbb{F}_2$. Then $f$ is irreducible over $\\mathbb{Q}$.",
+   "statement": "Catalogue.Properties.irreducible_map_rat_of_mod_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Rings.lean"
+    }
+   ]
+  },
+  {
+   "id": "ext-field",
+   "title": "Field",
+   "informal": "Let $K$ be a number field and $g$ an irreducible polynomial over $K$. Then $K[x]/(g)$ is a field.",
+   "statement": "Catalogue.NumberFieldExtensions.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFieldExtensions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000965"
+   ]
+  },
+  {
+   "id": "ext-unital",
+   "title": "Unital",
+   "informal": "Let $K$ be a number field and $g$ a polynomial over $K$. Then $K[x]/(g)$ is unital, with identity $1$.",
+   "statement": "Catalogue.NumberFieldExtensions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFieldExtensions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000965"
+   ]
+  },
+  {
+   "id": "ext-associative",
+   "title": "Associative",
+   "informal": "Let $K$ be a number field and $g$ a polynomial over $K$. Then $K[x]/(g)$ is associative.",
+   "statement": "Catalogue.NumberFieldExtensions.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFieldExtensions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000965"
+   ]
+  },
+  {
+   "id": "ext-commutative",
+   "title": "Commutative",
+   "informal": "Let $K$ be a number field and $g$ a polynomial over $K$. Then $K[x]/(g)$ is commutative.",
+   "statement": "Catalogue.NumberFieldExtensions.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFieldExtensions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000965"
+   ]
+  },
+  {
+   "id": "ext-separable",
+   "title": "Separable",
+   "informal": "Let $K$ be a number field and $g$ an irreducible polynomial over $K$. Then $K[x]/(g)$ is a separable extension of $K$.",
+   "statement": "Catalogue.NumberFieldExtensions.isSeparableExtension",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFieldExtensions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000965"
+   ]
+  },
+  {
+   "id": "ext-perfect",
+   "title": "Perfect field",
+   "informal": "Let $K$ be a number field and $g$ an irreducible polynomial over $K$. Then $K[x]/(g)$ is a perfect field.",
+   "statement": "Catalogue.NumberFieldExtensions.perfectField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFieldExtensions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000965"
+   ]
+  },
+  {
+   "id": "ext-infinite",
+   "title": "Infinite",
+   "informal": "Let $K$ be a number field and $g$ an irreducible polynomial over $K$. Then $K[x]/(g)$ is infinite.",
+   "statement": "Catalogue.NumberFieldExtensions.not_isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NumberFieldExtensions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000965"
+   ]
+  }
+ ]
+}

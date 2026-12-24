@@ -1,0 +1,285 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the compact and split forms of G2",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Support.LieGroups",
+   "Catalogue.Properties.Families.ExceptionalLieGroups",
+   "Catalogue.Properties.CompactG2",
+   "Catalogue.Properties.SplitG2"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-matrix-alg-group",
+   "title": "Affine matrix group",
+   "declaration": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup",
+   "informal": "An affine matrix group $G$ of degree $n$ over a commutative ring $R$ is a finite set of polynomial equations over $R$ in the entries of an $n \\times n$ matrix and its inverse determinant whose solutions $G(S)$ form a subgroup of $\\mathrm{GL}_n(S)$ for every commutative $R$-algebra $S$."
+  },
+  {
+   "id": "def-lie-algebra",
+   "title": "Lie algebra of an affine matrix group",
+   "declaration": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.lieAlgebra",
+   "informal": "The Lie algebra $\\mathrm{Lie}(G)$ of an affine matrix group $G$ of degree $n$ over $R$ is the set of the $n \\times n$ matrices $X$ over $R$ such that $1 + \\varepsilon X$ lies in $G(R[\\varepsilon])$ over the dual numbers $R[\\varepsilon] \\coloneqq R[t]/(t^2)$, with the commutator bracket $[X, Y] \\coloneqq XY - YX$."
+  },
+  {
+   "id": "def-abelian-alg-group",
+   "title": "Abelian affine matrix group",
+   "declaration": "Catalogue.Properties.IsAbelianAlgGroup",
+   "informal": "An affine matrix group $G$ over a commutative ring $R$ is abelian when its points $G(S)$ over every commutative $R$-algebra $S$ form an abelian group."
+  },
+  {
+   "id": "def-real-points",
+   "title": "Real points",
+   "declaration": "Catalogue.Properties.realPoints",
+   "informal": "The real points of an affine matrix group $G$ of degree $n$ over $\\mathbb{R}$ form the set $G(\\mathbb{R})$ of real $n \\times n$ matrices."
+  },
+  {
+   "id": "def-compact-alg-group",
+   "title": "Compact affine matrix group",
+   "declaration": "Catalogue.Properties.IsCompactAlgGroup",
+   "informal": "An affine matrix group $G$ of degree $n$ over $\\mathbb{R}$ is compact when its real points $G(\\mathbb{R})$ form a compact subset of the space of real $n \\times n$ matrices."
+  },
+  {
+   "id": "def-tensor-hom",
+   "title": "Matrix preserving a product",
+   "declaration": "OpenTanuki.AlgebraicGroups.IsTensorHom",
+   "informal": "A $d \\times d$ matrix $g$ preserves the product with structure constants $T$ when $g \\, T(x, y) = T(gx, gy)$ for all coordinate vectors $x, y$, where $T(x, y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$."
+  },
+  {
+   "id": "def-octonions",
+   "title": "Cayley-Dickson structure constants",
+   "declaration": "OpenTanuki.Tensor.cayleyDickson",
+   "informal": "For a commutative ring $R$ and $n \\geq 0$, the Cayley-Dickson tensor of size $2^n$ over $R$ gives the product $e_ie_j \\coloneqq s_n(i, j) e_{i \\oplus j}$ of the $2^n$-dimensional Cayley-Dickson algebra on the basis $e_0, \\ldots, e_{2^n - 1}$, where $\\oplus$ is the bitwise exclusive or of the indices and $s_n(i, j) = \\pm 1$ is the Cayley-Dickson sign; for $n = 3$ it is the product of the octonions."
+  },
+  {
+   "id": "def-split-octonions",
+   "title": "Zorn's product",
+   "declaration": "Catalogue.SplitOctonions.zornProduct",
+   "informal": "For a commutative ring $R$, Zorn's product of the split octonions on the vector matrices $(a, u; v, b)$ with $a, b \\in R$ and $u, v \\in R^3$ is $(a, u; v, b)(c, x; y, d) \\coloneqq (ac + u \\cdot y, ax + du - v \\times y; cv + by + u \\times x, v \\cdot x + bd)$, in the coordinates $a, u_1, u_2, u_3, v_1, v_2, v_3, b$."
+  },
+  {
+   "id": "def-compact-g2",
+   "title": "Compact form of G2",
+   "declaration": "Catalogue.CompactG2",
+   "informal": "For a commutative ring $R$, the compact form of $G_2$ over $R$ is the affine matrix group of degree $8$ whose points over $S$ are the invertible matrices that are automorphisms of the octonions over $S$ in the basis $e_0, \\ldots, e_7$."
+  },
+  {
+   "id": "def-split-g2",
+   "title": "Split form of G2",
+   "declaration": "Catalogue.SplitG2",
+   "informal": "For a commutative ring $R$, the split form of $G_2$ over $R$ is the affine matrix group of degree $8$ whose points over $S$ are the invertible matrices that are automorphisms of the split octonions over $S$ in the basis $e_1, u_1, u_2, u_3, v_1, v_2, v_3, e_2$ of vector matrices."
+  },
+  {
+   "id": "def-split-simple-lie-algebras",
+   "title": "Split simple Lie algebras",
+   "declaration": "Catalogue.SplitSimpleLieAlgebras",
+   "informal": "For a root system $\\Phi$ and a field $F$ of characteristic zero, the split simple Lie algebra of type $\\Phi$ over $F$ is the Lie algebra over $F$ with a Chevalley basis of type $\\Phi$ and its integral structure constants."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "g2c-not-abelian",
+   "title": "The compact form of G2 is not abelian",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the compact form of $G_2$ over $R$, the automorphism group of the octonions over $R$, is not abelian.",
+   "statement": "Catalogue.CompactG2.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactG2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000876"
+   ]
+  },
+  {
+   "id": "g2c-compact",
+   "title": "The compact form of G2 over R is compact",
+   "informal": "Let $G$ be the compact form of $G_2$ over $\\mathbb{R}$, the automorphism group of the real octonions. Then $G$ is compact.",
+   "statement": "Catalogue.CompactG2.isCompactAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactG2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000876"
+   ]
+  },
+  {
+   "id": "g2s-not-abelian",
+   "title": "The split form of G2 is not abelian",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the split form of $G_2$ over $R$, the automorphism group of the split octonions over $R$, is not abelian.",
+   "statement": "Catalogue.SplitG2.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitG2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000877"
+   ]
+  },
+  {
+   "id": "g2s-not-compact",
+   "title": "The split form of G2 over R is not compact",
+   "informal": "Let $G$ be the split form of $G_2$ over $\\mathbb{R}$, the automorphism group of the real split octonions. Then $G$ is not compact.",
+   "statement": "Catalogue.SplitG2.not_isCompactAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitG2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000877"
+   ]
+  },
+  {
+   "id": "g2s-lie-algebra",
+   "title": "The Lie algebra of the split form of G2 is the split simple Lie algebra of type G2",
+   "informal": "Let $F$ be a field of characteristic zero. Then the Lie algebra of the split form of $G_2$ over $F$ is isomorphic to the split simple Lie algebra of type $G_2$ over $F$.",
+   "statement": "Catalogue.SplitG2.nonempty_lieAlgebraEquiv",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitG2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000202",
+    "O000877"
+   ]
+  },
+  {
+   "id": "oct-permutation-automorphism",
+   "title": "Permutations of the basis preserving the octonion signs are automorphisms",
+   "informal": "Let $S$ be a commutative ring, and let $f$ and $g$ be mutually inverse bijections of $\\{0, \\ldots, 7\\}$ such that $i \\oplus j = o$ exactly when $f(i) \\oplus f(j) = f(o)$ and $s_3(f(i), f(j)) = s_3(i, j)$, for all $i, j, o$. Then the permutation matrix $e_l \\mapsto e_{f(l)}$ preserves the product of the octonions over $S$.",
+   "statement": "Catalogue.ExceptionalLieGroups.isTensorHom_permMatrix",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "oct-noncommuting-automorphisms",
+   "title": "Two permutation automorphisms of the octonions that do not commute",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the automorphisms of the octonions over $R$ that permute the basis by $\\pi_1 \\coloneqq (e_2\\,e_4\\,e_7)(e_3\\,e_5\\,e_6)$ and by $\\pi_2 \\coloneqq (e_1\\,e_2\\,e_3)(e_5\\,e_6\\,e_7)$ do not commute.",
+   "statement": "Catalogue.ExceptionalLieGroups.octonionAut_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "split-transvection-automorphism-12",
+   "title": "The transvection I + tE_12 acts by automorphisms of the split octonions",
+   "informal": "Let $S$ be a commutative ring and $t \\in S$, and let $A \\coloneqq I + tE_{12}$. Then the map $(a, u; v, b) \\mapsto (a, Au; A^{-\\mathsf T}v, b)$, with $A^{-\\mathsf T} = I - tE_{21}$, preserves Zorn's product of vector matrices over $S$.",
+   "statement": "Catalogue.ExceptionalLieGroups.splitMatrix₁_zorn",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "split-transvection-automorphism-21",
+   "title": "The transvection I + tE_21 acts by automorphisms of the split octonions",
+   "informal": "Let $S$ be a commutative ring and $t \\in S$, and let $A \\coloneqq I + tE_{21}$. Then the map $(a, u; v, b) \\mapsto (a, Au; A^{-\\mathsf T}v, b)$, with $A^{-\\mathsf T} = I - tE_{12}$, preserves Zorn's product of vector matrices over $S$.",
+   "statement": "Catalogue.ExceptionalLieGroups.splitMatrix₂_zorn",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "split-noncommuting-automorphisms",
+   "title": "Two transvection automorphisms of the split octonions that do not commute",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the automorphisms $(a, u; v, b) \\mapsto (a, Au; A^{-\\mathsf T}v, b)$ of the split octonions over $R$ for $A = I + E_{12}$ and for $A = I + E_{21}$ do not commute.",
+   "statement": "Catalogue.ExceptionalLieGroups.splitAut_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "oct-automorphism-norm",
+   "title": "Automorphisms of the real octonions preserve the norm",
+   "informal": "Let $A$ be a real $8 \\times 8$ matrix with an inverse $B$ that preserves the product of the real octonions. Then $N(Ax) = N(x)$ for every $x \\in \\mathbb{R}^8$, where $N(x) \\coloneqq \\sum_i x_i^2$.",
+   "statement": "Catalogue.ExceptionalLieGroups.norm_mulVec",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.AlgebraicGroups.IsTensorHom"
+   ]
+  },
+  {
+   "id": "oct-automorphism-orthogonal",
+   "title": "Automorphisms of the real octonions are orthogonal",
+   "informal": "Let $A$ be a real $8 \\times 8$ matrix with an inverse $B$ that preserves the product of the real octonions. Then $A^{\\mathsf T} A = 1$.",
+   "statement": "Catalogue.ExceptionalLieGroups.transpose_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.AlgebraicGroups.IsTensorHom"
+   ]
+  },
+  {
+   "id": "g2c-real-points",
+   "title": "The real points of the compact form of G2 are the orthogonal automorphisms",
+   "informal": "Let $G$ be the compact form of $G_2$ over $\\mathbb{R}$. Then its real points are the real $8 \\times 8$ matrices $A$ with $A^{\\mathsf T}A = 1$ that preserve the product of the real octonions.",
+   "statement": "Catalogue.ExceptionalLieGroups.realPoints_compactG2",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "alg-group-not-abelian",
+   "title": "Two non-commuting points",
+   "informal": "Let $G$ be an affine matrix group over a commutative ring $R$, and let $g, h$ be points of $G$ over a commutative $R$-algebra $S$ with $gh \\neq hg$. Then $G$ is not abelian.",
+   "statement": "Catalogue.Properties.not_isAbelianAlgGroup_of_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "alg-group-compact",
+   "title": "Closed and bounded real points",
+   "informal": "Let $G$ be an affine matrix group of degree $n$ over $\\mathbb{R}$ whose real points form a closed set of real $n \\times n$ matrices whose entries are bounded by $C$ in absolute value. Then $G$ is compact.",
+   "statement": "Catalogue.Properties.isCompactAlgGroup_of_isClosed",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "alg-group-not-compact",
+   "title": "An unbounded entry of the real points",
+   "informal": "Let $G$ be an affine matrix group of degree $n$ over $\\mathbb{R}$, and let $(i, j)$ be a position such that the entries at $(i, j)$ of the real points of $G$ are not bounded above. Then $G$ is not compact.",
+   "statement": "Catalogue.Properties.not_isCompactAlgGroup_of_unbounded",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
+    }
+   ]
+  }
+ ]
+}

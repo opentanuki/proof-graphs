@@ -1,0 +1,540 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Lie algebras in physics and robotics",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.So3LieAlgebra",
+   "Catalogue.Properties.Su2LieAlgebra",
+   "Catalogue.Properties.Su3LieAlgebra",
+   "Catalogue.Properties.Se3LieAlgebra",
+   "Catalogue.Properties.LorentzLieAlgebra"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T \\in R^{d \\times d \\times d}$, the algebra given by $T$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-so3-tensor",
+   "title": "Levi-Civita symbol",
+   "declaration": "Catalogue.So3LieAlgebra.tensor",
+   "informal": "For a commutative ring $R$, the Levi-Civita symbol $\\varepsilon_{abc}$ for $a, b, c \\in \\{1, 2, 3\\}$ is $1$ for an even permutation of $(1, 2, 3)$, $-1$ for an odd one, and $0$ when two indices agree."
+  },
+  {
+   "id": "def-so3",
+   "title": "so(3)",
+   "declaration": "Catalogue.So3LieAlgebra",
+   "informal": "For a commutative ring $R$, $\\mathfrak{so}(3)_R$ is the algebra with basis $L_1, L_2, L_3$ and product $[L_a, L_b] \\coloneqq \\sum_c \\varepsilon_{abc} L_c$, the cross product in coordinates."
+  },
+  {
+   "id": "def-so3-basis",
+   "title": "Basis of so(3)",
+   "declaration": "Catalogue.So3LieAlgebra.basis",
+   "informal": "For a commutative ring $R$, the basis $L_1, L_2, L_3$ of $\\mathfrak{so}(3)_R$ consists of the standard basis vectors of $R^3$."
+  },
+  {
+   "id": "def-su2",
+   "title": "su(2)",
+   "declaration": "Catalogue.Su2LieAlgebra",
+   "informal": "For a field $F$, $\\mathfrak{su}(2)$ over $F$ is the algebra with basis $u_1, u_2, u_3$ and product $[u_a, u_b] \\coloneqq \\sum_c \\varepsilon_{abc} u_c$."
+  },
+  {
+   "id": "def-su3-sign",
+   "title": "Permutation sign",
+   "declaration": "Catalogue.Su3LieAlgebra.permSign",
+   "informal": "For $i, j, k, a, b, c \\in \\{0, \\ldots, 7\\}$, the sign of $(a, b, c)$ as a permutation of $(i, j, k)$ is $1$ for an even permutation, $-1$ for an odd one, and $0$ when $(a, b, c)$ is not a permutation of $(i, j, k)$."
+  },
+  {
+   "id": "def-su3-tensor",
+   "title": "Gell-Mann structure constants",
+   "declaration": "Catalogue.Su3LieAlgebra.tensor",
+   "informal": "The Gell-Mann structure constants $f_{abc}$ for $a, b, c \\in \\{1, \\ldots, 8\\}$ are totally antisymmetric, with $f_{123} \\coloneqq 1$, $f_{147} = f_{246} = f_{257} = f_{345} \\coloneqq \\tfrac12$, $f_{156} = f_{367} \\coloneqq -\\tfrac12$, $f_{458} = f_{678} \\coloneqq \\tfrac{\\sqrt3}{2}$, and $f_{abc} \\coloneqq 0$ for the triples that are not permutations of these."
+  },
+  {
+   "id": "def-su3",
+   "title": "su(3)",
+   "declaration": "Catalogue.Su3LieAlgebra",
+   "informal": "The real Lie algebra $\\mathfrak{su}(3)$ is the algebra over $\\mathbb{R}$ with basis $T_1, \\ldots, T_8$ and product $[T_a, T_b] \\coloneqq \\sum_c f_{abc} T_c$."
+  },
+  {
+   "id": "def-su3-basis",
+   "title": "Basis of su(3)",
+   "declaration": "Catalogue.Su3LieAlgebra.basis",
+   "informal": "The basis $T_1, \\ldots, T_8$ of $\\mathfrak{su}(3)$ consists of the standard basis vectors of $\\mathbb{R}^8$."
+  },
+  {
+   "id": "def-se3-component",
+   "title": "Component of a twist index",
+   "declaration": "Catalogue.Se3LieAlgebra.component",
+   "informal": "For $a \\in \\{0, \\ldots, 5\\}$, the component of $a$ is $a \\bmod 3$."
+  },
+  {
+   "id": "def-se3-tensor",
+   "title": "Structure constants of se(3)",
+   "declaration": "Catalogue.Se3LieAlgebra.tensor",
+   "informal": "For a commutative ring $R$, the structure constants of $\\mathfrak{se}(3)_R$ in the basis $J_1, J_2, J_3, P_1, P_2, P_3$ give $[J_a, J_b] \\coloneqq \\sum_c \\varepsilon_{abc} J_c$, $[J_a, P_b] \\coloneqq \\sum_c \\varepsilon_{abc} P_c$, $[P_a, J_b] \\coloneqq \\sum_c \\varepsilon_{abc} P_c$, and $[P_a, P_b] \\coloneqq 0$."
+  },
+  {
+   "id": "def-se3",
+   "title": "se(3)",
+   "declaration": "Catalogue.Se3LieAlgebra",
+   "informal": "For a commutative ring $R$, $\\mathfrak{se}(3)_R$ is the algebra with basis $J_1, J_2, J_3, P_1, P_2, P_3$ and the product given by its structure constants."
+  },
+  {
+   "id": "def-lor-component",
+   "title": "Component of a Lorentz index",
+   "declaration": "Catalogue.LorentzLieAlgebra.component",
+   "informal": "For $a \\in \\{0, \\ldots, 5\\}$, the component of $a$ is $a \\bmod 3$."
+  },
+  {
+   "id": "def-lor-tensor",
+   "title": "Structure constants of so(1,3)",
+   "declaration": "Catalogue.LorentzLieAlgebra.tensor",
+   "informal": "For a commutative ring $R$, the structure constants of $\\mathfrak{so}(1,3)_R$ in the basis $J_1, J_2, J_3, K_1, K_2, K_3$ give $[J_a, J_b] \\coloneqq \\sum_c \\varepsilon_{abc} J_c$, $[J_a, K_b] \\coloneqq \\sum_c \\varepsilon_{abc} K_c$, $[K_a, J_b] \\coloneqq \\sum_c \\varepsilon_{abc} K_c$, and $[K_a, K_b] \\coloneqq -\\sum_c \\varepsilon_{abc} J_c$."
+  },
+  {
+   "id": "def-lor",
+   "title": "so(1,3)",
+   "declaration": "Catalogue.LorentzLieAlgebra",
+   "informal": "For a commutative ring $R$, the Lorentz algebra $\\mathfrak{so}(1,3)_R$ is the algebra with basis $J_1, J_2, J_3, K_1, K_2, K_3$ and the product given by its structure constants."
+  },
+  {
+   "id": "def-lie",
+   "title": "Lie bracket",
+   "declaration": "Catalogue.Properties.IsLie",
+   "informal": "A set $A$ with an addition, a zero, and a multiplication has the property lie when $xx = 0$ for every $x \\in A$ and $x(yz) + y(zx) + z(xy) = 0$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-anticommutative",
+   "title": "Anticommutative",
+   "declaration": "Catalogue.Properties.IsAnticommutative",
+   "informal": "A set $A$ with a zero and a multiplication is anticommutative when $xx = 0$ for every $x \\in A$."
+  },
+  {
+   "id": "def-nilpotent-lie",
+   "title": "Nilpotent Lie algebra",
+   "declaration": "Catalogue.Properties.IsNilpotentLie",
+   "informal": "A Lie ring $L$ is nilpotent when its lower central series $L \\supseteq [L, L] \\supseteq [L, [L, L]] \\supseteq \\cdots$ reaches $0$."
+  },
+  {
+   "id": "def-simple-lie",
+   "title": "Simple Lie algebra",
+   "declaration": "Catalogue.Properties.IsSimpleLie",
+   "informal": "A Lie algebra $L$ over a commutative ring $R$ is simple when its bracket is not identically zero and its only ideals over $R$ are $0$ and $L$."
+  },
+  {
+   "id": "def-semisimple-lie",
+   "title": "Semisimple Lie algebra",
+   "declaration": "Catalogue.Properties.IsSemisimpleLie",
+   "informal": "A Lie algebra $L$ over a commutative ring $R$ is semisimple when its radical, the largest solvable ideal of $L$ over $R$, is $0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "so3-lie",
+   "title": "so(3) is a Lie algebra",
+   "informal": "Let $R$ be a commutative ring. Then the bracket of $\\mathfrak{so}(3)_R$ is a Lie bracket: $[x, x] = 0$ and the Jacobi identity holds.",
+   "statement": "Catalogue.So3LieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000321"
+   ]
+  },
+  {
+   "id": "so3-anticommutative",
+   "title": "so(3) is anticommutative",
+   "informal": "Let $R$ be a commutative ring. Then $[x, x] = 0$ for every $x \\in \\mathfrak{so}(3)_R$.",
+   "statement": "Catalogue.So3LieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000321"
+   ]
+  },
+  {
+   "id": "so3-not-nilpotent",
+   "title": "so(3) is not nilpotent",
+   "informal": "Let $R$ be a nonzero commutative ring. Then $\\mathfrak{so}(3)_R$ is not nilpotent, since $[L_1, [L_1, L_2]] = -L_2$.",
+   "statement": "Catalogue.So3LieAlgebra.not_isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000321"
+   ]
+  },
+  {
+   "id": "so3-projection",
+   "title": "Projection onto a basis line",
+   "informal": "Let $R$ be a commutative ring. Let $x \\in \\mathfrak{so}(3)_R$ and $i \\in \\{1, 2, 3\\}$. Then $x + [L_i, [L_i, x]] = x_i L_i$.",
+   "statement": "Catalogue.So3LieAlgebra.add_lie_lie_basis",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3LieAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "so3-simple",
+   "title": "so(3) is simple over every field",
+   "informal": "Let $F$ be a field. Then $\\mathfrak{so}(3)_F$ is simple.",
+   "statement": "Catalogue.So3LieAlgebra.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000321"
+   ]
+  },
+  {
+   "id": "so3-semisimple",
+   "title": "so(3) is semisimple over every field",
+   "informal": "Let $F$ be a field. Then $\\mathfrak{so}(3)_F$ is semisimple.",
+   "statement": "Catalogue.So3LieAlgebra.isSemisimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000321"
+   ]
+  },
+  {
+   "id": "su2-lie",
+   "title": "su(2) is a Lie algebra",
+   "informal": "Let $F$ be any field, such as $\\mathbb{R}$. Then the bracket of $\\mathfrak{su}(2)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.Su2LieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000322"
+   ]
+  },
+  {
+   "id": "su2-anticommutative",
+   "title": "su(2) is anticommutative",
+   "informal": "Let $F$ be any field, such as $\\mathbb{R}$. Then $[x, x] = 0$ for every $x \\in \\mathfrak{su}(2)$ over $F$.",
+   "statement": "Catalogue.Su2LieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000322"
+   ]
+  },
+  {
+   "id": "su2-not-nilpotent",
+   "title": "su(2) is not nilpotent",
+   "informal": "Let $F$ be any field, such as $\\mathbb{R}$. Then $\\mathfrak{su}(2)$ over $F$ is not nilpotent, since $[u_1, [u_1, u_2]] = -u_2$.",
+   "statement": "Catalogue.Su2LieAlgebra.not_isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000322"
+   ]
+  },
+  {
+   "id": "su2-simple",
+   "title": "su(2) is simple",
+   "informal": "Let $F$ be any field, such as $\\mathbb{R}$. Then $\\mathfrak{su}(2)$ over $F$ is simple.",
+   "statement": "Catalogue.Su2LieAlgebra.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000322"
+   ]
+  },
+  {
+   "id": "su2-semisimple",
+   "title": "su(2) is semisimple",
+   "informal": "Let $F$ be any field, such as $\\mathbb{R}$. Then $\\mathfrak{su}(2)$ over $F$ is semisimple.",
+   "statement": "Catalogue.Su2LieAlgebra.isSemisimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000322"
+   ]
+  },
+  {
+   "id": "su3-lie",
+   "title": "su(3) is a Lie algebra",
+   "informal": "Let $\\mathfrak{su}(3)$ be the real Lie algebra with the Gell-Mann structure constants. Then its bracket is a Lie bracket.",
+   "statement": "Catalogue.Su3LieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000323"
+   ]
+  },
+  {
+   "id": "su3-anticommutative",
+   "title": "su(3) is anticommutative",
+   "informal": "Let $\\mathfrak{su}(3)$ be the real Lie algebra with the Gell-Mann structure constants. Then $[x, x] = 0$ for every $x \\in \\mathfrak{su}(3)$.",
+   "statement": "Catalogue.Su3LieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000323"
+   ]
+  },
+  {
+   "id": "su3-not-nilpotent",
+   "title": "su(3) is not nilpotent",
+   "informal": "Let $\\mathfrak{su}(3)$ be the real Lie algebra with the Gell-Mann structure constants. Then $\\mathfrak{su}(3)$ is not nilpotent, since $[T_1, [T_1, T_2]] = -T_2$.",
+   "statement": "Catalogue.Su3LieAlgebra.not_isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000323"
+   ]
+  },
+  {
+   "id": "su3-invariant-form",
+   "title": "An invariant form",
+   "informal": "Let $d \\in \\{1, \\ldots, 8\\}$ and $x, y \\in \\mathfrak{su}(3)$, and let $\\langle x, y \\rangle \\coloneqq \\sum_c x_c y_c$. Then $\\langle [T_d, x], y \\rangle = -\\langle x, [T_d, y] \\rangle$.",
+   "statement": "Catalogue.Su3LieAlgebra.inner_lie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su3LieAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "su3-projection",
+   "title": "Projection onto a root plane",
+   "informal": "Let $y \\in \\mathfrak{su}(3)$. Then $\\tfrac43 [T_3, [T_3, [T_3, [T_3, y]]]] + \\tfrac13 [T_3, [T_3, y]] = y_1 T_1 + y_2 T_2$.",
+   "statement": "Catalogue.Su3LieAlgebra.proj",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su3LieAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "su3-simple",
+   "title": "su(3) is simple",
+   "informal": "Let $\\mathfrak{su}(3)$ be the real Lie algebra with the Gell-Mann structure constants. Then $\\mathfrak{su}(3)$ is simple.",
+   "statement": "Catalogue.Su3LieAlgebra.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000323"
+   ]
+  },
+  {
+   "id": "su3-semisimple",
+   "title": "su(3) is semisimple",
+   "informal": "Let $\\mathfrak{su}(3)$ be the real Lie algebra with the Gell-Mann structure constants. Then $\\mathfrak{su}(3)$ is semisimple.",
+   "statement": "Catalogue.Su3LieAlgebra.isSemisimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000323"
+   ]
+  },
+  {
+   "id": "se3-lie",
+   "title": "se(3) is a Lie algebra",
+   "informal": "Let $R$ be a commutative ring. Then the bracket of $\\mathfrak{se}(3)_R$ is a Lie bracket.",
+   "statement": "Catalogue.Se3LieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Se3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000324"
+   ]
+  },
+  {
+   "id": "se3-anticommutative",
+   "title": "se(3) is anticommutative",
+   "informal": "Let $R$ be a commutative ring. Then $[x, x] = 0$ for every $x \\in \\mathfrak{se}(3)_R$.",
+   "statement": "Catalogue.Se3LieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Se3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000324"
+   ]
+  },
+  {
+   "id": "se3-not-nilpotent",
+   "title": "se(3) is not nilpotent",
+   "informal": "Let $R$ be a nonzero commutative ring. Then $\\mathfrak{se}(3)_R$ is not nilpotent, since $[J_1, [J_1, J_2]] = -J_2$.",
+   "statement": "Catalogue.Se3LieAlgebra.not_isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Se3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000324"
+   ]
+  },
+  {
+   "id": "se3-not-simple",
+   "title": "se(3) is not simple",
+   "informal": "Let $R$ be any commutative ring, for example a field. Then $\\mathfrak{se}(3)_R$ is not simple.",
+   "statement": "Catalogue.Se3LieAlgebra.not_isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Se3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000324"
+   ]
+  },
+  {
+   "id": "se3-not-semisimple",
+   "title": "se(3) is not semisimple",
+   "informal": "Let $R$ be any nonzero commutative ring, for example a field. Then $\\mathfrak{se}(3)_R$ is not semisimple, since the translations span a nonzero abelian ideal.",
+   "statement": "Catalogue.Se3LieAlgebra.not_isSemisimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Se3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000324"
+   ]
+  },
+  {
+   "id": "lor-lie",
+   "title": "so(1,3) is a Lie algebra",
+   "informal": "Let $R$ be a commutative ring. Then the bracket of $\\mathfrak{so}(1,3)_R$ is a Lie bracket.",
+   "statement": "Catalogue.LorentzLieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LorentzLieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000325"
+   ]
+  },
+  {
+   "id": "lor-anticommutative",
+   "title": "so(1,3) is anticommutative",
+   "informal": "Let $R$ be a commutative ring. Then $[x, x] = 0$ for every $x \\in \\mathfrak{so}(1,3)_R$.",
+   "statement": "Catalogue.LorentzLieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LorentzLieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000325"
+   ]
+  },
+  {
+   "id": "lor-not-nilpotent",
+   "title": "so(1,3) is not nilpotent",
+   "informal": "Let $R$ be a nonzero commutative ring. Then $\\mathfrak{so}(1,3)_R$ is not nilpotent, since $[J_1, [J_1, J_2]] = -J_2$.",
+   "statement": "Catalogue.LorentzLieAlgebra.not_isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LorentzLieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000325"
+   ]
+  },
+  {
+   "id": "lor-semisimple",
+   "title": "so(1,3) is semisimple when 2 ≠ 0",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$. Then $\\mathfrak{so}(1,3)_F$ is semisimple.",
+   "statement": "Catalogue.LorentzLieAlgebra.isSemisimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LorentzLieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000325"
+   ]
+  },
+  {
+   "id": "lor-simple",
+   "title": "so(1,3) is simple when -1 is not a square",
+   "informal": "Let $F$ be any field in which $-1$ is not a square, such as $\\mathbb{R}$. Then $\\mathfrak{so}(1,3)_F$ is simple.",
+   "statement": "Catalogue.LorentzLieAlgebra.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LorentzLieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000325"
+   ]
+  },
+  {
+   "id": "lor-not-simple",
+   "title": "so(1,3) is not simple when -1 is a square",
+   "informal": "Let $R$ be any commutative ring with an element $i$ such that $i^2 = -1$, such as $\\mathbb{C}$. Then $\\mathfrak{so}(1,3)_R$ is not simple.",
+   "statement": "Catalogue.LorentzLieAlgebra.not_isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LorentzLieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000325"
+   ]
+  }
+ ]
+}

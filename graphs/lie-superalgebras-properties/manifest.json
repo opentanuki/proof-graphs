@@ -1,0 +1,283 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Lie superalgebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Lie",
+   "Catalogue.Properties.GeneralLinearLieSuperalgebras",
+   "Catalogue.Properties.OrthosymplecticLieSuperalgebras",
+   "Catalogue.Properties.QueerLieSuperalgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T \\in R^{d \\times d \\times d}$, the algebra given by $T$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-glsup-tensor",
+   "title": "Structure constants of gl(m|n)",
+   "declaration": "Catalogue.GeneralLinearLieSuperalgebras.tensor",
+   "informal": "For $m, n \\in \\mathbb{N}$ and a commutative ring $R$, the structure constants are the coordinates, in the basis of matrix units, of the supercommutators $E_a E_b - (-1)^{|E_a||E_b|} E_b E_a$, where $E_{ij}$ has parity $|i| + |j|$ and an index has parity $0$ when it is at most $m$ and $1$ otherwise."
+  },
+  {
+   "id": "def-glsup",
+   "title": "General linear Lie superalgebra",
+   "declaration": "Catalogue.GeneralLinearLieSuperalgebras",
+   "informal": "For $m, n \\in \\mathbb{N}$ and a field $F$, $\\mathfrak{gl}(m|n)$ is the algebra with the basis of matrix units of size $m + n$ and the product given by these structure constants."
+  },
+  {
+   "id": "def-glsup-idx",
+   "title": "Index of a matrix unit",
+   "declaration": "Catalogue.GeneralLinearLieSuperalgebras.idx",
+   "informal": "For $m, n \\in \\mathbb{N}$ and indices $i, j < m + n$, the index of $E_{ij}$ is $i(m + n) + j$."
+  },
+  {
+   "id": "def-osp-tensor",
+   "title": "Structure constants of osp(1|2n)",
+   "declaration": "Catalogue.OrthosymplecticLieSuperalgebras.tensor",
+   "informal": "For $n \\in \\mathbb{N}$ and a commutative ring $R$ in which $2$ is invertible, the structure constants are the coordinates of the supercommutators of the record's basis matrices."
+  },
+  {
+   "id": "def-osp",
+   "title": "Orthosymplectic Lie superalgebra",
+   "declaration": "Catalogue.OrthosymplecticLieSuperalgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$ in which $2$ is invertible, $\\mathfrak{osp}(1|2n)$ is the algebra with the record's basis and the product given by these structure constants."
+  },
+  {
+   "id": "def-osp-odd",
+   "title": "Index of the odd element x_1",
+   "declaration": "Catalogue.OrthosymplecticLieSuperalgebras.oddIdx",
+   "informal": "For $n \\in \\mathbb{N}$, the index of $x_1 = E_{10} - E_{0,n+1}$ is $n^2 + 2 \\cdot n(n+1)/2$."
+  },
+  {
+   "id": "def-q-tensor",
+   "title": "Structure constants of q(n)",
+   "declaration": "Catalogue.QueerLieSuperalgebras.tensor",
+   "informal": "For $n \\in \\mathbb{N}$ and a commutative ring $R$, the structure constants are the coordinates of the supercommutators of the basis matrices $X_{ij} \\coloneqq ((E_{ij}, 0), (0, E_{ij}))$, even, and $Y_{ij} \\coloneqq ((0, E_{ij}), (E_{ij}, 0))$, odd."
+  },
+  {
+   "id": "def-q",
+   "title": "Queer Lie superalgebra",
+   "declaration": "Catalogue.QueerLieSuperalgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, $\\mathfrak{q}(n)$ is the algebra with basis $X_{ij}$ followed by $Y_{ij}$ and the product given by these structure constants."
+  },
+  {
+   "id": "def-anticommutative",
+   "title": "Anticommutative",
+   "declaration": "Catalogue.Properties.IsAnticommutative",
+   "informal": "A set $A$ with a zero and a multiplication is anticommutative when $xx = 0$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-nilpotent-algebra",
+   "title": "Nilpotent algebra",
+   "declaration": "Catalogue.Properties.IsNilpotentAlgebra",
+   "informal": "A set $A$ with a zero and a multiplication is nilpotent when, for some $n \\ge 1$, every product of $n$ elements of $A$, in every bracketing, is $0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "not-nilpotent-of-eigen",
+   "title": "An eigenvector for the eigenvalue 1",
+   "informal": "Let $A$ be a set with a multiplication and a zero, and let $x, y \\in A$ with $y \\ne 0$ and $xy = y$. Then the product of $A$ is not nilpotent.",
+   "statement": "Catalogue.Properties.not_isNilpotentAlgebra_of_mul_eq_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Lie.lean"
+    }
+   ]
+  },
+  {
+   "id": "not-anticommutative-of-sym",
+   "title": "A symmetric nonzero product",
+   "informal": "Let $A$ be a nonunital nonassociative ring and $x, y, v \\in A$ with $xy = yx = v$ and $v + v \\ne 0$. Then $A$ is not anticommutative.",
+   "statement": "Catalogue.Properties.not_isAnticommutative_of_mul_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Lie.lean"
+    }
+   ]
+  },
+  {
+   "id": "glsup-unit-odd",
+   "title": "An odd unit is an eigenvector",
+   "informal": "Let $m, n \\ge 1$ and let $F$ be a field. Then $[E_{11}, E_{1,m+1}] = E_{1,m+1}$ in $\\mathfrak{gl}(m|n)$ over $F$.",
+   "statement": "Catalogue.GeneralLinearLieSuperalgebras.lie_unit_odd",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieSuperalgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "glsup-odd-odd",
+   "title": "The supercommutator of two odd units",
+   "informal": "Let $m, n \\ge 1$ and let $F$ be a field. Then $[E_{1,m+1}, E_{m+1,1}] = E_{11} + E_{m+1,m+1}$ in $\\mathfrak{gl}(m|n)$ over $F$.",
+   "statement": "Catalogue.GeneralLinearLieSuperalgebras.lie_odd_odd",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieSuperalgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "glsup-not-nilpotent",
+   "title": "gl(m|n) is not nilpotent",
+   "informal": "Let $m, n \\ge 1$ and let $F$ be a field. Then the product of $\\mathfrak{gl}(m|n)$ over $F$ is not nilpotent.",
+   "statement": "Catalogue.GeneralLinearLieSuperalgebras.not_isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000218"
+   ]
+  },
+  {
+   "id": "glsup-not-commutative",
+   "title": "gl(m|n) is not commutative",
+   "informal": "Let $m, n \\ge 1$ and let $F$ be a field in which $2 \\ne 0$. Then the product of $\\mathfrak{gl}(m|n)$ over $F$ is not commutative.",
+   "statement": "Catalogue.GeneralLinearLieSuperalgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000218"
+   ]
+  },
+  {
+   "id": "glsup-not-anticommutative",
+   "title": "gl(m|n) is not anticommutative",
+   "informal": "Let $m, n \\ge 1$ and let $F$ be a field in which $2 \\ne 0$. Then the product of $\\mathfrak{gl}(m|n)$ over $F$ is not anticommutative.",
+   "statement": "Catalogue.GeneralLinearLieSuperalgebras.not_isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000218"
+   ]
+  },
+  {
+   "id": "osp-odd-square",
+   "title": "The square of an odd element",
+   "informal": "Let $n \\ge 1$ and let $F$ be a field in which $2$ is invertible. Then the coordinate of $[x_1, x_1]$ along the basis element $2 E_{1,n+1}$ of $\\mathfrak{osp}(1|2n)$ over $F$ is $-1$.",
+   "statement": "Catalogue.OrthosymplecticLieSuperalgebras.lie_odd_self_apply",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthosymplecticLieSuperalgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "osp-not-anticommutative",
+   "title": "osp(1|2n) is not anticommutative",
+   "informal": "Let $n \\ge 1$ and let $F$ be a field in which $2$ is invertible. Then the product of $\\mathfrak{osp}(1|2n)$ over $F$ is not anticommutative.",
+   "statement": "Catalogue.OrthosymplecticLieSuperalgebras.not_isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthosymplecticLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000219"
+   ]
+  },
+  {
+   "id": "osp-not-commutative",
+   "title": "osp(1|2n) is not commutative",
+   "informal": "Let $n \\ge 1$ and let $F$ be a field in which $2$ is invertible. Then the product of $\\mathfrak{osp}(1|2n)$ over $F$ is not commutative.",
+   "statement": "Catalogue.OrthosymplecticLieSuperalgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthosymplecticLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000219"
+   ]
+  },
+  {
+   "id": "q-odd-square",
+   "title": "The square of an odd element",
+   "informal": "Let $n \\ge 1$ and let $F$ be a field. Then the coordinate of $[Y_{11}, Y_{11}]$ along $X_{11}$ in $\\mathfrak{q}(n)$ over $F$ is $2$.",
+   "statement": "Catalogue.QueerLieSuperalgebras.lie_odd_self_apply",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QueerLieSuperalgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "q-not-anticommutative",
+   "title": "q(n) is not anticommutative",
+   "informal": "Let $n \\ge 1$ and let $F$ be a field in which $2 \\ne 0$. Then the product of $\\mathfrak{q}(n)$ over $F$ is not anticommutative.",
+   "statement": "Catalogue.QueerLieSuperalgebras.not_isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QueerLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000220"
+   ]
+  },
+  {
+   "id": "q-even-even",
+   "title": "An even element is an eigenvector",
+   "informal": "Let $n \\ge 2$ and let $F$ be a field. Then $[X_{11}, X_{12}] = X_{12}$ in $\\mathfrak{q}(n)$ over $F$.",
+   "statement": "Catalogue.QueerLieSuperalgebras.lie_even_even",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QueerLieSuperalgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "q-not-nilpotent",
+   "title": "q(n) is not nilpotent for n ≥ 2",
+   "informal": "Let $n \\ge 2$ and let $F$ be a field. Then the product of $\\mathfrak{q}(n)$ over $F$ is not nilpotent.",
+   "statement": "Catalogue.QueerLieSuperalgebras.not_isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QueerLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000220"
+   ]
+  },
+  {
+   "id": "q-not-commutative",
+   "title": "q(n) is not commutative for n ≥ 2",
+   "informal": "Let $n \\ge 2$ and let $F$ be a field in which $2 \\ne 0$. Then the product of $\\mathfrak{q}(n)$ over $F$ is not commutative.",
+   "statement": "Catalogue.QueerLieSuperalgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QueerLieSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000220"
+   ]
+  }
+ ]
+}

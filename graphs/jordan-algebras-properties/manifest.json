@@ -1,0 +1,646 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Jordan algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Nonassociative",
+   "Catalogue.Properties.Families.JordanAlgebras",
+   "Catalogue.Properties.JordanAlgebrasSymmetricMatrices",
+   "Catalogue.Properties.JordanAlgebrasFullMatrices",
+   "Catalogue.Properties.JordanAlgebrasComplexHermitianMatrices",
+   "Catalogue.Properties.HermitianJordanAlgebrasRankThree",
+   "Catalogue.Properties.JordanSpinFactors",
+   "Catalogue.Properties.JordanAlgebrasUpperTriangularMatrices",
+   "Catalogue.Properties.JordanAlgebrasQuaternionHermitianMatrices"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-sym",
+   "title": "Jordan algebra of symmetric matrices",
+   "declaration": "Catalogue.JordanAlgebrasSymmetricMatrices",
+   "informal": "For a field $F$ in which $2$ is invertible and $n \\in \\mathbb{N}$, $\\mathrm{Sym}_n(F)^+$ is $F^{n(n+1)/2}$ with the structure constants $T_{abc} \\coloneqq \\kappa_c((E_a E_b + E_b E_a)/2)$ for the basis $E_{11}, \\ldots, E_{nn}$, $E_{ij} + E_{ji}$ ($i < j$) of the symmetric matrices and its coordinates $\\kappa_c$."
+  },
+  {
+   "id": "def-full",
+   "title": "Special Jordan algebra of full matrices",
+   "declaration": "Catalogue.JordanAlgebrasFullMatrices",
+   "informal": "For a field $F$ in which $2$ is invertible and $n \\in \\mathbb{N}$, $M_n(F)^+$ is $F^{n^2}$ with the structure constants $T_{abc}$, the entry at the matrix unit $E_c$ of $(E_a E_b + E_b E_a)/2$."
+  },
+  {
+   "id": "def-cherm",
+   "title": "Jordan algebra of Hermitian matrices over F[i]",
+   "declaration": "Catalogue.JordanAlgebrasComplexHermitianMatrices",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $H_n(F[i])$ is $F^{n^2}$ with the structure constants $T_{abc} \\coloneqq \\kappa_c(2^{-1}(E_a E_b + E_b E_a))$ for the basis $E_{jj}$, $E_{jl} + E_{lj}$, $i(E_{jl} - E_{lj})$ ($j < l$) of the Hermitian matrices over $F[i] \\coloneqq F[t]/(t^2 + 1)$ and its coordinates $\\kappa_c$."
+  },
+  {
+   "id": "def-h3",
+   "title": "Hermitian 3 × 3 matrices over a Cayley-Dickson algebra",
+   "declaration": "Catalogue.HermitianJordanAlgebrasRankThree",
+   "informal": "For a field $F$ and $m \\in \\mathbb{N}$, $H_3(A)$ is $F^{3 + 3m}$, the coordinates $\\xi_1, \\xi_2, \\xi_3$ of the diagonal and of the entries $x_{12}, x_{13}, x_{23}$ in the Cayley-Dickson algebra $A$ of dimension $m$, with the product whose coordinates are those of $2^{-1}(XY + YX)$ for the Hermitian matrices $X$ and $Y$."
+  },
+  {
+   "id": "def-spin",
+   "title": "Jordan spin factor",
+   "declaration": "Catalogue.JordanSpinFactors",
+   "informal": "For a field $F$ and $m \\in \\mathbb{N}$, $J(F^m)$ is $F^{m+1}$, the pairs $(a, u)$ with $a \\in F$ and $u \\in F^m$, with the product $(a, u) \\circ (b, v) \\coloneqq (ab + u \\cdot v,\\, av + bu)$."
+  },
+  {
+   "id": "def-tri",
+   "title": "Jordan algebra of upper triangular matrices",
+   "declaration": "Catalogue.JordanAlgebrasUpperTriangularMatrices",
+   "informal": "For a field $F$ in which $2$ is invertible and $n \\in \\mathbb{N}$, $T_n(F)^+$ is $F^{n(n+1)/2}$ with the structure constants $T_{abc}$, the entry at the matrix unit $E_c$ ($c$ a position $i \\le j$) of $(E_a E_b + E_b E_a)/2$."
+  },
+  {
+   "id": "def-qherm",
+   "title": "Jordan algebra of quaternion Hermitian matrices",
+   "declaration": "Catalogue.JordanAlgebrasQuaternionHermitianMatrices",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $H_n(\\mathbb{H}[F])$ is $F^{n(2n-1)}$ with the structure constants $T_{abc} \\coloneqq \\kappa_c(2^{-1}(E_a E_b + E_b E_a))$ for the basis $E_{pp}$, $u E_{pq} + \\bar u E_{qp}$ ($u = 1, i, j, k$, $p < q$) of the Hermitian matrices over the quaternions $\\mathbb{H}[F]$ and its coordinates $\\kappa_c$."
+  },
+  {
+   "id": "def-hermitian-basis",
+   "title": "Basis of the Hermitian matrices",
+   "declaration": "Catalogue.hermitianBasisMatrix",
+   "informal": "For $n \\in \\mathbb{N}$, units $u_t$ of an algebra $D$, and a conjugation $z \\mapsto \\bar z$, the basis element with index $a$ is $E_{aa}$ for $a < n$, and otherwise $u_t E_{ij} + \\bar u_t E_{ji}$ for the $r$-th pair $i < j$ in lexicographic order and the unit $t$, where $a - n = r + t\\, n(n-1)/2$."
+  },
+  {
+   "id": "def-hermitian-coord",
+   "title": "Coordinates of a Hermitian matrix",
+   "declaration": "Catalogue.hermitianCoord",
+   "informal": "For $n \\in \\mathbb{N}$ and components $c_t$ of an algebra $D$, the coordinate with index $a$ of a matrix $M$ over $D$ is $c_t(M_{ij})$ for the position $(i, j, t)$ of the basis element with index $a$."
+  },
+  {
+   "id": "def-embed",
+   "title": "Embedding by a basis",
+   "declaration": "Catalogue.Properties.JordanAlgebras.embed",
+   "informal": "For elements $E_0, \\ldots, E_{N-1}$ of a module $A$ over a commutative ring $S$ and $x \\in S^N$, $\\mathrm{embed}(x) \\coloneqq \\sum_a x_a E_a$."
+  },
+  {
+   "id": "def-structalg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T = (T_{ijk})$ with $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk} e_k$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-jordan",
+   "title": "Jordan",
+   "declaration": "Catalogue.Properties.IsJordan",
+   "informal": "A set $A$ with a multiplication is a Jordan algebra when $xy = yx$ and $(xy)(xx) = x(y(xx))$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-simple",
+   "title": "Simple",
+   "declaration": "Catalogue.Properties.IsSimple",
+   "informal": "A ring $A$, not necessarily associative or unital, is simple when it is not zero and its only two-sided ideals, the additive subgroups closed under multiplication by every element on either side, are $0$ and $A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "jsym-commutative",
+   "title": "Sym_n(F)^+ is commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the Jordan algebra $\\mathrm{Sym}_n(F)^+$ of symmetric $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is commutative.",
+   "statement": "Catalogue.JordanAlgebrasSymmetricMatrices.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasSymmetricMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000228"
+   ]
+  },
+  {
+   "id": "jsym-unital",
+   "title": "Sym_n(F)^+ is unital",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the Jordan algebra $\\mathrm{Sym}_n(F)^+$ of symmetric $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.JordanAlgebrasSymmetricMatrices.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasSymmetricMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000228"
+   ]
+  },
+  {
+   "id": "jsym-jordan",
+   "title": "Sym_n(F)^+ is a Jordan algebra",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the Jordan algebra $\\mathrm{Sym}_n(F)^+$ of symmetric $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is a Jordan algebra: $X \\circ Y = Y \\circ X$ and $(X \\circ Y) \\circ (X \\circ X) = X \\circ (Y \\circ (X \\circ X))$ for all $X$ and $Y$.",
+   "statement": "Catalogue.JordanAlgebrasSymmetricMatrices.isJordan",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasSymmetricMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000228"
+   ]
+  },
+  {
+   "id": "jsym-not-associative",
+   "title": "Sym_n(F)^+ is not associative for n ≥ 2",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\ge 2$. Then the Jordan algebra $\\mathrm{Sym}_n(F)^+$ of symmetric $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is not associative.",
+   "statement": "Catalogue.JordanAlgebrasSymmetricMatrices.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasSymmetricMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000228"
+   ]
+  },
+  {
+   "id": "jsym-embed",
+   "title": "Sym_n(F)^+ embeds with the symmetrized product",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$, and let $f(x) \\coloneqq \\sum_a x_a E_a$ for the basis $E_{11}, \\ldots, E_{nn}$, $E_{ij} + E_{ji}$ ($i < j$) of the symmetric matrices. Then $f$ is an injective map from $\\mathrm{Sym}_n(F)^+$ to the $n \\times n$ matrices and $f(x \\circ y) = (f(x) f(y) + f(y) f(x))/2$.",
+   "statement": "Catalogue.JordanAlgebrasSymmetricMatrices.embed_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasSymmetricMatrices.lean"
+    }
+   ]
+  },
+  {
+   "id": "jfull-commutative",
+   "title": "M_n(F)^+ is commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the special Jordan algebra $M_n(F)^+$ of $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is commutative.",
+   "statement": "Catalogue.JordanAlgebrasFullMatrices.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasFullMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000229"
+   ]
+  },
+  {
+   "id": "jfull-unital",
+   "title": "M_n(F)^+ is unital",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the special Jordan algebra $M_n(F)^+$ of $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.JordanAlgebrasFullMatrices.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasFullMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000229"
+   ]
+  },
+  {
+   "id": "jfull-jordan",
+   "title": "M_n(F)^+ is a Jordan algebra",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the special Jordan algebra $M_n(F)^+$ of $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is a Jordan algebra: $X \\circ Y = Y \\circ X$ and $(X \\circ Y) \\circ (X \\circ X) = X \\circ (Y \\circ (X \\circ X))$ for all $X$ and $Y$.",
+   "statement": "Catalogue.JordanAlgebrasFullMatrices.isJordan",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasFullMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000229"
+   ]
+  },
+  {
+   "id": "jfull-not-associative",
+   "title": "M_n(F)^+ is not associative for n ≥ 2",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\ge 2$. Then the special Jordan algebra $M_n(F)^+$ of $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is not associative.",
+   "statement": "Catalogue.JordanAlgebrasFullMatrices.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasFullMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000229"
+   ]
+  },
+  {
+   "id": "jfull-embed",
+   "title": "M_n(F)^+ embeds with the symmetrized product",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$, and let $f(x) \\coloneqq \\sum_a x_a E_a$ for the matrix units $E_a$. Then $f$ is an injective map from $M_n(F)^+$ to the $n \\times n$ matrices and $f(x \\circ y) = (f(x) f(y) + f(y) f(x))/2$.",
+   "statement": "Catalogue.JordanAlgebrasFullMatrices.embed_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasFullMatrices.lean"
+    }
+   ]
+  },
+  {
+   "id": "jcherm-commutative",
+   "title": "H_n(F[i]) is commutative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Jordan algebra $H_n(F[i])$ of Hermitian $n \\times n$ matrices over $F[i] \\coloneqq F[t]/(t^2 + 1)$, a vector space over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is commutative; for $F = \\mathbb{R}$ it is the real Jordan algebra of complex Hermitian matrices.",
+   "statement": "Catalogue.JordanAlgebrasComplexHermitianMatrices.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasComplexHermitianMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000230"
+   ]
+  },
+  {
+   "id": "jcherm-unital",
+   "title": "H_n(F[i]) is unital",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, such as $\\mathbb{R}$, and $n \\in \\mathbb{N}$. Then the Jordan algebra $H_n(F[i])$ of Hermitian $n \\times n$ matrices over $F[i] \\coloneqq F[t]/(t^2 + 1)$, a vector space over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.JordanAlgebrasComplexHermitianMatrices.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasComplexHermitianMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000230"
+   ]
+  },
+  {
+   "id": "jcherm-jordan",
+   "title": "H_n(F[i]) is a Jordan algebra",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Jordan algebra $H_n(F[i])$ of Hermitian $n \\times n$ matrices over $F[i] \\coloneqq F[t]/(t^2 + 1)$, a vector space over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is a Jordan algebra: $X \\circ Y = Y \\circ X$ and $(X \\circ Y) \\circ (X \\circ X) = X \\circ (Y \\circ (X \\circ X))$ for all $X$ and $Y$; for $F = \\mathbb{R}$ it is the real Jordan algebra of complex Hermitian matrices.",
+   "statement": "Catalogue.JordanAlgebrasComplexHermitianMatrices.isJordan",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasComplexHermitianMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000230"
+   ]
+  },
+  {
+   "id": "jcherm-embed",
+   "title": "H_n(F[i]) embeds with the symmetrized product",
+   "informal": "Let $F$ be a field, $n \\in \\mathbb{N}$, and $F[i] \\coloneqq F[t]/(t^2 + 1)$, and let $f(x) \\coloneqq \\sum_a x_a E_a$ for the basis $E_{jj}$, $E_{jl} + E_{lj}$, $i(E_{jl} - E_{lj})$ ($j < l$) of the Hermitian matrices over $F[i]$. Then $f$ is an injective map from $H_n(F[i])$ to the $n \\times n$ matrices over $F[i]$ and $f(x \\circ y) = 2^{-1}(f(x) f(y) + f(y) f(x))$.",
+   "statement": "Catalogue.JordanAlgebrasComplexHermitianMatrices.embed_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasComplexHermitianMatrices.lean"
+    }
+   ]
+  },
+  {
+   "id": "h3-commutative",
+   "title": "H_3(A) is commutative",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then the Jordan algebra $H_3(A)$ of Hermitian $3 \\times 3$ matrices over the Cayley-Dickson algebra $A$ of dimension $m$ over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is commutative; for $F = \\mathbb{R}$ and $m = 1, 2, 4, 8$ these are the Hermitian Jordan algebras of rank three over the real composition algebras.",
+   "statement": "Catalogue.HermitianJordanAlgebrasRankThree.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HermitianJordanAlgebrasRankThree.lean"
+    }
+   ],
+   "catalogue": [
+    "O000231"
+   ]
+  },
+  {
+   "id": "h3-unital",
+   "title": "H_3(A) is unital",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, such as $\\mathbb{R}$, and let $m \\ge 1$, such as $m = 1, 2, 4, 8$. Then the Jordan algebra $H_3(A)$ of Hermitian $3 \\times 3$ matrices over the Cayley-Dickson algebra $A$ of dimension $m$ over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.HermitianJordanAlgebrasRankThree.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HermitianJordanAlgebrasRankThree.lean"
+    }
+   ],
+   "catalogue": [
+    "O000231"
+   ]
+  },
+  {
+   "id": "h3-coord-entry",
+   "title": "Coordinates of a Hermitian 3 × 3 matrix",
+   "informal": "Let $F$ be a field, let $m \\ge 1$, and let $y \\in F^{3 + 3m}$. Then the coordinates of the Hermitian $3 \\times 3$ matrix over $A$ with coordinates $y$ are $y$.",
+   "statement": "Catalogue.HermitianJordanAlgebrasRankThree.coord_entry",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HermitianJordanAlgebrasRankThree.lean"
+    }
+   ]
+  },
+  {
+   "id": "spin-commutative",
+   "title": "J(F^m) is commutative",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then the spin factor $J(F^m) \\coloneqq F \\oplus F^m$ with $(a, u) \\circ (b, v) \\coloneqq (ab + u \\cdot v,\\, av + bu)$, is commutative.",
+   "statement": "Catalogue.JordanSpinFactors.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSpinFactors.lean"
+    }
+   ],
+   "catalogue": [
+    "O000232"
+   ]
+  },
+  {
+   "id": "spin-unital",
+   "title": "J(F^m) is unital",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then the spin factor $J(F^m) \\coloneqq F \\oplus F^m$ with $(a, u) \\circ (b, v) \\coloneqq (ab + u \\cdot v,\\, av + bu)$, is unital, with identity $(1, 0)$.",
+   "statement": "Catalogue.JordanSpinFactors.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSpinFactors.lean"
+    }
+   ],
+   "catalogue": [
+    "O000232"
+   ]
+  },
+  {
+   "id": "spin-jordan",
+   "title": "J(F^m) is a Jordan algebra",
+   "informal": "Let $F$ be a field, of any characteristic, and $m \\in \\mathbb{N}$. Then the spin factor $J(F^m) \\coloneqq F \\oplus F^m$ with $(a, u) \\circ (b, v) \\coloneqq (ab + u \\cdot v,\\, av + bu)$, is a Jordan algebra: $x \\circ y = y \\circ x$ and $(x \\circ y) \\circ (x \\circ x) = x \\circ (y \\circ (x \\circ x))$.",
+   "statement": "Catalogue.JordanSpinFactors.isJordan",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSpinFactors.lean"
+    }
+   ],
+   "catalogue": [
+    "O000232"
+   ]
+  },
+  {
+   "id": "spin-simple",
+   "title": "J(F^m) is simple for m ≥ 2",
+   "informal": "Let $F$ be a field, of any characteristic, and $m \\ge 2$. Then the spin factor $J(F^m) \\coloneqq F \\oplus F^m$ with $(a, u) \\circ (b, v) \\coloneqq (ab + u \\cdot v,\\, av + bu)$, is simple: it is not zero and its only two-sided ideals are $0$ and $J(F^m)$.",
+   "statement": "Catalogue.JordanSpinFactors.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSpinFactors.lean"
+    }
+   ],
+   "catalogue": [
+    "O000232"
+   ]
+  },
+  {
+   "id": "spin-square",
+   "title": "Squares in J(F^m)",
+   "informal": "Let $F$ be a field, $m \\in \\mathbb{N}$, and $x = (a, u) \\in J(F^m)$. Then $x \\circ x = 2a\\, x + (u \\cdot u - a^2)(1, 0)$.",
+   "statement": "Catalogue.JordanSpinFactors.mul_self_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSpinFactors.lean"
+    }
+   ]
+  },
+  {
+   "id": "jtri-commutative",
+   "title": "T_n(F)^+ is commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the Jordan algebra $T_n(F)^+$ of upper triangular $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is commutative.",
+   "statement": "Catalogue.JordanAlgebrasUpperTriangularMatrices.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasUpperTriangularMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000233"
+   ]
+  },
+  {
+   "id": "jtri-unital",
+   "title": "T_n(F)^+ is unital",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the Jordan algebra $T_n(F)^+$ of upper triangular $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.JordanAlgebrasUpperTriangularMatrices.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasUpperTriangularMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000233"
+   ]
+  },
+  {
+   "id": "jtri-jordan",
+   "title": "T_n(F)^+ is a Jordan algebra",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the Jordan algebra $T_n(F)^+$ of upper triangular $n \\times n$ matrices over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is a Jordan algebra: $X \\circ Y = Y \\circ X$ and $(X \\circ Y) \\circ (X \\circ X) = X \\circ (Y \\circ (X \\circ X))$ for all $X$ and $Y$.",
+   "statement": "Catalogue.JordanAlgebrasUpperTriangularMatrices.isJordan",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasUpperTriangularMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000233"
+   ]
+  },
+  {
+   "id": "jtri-embed",
+   "title": "T_n(F)^+ embeds with the symmetrized product",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$, and let $f(x) \\coloneqq \\sum_a x_a E_a$ for the matrix units $E_{ij}$, $i \\le j$. Then $f$ is an injective map from $T_n(F)^+$ to the $n \\times n$ matrices and $f(x \\circ y) = (f(x) f(y) + f(y) f(x))/2$.",
+   "statement": "Catalogue.JordanAlgebrasUpperTriangularMatrices.embed_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasUpperTriangularMatrices.lean"
+    }
+   ]
+  },
+  {
+   "id": "jqherm-commutative",
+   "title": "H_n(ℍ[F]) is commutative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Jordan algebra $H_n(\\mathbb{H}[F])$ of Hermitian $n \\times n$ matrices over the quaternions $\\mathbb{H}[F]$, a vector space over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is commutative; for $F = \\mathbb{R}$ it is the real Jordan algebra of quaternion Hermitian matrices.",
+   "statement": "Catalogue.JordanAlgebrasQuaternionHermitianMatrices.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasQuaternionHermitianMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000411"
+   ]
+  },
+  {
+   "id": "jqherm-unital",
+   "title": "H_n(ℍ[F]) is unital",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, such as $\\mathbb{R}$, and $n \\in \\mathbb{N}$. Then the Jordan algebra $H_n(\\mathbb{H}[F])$ of Hermitian $n \\times n$ matrices over the quaternions $\\mathbb{H}[F]$, a vector space over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.JordanAlgebrasQuaternionHermitianMatrices.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasQuaternionHermitianMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000411"
+   ]
+  },
+  {
+   "id": "jqherm-jordan",
+   "title": "H_n(ℍ[F]) is a Jordan algebra",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Jordan algebra $H_n(\\mathbb{H}[F])$ of Hermitian $n \\times n$ matrices over the quaternions $\\mathbb{H}[F]$, a vector space over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is a Jordan algebra: $X \\circ Y = Y \\circ X$ and $(X \\circ Y) \\circ (X \\circ X) = X \\circ (Y \\circ (X \\circ X))$ for all $X$ and $Y$.",
+   "statement": "Catalogue.JordanAlgebrasQuaternionHermitianMatrices.isJordan",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasQuaternionHermitianMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000411"
+   ]
+  },
+  {
+   "id": "jqherm-not-associative",
+   "title": "H_n(ℍ[F]) is not associative for n ≥ 2",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, such as $\\mathbb{R}$, and $n \\ge 2$. Then the Jordan algebra $H_n(\\mathbb{H}[F])$ of Hermitian $n \\times n$ matrices over the quaternions $\\mathbb{H}[F]$, a vector space over $F$ with $X \\circ Y \\coloneqq (XY + YX)/2$, is not associative.",
+   "statement": "Catalogue.JordanAlgebrasQuaternionHermitianMatrices.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasQuaternionHermitianMatrices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000411"
+   ]
+  },
+  {
+   "id": "jqherm-embed",
+   "title": "H_n(ℍ[F]) embeds with the symmetrized product",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$, and let $f(x) \\coloneqq \\sum_a x_a E_a$ for the basis $E_{pp}$, $u E_{pq} + \\bar u E_{qp}$ ($u = 1, i, j, k$, $p < q$) of the Hermitian matrices over $\\mathbb{H}[F]$. Then $f$ is an injective map from $H_n(\\mathbb{H}[F])$ to the $n \\times n$ matrices over $\\mathbb{H}[F]$ and $f(x \\circ y) = 2^{-1}(f(x) f(y) + f(y) f(x))$.",
+   "statement": "Catalogue.JordanAlgebrasQuaternionHermitianMatrices.embed_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanAlgebrasQuaternionHermitianMatrices.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-symmetrized",
+   "title": "The symmetrized product is Jordan",
+   "informal": "Let $S$ be a commutative ring, $A$ an associative algebra over $S$, $c \\in S$, and $f \\colon B \\to A$ an injective map from a set $B$ with a multiplication such that $f(xy) = c\\,(f(x) f(y) + f(y) f(x))$ for all $x, y \\in B$. Then $B$ is a Jordan algebra: $xy = yx$ and $(xy)(xx) = x(y(xx))$ for all $x, y \\in B$.",
+   "statement": "Catalogue.Properties.Nonassoc.isJordan_of_symmetrized",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Nonassociative.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-square-criterion",
+   "title": "Quadratic squares give the Jordan identity",
+   "informal": "Let $R$ be a commutative ring and $A$ a commutative algebra over $R$ with identity $e$ in which every $x \\in A$ satisfies $xx = t x + s e$ for some $t, s \\in R$. Then $A$ is a Jordan algebra.",
+   "statement": "Catalogue.Properties.JordanAlgebras.isJordan_of_mul_self_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-embed-injective",
+   "title": "Dual coordinates make the embedding injective",
+   "informal": "Let $S$ be a commutative ring, $A$ a module over $S$, $E_0, \\ldots, E_{N-1} \\in A$, and $\\kappa_0, \\ldots, \\kappa_{N-1}$ linear forms on $A$ with $\\kappa_k(E_a) = \\delta_{ak}$. Then $x \\mapsto \\sum_a x_a E_a$ is injective on $S^N$.",
+   "statement": "Catalogue.Properties.JordanAlgebras.embed_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-embed-mul",
+   "title": "Structure constants of a symmetrized product",
+   "informal": "Let $S$ be a commutative ring, $A$ an associative algebra over $S$, $c \\in S$, $E_0, \\ldots, E_{N-1} \\in A$, and $\\kappa_0, \\ldots, \\kappa_{N-1}$ linear forms on $A$ with $\\sum_k \\kappa_k(M_{ab}) E_k = M_{ab}$ for $M_{ab} \\coloneqq c\\,(E_a E_b + E_b E_a)$, and let $T_{abk} \\coloneqq \\kappa_k(M_{ab})$. Then $f(x) \\coloneqq \\sum_a x_a E_a$ satisfies $f(xy) = c\\,(f(x) f(y) + f(y) f(x))$ in the algebra with structure constants $T$.",
+   "statement": "Catalogue.Properties.JordanAlgebras.embed_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-unital-embed",
+   "title": "A preimage of the identity is an identity",
+   "informal": "Let $S$ be a commutative ring with $2c = 1$ for some $c \\in S$, $A$ an associative algebra over $S$, and $f \\colon B \\to A$ an injective map from a set $B$ with a multiplication such that $f(xy) = c\\,(f(x) f(y) + f(y) f(x))$, and let $f(e) = 1$. Then $e$ is an identity of $B$.",
+   "statement": "Catalogue.Properties.JordanAlgebras.isUnital_of_embed",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-not-associative-embed",
+   "title": "An idempotent witness of nonassociativity",
+   "informal": "Let $S$ be a field with $2c = 1$ for some $c \\in S$, $A$ an associative algebra over $S$, and $f \\colon B \\to A$ a map from a set $B$ with a multiplication such that $f(xy) = c\\,(f(x) f(y) + f(y) f(x))$, and let $x, s \\in B$ with $P \\coloneqq f(x)$ and $Q \\coloneqq f(s)$ satisfying $PP = P$, $PQ + QP = Q$, and $Q \\ne 0$. Then $B$ is not associative, since $f((xx)s) = cQ$ and $f(x(xs)) = c^2 Q$.",
+   "statement": "Catalogue.Properties.JordanAlgebras.not_isAssociative_of_embed",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-hermitian-embed",
+   "title": "Hermitian matrices embed with the symmetrized product",
+   "informal": "Let $F$ be a field and $D$ an algebra over $F$ with elements $u_0 = 1, \\ldots, u_{k-1}$, $k \\ge 1$, linear forms $c_t$ with $c_s(u_t) = \\delta_{st}$ for $s, t < k$ and $z = \\sum_{t < k} c_t(z) u_t$, and a map $z \\mapsto \\bar z$ that is $F$-linear, involutive, reverses products, fixes $1$, and makes every $z + \\bar z$ a multiple of $1$. Let $E_a$ be the basis of the Hermitian $n \\times n$ matrices over $D$ with real diagonal that hermitianBasisMatrix lists, $\\kappa_a$ its coordinates, $N = n + k\\,n(n-1)/2$, $c \\in F$, and $T_{abl} \\coloneqq \\kappa_l(c\\,(E_a E_b + E_b E_a))$. Then $f(x) \\coloneqq \\sum_a x_a E_a$ is injective and $f(xy) = c\\,(f(x) f(y) + f(y) f(x))$ in the algebra with structure constants $T$.",
+   "statement": "Catalogue.Properties.JordanAlgebras.hermitian_embed",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-hermitian-one",
+   "title": "The identity in the Hermitian basis",
+   "informal": "Let $F$ be a field, $D$ an algebra over $F$ with $u_0 = 1$, and $E_a$ the basis of the Hermitian $n \\times n$ matrices over $D$ that hermitianBasisMatrix lists, with $N = n + k\\,n(n-1)/2$ elements. Then $\\sum_{a < n} E_a$ is the identity matrix.",
+   "statement": "Catalogue.Properties.JordanAlgebras.embed_hermitian_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-hermitian-witness",
+   "title": "E_11 and E_12 + E_21 in the Hermitian basis",
+   "informal": "Let $D$ be a ring with $u_0 = 1$ and $\\bar 1 = 1$, $n \\ge 2$, $k \\ge 1$, and $N = n + k\\,n(n-1)/2$. Then the basis of the Hermitian $n \\times n$ matrices over $D$ that hermitianBasisMatrix lists contains $E_{11}$ and $E_{12} + E_{21}$.",
+   "statement": "Catalogue.Properties.JordanAlgebras.hermitianBasisMatrix_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jordan-single-witness",
+   "title": "E_11 and E_12 + E_21 satisfy PP = P and PS + SP = S",
+   "informal": "Let $D$ be a ring with $1 \\ne 0$, $n \\ge 2$, $P \\coloneqq E_{11}$, and $S \\coloneqq E_{12} + E_{21}$ in the $n \\times n$ matrices over $D$. Then $PP = P$, $PS + SP = S$, and $S \\ne 0$.",
+   "statement": "Catalogue.Properties.JordanAlgebras.single_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/JordanAlgebras.lean"
+    }
+   ]
+  }
+ ]
+}

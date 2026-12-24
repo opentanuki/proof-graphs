@@ -1,94 +1,119 @@
 {
-  "schema_version": 1,
-  "title": "The tensor rank of the quaternionic inner product",
-  "lean": {
-    "project": "../../checkouts/quaternion-complexity",
-    "modules": [
-      "QuaternionComplexity.Inner.Bounds",
-      "QuaternionComplexity.Inner.Basic",
-      "QuaternionComplexity.Inner.Lower"
-    ],
-    "repository": {
-      "url": "https://github.com/algebraity/quaternion-complexity",
-      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+ "schema_version": 1,
+ "title": "The tensor rank of the quaternionic inner product",
+ "lean": {
+  "project": "../../checkouts/quaternion-complexity",
+  "modules": [
+   "QuaternionComplexity.Inner.Bounds",
+   "QuaternionComplexity.Inner.Basic",
+   "QuaternionComplexity.Inner.Lower"
+  ],
+  "repository": {
+   "url": "https://github.com/algebraity/quaternion-complexity",
+   "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+  }
+ },
+ "nodes": [
+  {
+   "id": "decomposition",
+   "title": "A decomposition with 8n terms in characteristic 0",
+   "statement": "QuaternionComplexity.quaternionInner_decomposition",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Inner/Basic.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Basic.lean"
     }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000061"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$, and let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of quaternions over $F$ has a decomposition of length $8n$ over $F$."
   },
-  "nodes": [
+  {
+   "id": "seven-le",
+   "title": "At least 7n terms when -1 is not a square",
+   "statement": "QuaternionComplexity.quaternionInner_seven_le",
+   "sources": [
     {
-      "id": "decomposition",
-      "title": "A decomposition with 8n terms in characteristic 0",
-      "statement": "QuaternionComplexity.quaternionInner_decomposition",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Inner/Basic.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Basic.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000061"
-      ]
-    },
-    {
-      "id": "seven-le",
-      "title": "At least 7n terms when -1 is not a square",
-      "statement": "QuaternionComplexity.quaternionInner_seven_le",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Inner/Lower.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Lower.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004"
-      ],
-      "hypotheses": [
-        "QuaternionComplexity.HasTensorDecomposition"
-      ]
-    },
-    {
-      "id": "bounds-ordered",
-      "title": "Between 7n and 8n terms over every ordered field",
-      "statement": "QuaternionComplexity.quaternionInner_bounds_ordered",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Inner/Bounds.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Bounds.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004"
-      ]
-    },
-    {
-      "id": "rank-ordered",
-      "title": "Tensor rank between 7n and 8n over every ordered field",
-      "statement": "QuaternionComplexity.quaternionInner_tensorRank_ordered",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Inner/Bounds.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Bounds.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000060",
-        "R000066"
-      ]
-    },
-    {
-      "id": "rank-real",
-      "title": "Tensor rank between 7n and 8n over the real numbers",
-      "statement": "QuaternionComplexity.quaternionInner_tensorRank_real",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Inner/Bounds.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Bounds.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004"
-      ]
+     "label": "Lean source QuaternionComplexity/Inner/Lower.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Lower.lean"
     }
-  ]
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "hypotheses": [
+    "QuaternionComplexity.HasTensorDecomposition"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$ in which $-1$ is not a square, let $n, r \\ge 0$, and suppose that the quaternionic inner product of $n$-tuples of quaternions over $F$ has a decomposition of length $r$ over $F$. Then $r \\ge 7n$."
+  },
+  {
+   "id": "bounds-ordered",
+   "title": "Between 7n and 8n terms over every ordered field",
+   "statement": "QuaternionComplexity.quaternionInner_bounds_ordered",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Inner/Bounds.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Bounds.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "informal": "Let $F$ be an ordered field, and let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of quaternions over $F$ has a decomposition of length $8n$ over $F$, and every decomposition of it over $F$ has length at least $7n$."
+  },
+  {
+   "id": "rank-ordered",
+   "title": "Tensor rank between 7n and 8n over every ordered field",
+   "statement": "QuaternionComplexity.quaternionInner_tensorRank_ordered",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Inner/Bounds.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Bounds.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000060",
+    "R000066"
+   ],
+   "informal": "Let $F$ be an ordered field, and let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of quaternions over $F$ has tensor rank $k$ over $F$ for some $k$ with $7n \\le k \\le 8n$."
+  },
+  {
+   "id": "rank-real",
+   "title": "Tensor rank between 7n and 8n over the real numbers",
+   "statement": "QuaternionComplexity.quaternionInner_tensorRank_real",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Inner/Bounds.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Inner/Bounds.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "informal": "Let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of real quaternions has tensor rank $k$ over $\\mathbb{R}$ for some $k$ with $7n \\le k \\le 8n$."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "quaternionic-inner-product",
+   "title": "The quaternionic inner product",
+   "declaration": "QuaternionComplexity.quaternionInner",
+   "informal": "For a commutative ring $R$, $n \\ge 0$, and $n$-tuples $p$ and $q$ of quaternions over $R$ ($i^2 = j^2 = -1$, $ij = -ji = k$), $\\langle p, q \\rangle \\coloneqq \\sum_{i=1}^{n} \\bar p_i q_i$."
+  },
+  {
+   "id": "tensor-decomposition",
+   "title": "Decomposition of a bilinear map",
+   "declaration": "QuaternionComplexity.HasTensorDecomposition",
+   "informal": "For a commutative ring $R$, $R$-modules $X$, $Y$, and $Z$, a map $f \\colon X \\times Y \\to Z$, and $n \\ge 0$, a decomposition of $f$ of length $n$ consists of $R$-linear forms $a_1, \\ldots, a_n$ on $X$ and $b_1, \\ldots, b_n$ on $Y$ and vectors $c_1, \\ldots, c_n \\in Z$ with $f(x, y) = \\sum_{t=1}^{n} a_t(x)\\, b_t(y)\\, c_t$ for all $x \\in X$ and $y \\in Y$."
+  },
+  {
+   "id": "tensor-rank-def",
+   "title": "Tensor rank",
+   "declaration": "QuaternionComplexity.HasTensorRank",
+   "informal": "For a map $f \\colon X \\times Y \\to Z$ of modules over a commutative ring $R$ and $r \\ge 0$, $f$ has tensor rank $r$ over $R$ if $f$ has a decomposition of length $r$ and every decomposition of $f$ has length at least $r$."
+  }
+ ]
 }

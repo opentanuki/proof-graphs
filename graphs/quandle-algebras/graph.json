@@ -1,0 +1,962 @@
+{
+  "build": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
+    "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
+    "lakefiles": {
+      "lakefile.toml": "a70e97216d71dc8670cae6627963a96de3ca8a6f393567bd61f5bf2a1f713fdf"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "manifest_sha256": "88bccaa758602082f6a8e73a3639b15d148e44cce84b69d300a67757a6f7925a",
+    "modules": [
+      "ConjugationQuandleAlgebras.R004371.Main"
+    ],
+    "packages": [
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "TauCeti",
+        "rev": "1f9b4414105d86e487a4ac4c3d3397076a44d0d2",
+        "type": "git",
+        "url": "https://github.com/TauCetiProject/TauCeti.git"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4.git"
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    ],
+    "prebuilt": true,
+    "repository": {
+      "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+      "url": "https://github.com/opentanuki/lean-proofs"
+    },
+    "sources": {
+      "ConjugationQuandleAlgebras.R004371.Main": "bd48464414b5136d6d6b14479c7401ccb13e897b5b1a4bf5c06609ecbcfa5a80",
+      "OpenTanuki.Border.Basic": "200f6182d271f5baebd38d38d5ccbe3b4cc6251ddb2b38747d2dd110ed5ba6f5",
+      "OpenTanuki.Border.Flattening": "3921472783000b132f08866df4fec5757734094a73bc11726b00c7b2c2a7f2af",
+      "OpenTanuki.Border.KoszulDegree": "2684b54aad67abd4ed32947d256ed7fc24254370f8aaf086c79e285d25f13a9a",
+      "OpenTanuki.Border.SliceFlattening": "337c19014e137acdf26a17e298f313f5089f9b2c73afdee184a99a7154df299c",
+      "OpenTanuki.Border.Transform": "78be8df868ca1659076b533ca2e8adcd7f32ca6ec4a0892579d67b9921960a99",
+      "OpenTanuki.Catalogue.StructuredMatrixProducts": "aa2306bf900f8ef5652352f5dd044ee39e7e9c4fa525ad145c21f6701a23cea7",
+      "OpenTanuki.Tensor.Basic": "7c712486745ab90f6c64aaaee3507b75458159e93f97390f8b9dc884a6502c43",
+      "OpenTanuki.Tensor.Flattening": "f96f9539b1ba1c414f9d29acc37694cc401f3007ae1522da2d783d3d537a9d34",
+      "OpenTanuki.Tensor.Koszul": "f3427fe6dbc7f7802f49324ccbeb08410f76e35b6c1de44ef3593c6c03873c1a",
+      "OpenTanuki.Tensor.Kronecker": "eb3d3c0d4ea4799117a6c852631609472bb35dd57a5b5c1f5fa4af98e9be93d9",
+      "OpenTanuki.Tensor.Rank": "7f8048bb9365ee2d80648ade44624e082067b5cbf0fa93fbfb3e54e01436377e",
+      "OpenTanuki.Tensor.SparsePivot": "05ec169a2c135831e94c566c71c84734afdbd3b314e8ca5daf5adc0b8a9dfe4c",
+      "OpenTanuki.Tensor.Sum": "b9857cddf5440ec88a4afbb23fab29b377721fed0a2930f18bde81f18c62d476",
+      "OpenTanuki.Tensor.Transform": "fd7e9e9eee695813f33854e78a75030b5515208f3dce5e1c8f968486738171ca"
+    },
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "declarations": {
+    "ConjugationQuandleAlgebras.R004371.elements": {
+      "display_name": "ConjugationQuandleAlgebras.R004371.elements",
+      "doc": "The six elements of the symmetric group on three letters. ",
+      "external": [
+        {
+          "name": "Equiv.Perm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.Perm.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.Perm.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.swap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "List",
+          "origin": "lean"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "ConjugationQuandleAlgebras.R004371.Main",
+      "name": "ConjugationQuandleAlgebras.R004371.elements",
+      "private": false,
+      "sha256": "7b61a2a32375e127d651253825be085572279fbf48f79fa256d5aca6d65b09f8",
+      "signature": "ConjugationQuandleAlgebras.R004371.elements : List (Equiv.Perm (Fin 3))",
+      "source": "/-- The six elements of the symmetric group on three letters. -/\ndef elements : List (Equiv.Perm (Fin 3)) :=\n  [1, Equiv.swap 0 1, Equiv.swap 0 2, Equiv.swap 1 2, Equiv.swap 0 1 * Equiv.swap 1 2,\n    Equiv.swap 1 2 * Equiv.swap 0 1]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L12",
+      "used_by": [
+        "ConjugationQuandleAlgebras.R004371.productTensor"
+      ],
+      "uses": []
+    },
+    "ConjugationQuandleAlgebras.R004371.main": {
+      "display_name": "ConjugationQuandleAlgebras.R004371.main",
+      "doc": "Over the complex numbers, multiplication in the conjugation quandle algebra of `S_3` has border\nrank at least 7. ",
+      "external": [
+        {
+          "name": "Complex",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 99,
+      "module": "ConjugationQuandleAlgebras.R004371.Main",
+      "name": "ConjugationQuandleAlgebras.R004371.main",
+      "private": false,
+      "sha256": "ce555b9ca67f66cff52c880aa99116151f0d98385ea93541a93b6ab947a79794",
+      "signature": "ConjugationQuandleAlgebras.R004371.main : 7 ≤ OpenTanuki.borderRank ConjugationQuandleAlgebras.R004371.productTensor",
+      "source": "/-- Over the complex numbers, multiplication in the conjugation quandle algebra of `S_3` has border\nrank at least 7. -/\ntheorem main : 7 ≤ borderRank (productTensor (R := ℂ))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L99",
+      "used_by": [],
+      "uses": [
+        "ConjugationQuandleAlgebras.R004371.productTensor",
+        "OpenTanuki.borderRank"
+      ]
+    },
+    "ConjugationQuandleAlgebras.R004371.productTensor": {
+      "display_name": "ConjugationQuandleAlgebras.R004371.productTensor",
+      "doc": "The multiplication tensor of the conjugation quandle algebra of `S_3`, with basis `e_g` indexed by\n`elements` and product `e_a e_b = e_{b⁻¹ a b}`. ",
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Equiv.Perm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.Perm.instInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.Perm.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.Perm.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "Fintype.decidableEqEquivFintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "List.getD",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 22,
+      "module": "ConjugationQuandleAlgebras.R004371.Main",
+      "name": "ConjugationQuandleAlgebras.R004371.productTensor",
+      "private": false,
+      "sha256": "5c54100b71fdf5a4b3f1366ae8e23924cc83f24cfbcf1f328a988efe8f78515f",
+      "signature": "ConjugationQuandleAlgebras.R004371.productTensor.{u_1} {R : Type u_1} [CommRing R] : OpenTanuki.Tensor 6 6 6 R",
+      "source": "/-- The multiplication tensor of the conjugation quandle algebra of `S_3`, with basis `e_g` indexed by\n`elements` and product `e_a e_b = e_{b⁻¹ a b}`. -/\ndef productTensor {R : Type*} [CommRing R] : Tensor 6 6 6 R := fun i j k =>\n  if elements.getD k.val 1 =\n      (elements.getD j.val 1)⁻¹ * elements.getD i.val 1 * elements.getD j.val 1 then 1 else 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L22",
+      "used_by": [
+        "ConjugationQuandleAlgebras.R004371.main"
+      ],
+      "uses": [
+        "ConjugationQuandleAlgebras.R004371.elements",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "OpenTanuki.BorderRankLE": {
+      "display_name": "OpenTanuki.BorderRankLE",
+      "doc": "`T` has border rank at most `r`: it satisfies every polynomial equation of the\n`r`-th secant variety. ",
+      "external": [
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.algebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.nonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AlgHom",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AlgHom.funLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.bind₁",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.eval",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "RingHom",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 34,
+      "module": "OpenTanuki.Border.Basic",
+      "name": "OpenTanuki.BorderRankLE",
+      "private": false,
+      "sha256": "021f6e0694abbeab89ccf35495ab17787c5a45d7dee404f964ea80736a9f744e",
+      "signature": "OpenTanuki.BorderRankLE.{u_1} {m n k : ℕ} {F : Type u_1} [Field F] (T : OpenTanuki.Tensor m n k F) (r : ℕ) : Prop",
+      "source": "/-- `T` has border rank at most `r`: it satisfies every polynomial equation of the\n`r`-th secant variety. -/\ndef BorderRankLE {F : Type*} [Field F] (T : Tensor m n k F) (r : ℕ) : Prop :=\n  ∀ f : MvPolynomial (TensorCoordinate m n k) F,\n    bind₁ (genericDecomposition F m n k r) f = 0 → MvPolynomial.eval (tensorCoordinates T) f = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L34",
+      "used_by": [
+        "OpenTanuki.borderRank"
+      ],
+      "uses": [
+        "OpenTanuki.DecompositionVariable",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.TensorCoordinate",
+        "OpenTanuki.genericDecomposition",
+        "OpenTanuki.tensorCoordinates"
+      ]
+    },
+    "OpenTanuki.DecompositionVariable": {
+      "display_name": "OpenTanuki.DecompositionVariable",
+      "doc": "The coordinates of the vectors in a decomposition of length `r`. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Sum",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 22,
+      "module": "OpenTanuki.Border.Basic",
+      "name": "OpenTanuki.DecompositionVariable",
+      "private": false,
+      "sha256": "3018ed0b7c6a9bd8a9e4dbe9a56052461d0f457b3708b73afbb4a4f7b2d9129e",
+      "signature": "OpenTanuki.DecompositionVariable (m n k r : ℕ) : Type",
+      "source": "/-- The coordinates of the vectors in a decomposition of length `r`. -/\nabbrev DecompositionVariable (m n k r : ℕ) := Fin r × (Fin m ⊕ Fin n ⊕ Fin k)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L22",
+      "used_by": [
+        "OpenTanuki.BorderRankLE",
+        "OpenTanuki.genericDecomposition"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.Tensor": {
+      "display_name": "OpenTanuki.Tensor",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 18,
+      "module": "OpenTanuki.Tensor.Basic",
+      "name": "OpenTanuki.Tensor",
+      "private": false,
+      "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
+      "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
+      "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "used_by": [
+        "ConjugationQuandleAlgebras.R004371.productTensor",
+        "OpenTanuki.BorderRankLE",
+        "OpenTanuki.borderRank",
+        "OpenTanuki.tensorCoordinates"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.TensorCoordinate": {
+      "display_name": "OpenTanuki.TensorCoordinate",
+      "doc": "The coordinates of a tensor, as one index. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 19,
+      "module": "OpenTanuki.Border.Basic",
+      "name": "OpenTanuki.TensorCoordinate",
+      "private": false,
+      "sha256": "d7ca80516e5b5cc617a2c9fb2d97ac88cae87d178a68f1a48100b2379f09b8c4",
+      "signature": "OpenTanuki.TensorCoordinate (m n k : ℕ) : Type",
+      "source": "/-- The coordinates of a tensor, as one index. -/\nabbrev TensorCoordinate (m n k : ℕ) := Fin m × Fin n × Fin k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L19",
+      "used_by": [
+        "OpenTanuki.BorderRankLE",
+        "OpenTanuki.genericDecomposition",
+        "OpenTanuki.tensorCoordinates"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.borderRank": {
+      "display_name": "OpenTanuki.borderRank",
+      "doc": "The border rank: the least `r` whose secant variety contains `T`. ",
+      "external": [
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "InfSet.sInf",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instInfSet",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Set.ofPred",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 87,
+      "module": "OpenTanuki.Border.Basic",
+      "name": "OpenTanuki.borderRank",
+      "private": false,
+      "sha256": "2221b61d9a489b67dee1924b4be0bbe37ba87cac206e9bdc3392517bedb35a31",
+      "signature": "OpenTanuki.borderRank.{u_1} {m n k : ℕ} {F : Type u_1} [Field F] (T : OpenTanuki.Tensor m n k F) : ℕ",
+      "source": "/-- The border rank: the least `r` whose secant variety contains `T`. -/\nnoncomputable def borderRank (T : Tensor m n k F) : ℕ := sInf {t | BorderRankLE T t}",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L87",
+      "used_by": [
+        "ConjugationQuandleAlgebras.R004371.main"
+      ],
+      "uses": [
+        "OpenTanuki.BorderRankLE",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "OpenTanuki.genericDecomposition": {
+      "display_name": "OpenTanuki.genericDecomposition",
+      "doc": "The generic decomposition of length `r`. ",
+      "external": [
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.X",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "Sum",
+          "origin": "lean"
+        },
+        {
+          "name": "Sum.inl",
+          "origin": "lean"
+        },
+        {
+          "name": "Sum.inr",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 29,
+      "module": "OpenTanuki.Border.Basic",
+      "name": "OpenTanuki.genericDecomposition",
+      "private": false,
+      "sha256": "9c634c35241e85f25934ab60234c89193a9b18d3354c9e604046afd0f96b3a76",
+      "signature": "OpenTanuki.genericDecomposition.{u_1} (F : Type u_1) [CommRing F] (m n k r : ℕ)\n  (i : OpenTanuki.TensorCoordinate m n k) : MvPolynomial (OpenTanuki.DecompositionVariable m n k r) F",
+      "source": "/-- The generic decomposition of length `r`. -/\nnoncomputable def genericDecomposition (F : Type*) [CommRing F] (m n k r : ℕ)\n    (i : TensorCoordinate m n k) : MvPolynomial (DecompositionVariable m n k r) F :=\n  ∑ t, X (t, .inl i.1) * X (t, .inr (.inl i.2.1)) * X (t, .inr (.inr i.2.2))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L29",
+      "used_by": [
+        "OpenTanuki.BorderRankLE"
+      ],
+      "uses": [
+        "OpenTanuki.DecompositionVariable",
+        "OpenTanuki.TensorCoordinate"
+      ]
+    },
+    "OpenTanuki.tensorCoordinates": {
+      "display_name": "OpenTanuki.tensorCoordinates",
+      "doc": "The coordinates of `T`, as a function on one index. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 25,
+      "module": "OpenTanuki.Border.Basic",
+      "name": "OpenTanuki.tensorCoordinates",
+      "private": false,
+      "sha256": "b609e983eac5c8cec6b1bc392e79bda0d98ed174806261d966b4ce6bcbc7e253",
+      "signature": "OpenTanuki.tensorCoordinates.{u_1} {m n k : ℕ} {R : Type u_1} (T : OpenTanuki.Tensor m n k R)\n  (i : OpenTanuki.TensorCoordinate m n k) : R",
+      "source": "/-- The coordinates of `T`, as a function on one index. -/\ndef tensorCoordinates {R : Type*} (T : Tensor m n k R) (i : TensorCoordinate m n k) : R :=\n  T i.1 i.2.1 i.2.2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L25",
+      "used_by": [
+        "OpenTanuki.BorderRankLE"
+      ],
+      "uses": [
+        "OpenTanuki.Tensor",
+        "OpenTanuki.TensorCoordinate"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "kind": "definition",
+      "source": "border-rank",
+      "target": "r004371"
+    }
+  ],
+  "lemmas": {
+    "ConjugationQuandleAlgebras.R004371.borderRank_ge": {
+      "display_name": "ConjugationQuandleAlgebras.R004371.borderRank_ge",
+      "doc": "Over every field, multiplication in the conjugation quandle algebra of `S_3` has border rank at least 7. ",
+      "kind": "theorem",
+      "line": 87,
+      "module": "ConjugationQuandleAlgebras.R004371.Main",
+      "name": "ConjugationQuandleAlgebras.R004371.borderRank_ge",
+      "private": false,
+      "signature": "ConjugationQuandleAlgebras.R004371.borderRank_ge (F : Type) [Field F] :\n  7 ≤ OpenTanuki.borderRank ConjugationQuandleAlgebras.R004371.productTensor",
+      "source": "/-- Over every field, multiplication in the conjugation quandle algebra of `S_3` has border rank at least 7. -/\ntheorem borderRank_ge (F : Type) [Field F] :\n    7 ≤ borderRank (productTensor (R := F))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L87"
+    }
+  },
+  "nodes": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "R004371"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "r004371",
+      "informal": "Over $F = \\mathbb{C}$, the border rank of multiplication in $F[\\mathrm{Conj}(G)]$ with $G = S_3$ is at least $7$.",
+      "lemmas": [
+        "ConjugationQuandleAlgebras.R004371.borderRank_ge"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "ConjugationQuandleAlgebras.R004371.elements",
+        "ConjugationQuandleAlgebras.R004371.main",
+        "ConjugationQuandleAlgebras.R004371.productTensor",
+        "OpenTanuki.BorderRankLE",
+        "OpenTanuki.DecompositionVariable",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.TensorCoordinate",
+        "OpenTanuki.borderRank",
+        "OpenTanuki.genericDecomposition",
+        "OpenTanuki.tensorCoordinates"
+      ],
+      "sources": [
+        {
+          "label": "Lean source results/ConjugationQuandleAlgebras/R004371/Main.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean"
+        }
+      ],
+      "statement": "ConjugationQuandleAlgebras.R004371.main",
+      "statement_declaration": "ConjugationQuandleAlgebras.R004371.main",
+      "statement_module": "ConjugationQuandleAlgebras.R004371.Main",
+      "statement_sha256": "ce555b9ca67f66cff52c880aa99116151f0d98385ea93541a93b6ab947a79794",
+      "statement_type": "LE.le.{0} 7 (OpenTanuki.borderRank.{0} ConjugationQuandleAlgebras.R004371.productTensor.{0})",
+      "status": "proved",
+      "title": "border rank ≥ 7 over ℂ",
+      "witness": "ConjugationQuandleAlgebras.R004371.main",
+      "witness_module": "ConjugationQuandleAlgebras.R004371.Main",
+      "witness_type": "LE.le.{0} 7 (OpenTanuki.borderRank.{0} ConjugationQuandleAlgebras.R004371.productTensor.{0})"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "border-rank",
+      "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OpenTanuki.borderRank",
+      "statement_declaration": "OpenTanuki.borderRank",
+      "statement_module": "OpenTanuki.Border.Basic",
+      "statement_sha256": "2221b61d9a489b67dee1924b4be0bbe37ba87cac206e9bdc3392517bedb35a31",
+      "statement_type": "OpenTanuki.borderRank.{u_1} {m n k : ℕ} {F : Type u_1} [Field F] (T : OpenTanuki.Tensor m n k F) : ℕ",
+      "status": "definition",
+      "title": "Border rank",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    }
+  ],
+  "reference_evidence": {},
+  "schema_version": 1,
+  "title": "Multiplication of the conjugation quandle algebras"
+}

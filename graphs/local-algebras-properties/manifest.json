@@ -1,0 +1,501 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the local algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.LocalQuiverHopf",
+   "Catalogue.Properties.TruncatedDirichletConvolutionAlgebras",
+   "Catalogue.Properties.TruncatedUnitaryConvolutionAlgebras",
+   "Catalogue.Properties.TruncatedFreeAssociativeAlgebras",
+   "Catalogue.Properties.ApolarAlgebras",
+   "Catalogue.Properties.QuantumCompleteIntersections",
+   "Catalogue.Properties.TruncatedSkewPolynomialAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-dir-algebra",
+   "title": "Truncated Dirichlet convolution algebra",
+   "declaration": "Catalogue.TruncatedDirichletConvolutionAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the algebra $D_n(R)$ is $R^n$ with the basis $e_1, \\ldots, e_n$ and the product $e_a e_b \\coloneqq e_{ab}$ when $ab \\le n$ and $e_a e_b \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-uni-algebra",
+   "title": "Truncated unitary convolution algebra",
+   "declaration": "Catalogue.TruncatedUnitaryConvolutionAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the algebra $D^*_n(R)$ is $R^n$ with the basis $e_1, \\ldots, e_n$ and the product $e_a e_b \\coloneqq e_{ab}$ when $a$ and $b$ are coprime and $ab \\le n$, and $e_a e_b \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-tfa-algebra",
+   "title": "Truncated free associative algebra",
+   "declaration": "Catalogue.TruncatedFreeAssociativeAlgebras",
+   "informal": "For a commutative ring $R$ and $r, d \\in \\mathbb{N}$, the algebra $R\\langle x_1, \\ldots, x_r \\rangle_{\\le d}$ is the free $R$-module on the words of length at most $d$ in the letters $x_1, \\ldots, x_r$, in which the product of two words is their concatenation when its length is at most $d$ and $0$ otherwise."
+  },
+  {
+   "id": "def-apo-algebra",
+   "title": "Apolar algebra",
+   "declaration": "Catalogue.ApolarAlgebras",
+   "informal": "For a field $K$, $r \\in \\mathbb{N}$, and $F \\in K[y_1, \\ldots, y_r]$, let $S \\coloneqq K[x_1, \\ldots, x_r]$ act on $K[y_1, \\ldots, y_r]$ by $x_i \\mapsto \\partial/\\partial y_i$. The apolar algebra $A_F$ has the basis of the monomials $x^\\alpha$ for which $x^\\alpha \\circ F$ is not in the span of the $x^\\beta \\circ F$ with $x^\\beta$ earlier in the graded reverse lexicographic order, and the product of $x^\\alpha$ and $x^\\gamma$ is the combination $\\sum_\\beta c_\\beta x^\\beta$ of basis monomials with $(x^{\\alpha + \\gamma}) \\circ F = \\sum_\\beta c_\\beta\\, x^\\beta \\circ F$, computed by Gaussian elimination."
+  },
+  {
+   "id": "def-qci-algebra",
+   "title": "Quantum complete intersection",
+   "declaration": "Catalogue.QuantumCompleteIntersections",
+   "informal": "For a field $K$, $n \\in \\mathbb{N}$, and $q \\in K$, the algebra $K\\langle x, y \\rangle/(x^n, y^n, yx - qxy)$ has the basis $x^i y^j$ with $0 \\le i, j < n$ and the product $(x^i y^j)(x^k y^l) \\coloneqq q^{jk} x^{i+k} y^{j+l}$, read as $0$ when $i + k \\ge n$ or $j + l \\ge n$."
+  },
+  {
+   "id": "def-skew-algebra",
+   "title": "Truncated skew polynomial algebra",
+   "declaration": "Catalogue.TruncatedSkewPolynomialAlgebras",
+   "informal": "For a finite field $K$ with $q$ elements, a monic $g \\in K[y]$ of degree $m$, $L \\coloneqq K[y]/(g)$, $\\sigma(a) \\coloneqq a^q$, and $n \\in \\mathbb{N}$, the algebra $L[x; \\sigma]/(x^n)$ over $K$ has the basis $y^a x^i$ for $a < m$ and $i < n$, and the coefficient of $y^e x^k$ in $(y^a x^i)(y^c x^j)$ is the coordinate of $y^a \\sigma^i(y^c)$ at $y^e$ in the basis $1, y, \\ldots, y^{m-1}$ of $L$ when $i + j = k$, and $0$ otherwise."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A ring $A$ is local when it is not zero and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it has finite dimension over $F$ and some linear form $\\varphi \\colon A \\to F$ makes the bilinear form $(a, b) \\mapsto \\varphi(ab)$ nondegenerate: $\\varphi(ab) = 0$ for every $b$ forces $a = 0$, and $\\varphi(ab) = 0$ for every $a$ forces $b = 0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dir-unital",
+   "title": "D_n(R) is unital",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then the truncated Dirichlet convolution algebra $D_n(R)$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.TruncatedDirichletConvolutionAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedDirichletConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000115"
+   ]
+  },
+  {
+   "id": "dir-associative",
+   "title": "D_n(R) is associative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $D_n(R)$ is associative.",
+   "statement": "Catalogue.TruncatedDirichletConvolutionAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedDirichletConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000115"
+   ]
+  },
+  {
+   "id": "dir-commutative",
+   "title": "D_n(R) is commutative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $D_n(R)$ is commutative.",
+   "statement": "Catalogue.TruncatedDirichletConvolutionAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedDirichletConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000115"
+   ]
+  },
+  {
+   "id": "dir-weight",
+   "title": "The product does not lower a - 1",
+   "informal": "Let $K$ be a field, $n \\in \\mathbb{N}$, and $1 \\le a, b, c \\le n$ with $e_a e_b$ having a nonzero coefficient at $e_c$ in $D_n(K)$. Then $(a - 1) + (b - 1) \\le c - 1$.",
+   "statement": "Catalogue.TruncatedDirichletConvolutionAlgebras.tensor_weight",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedDirichletConvolutionAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "dir-local",
+   "title": "D_n(K) is local",
+   "informal": "Let $K$ be a field and $n \\ge 1$. Then $D_n(K)$ is local.",
+   "statement": "Catalogue.TruncatedDirichletConvolutionAlgebras.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedDirichletConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000115"
+   ]
+  },
+  {
+   "id": "uni-unital",
+   "title": "D*_n(R) is unital",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then the truncated unitary convolution algebra $D^*_n(R)$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.TruncatedUnitaryConvolutionAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedUnitaryConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000116"
+   ]
+  },
+  {
+   "id": "uni-associative",
+   "title": "D*_n(R) is associative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $D^*_n(R)$ is associative.",
+   "statement": "Catalogue.TruncatedUnitaryConvolutionAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedUnitaryConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000116"
+   ]
+  },
+  {
+   "id": "uni-commutative",
+   "title": "D*_n(R) is commutative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $D^*_n(R)$ is commutative.",
+   "statement": "Catalogue.TruncatedUnitaryConvolutionAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedUnitaryConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000116"
+   ]
+  },
+  {
+   "id": "uni-weight",
+   "title": "The product does not lower a - 1",
+   "informal": "Let $K$ be a field, $n \\in \\mathbb{N}$, and $1 \\le a, b, c \\le n$ with $e_a e_b$ having a nonzero coefficient at $e_c$ in $D^*_n(K)$. Then $(a - 1) + (b - 1) \\le c - 1$.",
+   "statement": "Catalogue.TruncatedUnitaryConvolutionAlgebras.tensor_weight",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedUnitaryConvolutionAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "uni-local",
+   "title": "D*_n(K) is local",
+   "informal": "Let $K$ be a field and $n \\ge 1$. Then $D^*_n(K)$ is local.",
+   "statement": "Catalogue.TruncatedUnitaryConvolutionAlgebras.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedUnitaryConvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000116"
+   ]
+  },
+  {
+   "id": "tfa-unital",
+   "title": "Truncated free algebra is unital",
+   "informal": "Let $R$ be a commutative ring and $r, d \\in \\mathbb{N}$. Then $R\\langle x_1, \\ldots, x_r \\rangle_{\\le d}$ is unital, with the empty word as identity.",
+   "statement": "Catalogue.TruncatedFreeAssociativeAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeAssociativeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000117"
+   ]
+  },
+  {
+   "id": "tfa-associative",
+   "title": "Truncated free algebra is associative",
+   "informal": "Let $R$ be a commutative ring and $r, d \\in \\mathbb{N}$. Then $R\\langle x_1, \\ldots, x_r \\rangle_{\\le d}$ is associative.",
+   "statement": "Catalogue.TruncatedFreeAssociativeAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeAssociativeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000117"
+   ]
+  },
+  {
+   "id": "tfa-commutative",
+   "title": "Commutative for r ≤ 1",
+   "informal": "Let $R$ be a commutative ring, $r \\le 1$, and $d \\in \\mathbb{N}$. Then $R\\langle x_1, \\ldots, x_r \\rangle_{\\le d}$ is commutative.",
+   "statement": "Catalogue.TruncatedFreeAssociativeAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeAssociativeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000117"
+   ]
+  },
+  {
+   "id": "tfa-word-witness",
+   "title": "x₁x₂ is not x₂x₁",
+   "informal": "Let $R$ be a commutative ring, $r \\ge 2$, and $d \\ge 2$. Then in $R\\langle x_1, \\ldots, x_r \\rangle_{\\le d}$ some basis words $u$, $v$, $w$ have coefficient $1$ of $w$ in $uv$ and coefficient $0$ of $w$ in $vu$, namely $u = x_1$, $v = x_2$, and $w = x_1 x_2$.",
+   "statement": "Catalogue.TruncatedFreeAssociativeAlgebras.word_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeAssociativeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tfa-not-commutative",
+   "title": "Not commutative for r, d ≥ 2",
+   "informal": "Let $R$ be a nonzero commutative ring, $r \\ge 2$, and $d \\ge 2$. Then $R\\langle x_1, \\ldots, x_r \\rangle_{\\le d}$ is not commutative.",
+   "statement": "Catalogue.TruncatedFreeAssociativeAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeAssociativeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000117"
+   ]
+  },
+  {
+   "id": "tfa-local",
+   "title": "Truncated free algebra over a field is local",
+   "informal": "Let $K$ be a field and $r, d \\in \\mathbb{N}$. Then $K\\langle x_1, \\ldots, x_r \\rangle_{\\le d}$ is local.",
+   "statement": "Catalogue.TruncatedFreeAssociativeAlgebras.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeAssociativeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000117"
+   ]
+  },
+  {
+   "id": "apo-commutative",
+   "title": "A_F is commutative",
+   "informal": "Let $K$ be a field with decidable equality, $r \\in \\mathbb{N}$, and $F \\in K[y_1, \\ldots, y_r]$. Then the apolar algebra $A_F$ is commutative.",
+   "statement": "Catalogue.ApolarAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ApolarAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000120"
+   ]
+  },
+  {
+   "id": "qci-unital",
+   "title": "Quantum complete intersection is unital",
+   "informal": "Let $K$ be a field, $n \\in \\mathbb{N}$, and $q \\in K$. Then $K\\langle x, y \\rangle/(x^n, y^n, yx - qxy)$ is unital, with identity $1 = x^0 y^0$.",
+   "statement": "Catalogue.QuantumCompleteIntersections.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuantumCompleteIntersections.lean"
+    }
+   ],
+   "catalogue": [
+    "O000122"
+   ]
+  },
+  {
+   "id": "qci-associative",
+   "title": "Quantum complete intersection is associative",
+   "informal": "Let $K$ be a field, $n \\in \\mathbb{N}$, and $q \\in K$. Then $K\\langle x, y \\rangle/(x^n, y^n, yx - qxy)$ is associative.",
+   "statement": "Catalogue.QuantumCompleteIntersections.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuantumCompleteIntersections.lean"
+    }
+   ],
+   "catalogue": [
+    "O000122"
+   ]
+  },
+  {
+   "id": "qci-local",
+   "title": "Quantum complete intersection is local",
+   "informal": "Let $K$ be a field, $n \\ge 1$, and $q \\in K$. Then $K\\langle x, y \\rangle/(x^n, y^n, yx - qxy)$ is local.",
+   "statement": "Catalogue.QuantumCompleteIntersections.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuantumCompleteIntersections.lean"
+    }
+   ],
+   "catalogue": [
+    "O000122"
+   ]
+  },
+  {
+   "id": "qci-frobenius",
+   "title": "Frobenius for q ≠ 0",
+   "informal": "Let $K$ be a field, $n \\in \\mathbb{N}$, and $q \\in K$ with $q \\ne 0$. Then $K\\langle x, y \\rangle/(x^n, y^n, yx - qxy)$ is Frobenius over $K$.",
+   "statement": "Catalogue.QuantumCompleteIntersections.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuantumCompleteIntersections.lean"
+    }
+   ],
+   "catalogue": [
+    "O000122"
+   ]
+  },
+  {
+   "id": "qci-not-commutative",
+   "title": "Not commutative for n ≥ 2 and q ≠ 1",
+   "informal": "Let $K$ be a field, $n \\ge 2$, and $q \\in K$ with $q \\ne 1$. Then $K\\langle x, y \\rangle/(x^n, y^n, yx - qxy)$ is not commutative.",
+   "statement": "Catalogue.QuantumCompleteIntersections.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuantumCompleteIntersections.lean"
+    }
+   ],
+   "catalogue": [
+    "O000122"
+   ]
+  },
+  {
+   "id": "skew-tensor-assoc",
+   "title": "The structure constants are associative",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic of degree $m$, $L \\coloneqq K[y]/(g)$, and $n \\in \\mathbb{N}$. Then the structure constants $T$ of $L[x; \\sigma]/(x^n)$ on the basis $y^a x^i$ satisfy $\\sum_m T_{ijm} T_{mkl} = \\sum_m T_{jkm} T_{iml}$ for all $i, j, k, l$.",
+   "statement": "Catalogue.TruncatedSkewPolynomialAlgebras.T'_assoc",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedSkewPolynomialAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "skew-associative",
+   "title": "L[x; σ]/(xⁿ) is associative",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic of degree $m$, $L \\coloneqq K[y]/(g)$, and $n \\in \\mathbb{N}$. Then the truncated skew polynomial algebra $L[x; \\sigma]/(x^n)$ over $K$, with $\\sigma(a) \\coloneqq a^q$, is associative.",
+   "statement": "Catalogue.TruncatedSkewPolynomialAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedSkewPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000123"
+   ]
+  },
+  {
+   "id": "skew-unital",
+   "title": "L[x; σ]/(xⁿ) is unital",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic of degree $m$, $L \\coloneqq K[y]/(g)$, and $n \\in \\mathbb{N}$. Then $L[x; \\sigma]/(x^n)$ is unital, with identity $y^0 x^0$.",
+   "statement": "Catalogue.TruncatedSkewPolynomialAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedSkewPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000123"
+   ]
+  },
+  {
+   "id": "skew-local",
+   "title": "L[x; σ]/(xⁿ) is local for irreducible g",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic of degree $m$, $L \\coloneqq K[y]/(g)$, and $n \\in \\mathbb{N}$. Suppose that $g$ is irreducible and $n \\ge 1$. Then $L[x; \\sigma]/(x^n)$ is local.",
+   "statement": "Catalogue.TruncatedSkewPolynomialAlgebras.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedSkewPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000123"
+   ]
+  },
+  {
+   "id": "skew-frobenius-moves-root",
+   "title": "The Frobenius moves the root",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic of degree $m$, $L \\coloneqq K[y]/(g)$, and $n \\in \\mathbb{N}$. Suppose that $g$ is irreducible and $m \\ge 2$. Then $y^q \\ne y$ in $L$.",
+   "statement": "Catalogue.TruncatedSkewPolynomialAlgebras.root_pow_card_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedSkewPolynomialAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "skew-not-commutative",
+   "title": "Not commutative for m, n ≥ 2",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic of degree $m$, $L \\coloneqq K[y]/(g)$, and $n \\in \\mathbb{N}$. Suppose that $g$ is irreducible, $m \\ge 2$, and $n \\ge 2$. Then $L[x; \\sigma]/(x^n)$ is not commutative.",
+   "statement": "Catalogue.TruncatedSkewPolynomialAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedSkewPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000123"
+   ]
+  },
+  {
+   "id": "lqh-local-of-weight",
+   "title": "Local by a weight with one element of weight 0",
+   "informal": "Let $K$ be a field, $T$ a structure tensor over $K$ on the indices $0, \\ldots, d - 1$ whose algebra $A$ is associative with identity $e = e_{i_0}$, and $w$ a weight on the indices with $w(k) = 0$ only for $k = i_0$ and $w(i) + w(j) \\le w(k)$ whenever $T_{ijk} \\ne 0$. Then $A$ is local.",
+   "statement": "Catalogue.Properties.LocalQuiverHopf.isLocal_of_weight_field",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LocalQuiverHopf.lean"
+    }
+   ]
+  },
+  {
+   "id": "lqh-local-of-weight-general",
+   "title": "Local by a weight",
+   "informal": "Let $R$ be a commutative ring, $T$ a structure tensor over $R$ whose algebra $A$ is associative with identity $e \\ne 0$, and $w$ a weight on the basis with $w(i) + w(j) \\le w(k)$ whenever $T_{ijk} \\ne 0$, such that $e$ has no coordinates of positive weight and every nonzero element without coordinates of positive weight is a unit. Then $A$ is local.",
+   "statement": "Catalogue.Properties.LocalQuiverHopf.isLocal_of_weight",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LocalQuiverHopf.lean"
+    }
+   ]
+  },
+  {
+   "id": "lqh-frobenius-of-partner",
+   "title": "Frobenius by partners of the basis",
+   "informal": "Let $K$ be a field, $T'$ a structure tensor over $K$ on a finite index set $I$, numbered by a bijection with $\\{0, \\ldots, d - 1\\}$, $c \\colon I \\to K$, and $p \\colon I \\to I$ with $\\sum_k c_k T'_{i\\,p(i)\\,k} \\ne 0$ for every $i$ and $\\sum_k c_k T'_{i'\\,p(i)\\,k} = 0$ for all $i' \\ne i$. Then the algebra of $T'$ is Frobenius over $K$.",
+   "statement": "Catalogue.Properties.LocalQuiverHopf.isFrobenius_of_partner_numbered",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LocalQuiverHopf.lean"
+    }
+   ]
+  }
+ ]
+}

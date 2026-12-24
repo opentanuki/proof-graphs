@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://opentanuki.com/schemas/v1/project.schema.json",
   "title": "Open TANUKI Lean project",
-  "description": "A Lean project that proof graphs are built from, stored as project.yml in a directory of projects/ and fetched into checkouts/ at the pinned revision. The authors, title, and citation of the work belong to the catalogue reference that the record names.",
+  "description": "A Lean project that proof graphs are built from, stored as project.yml in a directory of projects/ and fetched into checkouts/. Each graph's manifest names the revision of the project that the graph was built from. The authors, title, and citation of the work belong to the catalogue reference that the record names.",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "reference", "repository", "license"],
@@ -20,18 +20,13 @@
     "repository": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["url", "revision"],
-      "description": "Public Git repository holding the Lean project at its root, and the revision that every graph of the project is built from.",
+      "required": ["url"],
+      "description": "Public Git repository holding the Lean project at its root.",
       "properties": {
         "url": {
           "type": "string",
           "pattern": "^https://[^\\s]+$(?![\\s\\S])",
           "description": "HTTPS address from which the repository can be cloned."
-        },
-        "revision": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$(?![\\s\\S])",
-          "description": "Full Git commit ID."
         }
       }
     },

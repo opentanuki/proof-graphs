@@ -1,11 +1,13 @@
 """Check the graphs and projects in this repository without running Lean.
 
 Every record must match its schema, and every graph must agree with its project
-and manifest: the manifest reads the project's checkout and names its pinned
-revision, links into the project's repository only at that revision, and the
-committed graph was built from exactly this manifest by the pinned tool, with
-every statement proved or certified. Replaying a build to confirm the graph
-itself needs Lean and is done with tools/build.py --check.
+and manifest: the manifest reads the project's checkout and names the project's
+repository at a full commit ID, links into that repository only at this
+revision, and the committed graph was built from exactly this manifest by the
+pinned tool, with every statement proved or certified. Each graph keeps the
+revision it was built from, so a new commit of a project needs only its new and
+changed graphs built. Replaying a build to confirm the graph itself needs Lean
+and is done with tools/build.py --check.
 
     python -m tools.check
     python -m tools.check --tool ../proof-graph
@@ -25,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE_ID = re.compile(r"^(?:F|O|M|D|MOD|MEAS|P|Q|R|A|I|C|V|B)(?:[0-9]{6}|[1-9][0-9]{6,})$")
 STANDARD_AXIOMS = {"Classical.choice", "Quot.sound", "propext"}
 PUBLISHED = {"proved", "certified", "conditional"}
+FULL_REVISION = re.compile(r"^[0-9a-f]{40}$")
 
 
 def load_yaml(path):
@@ -75,9 +78,11 @@ def check_graph(directory, projects, tool, load_manifest):
     expected = f"../../checkouts/{record['project']}"
     if lean.get("project") != expected:
         problems.append(f"{where}/manifest.json: lean.project must be {expected}")
-    pin = {"url": project["repository"]["url"], "rev": project["repository"]["revision"]}
-    if lean.get("repository") != pin:
-        problems.append(f"{where}/manifest.json: lean.repository must name {pin['url']} at {pin['rev']}")
+    # each graph pins its own revision of the project, which later commits of the project leave in place
+    repository = lean.get("repository") or {}
+    pin = {"url": project["repository"]["url"], "rev": repository.get("rev", "")}
+    if repository != pin or not FULL_REVISION.match(pin["rev"]):
+        problems.append(f"{where}/manifest.json: lean.repository must name {pin['url']} at a full commit ID")
     prefix = pin["url"].rstrip("/") + "/"
     for node in manifest.get("nodes", []):
         for source in node.get("sources", []):
@@ -100,12 +105,18 @@ def check_graph(directory, projects, tool, load_manifest):
     if build.get("exporter_sha256") != tool["exporter_sha256"]:
         problems.append(f"{where}/graph.json: built with another exporter than proof-graph.yml names")
     if build.get("repository") != pin:
-        problems.append(f"{where}/graph.json: built from another revision than the project pins")
+        problems.append(f"{where}/graph.json: built from another revision than the manifest names")
     if graph.get("title") != manifest.get("title"):
         problems.append(f"{where}/graph.json: title differs from the manifest")
-    if [node["id"] for node in graph.get("nodes", [])] != [node.get("id") for node in manifest.get("nodes", [])]:
+    # the definitions that a manifest lists are nodes of the graph too, after its statement nodes
+    statements = [node["id"] for node in graph.get("nodes", []) if node.get("kind") != "definition"]
+    definitions = [node["id"] for node in graph.get("nodes", []) if node.get("kind") == "definition"]
+    if statements != [node.get("id") for node in manifest.get("nodes", [])]:
         problems.append(f"{where}/graph.json: nodes differ from the manifest")
-    unproved = [node["id"] for node in graph.get("nodes", []) if node.get("status") not in PUBLISHED]
+    if definitions != [entry.get("id") for entry in manifest.get("definitions", [])]:
+        problems.append(f"{where}/graph.json: definitions differ from the manifest")
+    unproved = [node["id"] for node in graph.get("nodes", [])
+                if node.get("kind") != "definition" and node.get("status") not in PUBLISHED]
     if unproved:
         problems.append(f"{where}/graph.json: nodes without proofs: {', '.join(unproved)}")
     extra = set(build.get("allowed_axioms", [])) - STANDARD_AXIOMS

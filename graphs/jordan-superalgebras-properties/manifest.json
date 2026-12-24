@@ -1,0 +1,229 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Jordan superalgebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Nonassociative",
+   "Catalogue.Properties.KaplanskyJordanSuperalgebraK3",
+   "Catalogue.Properties.JordanSuperalgebrasDt",
+   "Catalogue.Properties.KacJordanSuperalgebraK10",
+   "Catalogue.Properties.JordanSuperalgebrasOfSuperforms",
+   "Catalogue.Properties.ChengKacJordanSuperalgebras",
+   "Catalogue.Properties.KantorDoublesGrassmannPoisson",
+   "Catalogue.Properties.JordanSuperalgebrasVectorType"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-k3",
+   "title": "Kaplansky superalgebra K_3",
+   "declaration": "Catalogue.KaplanskyJordanSuperalgebraK3",
+   "informal": "For a field $F$ in which $2$ is invertible, $K_3$ is $F^3$ with basis $e, z, w$ and the products $ee \\coloneqq e$, $ez = ze \\coloneqq z/2$, $ew = we \\coloneqq w/2$, $zw \\coloneqq e$, $wz \\coloneqq -e$, and $0$ for the other pairs. The product is the product of the superalgebra taken as an ordinary product."
+  },
+  {
+   "id": "def-dt",
+   "title": "Superalgebra D_t",
+   "declaration": "Catalogue.JordanSuperalgebrasDt",
+   "informal": "For a field $F$ in which $2$ is invertible and $t \\in F$, $D_t$ is $F^4$ with basis $e_1, e_2, z, w$ and the products $e_1 e_1 \\coloneqq e_1$, $e_2 e_2 \\coloneqq e_2$, $e_i z = z e_i \\coloneqq z/2$, $e_i w = w e_i \\coloneqq w/2$, $zw \\coloneqq e_1 + t e_2$, $wz \\coloneqq -(e_1 + t e_2)$. The product is the product of the superalgebra taken as an ordinary product."
+  },
+  {
+   "id": "def-k10",
+   "title": "Kac superalgebra K_10",
+   "declaration": "Catalogue.KacJordanSuperalgebraK10",
+   "informal": "For a field $F$ in which $2$ is invertible, $K_{10}$ is $F^{10}$ with basis $e_1, uz, uw, vz, vw, e_2, z, w, u, v$ and the products of Kaygorodov's Remark A, extended by $ba = (-1)^{p(a)p(b)} ab$. The product is the product of the superalgebra taken as an ordinary product."
+  },
+  {
+   "id": "def-superform",
+   "title": "Superalgebra of a superform",
+   "declaration": "Catalogue.JordanSuperalgebrasOfSuperforms",
+   "informal": "For a field $F$ and $m, n \\in \\mathbb{N}$, $J(V, f)$ is $F^{1 + m + 2n}$ with basis $e, v_1, \\ldots, v_m, y_1, \\ldots, y_{2n}$ and the product $(\\alpha e + v)(\\beta e + w) \\coloneqq (\\alpha\\beta + f(v, w)) e + \\alpha w + \\beta v$, for the dot product on $F^m$ and the standard symplectic form on $F^{2n}$. The product is the product of the superalgebra taken as an ordinary product."
+  },
+  {
+   "id": "def-chengkac",
+   "title": "Cheng-Kac superalgebra",
+   "declaration": "Catalogue.ChengKacJordanSuperalgebras",
+   "informal": "For a field $F$ and $p \\in \\mathbb{N}$, $JCK(Z, \\delta)$ is $F^{8p}$ with basis $t^k b$ for $b \\in \\{1, w_1, w_2, w_3, x, x_1, x_2, x_3\\}$ and the products of Barreiro, Elduque, and Martínez over $Z \\coloneqq F[t]/(t^p)$ with $\\delta \\coloneqq d/dt$. The product is the product of the superalgebra taken as an ordinary product."
+  },
+  {
+   "id": "def-kantor",
+   "title": "Kantor double of the Grassmann-Poisson superalgebra",
+   "declaration": "Catalogue.KantorDoublesGrassmannPoisson",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $J(\\Gamma_n)$ is $F^{2^{n+1}}$ with basis $e_S, \\bar e_S$ and the products $a \\bullet b \\coloneqq ab$, $a \\bullet \\bar b \\coloneqq \\overline{ab}$, $\\bar a \\bullet b \\coloneqq (-1)^{p(b)} \\overline{ab}$, $\\bar a \\bullet \\bar b \\coloneqq (-1)^{p(b)} \\{a, b\\}$ of the Grassmann algebra and its Poisson bracket. The product is the product of the superalgebra taken as an ordinary product."
+  },
+  {
+   "id": "def-vectortype",
+   "title": "Superalgebra of vector type",
+   "declaration": "Catalogue.JordanSuperalgebrasVectorType",
+   "informal": "For a field $F$ and $p \\in \\mathbb{N}$, $J(Z, \\delta)$ is $F^{2p}$ with basis $t^k$, $t^k x$ and the products $f \\cdot g \\coloneqq fg$, $f \\cdot gx = gx \\cdot f \\coloneqq (fg)x$, $fx \\cdot gx \\coloneqq \\delta(f) g - f \\delta(g)$ over $Z \\coloneqq F[t]/(t^p)$ with $\\delta \\coloneqq d/dt$. The product is the product of the superalgebra taken as an ordinary product."
+  },
+  {
+   "id": "def-structalg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T = (T_{ijk})$ with $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk} e_k$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "k3-not-unital",
+   "title": "K_3 is not unital",
+   "informal": "Let $F$ be a field in which $2$ is invertible. Then the Kaplansky superalgebra $K_3$, with basis $e, z, w$ and products $ee = e$, $ez = ze = z/2$, $ew = we = w/2$, $zw = e$, $wz = -e$, is not unital.",
+   "statement": "Catalogue.KaplanskyJordanSuperalgebraK3.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KaplanskyJordanSuperalgebraK3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000235"
+   ]
+  },
+  {
+   "id": "k3-not-commutative",
+   "title": "K_3 is not commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible. Then $K_3$ is not commutative, since $zw = e$ and $wz = -e$.",
+   "statement": "Catalogue.KaplanskyJordanSuperalgebraK3.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KaplanskyJordanSuperalgebraK3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000235"
+   ]
+  },
+  {
+   "id": "k3-not-associative",
+   "title": "K_3 is not associative",
+   "informal": "Let $F$ be a field in which $2$ is invertible. Then $K_3$ is not associative, since $(zw)z = z/2$ and $z(wz) = -z/2$.",
+   "statement": "Catalogue.KaplanskyJordanSuperalgebraK3.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KaplanskyJordanSuperalgebraK3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000235"
+   ]
+  },
+  {
+   "id": "dt-unital",
+   "title": "D_t is unital",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $t \\in F$. Then the superalgebra $D_t$, with basis $e_1, e_2, z, w$, is unital, with identity $e_1 + e_2$.",
+   "statement": "Catalogue.JordanSuperalgebrasDt.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSuperalgebrasDt.lean"
+    }
+   ],
+   "catalogue": [
+    "O000236"
+   ]
+  },
+  {
+   "id": "k10-unital",
+   "title": "K_10 is unital",
+   "informal": "Let $F$ be a field in which $2$ is invertible. Then the Kac superalgebra $K_{10}$ is unital, with identity $e_1 + e_2$.",
+   "statement": "Catalogue.KacJordanSuperalgebraK10.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KacJordanSuperalgebraK10.lean"
+    }
+   ],
+   "catalogue": [
+    "O000237"
+   ]
+  },
+  {
+   "id": "superform-unital",
+   "title": "J(V, f) is unital",
+   "informal": "Let $F$ be a field and $m, n \\in \\mathbb{N}$. Then the superalgebra $J(V, f) \\coloneqq Fe \\oplus V$ of the superform $f$ on $V \\coloneqq F^m \\oplus F^{2n}$ is unital, with identity $e$.",
+   "statement": "Catalogue.JordanSuperalgebrasOfSuperforms.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSuperalgebrasOfSuperforms.lean"
+    }
+   ],
+   "catalogue": [
+    "O000238"
+   ]
+  },
+  {
+   "id": "chengkac-unital",
+   "title": "JCK(Z, δ) is unital",
+   "informal": "Let $F$ be a field and $p \\ge 1$, such as an odd prime. Then the Cheng-Kac superalgebra $JCK(Z, \\delta)$ over $Z \\coloneqq F[t]/(t^p)$ is unital, with identity $1$.",
+   "statement": "Catalogue.ChengKacJordanSuperalgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChengKacJordanSuperalgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000239"
+   ]
+  },
+  {
+   "id": "kantor-unital",
+   "title": "J(Γ_n) is unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Kantor double $J(\\Gamma_n) \\coloneqq \\Gamma_n \\oplus \\bar\\Gamma_n$ of the Grassmann-Poisson superalgebra is unital, with identity $1 \\in \\Gamma_n$.",
+   "statement": "Catalogue.KantorDoublesGrassmannPoisson.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KantorDoublesGrassmannPoisson.lean"
+    }
+   ],
+   "catalogue": [
+    "O000240"
+   ]
+  },
+  {
+   "id": "vectortype-unital",
+   "title": "J(Z, δ) is unital",
+   "informal": "Let $F$ be a field and $p \\ge 1$, such as an odd prime. Then the superalgebra of vector type $J(Z, \\delta) \\coloneqq Z \\oplus Zx$ over $Z \\coloneqq F[t]/(t^p)$ is unital, with identity $1 \\in Z$.",
+   "statement": "Catalogue.JordanSuperalgebrasVectorType.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JordanSuperalgebrasVectorType.lean"
+    }
+   ],
+   "catalogue": [
+    "O000241"
+   ]
+  },
+  {
+   "id": "jsuper-unital-tensor-sum",
+   "title": "An identity from structure constants",
+   "informal": "Let $R$ be a commutative ring, $T$ structure constants of size $d$, and $u \\in R^d$ with $\\sum_i u_i T_{ijk} = \\sum_i u_i T_{jik} = \\delta_{jk}$ for all $j, k$. Then $\\mathrm{StructAlg}(R, T)$ is unital, with identity $\\sum_i u_i e_i$.",
+   "statement": "Catalogue.Properties.Nonassoc.isUnital_of_tensor_sum",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Nonassociative.lean"
+    }
+   ]
+  }
+ ]
+}

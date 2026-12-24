@@ -12,7 +12,7 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "f744657792ea8ea3ff166bfe05631799402281e77281d18ceb228d2c1bb0ced1",
+    "manifest_sha256": "3568bbcfa828e735836543c342c1d7edccf73ead860994fd0f7f91698a390b16",
     "modules": [
       "QuaternionComplexity.Division.Inverse",
       "QuaternionComplexity.Division.Sandwich"
@@ -249,7 +249,8 @@
       "source": "/-- Every divisor of the program is nonzero on the inputs `x`. -/\ndef DivNet.Defined (x : Vec n F) : {m p g D : ℕ} → DivNet n m p g D → Prop\n  | _, _, _, _, .start => True\n  | _, _, _, _, .gate prev _ _ _ _ => prev.Defined x\n  | _, _, _, _, .mul prev _ _ => prev.Defined x\n  | _, _, _, _, .div prev _ j => prev.Defined x ∧ prev.run x j ≠ 0\n  | _, _, _, _, .inv prev j => prev.Defined x ∧ prev.run x j ≠ 0",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L49",
       "used_by": [
-        "QuaternionComplexity.DivisionAt"
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.inverse_gates"
       ],
       "uses": [
         "QuaternionComplexity.DivNet",
@@ -483,7 +484,8 @@
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L57",
       "used_by": [
         "QuaternionComplexity.DivProgram.run",
-        "QuaternionComplexity.DivisionAt"
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.inverse_gates"
       ],
       "uses": [
         "QuaternionComplexity.DivNet"
@@ -540,7 +542,8 @@
       "source": "/-- The outputs of a program. -/\ndef DivProgram.run (c : DivProgram n d p g D) (x : Vec n F) (k : Fin d) : F :=\n  signed (c.ports k).1 (c.steps.run x (c.ports k).2)",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L63",
       "used_by": [
-        "QuaternionComplexity.DivisionAt"
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.inverse_gates"
       ],
       "uses": [
         "QuaternionComplexity.DivNet.run",
@@ -810,6 +813,7 @@
         "QuaternionComplexity.inverse_11",
         "QuaternionComplexity.inverse_attains",
         "QuaternionComplexity.inverse_bounds",
+        "QuaternionComplexity.inverse_gates",
         "QuaternionComplexity.sandwich_attains",
         "QuaternionComplexity.sandwich_bounds",
         "QuaternionComplexity.sandwich_total",
@@ -1473,7 +1477,8 @@
       "used_by": [
         "QuaternionComplexity.inverse_11",
         "QuaternionComplexity.inverse_attains",
-        "QuaternionComplexity.inverse_bounds"
+        "QuaternionComplexity.inverse_bounds",
+        "QuaternionComplexity.inverse_gates"
       ],
       "uses": [
         "QuaternionComplexity.Vec",
@@ -1843,6 +1848,146 @@
         "QuaternionComplexity.DivisionAt",
         "QuaternionComplexity.RatFun",
         "QuaternionComplexity.inverse"
+      ]
+    },
+    "QuaternionComplexity.inverse_gates": {
+      "display_name": "QuaternionComplexity.inverse_gates",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "IsOrderedCancelAddMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instIsOrderedCancelAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.partialOrder",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 136,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.inverse_gates",
+      "private": false,
+      "sha256": "6b6dfaab5228936aa7f577eb533cd0301ec300ed21b697d6a3b7bc0d3ede6d74",
+      "signature": "QuaternionComplexity.inverse_gates {p g D : ℕ} (c : QuaternionComplexity.DivProgram 4 4 p g D)\n  (hd : QuaternionComplexity.DivNet.Defined (QuaternionComplexity.vars 4 ℝ) c.steps)\n  (hc : c.run (QuaternionComplexity.vars 4 ℝ) = QuaternionComplexity.inverse (QuaternionComplexity.vars 4 ℝ)) : 3 ≤ g",
+      "source": "theorem inverse_gates {p g D : ℕ} (c : DivProgram 4 4 p g D)\n    (hd : c.steps.Defined (vars 4 ℝ)) (hc : c.run (vars 4 ℝ) = inverse (vars 4 ℝ)) : 3 ≤ g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L136",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.vars"
       ]
     },
     "QuaternionComplexity.normSq": {
@@ -2824,7 +2969,8 @@
       "source": "/-- The variables, as elements of the field of rational functions. -/\nnoncomputable def vars : Vec n (RatFun n F) :=\n  fun i => algebraMap (MvPolynomial (Fin n) F) (RatFun n F) (X i)",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Model.lean#L75",
       "used_by": [
-        "QuaternionComplexity.DivisionAt"
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.inverse_gates"
       ],
       "uses": [
         "QuaternionComplexity.RatFun",
@@ -2834,6 +2980,66 @@
   },
   "edges": [
     {
+      "kind": "definition",
+      "source": "division-at",
+      "target": "inverse-11"
+    },
+    {
+      "kind": "definition",
+      "source": "division-at",
+      "target": "inverse-attains"
+    },
+    {
+      "kind": "definition",
+      "source": "division-at",
+      "target": "inverse-bounds"
+    },
+    {
+      "kind": "definition",
+      "source": "division-at",
+      "target": "sandwich-attains"
+    },
+    {
+      "kind": "definition",
+      "source": "division-at",
+      "target": "sandwich-bounds"
+    },
+    {
+      "kind": "definition",
+      "source": "division-at",
+      "target": "sandwich-total"
+    },
+    {
+      "kind": "definition",
+      "source": "division-program",
+      "target": "division-at"
+    },
+    {
+      "kind": "definition",
+      "source": "division-program",
+      "target": "inverse-gates"
+    },
+    {
+      "kind": "definition",
+      "source": "inverse",
+      "target": "inverse-11"
+    },
+    {
+      "kind": "definition",
+      "source": "inverse",
+      "target": "inverse-attains"
+    },
+    {
+      "kind": "definition",
+      "source": "inverse",
+      "target": "inverse-bounds"
+    },
+    {
+      "kind": "definition",
+      "source": "inverse",
+      "target": "inverse-gates"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.inverse_11",
@@ -2841,6 +3047,44 @@
       ],
       "source": "inverse-attains",
       "target": "inverse-11"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.inverse_11",
+        "QuaternionComplexity.inverse_gates"
+      ],
+      "source": "inverse-gates",
+      "target": "inverse-11"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.inverse_bounds",
+        "QuaternionComplexity.inverse_gates"
+      ],
+      "source": "inverse-gates",
+      "target": "inverse-bounds"
+    },
+    {
+      "kind": "definition",
+      "source": "least-division-total",
+      "target": "inverse-11"
+    },
+    {
+      "kind": "definition",
+      "source": "sandwich",
+      "target": "sandwich-attains"
+    },
+    {
+      "kind": "definition",
+      "source": "sandwich",
+      "target": "sandwich-bounds"
+    },
+    {
+      "kind": "definition",
+      "source": "sandwich",
+      "target": "sandwich-total"
     },
     {
       "kind": "proof",
@@ -2882,6 +3126,30 @@
       "signature": "QuaternionComplexity.DivNet.defined_of_noDiv.{u_1} {n m p g : ℕ} {K : Type u_1} [Field K]\n  (x : QuaternionComplexity.Vec n K) (c : QuaternionComplexity.DivNet n m p g 0) :\n  QuaternionComplexity.DivNet.Defined x c",
       "source": "/-- Every program without divisions is defined. -/\ntheorem DivNet.defined_of_noDiv {n m p g : ℕ} {K : Type*} [Field K] (x : Vec n K) :\n    ∀ c : DivNet n m p g 0, c.Defined x",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean#L160"
+    },
+    "QuaternionComplexity.DivProgram.gate_bound": {
+      "display_name": "QuaternionComplexity.DivProgram.gate_bound",
+      "doc": "Gate count for a program whose output `o` has a homogeneity space of dimension at most\n`r`. ",
+      "kind": "theorem",
+      "line": 247,
+      "module": "QuaternionComplexity.Division.Homogeneity",
+      "name": "QuaternionComplexity.DivProgram.gate_bound",
+      "private": false,
+      "signature": "QuaternionComplexity.DivProgram.gate_bound {n d p g D : ℕ} (c : QuaternionComplexity.DivProgram n d p g D)\n  (hd : QuaternionComplexity.DivNet.Defined (QuaternionComplexity.vars n ℝ) c.steps) (k : Fin d) {r : ℕ}\n  (hr : Module.finrank ℝ ↥(QuaternionComplexity.homSpace {c.run (QuaternionComplexity.vars n ℝ) k}) ≤ r) : n ≤ r + g",
+      "source": "/-- Gate count for a program whose output `o` has a homogeneity space of dimension at most\n`r`. -/\ntheorem DivProgram.gate_bound {d p g D : ℕ} (c : DivProgram n d p g D)\n    (hd : c.steps.Defined (vars n ℝ)) (k : Fin d) {r : ℕ}\n    (hr : Module.finrank ℝ (homSpace {c.run (vars n ℝ) k}) ≤ r) : n ≤ r + g",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Homogeneity.lean#L247"
+    },
+    "QuaternionComplexity.homSpace_inverse_le": {
+      "display_name": "QuaternionComplexity.homSpace_inverse_le",
+      "doc": "The first output is homogeneous only for weight vectors with equal entries. ",
+      "kind": "theorem",
+      "line": 98,
+      "module": "QuaternionComplexity.Division.Inverse",
+      "name": "QuaternionComplexity.homSpace_inverse_le",
+      "private": false,
+      "signature": "QuaternionComplexity.homSpace_inverse_le :\n  QuaternionComplexity.homSpace {QuaternionComplexity.inverse (QuaternionComplexity.vars 4 ℝ) 0} ≤ ℝ ∙ fun x => 1",
+      "source": "/-- The first output is homogeneous only for weight vectors with equal entries. -/\ntheorem homSpace_inverse_le :\n    homSpace {inverse (vars 4 ℝ) 0} ≤ Submodule.span ℝ {fun _ => (1 : ℝ)}",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L98"
     },
     "QuaternionComplexity.inv443_defined": {
       "display_name": "QuaternionComplexity.inv443_defined",
@@ -3018,6 +3286,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "inverse-attains",
+      "informal": "Some dyadic straight-line program with divisions computes the quaternion inverse over $\\mathbb{R}$, as rational functions of the four coordinates, with exactly $4$ products, $3$ additions, and $4$ divisions.",
       "lemmas": [
         "QuaternionComplexity.inv443_defined",
         "QuaternionComplexity.inv443_run"
@@ -3077,6 +3346,7 @@
         "QuaternionComplexity.DivisionAt"
       ],
       "id": "inverse-bounds",
+      "informal": "Let $p$, $g$, and $D$ be nonnegative integers, and suppose that some dyadic straight-line program with divisions computes the quaternion inverse over $\\mathbb{R}$, as rational functions of the four coordinates, with exactly $p$ products, $g$ additions, and $D$ divisions. Then $p + D \\ge 8$ and $g \\ge 3$.",
       "lemmas": [
         "QuaternionComplexity.inverse_gates",
         "QuaternionComplexity.inverse_products"
@@ -3135,6 +3405,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "inverse-11",
+      "informal": "The least total number of products, additions, and divisions in a dyadic straight-line program with divisions that computes the quaternion inverse over $\\mathbb{R}$, as rational functions of the four coordinates, is $11$.",
       "lemmas": [
         "QuaternionComplexity.inverse_attains",
         "QuaternionComplexity.inverse_gates",
@@ -3194,6 +3465,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "sandwich-attains",
+      "informal": "Some dyadic straight-line program with divisions computes the sandwich product over $\\mathbb{R}$, as rational functions of the seven coordinates, with exactly $22$ products, $14$ additions, and no divisions.",
       "lemmas": [
         "QuaternionComplexity.DivNet.defined_of_noDiv",
         "QuaternionComplexity.sand2214_run"
@@ -3253,6 +3525,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "sandwich-bounds",
+      "informal": "Let $p$, $g$, and $D$ be nonnegative integers. Then every dyadic straight-line program with divisions that computes the sandwich product over $\\mathbb{R}$, as rational functions of the seven coordinates, with exactly $p$ products, $g$ additions, and $D$ divisions has $p + D \\ge 4$ and $g \\ge 5$, and some such program has $22$ products, $14$ additions, and no divisions.",
       "lemmas": [
         "QuaternionComplexity.sandwich_attains",
         "QuaternionComplexity.sandwich_gates",
@@ -3315,6 +3588,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "sandwich-total",
+      "informal": "Every dyadic straight-line program with divisions that computes the sandwich product over $\\mathbb{R}$, as rational functions of the seven coordinates, uses at least $9$ products, additions, and divisions in total, and some such program uses exactly $36$.",
       "lemmas": [
         "QuaternionComplexity.sandwich_attains",
         "QuaternionComplexity.sandwich_bounds"
@@ -3360,6 +3634,190 @@
       "witness": "QuaternionComplexity.sandwich_total",
       "witness_module": "QuaternionComplexity.Division.Sandwich",
       "witness_type": "(∀ (p g D : ℕ),\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D →\n      LE.le.{0} 9 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p g) D)) ∧\n  ∃ p g D,\n    QuaternionComplexity.DivisionAt.{0} QuaternionComplexity.sandwich.{0} p g D ∧\n      Eq.{1} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p g) D) 36"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [
+        "QuaternionComplexity.DivNet.Defined"
+      ],
+      "id": "inverse-gates",
+      "informal": "Let $p$, $g$, and $D$ be nonnegative integers, and suppose that a dyadic straight-line program with divisions with $4$ inputs and $4$ outputs, with exactly $p$ products, $g$ additions, and $D$ divisions, run on the variables of $\\mathbb{R}(x_0, x_1, x_2, x_3)$, divides only by nonzero rational functions and outputs the quaternion inverse of $(x_0, x_1, x_2, x_3)$. Then $g \\ge 3$.",
+      "lemmas": [
+        "QuaternionComplexity.DivProgram.gate_bound",
+        "QuaternionComplexity.homSpace_inverse_le"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.DivNet",
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivNet.run",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.conjQ",
+        "QuaternionComplexity.dot",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.inverse",
+        "QuaternionComplexity.inverse_gates",
+        "QuaternionComplexity.normSq",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.signed",
+        "QuaternionComplexity.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.Division.Inverse",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L136"
+        }
+      ],
+      "statement": "QuaternionComplexity.inverse_gates",
+      "statement_declaration": "QuaternionComplexity.inverse_gates",
+      "statement_module": "QuaternionComplexity.Division.Inverse",
+      "statement_sha256": "6b6dfaab5228936aa7f577eb533cd0301ec300ed21b697d6a3b7bc0d3ede6d74",
+      "statement_type": "∀ {p g D : ℕ} (c : QuaternionComplexity.DivProgram 4 4 p g D),\n  QuaternionComplexity.DivNet.Defined.{0} (QuaternionComplexity.vars.{0} 4 ℝ) c.steps →\n    Eq.{1} (QuaternionComplexity.DivProgram.run.{0} c (QuaternionComplexity.vars.{0} 4 ℝ))\n        (QuaternionComplexity.inverse.{0} (QuaternionComplexity.vars.{0} 4 ℝ)) →\n      LE.le.{0} 3 g",
+      "status": "proved",
+      "title": "Every inverse program has at least 3 additions",
+      "witness": "QuaternionComplexity.inverse_gates",
+      "witness_module": "QuaternionComplexity.Division.Inverse",
+      "witness_type": "∀ {p g D : ℕ} (c : QuaternionComplexity.DivProgram 4 4 p g D),\n  QuaternionComplexity.DivNet.Defined.{0} (QuaternionComplexity.vars.{0} 4 ℝ) c.steps →\n    Eq.{1} (QuaternionComplexity.DivProgram.run.{0} c (QuaternionComplexity.vars.{0} 4 ℝ))\n        (QuaternionComplexity.inverse.{0} (QuaternionComplexity.vars.{0} 4 ℝ)) →\n      LE.le.{0} 3 g"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "inverse",
+      "informal": "For a field $F$ and $x = (x_0, x_1, x_2, x_3) \\in F^4$, $x^{-1} \\coloneqq (x_0, -x_1, -x_2, -x_3) / (x_0^2 + x_1^2 + x_2^2 + x_3^2)$, the conjugate of the quaternion $x$ divided by its squared norm.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.inverse",
+      "statement_declaration": "QuaternionComplexity.inverse",
+      "statement_module": "QuaternionComplexity.Division.Inverse",
+      "statement_sha256": "6c96b67eaeaf4c937a4da11dbb24fc6d710bd5020eb4e2a6e000a2f3e3a3001e",
+      "statement_type": "QuaternionComplexity.inverse.{u_1} {F : Type u_1} [Field F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "status": "definition",
+      "title": "The quaternion inverse",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "sandwich",
+      "informal": "For a commutative ring $R$ and $x = (x_0, \\ldots, x_6) \\in R^7$, the sandwich product of $x$ is the triple of imaginary coordinates of the Hamilton product $q v \\bar q$, where $q \\coloneqq x_0 + x_1 i + x_2 j + x_3 k$ and $v \\coloneqq x_4 i + x_5 j + x_6 k$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.sandwich",
+      "statement_declaration": "QuaternionComplexity.sandwich",
+      "statement_module": "QuaternionComplexity.Division.Sandwich",
+      "statement_sha256": "7f606030172c0378319badd7d3b114de435b73f114ca6aa6962817d6e6cfec40",
+      "statement_type": "QuaternionComplexity.sandwich.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 7 F) :\n  QuaternionComplexity.Vec 3 F",
+      "status": "definition",
+      "title": "The sandwich product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "division-program",
+      "informal": "A dyadic straight-line program with divisions with $n$ inputs, $d$ outputs, $p$ products, $g$ additions, and $D$ divisions starts from the $n$ input wires, appends $p$ products $uv$, $g$ gates $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$, and $D$ divisions, each a quotient $u / v$ or a reciprocal $1 / v$, in any order, where $u$ and $v$ are earlier wires, and outputs $d$ wires, each possibly negated.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.DivProgram",
+      "statement_declaration": "QuaternionComplexity.DivProgram",
+      "statement_module": "QuaternionComplexity.Division.Model",
+      "statement_sha256": "f78f2339d9d892f302bfebc1b2259eb9d43e6c1f5b454bdb5cd5cb05cb001af6",
+      "statement_type": "QuaternionComplexity.DivProgram (n d p g D : ℕ) : Type",
+      "status": "definition",
+      "title": "Dyadic straight-line program with divisions",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "division-at",
+      "informal": "For a field $F$, a map $f$ from $n$-tuples to $d$-tuples of rational functions in $F(x_0, \\ldots, x_{n-1})$, and $p, g, D \\ge 0$, $f$ is computed at counts $(p, g, D)$ if some dyadic straight-line program with divisions with exactly $p$ products, $g$ additions, and $D$ divisions, run on the variables $x_0, \\ldots, x_{n-1}$ in the field $F(x_0, \\ldots, x_{n-1})$, divides only by nonzero rational functions and outputs $f(x_0, \\ldots, x_{n-1})$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.DivisionAt",
+      "statement_declaration": "QuaternionComplexity.DivisionAt",
+      "statement_module": "QuaternionComplexity.Division.Model",
+      "statement_sha256": "f9c2ae62f5779fc9120845428a5f29159c4881c5559e1857b18a3adade910965",
+      "statement_type": "QuaternionComplexity.DivisionAt.{u_1} {n d : ℕ} {F : Type u_1} [Field F]\n  (f :\n    QuaternionComplexity.Vec n (QuaternionComplexity.RatFun n F) →\n      QuaternionComplexity.Vec d (QuaternionComplexity.RatFun n F))\n  (p g D : ℕ) : Prop",
+      "status": "definition",
+      "title": "Programs with divisions at given counts",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "least-division-total",
+      "informal": "For a predicate $A$ on triples of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g + D \\ge k$ at every triple $(p, g, D)$ at which $A$ holds and $p + g + D = k$ at some such triple.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.OptimalDivTotal",
+      "statement_declaration": "QuaternionComplexity.OptimalDivTotal",
+      "statement_module": "QuaternionComplexity.Division.Model",
+      "statement_sha256": "4f7205dd2ed2a39519f1586ed54e10c91c998a5788da4ae9a4eab23a34a4f974",
+      "statement_type": "QuaternionComplexity.OptimalDivTotal (A : ℕ → ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "status": "definition",
+      "title": "Least total with divisions",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {
@@ -3382,6 +3840,26 @@
         "QuaternionComplexity.inverse",
         "QuaternionComplexity.inverse_11._proof_1",
         "QuaternionComplexity.inverse_attains",
+        "QuaternionComplexity.inverse_gates",
+        "QuaternionComplexity.inverse_products",
+        "QuaternionComplexity.vars"
+      ]
+    },
+    "QuaternionComplexity.inverse_bounds": {
+      "type_references": [
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse"
+      ],
+      "value_references": [
+        "QuaternionComplexity.DivNet.Defined",
+        "QuaternionComplexity.DivProgram",
+        "QuaternionComplexity.DivProgram.run",
+        "QuaternionComplexity.DivProgram.steps",
+        "QuaternionComplexity.DivisionAt",
+        "QuaternionComplexity.DivisionAt._proof_1",
+        "QuaternionComplexity.RatFun",
+        "QuaternionComplexity.inverse",
         "QuaternionComplexity.inverse_gates",
         "QuaternionComplexity.inverse_products",
         "QuaternionComplexity.vars"

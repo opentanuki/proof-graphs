@@ -1,0 +1,1219 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the semigroup and monoid algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.MatricesSemigroups",
+   "Catalogue.Properties.BooleanUnionSemilatticeAlgebras",
+   "Catalogue.Properties.CatalanMonoidAlgebras",
+   "Catalogue.Properties.RookMonoidAlgebras",
+   "Catalogue.Properties.PlanarRookMonoidAlgebras",
+   "Catalogue.Properties.PartialRotationMonoidAlgebras",
+   "Catalogue.Properties.PartialCyclicShiftMonoidAlgebras",
+   "Catalogue.Properties.WreathRookMonoidAlgebras",
+   "Catalogue.Properties.FaceSemigroupAlgebrasLineArrangements",
+   "Catalogue.Properties.FreeLeftRegularBandAlgebras",
+   "Catalogue.Properties.PartialTransformationMonoidAlgebras",
+   "Catalogue.Properties.FullTransformationMonoidAlgebras",
+   "Catalogue.Properties.KiselmanMonoidAlgebras",
+   "Catalogue.Properties.SolomonTitsAlgebras",
+   "Catalogue.Properties.Support.UnprovedAlgebrasInverse",
+   "Catalogue.Properties.Support.UnprovedAlgebrasRook",
+   "Catalogue.Properties.PartialCyclicShiftMonoidAlgebrasSemisimple"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-struct-alg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T$ of size $d \\times d \\times d$ over $R$, the algebra with structure constants $T$ is $R^d$ with the product $(xy)_k \\coloneqq \\sum_{i,j} T_{ijk}\\,x_i y_j$."
+  },
+  {
+   "id": "def-list-monoid-tensor",
+   "title": "Algebra of a multiplication on a list",
+   "declaration": "Catalogue.listMonoidTensor",
+   "informal": "For a list $l$, a multiplication $\\mu$, and a field $F$, the structure constants of the algebra with basis $e_x$, $x \\in l$, are $e_x e_y \\coloneqq e_{\\mu(x, y)}$: the coefficient of $e_z$ in $e_x e_y$ is $1$ when $\\mu(x, y) = z$ and $0$ otherwise."
+  },
+  {
+   "id": "def-list-monoid",
+   "title": "Monoid given by a list",
+   "declaration": "Catalogue.ListMonoid",
+   "informal": "A monoid given by a list is a list of elements without repetitions together with a multiplication and an identity in the list, the list being closed under the multiplication, which is associative on it with that identity."
+  },
+  {
+   "id": "def-pmul",
+   "title": "Composition of partial maps",
+   "declaration": "Catalogue.pmul",
+   "informal": "A partial map of $\\{1, \\ldots, n\\}$ is the word of its values, with $0$ outside its domain, and the composite $fg$ of two such words is defined at $x$ when $g(x)$ is in the domain of $f$, with $(fg)(x) \\coloneqq f(g(x))$."
+  },
+  {
+   "id": "def-partial-maps",
+   "title": "Monoid of partial maps",
+   "declaration": "Catalogue.ListMonoid.partialMaps",
+   "informal": "For $n \\in \\mathbb{N}$ and a condition $P$ on words, kept by composition and satisfied by the identity, the monoid of the partial maps of $\\{1, \\ldots, n\\}$ that satisfy $P$, under composition."
+  },
+  {
+   "id": "def-boolean",
+   "title": "Boolean union semilattice algebra",
+   "declaration": "Catalogue.BooleanUnionSemilatticeAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[2^{[n]}, \\cup]$ has basis $e_S$ for the subsets $S \\subseteq \\{1, \\ldots, n\\}$ and product $e_S e_T \\coloneqq e_{S \\cup T}$."
+  },
+  {
+   "id": "def-catalan",
+   "title": "Catalan monoid algebra",
+   "declaration": "Catalogue.CatalanMonoidAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[C_n]$ is the monoid algebra of the maps $f$ of $\\{1, \\ldots, n\\}$ with $f(i) \\le f(j)$ for $i \\le j$ and $i \\le f(i)$, under composition."
+  },
+  {
+   "id": "def-rook",
+   "title": "Rook monoid algebra",
+   "declaration": "Catalogue.RookMonoidAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[R_n]$ is the monoid algebra of the partial bijections of $\\{1, \\ldots, n\\}$ under composition."
+  },
+  {
+   "id": "def-planar-rook",
+   "title": "Planar rook monoid algebra",
+   "declaration": "Catalogue.PlanarRookMonoidAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[\\mathcal{P}_n]$ is the monoid algebra of the order-preserving partial bijections of $\\{1, \\ldots, n\\}$ under composition."
+  },
+  {
+   "id": "def-partial-rotation",
+   "title": "Partial rotation monoid algebra",
+   "declaration": "Catalogue.PartialRotationMonoidAlgebras",
+   "informal": "For $n \\ge 1$ and a field $F$, the algebra $F[\\mathrm{PRot}_n]$ is the monoid algebra of the restrictions of the rotations $x \\mapsto x + j$ of $\\mathbb{Z}/n$ to subsets, under composition."
+  },
+  {
+   "id": "def-partial-cyclic-shift",
+   "title": "Partial cyclic shift monoid algebra",
+   "declaration": "Catalogue.PartialCyclicShiftMonoidAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[\\mathrm{PCS}_n]$ has basis $e_\\sigma$ for the partial bijections $\\sigma$ of $\\{1, \\ldots, n\\}$ whose values, in the order of the domain, are a rotation of their increasing order, and product $e_\\sigma e_\\tau \\coloneqq e_{\\sigma\\tau}$."
+  },
+  {
+   "id": "def-wreath-rook",
+   "title": "Wreath rook monoid algebra",
+   "declaration": "Catalogue.WreathRookMonoidAlgebras",
+   "informal": "For a finite group $G$, $n \\in \\mathbb{N}$, and a field $F$, the algebra $F[G \\wr R_n]$ is the monoid algebra of the partial bijections $\\sigma$ of $\\{1, \\ldots, n\\}$ with labels $g(x) \\in G$ on the domain, with $(\\sigma, g)(\\tau, h) \\coloneqq (\\sigma\\tau, x \\mapsto g(\\tau(x))\\,h(x))$."
+  },
+  {
+   "id": "def-face",
+   "title": "Face semigroup algebra",
+   "declaration": "Catalogue.FaceSemigroupAlgebrasLineArrangements",
+   "informal": "For $c \\ge 2$ and a field $F$, the algebra $F[\\mathcal{F}_c]$ has basis $e_A$ for the faces of an arrangement of $c$ lines through the origin of $\\mathbb{R}^2$, given by their sign vectors, and product $e_A e_B \\coloneqq e_{AB}$ with $(AB)_i \\coloneqq A_i$ if $A_i \\ne 0$ and $B_i$ otherwise."
+  },
+  {
+   "id": "def-free-lrb",
+   "title": "Free left regular band algebra",
+   "declaration": "Catalogue.FreeLeftRegularBandAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[\\mathcal{F}_n]$ is the monoid algebra of the words in $1, \\ldots, n$ without repeated letters, with the product that concatenates and deletes the letters that already occurred."
+  },
+  {
+   "id": "def-partial-transformation",
+   "title": "Partial transformation monoid algebra",
+   "declaration": "Catalogue.PartialTransformationMonoidAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[PT_n]$ is the monoid algebra of the partial maps of $\\{1, \\ldots, n\\}$ under composition, and $F[PO_n]$ that of the order-preserving ones."
+  },
+  {
+   "id": "def-full-transformation",
+   "title": "Full transformation monoid algebra",
+   "declaration": "Catalogue.FullTransformationMonoidAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[T_n]$ is the monoid algebra of the maps of $\\{1, \\ldots, n\\}$ to itself under composition."
+  },
+  {
+   "id": "def-kiselman",
+   "title": "Kiselman monoid algebra",
+   "declaration": "Catalogue.KiselmanMonoidAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $F[K_n]$ has basis $e_w$ for the canonical words $w$ of Kiselman's monoid and product $e_w e_v \\coloneqq e_{wv}$, with $wv$ the normal form of the concatenation."
+  },
+  {
+   "id": "def-solomon-tits",
+   "title": "Solomon-Tits algebra",
+   "declaration": "Catalogue.SolomonTitsAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, the algebra $\\Sigma_n$ has basis $e_A$ for the ordered set partitions $A = (A_1, \\ldots, A_k)$ of $\\{1, \\ldots, n\\}$ and product $e_A e_B \\coloneqq e_{AB}$, with $AB$ the nonempty intersections $A_i \\cap B_j$ in the lexicographic order of $(i, j)$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when, as a left module over itself, it is a direct sum of simple modules, which is Mathlib's `IsSemisimpleRing`."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lmt-associative",
+   "title": "Associativity from the monoid laws",
+   "informal": "Let $F$ be a field, $l$ a list without repetitions, and $\\mu$ a multiplication with $\\mu(x, y) \\in l$ and $\\mu(\\mu(x, y), z) = \\mu(x, \\mu(y, z))$ for all $x, y, z \\in l$. Then the algebra with basis $e_x$, $x \\in l$, and product $e_x e_y \\coloneqq e_{\\mu(x, y)}$ is associative.",
+   "statement": "Catalogue.listMonoidTensor_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/MatricesSemigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "lmt-unital",
+   "title": "Unitality from an identity",
+   "informal": "Let $F$ be a field, $l$ a list without repetitions, $\\mu$ a multiplication, and $u \\in l$ with $\\mu(u, x) = \\mu(x, u) = x$ for every $x \\in l$. Then the algebra with basis $e_x$, $x \\in l$, and product $e_x e_y \\coloneqq e_{\\mu(x, y)}$ is unital.",
+   "statement": "Catalogue.listMonoidTensor_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/MatricesSemigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "lmt-not-commutative",
+   "title": "Noncommuting basis elements",
+   "informal": "Let $F$ be a field, $l$ a list without repetitions, $\\mu$ a multiplication, and $x, y \\in l$ with $\\mu(x, y), \\mu(y, x) \\in l$ and $\\mu(x, y) \\ne \\mu(y, x)$. Then the algebra with basis $e_x$, $x \\in l$, and product $e_x e_y \\coloneqq e_{\\mu(x, y)}$ is not commutative.",
+   "statement": "Catalogue.listMonoidTensor_not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/MatricesSemigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "moa-commutative",
+   "title": "Commutative monoids give commutative algebras",
+   "informal": "Let $F$ be a commutative ring and $M$ a monoid given by the list of its elements, with $xy = yx$ for all $x, y \\in M$. Then the monoid algebra $F[M]$ is commutative.",
+   "statement": "Catalogue.ListMonoid.isCommutative_of_comm",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/MatricesSemigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "moa-not-commutative",
+   "title": "Noncommuting elements give noncommutative algebras",
+   "informal": "Let $F$ be a nontrivial commutative ring and $M$ a monoid given by the list of its elements, with $x, y \\in M$ and $xy \\ne yx$. Then the monoid algebra $F[M]$ is not commutative.",
+   "statement": "Catalogue.ListMonoid.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/MatricesSemigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pm-not-commutative",
+   "title": "Two partial maps that do not commute",
+   "informal": "Let $F$ be a nontrivial commutative ring, $n \\ge 2$, and $M$ a monoid of partial maps of $\\{1, \\ldots, n\\}$ under composition that contains the maps $1 \\mapsto 1$ and $1 \\mapsto 2$, undefined elsewhere. Then the monoid algebra $F[M]$ is not commutative.",
+   "statement": "Catalogue.ListMonoid.partialMaps_not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/MatricesSemigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bool-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Boolean union semilattice algebra $F[2^{[n]}, \\cup]$ is associative.",
+   "statement": "Catalogue.BooleanUnionSemilatticeAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BooleanUnionSemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000286"
+   ]
+  },
+  {
+   "id": "bool-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Boolean union semilattice algebra $F[2^{[n]}, \\cup]$ is unital.",
+   "statement": "Catalogue.BooleanUnionSemilatticeAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BooleanUnionSemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000286"
+   ]
+  },
+  {
+   "id": "bool-commutative",
+   "title": "Commutative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $F[2^{[n]}, \\cup]$ is commutative.",
+   "statement": "Catalogue.BooleanUnionSemilatticeAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BooleanUnionSemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000286"
+   ]
+  },
+  {
+   "id": "bool-zeta-injective",
+   "title": "The zeta map is injective",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the map $\\zeta$ from $F[2^{[n]}, \\cup]$ to the functions on the subsets of $\\{1, \\ldots, n\\}$ with $\\zeta(e_S)(U) \\coloneqq [S \\subseteq U]$ is injective.",
+   "statement": "Catalogue.BooleanUnionSemilatticeAlgebras.zeta_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BooleanUnionSemilatticeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bool-semisimple",
+   "title": "Semisimple",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $F[2^{[n]}, \\cup]$ is semisimple.",
+   "statement": "Catalogue.BooleanUnionSemilatticeAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BooleanUnionSemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000286"
+   ]
+  },
+  {
+   "id": "cat-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Catalan monoid algebra $F[C_n]$ is associative.",
+   "statement": "Catalogue.CatalanMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CatalanMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000287"
+   ]
+  },
+  {
+   "id": "cat-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Catalan monoid algebra $F[C_n]$ is unital.",
+   "statement": "Catalogue.CatalanMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CatalanMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000287"
+   ]
+  },
+  {
+   "id": "cat-commutative-small",
+   "title": "Commutative for n ≤ 2",
+   "informal": "Let $F$ be a field and $n \\le 2$. Then $F[C_n]$ is commutative.",
+   "statement": "Catalogue.CatalanMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CatalanMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000287"
+   ]
+  },
+  {
+   "id": "cat-not-commutative",
+   "title": "Not commutative for n ≥ 3",
+   "informal": "Let $F$ be a field and $n \\ge 3$. Then $F[C_n]$ is not commutative.",
+   "statement": "Catalogue.CatalanMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CatalanMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000287"
+   ]
+  },
+  {
+   "id": "rook-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the rook monoid algebra $F[R_n]$ is associative.",
+   "statement": "Catalogue.RookMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000288"
+   ]
+  },
+  {
+   "id": "rook-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the rook monoid algebra $F[R_n]$ is unital.",
+   "statement": "Catalogue.RookMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000288"
+   ]
+  },
+  {
+   "id": "rook-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $F[R_n]$ is commutative.",
+   "statement": "Catalogue.RookMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000288"
+   ]
+  },
+  {
+   "id": "rook-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[R_n]$ is not commutative.",
+   "statement": "Catalogue.RookMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000288"
+   ]
+  },
+  {
+   "id": "prook-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the planar rook monoid algebra $F[\\mathcal{P}_n]$ is associative.",
+   "statement": "Catalogue.PlanarRookMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlanarRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000289"
+   ]
+  },
+  {
+   "id": "prook-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the planar rook monoid algebra $F[\\mathcal{P}_n]$ is unital.",
+   "statement": "Catalogue.PlanarRookMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlanarRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000289"
+   ]
+  },
+  {
+   "id": "prook-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $F[\\mathcal{P}_n]$ is commutative.",
+   "statement": "Catalogue.PlanarRookMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlanarRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000289"
+   ]
+  },
+  {
+   "id": "prook-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[\\mathcal{P}_n]$ is not commutative.",
+   "statement": "Catalogue.PlanarRookMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlanarRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000289"
+   ]
+  },
+  {
+   "id": "prot-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\ge 1$. Then the partial rotation monoid algebra $F[\\mathrm{PRot}_n]$ is associative.",
+   "statement": "Catalogue.PartialRotationMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialRotationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000290"
+   ]
+  },
+  {
+   "id": "prot-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\ge 1$. Then the partial rotation monoid algebra $F[\\mathrm{PRot}_n]$ is unital.",
+   "statement": "Catalogue.PartialRotationMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialRotationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000290"
+   ]
+  },
+  {
+   "id": "prot-commutative-small",
+   "title": "Commutative for n = 1",
+   "informal": "Let $F$ be a field and $n$ a positive integer with $n \\le 1$. Then $F[\\mathrm{PRot}_n]$ is commutative.",
+   "statement": "Catalogue.PartialRotationMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialRotationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000290"
+   ]
+  },
+  {
+   "id": "prot-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[\\mathrm{PRot}_n]$ is not commutative.",
+   "statement": "Catalogue.PartialRotationMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialRotationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000290"
+   ]
+  },
+  {
+   "id": "pcs-composite-closed",
+   "title": "Composites of partial cyclic shifts",
+   "informal": "Let $n \\in \\mathbb{N}$ and $f, g$ partial cyclic shifts of $\\{1, \\ldots, n\\}$. Then the composite $fg$ is a partial cyclic shift.",
+   "statement": "Catalogue.PartialCyclicShiftMonoidAlgebras.pmul_mem_elems",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialCyclicShiftMonoidAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "pcs-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the partial cyclic shift monoid algebra $F[\\mathrm{PCS}_n]$ is associative.",
+   "statement": "Catalogue.PartialCyclicShiftMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialCyclicShiftMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000291"
+   ]
+  },
+  {
+   "id": "pcs-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the partial cyclic shift monoid algebra $F[\\mathrm{PCS}_n]$ is unital.",
+   "statement": "Catalogue.PartialCyclicShiftMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialCyclicShiftMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000291"
+   ]
+  },
+  {
+   "id": "pcs-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $F[\\mathrm{PCS}_n]$ is commutative.",
+   "statement": "Catalogue.PartialCyclicShiftMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialCyclicShiftMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000291"
+   ]
+  },
+  {
+   "id": "pcs-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[\\mathrm{PCS}_n]$ is not commutative.",
+   "statement": "Catalogue.PartialCyclicShiftMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialCyclicShiftMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000291"
+   ]
+  },
+  {
+   "id": "wrook-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $G$ a group with an enumeration of its $m$ elements, and $n \\in \\mathbb{N}$. Then the wreath rook monoid algebra $F[G \\wr R_n]$ is associative.",
+   "statement": "Catalogue.WreathRookMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000292"
+   ]
+  },
+  {
+   "id": "wrook-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $G$ a group with an enumeration of its $m$ elements, and $n \\in \\mathbb{N}$. Then the wreath rook monoid algebra $F[G \\wr R_n]$ is unital.",
+   "statement": "Catalogue.WreathRookMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000292"
+   ]
+  },
+  {
+   "id": "wrook-commutative-small",
+   "title": "Commutative for n ≤ 1 and G abelian",
+   "informal": "Let $F$ be a field, $G$ an abelian group with an enumeration of its $m$ elements, and $n \\le 1$. Then $F[G \\wr R_n]$ is commutative.",
+   "statement": "Catalogue.WreathRookMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000292"
+   ]
+  },
+  {
+   "id": "wrook-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field, $G$ a group with an enumeration of its $m$ elements, and $n \\ge 2$. Then $F[G \\wr R_n]$ is not commutative.",
+   "statement": "Catalogue.WreathRookMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000292"
+   ]
+  },
+  {
+   "id": "wrook-not-commutative-group",
+   "title": "Not commutative for G not abelian",
+   "informal": "Let $F$ be a field, $G$ a group with an enumeration of its $m$ elements and with $g, h \\in G$ such that $gh \\ne hg$, and $n \\ge 1$. Then $F[G \\wr R_n]$ is not commutative.",
+   "statement": "Catalogue.WreathRookMonoidAlgebras.not_isCommutative_of_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000292"
+   ]
+  },
+  {
+   "id": "face-faces-distinct",
+   "title": "The faces are distinct",
+   "informal": "Let $c \\ge 2$. Then the sign vectors of the origin, the $2c$ rays, and the $2c$ sectors of an arrangement of $c$ lines through the origin of $\\mathbb{R}^2$ are distinct.",
+   "statement": "Catalogue.FaceSemigroupAlgebrasLineArrangements.nodup_faces",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FaceSemigroupAlgebrasLineArrangements.lean"
+    }
+   ]
+  },
+  {
+   "id": "face-product-closed",
+   "title": "The product of two faces is a face",
+   "informal": "Let $c \\ge 2$ and $A, B$ faces of an arrangement of $c$ lines through the origin of $\\mathbb{R}^2$. Then the sign vector $AB$, with $(AB)_i \\coloneqq A_i$ if $A_i \\ne 0$ and $(AB)_i \\coloneqq B_i$ otherwise, is a face.",
+   "statement": "Catalogue.FaceSemigroupAlgebrasLineArrangements.mul_mem_faces",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FaceSemigroupAlgebrasLineArrangements.lean"
+    }
+   ]
+  },
+  {
+   "id": "face-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $c \\ge 2$. Then the face semigroup algebra $F[\\mathcal{F}_c]$ is associative.",
+   "statement": "Catalogue.FaceSemigroupAlgebrasLineArrangements.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FaceSemigroupAlgebrasLineArrangements.lean"
+    }
+   ],
+   "catalogue": [
+    "O000293"
+   ]
+  },
+  {
+   "id": "face-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $c \\ge 2$. Then the face semigroup algebra $F[\\mathcal{F}_c]$ is unital.",
+   "statement": "Catalogue.FaceSemigroupAlgebrasLineArrangements.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FaceSemigroupAlgebrasLineArrangements.lean"
+    }
+   ],
+   "catalogue": [
+    "O000293"
+   ]
+  },
+  {
+   "id": "face-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $F$ be a field and $c \\ge 2$. Then $F[\\mathcal{F}_c]$ is not commutative.",
+   "statement": "Catalogue.FaceSemigroupAlgebrasLineArrangements.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FaceSemigroupAlgebrasLineArrangements.lean"
+    }
+   ],
+   "catalogue": [
+    "O000293"
+   ]
+  },
+  {
+   "id": "flrb-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the free left regular band algebra $F[\\mathcal{F}_n]$ is associative.",
+   "statement": "Catalogue.FreeLeftRegularBandAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLeftRegularBandAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000294"
+   ]
+  },
+  {
+   "id": "flrb-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the free left regular band algebra $F[\\mathcal{F}_n]$ is unital.",
+   "statement": "Catalogue.FreeLeftRegularBandAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLeftRegularBandAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000294"
+   ]
+  },
+  {
+   "id": "flrb-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $F[\\mathcal{F}_n]$ is commutative.",
+   "statement": "Catalogue.FreeLeftRegularBandAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLeftRegularBandAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000294"
+   ]
+  },
+  {
+   "id": "flrb-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[\\mathcal{F}_n]$ is not commutative.",
+   "statement": "Catalogue.FreeLeftRegularBandAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLeftRegularBandAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000294"
+   ]
+  },
+  {
+   "id": "pt-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the algebra $F[PT_n]$, or $F[PO_n]$ when the maps are order preserving, is associative.",
+   "statement": "Catalogue.PartialTransformationMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000295"
+   ]
+  },
+  {
+   "id": "pt-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the algebra $F[PT_n]$, or $F[PO_n]$ when the maps are order preserving, is unital.",
+   "statement": "Catalogue.PartialTransformationMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000295"
+   ]
+  },
+  {
+   "id": "pt-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $F[PT_n]$ and $F[PO_n]$ are commutative.",
+   "statement": "Catalogue.PartialTransformationMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000295"
+   ]
+  },
+  {
+   "id": "pt-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[PT_n]$ and $F[PO_n]$ are not commutative.",
+   "statement": "Catalogue.PartialTransformationMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000295"
+   ]
+  },
+  {
+   "id": "ft-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the full transformation monoid algebra $F[T_n]$ is associative.",
+   "statement": "Catalogue.FullTransformationMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FullTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000296"
+   ]
+  },
+  {
+   "id": "ft-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the full transformation monoid algebra $F[T_n]$ is unital.",
+   "statement": "Catalogue.FullTransformationMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FullTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000296"
+   ]
+  },
+  {
+   "id": "ft-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $F[T_n]$ is commutative.",
+   "statement": "Catalogue.FullTransformationMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FullTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000296"
+   ]
+  },
+  {
+   "id": "ft-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[T_n]$ is not commutative.",
+   "statement": "Catalogue.FullTransformationMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FullTransformationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000296"
+   ]
+  },
+  {
+   "id": "kis-canonical-irreducible",
+   "title": "Canonical words admit no deletion",
+   "informal": "Let $w$ be a canonical word in the letters of Kiselman's monoid. Then no deletion of the normal form algorithm applies to $w$.",
+   "statement": "Catalogue.KiselmanMonoidAlgebras.reduceStep_eq_none",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KiselmanMonoidAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "kis-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Kiselman monoid algebra $F[K_n]$ is unital.",
+   "statement": "Catalogue.KiselmanMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KiselmanMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000297"
+   ]
+  },
+  {
+   "id": "kis-associative-small",
+   "title": "Associative for n ≤ 2",
+   "informal": "Let $F$ be a field and $n \\le 2$. Then $F[K_n]$ is associative.",
+   "statement": "Catalogue.KiselmanMonoidAlgebras.isAssociative_of_le_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KiselmanMonoidAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "kis-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $F[K_n]$ is commutative.",
+   "statement": "Catalogue.KiselmanMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KiselmanMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000297"
+   ]
+  },
+  {
+   "id": "kis-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $F[K_n]$ is not commutative.",
+   "statement": "Catalogue.KiselmanMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KiselmanMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000297"
+   ]
+  },
+  {
+   "id": "st-product-associative",
+   "title": "The product of ordered set partitions is associative",
+   "informal": "Let $n \\in \\mathbb{N}$ and $a, b, c$ words of length $n$, with the values of $b$ and $c$ at most $n$. Then $(ab)c = a(bc)$ for the product of words of the Solomon-Tits algebra.",
+   "statement": "Catalogue.SolomonTitsAlgebras.mul_assoc",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SolomonTitsAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "st-product-closed",
+   "title": "The product of ordered set partitions is one",
+   "informal": "Let $n \\in \\mathbb{N}$ and $A, B$ ordered set partitions of $\\{1, \\ldots, n\\}$. Then $AB$ is an ordered set partition of $\\{1, \\ldots, n\\}$.",
+   "statement": "Catalogue.SolomonTitsAlgebras.mul_mem_elems",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SolomonTitsAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "st-associative",
+   "title": "Associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Solomon-Tits algebra $\\Sigma_n$ is associative.",
+   "statement": "Catalogue.SolomonTitsAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SolomonTitsAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000298"
+   ]
+  },
+  {
+   "id": "st-unital",
+   "title": "Unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Solomon-Tits algebra $\\Sigma_n$ is unital.",
+   "statement": "Catalogue.SolomonTitsAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SolomonTitsAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000298"
+   ]
+  },
+  {
+   "id": "st-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $F$ be a field and $n \\le 1$. Then $\\Sigma_n$ is commutative.",
+   "statement": "Catalogue.SolomonTitsAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SolomonTitsAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000298"
+   ]
+  },
+  {
+   "id": "st-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $\\Sigma_n$ is not commutative.",
+   "statement": "Catalogue.SolomonTitsAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SolomonTitsAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000298"
+   ]
+  },
+  {
+   "id": "inv-reg-mul",
+   "title": "The Wagner-Preston representation is multiplicative",
+   "informal": "Let $M$ be a finite monoid and $\\rho$ a faithful representation of $M$ by partial bijections $\\rho(s)$ of a finite set, with $\\rho(st) = \\rho(s) \\circ \\rho(t)$ and $\\rho(1)$ the identity, such that for every $s$ some $s' \\in M$ has $\\rho(s') = \\rho(s)^{-1}$, and let $\\Lambda(s)$ be the matrix indexed by $M \\times M$ with entry $1$ at $(st, t)$ for the $t$ such that the image of $\\rho(t)$ lies in the domain of $\\rho(s)$, and $0$ elsewhere, over a field. Then $\\Lambda(st) = \\Lambda(s)\\Lambda(t)$ for all $s, t \\in M$.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.regMatrix_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebrasInverse.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.IsInverseRep"
+   ]
+  },
+  {
+   "id": "inv-reg-transpose",
+   "title": "Transposes are inverses",
+   "informal": "Let $M$ be a finite monoid and $\\rho$ a faithful representation of $M$ by partial bijections $\\rho(s)$ of a finite set, with $\\rho(st) = \\rho(s) \\circ \\rho(t)$ and $\\rho(1)$ the identity, such that for every $s$ some $s' \\in M$ has $\\rho(s') = \\rho(s)^{-1}$, and let $\\Lambda(s)$ be the matrix indexed by $M \\times M$ with entry $1$ at $(st, t)$ for the $t$ such that the image of $\\rho(t)$ lies in the domain of $\\rho(s)$, and $0$ elsewhere, over a field, and let $\\rho(s') = \\rho(s)^{-1}$. Then the transpose of $\\Lambda(s)$ is $\\Lambda(s')$.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.regMatrix_transpose",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebrasInverse.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.IsInverseRep"
+   ]
+  },
+  {
+   "id": "inv-reg-independent",
+   "title": "The Wagner-Preston representation is faithful",
+   "informal": "Let $M$ be a finite monoid and $\\rho$ a faithful representation of $M$ by partial bijections $\\rho(s)$ of a finite set, with $\\rho(st) = \\rho(s) \\circ \\rho(t)$ and $\\rho(1)$ the identity, such that for every $s$ some $s' \\in M$ has $\\rho(s') = \\rho(s)^{-1}$, and let $\\Lambda(s)$ be the matrix indexed by $M \\times M$ with entry $1$ at $(st, t)$ for the $t$ such that the image of $\\rho(t)$ lies in the domain of $\\rho(s)$, and $0$ elsewhere, over a field. Then the matrices $\\Lambda(s)$ for $s \\in M$ are linearly independent.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.regMatrix_linearIndependent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebrasInverse.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.IsInverseRep"
+   ]
+  },
+  {
+   "id": "inv-semisimple",
+   "title": "Algebras of finite inverse monoids are semisimple",
+   "informal": "Let $M$ be a finite monoid and $\\rho$ a faithful representation of $M$ by partial bijections $\\rho(s)$ of a finite set, with $\\rho(st) = \\rho(s) \\circ \\rho(t)$ and $\\rho(1)$ the identity, such that for every $s$ some $s' \\in M$ has $\\rho(s') = \\rho(s)^{-1}$, and let $K$ be a field with a star operation compatible with an order on $K$ such that $x^* x = 0$ only for $x = 0$, such as $\\mathbb{R}$ or $\\mathbb{C}$. Then the monoid algebra $K[M]$ is semisimple.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.isSemisimple_monoidAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebrasInverse.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.IsInverseRep"
+   ]
+  },
+  {
+   "id": "pmap-semisimple",
+   "title": "Monoids of injective partial maps closed under inversion",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $M$ be a monoid of partial maps of $\\{1, \\ldots, n\\}$, written as words, under composition, defined by a condition that holds for the identity and is preserved by composition, such that every element of $M$ is injective and the inverse of every element of $M$ lies in $M$. Then the monoid algebra $\\mathbb{C}[M]$ is semisimple.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.isSemisimple_partialMaps",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebrasRook.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.IsInjWord"
+   ]
+  },
+  {
+   "id": "rook-semisimple",
+   "title": "Semisimple over the complex numbers",
+   "informal": "Let $n \\in \\mathbb{N}$. Then the complex rook monoid algebra $\\mathbb{C}[R_n]$ is semisimple.",
+   "statement": "Catalogue.RookMonoidAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000288"
+   ]
+  },
+  {
+   "id": "prook-inverse-closed",
+   "title": "Inverses of planar partial bijections",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $\\sigma$ be a planar partial bijection of $\\{1, \\ldots, n\\}$. Then $\\sigma^{-1}$ is planar.",
+   "statement": "Catalogue.PlanarRookMonoidAlgebras.isPlanar_invWord",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlanarRookMonoidAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "prook-semisimple",
+   "title": "Semisimple over the complex numbers",
+   "informal": "Let $n \\in \\mathbb{N}$. Then the complex planar rook monoid algebra $\\mathbb{C}[\\mathcal{P}_n]$ is semisimple.",
+   "statement": "Catalogue.PlanarRookMonoidAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlanarRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000289"
+   ]
+  },
+  {
+   "id": "prot-inverse-closed",
+   "title": "Inverses of restrictions of rotations",
+   "informal": "Let $n \\ge 1$ and let $\\sigma$ be the restriction of a rotation $\\rho^j \\colon x \\mapsto x + j$ of $\\mathbb{Z}/n$ to a subset. Then $\\sigma^{-1}$ is the restriction of the rotation $\\rho^{(n - j) \\bmod n}$ to a subset.",
+   "statement": "Catalogue.PartialRotationMonoidAlgebras.isRotation_invWord",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialRotationMonoidAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "prot-semisimple",
+   "title": "Semisimple over the complex numbers",
+   "informal": "Let $n \\ge 1$. Then the complex partial rotation monoid algebra $\\mathbb{C}[\\mathrm{PRot}_n]$ is semisimple.",
+   "statement": "Catalogue.PartialRotationMonoidAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialRotationMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000290"
+   ]
+  },
+  {
+   "id": "pcs-inverse-closed",
+   "title": "Inverses of partial cyclic shifts",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $\\sigma$ be a partial cyclic shift of $\\{1, \\ldots, n\\}$. Then $\\sigma^{-1}$ is a partial cyclic shift.",
+   "statement": "Catalogue.PartialCyclicShiftMonoidAlgebras.isCyclicShift_invWord",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialCyclicShiftMonoidAlgebrasSemisimple.lean"
+    }
+   ]
+  },
+  {
+   "id": "pcs-semisimple",
+   "title": "Semisimple over the complex numbers",
+   "informal": "Let $n \\in \\mathbb{N}$. Then the complex partial cyclic shift monoid algebra $\\mathbb{C}[\\mathrm{PCS}_n]$ is semisimple.",
+   "statement": "Catalogue.PartialCyclicShiftMonoidAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartialCyclicShiftMonoidAlgebrasSemisimple.lean"
+    }
+   ],
+   "catalogue": [
+    "O000291"
+   ]
+  },
+  {
+   "id": "wrook-action",
+   "title": "G ≀ R_n acts faithfully by partial bijections",
+   "informal": "Let $G$ be a finite group and $n \\in \\mathbb{N}$, and let $(\\sigma, g) \\in G \\wr R_n$ act on $\\{1, \\ldots, n\\} \\times G$ by $(x, h) \\mapsto (\\sigma(x), g(x) h)$ for $x$ in the domain of $\\sigma$. Then this is a faithful representation by partial bijections, products act as composites, and the inverse of the partial bijection of every element is that of an element.",
+   "statement": "Catalogue.WreathRookMonoidAlgebras.isInverseRep_wreathRep",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathRookMonoidAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "wrook-semisimple",
+   "title": "Semisimple over the complex numbers",
+   "informal": "Let $G$ be a finite group and $n \\in \\mathbb{N}$. Then the complex wreath rook monoid algebra $\\mathbb{C}[G \\wr R_n]$ is semisimple.",
+   "statement": "Catalogue.WreathRookMonoidAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathRookMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000292"
+   ]
+  }
+ ]
+}

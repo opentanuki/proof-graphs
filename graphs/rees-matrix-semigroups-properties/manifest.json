@@ -1,0 +1,458 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Rees matrix semigroups, rectangular bands, and Brandt semigroups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.MagmasSemigroupsQuandles",
+   "Catalogue.Properties.ReesMatrixSemigroups",
+   "Catalogue.Properties.ReesMatrixSemigroupAlgebras",
+   "Catalogue.Properties.RectangularBands",
+   "Catalogue.Properties.BrandtSemigroups",
+   "Catalogue.Properties.BrandtSemigroupAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-idempotent",
+   "title": "Idempotent",
+   "declaration": "Catalogue.Properties.IsIdempotent",
+   "informal": "A set $A$ with a multiplication is idempotent when $xx = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-rees",
+   "title": "Rees matrix semigroup",
+   "declaration": "Catalogue.ReesMatrixSemigroups",
+   "informal": "For a group $G$, $m, n \\in \\mathbb{N}$, and an $n \\times m$ matrix $P = (p_{\\lambda i})$ over $G$, the Rees matrix semigroup $\\mathcal{M}[G; I, \\Lambda; P]$ is the set of triples $(i, g, \\lambda)$ with $i \\in I \\coloneqq \\{1, \\ldots, m\\}$, $g \\in G$, and $\\lambda \\in \\Lambda \\coloneqq \\{1, \\ldots, n\\}$, with the product $(i, g, \\lambda)(j, h, \\mu) \\coloneqq (i, g\\,p_{\\lambda j}\\,h, \\mu)$."
+  },
+  {
+   "id": "def-rees-algebra",
+   "title": "Rees matrix semigroup algebra",
+   "declaration": "Catalogue.ReesMatrixSemigroupAlgebras",
+   "informal": "For a finite group $G$, an $n \\times m$ matrix $P$ over $G$, and a commutative ring $R$, $R[\\mathcal{M}[G; I, \\Lambda; P]]$ is the magma algebra of the Rees matrix semigroup."
+  },
+  {
+   "id": "def-munn-map",
+   "title": "Munn map",
+   "declaration": "Catalogue.ReesMatrixSemigroupAlgebras.munn",
+   "informal": "For a finite group $G$, an $n \\times m$ matrix $P$ over $G$, and a commutative ring $R$, the Munn map $\\Psi \\colon R[\\mathcal{M}[G; I, \\Lambda; P]] \\to M_{m \\times n}(R[G])$ is the linear map with $\\Psi([(i, g, \\lambda)]) \\coloneqq E_{i\\lambda}(g)$."
+  },
+  {
+   "id": "def-sandwich-in-group-algebra",
+   "title": "Sandwich matrix in the group algebra",
+   "declaration": "Catalogue.ReesMatrixSemigroupAlgebras.sandwich",
+   "informal": "For an $n \\times m$ matrix $P = (p_{\\lambda i})$ over a group $G$ and a commutative ring $R$, the matrix over $R[G]$ with the entries $p_{\\lambda i}$ read as basis elements of $R[G]$."
+  },
+  {
+   "id": "def-rectangular-band",
+   "title": "Rectangular band",
+   "declaration": "Catalogue.RectangularBands",
+   "informal": "For $m, n \\in \\mathbb{N}$, the rectangular band $I \\times \\Lambda$ is the set of pairs $(i, \\lambda)$ with $i \\in \\{1, \\ldots, m\\}$ and $\\lambda \\in \\{1, \\ldots, n\\}$, with the product $(i, \\lambda)(j, \\mu) \\coloneqq (i, \\mu)$."
+  },
+  {
+   "id": "def-brandt",
+   "title": "Brandt semigroup",
+   "declaration": "Catalogue.BrandtSemigroups",
+   "informal": "For a group $G$ and $n \\in \\mathbb{N}$, the Brandt semigroup $B(G, n)$ is the set of triples $(i, g, j)$ with $i, j \\in \\{1, \\ldots, n\\}$ and $g \\in G$ together with a zero $0$, with $(i, g, j)(k, h, l) \\coloneqq (i, gh, l)$ if $j = k$, $(i, g, j)(k, h, l) \\coloneqq 0$ if $j \\ne k$, and $0x \\coloneqq x0 \\coloneqq 0$."
+  },
+  {
+   "id": "def-brandt-algebra",
+   "title": "Brandt semigroup algebra",
+   "declaration": "Catalogue.BrandtSemigroupAlgebras",
+   "informal": "For a finite group $G$, $n \\in \\mathbb{N}$, and a commutative ring $R$, $R[B(G, n)]$ is the magma algebra of the Brandt semigroup."
+  },
+  {
+   "id": "def-brandt-decomposition",
+   "title": "Decomposition map",
+   "declaration": "Catalogue.BrandtSemigroupAlgebras.decomposition",
+   "informal": "For a finite group $G$, $n \\in \\mathbb{N}$, and a commutative ring $R$, the decomposition map $\\Phi \\colon R[B(G, n)] \\to M_n(R[G]) \\times R$ is the multiplicative linear map with $\\Phi([(i, g, j)]) \\coloneqq (E_{ij}(g), 1)$ and $\\Phi([0]) \\coloneqq (0, 1)$."
+  },
+  {
+   "id": "def-brandt-one",
+   "title": "Identity of the Brandt semigroup algebra",
+   "declaration": "Catalogue.BrandtSemigroupAlgebras.one",
+   "informal": "For a finite group $G$, $n \\in \\mathbb{N}$, and a commutative ring $R$, the element $u \\coloneqq \\sum_{i=1}^{n} [(i, 1, i)] + (1 - n)[0]$ of $R[B(G, n)]$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rees-magma-associative",
+   "title": "R[M] is associative when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a set with an associative multiplication. Then the magma algebra $R[M]$ is associative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "rees-magma-commutative-iff",
+   "title": "R[M] is commutative exactly when M is",
+   "informal": "Let $R$ be a nonzero commutative ring and $M$ a set with a multiplication. Then the magma algebra $R[M]$ is commutative if and only if $M$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "rees-associative",
+   "title": "𝓜[G; I, Λ; P] is associative",
+   "informal": "Let $G$ be a group, $m, n \\in \\mathbb{N}$, and $P$ an $n \\times m$ matrix over $G$, and let $\\mathcal{M}$ be the Rees matrix semigroup over $G$ with $I \\coloneqq \\{1, \\ldots, m\\}$, $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and the product $(i, g, \\lambda)(j, h, \\mu) \\coloneqq (i, g\\,p_{\\lambda j}\\,h, \\mu)$ for the sandwich matrix $P = (p_{\\lambda i})$. Then $\\mathcal{M}$ is associative.",
+   "statement": "Catalogue.ReesMatrixSemigroups.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000641"
+   ]
+  },
+  {
+   "id": "rees-idempotent",
+   "title": "𝓜[1; I, Λ; P] is idempotent",
+   "informal": "Let $G$ be a trivial group, $m, n \\in \\mathbb{N}$, and $P$ an $n \\times m$ matrix over $G$, and let $\\mathcal{M}$ be the Rees matrix semigroup over $G$ with $I \\coloneqq \\{1, \\ldots, m\\}$, $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and the product $(i, g, \\lambda)(j, h, \\mu) \\coloneqq (i, g\\,p_{\\lambda j}\\,h, \\mu)$ for the sandwich matrix $P = (p_{\\lambda i})$. Then $\\mathcal{M}$ is idempotent.",
+   "statement": "Catalogue.ReesMatrixSemigroups.isIdempotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000641"
+   ]
+  },
+  {
+   "id": "rees-unital",
+   "title": "𝓜[G; I, Λ; P] is unital for m = n = 1",
+   "informal": "Let $G$ be a group and $P$ a $1 \\times 1$ matrix over $G$, and let $\\mathcal{M}$ be the Rees matrix semigroup over $G$ with $I \\coloneqq \\{1, \\ldots, m\\}$, $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and the product $(i, g, \\lambda)(j, h, \\mu) \\coloneqq (i, g\\,p_{\\lambda j}\\,h, \\mu)$ for the sandwich matrix $P = (p_{\\lambda i})$ for $m = n = 1$. Then $\\mathcal{M}$ is unital, with identity $(1, p_{11}^{-1}, 1)$.",
+   "statement": "Catalogue.ReesMatrixSemigroups.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000641"
+   ]
+  },
+  {
+   "id": "rees-not-commutative",
+   "title": "𝓜[G; I, Λ; P] is not commutative for m ≥ 2",
+   "informal": "Let $G$ be a group, $m \\ge 2$, $n \\ge 1$, and $P$ an $n \\times m$ matrix over $G$, and let $\\mathcal{M}$ be the Rees matrix semigroup over $G$ with $I \\coloneqq \\{1, \\ldots, m\\}$, $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and the product $(i, g, \\lambda)(j, h, \\mu) \\coloneqq (i, g\\,p_{\\lambda j}\\,h, \\mu)$ for the sandwich matrix $P = (p_{\\lambda i})$. Then $\\mathcal{M}$ is not commutative.",
+   "statement": "Catalogue.ReesMatrixSemigroups.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000641"
+   ]
+  },
+  {
+   "id": "reesa-associative",
+   "title": "R[𝓜[G; I, Λ; P]] is associative",
+   "informal": "Let $G$ be a finite group, $m, n \\in \\mathbb{N}$, $P$ an $n \\times m$ matrix over $G$, and $R$ a commutative ring. Then the Rees matrix semigroup algebra $R[\\mathcal{M}[G; I, \\Lambda; P]]$ is associative.",
+   "statement": "Catalogue.ReesMatrixSemigroupAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000642"
+   ]
+  },
+  {
+   "id": "reesa-not-commutative",
+   "title": "R[𝓜[G; I, Λ; P]] is not commutative for m ≥ 2",
+   "informal": "Let $G$ be a finite group, $m \\ge 2$, $n \\ge 1$, $P$ an $n \\times m$ matrix over $G$, and $R$ a nonzero commutative ring. Then the Rees matrix semigroup algebra $R[\\mathcal{M}[G; I, \\Lambda; P]]$ is not commutative.",
+   "statement": "Catalogue.ReesMatrixSemigroupAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000642"
+   ]
+  },
+  {
+   "id": "reesa-munn-mul",
+   "title": "The Munn map turns products into sandwich products",
+   "informal": "Let $G$ be a finite group, $m, n \\in \\mathbb{N}$, $P$ an $n \\times m$ matrix over $G$, and $R$ a commutative ring, and let $\\Psi \\colon R[\\mathcal{M}[G; I, \\Lambda; P]] \\to M_{m \\times n}(R[G])$ be the linear map with $\\Psi([(i, g, \\lambda)]) \\coloneqq E_{i\\lambda}(g)$, the matrix with the single entry $g$ at $(i, \\lambda)$. Then $\\Psi(ab) = \\Psi(a)\\,P\\,\\Psi(b)$ for all $a, b$, with $P$ read in $R[G]$.",
+   "statement": "Catalogue.ReesMatrixSemigroupAlgebras.munn_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000642"
+   ]
+  },
+  {
+   "id": "reesa-munn-bijective",
+   "title": "R[𝓜[G; I, Λ; P]] is the Munn algebra",
+   "informal": "Let $G$ be a finite group, $m, n \\in \\mathbb{N}$, $P$ an $n \\times m$ matrix over $G$, and $R$ a commutative ring, and let $\\Psi \\colon R[\\mathcal{M}[G; I, \\Lambda; P]] \\to M_{m \\times n}(R[G])$ be the linear map with $\\Psi([(i, g, \\lambda)]) \\coloneqq E_{i\\lambda}(g)$. Then $\\Psi$ is a bijection.",
+   "statement": "Catalogue.ReesMatrixSemigroupAlgebras.munn_bijective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ReesMatrixSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000642"
+   ]
+  },
+  {
+   "id": "rb-associative",
+   "title": "I × Λ is associative",
+   "informal": "Let $m, n \\in \\mathbb{N}$, let $I \\coloneqq \\{1, \\ldots, m\\}$ and $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and let $I \\times \\Lambda$ be the rectangular band of the pairs $(i, \\lambda)$ with $i \\in I$ and $\\lambda \\in \\Lambda$ and the product $(i, \\lambda)(j, \\mu) \\coloneqq (i, \\mu)$. Then $I \\times \\Lambda$ is associative.",
+   "statement": "Catalogue.RectangularBands.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RectangularBands.lean"
+    }
+   ],
+   "catalogue": [
+    "O000643"
+   ]
+  },
+  {
+   "id": "rb-idempotent",
+   "title": "I × Λ is idempotent",
+   "informal": "Let $m, n \\in \\mathbb{N}$, let $I \\coloneqq \\{1, \\ldots, m\\}$ and $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and let $I \\times \\Lambda$ be the rectangular band of the pairs $(i, \\lambda)$ with $i \\in I$ and $\\lambda \\in \\Lambda$ and the product $(i, \\lambda)(j, \\mu) \\coloneqq (i, \\mu)$. Then $I \\times \\Lambda$ is idempotent.",
+   "statement": "Catalogue.RectangularBands.isIdempotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RectangularBands.lean"
+    }
+   ],
+   "catalogue": [
+    "O000643"
+   ]
+  },
+  {
+   "id": "rb-not-commutative",
+   "title": "I × Λ is not commutative for m ≥ 2",
+   "informal": "Let $m \\ge 2$ and $n \\ge 1$, , let $I \\coloneqq \\{1, \\ldots, m\\}$ and $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and let $I \\times \\Lambda$ be the rectangular band of the pairs $(i, \\lambda)$ with $i \\in I$ and $\\lambda \\in \\Lambda$ and the product $(i, \\lambda)(j, \\mu) \\coloneqq (i, \\mu)$. Then $I \\times \\Lambda$ is not commutative.",
+   "statement": "Catalogue.RectangularBands.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RectangularBands.lean"
+    }
+   ],
+   "catalogue": [
+    "O000643"
+   ]
+  },
+  {
+   "id": "rb-not-unital",
+   "title": "I × Λ is not unital for m ≥ 2",
+   "informal": "Let $m \\ge 2$ and $n \\ge 1$, , let $I \\coloneqq \\{1, \\ldots, m\\}$ and $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and let $I \\times \\Lambda$ be the rectangular band of the pairs $(i, \\lambda)$ with $i \\in I$ and $\\lambda \\in \\Lambda$ and the product $(i, \\lambda)(j, \\mu) \\coloneqq (i, \\mu)$. Then $I \\times \\Lambda$ is not unital.",
+   "statement": "Catalogue.RectangularBands.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RectangularBands.lean"
+    }
+   ],
+   "catalogue": [
+    "O000643"
+   ]
+  },
+  {
+   "id": "rb-not-commutative-right",
+   "title": "I × Λ is not commutative for n ≥ 2",
+   "informal": "Let $m \\ge 1$ and $n \\ge 2$, let $I \\coloneqq \\{1, \\ldots, m\\}$ and $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and let $I \\times \\Lambda$ be the rectangular band of the pairs $(i, \\lambda)$ with $i \\in I$ and $\\lambda \\in \\Lambda$ and the product $(i, \\lambda)(j, \\mu) \\coloneqq (i, \\mu)$. Then $I \\times \\Lambda$ is not commutative.",
+   "statement": "Catalogue.RectangularBands.not_isCommutative_of_two_le_right",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RectangularBands.lean"
+    }
+   ],
+   "catalogue": [
+    "O000643"
+   ]
+  },
+  {
+   "id": "rb-not-unital-right",
+   "title": "I × Λ is not unital for n ≥ 2",
+   "informal": "Let $m \\ge 1$ and $n \\ge 2$, let $I \\coloneqq \\{1, \\ldots, m\\}$ and $\\Lambda \\coloneqq \\{1, \\ldots, n\\}$, and let $I \\times \\Lambda$ be the rectangular band of the pairs $(i, \\lambda)$ with $i \\in I$ and $\\lambda \\in \\Lambda$ and the product $(i, \\lambda)(j, \\mu) \\coloneqq (i, \\mu)$. Then $I \\times \\Lambda$ is not unital.",
+   "statement": "Catalogue.RectangularBands.not_isUnital_of_two_le_right",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RectangularBands.lean"
+    }
+   ],
+   "catalogue": [
+    "O000643"
+   ]
+  },
+  {
+   "id": "br-associative",
+   "title": "B(G, n) is associative",
+   "informal": "Let $G$ be a group and $n \\in \\mathbb{N}$, and let $B(G, n)$ be the Brandt semigroup of the triples $(i, g, j)$ with $i, j \\in \\{1, \\ldots, n\\}$ and $g \\in G$ and a zero, with $(i, g, j)(k, h, l) \\coloneqq (i, gh, l)$ if $j = k$ and $0$ otherwise. Then $B(G, n)$ is associative.",
+   "statement": "Catalogue.BrandtSemigroups.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000644"
+   ]
+  },
+  {
+   "id": "br-unital",
+   "title": "B(G, 1) is unital",
+   "informal": "Let $G$ be a group and let $B(G, 1)$ be the Brandt semigroup of the triples $(i, g, j)$ with $i, j \\in \\{1, \\ldots, n\\}$ and $g \\in G$ and a zero, with $(i, g, j)(k, h, l) \\coloneqq (i, gh, l)$ if $j = k$ and $0$ otherwise for $n = 1$. Then $B(G, 1)$ is unital, with identity $(1, 1, 1)$.",
+   "statement": "Catalogue.BrandtSemigroups.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000644"
+   ]
+  },
+  {
+   "id": "br-not-unital",
+   "title": "B(G, n) is not unital for n ≥ 2",
+   "informal": "Let $G$ be a group and $n \\ge 2$, and let $B(G, n)$ be the Brandt semigroup of the triples $(i, g, j)$ with $i, j \\in \\{1, \\ldots, n\\}$ and $g \\in G$ and a zero, with $(i, g, j)(k, h, l) \\coloneqq (i, gh, l)$ if $j = k$ and $0$ otherwise. Then $B(G, n)$ is not unital.",
+   "statement": "Catalogue.BrandtSemigroups.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000644"
+   ]
+  },
+  {
+   "id": "br-not-commutative",
+   "title": "B(G, n) is not commutative for n ≥ 2",
+   "informal": "Let $G$ be a group and $n \\ge 2$, and let $B(G, n)$ be the Brandt semigroup of the triples $(i, g, j)$ with $i, j \\in \\{1, \\ldots, n\\}$ and $g \\in G$ and a zero, with $(i, g, j)(k, h, l) \\coloneqq (i, gh, l)$ if $j = k$ and $0$ otherwise. Then $B(G, n)$ is not commutative.",
+   "statement": "Catalogue.BrandtSemigroups.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000644"
+   ]
+  },
+  {
+   "id": "bra-one-mul",
+   "title": "u is a left identity on basis elements",
+   "informal": "Let $G$ be a finite group, $n \\in \\mathbb{N}$, $R$ a commutative ring, and $u \\coloneqq \\sum_{i=1}^{n} [(i, 1, i)] + (1 - n)[0]$ in $R[B(G, n)]$. Then $u(r[x]) = r[x]$ for every $x \\in B(G, n)$ and $r \\in R$.",
+   "statement": "Catalogue.BrandtSemigroupAlgebras.one_mul_single",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bra-mul-one",
+   "title": "u is a right identity on basis elements",
+   "informal": "Let $G$ be a finite group, $n \\in \\mathbb{N}$, $R$ a commutative ring, and $u \\coloneqq \\sum_{i=1}^{n} [(i, 1, i)] + (1 - n)[0]$ in $R[B(G, n)]$. Then $(r[x])u = r[x]$ for every $x \\in B(G, n)$ and $r \\in R$.",
+   "statement": "Catalogue.BrandtSemigroupAlgebras.single_mul_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bra-decomposition",
+   "title": "R[B(G, n)] ≅ Mₙ(R[G]) × R",
+   "informal": "Let $G$ be a finite group, $n \\in \\mathbb{N}$, and $R$ a commutative ring, and let $\\Phi \\colon R[B(G, n)] \\to M_n(R[G]) \\times R$ be the linear map with $\\Phi([(i, g, j)]) \\coloneqq (E_{ij}(g), 1)$ and $\\Phi([0]) \\coloneqq (0, 1)$, where $E_{ij}(g)$ is the matrix with the single entry $g$ at $(i, j)$. Then $\\Phi$ is a bijection with $\\Phi(xy) = \\Phi(x)\\Phi(y)$, so that $R[B(G, n)] \\cong M_n(R[G]) \\times R$.",
+   "statement": "Catalogue.BrandtSemigroupAlgebras.decomposition_bijective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000645"
+   ]
+  },
+  {
+   "id": "bra-unital",
+   "title": "R[B(G, n)] is unital",
+   "informal": "Let $G$ be a finite group, $n \\in \\mathbb{N}$, and $R$ a commutative ring. Then the Brandt semigroup algebra $R[B(G, n)]$ is unital, with identity $\\sum_{i=1}^{n} [(i, 1, i)] + (1 - n)[0]$.",
+   "statement": "Catalogue.BrandtSemigroupAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000645"
+   ]
+  },
+  {
+   "id": "bra-associative",
+   "title": "R[B(G, n)] is associative",
+   "informal": "Let $G$ be a finite group, $n \\in \\mathbb{N}$, and $R$ a commutative ring. Then the Brandt semigroup algebra $R[B(G, n)]$ is associative.",
+   "statement": "Catalogue.BrandtSemigroupAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000645"
+   ]
+  },
+  {
+   "id": "bra-not-commutative",
+   "title": "R[B(G, n)] is not commutative for n ≥ 2",
+   "informal": "Let $G$ be a finite group, $n \\ge 2$, and $R$ a nonzero commutative ring. Then the Brandt semigroup algebra $R[B(G, n)]$ is not commutative.",
+   "statement": "Catalogue.BrandtSemigroupAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrandtSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000645"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the free racks and quandles",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.MagmasSemigroupsQuandles",
+   "Catalogue.Properties.FreeRacks",
+   "Catalogue.Properties.FreeRackAlgebras",
+   "Catalogue.Properties.FreeQuandles",
+   "Catalogue.Properties.FreeQuandleAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-idempotent",
+   "title": "Idempotent",
+   "declaration": "Catalogue.Properties.IsIdempotent",
+   "informal": "A set $A$ with a multiplication is idempotent when $xx = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-rack",
+   "title": "Rack axioms",
+   "declaration": "Catalogue.Properties.IsRack",
+   "informal": "A set $A$ with an operation $x \\triangleright y$ satisfies the rack axioms when every map $x \\mapsto x \\triangleright y$ is a bijection of $A$ and $(x \\triangleright y) \\triangleright z = (x \\triangleright z) \\triangleright (y \\triangleright z)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-quandle",
+   "title": "Quandle axioms",
+   "declaration": "Catalogue.Properties.IsQuandle",
+   "informal": "A set $A$ with an operation $x \\triangleright y$ satisfies the quandle axioms when it satisfies the rack axioms and $x \\triangleright x = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-free-rack",
+   "title": "Free rack",
+   "declaration": "Catalogue.FreeRacks",
+   "informal": "For $k \\in \\mathbb{N}$, the free rack $FR_k$ is the set of pairs $(a, w)$ of a letter $a \\in X \\coloneqq \\{x_1, \\ldots, x_k\\}$ and an element $w$ of the free group $F(X)$, with $(a, w) \\triangleright (b, v) \\coloneqq (a, w v^{-1} b v)$."
+  },
+  {
+   "id": "def-free-rack-algebra",
+   "title": "Free rack algebra",
+   "declaration": "Catalogue.FreeRackAlgebras",
+   "informal": "For $k \\in \\mathbb{N}$ and a commutative ring $R$, $R[FR_k]$ is the free $R$-module with basis $[x]$ for $x \\in FR_k$ and the product $[x][y] \\coloneqq [x \\triangleright y]$."
+  },
+  {
+   "id": "def-free-quandle",
+   "title": "Free quandle",
+   "declaration": "Catalogue.FreeQuandles",
+   "informal": "For $k \\in \\mathbb{N}$, the free quandle $FQ_k$ is the set of the conjugates $w^{-1}x_iw$ of the generators in the free group on $x_1, \\ldots, x_k$, with $u \\triangleright v \\coloneqq v^{-1}uv$."
+  },
+  {
+   "id": "def-free-quandle-algebra",
+   "title": "Free quandle algebra",
+   "declaration": "Catalogue.FreeQuandleAlgebras",
+   "informal": "For $k \\in \\mathbb{N}$ and a commutative ring $R$, $R[FQ_k]$ is the free $R$-module with basis $[u]$ for $u \\in FQ_k$ and the product $[u][v] \\coloneqq [v^{-1}uv]$."
+  },
+  {
+   "id": "def-permutation-representation",
+   "title": "Permutation representation",
+   "declaration": "Catalogue.Properties.FreeGroupWitness.rep",
+   "informal": "For $k \\in \\mathbb{N}$, the homomorphism from the free group on $x_1, \\ldots, x_k$ to the permutations of $\\mathbb{Z}$ sends $x_1$ to $n \\mapsto -n$, $x_2$ to $n \\mapsto n + 1$, and the other generators to the identity."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "frq-magma-unital",
+   "title": "R[M] is unital when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a unital set with a multiplication. Then the magma algebra $R[M]$ is unital.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsUnital"
+   ]
+  },
+  {
+   "id": "frq-magma-associative",
+   "title": "R[M] is associative when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a set with an associative multiplication. Then the magma algebra $R[M]$ is associative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "frq-magma-associative-iff",
+   "title": "R[M] is associative exactly when M is",
+   "informal": "Let $R$ be a nonzero commutative ring and $M$ a set with a multiplication. Then the magma algebra $R[M]$ is associative if and only if $M$ is associative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isAssociative_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "frq-magma-commutative",
+   "title": "R[M] is commutative when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a set with a commutative multiplication. Then the magma algebra $R[M]$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "frq-magma-commutative-iff",
+   "title": "R[M] is commutative exactly when M is",
+   "informal": "Let $R$ be a nonzero commutative ring and $M$ a set with a multiplication. Then the magma algebra $R[M]$ is commutative if and only if $M$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "fr-rack-axioms",
+   "title": "FRₖ satisfies the rack axioms",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $FR_k$ be the free rack on $X \\coloneqq \\{x_1, \\ldots, x_k\\}$, the set $X \\times F(X)$ with $(a, w) \\triangleright (b, v) \\coloneqq (a, w v^{-1} b v)$ in the free group $F(X)$. Then every map $x \\mapsto x \\triangleright y$ is a bijection and $(x \\triangleright y) \\triangleright z = (x \\triangleright z) \\triangleright (y \\triangleright z)$ for all $x, y, z \\in FR_k$.",
+   "statement": "Catalogue.FreeRacks.isRack",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRacks.lean"
+    }
+   ],
+   "catalogue": [
+    "O000652"
+   ]
+  },
+  {
+   "id": "fr-not-idempotent",
+   "title": "FRₖ is not idempotent",
+   "informal": "Let $k \\ge 1$ and let $FR_k$ be the free rack on $X \\coloneqq \\{x_1, \\ldots, x_k\\}$, the set $X \\times F(X)$ with $(a, w) \\triangleright (b, v) \\coloneqq (a, w v^{-1} b v)$ in the free group $F(X)$. Then $FR_k$ is not idempotent, since $(x_1, 1) \\triangleright (x_1, 1) = (x_1, x_1)$.",
+   "statement": "Catalogue.FreeRacks.not_isIdempotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRacks.lean"
+    }
+   ],
+   "catalogue": [
+    "O000652"
+   ]
+  },
+  {
+   "id": "fr-infinite",
+   "title": "FRₖ is infinite",
+   "informal": "Let $k \\ge 1$ and let $FR_k$ be the free rack on $X \\coloneqq \\{x_1, \\ldots, x_k\\}$, the set $X \\times F(X)$ with $(a, w) \\triangleright (b, v) \\coloneqq (a, w v^{-1} b v)$ in the free group $F(X)$. Then $FR_k$ is infinite.",
+   "statement": "Catalogue.FreeRacks.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRacks.lean"
+    }
+   ],
+   "catalogue": [
+    "O000652"
+   ]
+  },
+  {
+   "id": "fr-not-associative",
+   "title": "FRₖ is not associative",
+   "informal": "Let $k \\ge 1$ and let $FR_k$ be the free rack on $X \\coloneqq \\{x_1, \\ldots, x_k\\}$, the set $X \\times F(X)$ with $(a, w) \\triangleright (b, v) \\coloneqq (a, w v^{-1} b v)$ in the free group $F(X)$. Then $FR_k$ is not associative.",
+   "statement": "Catalogue.FreeRacks.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRacks.lean"
+    }
+   ],
+   "catalogue": [
+    "O000652"
+   ]
+  },
+  {
+   "id": "fr-not-commutative",
+   "title": "FRₖ is not commutative",
+   "informal": "Let $k \\ge 1$ and let $FR_k$ be the free rack on $X \\coloneqq \\{x_1, \\ldots, x_k\\}$, the set $X \\times F(X)$ with $(a, w) \\triangleright (b, v) \\coloneqq (a, w v^{-1} b v)$ in the free group $F(X)$. Then $FR_k$ is not commutative.",
+   "statement": "Catalogue.FreeRacks.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRacks.lean"
+    }
+   ],
+   "catalogue": [
+    "O000652"
+   ]
+  },
+  {
+   "id": "fr-right-injective",
+   "title": "Right multiplication in FRₖ is injective",
+   "informal": "Let $k \\in \\mathbb{N}$, let $FR_k$ be the free rack on $X \\coloneqq \\{x_1, \\ldots, x_k\\}$, the set $X \\times F(X)$ with $(a, w) \\triangleright (b, v) \\coloneqq (a, w v^{-1} b v)$ in the free group $F(X)$, and let $y \\in FR_k$. Then the map $x \\mapsto x \\triangleright y$ is injective.",
+   "statement": "Catalogue.FreeRacks.mul_right_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRacks.lean"
+    }
+   ]
+  },
+  {
+   "id": "fra-not-unital",
+   "title": "R[FRₖ] is not unital",
+   "informal": "Let $k \\ge 1$ and let $R$ be a nonzero commutative ring. Then the free rack algebra $R[FR_k]$ is not unital.",
+   "statement": "Catalogue.FreeRackAlgebras.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRackAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000653"
+   ]
+  },
+  {
+   "id": "fra-not-associative",
+   "title": "R[FRₖ] is not associative",
+   "informal": "Let $k \\ge 1$ and let $R$ be a nonzero commutative ring. Then the free rack algebra $R[FR_k]$ is not associative.",
+   "statement": "Catalogue.FreeRackAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRackAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000653"
+   ]
+  },
+  {
+   "id": "fra-not-commutative",
+   "title": "R[FRₖ] is not commutative",
+   "informal": "Let $k \\ge 1$ and let $R$ be a nonzero commutative ring. Then the free rack algebra $R[FR_k]$ is not commutative.",
+   "statement": "Catalogue.FreeRackAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeRackAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000653"
+   ]
+  },
+  {
+   "id": "fq-quandle-axioms",
+   "title": "FQₖ satisfies the quandle axioms",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $FQ_k$ be the free quandle on $k$ generators, the set of the conjugates $w^{-1}x_iw$ of the generators in the free group on $x_1, \\ldots, x_k$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then every map $u \\mapsto u \\triangleright v$ is a bijection, $(u \\triangleright v) \\triangleright w = (u \\triangleright w) \\triangleright (v \\triangleright w)$, and $u \\triangleright u = u$ for all $u, v, w \\in FQ_k$.",
+   "statement": "Catalogue.FreeQuandles.isQuandle",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-idempotent",
+   "title": "FQₖ is idempotent",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $FQ_k$ be the free quandle on $k$ generators, the set of the conjugates $w^{-1}x_iw$ of the generators in the free group on $x_1, \\ldots, x_k$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_k$ is idempotent.",
+   "statement": "Catalogue.FreeQuandles.isIdempotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-finite-one",
+   "title": "FQ₁ is finite",
+   "informal": "Let $FQ_1$ be the free quandle on one generator, the set of the conjugates of $x_1$ in the free group on $x_1$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_1$ is finite, since its only element is $x_1$.",
+   "statement": "Catalogue.FreeQuandles.finite_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-translation",
+   "title": "x₂ᵐ acts as a translation",
+   "informal": "Let $k \\ge 2$ and $m \\in \\mathbb{N}$, and let $\\rho$ be the homomorphism from the free group on $x_1, \\ldots, x_k$ to the permutations of $\\mathbb{Z}$ with $\\rho(x_1)(n) = -n$ and $\\rho(x_2)(n) = n + 1$. Then $\\rho(x_2^m)(n) = n + m$ for every $n \\in \\mathbb{Z}$.",
+   "statement": "Catalogue.FreeQuandles.rep_x2_pow",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ]
+  },
+  {
+   "id": "fq-infinite",
+   "title": "FQₖ is infinite for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $FQ_k$ be the free quandle on $k$ generators, the set of the conjugates $w^{-1}x_iw$ of the generators in the free group on $x_1, \\ldots, x_k$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_k$ is infinite, since the conjugates $x_2^{-m}x_1x_2^m$ for $m \\in \\mathbb{N}$ are distinct.",
+   "statement": "Catalogue.FreeQuandles.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-not-associative",
+   "title": "FQₖ is not associative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $FQ_k$ be the free quandle on $k$ generators, the set of the conjugates $w^{-1}x_iw$ of the generators in the free group on $x_1, \\ldots, x_k$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_k$ is not associative.",
+   "statement": "Catalogue.FreeQuandles.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-associative-one",
+   "title": "FQ₁ is associative",
+   "informal": "Let $FQ_1$ be the free quandle on one generator, the set of the conjugates of $x_1$ in the free group on $x_1$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_1$ is associative.",
+   "statement": "Catalogue.FreeQuandles.isAssociative_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-commutative-one",
+   "title": "FQ₁ is commutative",
+   "informal": "Let $FQ_1$ be the free quandle on one generator, the set of the conjugates of $x_1$ in the free group on $x_1$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_1$ is commutative.",
+   "statement": "Catalogue.FreeQuandles.isCommutative_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-unital-one",
+   "title": "FQ₁ is unital",
+   "informal": "Let $FQ_1$ be the free quandle on one generator, the set of the conjugates of $x_1$ in the free group on $x_1$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_1$ is unital, with identity $x_1$.",
+   "statement": "Catalogue.FreeQuandles.isUnital_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fq-right-injective",
+   "title": "Right multiplication in FQₖ is injective",
+   "informal": "Let $k \\in \\mathbb{N}$, let $FQ_k$ be the free quandle on $k$ generators, the set of the conjugates $w^{-1}x_iw$ of the generators in the free group on $x_1, \\ldots, x_k$, with $u \\triangleright v \\coloneqq v^{-1}uv$, and let $v \\in FQ_k$. Then the map $u \\mapsto u \\triangleright v$ is injective.",
+   "statement": "Catalogue.FreeQuandles.mul_right_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ]
+  },
+  {
+   "id": "fqa-unital-one",
+   "title": "R[FQ₁] is unital",
+   "informal": "Let $R$ be a commutative ring. Then the free quandle algebra $R[FQ_1]$ is unital, with identity $[x_1]$.",
+   "statement": "Catalogue.FreeQuandleAlgebras.isUnital_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000655"
+   ]
+  },
+  {
+   "id": "fqa-not-unital",
+   "title": "R[FQₖ] is not unital for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $R$ be a nonzero commutative ring. Then the free quandle algebra $R[FQ_k]$ is not unital.",
+   "statement": "Catalogue.FreeQuandleAlgebras.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000655"
+   ]
+  },
+  {
+   "id": "fqa-associative-one",
+   "title": "R[FQ₁] is associative",
+   "informal": "Let $R$ be a commutative ring. Then the free quandle algebra $R[FQ_1]$ is associative.",
+   "statement": "Catalogue.FreeQuandleAlgebras.isAssociative_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000655"
+   ]
+  },
+  {
+   "id": "fqa-commutative-one",
+   "title": "R[FQ₁] is commutative",
+   "informal": "Let $R$ be a commutative ring. Then the free quandle algebra $R[FQ_1]$ is commutative.",
+   "statement": "Catalogue.FreeQuandleAlgebras.isCommutative_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000655"
+   ]
+  },
+  {
+   "id": "fq-not-commutative",
+   "title": "FQₖ is not commutative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $FQ_k$ be the free quandle on $k$ generators, the set of the conjugates $w^{-1}x_iw$ of the generators in the free group on $x_1, \\ldots, x_k$, with $u \\triangleright v \\coloneqq v^{-1}uv$. Then $FQ_k$ is not commutative.",
+   "statement": "Catalogue.FreeQuandles.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandles.lean"
+    }
+   ],
+   "catalogue": [
+    "O000654"
+   ]
+  },
+  {
+   "id": "fqa-not-associative",
+   "title": "R[FQₖ] is not associative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $R$ be a nonzero commutative ring. Then the free quandle algebra $R[FQ_k]$ is not associative.",
+   "statement": "Catalogue.FreeQuandleAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000655"
+   ]
+  },
+  {
+   "id": "fqa-not-commutative",
+   "title": "R[FQₖ] is not commutative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $R$ be a nonzero commutative ring. Then the free quandle algebra $R[FQ_k]$ is not commutative.",
+   "statement": "Catalogue.FreeQuandleAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000655"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of rectangular matrix multiplication with a smallest side of 3",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "MatrixAlgebras.R002039.Main",
+   "MatrixAlgebras.R002117.Main",
+   "MatrixAlgebras.R002125.Main",
+   "MatrixAlgebras.R002150.Main",
+   "MatrixAlgebras.R002175.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r002039",
+   "title": "⟨3,3,4⟩ rank ≥ 24 over characteristic 0",
+   "informal": "Over every field of characteristic $0$, the tensor rank of multiplying a $3 \\times 3$ matrix by a $3 \\times 4$ matrix is at least $24$.",
+   "statement": "MatrixAlgebras.R002039.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002039/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002039/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002039"
+   ]
+  },
+  {
+   "id": "r002117",
+   "title": "⟨3,4,4⟩ rank ≤ 40 over 𝔽₂",
+   "informal": "Over $\\mathbb{F}_2$, the tensor rank of multiplying a $3 \\times 4$ matrix by a $4 \\times 4$ matrix is at most $40$.",
+   "statement": "MatrixAlgebras.R002117.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002117/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002117/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002117"
+   ]
+  },
+  {
+   "id": "r002125",
+   "title": "⟨3,4,4⟩ rank ≤ 40 over 𝔽₃",
+   "informal": "Over $\\mathbb{F}_3$, the tensor rank of multiplying a $3 \\times 4$ matrix by a $4 \\times 4$ matrix is at most $40$.",
+   "statement": "MatrixAlgebras.R002125.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002125/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002125/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002125"
+   ]
+  },
+  {
+   "id": "r002150",
+   "title": "⟨3,4,5⟩ rank ≤ 50 over 𝔽₃",
+   "informal": "Over $\\mathbb{F}_3$, the tensor rank of multiplying a $3 \\times 4$ matrix by a $4 \\times 5$ matrix is at most $50$.",
+   "statement": "MatrixAlgebras.R002150.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002150/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002150/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002150"
+   ]
+  },
+  {
+   "id": "r002175",
+   "title": "⟨3,4,6⟩ rank ≤ 60 over 𝔽₃",
+   "informal": "Over $\\mathbb{F}_3$, the tensor rank of multiplying a $3 \\times 4$ matrix by a $4 \\times 6$ matrix is at most $60$.",
+   "statement": "MatrixAlgebras.R002175.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002175/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002175/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002175"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "mat-mul",
+   "title": "Matrix multiplication tensor",
+   "declaration": "OpenTanuki.Tensor.matMul",
+   "informal": "For $m, n, p \\in \\mathbb{N}$, the matrix multiplication tensor $\\langle m, n, p \\rangle$ of format $mn \\times np \\times mp$ has coefficient $1$ at $((a, b), (b, c), (a, c))$ for all $a < m$, $b < n$, and $c < p$ and $0$ elsewhere, with index pairs numbered row by row, so that its bilinear map sends $(A, B)$ to $AB$."
+  }
+ ]
+}

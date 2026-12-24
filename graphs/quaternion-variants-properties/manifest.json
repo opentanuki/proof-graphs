@@ -1,0 +1,781 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the variants of the quaternions",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Hypercomplex",
+   "Catalogue.Properties.Quaternions",
+   "Catalogue.Properties.SplitQuaternions",
+   "Catalogue.Properties.Biquaternions",
+   "Catalogue.Properties.DualQuaternions",
+   "Catalogue.Properties.HyperbolicQuaternions"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-struct-alg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T = (T_{ijk})$ with entries in $R$ and indices $i, j, k < d$, the algebra $\\mathrm{StructAlg}(T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$."
+  },
+  {
+   "id": "def-struct-alg-basis",
+   "title": "Standard basis",
+   "declaration": "Catalogue.StructAlg.basis",
+   "informal": "For a commutative ring $R$ and a tensor $T$ with indices below $d$, the standard basis $e_0, \\ldots, e_{d-1}$ of $\\mathrm{StructAlg}(T)$ consists of the elements $e_i$ with coordinate $1$ at $i$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-quaternions",
+   "title": "Quaternions",
+   "declaration": "Catalogue.Quaternions",
+   "informal": "For a commutative ring $S$, the quaternions over $S$ are $S^4$ with the basis $1, i, j, k$ and the bilinear product in which $1$ is the identity, $i^2 = j^2 = k^2 = -1$, $ij = -ji = k$, $jk = -kj = i$, and $ki = -ik = j$."
+  },
+  {
+   "id": "def-complex-numbers",
+   "title": "Complex numbers",
+   "declaration": "Catalogue.ComplexNumbers",
+   "informal": "For a commutative ring $R$, the complex numbers over $R$ are the quotient $R[X]/(X^2 + 1)$ of the polynomial ring, in which the class $h$ of $X$ satisfies $h^2 = -1$."
+  },
+  {
+   "id": "def-dual-numbers",
+   "title": "Dual numbers",
+   "declaration": "Catalogue.DualNumbers",
+   "informal": "For a commutative ring $R$, the dual numbers over $R$ are the quotient $R[X]/(X^2)$ of the polynomial ring, in which the class $\\varepsilon$ of $X$ satisfies $\\varepsilon^2 = 0$."
+  },
+  {
+   "id": "def-dual-constant-coeff",
+   "title": "Constant coefficient",
+   "declaration": "Catalogue.DualNumbers.constantCoeff",
+   "informal": "For a commutative ring $R$, the constant coefficient is the ring homomorphism $R[X]/(X^2) \\to R$, $a + b\\varepsilon \\mapsto a$."
+  },
+  {
+   "id": "def-split-quaternions",
+   "title": "Split quaternions",
+   "declaration": "Catalogue.SplitQuaternions",
+   "informal": "For a commutative ring $R$, the split quaternions over $R$ are $R^4$ with the basis $1, i, j, k$ and the bilinear product in which $1$ is the identity, $i^2 = -1$, $j^2 = k^2 = 1$, $ij = -ji = k$, $jk = -kj = -i$, and $ki = -ik = j$."
+  },
+  {
+   "id": "def-biquaternions",
+   "title": "Biquaternions",
+   "declaration": "Catalogue.Biquaternions",
+   "informal": "For a commutative ring $R$, the biquaternions over $R$ are the quaternions over the complex numbers $R[X]/(X^2 + 1)$."
+  },
+  {
+   "id": "def-dual-quaternions",
+   "title": "Dual quaternions",
+   "declaration": "Catalogue.DualQuaternions",
+   "informal": "For a commutative ring $R$, the dual quaternions over $R$ are the quaternions over the dual numbers $R[X]/(X^2)$."
+  },
+  {
+   "id": "def-dual-quaternion-epsilon",
+   "title": "The dual quaternion ε",
+   "declaration": "Catalogue.DualQuaternions.epsilon",
+   "informal": "For a commutative ring $R$, the dual quaternion $\\varepsilon$ is the scalar quaternion whose real part is the class $\\varepsilon$ of $X$ in $R[X]/(X^2)$ and whose other coordinates are $0$."
+  },
+  {
+   "id": "def-hyperbolic-quaternion-product",
+   "title": "Hyperbolic quaternion product",
+   "declaration": "Catalogue.HyperbolicQuaternions.product",
+   "informal": "For a commutative ring $R$, the hyperbolic quaternion product on $R^4$, with coordinates $(a, u)$ for $a + u_1 i + u_2 j + u_3 k$, is $(a + u)(b + v) \\coloneqq (ab + u \\cdot v) + (av + bu + u \\times v)$, with the dot product $\\cdot$ and the cross product $\\times$ of $R^3$."
+  },
+  {
+   "id": "def-hyperbolic-quaternions",
+   "title": "Hyperbolic quaternions",
+   "declaration": "Catalogue.HyperbolicQuaternions",
+   "informal": "For a commutative ring $R$, the hyperbolic quaternions over $R$ are the algebra $\\mathrm{StructAlg}(T)$ for the structure constants $T$ of the hyperbolic quaternion product, with the basis $1, i, j, k$, so that $i^2 = j^2 = k^2 = 1$, $ij = -ji = k$, $jk = -kj = i$, and $ki = -ik = j$."
+  },
+  {
+   "id": "def-hyperbolic-quaternions-basis",
+   "title": "Basis of the hyperbolic quaternions",
+   "declaration": "Catalogue.HyperbolicQuaternions.basis",
+   "informal": "For a commutative ring $R$, the basis $1, i, j, k$ of the hyperbolic quaternions over $R$ is the standard basis $e_0, e_1, e_2, e_3$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-alternative",
+   "title": "Alternative",
+   "declaration": "Catalogue.Properties.IsAlternative",
+   "informal": "A set $A$ with a multiplication is alternative when $x(xy) = (xx)y$ and $(yx)x = y(xx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-flexible",
+   "title": "Flexible",
+   "declaration": "Catalogue.Properties.IsFlexible",
+   "informal": "A set $A$ with a multiplication is flexible when $(xy)x = x(yx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-product-of",
+   "title": "Products of n factors",
+   "declaration": "Catalogue.Properties.IsProductOf",
+   "informal": "For a set $A$ with a multiplication, a subset $S \\subseteq A$, and $n \\in \\mathbb{N}$, the products of $n$ elements of $S$ are defined inductively: each element of $S$ is a product of $1$ element of $S$, and if $y$ is a product of $i$ elements of $S$ and $z$ a product of $j$ elements of $S$, then $yz$ is a product of $i + j$ elements of $S$."
+  },
+  {
+   "id": "def-power-associative",
+   "title": "Power-associative",
+   "declaration": "Catalogue.Properties.IsPowerAssociative",
+   "informal": "A set $A$ with a multiplication is power-associative when, for every $x \\in A$ and $n \\in \\mathbb{N}$, any two products of $n$ elements of $\\{x\\}$ are equal, whatever their bracketing."
+  },
+  {
+   "id": "def-division-algebra",
+   "title": "Division algebra",
+   "declaration": "Catalogue.Properties.IsDivisionAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is a division algebra when $A$ has an element other than $0$ and, for every $a \\ne 0$ in $A$, the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijections of $A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when $A$, as a left module over itself, is a direct sum of simple modules."
+  },
+  {
+   "id": "def-simple",
+   "title": "Simple",
+   "declaration": "Catalogue.Properties.IsSimple",
+   "informal": "A ring $A$ is simple when $A$ has an element other than $0$ and its only two-sided ideals are $\\{0\\}$ and $A$."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A ring $A$ is local when $A$ has an element other than $0$ and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "qv-zero-divisors",
+   "title": "Zero divisors exclude division algebras",
+   "informal": "Let $A$ be a set with a multiplication and a zero element $0$ such that $x0 = 0x = 0$ for every $x \\in A$, and let $a, b \\in A$ with $a \\ne 0$, $b \\ne 0$, and $ab = 0$. Then $A$ is not a division algebra.",
+   "statement": "Catalogue.Properties.not_isDivisionAlgebra_of_mul_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "qv-quadratic-injective",
+   "title": "Scalars in a quadratic quotient",
+   "informal": "Let $R$ be a commutative ring and let $g \\in R[X]$ have degree at most $2$ and coefficient $1$ at $X^2$. Then the map $R \\to R[X]/(g)$ is injective.",
+   "statement": "Catalogue.Properties.AdjoinRootTwo.of_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "qv-quaternions-not-commutative",
+   "title": "Quaternions over S: not commutative when 2 ≠ 0",
+   "informal": "Let $S$ be a commutative ring in which $2 \\ne 0$. Then the quaternions over $S$ are not commutative.",
+   "statement": "Catalogue.Quaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "qv-quaternions-commutative-char2",
+   "title": "Quaternions over S: commutative when 2 = 0",
+   "informal": "Let $S$ be a commutative ring in which $2 = 0$. Then the quaternions over $S$ are commutative.",
+   "statement": "Catalogue.Quaternions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "squat-unital",
+   "title": "Split quaternions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the split quaternions over $R$ are unital.",
+   "statement": "Catalogue.SplitQuaternions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000310"
+   ]
+  },
+  {
+   "id": "squat-associative",
+   "title": "Split quaternions: associative",
+   "informal": "Let $R$ be a commutative ring. Then the split quaternions over $R$ are associative.",
+   "statement": "Catalogue.SplitQuaternions.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000310"
+   ]
+  },
+  {
+   "id": "squat-alternative",
+   "title": "Split quaternions: alternative",
+   "informal": "Let $R$ be a commutative ring. Then the split quaternions over $R$ are alternative.",
+   "statement": "Catalogue.SplitQuaternions.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000310"
+   ]
+  },
+  {
+   "id": "squat-not-commutative",
+   "title": "Split quaternions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the split quaternions over $R$ are not commutative.",
+   "statement": "Catalogue.SplitQuaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000310"
+   ]
+  },
+  {
+   "id": "squat-commutative-char2",
+   "title": "Split quaternions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the split quaternions over $R$ are commutative.",
+   "statement": "Catalogue.SplitQuaternions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000310"
+   ]
+  },
+  {
+   "id": "squat-zero-divisors",
+   "title": "Split quaternions: zero divisors",
+   "informal": "Let $R$ be a commutative ring. Then $(1 + j)(1 - j) = 0$ in the split quaternions over $R$.",
+   "statement": "Catalogue.SplitQuaternions.zero_divisors",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "squat-not-division",
+   "title": "Split quaternions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$. Then the split quaternions over $R$ are not a division algebra.",
+   "statement": "Catalogue.SplitQuaternions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000310"
+   ]
+  },
+  {
+   "id": "squat-simple",
+   "title": "Split quaternions: simple when 2 ≠ 0",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$. Then the split quaternions over $K$ are simple.",
+   "statement": "Catalogue.SplitQuaternions.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000310"
+   ]
+  },
+  {
+   "id": "biquat-unital",
+   "title": "Biquaternions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the biquaternions over $R$ are unital.",
+   "statement": "Catalogue.Biquaternions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000311"
+   ]
+  },
+  {
+   "id": "biquat-associative",
+   "title": "Biquaternions: associative",
+   "informal": "Let $R$ be a commutative ring. Then the biquaternions over $R$ are associative.",
+   "statement": "Catalogue.Biquaternions.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000311"
+   ]
+  },
+  {
+   "id": "biquat-alternative",
+   "title": "Biquaternions: alternative",
+   "informal": "Let $R$ be a commutative ring. Then the biquaternions over $R$ are alternative.",
+   "statement": "Catalogue.Biquaternions.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000311"
+   ]
+  },
+  {
+   "id": "biquat-not-commutative",
+   "title": "Biquaternions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the biquaternions over $R$ are not commutative.",
+   "statement": "Catalogue.Biquaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000311"
+   ]
+  },
+  {
+   "id": "biquat-commutative-char2",
+   "title": "Biquaternions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the biquaternions over $R$ are commutative.",
+   "statement": "Catalogue.Biquaternions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000311"
+   ]
+  },
+  {
+   "id": "biquat-zero-divisors",
+   "title": "Biquaternions: zero divisors",
+   "informal": "Let $R$ be a commutative ring and $h$ the class of $X$ in $R[X]/(X^2 + 1)$. Then $(1 + hi)(1 - hi) = 0$ in the biquaternions over $R$.",
+   "statement": "Catalogue.Biquaternions.zero_divisors",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "biquat-not-division",
+   "title": "Biquaternions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$. Then the biquaternions over $R$ are not a division algebra.",
+   "statement": "Catalogue.Biquaternions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000311"
+   ]
+  },
+  {
+   "id": "biquat-simple",
+   "title": "Biquaternions: simple over formally real fields",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$. Then the biquaternions over $F$ are simple.",
+   "statement": "Catalogue.Biquaternions.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Biquaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000311"
+   ]
+  },
+  {
+   "id": "dquat-unital",
+   "title": "Dual quaternions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the dual quaternions over $R$ are unital.",
+   "statement": "Catalogue.DualQuaternions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "dquat-associative",
+   "title": "Dual quaternions: associative",
+   "informal": "Let $R$ be a commutative ring. Then the dual quaternions over $R$ are associative.",
+   "statement": "Catalogue.DualQuaternions.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "dquat-alternative",
+   "title": "Dual quaternions: alternative",
+   "informal": "Let $R$ be a commutative ring. Then the dual quaternions over $R$ are alternative.",
+   "statement": "Catalogue.DualQuaternions.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "dquat-not-commutative",
+   "title": "Dual quaternions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the dual quaternions over $R$ are not commutative.",
+   "statement": "Catalogue.DualQuaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "dquat-commutative-char2",
+   "title": "Dual quaternions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the dual quaternions over $R$ are commutative.",
+   "statement": "Catalogue.DualQuaternions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "dquat-epsilon-square",
+   "title": "Dual quaternions: ε squares to zero",
+   "informal": "Let $R$ be a commutative ring and $\\varepsilon$ the dual number $\\varepsilon$ as a scalar dual quaternion over $R$. Then $\\varepsilon\\varepsilon = 0$.",
+   "statement": "Catalogue.DualQuaternions.epsilon_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "dquat-epsilon-ne-zero",
+   "title": "Dual quaternions: ε is not zero",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the dual quaternion $\\varepsilon$ over $R$ is not zero.",
+   "statement": "Catalogue.DualQuaternions.epsilon_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "dquat-not-division",
+   "title": "Dual quaternions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, in particular any field. Then the dual quaternions over $R$ are not a division algebra.",
+   "statement": "Catalogue.DualQuaternions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "dquat-not-semisimple",
+   "title": "Dual quaternions: not semisimple",
+   "informal": "Let $K$ be a field. Then the dual quaternions over $K$ are not semisimple.",
+   "statement": "Catalogue.DualQuaternions.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "dquat-unit",
+   "title": "Dual quaternions: units",
+   "informal": "Let $F$ be a field and $\\sigma$ a dual quaternion over $F$ whose norm $N(\\sigma) \\coloneqq \\sigma\\bar{\\sigma}$, a dual number, has a nonzero constant coefficient. Then $\\sigma$ is a unit.",
+   "statement": "Catalogue.DualQuaternions.isUnit_of_normSq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "dquat-local",
+   "title": "Dual quaternions: local over formally real fields",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$. Then the dual quaternions over $F$ are local.",
+   "statement": "Catalogue.DualQuaternions.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000312"
+   ]
+  },
+  {
+   "id": "hquat-coordinates",
+   "title": "Hyperbolic quaternions: products on coordinates",
+   "informal": "Let $R$ be a commutative ring and $x, y$ hyperbolic quaternions over $R$. Then the coordinates of $xy$ are the record's product $(a + u)(b + v) = (ab + u \\cdot v) + (av + bu + u \\times v)$ of the coordinates of $x$ and $y$.",
+   "statement": "Catalogue.HyperbolicQuaternions.equivFun_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "hquat-unital",
+   "title": "Hyperbolic quaternions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the hyperbolic quaternions over $R$ are unital.",
+   "statement": "Catalogue.HyperbolicQuaternions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-flexible",
+   "title": "Hyperbolic quaternions: flexible",
+   "informal": "Let $R$ be a commutative ring. Then the hyperbolic quaternions over $R$ are flexible.",
+   "statement": "Catalogue.HyperbolicQuaternions.isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-square",
+   "title": "Hyperbolic quaternions: squares",
+   "informal": "Let $R$ be a commutative ring, let $x = a + bi + cj + dk$ be a hyperbolic quaternion over $R$, and let $N(x) \\coloneqq a^2 - b^2 - c^2 - d^2$. Then $xx = 2a\\, x - N(x)\\, 1$.",
+   "statement": "Catalogue.HyperbolicQuaternions.mul_self_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "hquat-power-associative",
+   "title": "Hyperbolic quaternions: power-associative",
+   "informal": "Let $R$ be a commutative ring. Then the hyperbolic quaternions over $R$ are power-associative.",
+   "statement": "Catalogue.HyperbolicQuaternions.isPowerAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-commutative-char2",
+   "title": "Hyperbolic quaternions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the hyperbolic quaternions over $R$ are commutative.",
+   "statement": "Catalogue.HyperbolicQuaternions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-associative-char2",
+   "title": "Hyperbolic quaternions: associative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the hyperbolic quaternions over $R$ are associative.",
+   "statement": "Catalogue.HyperbolicQuaternions.isAssociative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-alternative-char2",
+   "title": "Hyperbolic quaternions: alternative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the hyperbolic quaternions over $R$ are alternative.",
+   "statement": "Catalogue.HyperbolicQuaternions.isAlternative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-commutator-witness",
+   "title": "Hyperbolic quaternions: the commutator of i and j",
+   "informal": "Let $R$ be a commutative ring. Then $ij - ji = 2k$ in the hyperbolic quaternions over $R$.",
+   "statement": "Catalogue.HyperbolicQuaternions.commutator_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "hquat-associator-witness",
+   "title": "Hyperbolic quaternions: an associator",
+   "informal": "Let $R$ be a commutative ring. Then $(ij)j - i(jj) = -2i$ in the hyperbolic quaternions over $R$.",
+   "statement": "Catalogue.HyperbolicQuaternions.associator_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "hquat-alternative-witness",
+   "title": "Hyperbolic quaternions: a left associator",
+   "informal": "Let $R$ be a commutative ring. Then $(ii)j - i(ij) = 2j$ in the hyperbolic quaternions over $R$.",
+   "statement": "Catalogue.HyperbolicQuaternions.alternative_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "hquat-zero-divisors",
+   "title": "Hyperbolic quaternions: zero divisors",
+   "informal": "Let $R$ be a commutative ring. Then $(1 + i)(1 - i) = 0$ in the hyperbolic quaternions over $R$.",
+   "statement": "Catalogue.HyperbolicQuaternions.zero_divisors",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ]
+  },
+  {
+   "id": "hquat-not-commutative",
+   "title": "Hyperbolic quaternions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the hyperbolic quaternions over $R$ are not commutative.",
+   "statement": "Catalogue.HyperbolicQuaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-not-associative",
+   "title": "Hyperbolic quaternions: not associative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the hyperbolic quaternions over $R$ are not associative.",
+   "statement": "Catalogue.HyperbolicQuaternions.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-not-alternative",
+   "title": "Hyperbolic quaternions: not alternative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the hyperbolic quaternions over $R$ are not alternative.",
+   "statement": "Catalogue.HyperbolicQuaternions.not_isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  },
+  {
+   "id": "hquat-not-division",
+   "title": "Hyperbolic quaternions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$. Then the hyperbolic quaternions over $R$ are not a division algebra.",
+   "statement": "Catalogue.HyperbolicQuaternions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperbolicQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000313"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,881 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the commutative hypercomplex numbers",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Lemmas",
+   "Catalogue.Properties.Support.Hypercomplex",
+   "Catalogue.Properties.DualNumbers",
+   "Catalogue.Properties.SplitComplexNumbers",
+   "Catalogue.Properties.MulticomplexNumbers",
+   "Catalogue.Properties.BicomplexNumbers",
+   "Catalogue.Properties.HyperDualNumbers"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-struct-alg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T = (T_{ijk})$ with entries in $R$ and indices $i, j, k < d$, the algebra $\\mathrm{StructAlg}(T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$."
+  },
+  {
+   "id": "def-struct-alg-basis",
+   "title": "Standard basis",
+   "declaration": "Catalogue.StructAlg.basis",
+   "informal": "For a commutative ring $R$ and a tensor $T$ with indices below $d$, the standard basis $e_0, \\ldots, e_{d-1}$ of $\\mathrm{StructAlg}(T)$ consists of the elements $e_i$ with coordinate $1$ at $i$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-dual-numbers",
+   "title": "Dual numbers",
+   "declaration": "Catalogue.DualNumbers",
+   "informal": "For a commutative ring $R$, the dual numbers over $R$ are the quotient $R[X]/(X^2)$ of the polynomial ring, in which the class $\\varepsilon$ of $X$ satisfies $\\varepsilon^2 = 0$."
+  },
+  {
+   "id": "def-dual-constant-coeff",
+   "title": "Constant coefficient",
+   "declaration": "Catalogue.DualNumbers.constantCoeff",
+   "informal": "For a commutative ring $R$, the constant coefficient is the ring homomorphism $R[X]/(X^2) \\to R$, $a + b\\varepsilon \\mapsto a$."
+  },
+  {
+   "id": "def-split-complex-numbers",
+   "title": "Split-complex numbers",
+   "declaration": "Catalogue.SplitComplexNumbers",
+   "informal": "For a commutative ring $R$, the split-complex numbers over $R$ are the quotient $R[X]/(X^2 - 1)$ of the polynomial ring, in which the class $j$ of $X$ satisfies $j^2 = 1$."
+  },
+  {
+   "id": "def-multicomplex-sign",
+   "title": "Multicomplex sign",
+   "declaration": "Catalogue.MulticomplexNumbers.sign",
+   "informal": "For $n, a, b \\in \\mathbb{N}$ and a commutative ring $R$, the sign is $(-1)^{|S \\cap T|} \\in R$, where $S$ and $T$ are the sets of binary digits $s < n$ of $a$ and of $b$."
+  },
+  {
+   "id": "def-multicomplex-tensor",
+   "title": "Multicomplex structure constants",
+   "declaration": "Catalogue.MulticomplexNumbers.tensor",
+   "informal": "For $n \\in \\mathbb{N}$ and a commutative ring $R$, the structure constants of $\\mathbb{C}_n(R)$ are $T_{abc} \\coloneqq (-1)^{|S \\cap T|}$ if $c = a \\oplus b$ and $0$ otherwise, for $a, b, c < 2^n$, where $\\oplus$ is the bitwise exclusive or and $S, T$ are the sets of binary digits of $a$ and $b$."
+  },
+  {
+   "id": "def-multicomplex-numbers",
+   "title": "Multicomplex numbers",
+   "declaration": "Catalogue.MulticomplexNumbers",
+   "informal": "For $n \\in \\mathbb{N}$ and a commutative ring $R$, the multicomplex numbers $\\mathbb{C}_n(R)$ are the algebra $\\mathrm{StructAlg}(T)$ for the multicomplex structure constants $T$, with the basis $e_S$, $S \\subseteq \\{1, \\ldots, n\\}$, so that $e_S e_T = (-1)^{|S \\cap T|} e_{S \\triangle T}$; it is $R[i_1, \\ldots, i_n]/(i_1^2 + 1, \\ldots, i_n^2 + 1)$."
+  },
+  {
+   "id": "def-multicomplex-basis",
+   "title": "Basis of the multicomplex numbers",
+   "declaration": "Catalogue.MulticomplexNumbers.basis",
+   "informal": "For $n \\in \\mathbb{N}$ and a commutative ring $R$, the basis of $\\mathbb{C}_n(R)$ is the standard basis, whose element with index $a$ is $e_S$ for the set $S$ of binary digits of $a$, digit $s$ standing for $i_{s+1}$."
+  },
+  {
+   "id": "def-multicomplex-inclusion",
+   "title": "Inclusion ℂₘ ⊆ ℂₙ",
+   "declaration": "Catalogue.MulticomplexNumbers.inclusionFun",
+   "informal": "For $m, n \\in \\mathbb{N}$ and a commutative ring $R$, the inclusion $\\iota \\colon \\mathbb{C}_m(R) \\to \\mathbb{C}_n(R)$ sends $x$ to the element with coordinate $x_c$ at each $c < 2^m$ and $0$ at each $c \\ge 2^m$."
+  },
+  {
+   "id": "def-multicomplex-imag-unit",
+   "title": "The unit i_{n+1}",
+   "declaration": "Catalogue.MulticomplexNumbers.imagUnit",
+   "informal": "For $n \\in \\mathbb{N}$ and a commutative ring $R$, the unit $i_{n+1}$ of $\\mathbb{C}_{n+1}(R)$ is the basis element with index $2^n$."
+  },
+  {
+   "id": "def-multicomplex-lower-half",
+   "title": "First half of the coordinates",
+   "declaration": "Catalogue.MulticomplexNumbers.lowerHalf",
+   "informal": "For $n \\in \\mathbb{N}$, a commutative ring $R$, and $x \\in \\mathbb{C}_{n+1}(R)$, the first half of $x$ is the element of $\\mathbb{C}_n(R)$ with coordinates $x_c$ for $c < 2^n$."
+  },
+  {
+   "id": "def-multicomplex-upper-half",
+   "title": "Second half of the coordinates",
+   "declaration": "Catalogue.MulticomplexNumbers.upperHalf",
+   "informal": "For $n \\in \\mathbb{N}$, a commutative ring $R$, and $x \\in \\mathbb{C}_{n+1}(R)$, the second half of $x$ is the element of $\\mathbb{C}_n(R)$ with coordinates $x_{2^n + c}$ for $c < 2^n$."
+  },
+  {
+   "id": "def-bicomplex-numbers",
+   "title": "Bicomplex numbers",
+   "declaration": "Catalogue.BicomplexNumbers",
+   "informal": "For a commutative ring $R$, the bicomplex numbers over $R$ are $\\mathbb{C}_2(R)$."
+  },
+  {
+   "id": "def-hyper-dual-product",
+   "title": "Hyper-dual product",
+   "declaration": "Catalogue.HyperDualNumbers.product",
+   "informal": "For a commutative ring $R$, the hyper-dual product on $R^4$, with coordinates $(a_0, a_1, a_2, a_3)$ for $a_0 + a_1\\varepsilon_1 + a_2\\varepsilon_2 + a_3\\varepsilon_1\\varepsilon_2$, is $ab \\coloneqq a_0 b_0 + (a_0 b_1 + a_1 b_0)\\varepsilon_1 + (a_0 b_2 + a_2 b_0)\\varepsilon_2 + (a_0 b_3 + a_1 b_2 + a_2 b_1 + a_3 b_0)\\varepsilon_1\\varepsilon_2$."
+  },
+  {
+   "id": "def-hyper-dual-numbers",
+   "title": "Hyper-dual numbers",
+   "declaration": "Catalogue.HyperDualNumbers",
+   "informal": "For a commutative ring $R$, the hyper-dual numbers over $R$ are the algebra $\\mathrm{StructAlg}(T)$ for the structure constants $T$ of the hyper-dual product, with the basis $1, \\varepsilon_1, \\varepsilon_2, \\varepsilon_1\\varepsilon_2$; it is $R[\\varepsilon_1, \\varepsilon_2]/(\\varepsilon_1^2, \\varepsilon_2^2)$."
+  },
+  {
+   "id": "def-hyper-dual-basis",
+   "title": "Basis of the hyper-dual numbers",
+   "declaration": "Catalogue.HyperDualNumbers.basis",
+   "informal": "For a commutative ring $R$, the basis $1, \\varepsilon_1, \\varepsilon_2, \\varepsilon_1\\varepsilon_2$ of the hyper-dual numbers over $R$ is the standard basis."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-division-algebra",
+   "title": "Division algebra",
+   "declaration": "Catalogue.Properties.IsDivisionAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is a division algebra when $A$ has an element other than $0$ and, for every $a \\ne 0$ in $A$, the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijections of $A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when $A$, as a left module over itself, is a direct sum of simple modules."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A ring $A$ is local when $A$ has an element other than $0$ and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "For a field $F$, an algebra $A$ over $F$ is Frobenius when $A$ has finite dimension over $F$ and some linear form $\\varphi \\colon A \\to F$ makes the bilinear form $(a, b) \\mapsto \\varphi(ab)$ nondegenerate, that is, $\\varphi(ab) = 0$ for every $b$ forces $a = 0$ and $\\varphi(ab) = 0$ for every $a$ forces $b = 0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "chn-zero-divisors",
+   "title": "Zero divisors exclude division algebras",
+   "informal": "Let $A$ be a set with a multiplication and a zero element $0$ such that $x0 = 0x = 0$ for every $x \\in A$, and let $a, b \\in A$ with $a \\ne 0$, $b \\ne 0$, and $ab = 0$. Then $A$ is not a division algebra.",
+   "statement": "Catalogue.Properties.not_isDivisionAlgebra_of_mul_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "chn-semisimple-of-reduced",
+   "title": "Reduced commutative algebras are semisimple",
+   "informal": "Let $K$ be a field and $A$ a commutative algebra of finite dimension over $K$ in which $xx = 0$ forces $x = 0$. Then $A$ is semisimple.",
+   "statement": "Catalogue.Properties.isSemisimple_of_mul_self_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "chn-not-semisimple-of-square-zero",
+   "title": "A nonzero square-zero element excludes semisimplicity",
+   "informal": "Let $A$ be a commutative ring and $x \\in A$ with $x \\ne 0$ and $xx = 0$. Then $A$ is not semisimple.",
+   "statement": "Catalogue.Properties.not_isSemisimple_of_mul_self_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "chn-quadratic-reduced",
+   "title": "Quadratic quotients without square-zero elements",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$, let $g \\in K[X]$ have degree at most $2$ and coefficient $1$ at $X^2$, let $\\theta$ be the class of $X$ in $K[X]/(g)$, and suppose that $\\theta^2 = s$ for some $s \\in K$ with $s \\ne 0$. Then $xx = 0$ forces $x = 0$ for every $x \\in K[X]/(g)$.",
+   "statement": "Catalogue.Properties.AdjoinRootTwo.eq_zero_of_mul_self_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "chn-frobenius-left",
+   "title": "Frobenius from one nondegeneracy condition",
+   "informal": "Let $F$ be a field, let $A$ be an algebra of finite dimension over $F$, and let $\\varphi \\colon A \\to F$ be a linear form such that $\\varphi(ab) = 0$ for every $b \\in A$ forces $a = 0$. Then $A$ is Frobenius.",
+   "statement": "Catalogue.Properties.isFrobenius_of_left",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Lemmas.lean"
+    }
+   ]
+  },
+  {
+   "id": "dual-unital",
+   "title": "Dual numbers: unital",
+   "informal": "Let $R$ be a commutative ring. Then the dual numbers over $R$ are unital.",
+   "statement": "Catalogue.DualNumbers.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000305"
+   ]
+  },
+  {
+   "id": "dual-associative",
+   "title": "Dual numbers: associative",
+   "informal": "Let $R$ be a commutative ring. Then the dual numbers over $R$ are associative.",
+   "statement": "Catalogue.DualNumbers.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000305"
+   ]
+  },
+  {
+   "id": "dual-commutative",
+   "title": "Dual numbers: commutative",
+   "informal": "Let $R$ be a commutative ring. Then the dual numbers over $R$ are commutative.",
+   "statement": "Catalogue.DualNumbers.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000305"
+   ]
+  },
+  {
+   "id": "dual-epsilon-square",
+   "title": "Dual numbers: ε squares to zero",
+   "informal": "Let $R$ be a commutative ring and $\\varepsilon$ the class of $X$ in $R[X]/(X^2)$. Then $\\varepsilon\\varepsilon = 0$.",
+   "statement": "Catalogue.DualNumbers.epsilon_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "dual-epsilon-ne-zero",
+   "title": "Dual numbers: ε is not zero",
+   "informal": "Let $R$ be a nonzero commutative ring and $\\varepsilon$ the class of $X$ in $R[X]/(X^2)$. Then $\\varepsilon \\ne 0$.",
+   "statement": "Catalogue.DualNumbers.epsilon_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "dual-not-division",
+   "title": "Dual numbers: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, in particular any field. Then the dual numbers over $R$ are not a division algebra.",
+   "statement": "Catalogue.DualNumbers.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000305"
+   ]
+  },
+  {
+   "id": "dual-not-semisimple",
+   "title": "Dual numbers: not semisimple",
+   "informal": "Let $K$ be a field. Then the dual numbers over $K$ are not semisimple.",
+   "statement": "Catalogue.DualNumbers.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000305"
+   ]
+  },
+  {
+   "id": "dual-unit",
+   "title": "Dual numbers: units",
+   "informal": "Let $K$ be a field and $x = a + b\\varepsilon$ a dual number over $K$ with $a \\ne 0$. Then $x$ is a unit.",
+   "statement": "Catalogue.DualNumbers.isUnit_of_constantCoeff_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "dual-local",
+   "title": "Dual numbers: local",
+   "informal": "Let $K$ be a field. Then the dual numbers over $K$ are local.",
+   "statement": "Catalogue.DualNumbers.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000305"
+   ]
+  },
+  {
+   "id": "dual-frobenius",
+   "title": "Dual numbers: Frobenius",
+   "informal": "Let $K$ be a field. Then the dual numbers over $K$ are Frobenius.",
+   "statement": "Catalogue.DualNumbers.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000305"
+   ]
+  },
+  {
+   "id": "scx-unital",
+   "title": "Split-complex numbers: unital",
+   "informal": "Let $R$ be a commutative ring. Then the split-complex numbers over $R$ are unital.",
+   "statement": "Catalogue.SplitComplexNumbers.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000306"
+   ]
+  },
+  {
+   "id": "scx-associative",
+   "title": "Split-complex numbers: associative",
+   "informal": "Let $R$ be a commutative ring. Then the split-complex numbers over $R$ are associative.",
+   "statement": "Catalogue.SplitComplexNumbers.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000306"
+   ]
+  },
+  {
+   "id": "scx-commutative",
+   "title": "Split-complex numbers: commutative",
+   "informal": "Let $R$ be a commutative ring. Then the split-complex numbers over $R$ are commutative.",
+   "statement": "Catalogue.SplitComplexNumbers.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000306"
+   ]
+  },
+  {
+   "id": "scx-root-square",
+   "title": "Split-complex numbers: j squares to 1",
+   "informal": "Let $R$ be a commutative ring and $j$ the class of $X$ in $R[X]/(X^2 - 1)$. Then $jj = 1$.",
+   "statement": "Catalogue.SplitComplexNumbers.root_mul_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "scx-zero-divisors",
+   "title": "Split-complex numbers: zero divisors",
+   "informal": "Let $R$ be a commutative ring and $j$ the class of $X$ in $R[X]/(X^2 - 1)$. Then $(1 + j)(1 - j) = 0$.",
+   "statement": "Catalogue.SplitComplexNumbers.zero_divisors",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "scx-not-division",
+   "title": "Split-complex numbers: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$. Then the split-complex numbers over $R$ are not a division algebra.",
+   "statement": "Catalogue.SplitComplexNumbers.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000306"
+   ]
+  },
+  {
+   "id": "scx-semisimple",
+   "title": "Split-complex numbers: semisimple when 2 ≠ 0",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$. Then the split-complex numbers over $K$ are semisimple.",
+   "statement": "Catalogue.SplitComplexNumbers.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000306"
+   ]
+  },
+  {
+   "id": "scx-not-semisimple",
+   "title": "Split-complex numbers: not semisimple when 2 = 0",
+   "informal": "Let $K$ be a field in which $2 = 0$. Then the split-complex numbers over $K$ are not semisimple.",
+   "statement": "Catalogue.SplitComplexNumbers.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000306"
+   ]
+  },
+  {
+   "id": "mcx-sign-of-le",
+   "title": "Multicomplex numbers: signs of ℂₘ in ℂₙ",
+   "informal": "Let $R$ be a commutative ring, let $m \\le n$, and let $a < 2^m$ and $b \\in \\mathbb{N}$. Then the sign $(-1)^{|S \\cap T|}$ of $e_S e_T$ for the sets $S$ and $T$ of binary digits of $a$ and $b$ is the same in $\\mathbb{C}_n(R)$ as in $\\mathbb{C}_m(R)$.",
+   "statement": "Catalogue.MulticomplexNumbers.sign_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-inclusion-mul",
+   "title": "Multicomplex numbers: the inclusion is multiplicative",
+   "informal": "Let $R$ be a commutative ring, let $m \\le n$, and let $\\iota \\colon \\mathbb{C}_m(R) \\to \\mathbb{C}_n(R)$ keep the coordinates of the $e_S$ with index below $2^m$ and set the others to $0$. Then $\\iota(xy) = \\iota(x)\\, \\iota(y)$ for all $x, y \\in \\mathbb{C}_m(R)$.",
+   "statement": "Catalogue.MulticomplexNumbers.inclusionFun_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-inclusion-injective",
+   "title": "Multicomplex numbers: the inclusion is injective",
+   "informal": "Let $R$ be a commutative ring and $m \\le n$. Then the inclusion $\\iota \\colon \\mathbb{C}_m(R) \\to \\mathbb{C}_n(R)$ is injective.",
+   "statement": "Catalogue.MulticomplexNumbers.inclusion_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-imag-unit-square",
+   "title": "Multicomplex numbers: the new unit squares to −1",
+   "informal": "Let $R$ be a commutative ring, $n \\in \\mathbb{N}$, and $i_{n+1}$ the basis element of $\\mathbb{C}_{n+1}(R)$ with index $2^n$. Then $i_{n+1}^2 = -1$.",
+   "statement": "Catalogue.MulticomplexNumbers.imagUnit_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-decomposition",
+   "title": "Multicomplex numbers: the decomposition u + v i",
+   "informal": "Let $R$ be a commutative ring, $n \\in \\mathbb{N}$, and $x \\in \\mathbb{C}_{n+1}(R)$, and let $u, v \\in \\mathbb{C}_n(R)$ hold the first and the second half of the coordinates of $x$. Then $x = \\iota(u) + \\iota(v)\\, i_{n+1}$.",
+   "statement": "Catalogue.MulticomplexNumbers.eq_inclusion_add",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-decomposition-unique",
+   "title": "Multicomplex numbers: uniqueness of u + v i",
+   "informal": "Let $R$ be a commutative ring, $n \\in \\mathbb{N}$, and $u, v \\in \\mathbb{C}_n(R)$ with $\\iota(u) + \\iota(v)\\, i_{n+1} = 0$ in $\\mathbb{C}_{n+1}(R)$. Then $u = 0$ and $v = 0$.",
+   "statement": "Catalogue.MulticomplexNumbers.inclusion_add_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-reduced",
+   "title": "Multicomplex numbers: no square-zero elements when 2 ≠ 0",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$, let $n \\in \\mathbb{N}$, and let $x \\in \\mathbb{C}_n(K)$ with $xx = 0$. Then $x = 0$.",
+   "statement": "Catalogue.MulticomplexNumbers.eq_zero_of_mul_self_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-unital",
+   "title": "Multicomplex numbers: unital",
+   "informal": "Let $R$ be a commutative ring. Then the multicomplex numbers over $R$ are unital.",
+   "statement": "Catalogue.MulticomplexNumbers.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000308"
+   ]
+  },
+  {
+   "id": "mcx-associative",
+   "title": "Multicomplex numbers: associative",
+   "informal": "Let $R$ be a commutative ring. Then the multicomplex numbers over $R$ are associative.",
+   "statement": "Catalogue.MulticomplexNumbers.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000308"
+   ]
+  },
+  {
+   "id": "mcx-commutative",
+   "title": "Multicomplex numbers: commutative",
+   "informal": "Let $R$ be a commutative ring. Then the multicomplex numbers over $R$ are commutative.",
+   "statement": "Catalogue.MulticomplexNumbers.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000308"
+   ]
+  },
+  {
+   "id": "mcx-tensor-small",
+   "title": "Multicomplex numbers: ℂ₀ and ℂ₁ are A₀ and A₁",
+   "informal": "Let $R$ be a commutative ring and $n \\le 1$. Then the structure constants of $\\mathbb{C}_n(R)$ are those of the Cayley-Dickson algebra $A_n$ over $R$.",
+   "statement": "Catalogue.MulticomplexNumbers.tensor_eq_cayleyDickson",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-division-small",
+   "title": "Multicomplex numbers: division algebras for n ≤ 1",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$, and let $n \\le 1$. Then $\\mathbb{C}_n(F)$ is a division algebra.",
+   "statement": "Catalogue.MulticomplexNumbers.isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000308"
+   ]
+  },
+  {
+   "id": "mcx-i1-square",
+   "title": "Multicomplex numbers: i₁ squares to −1",
+   "informal": "Let $R$ be a commutative ring and $n \\ge 1$, so that $1 < 2^n$, and let $i_1$ be the basis element of $\\mathbb{C}_n(R)$ with index $1$. Then $i_1^2 = -1$.",
+   "statement": "Catalogue.MulticomplexNumbers.basis_one_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-i2-square",
+   "title": "Multicomplex numbers: i₂ squares to −1",
+   "informal": "Let $R$ be a commutative ring and $n \\ge 2$, so that $2 < 2^n$, and let $i_2$ be the basis element of $\\mathbb{C}_n(R)$ with index $2$. Then $i_2^2 = -1$.",
+   "statement": "Catalogue.MulticomplexNumbers.basis_two_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-zero-divisors",
+   "title": "Multicomplex numbers: zero divisors for n ≥ 2",
+   "informal": "Let $R$ be a commutative ring and $n \\ge 2$, so that $1, 2 < 2^n$, and let $i_1$ and $i_2$ be the basis elements of $\\mathbb{C}_n(R)$ with indices $1$ and $2$. Then $(i_1 + i_2)(i_1 - i_2) = 0$.",
+   "statement": "Catalogue.MulticomplexNumbers.zero_divisors",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "mcx-not-division",
+   "title": "Multicomplex numbers: not division algebras for n ≥ 2",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$, and let $n \\ge 2$. Then $\\mathbb{C}_n(R)$ is not a division algebra.",
+   "statement": "Catalogue.MulticomplexNumbers.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000308"
+   ]
+  },
+  {
+   "id": "mcx-semisimple",
+   "title": "Multicomplex numbers: semisimple when 2 ≠ 0",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$ and let $n \\in \\mathbb{N}$. Then $\\mathbb{C}_n(K)$ is semisimple.",
+   "statement": "Catalogue.MulticomplexNumbers.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000308"
+   ]
+  },
+  {
+   "id": "mcx-not-semisimple",
+   "title": "Multicomplex numbers: not semisimple when 2 = 0",
+   "informal": "Let $K$ be a field in which $2 = 0$ and let $n \\ge 1$. Then $\\mathbb{C}_n(K)$ is not semisimple.",
+   "statement": "Catalogue.MulticomplexNumbers.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MulticomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000308"
+   ]
+  },
+  {
+   "id": "bcx-unital",
+   "title": "Bicomplex numbers: unital",
+   "informal": "Let $R$ be a commutative ring. Then the bicomplex numbers over $R$ are unital.",
+   "statement": "Catalogue.BicomplexNumbers.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BicomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000307"
+   ]
+  },
+  {
+   "id": "bcx-associative",
+   "title": "Bicomplex numbers: associative",
+   "informal": "Let $R$ be a commutative ring. Then the bicomplex numbers over $R$ are associative.",
+   "statement": "Catalogue.BicomplexNumbers.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BicomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000307"
+   ]
+  },
+  {
+   "id": "bcx-commutative",
+   "title": "Bicomplex numbers: commutative",
+   "informal": "Let $R$ be a commutative ring. Then the bicomplex numbers over $R$ are commutative.",
+   "statement": "Catalogue.BicomplexNumbers.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BicomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000307"
+   ]
+  },
+  {
+   "id": "bcx-not-division",
+   "title": "Bicomplex numbers: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$. Then the bicomplex numbers over $R$ are not a division algebra.",
+   "statement": "Catalogue.BicomplexNumbers.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BicomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000307"
+   ]
+  },
+  {
+   "id": "bcx-semisimple",
+   "title": "Bicomplex numbers: semisimple when 2 ≠ 0",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$. Then the bicomplex numbers over $K$ are semisimple.",
+   "statement": "Catalogue.BicomplexNumbers.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BicomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000307"
+   ]
+  },
+  {
+   "id": "bcx-not-semisimple",
+   "title": "Bicomplex numbers: not semisimple when 2 = 0",
+   "informal": "Let $K$ be a field in which $2 = 0$. Then the bicomplex numbers over $K$ are not semisimple.",
+   "statement": "Catalogue.BicomplexNumbers.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BicomplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000307"
+   ]
+  },
+  {
+   "id": "hdual-coordinates",
+   "title": "Hyper-dual numbers: products on coordinates",
+   "informal": "Let $R$ be a commutative ring and $a, b$ hyper-dual numbers over $R$. Then the coordinates of $ab$ are $a_0 b_0$, $a_0 b_1 + a_1 b_0$, $a_0 b_2 + a_2 b_0$, and $a_0 b_3 + a_1 b_2 + a_2 b_1 + a_3 b_0$.",
+   "statement": "Catalogue.HyperDualNumbers.equivFun_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "hdual-unital",
+   "title": "Hyper-dual numbers: unital",
+   "informal": "Let $R$ be a commutative ring. Then the hyper-dual numbers over $R$ are unital.",
+   "statement": "Catalogue.HyperDualNumbers.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000309"
+   ]
+  },
+  {
+   "id": "hdual-associative",
+   "title": "Hyper-dual numbers: associative",
+   "informal": "Let $R$ be a commutative ring. Then the hyper-dual numbers over $R$ are associative.",
+   "statement": "Catalogue.HyperDualNumbers.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000309"
+   ]
+  },
+  {
+   "id": "hdual-commutative",
+   "title": "Hyper-dual numbers: commutative",
+   "informal": "Let $R$ be a commutative ring. Then the hyper-dual numbers over $R$ are commutative.",
+   "statement": "Catalogue.HyperDualNumbers.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000309"
+   ]
+  },
+  {
+   "id": "hdual-epsilon-square",
+   "title": "Hyper-dual numbers: ε₁ squares to zero",
+   "informal": "Let $R$ be a commutative ring and $\\varepsilon_1$ the basis element of the hyper-dual numbers over $R$ with index $1$. Then $\\varepsilon_1 \\varepsilon_1 = 0$.",
+   "statement": "Catalogue.HyperDualNumbers.epsilon_one_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "hdual-not-semisimple",
+   "title": "Hyper-dual numbers: not semisimple",
+   "informal": "Let $K$ be a field. Then the hyper-dual numbers over $K$ are not semisimple.",
+   "statement": "Catalogue.HyperDualNumbers.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000309"
+   ]
+  },
+  {
+   "id": "hdual-unit",
+   "title": "Hyper-dual numbers: units",
+   "informal": "Let $K$ be a field and $a$ a hyper-dual number over $K$ with $a_0 \\ne 0$. Then $a$ is a unit.",
+   "statement": "Catalogue.HyperDualNumbers.isUnit_of_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "hdual-local",
+   "title": "Hyper-dual numbers: local",
+   "informal": "Let $K$ be a field. Then the hyper-dual numbers over $K$ are local.",
+   "statement": "Catalogue.HyperDualNumbers.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000309"
+   ]
+  },
+  {
+   "id": "hdual-frobenius",
+   "title": "Hyper-dual numbers: Frobenius",
+   "informal": "Let $K$ be a field. Then the hyper-dual numbers over $K$ are Frobenius.",
+   "statement": "Catalogue.HyperDualNumbers.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperDualNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000309"
+   ]
+  }
+ ]
+}

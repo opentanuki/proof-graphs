@@ -12,7 +12,7 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "f5c636f3bbb2572306ff6c982b6bfd83b1fc0e4d71c11adabd3b718c030b5288",
+    "manifest_sha256": "5b170b6469d18d9617ce35672c9c0a05506a5a565cbc48e727ca88e8133e6e2b",
     "modules": [
       "QuaternionComplexity.TensorRank",
       "QuaternionComplexity.Hamilton.Front",
@@ -22,7 +22,9 @@
       "QuaternionComplexity.Split.Front",
       "QuaternionComplexity.Split.Division",
       "QuaternionComplexity.Split.Strassen",
-      "QuaternionComplexity.Split.Matrix"
+      "QuaternionComplexity.Split.Matrix",
+      "QuaternionComplexity.Witness.Mul12",
+      "QuaternionComplexity.Hamilton.Low"
     ],
     "packages": [
       {
@@ -326,10 +328,12 @@
       "source": "/-- Feasibility at *exactly* the given counts, including redundant work. -/\ndef BilinearAt (f : Vec a F → Vec b F → Vec d F) (p g : ℕ) : Prop :=\n  ∃ l r o, ∃ c : Circuit a b d l r p o, c.gates = g ∧ ∀ x y, c.run x y = f x y",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L115",
       "used_by": [
+        "QuaternionComplexity.Witness.mul12_attains",
         "QuaternionComplexity.hamilton_28",
         "QuaternionComplexity.hamilton_exact",
         "QuaternionComplexity.hamilton_front",
-        "QuaternionComplexity.hamilton_iff_mul"
+        "QuaternionComplexity.hamilton_iff_mul",
+        "QuaternionComplexity.hamilton_min_products"
       ],
       "uses": [
         "QuaternionComplexity.Circuit",
@@ -1616,6 +1620,66 @@
         "QuaternionComplexity.Weight"
       ]
     },
+    "QuaternionComplexity.Witness.mul12_attains": {
+      "display_name": "QuaternionComplexity.Witness.mul12_attains",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 97,
+      "module": "QuaternionComplexity.Witness.Mul12",
+      "name": "QuaternionComplexity.Witness.mul12_attains",
+      "private": false,
+      "sha256": "ff1dfa45cb6af7f2b801b377ebe24350db4b00a000e647e007bca2d210c1c8af",
+      "signature": "QuaternionComplexity.Witness.mul12_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 12 16",
+      "source": "theorem mul12_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 12 16",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul12.lean#L97",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.hamilton"
+      ]
+    },
     "QuaternionComplexity.axis": {
       "display_name": "QuaternionComplexity.axis",
       "doc": null,
@@ -1834,11 +1898,13 @@
       "source": "def hamilton (x y : Vec 4 F) : Vec 4 F :=\n  ![x 0*y 0 - x 1*y 1 - x 2*y 2 - x 3*y 3,\n    x 0*y 1 + x 1*y 0 + x 2*y 3 - x 3*y 2,\n    x 0*y 2 - x 1*y 3 + x 2*y 0 + x 3*y 1,\n    x 0*y 3 + x 1*y 2 - x 2*y 1 + x 3*y 0]",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L12",
       "used_by": [
+        "QuaternionComplexity.Witness.mul12_attains",
         "QuaternionComplexity.hamilton_28",
         "QuaternionComplexity.hamilton_exact",
         "QuaternionComplexity.hamilton_front",
         "QuaternionComplexity.hamilton_iff_mul",
-        "QuaternionComplexity.hamilton_live_iff"
+        "QuaternionComplexity.hamilton_live_iff",
+        "QuaternionComplexity.hamilton_min_products"
       ],
       "uses": [
         "QuaternionComplexity.Vec"
@@ -2460,6 +2526,74 @@
         "QuaternionComplexity.BilinearLiveAt",
         "QuaternionComplexity.hamilton",
         "QuaternionComplexity.hamiltonLiveGates"
+      ]
+    },
+    "QuaternionComplexity.hamilton_min_products": {
+      "display_name": "QuaternionComplexity.hamilton_min_products",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 26,
+      "module": "QuaternionComplexity.Hamilton.Low",
+      "name": "QuaternionComplexity.hamilton_min_products",
+      "private": false,
+      "sha256": "8c0055e4e39742b5dadbeb26d18f6f836d9d37b7714e9d6bed30eabd68fb7d1b",
+      "signature": "QuaternionComplexity.hamilton_min_products.{u_1} {F : Type u_1} [Field F] [CharZero F] {p g : ℕ}\n  (h : QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g) : 8 ≤ p",
+      "source": "theorem hamilton_min_products (h : BilinearAt (hamilton (F := F)) p g) : 8 ≤ p",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Low.lean#L26",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.hamilton"
       ]
     },
     "QuaternionComplexity.hamilton_tensorRank_complex": {
@@ -3446,6 +3580,46 @@
   },
   "edges": [
     {
+      "kind": "definition",
+      "source": "addition-bound",
+      "target": "exact"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "exact"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "front"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "hamilton-min-products"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "mathlib"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "mul12-attains"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "total"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-live-at",
+      "target": "live"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.hamilton_exact",
@@ -3458,10 +3632,156 @@
     {
       "kind": "proof",
       "path": [
+        "QuaternionComplexity.hamilton_exact",
+        "QuaternionComplexity.hamilton_min_products"
+      ],
+      "source": "hamilton-min-products",
+      "target": "exact"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_live_iff",
+        "QuaternionComplexity.hamilton_min_products"
+      ],
+      "source": "hamilton-min-products",
+      "target": "live"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "exact"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "front"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "hamilton-min-products"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "live"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "mathlib"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "mul12-attains"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "total"
+    },
+    {
+      "kind": "definition",
+      "source": "live-addition-bound",
+      "target": "live"
+    },
+    {
+      "kind": "proof",
+      "path": [
         "QuaternionComplexity.hamilton_tensorRank_of_sum_sq",
         "QuaternionComplexity.matrix_two_tensorRank"
       ],
       "source": "matrix-two-rank",
+      "target": "tensor-rank-sum-sq"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_front",
+        "QuaternionComplexity.Witness.mul12_attains"
+      ],
+      "source": "mul12-attains",
+      "target": "front"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.hamilton_28",
+        "QuaternionComplexity.Witness.mul12_attains"
+      ],
+      "source": "mul12-attains",
+      "target": "total"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "front"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternion-decomposition",
+      "target": "tensor-rank-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternion-decomposition",
+      "target": "tensor-rank-real"
+    },
+    {
+      "kind": "definition",
+      "source": "separated-circuit",
+      "target": "bilinear-at"
+    },
+    {
+      "kind": "definition",
+      "source": "separated-circuit",
+      "target": "bilinear-live-at"
+    },
+    {
+      "kind": "definition",
+      "source": "separated-circuit",
+      "target": "mathlib"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "quaternion-decomposition"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "tensor-rank-def"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "matrix-two-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "tensor-rank-complex"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "tensor-rank-field"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "tensor-rank-not-sum-sq"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
       "target": "tensor-rank-sum-sq"
     },
     {
@@ -3538,6 +3858,30 @@
       "source": "theorem BilinearLiveAt.raise_gates (h : BilinearLiveAt f p g) (hp : 0 < p) (hg : g ≤ k) :\n    BilinearLiveAt f p k",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Pareto.lean#L89"
     },
+    "QuaternionComplexity.H.budget": {
+      "display_name": "QuaternionComplexity.H.budget",
+      "doc": null,
+      "kind": "theorem",
+      "line": 64,
+      "module": "QuaternionComplexity.Hamilton.Symmetry",
+      "name": "QuaternionComplexity.H.budget",
+      "private": false,
+      "signature": "QuaternionComplexity.H.budget.{u_1} {p g : ℕ} {F : Type u_1} [Field F] [CharZero F]\n  (h : QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton p g) :\n  ∃ n l r q, l ≤ r ∧ r ≤ q ∧ n ≤ p ∧ n + l + r + q ≤ g + 4 ∧ ∃ d, QuaternionComplexity.Stages d l r q",
+      "source": "theorem budget {F : Type*} [Field F] [CharZero F]\n    (h : BilinearAt (hamilton (F := F)) p g) :\n    ∃ n l r q, l ≤ r ∧ r ≤ q ∧ n ≤ p ∧ n + l + r + q ≤ g + 4 ∧\n      ∃ d : Decomp n, Stages d l r q",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Symmetry.lean#L64"
+    },
+    "QuaternionComplexity.H.rank": {
+      "display_name": "QuaternionComplexity.H.rank",
+      "doc": null,
+      "kind": "theorem",
+      "line": 85,
+      "module": "QuaternionComplexity.Hamilton.Pencil",
+      "name": "QuaternionComplexity.H.rank",
+      "private": false,
+      "signature": "QuaternionComplexity.H.rank {n : ℕ} (d : QuaternionComplexity.H.Decomp n) : 8 ≤ n",
+      "source": "theorem rank (d : Decomp n) : 8 ≤ n",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Pencil.lean#L85"
+    },
     "QuaternionComplexity.HasDecomposition.eight_le": {
       "display_name": "QuaternionComplexity.HasDecomposition.eight_le",
       "doc": "Over every ordered field, every decomposition has at least eight terms. ",
@@ -3597,6 +3941,18 @@
       "signature": "QuaternionComplexity.Witness.mul12_attains.{u_2} (F : Type u_2) [Field F] [CharZero F] :\n  QuaternionComplexity.BilinearAt QuaternionComplexity.hamilton 12 16",
       "source": "theorem mul12_attains (F : Type*) [Field F] [CharZero F] :\n    BilinearAt (hamilton (F := F)) 12 16",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul12.lean#L97"
+    },
+    "QuaternionComplexity.Witness.mul12_correct": {
+      "display_name": "QuaternionComplexity.Witness.mul12_correct",
+      "doc": null,
+      "kind": "theorem",
+      "line": 90,
+      "module": "QuaternionComplexity.Witness.Mul12",
+      "name": "QuaternionComplexity.Witness.mul12_correct",
+      "private": false,
+      "signature": "QuaternionComplexity.Witness.mul12_correct.{u_1} {F : Type u_1} [Field F] [CharZero F]\n  (x y : QuaternionComplexity.Vec 4 F) : QuaternionComplexity.Witness.mul12.run x y = QuaternionComplexity.hamilton x y",
+      "source": "theorem mul12_correct [CharZero F] (x : Vec 4 F) (y : Vec 4 F) :\n    mul12.run x y = hamilton x y",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul12.lean#L90"
     },
     "QuaternionComplexity.Witness.mul15_attains": {
       "display_name": "QuaternionComplexity.Witness.mul15_attains",
@@ -3866,6 +4222,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "tensor-rank-real",
+      "informal": "Multiplication of the real quaternions has tensor rank $8$ over $\\mathbb{R}$.",
       "lemmas": [
         "QuaternionComplexity.tensorRank_ordered"
       ],
@@ -3907,6 +4264,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "tensor-rank-ordered",
+      "informal": "Let $F$ be an ordered field. Then multiplication in the quaternion algebra over $F$ with $i^2 = j^2 = -1$ and $ij = -ji = k$ has tensor rank $8$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasDecomposition.eight_le",
         "QuaternionComplexity.hasDecomposition_eight"
@@ -3949,6 +4307,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "tensor-rank-not-sum-sq",
+      "informal": "Let $F$ be a field in which $-1$ is not a sum of two squares. Then multiplication in the quaternion algebra over $F$ with $i^2 = j^2 = -1$ and $ij = -ji = k$ has tensor rank $8$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.hamilton_tensorRank_of_anisotropic",
         "QuaternionComplexity.sumSqAnisotropic_of_not_sum_sq"
@@ -3991,6 +4350,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "matrix-two-rank",
+      "informal": "Let $F$ be a field. Then multiplication of $2 \\times 2$ matrices over $F$ has tensor rank $7$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.matrix_two_decomposition_seven",
         "QuaternionComplexity.matrix_two_seven_le"
@@ -4033,6 +4393,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "tensor-rank-sum-sq",
+      "informal": "Let $F$ be a field of characteristic other than $2$ in which $-1$ is a sum of two squares. Then multiplication in the quaternion algebra over $F$ with $i^2 = j^2 = -1$ and $ij = -ji = k$ has tensor rank $7$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.matrix_two_tensorRank",
@@ -4075,6 +4436,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "tensor-rank-field",
+      "informal": "Let $F$ be a field of characteristic other than $2$. Then multiplication in the quaternion algebra over $F$ with $i^2 = j^2 = -1$ and $ij = -ji = k$ has tensor rank $7$ over $F$ if $-1$ is a sum of two squares in $F$, and $8$ otherwise.",
       "lemmas": [
         "QuaternionComplexity.hamilton_tensorRank_of_not_sum_sq",
         "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
@@ -4117,6 +4479,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "tensor-rank-complex",
+      "informal": "Multiplication in the quaternion algebra over $\\mathbb{C}$ with $i^2 = j^2 = -1$ and $ij = -ji = k$ has tensor rank $7$ over $\\mathbb{C}$.",
       "lemmas": [
         "QuaternionComplexity.hamilton_tensorRank_of_sum_sq"
       ],
@@ -4158,6 +4521,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the separated dyadic circuits over $F$ that compute the product of two quaternions consists of $(8, 25)$, $(9, 23)$, $(10, 21)$, $(11, 19)$, $(12, 16)$, $(15, 15)$, and $(16, 12)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.mul10_attains",
         "QuaternionComplexity.Witness.mul11_attains",
@@ -4217,6 +4581,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a separated dyadic circuit over $F$ that computes the product of two quaternions is $28$.",
       "lemmas": [
         "QuaternionComplexity.Witness.mul12_attains",
         "QuaternionComplexity.hamilton_lower"
@@ -4268,6 +4633,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "exact",
+      "informal": "Let $F$ be a field of characteristic $0$, let $p$ and $g$ be nonnegative integers, and let $G$ be the addition bound for quaternion multiplication. Then some separated dyadic circuit over $F$ computes the Hamilton product with exactly $p$ products and $g$ additions if and only if $p \\ge 8$ and $g \\ge G(p)$.",
       "lemmas": [
         "QuaternionComplexity.BilinearAt.raise_counts",
         "QuaternionComplexity.hamilton_iff_budget",
@@ -4320,6 +4686,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "live",
+      "informal": "Let $F$ be a field of characteristic $0$, let $p$ and $g$ be nonnegative integers, and let $L$ be the addition bound for live circuits. Then some separated dyadic circuit over $F$ in which every product has a nonzero coefficient in some output computes the Hamilton product with exactly $p$ products and $g$ additions if and only if $p \\ge 8$ and $g \\ge L(p)$.",
       "lemmas": [
         "QuaternionComplexity.BilinearLiveAt.feasible",
         "QuaternionComplexity.BilinearLiveAt.raise_gates",
@@ -4374,6 +4741,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "mathlib",
+      "informal": "Let $F$ be a field, and let $p$ and $g$ be nonnegative integers. Then some separated dyadic circuit over $F$ with exactly $p$ products and $g$ additions computes the Hamilton product if and only if some such circuit maps the coordinates of any two quaternions $a$ and $b$ over $F$ ($i^2 = j^2 = -1$, $ij = -ji = k$) to the coordinates of $ab$.",
       "lemmas": [
         "QuaternionComplexity.hamilton_eq_mul"
       ],
@@ -4409,9 +4777,401 @@
       "witness": "QuaternionComplexity.hamilton_iff_mul",
       "witness_module": "QuaternionComplexity.Coordinates",
       "witness_type": "∀ {F : Type u_2} [inst : Field.{u_2} F] (p g : ℕ),\n  QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.hamilton.{u_2} p g ↔\n    ∃ l r o c,\n      Eq.{1} c.gates g ∧\n        ∀ (a b : Quaternion.{u_2} F),\n          Eq.{u_2 + 1}\n            (QuaternionComplexity.Circuit.run.{u_2} c ((Quaternion.equivTuple.{u_2} F) a)\n              ((Quaternion.equivTuple.{u_2} F) b))\n            ((Quaternion.equivTuple.{u_2} F) (HMul.hMul.{u_2, u_2, u_2} a b))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "mul12-attains",
+      "informal": "Let $F$ be a field of characteristic $0$. Then some separated dyadic circuit over $F$ computes the Hamilton product with exactly $12$ products and $16$ additions.",
+      "lemmas": [
+        "QuaternionComplexity.Witness.mul12_correct"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.Witness.mul12_attains",
+        "QuaternionComplexity.hamilton"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.Witness.Mul12",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Witness/Mul12.lean#L97"
+        }
+      ],
+      "statement": "QuaternionComplexity.Witness.mul12_attains",
+      "statement_declaration": "QuaternionComplexity.Witness.mul12_attains",
+      "statement_module": "QuaternionComplexity.Witness.Mul12",
+      "statement_sha256": "ff1dfa45cb6af7f2b801b377ebe24350db4b00a000e647e007bca2d210c1c8af",
+      "statement_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.hamilton.{u_2} 12 16",
+      "status": "proved",
+      "title": "A circuit with 12 products and 16 additions",
+      "witness": "QuaternionComplexity.Witness.mul12_attains",
+      "witness_module": "QuaternionComplexity.Witness.Mul12",
+      "witness_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.hamilton.{u_2} 12 16"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [
+        "QuaternionComplexity.BilinearAt"
+      ],
+      "id": "hamilton-min-products",
+      "informal": "Let $F$ be a field of characteristic $0$, let $p$ and $g$ be nonnegative integers, and suppose that some separated dyadic circuit over $F$ computes the Hamilton product with exactly $p$ products and $g$ additions. Then $p \\ge 8$.",
+      "lemmas": [
+        "QuaternionComplexity.H.budget",
+        "QuaternionComplexity.H.rank"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.Circuit",
+        "QuaternionComplexity.Circuit.expand",
+        "QuaternionComplexity.Circuit.gates",
+        "QuaternionComplexity.Circuit.run",
+        "QuaternionComplexity.Stage",
+        "QuaternionComplexity.Stage.run",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Weight",
+        "QuaternionComplexity.Weight.act",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_min_products"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.Hamilton.Low",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hamilton/Low.lean#L26"
+        }
+      ],
+      "statement": "QuaternionComplexity.hamilton_min_products",
+      "statement_declaration": "QuaternionComplexity.hamilton_min_products",
+      "statement_module": "QuaternionComplexity.Hamilton.Low",
+      "statement_sha256": "8c0055e4e39742b5dadbeb26d18f6f836d9d37b7714e9d6bed30eabd68fb7d1b",
+      "statement_type": "∀ {F : Type u_1} [inst : Field.{u_1} F] [CharZero.{u_1} F] {p g : ℕ},\n  QuaternionComplexity.BilinearAt.{u_1} QuaternionComplexity.hamilton.{u_1} p g → LE.le.{0} 8 p",
+      "status": "proved",
+      "title": "Every circuit uses at least 8 products",
+      "witness": "QuaternionComplexity.hamilton_min_products",
+      "witness_module": "QuaternionComplexity.Hamilton.Low",
+      "witness_type": "∀ {F : Type u_1} [inst : Field.{u_1} F] [CharZero.{u_1} F] {p g : ℕ},\n  QuaternionComplexity.BilinearAt.{u_1} QuaternionComplexity.hamilton.{u_1} p g → LE.le.{0} 8 p"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "hamilton-product",
+      "informal": "For a commutative ring $R$ and $x, y \\in R^4$, $xy \\coloneqq (x_0 y_0 - x_1 y_1 - x_2 y_2 - x_3 y_3,\\ x_0 y_1 + x_1 y_0 + x_2 y_3 - x_3 y_2,\\ x_0 y_2 - x_1 y_3 + x_2 y_0 + x_3 y_1,\\ x_0 y_3 + x_1 y_2 - x_2 y_1 + x_3 y_0)$, the product of the quaternions $x_0 + x_1 i + x_2 j + x_3 k$ and $y_0 + y_1 i + y_2 j + y_3 k$ in coordinates.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.hamilton",
+      "statement_declaration": "QuaternionComplexity.hamilton",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "3c2d34b4d203868c5edd2130d40b02b8890571a204a3a088090f03a2ba319ed2",
+      "statement_type": "QuaternionComplexity.hamilton.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "status": "definition",
+      "title": "The Hamilton product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-decomposition",
+      "informal": "For a commutative ring $R$, $R$-modules $X$, $Y$, and $Z$, a map $f \\colon X \\times Y \\to Z$, and $n \\ge 0$, a decomposition of $f$ of length $n$ consists of $R$-linear forms $a_1, \\ldots, a_n$ on $X$ and $b_1, \\ldots, b_n$ on $Y$ and vectors $c_1, \\ldots, c_n \\in Z$ with $f(x, y) = \\sum_{t=1}^{n} a_t(x)\\, b_t(y)\\, c_t$ for all $x \\in X$ and $y \\in Y$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HasTensorDecomposition",
+      "statement_declaration": "QuaternionComplexity.HasTensorDecomposition",
+      "statement_module": "QuaternionComplexity.TensorRank.Basic",
+      "statement_sha256": "6c1dd2d25ca9d7357bbdf6443ae29ae65e37c635817c86ba0af8a13260849b73",
+      "statement_type": "QuaternionComplexity.HasTensorDecomposition.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2}\n  {Y : Type u_3} {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X]\n  [_root_.Module R Y] [_root_.Module R Z] (f : X → Y → Z) (n : ℕ) : Prop",
+      "status": "definition",
+      "title": "Decomposition of a bilinear map",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-def",
+      "informal": "For a map $f \\colon X \\times Y \\to Z$ of modules over a commutative ring $R$ and $r \\ge 0$, $f$ has tensor rank $r$ over $R$ if $f$ has a decomposition of length $r$ and every decomposition of $f$ has length at least $r$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HasTensorRank",
+      "statement_declaration": "QuaternionComplexity.HasTensorRank",
+      "statement_module": "QuaternionComplexity.TensorRank.Basic",
+      "statement_sha256": "2c0ecd63baec30fcf510262fbbf4743329ffb63dbcd512ca43e1ec4e5d2b6496",
+      "statement_type": "QuaternionComplexity.HasTensorRank.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2} {Y : Type u_3}\n  {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X] [_root_.Module R Y]\n  [_root_.Module R Z] (f : X → Y → Z) (r : ℕ) : Prop",
+      "status": "definition",
+      "title": "Tensor rank",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "quaternion-decomposition",
+      "informal": "For a commutative ring $R$ and $n \\ge 0$, quaternion multiplication over $R$ has a decomposition of length $n$ if the map $(x, y) \\mapsto xy$ on the quaternion algebra over $R$ with $i^2 = j^2 = -1$ and $ij = -ji = k$ has a decomposition of length $n$ over $R$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HasDecomposition",
+      "statement_declaration": "QuaternionComplexity.HasDecomposition",
+      "statement_module": "QuaternionComplexity.TensorRank",
+      "statement_sha256": "efbaf0c785836e780602d0411f697afa7eaf05dbfe4d1be4c239407742ec7085",
+      "statement_type": "QuaternionComplexity.HasDecomposition.{u_1} (R : Type u_1) [CommRing R] (n : ℕ) : Prop",
+      "status": "definition",
+      "title": "Decomposition of quaternion multiplication",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "separated-circuit",
+      "informal": "A separated dyadic circuit with inputs $x \\in F^a$ and $y \\in F^b$ and $d$ outputs extends the wires $x_1, \\ldots, x_a$ by $l$ gates and the wires $y_1, \\ldots, y_b$ by $r$ gates, forms $p$ products each of one wire from the $x$ side and one wire from the $y$ side, extends the products by $o$ gates, and outputs $d$ wires of this last stage, each possibly negated, where each gate appends $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$ for earlier wires $u$ and $v$ of its stage, possibly equal, and the circuit has $l + r + o$ additions.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Circuit",
+      "statement_declaration": "QuaternionComplexity.Circuit",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "cdb1845bd708f66b31391a6aa07116cc55c0c2139b39ae3bcae76066afdbc03a",
+      "statement_type": "QuaternionComplexity.Circuit (a b d l r p o : ℕ) : Type",
+      "status": "definition",
+      "title": "Separated dyadic circuit",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "bilinear-at",
+      "informal": "For a field $F$, a map $f \\colon F^a \\times F^b \\to F^d$, and $p, g \\ge 0$, $f$ is computed at counts $(p, g)$ if some separated dyadic circuit over $F$ with exactly $p$ products and $g$ additions outputs $f(x, y)$ for all $x \\in F^a$ and $y \\in F^b$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.BilinearAt",
+      "statement_declaration": "QuaternionComplexity.BilinearAt",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "c63b87d7180afe6c80fe4ee0329207917d944404c33f94cb7c0ab2c77820feea",
+      "statement_type": "QuaternionComplexity.BilinearAt.{u_1} {a b d : ℕ} {F : Type u_1} [Field F]\n  (f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "status": "definition",
+      "title": "Circuits at given counts",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "bilinear-live-at",
+      "informal": "For a field $F$, a map $f \\colon F^a \\times F^b \\to F^d$, and $p, g \\ge 0$, $f$ is computed live at counts $(p, g)$ if some separated dyadic circuit over $F$ with exactly $p$ products and $g$ additions, in which every product has a nonzero coefficient in some output, outputs $f(x, y)$ for all $x \\in F^a$ and $y \\in F^b$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.BilinearLiveAt",
+      "statement_declaration": "QuaternionComplexity.BilinearLiveAt",
+      "statement_module": "QuaternionComplexity.High.Fixed",
+      "statement_sha256": "5091a6c588df5a273cc8fd8a73b2d4e26c4aa1ef86cb2de1804d9dd5592add0b",
+      "statement_type": "QuaternionComplexity.BilinearLiveAt.{u_1} {F : Type u_1} [Field F] {a b d : ℕ}\n  (f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "status": "definition",
+      "title": "Live circuits at given counts",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pareto-front",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and a list $P$ of such pairs, $P$ is the Pareto front of $A$ if $A$ holds at every pair in $P$, every pair $(p, g)$ at which $A$ holds has $p \\ge p'$ and $g \\ge g'$ for some $(p', g')$ in $P$, and any two pairs $(p, g)$ and $(p', g')$ in $P$ with $p \\le p'$ and $g \\le g'$ are equal.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.IsFront",
+      "statement_declaration": "QuaternionComplexity.IsFront",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "0a488e666b7e81fe0e91d36b8f1ec44c6c421872e345fcfa8df4b3e9e8e3e037",
+      "statement_type": "QuaternionComplexity.IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop",
+      "status": "definition",
+      "title": "Pareto front",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "least-total",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g \\ge k$ at every pair $(p, g)$ at which $A$ holds and $p + g = k$ at some such pair.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.OptimalTotal",
+      "statement_declaration": "QuaternionComplexity.OptimalTotal",
+      "statement_module": "QuaternionComplexity.High.Optimal",
+      "statement_sha256": "bb4533a2c1d54dfffbd68005ddb062c8e5912f87d977421ef7b09b04f2fa029d",
+      "statement_type": "QuaternionComplexity.OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "status": "definition",
+      "title": "Least total",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "addition-bound",
+      "informal": "For $p \\ge 0$, $G(p) \\coloneqq 41 - 2p$ if $p \\le 11$, $G(p) \\coloneqq 16$ if $12 \\le p \\le 14$, $G(15) \\coloneqq 15$, and $G(p) \\coloneqq 12$ if $p \\ge 16$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.hamiltonGates",
+      "statement_declaration": "QuaternionComplexity.hamiltonGates",
+      "statement_module": "QuaternionComplexity.Hamilton.Counts",
+      "statement_sha256": "5ec46535680392cd43368e4ab7ca958aab8734ea8abdcf0553b7107a1415f941",
+      "statement_type": "QuaternionComplexity.hamiltonGates (p : ℕ) : ℕ",
+      "status": "definition",
+      "title": "Addition bound for quaternion multiplication",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "live-addition-bound",
+      "informal": "For $p \\ge 0$, $L(p) \\coloneqq 41 - 2p$ if $p \\le 11$, $L(12) \\coloneqq 16$, $L(p) \\coloneqq 30 - p$ if $13 \\le p \\le 15$, and $L(p) \\coloneqq p - 4$ if $p \\ge 16$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.hamiltonLiveGates",
+      "statement_declaration": "QuaternionComplexity.hamiltonLiveGates",
+      "statement_module": "QuaternionComplexity.Hamilton.Counts",
+      "statement_sha256": "1719f39812e6159af3addfa3005dded2f75d6bedc1079e25898d09fe360c3cfc",
+      "statement_type": "QuaternionComplexity.hamiltonLiveGates (p : ℕ) : ℕ",
+      "status": "definition",
+      "title": "Addition bound for live circuits",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {
+    "QuaternionComplexity.hamilton_28": {
+      "type_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.OptimalTotal",
+        "QuaternionComplexity.hamilton"
+      ],
+      "value_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.OptimalTotal.mk",
+        "QuaternionComplexity.Witness.mul12_attains",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_lower"
+      ]
+    },
     "QuaternionComplexity.hamilton_exact": {
       "type_references": [
         "QuaternionComplexity.BilinearAt",
@@ -4432,6 +5192,30 @@
         "QuaternionComplexity.hamilton_min_products"
       ]
     },
+    "QuaternionComplexity.hamilton_front": {
+      "type_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.hamilton"
+      ],
+      "value_references": [
+        "QuaternionComplexity.BilinearAt",
+        "QuaternionComplexity.IsFront.mk",
+        "QuaternionComplexity.Witness.mul10_attains",
+        "QuaternionComplexity.Witness.mul11_attains",
+        "QuaternionComplexity.Witness.mul12_attains",
+        "QuaternionComplexity.Witness.mul15_attains",
+        "QuaternionComplexity.Witness.mul16_attains",
+        "QuaternionComplexity.Witness.mul8_attains",
+        "QuaternionComplexity.Witness.mul9_attains",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamilton_front._proof_1",
+        "QuaternionComplexity.hamilton_front._proof_2",
+        "QuaternionComplexity.hamilton_front._proof_3",
+        "QuaternionComplexity.hamilton_high_cover",
+        "QuaternionComplexity.hamilton_low_cover"
+      ]
+    },
     "QuaternionComplexity.hamilton_iff_budget": {
       "type_references": [
         "QuaternionComplexity.BilinearAt",
@@ -4442,6 +5226,25 @@
         "QuaternionComplexity.IsFront.iff_budget",
         "QuaternionComplexity.hamilton",
         "QuaternionComplexity.hamilton_front"
+      ]
+    },
+    "QuaternionComplexity.hamilton_live_iff": {
+      "type_references": [
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonLiveGates"
+      ],
+      "value_references": [
+        "QuaternionComplexity.BilinearLiveAt",
+        "QuaternionComplexity.BilinearLiveAt.feasible",
+        "QuaternionComplexity.BilinearLiveAt.raise_gates",
+        "QuaternionComplexity.IsGateMin.least",
+        "QuaternionComplexity.IsGateMin.realizes",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.hamiltonLiveGates",
+        "QuaternionComplexity.hamilton_live_iff._proof_1",
+        "QuaternionComplexity.hamilton_live_min",
+        "QuaternionComplexity.hamilton_min_products"
       ]
     },
     "QuaternionComplexity.hamilton_tensorRank_complex": {

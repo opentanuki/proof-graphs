@@ -1,0 +1,316 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the modular Lie algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Lie",
+   "Catalogue.Properties.Families.ModularLieAlgebras",
+   "Catalogue.Properties.KaplanskyTypeFourLieAlgebras",
+   "Catalogue.Properties.JacobsonWittAlgebras",
+   "Catalogue.Properties.ZassenhausAlgebras",
+   "Catalogue.Properties.SymplecticBlockLieAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T \\in R^{d \\times d \\times d}$, the algebra given by $T$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-kap-quad",
+   "title": "Quadratic form",
+   "declaration": "Catalogue.KaplanskyTypeFourLieAlgebras.quadForm",
+   "informal": "For $m, a \\in \\mathbb{N}$ and $u \\in \\mathbb{F}_2^{2m}$, $Q(u) \\coloneqq \\sum_{i=1}^m u_i u_{m+i} + a (u_1^2 + u_{m+1}^2)$."
+  },
+  {
+   "id": "def-kap-polar",
+   "title": "Polar form",
+   "declaration": "Catalogue.KaplanskyTypeFourLieAlgebras.polar",
+   "informal": "For $m, a \\in \\mathbb{N}$ and $u, v \\in \\mathbb{F}_2^{2m}$, $B(u, v) \\coloneqq Q(u + v) + Q(u) + Q(v)$."
+  },
+  {
+   "id": "def-kap-gamma",
+   "title": "The set Γ",
+   "declaration": "Catalogue.KaplanskyTypeFourLieAlgebras.gamma",
+   "informal": "For $m, a \\in \\mathbb{N}$, the numbers $t < 2^{2m}$ whose base-2 digits $u$ have $Q(u) = 1$, in increasing order."
+  },
+  {
+   "id": "def-kap",
+   "title": "Kaplansky type-four Lie algebra",
+   "declaration": "Catalogue.KaplanskyTypeFourLieAlgebras",
+   "informal": "For $m, a \\in \\mathbb{N}$ and a field $F$ of characteristic two, $\\mathrm{Kap}_{4,a}(2m)$ is the algebra with basis $e_u$, $u \\in \\Gamma$, and product $[e_u, e_v] \\coloneqq B(u, v) e_{u+v}$."
+  },
+  {
+   "id": "def-jw",
+   "title": "Jacobson-Witt algebra",
+   "declaration": "Catalogue.JacobsonWittAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, a prime $p$, and a field $F$ of characteristic $p$, $W(n; 1)$ is the algebra with basis $x^\\alpha \\partial_i$, $\\alpha \\in \\{0, \\ldots, p-1\\}^n$, and product $[f \\partial_i, g \\partial_j] \\coloneqq f \\partial_i(g) \\partial_j - g \\partial_j(f) \\partial_i$, monomials with an exponent $p$ or more read as $0$."
+  },
+  {
+   "id": "def-zas",
+   "title": "Zassenhaus algebra",
+   "declaration": "Catalogue.ZassenhausAlgebras",
+   "informal": "For a prime $p$, $r \\in \\mathbb{N}$, a field $K$ with $p^r$ elements listed by $e \\colon K \\simeq \\{0, \\ldots, p^r - 1\\}$, and a field $F$ containing $K$, $W(1; r)$ is the algebra with basis $e_\\alpha$, $\\alpha \\in K$, and product $[e_\\alpha, e_\\beta] \\coloneqq (\\beta - \\alpha) e_{\\alpha+\\beta}$."
+  },
+  {
+   "id": "def-sb-omega",
+   "title": "Symplectic form",
+   "declaration": "Catalogue.SymplecticBlockLieAlgebras.omega",
+   "informal": "For $m, p \\in \\mathbb{N}$ and $\\alpha, \\beta \\in (\\mathbb{Z}/p)^{2m}$, $\\omega(\\alpha, \\beta) \\coloneqq \\sum_{i=1}^m (\\alpha_i \\beta_{m+i} - \\alpha_{m+i} \\beta_i)$."
+  },
+  {
+   "id": "def-sb",
+   "title": "Symplectic Block Lie algebra",
+   "declaration": "Catalogue.SymplecticBlockLieAlgebras",
+   "informal": "For $m \\in \\mathbb{N}$, a prime $p$, and a field $F$ of characteristic $p$, $L(\\mathbb{F}_p^{2m}, \\omega)$ is the algebra with basis $e_\\alpha$ for the nonzero $\\alpha \\in \\mathbb{F}_p^{2m}$ and product $[e_\\alpha, e_\\beta] \\coloneqq \\omega(\\alpha, \\beta) e_{\\alpha+\\beta}$, with $e_0 \\coloneqq 0$."
+  },
+  {
+   "id": "def-lie",
+   "title": "Lie bracket",
+   "declaration": "Catalogue.Properties.IsLie",
+   "informal": "A set $A$ with an addition, a zero, and a multiplication has the property lie when $xx = 0$ for every $x \\in A$ and $x(yz) + y(zx) + z(xy) = 0$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-anticommutative",
+   "title": "Anticommutative",
+   "declaration": "Catalogue.Properties.IsAnticommutative",
+   "informal": "A set $A$ with a zero and a multiplication is anticommutative when $xx = 0$ for every $x \\in A$."
+  },
+  {
+   "id": "def-simple-lie",
+   "title": "Simple Lie algebra",
+   "declaration": "Catalogue.Properties.IsSimpleLie",
+   "informal": "A Lie algebra $L$ over a commutative ring $R$ is simple when its bracket is not identically zero and its only ideals over $R$ are $0$ and $L$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "graded-leibniz",
+   "title": "Jacobi identity for group-graded constants",
+   "informal": "Let $R$ be a commutative ring, $G$ an abelian group, $g$ an injective map from the basis indices to $G$, and $W \\colon G \\times G \\to R$ with $T_{abc} = W(g_a, g_b)$ when $g_c = g_a + g_b$ and $T_{abc} = 0$ otherwise. Suppose that for all basis elements of degrees $u, v, w$ such that some basis element has degree $u + v + w$, $W(v, w) W(u, v + w) = W(u, v) W(u + v, w) + W(u, w) W(v, u + w)$, each term counted only when a basis element has the degree of its inner product. Then the product given by $T$ satisfies $x(yz) = (xy)z + y(xz)$.",
+   "statement": "Catalogue.StructAlg.leibniz_of_group_graded",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ModularLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "kap-anticommutative",
+   "title": "Kaplansky algebras are anticommutative",
+   "informal": "Let $m, a \\in \\mathbb{N}$ and let $F$ be a field of characteristic two. Then $[x, x] = 0$ for every $x \\in \\mathrm{Kap}_{4,a}(2m)$ over $F$.",
+   "statement": "Catalogue.KaplanskyTypeFourLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KaplanskyTypeFourLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000214"
+   ]
+  },
+  {
+   "id": "kap-polar-jacobi",
+   "title": "The weight identity of the polar form",
+   "informal": "Let $m, a \\in \\mathbb{N}$, let $B$ be the polar form of the quadratic form $Q$ on $\\mathbb{F}_2^{2m}$, and let $u, v, w \\in \\mathbb{F}_2^{2m}$. Then $B(v, w) B(u, v + w) = B(u, v) B(u + v, w) + B(u, w) B(v, u + w)$.",
+   "statement": "Catalogue.KaplanskyTypeFourLieAlgebras.polar_jacobi",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KaplanskyTypeFourLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "kap-lie",
+   "title": "Kaplansky algebras are Lie algebras",
+   "informal": "Let $m, a \\in \\mathbb{N}$ and let $F$ be a field of characteristic two. Then the bracket of $\\mathrm{Kap}_{4,a}(2m)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.KaplanskyTypeFourLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/KaplanskyTypeFourLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000214"
+   ]
+  },
+  {
+   "id": "jw-lie-of-zmod",
+   "title": "Lie identities from ZMod p",
+   "informal": "Let $n \\in \\mathbb{N}$, $p$ a prime, and $F$ a field of characteristic $p$, and suppose that the structure constants of $W(n; 1)$ over $\\mathbb{Z}/p$ are alternating and satisfy the Jacobi equations. Then the bracket of $W(n; 1)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.JacobsonWittAlgebras.isLie_of_zmod",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "jw-lie-1-2",
+   "title": "W(1; 1) in characteristic 2 is a Lie algebra",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the bracket of $W(1; 1)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.JacobsonWittAlgebras.isLie_one_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000215"
+   ]
+  },
+  {
+   "id": "jw-lie-1-3",
+   "title": "W(1; 1) in characteristic 3 is a Lie algebra",
+   "informal": "Let $F$ be a field of characteristic $3$. Then the bracket of $W(1; 1)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.JacobsonWittAlgebras.isLie_one_three",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000215"
+   ]
+  },
+  {
+   "id": "jw-lie-1-5",
+   "title": "W(1; 1) in characteristic 5 is a Lie algebra",
+   "informal": "Let $F$ be a field of characteristic $5$. Then the bracket of $W(1; 1)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.JacobsonWittAlgebras.isLie_one_five",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000215"
+   ]
+  },
+  {
+   "id": "jw-lie-1-7",
+   "title": "W(1; 1) in characteristic 7 is a Lie algebra",
+   "informal": "Let $F$ be a field of characteristic $7$. Then the bracket of $W(1; 1)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.JacobsonWittAlgebras.isLie_one_seven",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000215"
+   ]
+  },
+  {
+   "id": "jw-lie-2-2",
+   "title": "W(2; 1) in characteristic 2 is a Lie algebra",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the bracket of $W(2; 1)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.JacobsonWittAlgebras.isLie_two_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000215"
+   ]
+  },
+  {
+   "id": "zas-lie",
+   "title": "Zassenhaus algebras are Lie algebras",
+   "informal": "Let $p$ be a prime, $r \\in \\mathbb{N}$, $K$ a field with $p^r$ elements, and $F$ a field containing $K$. Then the bracket of $W(1; r)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.ZassenhausAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZassenhausAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000216"
+   ]
+  },
+  {
+   "id": "zas-two",
+   "title": "2 is nonzero in odd characteristic",
+   "informal": "Let $p \\ge 3$ be a prime, $r \\in \\mathbb{N}$, and $K$ a field with $p^r$ elements. Then $2 \\ne 0$ in $K$.",
+   "statement": "Catalogue.ZassenhausAlgebras.two_ne_zero_of_three_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZassenhausAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "zas-eigen",
+   "title": "Bracketing with e_0",
+   "informal": "Let $p$ be a prime, $r \\in \\mathbb{N}$, $K$ a field with $p^r$ elements, $F$ a field containing $K$, and $x \\in W(1; r)$. Then $[e_0, x]_\\gamma = \\gamma\\, x_\\gamma$ for every $\\gamma \\in K$.",
+   "statement": "Catalogue.ZassenhausAlgebras.lie_basis_zero_apply",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZassenhausAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "zas-simple",
+   "title": "Zassenhaus algebras are simple for p ≥ 3",
+   "informal": "Let $p \\ge 3$ be a prime, $r \\in \\mathbb{N}$, $K$ a field with $p^r$ elements, and $F$ a field containing $K$. Then $W(1; r)$ over $F$ is simple.",
+   "statement": "Catalogue.ZassenhausAlgebras.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZassenhausAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000216"
+   ]
+  },
+  {
+   "id": "sb-anticommutative",
+   "title": "Symplectic Block algebras are anticommutative",
+   "informal": "Let $m \\in \\mathbb{N}$, $p$ a prime, and $F$ a field of characteristic $p$. Then $[x, x] = 0$ for every $x \\in L(\\mathbb{F}_p^{2m}, \\omega)$ over $F$.",
+   "statement": "Catalogue.SymplecticBlockLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticBlockLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000217"
+   ]
+  },
+  {
+   "id": "sb-omega-jacobi",
+   "title": "The weight identity of the symplectic form",
+   "informal": "Let $m \\in \\mathbb{N}$, $p \\in \\mathbb{N}$, and $\\alpha, \\beta, \\gamma \\in (\\mathbb{Z}/p)^{2m}$. Then $\\omega(\\beta, \\gamma) \\omega(\\alpha, \\beta + \\gamma) = \\omega(\\alpha, \\beta) \\omega(\\alpha + \\beta, \\gamma) + \\omega(\\alpha, \\gamma) \\omega(\\beta, \\alpha + \\gamma)$.",
+   "statement": "Catalogue.SymplecticBlockLieAlgebras.omega_jacobi",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticBlockLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "sb-lie",
+   "title": "Symplectic Block algebras are Lie algebras",
+   "informal": "Let $m \\in \\mathbb{N}$, $p$ a prime, and $F$ a field of characteristic $p$. Then the bracket of $L(\\mathbb{F}_p^{2m}, \\omega)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.SymplecticBlockLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticBlockLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000217"
+   ]
+  }
+ ]
+}

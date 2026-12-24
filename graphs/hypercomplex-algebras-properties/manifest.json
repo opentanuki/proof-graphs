@@ -1,0 +1,552 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the pentarnions and the trionions",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Hypercomplex",
+   "Catalogue.Properties.Pentarnions",
+   "Catalogue.Properties.Trionions"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-struct-alg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T = (T_{ijk})$ with entries in $R$ and indices $i, j, k < d$, the algebra $\\mathrm{StructAlg}(T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$."
+  },
+  {
+   "id": "def-struct-alg-basis",
+   "title": "Standard basis",
+   "declaration": "Catalogue.StructAlg.basis",
+   "informal": "For a commutative ring $R$ and a tensor $T$ with indices below $d$, the standard basis $e_0, \\ldots, e_{d-1}$ of $\\mathrm{StructAlg}(T)$ consists of the elements $e_i$ with coordinate $1$ at $i$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-tensor-of-bilin",
+   "title": "Structure tensor of a bilinear product",
+   "declaration": "Catalogue.Hypercomplex.tensorOfBilin",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a bilinear map $B \\colon R^d \\times R^d \\to R^d$, the structure tensor of $B$ is $T_{ijk} \\coloneqq B(e_i, e_j)_k$, where $e_0, \\ldots, e_{d-1}$ are the unit vectors."
+  },
+  {
+   "id": "def-pentarnion-product",
+   "title": "Pentarnion product",
+   "declaration": "Catalogue.Pentarnions.product",
+   "informal": "For a commutative ring $R$, the pentarnion product on $R^5$, with coordinates $(a, u)$ for $a \\in R$ and $u \\in R^4$, is $(a, u)(b, v) \\coloneqq (ab - 2\\, u \\cdot v,\\ av + bu + u \\times v)$, where $u \\cdot v \\coloneqq \\sum_r u_r v_r$, and where, with $w_{rs} \\coloneqq u_r v_s - u_s v_r$, the vector $u \\times v$ has the coordinates $w_{23} - w_{24} - w_{34}$, $-w_{13} - w_{14} - w_{34}$, $w_{12} - w_{14} - w_{24}$, and $w_{12} - w_{13} + w_{23}$."
+  },
+  {
+   "id": "def-pentarnion-tensor",
+   "title": "Pentarnion structure constants",
+   "declaration": "Catalogue.Pentarnions.tensor",
+   "informal": "For a commutative ring $R$, the structure constants of the pentarnions are the structure tensor of the pentarnion product."
+  },
+  {
+   "id": "def-pentarnions",
+   "title": "Pentarnions",
+   "declaration": "Catalogue.Pentarnions",
+   "informal": "For a commutative ring $R$, the pentarnions over $R$ are the algebra $\\mathrm{StructAlg}(T)$ for the structure constants $T$ of the pentarnion product, with the basis $1, I, J, K, L$."
+  },
+  {
+   "id": "def-pentarnions-basis",
+   "title": "Basis of the pentarnions",
+   "declaration": "Catalogue.Pentarnions.basis",
+   "informal": "For a commutative ring $R$, the basis $1, I, J, K, L$ of the pentarnions over $R$ is the standard basis $e_0, \\ldots, e_4$."
+  },
+  {
+   "id": "def-trionion-product",
+   "title": "Trionion product",
+   "declaration": "Catalogue.Trionions.product",
+   "informal": "For a commutative ring $R$, the trionion product on $R^3$, with coordinates $(a, b, c)$ for $a + bU + cV$, is $(a + bU + cV)(d + eU + fV) \\coloneqq (ad - 6be - 2cf) + (ae + bd - 2bf + 2ce)U + (af + cd)V$."
+  },
+  {
+   "id": "def-trionion-tensor",
+   "title": "Trionion structure constants",
+   "declaration": "Catalogue.Trionions.tensor",
+   "informal": "For a commutative ring $R$, the structure constants of the trionions are the structure tensor of the trionion product."
+  },
+  {
+   "id": "def-trionions",
+   "title": "Trionions",
+   "declaration": "Catalogue.Trionions",
+   "informal": "For a commutative ring $R$, the trionions over $R$ are the algebra $\\mathrm{StructAlg}(T)$ for the structure constants $T$ of the trionion product, with the basis $1, U, V$."
+  },
+  {
+   "id": "def-trionions-basis",
+   "title": "Basis of the trionions",
+   "declaration": "Catalogue.Trionions.basis",
+   "informal": "For a commutative ring $R$, the basis $1, U, V$ of the trionions over $R$ is the standard basis $e_0, e_1, e_2$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-alternative",
+   "title": "Alternative",
+   "declaration": "Catalogue.Properties.IsAlternative",
+   "informal": "A set $A$ with a multiplication is alternative when $x(xy) = (xx)y$ and $(yx)x = y(xx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-flexible",
+   "title": "Flexible",
+   "declaration": "Catalogue.Properties.IsFlexible",
+   "informal": "A set $A$ with a multiplication is flexible when $(xy)x = x(yx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-product-of",
+   "title": "Products of n factors",
+   "declaration": "Catalogue.Properties.IsProductOf",
+   "informal": "For a set $A$ with a multiplication, a subset $S \\subseteq A$, and $n \\in \\mathbb{N}$, the products of $n$ elements of $S$ are defined inductively: each element of $S$ is a product of $1$ element of $S$, and if $y$ is a product of $i$ elements of $S$ and $z$ a product of $j$ elements of $S$, then $yz$ is a product of $i + j$ elements of $S$."
+  },
+  {
+   "id": "def-power-associative",
+   "title": "Power-associative",
+   "declaration": "Catalogue.Properties.IsPowerAssociative",
+   "informal": "A set $A$ with a multiplication is power-associative when, for every $x \\in A$ and $n \\in \\mathbb{N}$, any two products of $n$ elements of $\\{x\\}$ are equal, whatever their bracketing."
+  },
+  {
+   "id": "def-division-algebra",
+   "title": "Division algebra",
+   "declaration": "Catalogue.Properties.IsDivisionAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is a division algebra when $A$ has an element other than $0$ and, for every $a \\ne 0$ in $A$, the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijections of $A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hc-zero-divisors",
+   "title": "Zero divisors exclude division algebras",
+   "informal": "Let $A$ be a set with a multiplication and a zero element $0$ such that $x0 = 0x = 0$ for every $x \\in A$, and let $a, b \\in A$ with $a \\ne 0$, $b \\ne 0$, and $ab = 0$. Then $A$ is not a division algebra.",
+   "statement": "Catalogue.Properties.not_isDivisionAlgebra_of_mul_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-coordinates",
+   "title": "Pentarnions: products on coordinates",
+   "informal": "Let $R$ be a commutative ring and $x, y$ pentarnions over $R$. Then the coordinates of $xy$ are the record's product $(a, u)(b, v) = (ab - 2\\, u \\cdot v,\\ av + bu + u \\times v)$ of the coordinates of $x$ and $y$.",
+   "statement": "Catalogue.Pentarnions.equivFun_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-unital",
+   "title": "Pentarnions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the pentarnions over $R$ are unital.",
+   "statement": "Catalogue.Pentarnions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-square",
+   "title": "Pentarnions: squares",
+   "informal": "Let $R$ be a commutative ring, let $x = a + bI + cJ + dK + eL$ be a pentarnion over $R$, and let $N(x) \\coloneqq a^2 + 2(b^2 + c^2 + d^2 + e^2)$. Then $xx = 2a\\, x - N(x)\\, 1$.",
+   "statement": "Catalogue.Pentarnions.mul_self_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-power-associative",
+   "title": "Pentarnions: power-associative",
+   "informal": "Let $R$ be a commutative ring. Then the pentarnions over $R$ are power-associative.",
+   "statement": "Catalogue.Pentarnions.isPowerAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-commutative-char2",
+   "title": "Pentarnions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the pentarnions over $R$ are commutative.",
+   "statement": "Catalogue.Pentarnions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-flexible-char2",
+   "title": "Pentarnions: flexible when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the pentarnions over $R$ are flexible.",
+   "statement": "Catalogue.Pentarnions.isFlexible_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-commutator-witness",
+   "title": "Pentarnions: the commutator of I and J",
+   "informal": "Let $R$ be a commutative ring, and let $1, I, J, K, L$ be the basis of the pentarnions over $R$. Then $IJ - JI = 2K + 2L$.",
+   "statement": "Catalogue.Pentarnions.commutator_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-associator-witness",
+   "title": "Pentarnions: an associator",
+   "informal": "Let $R$ be a commutative ring, and let $1, I, J, K, L$ be the basis of the pentarnions over $R$. Then $(IJ)K - I(JK) = I + 2J + K$.",
+   "statement": "Catalogue.Pentarnions.associator_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-alternative-witness",
+   "title": "Pentarnions: a left associator",
+   "informal": "Let $R$ be a commutative ring, and let $1, I, J, K, L$ be the basis of the pentarnions over $R$. Then $(II)J - I(IJ) = K + L$.",
+   "statement": "Catalogue.Pentarnions.alternative_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-flexible-witness",
+   "title": "Pentarnions: a failure of the flexible law",
+   "informal": "Let $R$ be a commutative ring, and let $1, I, J, K, L$ be the basis of the pentarnions over $R$, and let $x \\coloneqq I + K$ and $y \\coloneqq L$. Then $(xy)x - x(yx) = 8 \\cdot 1$.",
+   "statement": "Catalogue.Pentarnions.flexible_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-zero-divisors",
+   "title": "Pentarnions: zero divisors",
+   "informal": "Let $R$ be a commutative ring, and let $1, I, J, K, L$ be the basis of the pentarnions over $R$. Then $(I - 1)(K - L) = 0$.",
+   "statement": "Catalogue.Pentarnions.zero_divisors",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ]
+  },
+  {
+   "id": "pent-not-commutative",
+   "title": "Pentarnions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the pentarnions over $R$ are not commutative.",
+   "statement": "Catalogue.Pentarnions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-not-associative",
+   "title": "Pentarnions: not associative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the pentarnions over $R$ are not associative.",
+   "statement": "Catalogue.Pentarnions.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-not-alternative",
+   "title": "Pentarnions: not alternative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the pentarnions over $R$ are not alternative.",
+   "statement": "Catalogue.Pentarnions.not_isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-not-flexible",
+   "title": "Pentarnions: not flexible when 8 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $8 \\ne 0$, such as any field whose characteristic is not $2$. Then the pentarnions over $R$ are not flexible.",
+   "statement": "Catalogue.Pentarnions.not_isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "pent-not-division",
+   "title": "Pentarnions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$. Then the pentarnions over $R$ are not a division algebra.",
+   "statement": "Catalogue.Pentarnions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Pentarnions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000013"
+   ]
+  },
+  {
+   "id": "trio-coordinates",
+   "title": "Trionions: products on coordinates",
+   "informal": "Let $R$ be a commutative ring and $x, y$ trionions over $R$. Then the coordinates of $xy$ are the record's product $(a + bU + cV)(d + eU + fV) = (ad - 6be - 2cf) + (ae + bd - 2bf + 2ce)U + (af + cd)V$ of the coordinates of $x$ and $y$.",
+   "statement": "Catalogue.Trionions.equivFun_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ]
+  },
+  {
+   "id": "trio-unital",
+   "title": "Trionions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the trionions over $R$ are unital.",
+   "statement": "Catalogue.Trionions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-square",
+   "title": "Trionions: squares",
+   "informal": "Let $R$ be a commutative ring, let $x = a + bU + cV$ be a trionion over $R$, and let $N(x) \\coloneqq a^2 + 6b^2 + 2c^2$. Then $xx = 2a\\, x - N(x)\\, 1$.",
+   "statement": "Catalogue.Trionions.mul_self_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ]
+  },
+  {
+   "id": "trio-power-associative",
+   "title": "Trionions: power-associative",
+   "informal": "Let $R$ be a commutative ring. Then the trionions over $R$ are power-associative.",
+   "statement": "Catalogue.Trionions.isPowerAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-commutative-char2",
+   "title": "Trionions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the trionions over $R$ are commutative.",
+   "statement": "Catalogue.Trionions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-associative-six",
+   "title": "Trionions: associative when 6 = 0",
+   "informal": "Let $R$ be a commutative ring in which $6 = 0$. Then the trionions over $R$ are associative.",
+   "statement": "Catalogue.Trionions.isAssociative_of_six_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ]
+  },
+  {
+   "id": "trio-associative-char2",
+   "title": "Trionions: associative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the trionions over $R$ are associative.",
+   "statement": "Catalogue.Trionions.isAssociative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-associative-char3",
+   "title": "Trionions: associative when 3 = 0",
+   "informal": "Let $R$ be a commutative ring in which $3 = 0$, such as a ring of characteristic $3$. Then the trionions over $R$ are associative.",
+   "statement": "Catalogue.Trionions.isAssociative_of_three_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-commutator-witness",
+   "title": "Trionions: the commutator of U and V",
+   "informal": "Let $R$ be a commutative ring, and let $1, U, V$ be the basis of the trionions over $R$. Then $UV - VU = -4U$.",
+   "statement": "Catalogue.Trionions.commutator_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ]
+  },
+  {
+   "id": "trio-alternative-witness",
+   "title": "Trionions: a left associator",
+   "informal": "Let $R$ be a commutative ring, and let $1, U, V$ be the basis of the trionions over $R$. Then $(UU)V - U(UV) = -12 \\cdot 1 - 6V$.",
+   "statement": "Catalogue.Trionions.alternative_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ]
+  },
+  {
+   "id": "trio-flexible-witness",
+   "title": "Trionions: a failure of the flexible law",
+   "informal": "Let $R$ be a commutative ring, and let $1, U, V$ be the basis of the trionions over $R$. Then $(UV)U - U(VU) = 24 \\cdot 1$.",
+   "statement": "Catalogue.Trionions.flexible_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ]
+  },
+  {
+   "id": "trio-zero-divisors",
+   "title": "Trionions: zero divisors",
+   "informal": "Let $R$ be a commutative ring, and let $1, U, V$ be the basis of the trionions over $R$. Then $(V - 2 \\cdot 1)U = 0$.",
+   "statement": "Catalogue.Trionions.zero_divisors",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ]
+  },
+  {
+   "id": "trio-not-commutative",
+   "title": "Trionions: not commutative when 4 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $4 \\ne 0$, such as any field whose characteristic is not $2$. Then the trionions over $R$ are not commutative.",
+   "statement": "Catalogue.Trionions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-not-alternative",
+   "title": "Trionions: not alternative when 6 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $6 \\ne 0$, such as any field whose characteristic is neither $2$ nor $3$. Then the trionions over $R$ are not alternative.",
+   "statement": "Catalogue.Trionions.not_isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-not-flexible",
+   "title": "Trionions: not flexible when 24 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $24 \\ne 0$, such as any field whose characteristic is neither $2$ nor $3$. Then the trionions over $R$ are not flexible.",
+   "statement": "Catalogue.Trionions.not_isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  },
+  {
+   "id": "trio-not-division",
+   "title": "Trionions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$. Then the trionions over $R$ are not a division algebra.",
+   "statement": "Catalogue.Trionions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trionions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000014"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the algebras of linearized polynomials",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.MatricesSemigroups",
+   "Catalogue.Properties.LinearizedPolynomialAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-struct-alg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T$ of size $d \\times d \\times d$ over $R$, the algebra with structure constants $T$ is $R^d$ with the product $(xy)_k \\coloneqq \\sum_{i,j} T_{ijk}\\,x_i y_j$."
+  },
+  {
+   "id": "def-linearized-tensor",
+   "title": "Structure constants of linearized polynomials",
+   "declaration": "Catalogue.LinearizedPolynomialAlgebras.tensor",
+   "informal": "For $m \\in \\mathbb{N}$, a finite field $K$ with $q$ elements, and $g \\in K[y]$, the structure constants in the basis $y^a z^{q^b}$, $a, b < m$, with index $mb + a$, are $(y^a z^{q^i})(y^c z^{q^j}) \\coloneqq y^{a + cq^i} z^{q^{(i+j) \\bmod m}}$, with $y^{a + cq^i}$ reduced modulo $g$."
+  },
+  {
+   "id": "def-linearized",
+   "title": "Algebra of linearized polynomials",
+   "declaration": "Catalogue.LinearizedPolynomialAlgebras",
+   "informal": "For $m \\in \\mathbb{N}$, a finite field $K$, and $g \\in K[y]$, the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L \\coloneqq K[y]/(g)$ is the algebra over $K$ with these structure constants."
+  },
+  {
+   "id": "def-linearized-coeff",
+   "title": "Coefficients of a linearized polynomial",
+   "declaration": "Catalogue.LinearizedPolynomialAlgebras.coeff",
+   "informal": "For $i < m$, the coefficient of $z^{q^i}$ in the element with coordinates $A$ is $a_i \\coloneqq \\sum_{a < m} A_{mi + a}\\,y^a \\in L$."
+  },
+  {
+   "id": "def-linearized-evaluation",
+   "title": "Evaluation of linearized polynomials",
+   "declaration": "Catalogue.linearizedPolynomialEvaluation",
+   "informal": "For $A$ with coefficients $a_0, \\ldots, a_{m-1}$ and $\\beta \\in L$, the evaluation is $A(\\beta) \\coloneqq \\sum_{i < m} a_i\\,\\beta^{q^i}$, a $K$-bilinear map."
+  },
+  {
+   "id": "def-linearized-ring",
+   "title": "Ring structure of linearized polynomials",
+   "declaration": "Catalogue.LinearizedPolynomialAlgebras.ring",
+   "informal": "For $m \\ge 1$ and $g$ monic and irreducible of degree $m$, the ring structure of $L[x; \\sigma]/(x^m - 1)$ has its product and the identity $z$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-simple",
+   "title": "Simple",
+   "declaration": "Catalogue.Properties.IsSimple",
+   "informal": "A ring $A$, not necessarily unital or associative, is simple when it has an element other than $0$ and its only two-sided ideals are $0$ and $A$, which is Mathlib's `IsSimpleRing`."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when, as a left module over itself, it is a direct sum of simple modules, which is Mathlib's `IsSemisimpleRing`."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lin-frobenius-moves-y",
+   "title": "The Frobenius map moves y",
+   "informal": "Let $K$ be a finite field with $q$ elements and $g \\in K[y]$ monic and irreducible of degree $m \\ge 2$. Then the remainder of $y^q$ modulo $g$ is not $y$.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.X_pow_card_modByMonic_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "lin-evaluation-multiplicative",
+   "title": "Evaluation is multiplicative",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic and irreducible of degree $m$, $L \\coloneqq K[y]/(g)$, and $\\sigma(a) \\coloneqq a^q$. Then the evaluation $A \\mapsto (\\beta \\mapsto A(\\beta))$ of the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$ at the elements of $L$ satisfies $(AB)(\\beta) = A(B(\\beta))$.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.evaluation_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "lin-evaluation-bijective",
+   "title": "Evaluation is bijective",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic and irreducible of degree $m$, $L \\coloneqq K[y]/(g)$, and $\\sigma(a) \\coloneqq a^q$. Then the evaluation of the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$ is a bijection onto the $K$-linear endomorphisms of $L$.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.evaluation_bijective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "lin-unital",
+   "title": "Unital",
+   "informal": "Let $K$ be a finite field, $m \\ge 1$, $g \\in K[y]$ monic of degree $m$, and $L \\coloneqq K[y]/(g)$. Then the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$ is unital.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000385"
+   ]
+  },
+  {
+   "id": "lin-associative",
+   "title": "Associative",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic and irreducible of degree $m$, $L \\coloneqq K[y]/(g)$, and $\\sigma(a) \\coloneqq a^q$. Then the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$ is associative.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000385"
+   ]
+  },
+  {
+   "id": "lin-commutative-small",
+   "title": "Commutative for m ≤ 1",
+   "informal": "Let $K$ be a finite field, $g \\in K[y]$, $L \\coloneqq K[y]/(g)$, and $m \\le 1$. Then the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$ is commutative.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000385"
+   ]
+  },
+  {
+   "id": "lin-not-commutative",
+   "title": "Not commutative for m ≥ 2",
+   "informal": "Let $K$ be a finite field with $q$ elements, $m \\ge 2$, $g \\in K[y]$ monic and irreducible of degree $m$, $L \\coloneqq K[y]/(g)$, and $\\sigma(a) \\coloneqq a^q$. Then the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$ is not commutative.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000385"
+   ]
+  },
+  {
+   "id": "lin-simple",
+   "title": "Simple",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic and irreducible of degree $m$, $L \\coloneqq K[y]/(g)$, and $\\sigma(a) \\coloneqq a^q$, with $m \\ge 1$. Then the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$ is simple.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000385"
+   ]
+  },
+  {
+   "id": "lin-semisimple",
+   "title": "Semisimple",
+   "informal": "Let $K$ be a finite field with $q$ elements, $g \\in K[y]$ monic and irreducible of degree $m$, $L \\coloneqq K[y]/(g)$, and $\\sigma(a) \\coloneqq a^q$, with $m \\ge 1$. Then the algebra $L[x; \\sigma]/(x^m - 1)$ of linearized polynomials over $L$, with its ring structure, is semisimple.",
+   "statement": "Catalogue.LinearizedPolynomialAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LinearizedPolynomialAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000385"
+   ]
+  }
+ ]
+}

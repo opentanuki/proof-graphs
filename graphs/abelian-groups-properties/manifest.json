@@ -1,0 +1,1094 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the abelian groups and their group algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Groups",
+   "Catalogue.CyclicGroups",
+   "Catalogue.Properties.Support.GroupFamilies",
+   "Catalogue.Properties.CyclicGroups",
+   "Catalogue.FinitelyGeneratedAbelianGroups",
+   "Catalogue.Properties.FinitelyGeneratedAbelianGroups",
+   "Catalogue.FiniteAbelianGroups",
+   "Catalogue.Properties.FiniteAbelianGroups",
+   "Catalogue.FreeAbelianGroups",
+   "Catalogue.Properties.FreeAbelianGroups",
+   "Catalogue.ElementaryAbelianGroups",
+   "Catalogue.Properties.ElementaryAbelianGroups",
+   "Catalogue.FinitelyGeneratedAbelianGroupAlgebras",
+   "Catalogue.Properties.FinitelyGeneratedAbelianGroupAlgebras",
+   "Catalogue.Properties.Families.AbelianGroups"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-commutative",
+   "title": "Abelian",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $G$ with a multiplication is abelian (commutative) when $xy = yx$ for all $x, y \\in G$."
+  },
+  {
+   "id": "def-cyclic",
+   "title": "Cyclic group",
+   "declaration": "Catalogue.Properties.IsCyclicGroup",
+   "informal": "A group $G$ is cyclic when some $g \\in G$ generates it, that is, every element of $G$ is a power $g^k$ with $k \\in \\mathbb{Z}$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent group",
+   "declaration": "Catalogue.Properties.IsNilpotentGroup",
+   "informal": "A group $G$ is nilpotent when its upper central series reaches $G$."
+  },
+  {
+   "id": "def-solvable",
+   "title": "Solvable group",
+   "declaration": "Catalogue.Properties.IsSolvableGroup",
+   "informal": "A group $G$ is solvable when its derived series $G \\supseteq [G, G] \\supseteq \\cdots$ reaches the trivial subgroup."
+  },
+  {
+   "id": "def-supersolvable",
+   "title": "Supersolvable group",
+   "declaration": "Catalogue.Properties.IsSupersolvableGroup",
+   "informal": "A group $G$ is supersolvable when it has a finite series $1 = H_0 \\leq H_1 \\leq \\cdots \\leq H_m = G$ of subgroups normal in $G$ with every quotient $H_{i+1}/H_i$ cyclic."
+  },
+  {
+   "id": "def-perfect",
+   "title": "Perfect group",
+   "declaration": "Catalogue.Properties.IsPerfectGroup",
+   "informal": "A group $G$ is perfect when its commutator subgroup $[G, G]$ is $G$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-cn",
+   "title": "Cyclic group C_n",
+   "declaration": "Catalogue.CyclicGroups",
+   "informal": "For $n \\geq 1$, the cyclic group $C_n$ is the group of the residues $0, \\ldots, n - 1$ modulo $n$ under addition, written multiplicatively."
+  },
+  {
+   "id": "def-fgab",
+   "title": "Finitely generated abelian group",
+   "declaration": "Catalogue.FinitelyGeneratedAbelianGroups",
+   "informal": "For $r, k \\in \\mathbb{N}$ and $d_1, \\ldots, d_k \\in \\mathbb{N}$, the group $A \\coloneqq \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ consists of the tuples $(a, b)$ with $a \\in \\mathbb{Z}^r$ and $b_i \\in \\mathbb{Z}/d_i$ under coordinatewise addition, written multiplicatively."
+  },
+  {
+   "id": "def-invariant-factors",
+   "title": "Invariant factors",
+   "declaration": "OpenTanuki.GroupTheory.IsInvariantFactors",
+   "informal": "Natural numbers $d_1, \\ldots, d_k$ are invariant factors when every $d_i \\geq 2$ and $d_i \\mid d_j$ for $i \\leq j$."
+  },
+  {
+   "id": "def-finab",
+   "title": "Finite abelian group",
+   "declaration": "Catalogue.FiniteAbelianGroups",
+   "informal": "For $d_1, \\ldots, d_k \\geq 1$, the group $C_{d_1} \\times \\cdots \\times C_{d_k}$ consists of the vectors $(a_1, \\ldots, a_k)$ with $0 \\leq a_i < d_i$ under coordinatewise addition modulo $d_i$, written multiplicatively."
+  },
+  {
+   "id": "def-zr",
+   "title": "Free abelian group Z^r",
+   "declaration": "Catalogue.FreeAbelianGroups",
+   "informal": "For $r \\in \\mathbb{N}$, the free abelian group $\\mathbb{Z}^r$ is the group of the integer vectors of length $r$ under addition, written multiplicatively."
+  },
+  {
+   "id": "def-cpn",
+   "title": "Elementary abelian group C_p^n",
+   "declaration": "Catalogue.ElementaryAbelianGroups",
+   "informal": "For $p, n \\in \\mathbb{N}$, the elementary abelian group $C_p^n$ is the group of the vectors in $(\\mathbb{Z}/p)^n$ under addition, written multiplicatively."
+  },
+  {
+   "id": "def-fgab-alg",
+   "title": "Group algebra of a finitely generated abelian group",
+   "declaration": "OpenTanuki.GroupTheory.FGAbAlgebra",
+   "informal": "For a commutative ring $R$, the group algebra $R[A]$ of $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is the free $R$-module with basis $e_a$ for $a \\in A$ and product $e_a e_b \\coloneqq e_{a+b}$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cn-order",
+   "title": "C_n has order n",
+   "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ has $n$ elements.",
+   "statement": "Catalogue.CyclicGroups.natCard",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-abelian",
+   "title": "C_n is abelian",
+   "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ is abelian.",
+   "statement": "Catalogue.CyclicGroups.isCommutative",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-cyclic",
+   "title": "C_n is cyclic",
+   "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ is cyclic, generated by the residue of $1$.",
+   "statement": "Catalogue.CyclicGroups.isCyclicGroup",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-nilpotent",
+   "title": "C_n is nilpotent",
+   "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ is nilpotent.",
+   "statement": "Catalogue.CyclicGroups.isNilpotentGroup",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-solvable",
+   "title": "C_n is solvable",
+   "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ is solvable.",
+   "statement": "Catalogue.CyclicGroups.isSolvableGroup",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-supersolvable",
+   "title": "C_n is supersolvable",
+   "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ is supersolvable.",
+   "statement": "Catalogue.CyclicGroups.isSupersolvableGroup",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-simple",
+   "title": "C_n is simple for prime n",
+   "informal": "Let $n$ be a prime. Then the cyclic group $C_n$ is simple.",
+   "statement": "Catalogue.CyclicGroups.isSimpleGroup",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-not-simple-one",
+   "title": "C_1 is not simple",
+   "informal": "Let $C_1$ be the trivial group, the cyclic group of order one. Then $C_1$ is not simple.",
+   "statement": "Catalogue.CyclicGroups.not_isSimpleGroup_one",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-p-group",
+   "title": "C_{p^k} is a p-group",
+   "informal": "Let $p$ be a prime and $k \\in \\mathbb{N}$. Then the cyclic group $C_{p^k}$ is a $p$-group.",
+   "statement": "Catalogue.CyclicGroups.isPGroup",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-perfect-one",
+   "title": "C_1 is perfect",
+   "informal": "Let $C_1$ be the trivial group, the cyclic group of order one. Then $C_1$ is perfect.",
+   "statement": "Catalogue.CyclicGroups.isPerfectGroup_one",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-not-perfect",
+   "title": "C_n is not perfect for n ≥ 2",
+   "informal": "Let $n \\geq 2$. Then the cyclic group $C_n$ is not perfect.",
+   "statement": "Catalogue.CyclicGroups.not_isPerfectGroup",
+   "catalogue": [
+    "O000700"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-abelian",
+   "title": "A is abelian",
+   "informal": "Let $r, k \\in \\mathbb{N}$ and let $d_1, \\ldots, d_k$ be invariant factors. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is abelian.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.isCommutative",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-finite",
+   "title": "A is finite for r = 0",
+   "informal": "Let $d_1, \\ldots, d_k$ be invariant factors. Then $\\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$, the group $A$ with $r = 0$, is finite.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.finite",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-infinite",
+   "title": "A is infinite for r ≥ 1",
+   "informal": "Let $r \\geq 1$. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is infinite.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.not_finite",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-cyclic-torsion",
+   "title": "A is cyclic for r = 0, k ≤ 1",
+   "informal": "Let $k \\leq 1$. Then the group $A$ with $r = 0$, which is trivial or $\\mathbb{Z}/d_1$, is cyclic.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.isCyclicGroup_of_rank_zero",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-cyclic-z",
+   "title": "A = Z is cyclic",
+   "informal": "The group $A$ with $r = 1$ and $k = 0$, which is $\\mathbb{Z}$, is cyclic.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.isCyclicGroup_of_rank_one",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-not-cyclic-rank",
+   "title": "A is not cyclic for r ≥ 2",
+   "informal": "Let $r \\geq 2$. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is not cyclic.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.not_isCyclicGroup_of_two_le_rank",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-not-cyclic-mixed",
+   "title": "A is not cyclic for r, k ≥ 1",
+   "informal": "Let $r \\geq 1$, $k \\geq 1$, and $d_1 \\geq 2$. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is not cyclic.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.not_isCyclicGroup_of_rank_of_torsion",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-not-cyclic-torsion",
+   "title": "A is not cyclic for k ≥ 2",
+   "informal": "Let $k \\geq 2$ and let $d_1, \\ldots, d_k$ be invariant factors. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is not cyclic.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.not_isCyclicGroup_of_two_le_torsion",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.GroupTheory.IsInvariantFactors"
+   ]
+  },
+  {
+   "id": "fgab-nilpotent",
+   "title": "A is nilpotent",
+   "informal": "Let $r, k \\in \\mathbb{N}$ and let $d_1, \\ldots, d_k$ be invariant factors. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is nilpotent.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.isNilpotentGroup",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-solvable",
+   "title": "A is solvable",
+   "informal": "Let $r, k \\in \\mathbb{N}$ and let $d_1, \\ldots, d_k$ be invariant factors. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is solvable.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.isSolvableGroup",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-supersolvable",
+   "title": "A is supersolvable",
+   "informal": "Let $r, k \\in \\mathbb{N}$ and let $d_1, \\ldots, d_k$ be invariant factors. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is supersolvable.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.isSupersolvableGroup",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-perfect-trivial",
+   "title": "A is perfect for r = k = 0",
+   "informal": "The group $A$ with $r = k = 0$, which is trivial, is perfect.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.isPerfectGroup_trivial",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-not-perfect-rank",
+   "title": "A is not perfect for r ≥ 1",
+   "informal": "Let $r \\geq 1$. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is not perfect.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.not_isPerfectGroup_of_rank",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-not-perfect-torsion",
+   "title": "A is not perfect for k ≥ 1",
+   "informal": "Let $k \\geq 1$ and $d_1 \\geq 2$. Then $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is not perfect.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroups.not_isPerfectGroup_of_torsion",
+   "catalogue": [
+    "O000701"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-order",
+   "title": "Order d_1 ⋯ d_k",
+   "informal": "Let $d_1, \\ldots, d_k \\geq 1$. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ has $d_1 \\cdots d_k$ elements.",
+   "statement": "Catalogue.FiniteAbelianGroups.natCard",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-abelian",
+   "title": "Abelian",
+   "informal": "Let $d_1, \\ldots, d_k$ be invariant factors. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is abelian.",
+   "statement": "Catalogue.FiniteAbelianGroups.isCommutative",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-cyclic",
+   "title": "Cyclic for k ≤ 1",
+   "informal": "Let $k \\leq 1$ and let $d_1, \\ldots, d_k$ be invariant factors. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is cyclic.",
+   "statement": "Catalogue.FiniteAbelianGroups.isCyclicGroup",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-not-cyclic",
+   "title": "Not cyclic for k ≥ 2",
+   "informal": "Let $k \\geq 2$ and let $d_1, \\ldots, d_k$ be invariant factors. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is not cyclic.",
+   "statement": "Catalogue.FiniteAbelianGroups.not_isCyclicGroup",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.GroupTheory.IsInvariantFactors"
+   ]
+  },
+  {
+   "id": "finab-nilpotent",
+   "title": "Nilpotent",
+   "informal": "Let $d_1, \\ldots, d_k$ be invariant factors. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is nilpotent.",
+   "statement": "Catalogue.FiniteAbelianGroups.isNilpotentGroup",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-solvable",
+   "title": "Solvable",
+   "informal": "Let $d_1, \\ldots, d_k$ be invariant factors. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is solvable.",
+   "statement": "Catalogue.FiniteAbelianGroups.isSolvableGroup",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-supersolvable",
+   "title": "Supersolvable",
+   "informal": "Let $d_1, \\ldots, d_k$ be invariant factors. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is supersolvable.",
+   "statement": "Catalogue.FiniteAbelianGroups.isSupersolvableGroup",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-p-group-general",
+   "title": "A p-group when each d_i divides p^m",
+   "informal": "Let $p, m \\in \\mathbb{N}$ and let $d_1, \\ldots, d_k \\geq 1$ all divide $p^m$. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is a $p$-group.",
+   "statement": "Catalogue.FiniteAbelianGroups.isPGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-p-group",
+   "title": "A p-group when d_k is a power of p",
+   "informal": "Let $k \\geq 1$, let $d_1, \\ldots, d_k$ be invariant factors, and let $d_k = p^m$. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is a $p$-group.",
+   "statement": "Catalogue.FiniteAbelianGroups.isPGroup_of_isInvariantFactors",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.GroupTheory.IsInvariantFactors"
+   ]
+  },
+  {
+   "id": "finab-simple",
+   "title": "Simple for k = 1 and d_1 prime",
+   "informal": "Let $d_1$ be a prime. Then the group $C_{d_1}$ with one factor is simple.",
+   "statement": "Catalogue.FiniteAbelianGroups.isSimpleGroup",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-perfect-zero",
+   "title": "Perfect for k = 0",
+   "informal": "The group with no factors, $k = 0$, is trivial, hence perfect.",
+   "statement": "Catalogue.FiniteAbelianGroups.isPerfectGroup_zero",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-not-perfect",
+   "title": "Not perfect for k ≥ 1",
+   "informal": "Let $k \\geq 1$ and $d_1, \\ldots, d_k \\geq 2$. Then $C_{d_1} \\times \\cdots \\times C_{d_k}$ is not perfect.",
+   "statement": "Catalogue.FiniteAbelianGroups.not_isPerfectGroup",
+   "catalogue": [
+    "O000702"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-abelian",
+   "title": "Z^r is abelian",
+   "informal": "Let $r \\in \\mathbb{N}$. Then $\\mathbb{Z}^r$ is abelian.",
+   "statement": "Catalogue.FreeAbelianGroups.isCommutative",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-finite-zero",
+   "title": "Z^0 is finite",
+   "informal": "The group $\\mathbb{Z}^0$ is finite.",
+   "statement": "Catalogue.FreeAbelianGroups.finite_zero",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-infinite",
+   "title": "Z^r is infinite for r ≥ 1",
+   "informal": "Let $r \\geq 1$. Then $\\mathbb{Z}^r$ is infinite.",
+   "statement": "Catalogue.FreeAbelianGroups.not_finite",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-cyclic",
+   "title": "Z^r is cyclic for r ≤ 1",
+   "informal": "Let $r \\leq 1$. Then $\\mathbb{Z}^r$ is cyclic.",
+   "statement": "Catalogue.FreeAbelianGroups.isCyclicGroup",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-not-cyclic",
+   "title": "Z^r is not cyclic for r ≥ 2",
+   "informal": "Let $r \\geq 2$. Then $\\mathbb{Z}^r$ is not cyclic.",
+   "statement": "Catalogue.FreeAbelianGroups.not_isCyclicGroup",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-nilpotent",
+   "title": "Z^r is nilpotent",
+   "informal": "Let $r \\in \\mathbb{N}$. Then $\\mathbb{Z}^r$ is nilpotent.",
+   "statement": "Catalogue.FreeAbelianGroups.isNilpotentGroup",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-solvable",
+   "title": "Z^r is solvable",
+   "informal": "Let $r \\in \\mathbb{N}$. Then $\\mathbb{Z}^r$ is solvable.",
+   "statement": "Catalogue.FreeAbelianGroups.isSolvableGroup",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-supersolvable",
+   "title": "Z^r is supersolvable",
+   "informal": "Let $r \\in \\mathbb{N}$. Then $\\mathbb{Z}^r$ is supersolvable.",
+   "statement": "Catalogue.FreeAbelianGroups.isSupersolvableGroup",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-perfect-zero",
+   "title": "Z^0 is perfect",
+   "informal": "The trivial group $\\mathbb{Z}^0$ is perfect.",
+   "statement": "Catalogue.FreeAbelianGroups.isPerfectGroup_zero",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "zr-not-perfect",
+   "title": "Z^r is not perfect for r ≥ 1",
+   "informal": "Let $r \\geq 1$. Then $\\mathbb{Z}^r$ is not perfect.",
+   "statement": "Catalogue.FreeAbelianGroups.not_isPerfectGroup",
+   "catalogue": [
+    "O000703"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-order",
+   "title": "C_p^n has order p^n",
+   "informal": "Let $p$ be a prime and $n \\in \\mathbb{N}$. Then $C_p^n$ has $p^n$ elements.",
+   "statement": "Catalogue.ElementaryAbelianGroups.natCard",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-abelian",
+   "title": "Abelian",
+   "informal": "Let $p$ be a prime and $n \\in \\mathbb{N}$. Then $C_p^n$ is abelian.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isCommutative",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-cyclic",
+   "title": "Cyclic for n ≤ 1",
+   "informal": "Let $p$ be a prime and $n \\leq 1$. Then $C_p^n$ is cyclic.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isCyclicGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-not-cyclic",
+   "title": "Not cyclic for n ≥ 2",
+   "informal": "Let $p$ be a prime and $n \\geq 2$. Then $C_p^n$ is not cyclic.",
+   "statement": "Catalogue.ElementaryAbelianGroups.not_isCyclicGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-p-group",
+   "title": "A p-group",
+   "informal": "Let $p$ be a prime and $n \\in \\mathbb{N}$. Then $C_p^n$ is a $p$-group.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isPGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-nilpotent",
+   "title": "Nilpotent",
+   "informal": "Let $p$ be a prime and $n \\in \\mathbb{N}$. Then $C_p^n$ is nilpotent.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isNilpotentGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-solvable",
+   "title": "Solvable",
+   "informal": "Let $p$ be a prime and $n \\in \\mathbb{N}$. Then $C_p^n$ is solvable.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isSolvableGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-supersolvable",
+   "title": "Supersolvable",
+   "informal": "Let $p$ be a prime and $n \\in \\mathbb{N}$. Then $C_p^n$ is supersolvable.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isSupersolvableGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-simple",
+   "title": "Simple for n = 1",
+   "informal": "Let $p$ be a prime. Then $C_p^1$ is simple.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isSimpleGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-not-simple",
+   "title": "Not simple for n ≠ 1",
+   "informal": "Let $p$ be a prime and $n \\neq 1$. Then $C_p^n$ is not simple.",
+   "statement": "Catalogue.ElementaryAbelianGroups.not_isSimpleGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-perfect-zero",
+   "title": "Perfect for n = 0",
+   "informal": "Let $p$ be a prime. Then the trivial group $C_p^0$ is perfect.",
+   "statement": "Catalogue.ElementaryAbelianGroups.isPerfectGroup_zero",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-not-perfect",
+   "title": "Not perfect for n ≥ 1",
+   "informal": "Let $p$ be a prime and $n \\geq 1$. Then $C_p^n$ is not perfect.",
+   "statement": "Catalogue.ElementaryAbelianGroups.not_isPerfectGroup",
+   "catalogue": [
+    "O000704"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-alg-of",
+   "title": "R[A] is the group algebra of A",
+   "informal": "Let $R$ be a commutative ring. Then the algebra $R[A]$ is isomorphic, as an $R$-algebra, to the group algebra of the finitely generated abelian group $A$.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf",
+   "catalogue": [
+    "O000760"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-alg-of-free",
+   "title": "R[A] is the group algebra of Z^r for k = 0",
+   "informal": "Let $R$ be a commutative ring and $k = 0$. Then the algebra $R[A]$ is isomorphic, as an $R$-algebra, to the group algebra of $\\mathbb{Z}^r$.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf_free",
+   "catalogue": [
+    "O000760"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring. Then the group algebra $R[A]$ is unital, with identity $e_0$.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000760"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring. Then the group algebra $R[A]$ is associative.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000760"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "fgab-alg-commutative",
+   "title": "Commutative",
+   "informal": "Let $R$ be a commutative ring. Then the group algebra $R[A]$ is commutative.",
+   "statement": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isCommutative",
+   "catalogue": [
+    "O000760"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cn-alg-of",
+   "title": "R[C_n] is the group algebra of C_n",
+   "informal": "Let $n \\geq 1$ and let $R$ be a commutative ring. Then the cyclic group algebra $R[C_n]$ is isomorphic, as an $R$-algebra, to the group algebra of the cyclic group $C_n$.",
+   "statement": "Catalogue.Properties.AbelianGroups.cyclicGroupAlgebras_algebraOf",
+   "catalogue": [
+    "O000355"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/AbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "finab-alg-of",
+   "title": "The finite abelian group algebra is the group algebra of C_{d_1} × ⋯ × C_{d_k}",
+   "informal": "Let $n_1, \\ldots, n_d \\geq 1$ and let $R$ be a commutative ring. Then the finite abelian group algebra $R[\\mathbb{Z}_{n_1} \\times \\cdots \\times \\mathbb{Z}_{n_d}]$ is isomorphic, as an $R$-algebra, to the group algebra of $C_{n_1} \\times \\cdots \\times C_{n_d}$.",
+   "statement": "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf",
+   "catalogue": [
+    "O000356"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/AbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cpn-alg-of",
+   "title": "The finite abelian group algebra with sizes p is the group algebra of C_p^d",
+   "informal": "Let $p$ be a prime, $d \\in \\mathbb{N}$, and $R$ a commutative ring. Then the finite abelian group algebra with $d$ sizes all equal to $p$ is isomorphic, as an $R$-algebra, to the group algebra of $C_p^d$.",
+   "statement": "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf_elementary",
+   "catalogue": [
+    "O000356"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/AbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "c2n-alg-of",
+   "title": "R[F_2^n] is the group algebra of C_2^n",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $R$ be a commutative ring. Then the group algebra $R[\\mathbb{F}_2^n]$ is isomorphic, as an $R$-algebra, to the group algebra of $C_2^n$.",
+   "statement": "Catalogue.Properties.AbelianGroups.elementaryAbelian2GroupAlgebras_algebraOf",
+   "catalogue": [
+    "O000009"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/AbelianGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "lem-supersolvable-closure",
+   "title": "A commutative group generated by a list is supersolvable",
+   "informal": "Let $G$ be a commutative group generated by finitely many elements $g_1, \\ldots, g_m$. Then $G$ is supersolvable.",
+   "statement": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/GroupFamilies.lean"
+    }
+   ]
+  },
+  {
+   "id": "lem-not-cyclic-exponent",
+   "title": "A group of small exponent is not cyclic",
+   "informal": "Let $G$ be a group and $e \\geq 1$ with $x^e = 1$ for every $x \\in G$ and $e$ smaller than the order of $G$. Then $G$ is not cyclic.",
+   "statement": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_pow_eq_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/GroupFamilies.lean"
+    }
+   ]
+  }
+ ]
+}

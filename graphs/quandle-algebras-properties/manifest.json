@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the quandle algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Families.QuandleAlgebras",
+   "Catalogue.Properties.AlexanderQuandleAlgebras",
+   "Catalogue.Properties.ConjugationQuandleAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-alexander-quandle",
+   "title": "Alexander quandle",
+   "declaration": "Catalogue.AlexanderQuandle",
+   "informal": "For an abelian group $A$ and an automorphism $\\varphi$ of $A$, $\\mathrm{Alex}(A, \\varphi)$ is $A$ with the operation $x * y \\coloneqq \\varphi(x) + y - \\varphi(y)$."
+  },
+  {
+   "id": "def-alexander-algebra",
+   "title": "Alexander quandle algebra",
+   "declaration": "Catalogue.AlexanderQuandleAlgebras",
+   "informal": "For a finite abelian group $A$, an automorphism $\\varphi$, and a field $F$, $F[\\mathrm{Alex}(A, \\varphi)]$ is the vector space with basis $e_x$, $x \\in A$, and $e_x e_y \\coloneqq e_{x * y}$."
+  },
+  {
+   "id": "def-conjugation-quandle",
+   "title": "Conjugation quandle",
+   "declaration": "Catalogue.ConjugationQuandle",
+   "informal": "For a group $G$, $\\mathrm{Conj}(G)$ is $G$ with the operation $a \\triangleleft b \\coloneqq b^{-1} a b$."
+  },
+  {
+   "id": "def-conjugation-algebra",
+   "title": "Conjugation quandle algebra",
+   "declaration": "Catalogue.ConjugationQuandleAlgebras",
+   "informal": "For a finite group $G$ and a field $F$, $F[\\mathrm{Conj}(G)]$ is the vector space with basis $e_a$, $a \\in G$, and $e_a e_b \\coloneqq e_{b^{-1} a b}$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "alex-not-unital",
+   "title": "F[Alex(A, φ)] is not unital",
+   "informal": "Let $F$ be a field, $A$ a finite abelian group with at least two elements, and $\\varphi$ an automorphism of $A$. Then the Alexander quandle algebra $F[\\mathrm{Alex}(A, \\varphi)]$, with $e_x e_y \\coloneqq e_{x * y}$ for $x * y \\coloneqq \\varphi(x) + y - \\varphi(y)$, is not unital.",
+   "statement": "Catalogue.AlexanderQuandleAlgebras.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlexanderQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000281"
+   ]
+  },
+  {
+   "id": "alex-commutative",
+   "title": "F[Alex(A, φ)] is commutative when 2φ = 1",
+   "informal": "Let $F$ be a field, $A$ a finite abelian group, and $\\varphi$ an automorphism of $A$ with $2\\varphi(a) = a$ for every $a \\in A$. Then the Alexander quandle algebra $F[\\mathrm{Alex}(A, \\varphi)]$, with $e_x e_y \\coloneqq e_{x * y}$ for $x * y \\coloneqq \\varphi(x) + y - \\varphi(y)$, is commutative.",
+   "statement": "Catalogue.AlexanderQuandleAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlexanderQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000281"
+   ]
+  },
+  {
+   "id": "alex-not-commutative",
+   "title": "F[Alex(A, φ)] is not commutative when 2φ ≠ 1",
+   "informal": "Let $F$ be a field, $A$ a finite abelian group, and $\\varphi$ an automorphism of $A$ with $2\\varphi(a) \\ne a$ for some $a \\in A$. Then the Alexander quandle algebra $F[\\mathrm{Alex}(A, \\varphi)]$, with $e_x e_y \\coloneqq e_{x * y}$ for $x * y \\coloneqq \\varphi(x) + y - \\varphi(y)$, is not commutative.",
+   "statement": "Catalogue.AlexanderQuandleAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlexanderQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000281"
+   ]
+  },
+  {
+   "id": "alex-associative",
+   "title": "F[Alex(A, φ)] is associative when φ = 1",
+   "informal": "Let $F$ be a field, $A$ a finite abelian group, and $\\varphi$ the identity of $A$. Then the Alexander quandle algebra $F[\\mathrm{Alex}(A, \\varphi)]$, with $e_x e_y \\coloneqq e_{x * y}$ for $x * y \\coloneqq \\varphi(x) + y - \\varphi(y)$, is associative.",
+   "statement": "Catalogue.AlexanderQuandleAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlexanderQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000281"
+   ]
+  },
+  {
+   "id": "alex-not-associative",
+   "title": "F[Alex(A, φ)] is not associative when φ ≠ 1",
+   "informal": "Let $F$ be a field, $A$ a finite abelian group, and $\\varphi$ an automorphism of $A$ other than the identity. Then the Alexander quandle algebra $F[\\mathrm{Alex}(A, \\varphi)]$, with $e_x e_y \\coloneqq e_{x * y}$ for $x * y \\coloneqq \\varphi(x) + y - \\varphi(y)$, is not associative.",
+   "statement": "Catalogue.AlexanderQuandleAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlexanderQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000281"
+   ]
+  },
+  {
+   "id": "conj-not-unital",
+   "title": "F[Conj(G)] is not unital",
+   "informal": "Let $F$ be a field and $G$ a finite group with at least two elements. Then the conjugation quandle algebra $F[\\mathrm{Conj}(G)]$, with $e_a e_b \\coloneqq e_{b^{-1} a b}$, is not unital.",
+   "statement": "Catalogue.ConjugationQuandleAlgebras.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConjugationQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000282"
+   ]
+  },
+  {
+   "id": "conj-not-commutative",
+   "title": "F[Conj(G)] is not commutative",
+   "informal": "Let $F$ be a field and $G$ a finite group with at least two elements. Then the conjugation quandle algebra $F[\\mathrm{Conj}(G)]$, with $e_a e_b \\coloneqq e_{b^{-1} a b}$, is not commutative.",
+   "statement": "Catalogue.ConjugationQuandleAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConjugationQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000282"
+   ]
+  },
+  {
+   "id": "conj-associative",
+   "title": "F[Conj(G)] is associative for abelian G",
+   "informal": "Let $F$ be a field and $G$ a finite abelian group. Then the conjugation quandle algebra $F[\\mathrm{Conj}(G)]$, with $e_a e_b \\coloneqq e_{b^{-1} a b}$, is associative.",
+   "statement": "Catalogue.ConjugationQuandleAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConjugationQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000282"
+   ]
+  },
+  {
+   "id": "conj-not-associative",
+   "title": "F[Conj(G)] is not associative for nonabelian G",
+   "informal": "Let $F$ be a field and $G$ a finite group that is not abelian. Then the conjugation quandle algebra $F[\\mathrm{Conj}(G)]$, with $e_a e_b \\coloneqq e_{b^{-1} a b}$, is not associative.",
+   "statement": "Catalogue.ConjugationQuandleAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConjugationQuandleAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000282"
+   ]
+  },
+  {
+   "id": "quandle-magma-not-unital",
+   "title": "Quandle-like magma algebras are not unital",
+   "informal": "Let $F$ be a field and $Q$ a set with a multiplication, with two distinct elements, in which $yy = y$ and every right multiplication $x \\mapsto xy$ is injective. Then the algebra $F[Q]$, with $e_x e_y \\coloneqq e_{xy}$, is not unital.",
+   "statement": "Catalogue.Properties.QuandleAlgebras.monoidAlgebra_not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/QuandleAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "quandle-magma-commutative",
+   "title": "Commutative magmas give commutative algebras",
+   "informal": "Let $F$ be a field and $Q$ a set with a commutative multiplication. Then $F[Q]$ is commutative.",
+   "statement": "Catalogue.Properties.QuandleAlgebras.monoidAlgebra_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/QuandleAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "quandle-magma-not-commutative",
+   "title": "Noncommuting elements give a noncommutative algebra",
+   "informal": "Let $F$ be a field and $Q$ a set with a multiplication with $xy \\ne yx$ for some $x, y \\in Q$. Then $F[Q]$ is not commutative.",
+   "statement": "Catalogue.Properties.QuandleAlgebras.monoidAlgebra_not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/QuandleAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "quandle-magma-associative",
+   "title": "Associative magmas give associative algebras",
+   "informal": "Let $F$ be a field and $Q$ a set with an associative multiplication. Then $F[Q]$ is associative.",
+   "statement": "Catalogue.Properties.QuandleAlgebras.monoidAlgebra_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/QuandleAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "quandle-magma-not-associative",
+   "title": "Nonassociating elements give a nonassociative algebra",
+   "informal": "Let $F$ be a field and $Q$ a set with a multiplication with $(xy)z \\ne x(yz)$ for some $x, y, z \\in Q$. Then $F[Q]$ is not associative.",
+   "statement": "Catalogue.Properties.QuandleAlgebras.monoidAlgebra_not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/QuandleAlgebras.lean"
+    }
+   ]
+  }
+ ]
+}

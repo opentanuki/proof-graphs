@@ -26,11 +26,12 @@
    "proofs.«2609.11588».SharpFields",
    "proofs.«2609.11588».SharpRank",
    "proofs.«2609.11588».StandardBenchmark",
-   "proofs.«2609.11588».StandardMultiplication"
+   "proofs.«2609.11588».StandardMultiplication",
+   "proofs.«2609.11588».TensorRank"
   ],
   "repository": {
    "url": "https://github.com/TANUKI-CD/cd-complexity",
-   "rev": "9f3f5b3043137ac0cf2415dd38a636de93f6640f"
+   "rev": "8cc46bae2849a8578b942cf06967b361c9522824"
   }
  },
  "nodes": [
@@ -41,12 +42,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Main.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Main.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Main.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ and $\\mu_1, \\mu_2, \\dots$ are units, let $S$ be a commutative $R$-algebra that is finitely generated as an $R$-module and contains elements $\\rho_k$ with $\\rho_k^2 = \\mu_k$ for all $k \\ge 3$, and let $\\pi\\colon S \\to R$ be $R$-linear with $\\pi(1) = 1$. Then there are constants $C$ and $C'$ such that for every $n \\ge 1$ some straight-line program over $R$ with separated products computes the product of the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ with cost at most $Cn2^n$ and auxiliary storage at most $C'2^n$."
   },
   {
    "id": "conjugate-multiply",
@@ -55,12 +57,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Basic.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Basic.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Basic.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring, let $\\mu_1, \\mu_2, \\dots \\in R$, and let $n \\ge 0$. Then $\\overline{xy} = \\bar y\\,\\bar x$ for all $x, y$ in the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$."
   },
   {
    "id": "imaginary-product",
@@ -69,7 +72,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Imaginary.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Imaginary.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Imaginary.lean"
     }
    ],
    "catalogue": [
@@ -77,7 +80,8 @@
    ],
    "hypotheses": [
     "MachineProofs.CayleyDickson.IsImaginary"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $\\mu_1, \\mu_2, \\dots \\in R$, let $n \\ge 0$, and let $x, y$ in the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ satisfy $\\bar x = -x$ and $\\bar y = -y$. Then $xy = -\\langle x, y \\rangle + x \\times y$ for the weighted pairing and the alternating product."
   },
   {
    "id": "scalar-imaginary-product",
@@ -86,7 +90,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Imaginary.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Imaginary.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Imaginary.lean"
     }
    ],
    "catalogue": [
@@ -94,7 +98,8 @@
    ],
    "hypotheses": [
     "MachineProofs.CayleyDickson.IsImaginary"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $\\mu_1, \\mu_2, \\dots \\in R$ and $\\alpha, \\beta \\in R$, let $n \\ge 0$, and let $x, y$ in the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ satisfy $\\bar x = -x$ and $\\bar y = -y$. Then $(\\alpha + x)(\\beta + y) = (\\alpha\\beta - \\langle x, y \\rangle) + \\alpha y + \\beta x + x \\times y$ for the weighted pairing and the alternating product."
   },
   {
    "id": "doubled-alternating",
@@ -103,7 +108,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Recursion.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Recursion.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Recursion.lean"
     }
    ],
    "catalogue": [
@@ -111,7 +116,8 @@
    ],
    "hypotheses": [
     "MachineProofs.CayleyDickson.IsImaginary"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $\\mu_1, \\mu_2, \\dots \\in R$ and $\\gamma, \\delta \\in R$, let $n \\ge 0$, and let $u, v, s, t$ in the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ each satisfy $\\bar w = -w$. Then, writing $\\times$ for the alternating product and $\\langle \\cdot, \\cdot \\rangle$ for the weighted pairing, $D \\coloneqq u \\times v + \\mu_{n+1}\\, s \\times t$, and $H \\coloneqq u \\times t + s \\times v$, in $A_{n+1}$ we have $(u, \\gamma + s) \\times (v, \\delta + t) = (D + \\mu_{n+1}(\\delta s - \\gamma t),\\ \\langle s, v \\rangle - \\langle t, u \\rangle + \\delta u - \\gamma v - H)$."
   },
   {
    "id": "two-call-formula",
@@ -120,7 +126,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Recursion.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Recursion.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Recursion.lean"
     }
    ],
    "catalogue": [
@@ -128,7 +134,8 @@
    ],
    "hypotheses": [
     "MachineProofs.CayleyDickson.IsImaginary"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $\\mu_1, \\mu_2, \\dots \\in R$ and $\\gamma, \\delta \\in R$, let $n \\ge 0$, let $\\rho \\in R$ be a unit with $\\rho^2 = \\mu_{n+1}$, and let $u, v, s, t$ in the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ each satisfy $\\bar w = -w$. Then, writing $\\times$ for the alternating product and $\\langle \\cdot, \\cdot \\rangle$ for the weighted pairing and $Z_\\pm \\coloneqq (u \\pm \\rho s) \\times (v \\pm \\rho t)$, in $A_{n+1}$ we have $(u, \\gamma + s) \\times (v, \\delta + t) = (\\tfrac12(Z_+ + Z_-) + \\mu_{n+1}(\\delta s - \\gamma t),\\ \\langle s, v \\rangle - \\langle t, u \\rangle + \\delta u - \\gamma v - (2\\rho)^{-1}(Z_+ - Z_-))$."
   },
   {
    "id": "one-call-root",
@@ -137,7 +144,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Coefficients.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Coefficients.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Coefficients.lean"
     }
    ],
    "catalogue": [
@@ -145,7 +152,8 @@
    ],
    "hypotheses": [
     "MachineProofs.CayleyDickson.IsImaginary"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $S$ be a commutative $R$-algebra, let $\\mu_1, \\mu_2, \\dots \\in R$ and $n \\ge 0$, let $\\rho \\in S$ satisfy $\\rho^2 = \\mu_{n+1}$, and let $R$-linear $\\pi_0, \\pi_1\\colon S \\to R$ satisfy $\\pi_0(r + \\rho r') = r$ and $\\pi_1(r + \\rho r') = r'$ for all $r, r' \\in R$. Then for $\\gamma, \\delta \\in R$ and $u, v, s, t$ in the Cayley-Dickson algebra $A_n(R)$ with parameters $\\mu_1, \\dots, \\mu_n$ that each satisfy $\\bar w = -w$, writing $\\times$ for the alternating product and $\\langle \\cdot, \\cdot \\rangle$ for the weighted pairing, and $Z \\coloneqq (u + \\rho s) \\times (v + \\rho t) \\in A_n(S)$, we have $(u, \\gamma + s) \\times (v, \\delta + t) = (\\pi_0(Z) + \\mu_{n+1}(\\delta s - \\gamma t),\\ \\langle s, v \\rangle - \\langle t, u \\rangle + \\delta u - \\gamma v - \\pi_1(Z))$ in $A_{n+1}(R)$, with $\\pi_0$ and $\\pi_1$ applied coordinatewise."
   },
   {
    "id": "recursive-alternating-correct",
@@ -154,7 +162,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Algorithm.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Algorithm.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Algorithm.lean"
     }
    ],
    "catalogue": [
@@ -163,7 +171,8 @@
    "hypotheses": [
     "MachineProofs.CayleyDickson.IsImaginary",
     "MachineProofs.CayleyDickson.KernelParameters"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $\\mu_1, \\mu_2, \\dots \\in R$, and let $\\rho_k \\in R$ be units with $\\rho_k^2 = \\mu_k$ for $k \\ge 3$. Then for every $n \\ge 0$ and all $x, y$ in the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ with $\\bar x = -x$ and $\\bar y = -y$, the recursive two-call algorithm with $h = \\tfrac12$ and $\\rho'_k = \\rho_k^{-1}$ for $k \\ge 3$ returns the alternating product $x \\times y$."
   },
   {
    "id": "sharp-arithmetic-source-evaluation",
@@ -172,12 +181,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/SharpArithmetic.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/SharpArithmetic.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/SharpArithmetic.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ and $\\mu_1, \\mu_2, \\dots$ are units, let $S$ be a commutative $R$-algebra spanned over $R$ by $\\zeta_1, \\dots, \\zeta_d$, one of which is $1$, with a product formula with $\\beta \\ge 1$ terms, let $\\rho_k \\in S$ satisfy $\\rho_k^2 = \\mu_k$ for $k \\ge 3$, and let $\\pi\\colon S \\to R$ be $R$-linear with $\\pi(1) = 1$. Then for some data $D$ with these $\\zeta_i$, product formula, $\\mu_k$, $\\rho_k$, and $\\pi$, the prepared two-call programs compute the product of the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ with separated products for every $n \\ge 0$, the prepared storage of the two-call multiplication program $P_n$ is at most $C'2^n$ for some constant $C'$ and all $n$, and for $n \\ge 1$ the preparation, installation, and prepared programs of $P_n$ together perform exactly $(3\\beta(n-3)+6)2^n + 12\\beta - 8$ products of two registers, at most $(\\kappa_A(n-1)+8)2^{n-1} - 4$ additions and subtractions, and at most $(\\kappa_E(n-1)+4)2^{n-1} - 2$ multiplications by stored constants, where $\\kappa_A \\coloneqq 3d^3 + 6d\\beta + 3d$ and $\\kappa_E \\coloneqq 3d^3 + 3d^2 + d + (6d+3)\\beta$."
   },
   {
    "id": "sharp-bilinear-source-bound",
@@ -186,12 +196,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/SharpRank.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/SharpRank.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/SharpRank.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ and $\\mu_1, \\mu_2, \\dots$ are units, let $S$ be a commutative $R$-algebra spanned over $R$ by $\\zeta_1, \\dots, \\zeta_d$, one of which is $1$, with a product formula with $\\beta \\ge 1$ terms, let $\\rho_k \\in S$ satisfy $\\rho_k^2 = \\mu_k$ for $k \\ge 3$, and let $\\pi\\colon S \\to R$ be $R$-linear with $\\pi(1) = 1$. Then for every $n \\ge 1$ the product of the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ has bilinear complexity at most $(3\\beta(n-3)+6)2^n + 12\\beta - 8$ over $R$."
   },
   {
    "id": "field-extension-resources",
@@ -200,12 +211,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/Fields.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/Fields.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/Fields.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $F \\subseteq K$ be fields with $[K:F]$ finite and the characteristic of $F$ other than $2$, let $\\mu_1, \\mu_2, \\dots \\in F$ be nonzero, and suppose that $K$ contains elements $\\rho_k$ with $\\rho_k^2 = \\mu_k$ for all $k \\ge 3$. Then there are constants $C$ and $C'$ such that for every $n \\ge 1$ some straight-line program over $F$ with separated products computes the product of the Cayley-Dickson algebra $A_n$ over $F$ with parameters $\\mu_1, \\dots, \\mu_n$ with cost at most $Cn2^n$ and auxiliary storage at most $C'2^n$."
   },
   {
    "id": "square-parameter-ranks",
@@ -214,7 +226,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/QuadraticRanks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/QuadraticRanks.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/QuadraticRanks.lean"
     }
    ],
    "catalogue": [
@@ -223,7 +235,8 @@
     "R000093",
     "R000096",
     "R000099"
-   ]
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$, let $\\mu_1, \\mu_2, \\dots \\in F$ be nonzero with $\\mu_k$ a square in $F$ for every $k \\ge 3$, and let $n \\ge 2$. Then the product of the Cayley-Dickson algebra $A_n$ over $F$ with parameters $\\mu_1, \\dots, \\mu_n$ has bilinear complexity at most $(3n-3)2^n + 4$ over $F$."
   },
   {
    "id": "standard-real-sharp-rank",
@@ -232,14 +245,15 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/SharpFields.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/SharpFields.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/SharpFields.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000069",
     "R000091"
-   ]
+   ],
+   "informal": "Let $n \\ge 1$. Then the product of the standard Cayley-Dickson algebra $A_n$ over $\\mathbb{R}$ has bilinear complexity at most $(9n-15)2^{n-1} + 10$ over $\\mathbb{R}$."
   },
   {
    "id": "standard-finite-field-sharp-rank",
@@ -248,14 +262,15 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/SharpFields.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/SharpFields.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/SharpFields.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000070",
     "R000092"
-   ]
+   ],
+   "informal": "Let $F$ be a finite field of odd characteristic and let $n \\ge 1$. Then the product of the standard Cayley-Dickson algebra $A_n$ over $F$ has bilinear complexity at most $(9n-15)2^{n-1} + 10$ over $F$."
   },
   {
    "id": "sharp-prepared-multiplication-storage",
@@ -264,12 +279,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/SharpArithmetic.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/SharpArithmetic.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/SharpArithmetic.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $D$ be any data for the two-call multiplication program, with $d$ generators and a product formula with $\\beta$ terms. Then for every $n \\ge 0$ the prepared storage of the two-call multiplication program $P_n$ is at most $(3c + 74)2^n$, where $c \\coloneqq 9\\beta d + 19\\beta + 6d^2 + 94d + 102$."
   },
   {
    "id": "octonion-leaf-theorem",
@@ -278,7 +294,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/QuadraticRanks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/QuadraticRanks.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/QuadraticRanks.lean"
     }
    ],
    "catalogue": [
@@ -286,22 +302,24 @@
    ],
    "hypotheses": [
     "MachineProofs.CayleyDickson.IsImaginary"
-   ]
+   ],
+   "informal": "Let $K$ be a field of characteristic other than $2$ and let $\\iota \\in K$ satisfy $\\iota^2 = -1$. Then for all $X, Y$ in the standard octonions $A_3$ over $K$ with $\\bar X = -X$ and $\\bar Y = -Y$, the element $\\tfrac12(XY - YX)$ has scalar coordinate $0$, and its other seven coordinates are $\\operatorname{Leaf}_{\\iota,1/2}(x, y)$ for the octonion leaf formula, where $x, y \\in K^7$ list the other seven coordinates of $X$ and $Y$ in the order of the basis words."
   },
   {
    "id": "standard-multiplication-correct",
-   "title": "Theorem A.2: Exact operation counts",
+   "title": "Theorem A.2: Correctness of the real program",
    "statement": "MachineProofs.CayleyDickson.Proofs.standard_multiplication_correct",
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/StandardMultiplication.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/StandardMultiplication.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/StandardMultiplication.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000094"
-   ]
+   ],
+   "informal": "Let $n \\ge 0$. Then for every choice of its coordinate layouts, the real program of Theorem A.2 computes the product of the standard Cayley-Dickson algebra $A_n$ over $\\mathbb{R}$."
   },
   {
    "id": "standard-multiplication-closed-counts",
@@ -310,7 +328,7 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/StandardBenchmark.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/StandardBenchmark.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/StandardBenchmark.lean"
     }
    ],
    "catalogue": [
@@ -318,23 +336,25 @@
     "R000077",
     "R000097",
     "R000100"
-   ]
+   ],
+   "informal": "Let $n \\ge 4$. Then for every choice of its coordinate layouts, the real program of Theorem A.2 for the standard $A_n$ has exactly $(36n-69)2^{n-3} + 10$ products of two registers, $(76n-196)2^{n-3} + 26$ additions and subtractions, $(16n-53)2^{n-4} + 4$ multiplications by stored constants other than $0$, $1$, and $-1$, and fine cost $(240n-583)2^{n-4} + 40$."
   },
   {
    "id": "direct-multiplication-program-correct",
-   "title": "Proposition A.3: Direct and Cariow–Cariowa counts",
+   "title": "Proposition A.3: Correctness of the direct program",
    "statement": "MachineProofs.CayleyDickson.Proofs.direct_multiplication_program_correct",
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/DirectBenchmark.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/DirectBenchmark.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/DirectBenchmark.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R004930",
     "R004945"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring and let $n \\ge 0$. Then the direct program, which forms all $4^n$ products $x_iy_j$ of coordinates and adds them with the signs of the basis products, computes the product of the standard Cayley-Dickson algebra $A_n$ over $R$."
   },
   {
    "id": "benchmark-thresholds",
@@ -343,12 +363,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/BenchmarkComparisons.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/BenchmarkComparisons.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/BenchmarkComparisons.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $n \\ge 1$, and compare, for the standard $A_n$ over $\\mathbb{R}$, the real program of Theorem A.2 (with any choice of its layouts) with the direct program and the Cariow-Cariowa program. Then the real program has fewer products of two registers than the direct program if and only if $n \\ge 3$ and than the Cariow-Cariowa program if and only if $n \\ge 5$, smaller fine cost than the direct program if and only if $n \\ge 4$ and the same fine cost if and only if $n \\le 3$, and fine cost below both the fine cost of the Cariow-Cariowa program and its number of products plus additions and subtractions."
   },
   {
    "id": "leaf-improved-bilinear-bound",
@@ -357,12 +378,13 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/QuadraticRanks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/QuadraticRanks.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/QuadraticRanks.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$, let $K \\supseteq F$ be an extension of degree $2$ that contains a square root of some non-square of $F$, let $\\mu_1, \\mu_2, \\dots \\in F$ be nonzero, and suppose that $K$ contains $\\iota$ with $\\iota^2 = -1$, elements $\\tau_k$ with $\\tau_k^2 = -\\mu_k$ for $1 \\le k \\le 3$, and elements $\\rho_k$ with $\\rho_k^2 = \\mu_k$ for $k \\ge 3$. Then for every $n \\ge 4$ the product of the Cayley-Dickson algebra $A_n$ over $F$ with parameters $\\mu_1, \\dots, \\mu_n$ has bilinear complexity at most $(36n-69)2^{n-3} + 10$ over $F$."
   },
   {
    "id": "real-leaf-improved-tensor-ranks",
@@ -371,13 +393,14 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/QuadraticTensorRanks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/QuadraticTensorRanks.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/QuadraticTensorRanks.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000075"
-   ]
+   ],
+   "informal": "Let $\\mu_1, \\mu_2, \\dots$ be nonzero real numbers and let $n \\ge 4$. Then the multiplication of the Cayley-Dickson algebra $A_n$ over $\\mathbb{R}$ with parameters $\\mu_1, \\dots, \\mu_n$ has tensor rank at most $(36n-69)2^{n-3} + 10$ over $\\mathbb{R}$."
   },
   {
    "id": "finite-field-leaf-improved-tensor-ranks",
@@ -386,13 +409,14 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/QuadraticTensorRanks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/QuadraticTensorRanks.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/QuadraticTensorRanks.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000076"
-   ]
+   ],
+   "informal": "Let $F$ be a finite field of odd characteristic, let $\\mu_1, \\mu_2, \\dots \\in F$ be nonzero, and let $n \\ge 4$. Then the multiplication of the Cayley-Dickson algebra $A_n$ over $F$ with parameters $\\mu_1, \\dots, \\mu_n$ has tensor rank at most $(36n-69)2^{n-3} + 10$ over $F$."
   },
   {
    "id": "base-case-transport",
@@ -401,385 +425,126 @@
    "sources": [
     {
      "label": "Lean source proofs/2609.11588/QuadraticRanks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/2609.11588/QuadraticRanks.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/QuadraticRanks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ],
+   "informal": "Let $F \\subseteq K$ be fields, let $\\mu_1, \\mu_2, \\mu_3 \\in F$, and let $\\tau_1, \\tau_2, \\tau_3 \\in K$ be nonzero with $\\tau_k^2 = -\\mu_k$. Then for each $k \\le 3$ the map $D_k(a, b) \\coloneqq (D_{k-1}a, \\tau_k D_{k-1}b)$, with $D_0 \\coloneqq \\mathrm{id}$, is a $K$-linear bijection from the Cayley-Dickson algebra $A_k$ over $K$ with parameters $\\mu_1, \\dots, \\mu_k$ onto the standard $A_k$ over $K$ that fixes the unit, preserves products and conjugation, is diagonal in the standard basis together with its inverse, and satisfies $\\overline{D_kx} = -D_kx$ if and only if $\\bar x = -x$."
+  },
+  {
+   "id": "multiplication-tensor-rank-iff",
+   "title": "Tensor rank and bilinear complexity",
+   "informal": "Let $R$ be a commutative ring, let $\\mu_1, \\mu_2, \\dots \\in R$, and let $n, r \\ge 0$. Then the multiplication of the Cayley-Dickson algebra $A_n$ over $R$ with parameters $\\mu_1, \\dots, \\mu_n$ has tensor rank at most $r$ over $R$ if and only if it has bilinear complexity at most $r$ over $R$.",
+   "statement": "MachineProofs.CayleyDickson.Proofs.multiplication_tensor_rank_iff",
+   "sources": [
+    {
+     "label": "Lean source proofs.«2609.11588».TensorRank",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/TensorRank.lean#L22"
     }
    ],
    "catalogue": [
     "P000800"
    ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "cd-algebra",
+   "title": "The Cayley-Dickson algebra",
+   "declaration": "MachineProofs.CayleyDickson.multiply",
+   "informal": "For a commutative ring $R$ and parameters $\\mu_1, \\mu_2, \\dots \\in R$, let $A_0 \\coloneqq R$ with $\\bar r \\coloneqq r$, and let $A_n \\coloneqq A_{n-1} \\times A_{n-1}$, with coordinates indexed by $n$-bit words, carry the product $(a, b)(c, d) \\coloneqq (ac + \\mu_n \\bar d b,\\ da + b \\bar c)$ and the conjugation $\\overline{(a, b)} \\coloneqq (\\bar a, -b)$ for $a, b, c, d \\in A_{n-1}$, where $r \\in R$ stands for $r1 \\in A_n$ and the standard $A_n$ has every $\\mu_k = -1$."
   },
   {
-   "id": "associator-operations-direct",
-   "title": "Associator in 4(2N² − N) + N operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.associator_operations_direct",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004892",
-    "R004929",
-    "R004944"
-   ]
+   "id": "weighted-pairing",
+   "title": "The weighted pairing",
+   "declaration": "MachineProofs.CayleyDickson.pairing",
+   "informal": "For $x, y \\in A_n$, let $\\langle x, y \\rangle \\coloneqq xy$ on $A_0 = R$ and $\\langle (a, b), (c, d) \\rangle \\coloneqq \\langle a, c \\rangle - \\mu_n \\langle b, d \\rangle$ for $a, b, c, d \\in A_{n-1}$."
   },
   {
-   "id": "associator-operations-quasilinear",
-   "title": "Associator in O(N log N) operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.associator_operations_quasilinear",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004893"
-   ]
+   "id": "alternating-product",
+   "title": "The alternating product",
+   "declaration": "MachineProofs.CayleyDickson.alternating",
+   "informal": "If $2$ is invertible in $R$, then $x \\times y \\coloneqq \\tfrac12(xy - yx)$ for $x, y \\in A_n$."
   },
   {
-   "id": "commutator-operations-direct",
-   "title": "Commutator in 2N² − 1 operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.commutator_operations_direct",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004883",
-    "R004928",
-    "R004943"
-   ]
+   "id": "two-call-recursion",
+   "title": "The recursive two-call algorithm",
+   "declaration": "MachineProofs.CayleyDickson.recursiveAlternating",
+   "informal": "For parameters $\\mu_k \\in R$ and arbitrary $h, \\rho_k, \\rho'_k \\in R$, let $C_0 \\coloneqq C_1 \\coloneqq 0$, $C_2 \\coloneqq B_2$, and $C_n(x, y) \\coloneqq B_n(x, y) + (h(Z_+ + Z_-),\\ -h\\rho'_n(Z_+ - Z_-))$ with $Z_\\pm \\coloneqq C_{n-1}(u \\pm \\rho_n s, v \\pm \\rho_n t)$ for $n \\ge 3$, where for $x = (u, \\gamma + s)$ and $y = (v, \\delta + t)$ in $A_n$ with $\\gamma, \\delta \\in R$ and $s, t$ of scalar coordinate $0$, $B_n(x, y) \\coloneqq (\\mu_n(\\delta s - \\gamma t),\\ \\langle s, v \\rangle - \\langle t, u \\rangle + \\delta u - \\gamma v)$; the theorems use it with $h = \\tfrac12$ and $\\rho'_k = \\rho_k^{-1}$."
   },
   {
-   "id": "commutator-operations-quasilinear",
-   "title": "Commutator in O(N log N) operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.commutator_operations_quasilinear",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004884"
-   ]
+   "id": "straight-line-program",
+   "title": "Straight-line programs",
+   "declaration": "MachineProofs.Arithmetic.Program",
+   "informal": "A straight-line program over $R$ has read-only input registers, output and workspace registers that start at $0$, a pool of stored constants, and a list of instructions, each of which loads a stored constant, copies a register, or writes the sum, difference, or product of two registers or the product of a stored constant and a register; it computes a map $f$ if its output registers end with $f$ of its inputs for every input, and its auxiliary storage is its number of workspace registers plus stored constants."
   },
   {
-   "id": "commutator-tensor-rank-lower-bound",
-   "title": "Commutator rank at least N − 1",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.commutator_tensor_rank_lower_bound",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004891",
-    "R004922",
-    "R004937",
-    "R004952",
-    "R004959",
-    "R004973",
-    "R004985"
-   ]
+   "id": "program-cost",
+   "title": "The cost of a program",
+   "declaration": "MachineProofs.Arithmetic.Program.cost",
+   "informal": "The cost of a straight-line program is its number of additions, subtractions, products of two registers, and multiplications by a stored constant, so that loading constants and copying are free."
   },
   {
-   "id": "conjugation-operations",
-   "title": "Conjugation without operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.conjugation_operations",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004880",
-    "R004910",
-    "R004923",
-    "R004938"
-   ]
+   "id": "fine-cost",
+   "title": "The fine cost of a program",
+   "declaration": "MachineProofs.Arithmetic.Program.fineCost",
+   "informal": "The fine cost of a straight-line program is its number of additions, subtractions, products of two registers, and multiplications by a stored constant other than $0$, $1$, and $-1$, so that loads, copies, and sign changes are free."
   },
   {
-   "id": "field-commutator-tensor-rank",
-   "title": "Commutator rank over fields",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.field_commutator_tensor_rank",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004887",
-    "R004919",
-    "R004934",
-    "R004949",
-    "R004956",
-    "R004970",
-    "R004982"
-   ]
+   "id": "separated-products",
+   "title": "Separated products",
+   "declaration": "MachineProofs.Arithmetic.Program.SeparatedProducts",
+   "informal": "A straight-line program with inputs $x$ and $y$ has separated products if each of its products of two registers multiplies $L(x)$ by $M(y)$ for $R$-linear forms $L$ and $M$ that do not depend on the inputs."
   },
   {
-   "id": "field-multiplication-tensor-rank",
-   "title": "Multiplication rank over fields",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.field_multiplication_tensor_rank",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Values.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Values.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800"
-   ]
+   "id": "bilinear-complexity",
+   "title": "Bilinear complexity",
+   "declaration": "MachineProofs.Arithmetic.HasBilinearRankAtMost",
+   "informal": "A map $f\\colon U \\times V \\to W$ of $R$-modules has bilinear complexity at most $r$ over $R$ if $f(x, y) = \\sum_{j=1}^{r} L_j(x)M_j(y)w_j$ for all $x, y$, with $R$-linear forms $L_j$ on $U$ and $M_j$ on $V$ and fixed $w_j \\in W$."
   },
   {
-   "id": "multiplication-tensor-rank-lower-bound",
-   "title": "Multiplication rank at least N",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.multiplication_tensor_rank_lower_bound",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004896",
-    "R004917",
-    "R004932",
-    "R004947"
-   ]
+   "id": "tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "MachineProofs.Arithmetic.bilinearTensorRank",
+   "informal": "The tensor rank over $R$ of $T \\in U^* \\otimes V^* \\otimes W$ is the least $r$ for which $T$ is a sum of $r$ terms $\\alpha \\otimes \\beta \\otimes w$, and the tensor rank of a bilinear map $f$ on coordinate spaces, such as a multiplication or a commutator, is that of its structure tensor $\\sum_{i,j} e_i^* \\otimes e_j^* \\otimes f(e_i, e_j)$."
   },
   {
-   "id": "norm-operations",
-   "title": "Norm in 2N − 1 operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.norm_operations",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004881",
-    "R004911",
-    "R004924",
-    "R004939"
-   ]
+   "id": "product-formula",
+   "title": "A product formula",
+   "declaration": "MachineProofs.CayleyDickson.CoefficientFormula",
+   "informal": "For a commutative $R$-algebra $S$ spanned over $R$ by chosen $\\zeta_1, \\dots, \\zeta_d$, a product formula with $\\beta$ terms consists of $R$-linear forms $\\ell_j, \\ell'_j$ on $R^d$ and $c_j \\in S$ with $(\\sum_i a_i\\zeta_i)(\\sum_i b_i\\zeta_i) = \\sum_{j=1}^{\\beta} \\ell_j(a)\\ell'_j(b)c_j$ for all $a, b \\in R^d$."
   },
   {
-   "id": "octonion-schedule-operations",
-   "title": "Octonion schedule of fastCD in 104 operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.octonion_schedule_operations",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/OctonionSchedule.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/OctonionSchedule.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R000102",
-    "R004915",
-    "R004916",
-    "R004963",
-    "R004964"
-   ]
+   "id": "two-call-program",
+   "title": "The two-call multiplication program",
+   "declaration": "MachineProofs.CayleyDickson.packedMultiplicationProgram",
+   "informal": "For data $D$ consisting of a commutative $R$-algebra $S$ with chosen $R$-module generators $\\zeta_1, \\dots, \\zeta_d$, one of them equal to $1$, a product formula with $\\beta$ terms, parameters $\\mu_k \\in R$, arbitrary $h \\in R$ and $\\rho_k, \\rho'_k \\in S$, an $R$-linear $\\pi\\colon S \\to R$ with $\\pi(1) = 1$, and fixed coordinate layouts, the two-call multiplication program $P_n$ is the straight-line program over $R$ that evaluates $xy$ in $A_n$ by the direct formulas for $n \\le 1$ and, for $n \\ge 2$, as $(\\alpha\\beta - \\langle X, Y \\rangle) + \\alpha Y + \\beta X + Z$ from the scalar parts $\\alpha, \\beta$ and the imaginary parts $X = (u, \\gamma + s)$, $Y = (v, \\delta + t)$, where $Z \\coloneqq B_2(X, Y)$ for $n = 2$ and, for $n \\ge 3$, $Z \\coloneqq B_n(X, Y) + \\pi(h(Z_+ + Z_-),\\ -h\\rho'_n(Z_+ - Z_-))$ with $\\pi$ applied coordinatewise and $Z_\\pm \\coloneqq C_{n-1}(u \\pm \\rho_n s, v \\pm \\rho_n t)$ for the recursive two-call algorithm $C$ over $S$ with these $h$, $\\rho_k$, and $\\rho'_k$, evaluated in the coordinates of the $\\zeta_i$ with products in $S$ by the product formula, and where the weights $w_p$ with $\\langle x, y \\rangle = \\sum_p w_px_py_p$ are stored constants of $P_n$."
   },
   {
-   "id": "octonion-schedule-rank",
-   "title": "Octonion schedule of fastCD with 44 products",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.octonion_schedule_rank",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/OctonionSchedule.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/OctonionSchedule.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004909",
-    "R004921",
-    "R004953",
-    "R004958"
-   ]
+   "id": "prepared-two-call-program",
+   "title": "The prepared two-call program",
+   "declaration": "MachineProofs.CayleyDickson.sharpPreparedMultiplication",
+   "informal": "For data $D$, the prepared two-call program has the instructions and registers of the two-call multiplication program $P_n$, and its stored constants are produced before the inputs are read by two straight-line programs, the preparation program, which computes the table of weights $w_p$ of $\\langle \\cdot, \\cdot \\rangle$ at level $n$ from $\\mu_1, \\dots, \\mu_n$, and the installation program, which copies a table entry into each stored constant of $P_n$ that equals some weight and loads every other stored constant of $P_n$."
   },
   {
-   "id": "real-associator-operations",
-   "title": "Associator operations over the reals",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_associator_operations",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004894",
-    "R004914",
-    "R004927",
-    "R004942"
-   ]
+   "id": "prepared-storage",
+   "title": "The prepared storage",
+   "declaration": "MachineProofs.CayleyDickson.weightPreparedStorage",
+   "informal": "For data $D$, the prepared storage of the two-call multiplication program $P_n$ is the auxiliary storage of the preparation program, plus $2^n$ for its weight table, plus the auxiliary storage of the installation program, plus the number of stored constants of $P_n$, plus the auxiliary storage of the prepared two-call program."
   },
   {
-   "id": "real-commutator-operations",
-   "title": "Commutator operations over the reals",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_commutator_operations",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004885",
-    "R004913",
-    "R004926",
-    "R004941"
-   ]
+   "id": "real-program",
+   "title": "The real program of Theorem A.2",
+   "declaration": "MachineProofs.CayleyDickson.standardMultiplicationProgram",
+   "informal": "For a choice of fixed coordinate layouts, this is the straight-line program over $\\mathbb{R}$ that evaluates $xy$ in the standard $A_n$ by the direct formulas for $n \\le 1$ and, for $n \\ge 2$, as $(\\alpha\\beta - \\langle X, Y \\rangle) + \\alpha Y + \\beta X + Z$ from the scalar parts $\\alpha, \\beta$ and the imaginary parts $X = (u, \\gamma + s)$, $Y = (v, \\delta + t)$, where $Z \\coloneqq B_2(X, Y)$ for $n = 2$ and $Z \\coloneqq B_n(X, Y) + (\\operatorname{Re} W, -\\operatorname{Im} W)$ with $W \\coloneqq K_{n-1}(u + is, v + it)$ for $n \\ge 3$, and where the complex kernel $K$ is the recursive two-call algorithm over $\\mathbb{C}$ with every $\\mu_k = -1$, $h = \\tfrac12$, $\\rho_k = i$, and $\\rho'_k = -i$, except that $K_3$ is a fixed real schedule of the octonion leaf formula."
   },
   {
-   "id": "real-commutator-tensor-rank",
-   "title": "Commutator rank over the reals",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_commutator_tensor_rank",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004886",
-    "R004918",
-    "R004933",
-    "R004948",
-    "R004955",
-    "R004969",
-    "R004981"
-   ]
-  },
-  {
-   "id": "real-multiplication-operations",
-   "title": "Multiplication operations over the reals",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_multiplication_operations",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800"
-   ]
-  },
-  {
-   "id": "ring-commutator-tensor-rank",
-   "title": "Commutator rank over rings",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.ring_commutator_tensor_rank",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004889",
-    "R004936",
-    "R004951",
-    "R004972",
-    "R004984"
-   ]
-  },
-  {
-   "id": "ring-multiplication-tensor-rank",
-   "title": "Multiplication rank over rings",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.ring_multiplication_tensor_rank",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004895",
-    "R004931",
-    "R004946"
-   ]
-  },
-  {
-   "id": "ring-tensor-ranks-quasilinear",
-   "title": "Ranks at most 5nN",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.ring_tensor_ranks_quasilinear",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R000067",
-    "R004890"
-   ]
-  },
-  {
-   "id": "square-root-field-commutator-tensor-rank",
-   "title": "Commutator rank when −1 is a square",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.square_root_field_commutator_tensor_rank",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Ranks.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004888",
-    "R004920",
-    "R004935",
-    "R004950",
-    "R004957",
-    "R004971",
-    "R004983"
-   ]
-  },
-  {
-   "id": "squaring-operations",
-   "title": "Squaring in 3N − 1 operations",
-   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.squaring_operations",
-   "sources": [
-    {
-     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Operations.lean"
-    }
-   ],
-   "catalogue": [
-    "P000800",
-    "R004882",
-    "R004912",
-    "R004925",
-    "R004940"
-   ]
+   "id": "octonion-leaf",
+   "title": "The octonion leaf formula",
+   "declaration": "MachineProofs.CayleyDickson.octonionLeaf",
+   "informal": "For $\\iota, h$ in a commutative ring $K$ and $x, y \\in K^7$, $\\operatorname{Leaf}_{\\iota,h}(x, y) \\coloneqq -\\iota L_1^{\\top}(L_1x \\times L_1y) + h\\sum_{j=2}^{4} L_j^{\\top}(L_jx \\times L_jy)$, where $\\times$ is the cross product of $K^3$, $L_1x \\coloneqq (x_1, x_5, p)$, $L_2x \\coloneqq (b + s, r - c, p)$, $L_3x \\coloneqq (z + \\iota x_5, b, c)$, and $L_4x \\coloneqq (z - \\iota x_5, r, s)$, with $p \\coloneqq -\\iota x_4$, $z \\coloneqq x_1 + p$, $b \\coloneqq x_2 + \\iota x_6$, $r \\coloneqq x_2 - \\iota x_6$, $c \\coloneqq x_3 + \\iota x_7$, and $s \\coloneqq x_3 - \\iota x_7$."
   }
  ]
 }

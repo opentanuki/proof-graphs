@@ -1,0 +1,193 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the almost-abelian and triangular Lie algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Lie",
+   "Catalogue.Properties.AlmostAbelianLieAlgebras",
+   "Catalogue.Properties.TriangularLieAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T \\in R^{d \\times d \\times d}$, the algebra given by $T$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-aa-tensor",
+   "title": "Structure constants of the almost-abelian algebras",
+   "declaration": "Catalogue.AlmostAbelianLieAlgebras.tensor",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a $(d-1) \\times (d-1)$ matrix $D$ over $R$, the structure constants give $[e_0, e_j] \\coloneqq \\sum_{i \\ge 1} D_{ij} e_i \\eqqcolon -[e_j, e_0]$ for $j \\ge 1$ and $[e_i, e_j] \\coloneqq 0$ for $i, j \\ge 1$."
+  },
+  {
+   "id": "def-aa",
+   "title": "Almost-abelian Lie algebra",
+   "declaration": "Catalogue.AlmostAbelianLieAlgebras",
+   "informal": "For a field $F$, $d \\in \\mathbb{N}$, and a $(d-1) \\times (d-1)$ matrix $D$ over $F$, $F \\ltimes_D F^{d-1}$ is the algebra with basis $e_0, \\ldots, e_{d-1}$ and the product given by these structure constants."
+  },
+  {
+   "id": "def-tri-pairs",
+   "title": "Positions above the diagonal",
+   "declaration": "Catalogue.TriangularLieAlgebras.pairs",
+   "informal": "For $n \\in \\mathbb{N}$, the positions are the pairs $(i, j)$ with $i < j < n$ in lexicographic order."
+  },
+  {
+   "id": "def-tri-basis",
+   "title": "Basis matrices",
+   "declaration": "Catalogue.TriangularLieAlgebras.basisMat",
+   "informal": "For $n \\in \\mathbb{N}$, the basis matrices are the matrix units $E_{ij}$ at the positions, followed by $E_{tt} - E_{t+1,t+1}$ for $t < n - 1$."
+  },
+  {
+   "id": "def-tri-coord",
+   "title": "Coordinates",
+   "declaration": "Catalogue.TriangularLieAlgebras.coord",
+   "informal": "For $n \\in \\mathbb{N}$, the coordinate of a matrix $M$ along $E_{ij}$ is $M_{ij}$, and along $E_{tt} - E_{t+1,t+1}$ it is $M_{00} + \\cdots + M_{tt}$."
+  },
+  {
+   "id": "def-tri-tensor",
+   "title": "Structure constants of the triangular algebras",
+   "declaration": "Catalogue.TriangularLieAlgebras.tensor",
+   "informal": "For a commutative ring $R$, $n \\in \\mathbb{N}$, and a choice of $\\mathfrak{n}_n$ or $\\mathfrak{b}_n$, the structure constant $T_{abc}$ is the coordinate $c$ of the commutator $B_a B_b - B_b B_a$ of the basis matrices."
+  },
+  {
+   "id": "def-tri",
+   "title": "Triangular Lie algebras",
+   "declaration": "Catalogue.TriangularLieAlgebras",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $\\mathfrak{n}_n(F)$ and $\\mathfrak{b}_n(F)$ are the algebras with the basis of the strictly upper triangular, respectively trace-zero upper triangular, matrices and the product given by these structure constants."
+  },
+  {
+   "id": "def-lie",
+   "title": "Lie bracket",
+   "declaration": "Catalogue.Properties.IsLie",
+   "informal": "A set $A$ with an addition, a zero, and a multiplication has the property lie when $xx = 0$ for every $x \\in A$ and $x(yz) + y(zx) + z(xy) = 0$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-anticommutative",
+   "title": "Anticommutative",
+   "declaration": "Catalogue.Properties.IsAnticommutative",
+   "informal": "A set $A$ with a zero and a multiplication is anticommutative when $xx = 0$ for every $x \\in A$."
+  },
+  {
+   "id": "def-nilpotent-lie",
+   "title": "Nilpotent Lie algebra",
+   "declaration": "Catalogue.Properties.IsNilpotentLie",
+   "informal": "A Lie ring $L$ is nilpotent when its lower central series $L \\supseteq [L, L] \\supseteq [L, [L, L]] \\supseteq \\cdots$ reaches $0$."
+  },
+  {
+   "id": "def-nilpotent-algebra",
+   "title": "Nilpotent algebra",
+   "declaration": "Catalogue.Properties.IsNilpotentAlgebra",
+   "informal": "A set $A$ with a zero and a multiplication is nilpotent when, for some $n \\ge 1$, every product of $n$ elements of $A$, in every bracketing, is $0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "aa-lie",
+   "title": "Almost-abelian Lie algebras are Lie algebras",
+   "informal": "Let $F$ be a field, $d \\in \\mathbb{N}$, and $D$ a $(d-1) \\times (d-1)$ matrix over $F$. Then the bracket of $F \\ltimes_D F^{d-1}$ is a Lie bracket: $[x, x] = 0$ and the Jacobi identity holds.",
+   "statement": "Catalogue.AlmostAbelianLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlmostAbelianLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000206"
+   ]
+  },
+  {
+   "id": "aa-anticommutative",
+   "title": "Almost-abelian Lie algebras are anticommutative",
+   "informal": "Let $F$ be a field, $d \\in \\mathbb{N}$, and $D$ a $(d-1) \\times (d-1)$ matrix over $F$. Then $[x, x] = 0$ for every $x \\in F \\ltimes_D F^{d-1}$.",
+   "statement": "Catalogue.AlmostAbelianLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlmostAbelianLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000206"
+   ]
+  },
+  {
+   "id": "lie-of-commutator",
+   "title": "Brackets carried to commutators",
+   "informal": "Let $L$ be a nonunital nonassociative ring, $A$ a ring, and $\\varphi \\colon L \\to A$ an injective additive map with $\\varphi(xy) = \\varphi(x)\\varphi(y) - \\varphi(y)\\varphi(x)$ for all $x, y \\in L$. Then the product of $L$ is a Lie bracket.",
+   "statement": "Catalogue.Properties.isLie_of_commutator",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Lie.lean"
+    }
+   ]
+  },
+  {
+   "id": "nilpotent-of-strict-upper",
+   "title": "Products in strictly upper triangular matrices",
+   "informal": "Let $L$ be a nonunital nonassociative ring, $R$ a commutative ring, $n \\in \\mathbb{N}$, and $\\varphi \\colon L \\to R^{n \\times n}$ an injective additive map with $\\varphi(xy) = \\varphi(x)\\varphi(y) - \\varphi(y)\\varphi(x)$ for all $x, y \\in L$ and every $\\varphi(x)$ strictly upper triangular. Then the product of $L$ is nilpotent.",
+   "statement": "Catalogue.Properties.isNilpotentAlgebra_of_strictUpper",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Lie.lean"
+    }
+   ]
+  },
+  {
+   "id": "tri-reconstruction",
+   "title": "Strictly upper triangular matrices in the basis",
+   "informal": "Let $R$ be a commutative ring, $n \\in \\mathbb{N}$, and $M$ a strictly upper triangular $n \\times n$ matrix over $R$. Then $M = \\sum_c \\mathrm{coord}_c(M)\\, B_c$, the sum over the basis matrices $B_c$ of $\\mathfrak{n}_n$ or of $\\mathfrak{b}_n$.",
+   "statement": "Catalogue.TriangularLieAlgebras.sum_coord_smul_basisMat",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TriangularLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tri-commutator",
+   "title": "The structure constants express commutators",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$, and let $B_a$ be the basis matrices of $\\mathfrak{n}_n$ or of $\\mathfrak{b}_n$. Then $\\sum_c T_{abc} B_c = B_a B_b - B_b B_a$ for the structure constants $T_{abc}$.",
+   "statement": "Catalogue.TriangularLieAlgebras.tensor_commutator",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TriangularLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tri-lie",
+   "title": "Triangular Lie algebras are Lie algebras",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the brackets of $\\mathfrak{n}_n(F)$ and of $\\mathfrak{b}_n(F)$ are Lie brackets.",
+   "statement": "Catalogue.TriangularLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TriangularLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000212"
+   ]
+  },
+  {
+   "id": "tri-nilpotent",
+   "title": "Strictly upper triangular matrices form a nilpotent Lie algebra",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the Lie algebra $\\mathfrak{n}_n(F)$ of strictly upper triangular matrices is nilpotent.",
+   "statement": "Catalogue.TriangularLieAlgebras.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TriangularLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000212"
+   ]
+  }
+ ]
+}

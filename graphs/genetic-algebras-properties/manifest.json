@@ -1,0 +1,157 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the genetic algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Nonassociative",
+   "Catalogue.Properties.EvolutionAlgebras",
+   "Catalogue.Properties.MendelianGameticAlgebras",
+   "Catalogue.Properties.MendelianZygoticAlgebras",
+   "Catalogue.Properties.BernsteinAlgebrasOneAnnihilatingCoordinate"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-evolution",
+   "title": "Evolution algebra",
+   "declaration": "Catalogue.EvolutionAlgebras",
+   "informal": "For $d \\in \\mathbb{N}$, a field $F$, and a $d \\times d$ matrix $A = (a_{ij})$, $E(A)$ is $F^d$ with $e_i e_i \\coloneqq \\sum_j a_{ij} e_j$ and $e_i e_j \\coloneqq 0$ for $i \\ne j$."
+  },
+  {
+   "id": "def-gametic",
+   "title": "Mendelian gametic algebra",
+   "declaration": "Catalogue.MendelianGameticAlgebras",
+   "informal": "For a field $F$ in which $2$ is invertible and $n \\in \\mathbb{N}$, $G(n)$ is $F^n$ with $e_i e_j \\coloneqq (e_i + e_j)/2$."
+  },
+  {
+   "id": "def-zygotic",
+   "title": "Mendelian zygotic algebra",
+   "declaration": "Catalogue.MendelianZygoticAlgebras",
+   "informal": "For a field $F$ in which $2$ is invertible and $n \\in \\mathbb{N}$, $Z(n)$ has a basis element $e_{ij} = e_{ji}$ for each genotype $i \\le j$ and the products $e_{ij} e_{kl} \\coloneqq (e_{ik} + e_{il} + e_{jk} + e_{jl})/4$."
+  },
+  {
+   "id": "def-bernstein",
+   "title": "Bernstein algebra with one annihilating coordinate",
+   "declaration": "Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate",
+   "informal": "For a field $F$ in which $2$ is invertible, $m \\in \\mathbb{N}$, and an $m \\times m$ matrix $\\beta$, $B(m, \\beta)$ is $F^{m+2}$ with basis $e, u_1, \\ldots, u_m, z$ and the products $ee \\coloneqq e$, $eu_i = u_i e \\coloneqq u_i/2$, $u_i u_j \\coloneqq \\beta_{ij} z$, and $0$ for the products with $z$."
+  },
+  {
+   "id": "def-structalg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T = (T_{ijk})$ with $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk} e_k$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "evolution-commutative",
+   "title": "E(A) is commutative",
+   "informal": "Let $F$ be a field, $d \\in \\mathbb{N}$, and $A$ a $d \\times d$ matrix over $F$. Then the evolution algebra $E(A)$, with $e_i e_i \\coloneqq \\sum_j a_{ij} e_j$ and $e_i e_j \\coloneqq 0$ for $i \\ne j$, is commutative.",
+   "statement": "Catalogue.EvolutionAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvolutionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000252"
+   ]
+  },
+  {
+   "id": "gametic-commutative",
+   "title": "G(n) is commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the gametic algebra $G(n)$, with $e_i e_j \\coloneqq (e_i + e_j)/2$, is commutative.",
+   "statement": "Catalogue.MendelianGameticAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MendelianGameticAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000253"
+   ]
+  },
+  {
+   "id": "gametic-not-associative",
+   "title": "G(n) is not associative for n ≥ 2",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\ge 2$. Then $G(n)$ is not associative: the coefficient of $e_1$ is $1/2$ in $(e_1 e_1) e_2$ and $3/4$ in $e_1 (e_1 e_2)$.",
+   "statement": "Catalogue.MendelianGameticAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MendelianGameticAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000253"
+   ]
+  },
+  {
+   "id": "zygotic-commutative",
+   "title": "Z(n) is commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible and $n \\in \\mathbb{N}$. Then the zygotic algebra $Z(n)$, with $e_{ij} e_{kl} \\coloneqq (e_{ik} + e_{il} + e_{jk} + e_{jl})/4$, is commutative.",
+   "statement": "Catalogue.MendelianZygoticAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MendelianZygoticAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000254"
+   ]
+  },
+  {
+   "id": "zygotic-count-comm",
+   "title": "Genotype counts are symmetric",
+   "informal": "Let $n \\in \\mathbb{N}$ and $x, y, z$ genotypes with $n$ alleles. Then four times the coefficient of $e_z$ in $e_x e_y$ equals that in $e_y e_x$.",
+   "statement": "Catalogue.MendelianZygoticAlgebras.count_comm",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MendelianZygoticAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bernstein-commutative",
+   "title": "B(m, β) is commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible, $m \\in \\mathbb{N}$, and $\\beta$ a symmetric $m \\times m$ matrix over $F$. Then the Bernstein algebra $B(m, \\beta)$ is commutative.",
+   "statement": "Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BernsteinAlgebrasOneAnnihilatingCoordinate.lean"
+    }
+   ],
+   "catalogue": [
+    "O000255"
+   ]
+  },
+  {
+   "id": "genetic-not-associative-tensor",
+   "title": "A failed associativity equation",
+   "informal": "Let $R$ be a commutative ring and $T$ structure constants with $\\sum_m T_{ijm} T_{mkl} \\ne \\sum_m T_{jkm} T_{iml}$ for some $i, j, k, l$. Then $\\mathrm{StructAlg}(R, T)$ is not associative.",
+   "statement": "Catalogue.Properties.Nonassoc.not_isAssociative_of_tensor",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Nonassociative.lean"
+    }
+   ]
+  }
+ ]
+}

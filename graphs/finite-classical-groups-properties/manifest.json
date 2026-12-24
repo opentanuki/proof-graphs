@@ -1,0 +1,1028 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the finite symplectic, orthogonal, and unitary groups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Groups",
+   "Catalogue.SymplecticGroupsOverFiniteFields",
+   "Catalogue.Properties.Support.GroupFamilies",
+   "Catalogue.Properties.Support.GroupFamiliesClassical",
+   "Catalogue.Properties.SymplecticGroupsOverFiniteFields",
+   "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields",
+   "Catalogue.Properties.OddDimensionalOrthogonalGroupsOverFiniteFields",
+   "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields",
+   "Catalogue.Properties.PlusTypeOrthogonalGroupsOverFiniteFields",
+   "Catalogue.UnitaryGroupsOverFiniteFields",
+   "Catalogue.Properties.UnitaryGroupsOverFiniteFields",
+   "Catalogue.SymplecticGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.SymplecticGroupAlgebrasOverFiniteFields",
+   "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields",
+   "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields",
+   "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields",
+   "Catalogue.UnitaryGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.UnitaryGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.GeneralLinearGroupsOverFiniteFields",
+   "Catalogue.Properties.SpecialLinearGroupsOverFiniteFields",
+   "Catalogue.MinusTypeOrthogonalGroupsOverFiniteFields",
+   "Catalogue.Properties.MinusTypeOrthogonalGroupsOverFiniteFields"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-commutative",
+   "title": "Abelian",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $G$ with a multiplication is abelian (commutative) when $xy = yx$ for all $x, y \\in G$."
+  },
+  {
+   "id": "def-cyclic",
+   "title": "Cyclic group",
+   "declaration": "Catalogue.Properties.IsCyclicGroup",
+   "informal": "A group $G$ is cyclic when some $g \\in G$ generates it, that is, every element of $G$ is a power $g^k$ with $k \\in \\mathbb{Z}$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent group",
+   "declaration": "Catalogue.Properties.IsNilpotentGroup",
+   "informal": "A group $G$ is nilpotent when its upper central series reaches $G$."
+  },
+  {
+   "id": "def-solvable",
+   "title": "Solvable group",
+   "declaration": "Catalogue.Properties.IsSolvableGroup",
+   "informal": "A group $G$ is solvable when its derived series $G \\supseteq [G, G] \\supseteq \\cdots$ reaches the trivial subgroup."
+  },
+  {
+   "id": "def-perfect",
+   "title": "Perfect group",
+   "declaration": "Catalogue.Properties.IsPerfectGroup",
+   "informal": "A group $G$ is perfect when its commutator subgroup $[G, G]$ is $G$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when it is a semisimple module over itself, a direct sum of simple left ideals."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it is finite-dimensional and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate."
+  },
+  {
+   "id": "def-sp",
+   "title": "Symplectic group Sp_{2n}(K)",
+   "declaration": "Catalogue.SymplecticGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a field $K$, the symplectic group $\\mathrm{Sp}_{2n}(K)$ is the group of the $2n \\times 2n$ matrices $A$ over $K$ with $A J A^\\top = J$ for $J \\coloneqq \\begin{pmatrix} 0 & -I_n \\\\ I_n & 0 \\end{pmatrix}$."
+  },
+  {
+   "id": "def-oodd",
+   "title": "Orthogonal group O_{2n+1}(K)",
+   "declaration": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a field $K$ of characteristic other than two, the orthogonal group $\\mathrm{O}_{2n+1}(K)$ is the group of the invertible matrices $g$ with $Q(gx) = Q(x)$ for the quadratic form $Q(x_0, x, y) \\coloneqq x_0^2 + x_1 y_1 + \\cdots + x_n y_n$ on $K \\oplus K^n \\oplus K^n$."
+  },
+  {
+   "id": "def-oplus",
+   "title": "Orthogonal group O^+_{2n}(K)",
+   "declaration": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a field $K$, the orthogonal group $\\mathrm{O}^+_{2n}(K)$ is the group of the invertible matrices $g$ with $Q^+(gx) = Q^+(x)$ for the quadratic form $Q^+(x, y) \\coloneqq x_1 y_1 + \\cdots + x_n y_n$ on $K^n \\oplus K^n$."
+  },
+  {
+   "id": "def-u",
+   "title": "Unitary group U_n(q)",
+   "declaration": "Catalogue.UnitaryGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a prime power $q$, the unitary group $\\mathrm{U}_n(q)$ is the group of the $n \\times n$ matrices $A$ over $\\mathbb{F}_{q^2}$ with $\\bar{A}^\\top A = I$, where $\\bar{x} \\coloneqq x^q$."
+  },
+  {
+   "id": "def-sp-alg",
+   "title": "Group algebra of Sp_{2n}(K)",
+   "declaration": "Catalogue.SymplecticGroupAlgebrasOverFiniteFields",
+   "informal": "For a commutative ring $R$, the group algebra $R[\\mathrm{Sp}_{2n}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{Sp}_{2n}(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-oodd-alg",
+   "title": "Group algebra of O_{2n+1}(K)",
+   "declaration": "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields",
+   "informal": "For a commutative ring $R$, the group algebra $R[\\mathrm{O}_{2n+1}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{O}_{2n+1}(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-oplus-alg",
+   "title": "Group algebra of O^+_{2n}(K)",
+   "declaration": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields",
+   "informal": "For a commutative ring $R$, the group algebra $R[\\mathrm{O}^+_{2n}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{O}^+_{2n}(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-ominus-alg",
+   "title": "Group algebra of O^-_{2n}(K)",
+   "declaration": "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields",
+   "informal": "For a commutative ring $R$, the group algebra $R[\\mathrm{O}^-_{2n}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{O}^-_{2n}(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-u-alg",
+   "title": "Group algebra of U_n(q)",
+   "declaration": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields",
+   "informal": "For a commutative ring $R$, the group algebra $R[\\mathrm{U}_n(q)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{U}_n(q)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-ominus",
+   "title": "Orthogonal group O^-_{2n}(K)",
+   "declaration": "Catalogue.MinusTypeOrthogonalGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$, a field $K$, and $a \\in K$ such that $X^2 + X + a$ has no root in $K$, the orthogonal group $\\mathrm{O}^-_{2n}(K)$ is the group of the invertible matrices $g$ with $Q^-(gx) = Q^-(x)$ for the quadratic form $Q^-(x, y, z) \\coloneqq x_1 y_1 + \\cdots + x_{n-1} y_{n-1} + z_1^2 + z_1 z_2 + a z_2^2$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sp-not-abelian",
+   "title": "Sp_{2n}(K) is not abelian",
+   "informal": "Let $K$ be a field and $n \\geq 1$. Then $\\mathrm{Sp}_{2n}(K)$ is not abelian, since the symplectic matrices $I + E_{1, n+1}$ and $I + E_{n+1, 1}$ do not commute.",
+   "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000733"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-not-nilpotent",
+   "title": "Sp_{2n}(K) is not nilpotent",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$. Then $\\mathrm{Sp}_{2n}(K)$ is not nilpotent, since it contains $\\mathrm{SL}_2(K)$ for $n = 1$ and $\\mathrm{GL}_n(K)$ for $n \\geq 2$.",
+   "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isNilpotentGroup",
+   "catalogue": [
+    "O000733"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-solvable-one",
+   "title": "Sp_2(K) is solvable for |K| ≤ 3",
+   "informal": "Let $K$ be a finite field with at most three elements. Then $\\mathrm{Sp}_2(K)$ is solvable, as a subgroup of $\\mathrm{GL}_2(K)$.",
+   "statement": "Catalogue.SymplecticGroupsOverFiniteFields.isSolvableGroup_one",
+   "catalogue": [
+    "O000733"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-not-solvable",
+   "title": "Sp_{2n}(K) is not solvable for n ≥ 2",
+   "informal": "Let $K$ be a finite field and $n \\geq 2$. Then $\\mathrm{Sp}_{2n}(K)$ is not solvable.",
+   "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup",
+   "catalogue": [
+    "O000733"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-not-solvable-gl",
+   "title": "Sp_{2n}(K) is not solvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{Sp}_{2n}(K)$ is not solvable, since it contains $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup_of_three_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-not-solvable-two",
+   "title": "Sp_4(K) is not solvable for |K| ≥ 4",
+   "informal": "Let $K$ be a finite field with at least four elements. Then $\\mathrm{Sp}_4(K)$ is not solvable, since it contains $\\mathrm{SL}_2(K)$ through $\\mathrm{GL}_2(K)$.",
+   "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-not-solvable-small",
+   "title": "Sp_4(K) is not solvable for |K| ≤ 3",
+   "informal": "Let $K$ be a finite field with two or three elements. Then $\\mathrm{Sp}_4(K)$ is not solvable, since it contains a perfect subgroup certified by commutator words.",
+   "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup_two_small",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-not-perfect",
+   "title": "O_{2n+1}(K) is not perfect",
+   "informal": "Let $K$ be a field of characteristic other than two and $n \\geq 1$. Then $\\mathrm{O}_{2n+1}(K)$ is not perfect, since the determinant maps the exchange of $x_1$ and $y_1$ to $-1 \\neq 1$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isPerfectGroup",
+   "catalogue": [
+    "O000734"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-not-simple",
+   "title": "O_{2n+1}(K) is not simple",
+   "informal": "Let $K$ be a field of characteristic other than two and $n \\geq 1$. Then $\\mathrm{O}_{2n+1}(K)$ is not simple, since the kernel of the determinant is a proper normal subgroup containing $-s \\neq 1$ for the exchange $s$ of $x_1$ and $y_1$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isSimpleGroup",
+   "catalogue": [
+    "O000734"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-not-abelian",
+   "title": "O^+_{2n}(K) is not abelian for n ≥ 2",
+   "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{O}^+_{2n}(K)$ is not abelian, since it contains $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000735"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-not-solvable",
+   "title": "O^+_{2n}(K) is not solvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{O}^+_{2n}(K)$ is not solvable, since it contains $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields.not_isSolvableGroup",
+   "catalogue": [
+    "O000735"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-abelian",
+   "title": "U_1(q) is abelian",
+   "informal": "Let $q$ be a power of a prime $p$. Then $\\mathrm{U}_1(q)$ is abelian, as a subgroup of $\\mathbb{F}_{q^2}^\\times$.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-not-abelian",
+   "title": "U_n(q) is not abelian for n ≥ 2",
+   "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, and let $n \\geq 2$. Then $\\mathrm{U}_n(q)$ is not abelian, since $\\mathrm{diag}(\\lambda, 1, \\ldots, 1)$ for an element $\\lambda \\neq 1$ with $\\lambda^{q+1} = 1$ does not commute with the permutation matrix of $(1\\,2)$.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-cyclic",
+   "title": "U_1(q) is cyclic",
+   "informal": "Let $q$ be a power of a prime $p$. Then $\\mathrm{U}_1(q)$ is cyclic, as a finite subgroup of $\\mathbb{F}_{q^2}^\\times$.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.isCyclicGroup_one",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-not-cyclic",
+   "title": "U_n(q) is not cyclic for n ≥ 2",
+   "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, and let $n \\geq 2$. Then $\\mathrm{U}_n(q)$ is not cyclic.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.not_isCyclicGroup",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-nilpotent",
+   "title": "U_1(q) is nilpotent",
+   "informal": "Let $q$ be a power of a prime $p$. Then $\\mathrm{U}_1(q)$ is nilpotent.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.isNilpotentGroup_one",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-solvable",
+   "title": "U_1(q) is solvable",
+   "informal": "Let $q$ be a power of a prime $p$. Then $\\mathrm{U}_1(q)$ is solvable.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.isSolvableGroup_one",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-not-simple",
+   "title": "U_n(q) is not simple for n ≥ 2",
+   "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, and let $n \\geq 2$. Then $\\mathrm{U}_n(q)$ is not simple, since the kernel of the determinant is a proper nontrivial normal subgroup.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.not_isSimpleGroup",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-not-perfect",
+   "title": "U_n(q) is not perfect",
+   "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, and let $n \\geq 1$. Then $\\mathrm{U}_n(q)$ is not perfect, since the determinant maps $\\mathrm{diag}(\\lambda, 1, \\ldots, 1)$ to $\\lambda \\neq 1$.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.not_isPerfectGroup",
+   "catalogue": [
+    "O000737"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-norm-one",
+   "title": "F_{q^2} has an element λ ≠ 1 of norm one",
+   "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$. Then some $\\lambda \\neq 1$ in $\\mathbb{F}_{q^2}^\\times$ satisfies $\\lambda^{q+1} = 1$.",
+   "statement": "Catalogue.UnitaryGroupsOverFiniteFields.exists_norm_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-alg-of",
+   "title": "R[Sp_{2n}(K)] is the group algebra of Sp_{2n}(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[\\mathrm{Sp}_{2n}(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{Sp}_{2n}(K)$.",
+   "statement": "Catalogue.SymplecticGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000772"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{Sp}_{2n}(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.SymplecticGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000772"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{Sp}_{2n}(K)]$ is associative.",
+   "statement": "Catalogue.SymplecticGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000772"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{Sp}_{2n}(K)$ is not zero. Then the group algebra $F[\\mathrm{Sp}_{2n}(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.SymplecticGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000772"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{Sp}_{2n}(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.SymplecticGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000772"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-alg-of",
+   "title": "R[O_{2n+1}(K)] is the group algebra of O_{2n+1}(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[\\mathrm{O}_{2n+1}(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{O}_{2n+1}(K)$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000773"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{O}_{2n+1}(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000773"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{O}_{2n+1}(K)]$ is associative.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000773"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{O}_{2n+1}(K)$ is not zero. Then the group algebra $F[\\mathrm{O}_{2n+1}(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000773"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{O}_{2n+1}(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000773"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-alg-of",
+   "title": "R[O^+_{2n}(K)] is the group algebra of O^+_{2n}(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[\\mathrm{O}^+_{2n}(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{O}^+_{2n}(K)$.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000774"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{O}^+_{2n}(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000774"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{O}^+_{2n}(K)]$ is associative.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000774"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{O}^+_{2n}(K)$ is not zero. Then the group algebra $F[\\mathrm{O}^+_{2n}(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000774"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{O}^+_{2n}(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000774"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-alg-of",
+   "title": "R[O^-_{2n}(K)] is the group algebra of O^-_{2n}(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, $a \\in K$, and $n \\geq 1$. Then the algebra $R[\\mathrm{O}^-_{2n}(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{O}^-_{2n}(K)$.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000775"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, $a \\in K$, and $n \\geq 1$. Then the group algebra $R[\\mathrm{O}^-_{2n}(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000775"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, $a \\in K$, and $n \\geq 1$. Then the group algebra $R[\\mathrm{O}^-_{2n}(K)]$ is associative.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000775"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field, $a \\in K$, and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{O}^-_{2n}(K)$ is not zero. Then the group algebra $F[\\mathrm{O}^-_{2n}(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000775"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field, $a \\in K$, and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{O}^-_{2n}(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000775"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-alg-of",
+   "title": "R[U_n(q)] is the group algebra of U_n(q)",
+   "informal": "Let $R$ be a commutative ring, $q$ a power of a prime $p$, and $n \\geq 1$. Then the algebra $R[\\mathrm{U}_n(q)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{U}_n(q)$.",
+   "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000776"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $q$ a power of a prime $p$, and $n \\geq 1$. Then the group algebra $R[\\mathrm{U}_n(q)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000776"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $q$ a power of a prime $p$, and $n \\geq 1$. Then the group algebra $R[\\mathrm{U}_n(q)]$ is associative.",
+   "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000776"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $q$ be a power of a prime $p$ and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{U}_n(q)$ is not zero. Then the group algebra $F[\\mathrm{U}_n(q)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000776"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $q$ be a power of a prime $p$ and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{U}_n(q)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000776"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-alg-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $K$ be a field, $n \\geq 1$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{Sp}_{2n}(K)]$ is not commutative.",
+   "statement": "Catalogue.SymplecticGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000772"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-alg-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $K$ be a field, $n \\geq 2$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{O}^+_{2n}(K)]$ is not commutative.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000774"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-alg-commutative",
+   "title": "Commutative for n = 1",
+   "informal": "Let $q$ be a power of a prime $p$ and $R$ a commutative ring. Then the group algebra $R[\\mathrm{U}_1(q)]$ is commutative.",
+   "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000776"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-alg-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, let $n \\geq 2$, and let $R$ be a nonzero commutative ring. Then the group algebra $R[\\mathrm{U}_n(q)]$ is not commutative.",
+   "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000776"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-emb-gl",
+   "title": "GL_n(K) embeds into O_{2n+1}(K)",
+   "informal": "Let $K$ be a field and $n \\geq 0$. Then $A \\mapsto \\mathrm{diag}(1, A, (A^{-1})^\\top)$ is an injective homomorphism from $\\mathrm{GL}_n(K)$ to $\\mathrm{O}_{2n+1}(K)$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.embGL_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-t-w-not-commuting",
+   "title": "Two isometries of x_0^2 + x_1 y_1 that do not commute",
+   "informal": "Let $K$ be a field, let $t(x_0, x_1, y_1) \\coloneqq (-x_0 + y_1, -y_1, -2x_0 - x_1 + y_1)$, and let $w(x_0, x_1, y_1) \\coloneqq (-x_0, y_1, x_1)$. Then $t$ and $w$ are isometries of $x_0^2 + x_1 y_1$ with $tw \\neq wt$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.t_mul_w_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-commutator-t-w",
+   "title": "The commutator of t and w is the inverse of t",
+   "informal": "Let $K$ be a field, and let $t$ and $w$ be the isometries of $x_0^2 + x_1 y_1$ given by the conjugation of trace-zero matrices by $\\begin{pmatrix} 0 & -1 \\\\ 1 & -1 \\end{pmatrix}$ and by $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$. Then $[t, w] = t^{-1}$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.commutator_t_w",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-commutator-tinv-w",
+   "title": "The commutator of the inverse of t and w is t",
+   "informal": "Let $K$ be a field, and let $t$ and $w$ be the isometries of $x_0^2 + x_1 y_1$ given by the conjugation of trace-zero matrices by $\\begin{pmatrix} 0 & -1 \\\\ 1 & -1 \\end{pmatrix}$ and by $\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$. Then $[t^{-1}, w] = t$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.commutator_tInv_w",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-not-abelian",
+   "title": "O_{2n+1}(K) is not abelian",
+   "informal": "Let $K$ be a field and $n \\geq 1$. Then $\\mathrm{O}_{2n+1}(K)$ is not abelian: for $n = 1$ the isometries $t$ and $w$ do not commute, and for $n \\geq 2$ the group contains $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000734"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-not-nilpotent",
+   "title": "O_{2n+1}(K) is not nilpotent",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$. Then $\\mathrm{O}_{2n+1}(K)$ is not nilpotent: for $n = 1$ the iterated commutators $[t, w, \\ldots, w]$ alternate between $t^{-1} \\neq 1$ and $t \\neq 1$, and for $n \\geq 2$ the group contains $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isNilpotentGroup",
+   "catalogue": [
+    "O000734"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-not-solvable-gl",
+   "title": "O_{2n+1}(K) is not solvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{O}_{2n+1}(K)$ is not solvable, since it contains $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isSolvableGroup_of_three_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-not-solvable-f3",
+   "title": "O_5(F_3) is not solvable",
+   "informal": "Let $\\mathrm{O}_5(\\mathbb{F}_3)$ be the isometry group of $x_0^2 + x_1 y_1 + x_2 y_2$ over $\\mathbb{F}_3$. Then $\\mathrm{O}_5(\\mathbb{F}_3)$ is not solvable, since two listed isometries generate a perfect subgroup of order $60$, certified by commutator words.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isSolvableGroup_F3",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-not-solvable",
+   "title": "O_{2n+1}(K) is not solvable for n ≥ 2",
+   "informal": "Let $K$ be a finite field of characteristic other than two and $n \\geq 2$. Then $\\mathrm{O}_{2n+1}(K)$ is not solvable: for $n \\geq 3$ it contains $\\mathrm{GL}_n(K)$, for $n = 2$ and $|K| \\geq 5$ it contains the perfect group $\\mathrm{SL}_2(K)$, and for $|K| = 3$ it contains a copy of $\\mathrm{O}_5(\\mathbb{F}_3)$.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isSolvableGroup",
+   "catalogue": [
+    "O000734"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-two-dichotomy",
+   "title": "Every element of O^+_2(K) is diagonal or antidiagonal",
+   "informal": "Let $K$ be a field and let $g = \\begin{pmatrix} p & q \\\\ r & s \\end{pmatrix}$ preserve $x_1 y_1$. Then $q = r = 0$ or $p = s = 0$, since $pr = qs = 0$ and $ps + qr = 1$.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields.isDiag_or_isAnti",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-two-commutator",
+   "title": "The commutators of O^+_2(K) are diagonal",
+   "informal": "Let $K$ be a field. Then every commutator of $\\mathrm{O}^+_2(K)$ is diagonal, since a product of two elements is diagonal exactly when both or neither factor is diagonal.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields.commutator_le_diag",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oplus-solvable-one",
+   "title": "O^+_2(K) is solvable",
+   "informal": "Let $K$ be a field. Then $\\mathrm{O}^+_2(K)$ is solvable, since its commutators are diagonal and diagonal matrices commute.",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields.isSolvableGroup_one",
+   "catalogue": [
+    "O000735"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-sigma-mu",
+   "title": "Two isometries of the anisotropic plane that do not commute",
+   "informal": "Let $K$ be a field, $a \\in K$ with $a \\neq 0$, and $n \\geq 1$, and let $\\sigma$ and $\\mu$ act on $z_1, z_2$ by $\\sigma(z_1, z_2) \\coloneqq (z_1 + z_2, -z_2)$ and $\\mu(z_1, z_2) \\coloneqq ((a^{-1} - 1) z_1 + z_2, -a^{-1} z_1 - z_2)$ and fix the other coordinates. Then $\\sigma$ and $\\mu$ lie in $\\mathrm{O}^-_{2n}(K)$ and $\\sigma \\mu \\neq \\mu \\sigma$.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupsOverFiniteFields.sigma_mul_mu_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-not-abelian",
+   "title": "O^-_{2n}(K) is not abelian",
+   "informal": "Let $K$ be a field, let $a \\in K$ be such that $X^2 + X + a$ has no root in $K$, and let $n \\geq 1$. Then $\\mathrm{O}^-_{2n}(K)$ is not abelian, since $a \\neq 0$ and the isometries $\\sigma$ and $\\mu$ of the anisotropic plane do not commute.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000736"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "oodd-alg-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $K$ be a field, $n \\geq 1$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{O}_{2n+1}(K)]$ is not commutative.",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000773"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-alg-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $K$ be a field, let $a \\in K$ be such that $X^2 + X + a$ has no root in $K$, let $n \\geq 1$, and let $R$ be a nonzero commutative ring. Then the group algebra $R[\\mathrm{O}^-_{2n}(K)]$ is not commutative.",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000775"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  }
+ ]
+}

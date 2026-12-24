@@ -1,0 +1,827 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the geometric algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.CliffordGeometric",
+   "Catalogue.Properties.PauliAlgebra",
+   "Catalogue.Properties.SpacetimeAlgebra",
+   "Catalogue.Properties.DiracAlgebra",
+   "Catalogue.Properties.ProjectiveGeometricAlgebra",
+   "Catalogue.Properties.MotorAlgebra",
+   "Catalogue.Properties.ConformalGeometricAlgebra"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra of structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and an array $T = (T_{ijk})$ of elements of $R$ indexed by $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-blade-swaps",
+   "title": "Number of inversions",
+   "declaration": "Catalogue.Blade.swaps",
+   "informal": "For $m, a, b \\in \\mathbb{N}$, let $S$ and $T$ be the sets of binary digits below $m$ of $a$ and $b$. Then $N(S, T) \\coloneqq |\\{(s, t) \\in S \\times T : s > t\\}|$."
+  },
+  {
+   "id": "def-blade-sign",
+   "title": "Sign of a product of blades",
+   "declaration": "Catalogue.Blade.sign",
+   "informal": "For a commutative ring $R$, $m \\in \\mathbb{N}$, $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, and $a, b \\in \\mathbb{N}$ with sets of binary digits $S$ and $T$ below $m$, the sign is $\\sigma_\\varepsilon(S, T) \\coloneqq (-1)^{N(S, T)} \\prod_{s \\in S \\cap T} \\varepsilon_s$."
+  },
+  {
+   "id": "def-blade-tensor",
+   "title": "Clifford structure constants",
+   "declaration": "Catalogue.Blade.tensor",
+   "informal": "For a commutative ring $R$, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, let $a \\oplus b$ be the bitwise exclusive or. The Clifford structure constants of $\\varepsilon$ are $T^\\varepsilon_{abc} \\coloneqq \\sigma_\\varepsilon(a, b)$ if $a \\oplus b = c$ and $T^\\varepsilon_{abc} \\coloneqq 0$ otherwise, for $a, b, c < 2^m$, so that the blades $e_S$ of $\\mathrm{StructAlg}(R, T^\\varepsilon)$ multiply as $e_S e_T = \\sigma_\\varepsilon(S, T)\\, e_{S \\triangle T}$ and the generator $e_{\\{s\\}}$ squares to $\\varepsilon_s$."
+  },
+  {
+   "id": "def-blade-even",
+   "title": "Blades of even grade",
+   "declaration": "Catalogue.Blade.even",
+   "informal": "For $m, k \\in \\mathbb{N}$, let $\\pi(k) \\in \\{0, 1\\}$ be the parity of the number of binary digits of $k$ below $m$. Then $\\mathrm{even}_m(k) \\coloneqq 2k + \\pi(k)$, which for $k < 2^{m-1}$ is the index of the $k$-th subset of $\\{0, \\ldots, m - 1\\}$ of even size in increasing order."
+  },
+  {
+   "id": "def-blade-even-tensor",
+   "title": "Even Clifford structure constants",
+   "declaration": "Catalogue.Blade.evenTensor",
+   "informal": "For a commutative ring $R$, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, the even Clifford structure constants of $\\varepsilon$ are $T^{\\varepsilon, +}_{abc} \\coloneqq T^\\varepsilon_{\\mathrm{even}_m(a)\\, \\mathrm{even}_m(b)\\, \\mathrm{even}_m(c)}$ for $a, b, c < 2^{m-1}$, the products of the blades of even grade."
+  },
+  {
+   "id": "def-cl-algebra",
+   "title": "Clifford algebra",
+   "declaration": "Catalogue.CliffordAlgebras",
+   "informal": "For a commutative ring $R$ and $p, q \\in \\mathbb{N}$, let $m \\coloneqq p + q$ and let $\\varepsilon_s \\coloneqq 1$ for $s < p$ and $\\varepsilon_s \\coloneqq -1$ for $s \\ge p$. The Clifford algebra $Cl_{p,q}(R)$ is $R^{2^m}$ with the basis of blades $e_S$, $S \\subseteq \\{0, \\ldots, m - 1\\}$ given by the binary digits of the index, and the product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\prod_{s \\in S \\cap T} \\varepsilon_s\\, e_{S \\triangle T}$."
+  },
+  {
+   "id": "def-dcl-square",
+   "title": "Squares of the generators",
+   "declaration": "Catalogue.DegenerateCliffordAlgebras.square",
+   "informal": "For a commutative ring $R$, $p, q, r \\in \\mathbb{N}$, and $i < p + q + r$, the square of the generator $e_{i+1}$ is $\\varepsilon_i \\coloneqq 0$ for $i < r$, $\\varepsilon_i \\coloneqq 1$ for $r \\le i < r + p$, and $\\varepsilon_i \\coloneqq -1$ for $i \\ge r + p$."
+  },
+  {
+   "id": "def-dcl-algebra",
+   "title": "Degenerate Clifford algebra",
+   "declaration": "Catalogue.DegenerateCliffordAlgebras",
+   "informal": "For a commutative ring $R$ and $p, q, r \\in \\mathbb{N}$, let $m \\coloneqq p + q + r$. The degenerate Clifford algebra $Cl_{p,q,r}(R)$ is $R^{2^m}$ with the basis of blades $e_S$, $S \\subseteq \\{0, \\ldots, m - 1\\}$ given by the binary digits of the index, and the product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\prod_{s \\in S \\cap T} \\varepsilon_s\\, e_{S \\triangle T}$, where the first $r$ generators square to $0$, the next $p$ to $1$, and the last $q$ to $-1$."
+  },
+  {
+   "id": "def-ecl-algebra",
+   "title": "Even Clifford algebra",
+   "declaration": "Catalogue.EvenCliffordAlgebras",
+   "informal": "For a commutative ring $R$ and $p, q, r \\in \\mathbb{N}$, let $m \\coloneqq p + q + r$. The even Clifford algebra $Cl^+_{p,q,r}(R)$ is $R^{2^{m-1}}$, whose $k$-th basis vector is the blade $e_S$ of $Cl_{p,q,r}(R)$ with index $\\mathrm{even}_m(k)$, with the product of $Cl_{p,q,r}(R)$."
+  },
+  {
+   "id": "def-pauli-algebra",
+   "title": "Pauli algebra",
+   "declaration": "Catalogue.PauliAlgebra",
+   "informal": "For a commutative ring $R$, the Pauli algebra over $R$ is the Clifford algebra $Cl_{3,0}(R)$."
+  },
+  {
+   "id": "def-sta-algebra",
+   "title": "Spacetime algebra",
+   "declaration": "Catalogue.SpacetimeAlgebra",
+   "informal": "For a commutative ring $R$, the spacetime algebra over $R$ is the Clifford algebra $Cl_{1,3}(R)$, whose generators $\\gamma_0, \\gamma_1, \\gamma_2, \\gamma_3$ square to $1, -1, -1, -1$."
+  },
+  {
+   "id": "def-dirac-algebra",
+   "title": "Dirac algebra",
+   "declaration": "Catalogue.DiracAlgebra",
+   "informal": "For a commutative ring $R$, the Dirac algebra over $R$ is the Clifford algebra $Cl_{1,3}(R)$, whose generators $\\gamma^0, \\gamma^1, \\gamma^2, \\gamma^3$ square to $1, -1, -1, -1$."
+  },
+  {
+   "id": "def-pga-algebra",
+   "title": "Projective geometric algebra",
+   "declaration": "Catalogue.ProjectiveGeometricAlgebra",
+   "informal": "For a commutative ring $R$, projective geometric algebra over $R$ is the degenerate Clifford algebra $Cl_{3,0,1}(R)$, whose generators $e_0, e_1, e_2, e_3$ square to $0, 1, 1, 1$."
+  },
+  {
+   "id": "def-motor-algebra",
+   "title": "Motor algebra",
+   "declaration": "Catalogue.MotorAlgebra",
+   "informal": "For a commutative ring $R$, the motor algebra over $R$ is the even Clifford algebra $Cl^+_{3,0,1}(R)$, the span of the blades of even grade of projective geometric algebra."
+  },
+  {
+   "id": "def-cga-algebra",
+   "title": "Conformal geometric algebra",
+   "declaration": "Catalogue.ConformalGeometricAlgebra",
+   "informal": "For a commutative ring $R$, conformal geometric algebra over $R$ is the Clifford algebra $Cl_{4,1}(R)$, whose generators $e_1, \\ldots, e_5$ square to $1, 1, 1, 1, -1$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-division-algebra",
+   "title": "Division algebra",
+   "declaration": "Catalogue.Properties.IsDivisionAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is a division algebra when $A$ has an element other than $0$ and, for every $a \\ne 0$ in $A$, the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijections of $A$."
+  },
+  {
+   "id": "def-simple",
+   "title": "Simple",
+   "declaration": "Catalogue.Properties.IsSimple",
+   "informal": "A ring $A$, not necessarily unital or associative, is simple when $A \\ne 0$ and its only two-sided ideals are $0$ and $A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when $A$, as a left module over itself, is a direct sum of simple modules."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pauli-unital",
+   "title": "The Pauli algebra is unital",
+   "informal": "Let $R$ be a commutative ring. Then the Pauli algebra $Cl_{3,0}$ over $R$ is unital.",
+   "statement": "Catalogue.PauliAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000342"
+   ]
+  },
+  {
+   "id": "pauli-associative",
+   "title": "The Pauli algebra is associative",
+   "informal": "Let $R$ be a commutative ring. Then the Pauli algebra $Cl_{3,0}$ over $R$ is associative.",
+   "statement": "Catalogue.PauliAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000342"
+   ]
+  },
+  {
+   "id": "pauli-not-commutative",
+   "title": "Not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$. Then the Pauli algebra $Cl_{3,0}$ over $R$ is not commutative.",
+   "statement": "Catalogue.PauliAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000342"
+   ]
+  },
+  {
+   "id": "pauli-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the Pauli algebra $Cl_{3,0}$ over $R$ is commutative.",
+   "statement": "Catalogue.PauliAlgebra.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000342"
+   ]
+  },
+  {
+   "id": "pauli-not-division",
+   "title": "Not a division algebra",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the Pauli algebra $Cl_{3,0}$ over $R$ is not a division algebra.",
+   "statement": "Catalogue.PauliAlgebra.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000342"
+   ]
+  },
+  {
+   "id": "pauli-semisimple",
+   "title": "Semisimple over a field with 2 ≠ 0",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$. Then the Pauli algebra $Cl_{3,0}$ over $F$ is semisimple.",
+   "statement": "Catalogue.PauliAlgebra.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000342"
+   ]
+  },
+  {
+   "id": "pauli-simple",
+   "title": "Simple over a field in which −1 is not a square",
+   "informal": "Let $F$ be a field in which $-1$ is not a square, such as $\\mathbb{R}$. Then the Pauli algebra $Cl_{3,0}$ over $F$ is simple.",
+   "statement": "Catalogue.PauliAlgebra.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000342"
+   ]
+  },
+  {
+   "id": "pauli-pseudoscalar",
+   "title": "The pseudoscalar squares to −1",
+   "informal": "Let $R$ be a commutative ring, and let $\\varepsilon_s \\coloneqq 1$ for $s < 3$. Then $\\sigma_\\varepsilon(S, S) = -1$ for $S = \\{0, 1, 2\\}$, so that the pseudoscalar $e_{123}$ of $Cl_{3,0}(R)$ squares to $-1$.",
+   "statement": "Catalogue.PauliAlgebra.sign_pseudoscalar",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PauliAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "sta-unital",
+   "title": "The spacetime algebra is unital",
+   "informal": "Let $R$ be a commutative ring. Then the spacetime algebra $Cl_{1,3}$ over $R$ is unital.",
+   "statement": "Catalogue.SpacetimeAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpacetimeAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000343"
+   ]
+  },
+  {
+   "id": "sta-associative",
+   "title": "The spacetime algebra is associative",
+   "informal": "Let $R$ be a commutative ring. Then the spacetime algebra $Cl_{1,3}$ over $R$ is associative.",
+   "statement": "Catalogue.SpacetimeAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpacetimeAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000343"
+   ]
+  },
+  {
+   "id": "sta-not-commutative",
+   "title": "Not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$. Then the spacetime algebra $Cl_{1,3}$ over $R$ is not commutative.",
+   "statement": "Catalogue.SpacetimeAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpacetimeAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000343"
+   ]
+  },
+  {
+   "id": "sta-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the spacetime algebra $Cl_{1,3}$ over $R$ is commutative.",
+   "statement": "Catalogue.SpacetimeAlgebra.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpacetimeAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000343"
+   ]
+  },
+  {
+   "id": "sta-not-division",
+   "title": "Not a division algebra",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the spacetime algebra $Cl_{1,3}$ over $R$ is not a division algebra.",
+   "statement": "Catalogue.SpacetimeAlgebra.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpacetimeAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000343"
+   ]
+  },
+  {
+   "id": "sta-simple",
+   "title": "Simple over a field with 2 ≠ 0",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$. Then the spacetime algebra $Cl_{1,3}$ over $F$ is simple.",
+   "statement": "Catalogue.SpacetimeAlgebra.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpacetimeAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000343"
+   ]
+  },
+  {
+   "id": "dirac-unital",
+   "title": "The Dirac algebra is unital",
+   "informal": "Let $R$ be a commutative ring. Then the Dirac algebra $Cl_{1,3}$ over $R$ is unital.",
+   "statement": "Catalogue.DiracAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DiracAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000344"
+   ]
+  },
+  {
+   "id": "dirac-associative",
+   "title": "The Dirac algebra is associative",
+   "informal": "Let $R$ be a commutative ring. Then the Dirac algebra $Cl_{1,3}$ over $R$ is associative.",
+   "statement": "Catalogue.DiracAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DiracAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000344"
+   ]
+  },
+  {
+   "id": "dirac-not-commutative",
+   "title": "Not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$. Then the Dirac algebra $Cl_{1,3}$ over $R$ is not commutative.",
+   "statement": "Catalogue.DiracAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DiracAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000344"
+   ]
+  },
+  {
+   "id": "dirac-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the Dirac algebra $Cl_{1,3}$ over $R$ is commutative.",
+   "statement": "Catalogue.DiracAlgebra.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DiracAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000344"
+   ]
+  },
+  {
+   "id": "dirac-not-division",
+   "title": "Not a division algebra",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the Dirac algebra $Cl_{1,3}$ over $R$ is not a division algebra.",
+   "statement": "Catalogue.DiracAlgebra.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DiracAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000344"
+   ]
+  },
+  {
+   "id": "dirac-simple",
+   "title": "Simple over a field with 2 ≠ 0",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$. Then the Dirac algebra $Cl_{1,3}$ over $F$ is simple.",
+   "statement": "Catalogue.DiracAlgebra.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DiracAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000344"
+   ]
+  },
+  {
+   "id": "pga-unital",
+   "title": "The projective geometric algebra is unital",
+   "informal": "Let $R$ be a commutative ring. Then the projective geometric algebra $Cl_{3,0,1}$ over $R$ is unital.",
+   "statement": "Catalogue.ProjectiveGeometricAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000345"
+   ]
+  },
+  {
+   "id": "pga-associative",
+   "title": "The projective geometric algebra is associative",
+   "informal": "Let $R$ be a commutative ring. Then the projective geometric algebra $Cl_{3,0,1}$ over $R$ is associative.",
+   "statement": "Catalogue.ProjectiveGeometricAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000345"
+   ]
+  },
+  {
+   "id": "pga-not-commutative",
+   "title": "Not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$. Then the projective geometric algebra $Cl_{3,0,1}$ over $R$ is not commutative.",
+   "statement": "Catalogue.ProjectiveGeometricAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000345"
+   ]
+  },
+  {
+   "id": "pga-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the projective geometric algebra $Cl_{3,0,1}$ over $R$ is commutative.",
+   "statement": "Catalogue.ProjectiveGeometricAlgebra.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000345"
+   ]
+  },
+  {
+   "id": "pga-not-division",
+   "title": "Not a division algebra",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the projective geometric algebra $Cl_{3,0,1}$ over $R$ is not a division algebra.",
+   "statement": "Catalogue.ProjectiveGeometricAlgebra.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000345"
+   ]
+  },
+  {
+   "id": "pga-not-simple",
+   "title": "Not simple",
+   "informal": "Let $R$ be a nonzero commutative ring, such as a field. Then projective geometric algebra $Cl_{3,0,1}$ over $R$ is not simple.",
+   "statement": "Catalogue.ProjectiveGeometricAlgebra.not_isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000345"
+   ]
+  },
+  {
+   "id": "pga-not-semisimple",
+   "title": "Not semisimple",
+   "informal": "Let $R$ be a nonzero commutative ring, such as a field. Then projective geometric algebra $Cl_{3,0,1}$ over $R$ is not semisimple.",
+   "statement": "Catalogue.ProjectiveGeometricAlgebra.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000345"
+   ]
+  },
+  {
+   "id": "motor-unital",
+   "title": "The motor algebra is unital",
+   "informal": "Let $R$ be a commutative ring. Then the motor algebra $Cl^+_{3,0,1}$ over $R$ is unital.",
+   "statement": "Catalogue.MotorAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotorAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000346"
+   ]
+  },
+  {
+   "id": "motor-associative",
+   "title": "The motor algebra is associative",
+   "informal": "Let $R$ be a commutative ring. Then the motor algebra $Cl^+_{3,0,1}$ over $R$ is associative.",
+   "statement": "Catalogue.MotorAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotorAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000346"
+   ]
+  },
+  {
+   "id": "motor-not-commutative",
+   "title": "Not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$. Then the motor algebra $Cl^+_{3,0,1}$ over $R$ is not commutative.",
+   "statement": "Catalogue.MotorAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotorAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000346"
+   ]
+  },
+  {
+   "id": "motor-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the motor algebra $Cl^+_{3,0,1}$ over $R$ is commutative.",
+   "statement": "Catalogue.MotorAlgebra.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotorAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000346"
+   ]
+  },
+  {
+   "id": "motor-not-division",
+   "title": "Not a division algebra",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the motor algebra $Cl^+_{3,0,1}$ over $R$ is not a division algebra.",
+   "statement": "Catalogue.MotorAlgebra.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotorAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000346"
+   ]
+  },
+  {
+   "id": "motor-not-simple",
+   "title": "Not simple",
+   "informal": "Let $R$ be a nonzero commutative ring, such as a field. Then the motor algebra $Cl^+_{3,0,1}$ over $R$ is not simple.",
+   "statement": "Catalogue.MotorAlgebra.not_isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotorAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000346"
+   ]
+  },
+  {
+   "id": "motor-not-semisimple",
+   "title": "Not semisimple",
+   "informal": "Let $R$ be a nonzero commutative ring, such as a field. Then the motor algebra $Cl^+_{3,0,1}$ over $R$ is not semisimple.",
+   "statement": "Catalogue.MotorAlgebra.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotorAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000346"
+   ]
+  },
+  {
+   "id": "cga-unital",
+   "title": "The conformal geometric algebra is unital",
+   "informal": "Let $R$ be a commutative ring. Then the conformal geometric algebra $Cl_{4,1}$ over $R$ is unital.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000347"
+   ]
+  },
+  {
+   "id": "cga-associative",
+   "title": "The conformal geometric algebra is associative",
+   "informal": "Let $R$ be a commutative ring. Then the conformal geometric algebra $Cl_{4,1}$ over $R$ is associative.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000347"
+   ]
+  },
+  {
+   "id": "cga-not-commutative",
+   "title": "Not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$. Then the conformal geometric algebra $Cl_{4,1}$ over $R$ is not commutative.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000347"
+   ]
+  },
+  {
+   "id": "cga-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the conformal geometric algebra $Cl_{4,1}$ over $R$ is commutative.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000347"
+   ]
+  },
+  {
+   "id": "cga-not-division",
+   "title": "Not a division algebra",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the conformal geometric algebra $Cl_{4,1}$ over $R$ is not a division algebra.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000347"
+   ]
+  },
+  {
+   "id": "cga-semisimple",
+   "title": "Semisimple over a field with 2 ≠ 0",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$. Then conformal geometric algebra $Cl_{4,1}$ over $F$ is semisimple.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000347"
+   ]
+  },
+  {
+   "id": "cga-simple",
+   "title": "Simple over a field in which −1 is not a square",
+   "informal": "Let $F$ be a field in which $-1$ is not a square, such as $\\mathbb{R}$. Then conformal geometric algebra $Cl_{4,1}$ over $F$ is simple.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000347"
+   ]
+  },
+  {
+   "id": "cga-pseudoscalar",
+   "title": "The pseudoscalar squares to −1",
+   "informal": "Let $R$ be a commutative ring, and let $\\varepsilon_s \\coloneqq 1$ for $s < 4$ and $\\varepsilon_4 \\coloneqq -1$. Then $\\sigma_\\varepsilon(S, S) = -1$ for $S = \\{0, 1, 2, 3, 4\\}$, so that the pseudoscalar $e_{12345}$ of $Cl_{4,1}(R)$ squares to $-1$.",
+   "statement": "Catalogue.ConformalGeometricAlgebra.sign_pseudoscalar",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ConformalGeometricAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-simple-even",
+   "title": "Simple for an even number of generators",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, let $m$ be even, let $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to F$ satisfy $\\varepsilon_i \\ne 0$ for every $i$, and let $T$ be equal to the Clifford structure constants $T^\\varepsilon$. Then $\\mathrm{StructAlg}(F, T)$ is simple.",
+   "statement": "Catalogue.Blade.isSimple_of_even",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-reduction-odd",
+   "title": "Reduction to the identity and the pseudoscalar",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, let $m$ be odd, let $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to F$ satisfy $\\varepsilon_i \\ne 0$ for every $i$, let $X \\subseteq \\mathrm{StructAlg}(F, T^\\varepsilon)$ be closed under subtraction and under multiplication by every element on either side, and let $x \\in X$ be nonzero. Then $\\alpha e_\\emptyset + \\beta \\omega \\in X$ for some $\\alpha \\ne 0$ and $\\beta$ in $F$, where $\\omega$ is the pseudoscalar $e_{\\{0, \\ldots, m - 1\\}}$.",
+   "statement": "Catalogue.Blade.exists_smul_unit_add_mem_of_odd",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-simple-odd",
+   "title": "Simple for an odd number of generators",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, let $m$ be odd, let $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to F$ satisfy $\\varepsilon_i \\ne 0$ for every $i$ and be such that $u \\coloneqq \\sigma_\\varepsilon(S, S)$ for $S = \\{0, \\ldots, m - 1\\}$ is not a square in $F$, and let $T$ be equal to $T^\\varepsilon$. Then $\\mathrm{StructAlg}(F, T)$ is simple.",
+   "statement": "Catalogue.Blade.isSimple_of_odd",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-semisimple-odd",
+   "title": "Semisimple for an odd number of generators",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, let $m$ be odd, let $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to F$ satisfy $\\varepsilon_i \\ne 0$ for every $i$, let $T$ be equal to $T^\\varepsilon$, and let the product of $A \\coloneqq \\mathrm{StructAlg}(F, T)$ be associative with two-sided identity $e_\\emptyset$, as it is. Then $A$, as a ring with identity $e_\\emptyset$, is semisimple.",
+   "statement": "Catalogue.Blade.isSemisimple_of_odd",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-zero-divisors",
+   "title": "A generator that squares to 1 gives zero divisors",
+   "informal": "Let $R$ be a nonzero commutative ring, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$ with $\\varepsilon_i = 1$, and let $T$ be equal to $T^\\varepsilon$. Then $\\mathrm{StructAlg}(R, T)$ is not a division algebra.",
+   "statement": "Catalogue.Blade.not_isDivisionAlgebra_of_square_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-null-square",
+   "title": "A generator that squares to 0 rules out division",
+   "informal": "Let $R$ be a nonzero commutative ring, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$ with $\\varepsilon_i = 0$, and let $T$ be equal to $T^\\varepsilon$. Then $\\mathrm{StructAlg}(R, T)$ is not a division algebra.",
+   "statement": "Catalogue.Blade.not_isDivisionAlgebra_of_square_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-null-sandwich",
+   "title": "A null generator gives e_S x e_S = 0",
+   "informal": "Let $R$ be a commutative ring, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$ with $\\varepsilon_{i_0} = 0$, and let $S \\subseteq \\{0, \\ldots, m - 1\\}$ contain $i_0$. Then $e_S x e_S = 0$ for every $x \\in \\mathrm{StructAlg}(R, T^\\varepsilon)$.",
+   "statement": "Catalogue.Blade.basis_mul_mul_basis_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-even-null-sandwich",
+   "title": "A null generator gives e_S x e_S = 0 in the even subalgebra",
+   "informal": "Let $R$ be a commutative ring, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$ with $\\varepsilon_{i_0} = 0$, and let $a < 2^{m-1}$ be such that the blade with index $\\mathrm{even}_m(a)$ contains $i_0$. Then $e_a x e_a = 0$ for every $x \\in \\mathrm{StructAlg}(R, T^{\\varepsilon, +})$.",
+   "statement": "Catalogue.Blade.basis_mul_mul_basis_eq_zero_even",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  }
+ ]
+}

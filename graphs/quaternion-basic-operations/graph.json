@@ -12,7 +12,7 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "243f2bd04496435b332f80cb4032ebfbd5ad20010dc06cf0cd175bdddd3e796b",
+    "manifest_sha256": "a270c88b7468531abc534fa2546a8bee40a277d6d6d4bd92fb269bc512f5697d",
     "modules": [
       "QuaternionComplexity.Addition",
       "QuaternionComplexity.Totals",
@@ -283,12 +283,93 @@
       "source": "/-- A front describes the full region of achievable upper budgets.\nRedundancy of the list is ruled out by the minimality condition. -/\nstructure IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop where\n  realizes : ∀ x ∈ points, atCost x.1 x.2\n  covers : ∀ p g, atCost p g → ∃ x ∈ points, x.1 ≤ p ∧ x.2 ≤ g\n  minimal : ∀ x ∈ points, ∀ y ∈ points, x.1 ≤ y.1 → x.2 ≤ y.2 → x = y",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L122",
       "used_by": [
+        "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.addition_front",
         "QuaternionComplexity.conjugation_front",
         "QuaternionComplexity.normSq_front",
         "QuaternionComplexity.square_front"
       ],
       "uses": []
+    },
+    "QuaternionComplexity.IsFront.optimalTotal": {
+      "display_name": "QuaternionComplexity.IsFront.optimalTotal",
+      "doc": null,
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "List",
+          "origin": "lean"
+        },
+        {
+          "name": "List.instMembership",
+          "origin": "lean"
+        },
+        {
+          "name": "Membership.mem",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 10,
+      "module": "QuaternionComplexity.Totals",
+      "name": "QuaternionComplexity.IsFront.optimalTotal",
+      "private": false,
+      "sha256": "e9cc6c0755ef179b5f3b303325d843abe38c473d4e0862f21e6915a603cc3b6f",
+      "signature": "QuaternionComplexity.IsFront.optimalTotal {A : ℕ → ℕ → Prop} {P : List (ℕ × ℕ)} {n : ℕ}\n  (h : QuaternionComplexity.IsFront A P) (lb : ∀ x ∈ P, n ≤ x.1 + x.2) (ub : ∃ x ∈ P, x.1 + x.2 = n) :\n  QuaternionComplexity.OptimalTotal A n",
+      "source": "theorem IsFront.optimalTotal {A : ℕ → ℕ → Prop} {P : List (ℕ × ℕ)} {n : ℕ} (h : IsFront A P)\n    (lb : ∀ x ∈ P, n ≤ x.1 + x.2) (ub : ∃ x ∈ P, x.1 + x.2 = n) :\n    OptimalTotal A n where\n  lower",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L10",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.OptimalTotal"
+      ]
     },
     "QuaternionComplexity.Net": {
       "display_name": "QuaternionComplexity.Net",
@@ -539,6 +620,7 @@
       "source": "structure OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop where\n  lower : ∀ p g, A p g → k ≤ p + g\n  attains : ∃ p g, A p g ∧ p + g = k",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean#L10",
       "used_by": [
+        "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.addition_4",
         "QuaternionComplexity.conjugation_0",
         "QuaternionComplexity.normSq_7",
@@ -1947,6 +2029,16 @@
   },
   "edges": [
     {
+      "kind": "definition",
+      "source": "addition",
+      "target": "addition-front"
+    },
+    {
+      "kind": "definition",
+      "source": "addition",
+      "target": "addition-total"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.addition_4",
@@ -1956,6 +2048,16 @@
       "target": "addition-total"
     },
     {
+      "kind": "definition",
+      "source": "conjugation",
+      "target": "conjugation-front"
+    },
+    {
+      "kind": "definition",
+      "source": "conjugation",
+      "target": "conjugation-total"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.conjugation_0",
@@ -1963,6 +2065,86 @@
       ],
       "source": "conjugation-front",
       "target": "conjugation-total"
+    },
+    {
+      "kind": "definition",
+      "source": "dyadic-program",
+      "target": "general-at"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "addition-front"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "addition-total"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "conjugation-front"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "conjugation-total"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "norm-front"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "norm-total"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "square-front"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "square-total"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "conjugation"
+    },
+    {
+      "kind": "definition",
+      "source": "hamilton-product",
+      "target": "square"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "addition-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "conjugation-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "norm-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "optimal-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "square-total"
     },
     {
       "kind": "proof",
@@ -1976,11 +2158,92 @@
     {
       "kind": "proof",
       "path": [
+        "QuaternionComplexity.addition_4",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "addition-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.conjugation_0",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "conjugation-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.normSq_7",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "norm-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.square_11",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "square-total"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "addition-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "conjugation-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "norm-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "optimal-total"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "square-front"
+    },
+    {
+      "kind": "definition",
+      "source": "square",
+      "target": "square-front"
+    },
+    {
+      "kind": "definition",
+      "source": "square",
+      "target": "square-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
         "QuaternionComplexity.square_11",
         "QuaternionComplexity.square_front"
       ],
       "source": "square-front",
       "target": "square-total"
+    },
+    {
+      "kind": "definition",
+      "source": "squared-norm",
+      "target": "norm-front"
+    },
+    {
+      "kind": "definition",
+      "source": "squared-norm",
+      "target": "norm-total"
     }
   ],
   "lemmas": {
@@ -2168,6 +2431,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "conjugation-front",
+      "informal": "Let $F$ be a field. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that send a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its conjugate $\\bar x = x_0 - x_1 i - x_2 j - x_3 k$ is the single pair $(0, 0)$.",
       "lemmas": [
         "QuaternionComplexity.front_single"
       ],
@@ -2219,6 +2483,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "conjugation-total",
+      "informal": "Let $F$ be a field. Then the least total number of products and additions in a dyadic straight-line program over $F$ that sends a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its conjugate $\\bar x = x_0 - x_1 i - x_2 j - x_3 k$ is $0$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.conjugation_front"
@@ -2271,6 +2536,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "addition-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that compute the sum of two quaternions over $F$ is the single pair $(0, 4)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.add4_attains",
         "QuaternionComplexity.addition_bounds",
@@ -2323,6 +2589,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "addition-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that computes the sum of two quaternions over $F$ is $4$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.addition_front"
@@ -2374,6 +2641,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "norm-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that send a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its squared norm $x_0^2 + x_1^2 + x_2^2 + x_3^2$ is the single pair $(4, 3)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.norm4_attains",
         "QuaternionComplexity.front_single",
@@ -2428,6 +2696,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "norm-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that sends a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its squared norm $x_0^2 + x_1^2 + x_2^2 + x_3^2$ is $7$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.normSq_front"
@@ -2481,6 +2750,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "square-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that send a quaternion $x$ over $F$ to its square $x^2$ consists of $(6, 5)$ and $(7, 4)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.square6_attains",
         "QuaternionComplexity.Witness.square7_attains",
@@ -2535,6 +2805,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "square-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that sends a quaternion $x$ over $F$ to its square $x^2$ is $11$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.square_front"
@@ -2572,6 +2843,268 @@
       "witness": "QuaternionComplexity.square_11",
       "witness_module": "QuaternionComplexity.Totals",
       "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F] [CharZero.{u_1} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.GeneralAt.{u_1} QuaternionComplexity.square.{u_1}) 11"
+    },
+    {
+      "axioms": [],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [
+        "QuaternionComplexity.IsFront"
+      ],
+      "id": "optimal-total",
+      "informal": "Let $A$ be a predicate on pairs of nonnegative integers with Pareto front $P$, and let $n \\ge 0$ be such that $p + g \\ge n$ for every $(p, g)$ in $P$ and $p + g = n$ for some $(p, g)$ in $P$. Then $n$ is the least total of $A$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.OptimalTotal"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.Totals",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L10"
+        }
+      ],
+      "statement": "QuaternionComplexity.IsFront.optimalTotal",
+      "statement_declaration": "QuaternionComplexity.IsFront.optimalTotal",
+      "statement_module": "QuaternionComplexity.Totals",
+      "statement_sha256": "e9cc6c0755ef179b5f3b303325d843abe38c473d4e0862f21e6915a603cc3b6f",
+      "statement_type": "∀ {A : ℕ → ℕ → Prop} {P : List.{0} (Prod.{0, 0} ℕ ℕ)} {n : ℕ},\n  QuaternionComplexity.IsFront A P →\n    (∀ (x : Prod.{0, 0} ℕ ℕ), Membership.mem.{0, 0} P x → LE.le.{0} n (HAdd.hAdd.{0, 0, 0} x.1 x.2)) →\n      (∃ x, Membership.mem.{0, 0} P x ∧ Eq.{1} (HAdd.hAdd.{0, 0, 0} x.1 x.2) n) → QuaternionComplexity.OptimalTotal A n",
+      "status": "proved",
+      "title": "A Pareto front gives the least total",
+      "witness": "QuaternionComplexity.IsFront.optimalTotal",
+      "witness_module": "QuaternionComplexity.Totals",
+      "witness_type": "∀ {A : ℕ → ℕ → Prop} {P : List.{0} (Prod.{0, 0} ℕ ℕ)} {n : ℕ},\n  QuaternionComplexity.IsFront A P →\n    (∀ (x : Prod.{0, 0} ℕ ℕ), Membership.mem.{0, 0} P x → LE.le.{0} n (HAdd.hAdd.{0, 0, 0} x.1 x.2)) →\n      (∃ x, Membership.mem.{0, 0} P x ∧ Eq.{1} (HAdd.hAdd.{0, 0, 0} x.1 x.2) n) → QuaternionComplexity.OptimalTotal A n"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "hamilton-product",
+      "informal": "For a commutative ring $R$ and $x, y \\in R^4$, $xy \\coloneqq (x_0 y_0 - x_1 y_1 - x_2 y_2 - x_3 y_3,\\ x_0 y_1 + x_1 y_0 + x_2 y_3 - x_3 y_2,\\ x_0 y_2 - x_1 y_3 + x_2 y_0 + x_3 y_1,\\ x_0 y_3 + x_1 y_2 - x_2 y_1 + x_3 y_0)$, the product of the quaternions $x_0 + x_1 i + x_2 j + x_3 k$ and $y_0 + y_1 i + y_2 j + y_3 k$ in coordinates.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.hamilton",
+      "statement_declaration": "QuaternionComplexity.hamilton",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "3c2d34b4d203868c5edd2130d40b02b8890571a204a3a088090f03a2ba319ed2",
+      "statement_type": "QuaternionComplexity.hamilton.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "status": "definition",
+      "title": "The Hamilton product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "conjugation",
+      "informal": "For a commutative ring $R$ and $x = (x_0, x_1, x_2, x_3) \\in R^4$, $\\bar x \\coloneqq (x_0, -x_1, -x_2, -x_3)$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.conjQ",
+      "statement_declaration": "QuaternionComplexity.conjQ",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "fd10b11ac6fb6a075710db1d8c8117426131a7e802a79f1a00a147643fdfbb9d",
+      "statement_type": "QuaternionComplexity.conjQ.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "status": "definition",
+      "title": "Quaternion conjugation",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "addition",
+      "informal": "For a commutative ring $R$ and $x = (x_0, \\ldots, x_7) \\in R^8$, $\\operatorname{add}(x) \\coloneqq (x_0 + x_4,\\ x_1 + x_5,\\ x_2 + x_6,\\ x_3 + x_7)$, the sum of the quaternions with coordinates $(x_0, \\ldots, x_3)$ and $(x_4, \\ldots, x_7)$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.add",
+      "statement_declaration": "QuaternionComplexity.add",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "b367db5d4653cc74c05945b35a877734b4c9e090590814da3ca64b49af1f8e4e",
+      "statement_type": "QuaternionComplexity.add.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 8 F) :\n  QuaternionComplexity.Vec 4 F",
+      "status": "definition",
+      "title": "Quaternion addition",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "squared-norm",
+      "informal": "For a commutative ring $R$ and $x = (x_0, x_1, x_2, x_3) \\in R^4$, $|x|^2 \\coloneqq x_0^2 + x_1^2 + x_2^2 + x_3^2$, as a single output.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.normSq",
+      "statement_declaration": "QuaternionComplexity.normSq",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "25f0386bc44b17f40c8ca1a810db664dd773d7d60b8636e2d636dda28e371017",
+      "statement_type": "QuaternionComplexity.normSq.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 1 F",
+      "status": "definition",
+      "title": "The squared norm",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "square",
+      "informal": "For a commutative ring $R$ and $x \\in R^4$, $\\operatorname{sq}(x) \\coloneqq xx$, the Hamilton product of $x$ with itself.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.square",
+      "statement_declaration": "QuaternionComplexity.square",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "fd550d2bacfbbdf8a99aa389506eee4c4512c60421ca9465a7969ae80d97b440",
+      "statement_type": "QuaternionComplexity.square.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 4 F",
+      "status": "definition",
+      "title": "Quaternion squaring",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "dyadic-program",
+      "informal": "A dyadic straight-line program with $n$ inputs, $d$ outputs, $p$ products, and $g$ additions starts from the $n$ input wires, appends $p$ products $uv$ and $g$ gates $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$ in any order, where $u$ and $v$ are earlier wires, possibly equal, and outputs $d$ wires, each possibly negated.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Program",
+      "statement_declaration": "QuaternionComplexity.Program",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "d152aca7e7db443dd9aa8679d4623c7ecab35a979660bf5e7a4be8e500e0bd88",
+      "statement_type": "QuaternionComplexity.Program (n d p g : ℕ) : Type",
+      "status": "definition",
+      "title": "Dyadic straight-line program",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "general-at",
+      "informal": "For a field $F$, a map $f \\colon F^n \\to F^d$, and $p, g \\ge 0$, $f$ is computed at counts $(p, g)$ by dyadic straight-line programs if some dyadic straight-line program over $F$ with $n$ inputs, $d$ outputs, exactly $p$ products, and exactly $g$ additions outputs $f(x)$ for every $x \\in F^n$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.GeneralAt",
+      "statement_declaration": "QuaternionComplexity.GeneralAt",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "52d86274e0b6a04a0595cdac538cbf942ec8e437de685067f44620b738a23c84",
+      "statement_type": "QuaternionComplexity.GeneralAt.{u_1} {d n : ℕ} {F : Type u_1} [Field F]\n  (f : QuaternionComplexity.Vec n F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "status": "definition",
+      "title": "Programs at given counts",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pareto-front",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and a list $P$ of such pairs, $P$ is the Pareto front of $A$ if $A$ holds at every pair in $P$, every pair $(p, g)$ at which $A$ holds has $p \\ge p'$ and $g \\ge g'$ for some $(p', g')$ in $P$, and any two pairs $(p, g)$ and $(p', g')$ in $P$ with $p \\le p'$ and $g \\le g'$ are equal.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.IsFront",
+      "statement_declaration": "QuaternionComplexity.IsFront",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "0a488e666b7e81fe0e91d36b8f1ec44c6c421872e345fcfa8df4b3e9e8e3e037",
+      "statement_type": "QuaternionComplexity.IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop",
+      "status": "definition",
+      "title": "Pareto front",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "least-total",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g \\ge k$ at every pair $(p, g)$ at which $A$ holds and $p + g = k$ at some such pair.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.OptimalTotal",
+      "statement_declaration": "QuaternionComplexity.OptimalTotal",
+      "statement_module": "QuaternionComplexity.High.Optimal",
+      "statement_sha256": "bb4533a2c1d54dfffbd68005ddb062c8e5912f87d977421ef7b09b04f2fa029d",
+      "statement_type": "QuaternionComplexity.OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "status": "definition",
+      "title": "Least total",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {

@@ -12,7 +12,7 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "95fa03e94ac061563d6517615c4f7d65d82462b008e3b93b66d4152c3402de07",
+    "manifest_sha256": "e9954bccf11c7672670a29e65d1f249933f12a7a10599b3c8dd3a7cbf249e04e",
     "modules": [
       "OctonionRank.Results.UnconditionalExactRank",
       "OctonionRank.BorderRank.Exact",
@@ -30,7 +30,8 @@
       "OctonionRank.LowerBound.FourActiveExclusion",
       "OctonionRank.LowerBound.DeletedPlaneMixedPair",
       "OctonionRank.LowerBound.MixedCoefficientRelations",
-      "OctonionRank.BorderRank.Degeneration"
+      "OctonionRank.BorderRank.Degeneration",
+      "OctonionRank.Core"
     ],
     "packages": [
       {
@@ -979,6 +980,7 @@
         "OctonionRank.ZornNoRegularTenFlat",
         "OctonionRank.ZornNoSingularSixCircuit",
         "OctonionRank.activeLabels",
+        "OctonionRank.tensorRank_le",
         "OctonionRank.zorn_all_modes_six_wise_independent_of_five_wise_and_no_singular_six"
       ],
       "uses": [
@@ -2258,6 +2260,7 @@
         "OctonionRank.restrictTensor",
         "OctonionRank.tensorCoordinates",
         "OctonionRank.tensorRank",
+        "OctonionRank.tensorRank_le",
         "OctonionRank.zornTensor"
       ],
       "uses": []
@@ -4891,12 +4894,50 @@
         "OctonionRank.rank_eq_19_characteristicTwo_of_no_eighteen",
         "OctonionRank.rank_ge_18_characteristicTwo",
         "OctonionRank.rank_le_19_characteristicTwo",
+        "OctonionRank.tensorRank_le",
         "OctonionRank.zorn_regular_restriction_lower",
         "OctonionRank.zorn_standard_quaternion_restriction_lower"
       ],
       "uses": [
         "OctonionRank.HasDecomposition",
         "OctonionRank.Tensor"
+      ]
+    },
+    "OctonionRank.tensorRank_le": {
+      "display_name": "OctonionRank.tensorRank_le",
+      "doc": null,
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 42,
+      "module": "OctonionRank.Core",
+      "name": "OctonionRank.tensorRank_le",
+      "private": false,
+      "sha256": "3dd1e9367266c4627151f987badebfff9df01bd8356f8efffd11de699fceaf03",
+      "signature": "OctonionRank.tensorRank_le.{u_1} {R : Type u_1} [CommRing R] {m n k r : ℕ} {T : OctonionRank.Tensor m n k R}\n  (d : OctonionRank.Decomposition T r) : OctonionRank.tensorRank T ≤ r",
+      "source": "theorem tensorRank_le (d : Decomposition T r) : tensorRank T ≤ r",
+      "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/OctonionRank/Core.lean#L42",
+      "used_by": [],
+      "uses": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Tensor",
+        "OctonionRank.tensorRank"
       ]
     },
     "OctonionRank.zorn": {
@@ -6721,6 +6762,26 @@
       "target": "rank-19"
     },
     {
+      "kind": "definition",
+      "source": "annihilator",
+      "target": "five-independent"
+    },
+    {
+      "kind": "definition",
+      "source": "annihilator",
+      "target": "no-regular-ten-flat"
+    },
+    {
+      "kind": "definition",
+      "source": "annihilator",
+      "target": "no-singular-six-circuit"
+    },
+    {
+      "kind": "definition",
+      "source": "annihilator",
+      "target": "ten-flat-annihilator"
+    },
+    {
       "kind": "proof",
       "path": [
         "OctonionRank.zorn_least_laurent_length",
@@ -6728,6 +6789,26 @@
       ],
       "source": "border-rank-16",
       "target": "least-degeneration-16"
+    },
+    {
+      "kind": "definition",
+      "source": "border-rank-at-most",
+      "target": "border-rank-def"
+    },
+    {
+      "kind": "definition",
+      "source": "border-rank-at-most",
+      "target": "border-rank-gt-15"
+    },
+    {
+      "kind": "definition",
+      "source": "border-rank-at-most",
+      "target": "border-rank-le-16"
+    },
+    {
+      "kind": "definition",
+      "source": "border-rank-def",
+      "target": "border-rank-16"
     },
     {
       "kind": "proof",
@@ -6746,6 +6827,21 @@
       ],
       "source": "border-rank-le-16",
       "target": "border-rank-16"
+    },
+    {
+      "kind": "definition",
+      "source": "degeneration",
+      "target": "least-degeneration-16"
+    },
+    {
+      "kind": "definition",
+      "source": "five-independent",
+      "target": "six-wise-independent"
+    },
+    {
+      "kind": "definition",
+      "source": "mixed-coefficient",
+      "target": "mixed-coefficients"
     },
     {
       "kind": "proof",
@@ -6811,6 +6907,16 @@
       "target": "no-eighteen"
     },
     {
+      "kind": "definition",
+      "source": "no-short-inputs",
+      "target": "mixed-coefficients"
+    },
+    {
+      "kind": "definition",
+      "source": "no-short-inputs",
+      "target": "mixed-pair-relations"
+    },
+    {
       "kind": "proof",
       "path": [
         "OctonionRank.zorn_no_eighteen",
@@ -6818,6 +6924,36 @@
       ],
       "source": "no-singular-six-circuit",
       "target": "no-eighteen"
+    },
+    {
+      "kind": "definition",
+      "source": "no-ten-flat",
+      "target": "mixed-coefficients"
+    },
+    {
+      "kind": "definition",
+      "source": "no-ten-flat",
+      "target": "mixed-pair-relations"
+    },
+    {
+      "kind": "definition",
+      "source": "no-ten-flat",
+      "target": "no-four-active"
+    },
+    {
+      "kind": "definition",
+      "source": "polar-regular",
+      "target": "no-regular-ten-flat"
+    },
+    {
+      "kind": "definition",
+      "source": "polar-regular",
+      "target": "regular-restriction"
+    },
+    {
+      "kind": "definition",
+      "source": "polar-regular",
+      "target": "ten-flat-annihilator"
     },
     {
       "kind": "proof",
@@ -6864,6 +7000,26 @@
       "target": "rank-ge-18"
     },
     {
+      "kind": "definition",
+      "source": "restriction",
+      "target": "quaternion-restriction"
+    },
+    {
+      "kind": "definition",
+      "source": "restriction",
+      "target": "regular-restriction"
+    },
+    {
+      "kind": "definition",
+      "source": "six-label-circuit",
+      "target": "five-independent"
+    },
+    {
+      "kind": "definition",
+      "source": "six-label-circuit",
+      "target": "no-singular-six-circuit"
+    },
+    {
       "kind": "proof",
       "path": [
         "OctonionRank.zorn_no_eighteen",
@@ -6874,6 +7030,166 @@
       "target": "no-eighteen"
     },
     {
+      "kind": "definition",
+      "source": "six-wise-independent-def",
+      "target": "mixed-coefficients"
+    },
+    {
+      "kind": "definition",
+      "source": "six-wise-independent-def",
+      "target": "mixed-pair-relations"
+    },
+    {
+      "kind": "definition",
+      "source": "six-wise-independent-def",
+      "target": "no-four-active"
+    },
+    {
+      "kind": "definition",
+      "source": "six-wise-independent-def",
+      "target": "ten-flat-annihilator"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-norm",
+      "target": "five-independent"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-norm",
+      "target": "no-singular-six-circuit"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-product",
+      "target": "mixed-coefficient"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-product",
+      "target": "split-octonion-norm"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-product",
+      "target": "split-octonion-tensor"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "algebraic-closure-reduction"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "border-rank-16"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "border-rank-gt-15"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "border-rank-le-16"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "least-degeneration-16"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "mixed-coefficients"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "mixed-pair-relations"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "no-eighteen"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "no-five-circuit"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "no-four-active"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "no-regular-ten-flat"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "no-short-inputs"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "no-singular-six-circuit"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "no-ten-flat"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "quaternion-restriction"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "rank-19"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "rank-f2-le-19"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "rank-ge-18"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "rank-le-19"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "regular-restriction"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "six-wise-independent"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "six-wise-independent-def"
+    },
+    {
+      "kind": "definition",
+      "source": "split-octonion-tensor",
+      "target": "ten-flat-annihilator"
+    },
+    {
       "kind": "proof",
       "path": [
         "OctonionRank.zorn_no_eighteen",
@@ -6881,6 +7197,251 @@
       ],
       "source": "ten-flat-annihilator",
       "target": "no-eighteen"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "algebraic-closure-reduction"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "degeneration"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "mixed-coefficients"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "mixed-pair-relations"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "no-eighteen"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "no-five-circuit"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "no-four-active"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "no-regular-ten-flat"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "no-short-inputs"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "no-singular-six-circuit"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "no-ten-flat"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "six-wise-independent"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "six-wise-independent-def"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "ten-flat-annihilator"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "tensor-rank-def"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "tensor-rank-le"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "algebraic-closure-reduction"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "quaternion-restriction"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "rank-19"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "rank-f2-le-19"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "rank-ge-18"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "rank-le-19"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "regular-restriction"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "tensor-rank-le"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.SixWiseFlat.zorn_noTenFlat_impossible_of_no_short",
+        "OctonionRank.SixWiseFlat.mixed_coefficients_of_no_short",
+        "OctonionRank.SixWiseFlat.labels_outside_separate",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven",
+        "OctonionRank.SixWiseFlat.zorn_tangent_support_lower",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.restriction_kills_terms",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "mixed-pair-relations"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.zorn_no_five_circuit_unconditional",
+        "OctonionRank.zorn_no_thirteen_label_singular_four",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen",
+        "OctonionRank.restricted_outputs_mem",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "no-five-circuit"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.SixWiseFlat.zorn_no_second_short",
+        "OctonionRank.SixWiseFlat.zorn_null_first_card_four_or_ten",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first",
+        "OctonionRank.SixWiseFlat.zorn_second_singular_pencil_support_nine",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine",
+        "OctonionRank.zorn_two_subspace_support_lower",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.restriction_kills_terms",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "no-four-active"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.zorn_no_singular_six_circuit_unconditional",
+        "OctonionRank.zorn_no_singular_six_circuit_of_five",
+        "OctonionRank.zorn_no_mixed_singular_six_circuit",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false",
+        "OctonionRank.zorn_local_second_loss_card",
+        "OctonionRank.zorn_two_subspace_support_lower",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.restriction_kills_terms",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "no-singular-six-circuit"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.rank_F2_le_19",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "rank-f2-le-19"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.rank_ge_18_characteristicTwo",
+        "OctonionRank.le_tensorRank_iff",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "rank-ge-18"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.rank_le_19_characteristicTwo",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "rank-le-19"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.zorn_regular_restriction_lower",
+        "OctonionRank.tensorRank_restrict_le_of_range_le",
+        "OctonionRank.tensorRank_restrict_le",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "regular-restriction"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.zorn_all_modes_six_wise_independent_of_five_wise_and_no_singular_six",
+        "OctonionRank.zorn_six_wise_independent_of_five_wise_and_no_singular_six",
+        "OctonionRank.zorn_six_circuits_in_all_modes_are_smooth",
+        "OctonionRank.zorn_six_circuits_in_first_mode_are_smooth",
+        "OctonionRank.zorn_six_circuit_polar_zero_implies_totallySingular",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.restriction_kills_terms",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "six-wise-independent"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular",
+        "OctonionRank.SixWiseFlat.zorn_tangent_support_lower",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.restriction_kills_terms",
+        "OctonionRank.tensorRank_le"
+      ],
+      "source": "tensor-rank-le",
+      "target": "ten-flat-annihilator"
     }
   ],
   "lemmas": {
@@ -8184,6 +8745,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "rank-19",
+      "informal": "Let $K$ be a field of characteristic $2$. Then the split octonion tensor over $K$ has tensor rank $19$.",
       "lemmas": [
         "OctonionRank.rank_eq_19_characteristicTwo_of_no_eighteen",
         "OctonionRank.zorn_no_eighteen"
@@ -8235,6 +8797,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "border-rank-16",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has border rank $16$.",
       "lemmas": [
         "OctonionRank.borderRank_le_16_characteristicTwo",
         "OctonionRank.borderRank_le_iff",
@@ -8290,6 +8853,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "least-degeneration-16",
+      "informal": "Let $F$ be a field of characteristic $2$. Then $16$ is the least $r$ for which the split octonion tensor over $F$ has a degeneration of length $r$.",
       "lemmas": [
         "OctonionRank.HasLaurentDegeneration.borderRankLE",
         "OctonionRank.borderRank_eq_16_characteristicTwo",
@@ -8341,6 +8905,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "rank-f2-le-19",
+      "informal": "The split octonion tensor over $\\mathbb{F}_2$ has tensor rank at most $19$.",
       "lemmas": [
         "OctonionRank.tensorRank_le"
       ],
@@ -8386,6 +8951,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "rank-le-19",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has tensor rank at most $19$.",
       "lemmas": [
         "OctonionRank.tensorRank_le"
       ],
@@ -8431,6 +8997,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "quaternion-restriction",
+      "informal": "Let $F$ be an infinite field, and let $W$ be the $8 \\times 4$ matrix over $F$ whose columns are the standard basis vectors of $F^8 = F \\times F^3 \\times F^3 \\times F$ at the coordinates $a$, $u_1$, $v_1$, and $b$ of $(a, u, v, b)$. Then the restriction of the split octonion tensor over $F$ by $W$ has tensor rank at least $14$.",
       "lemmas": [
         "OctonionRank.quaternionRestriction_frame",
         "OctonionRank.zorn_quaternion_restriction_lower_of_frame"
@@ -8486,6 +9053,7 @@
         "OctonionRank.ZornPolarRegular"
       ],
       "id": "regular-restriction",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $W$ be an $8 \\times n$ matrix over $F$ whose column space has dimension at least $4$ and is polar-regular. Then the restriction of the split octonion tensor over $F$ by $W$ has tensor rank at least $14$.",
       "lemmas": [
         "OctonionRank.column_quaternionRestrictionMatrix",
         "OctonionRank.tensorRank_restrict_le_of_range_le",
@@ -8543,6 +9111,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "rank-ge-18",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has tensor rank at least $18$.",
       "lemmas": [
         "OctonionRank.le_tensorRank_iff",
         "OctonionRank.zorn_decomposition_length_ge_18_closed",
@@ -8596,6 +9165,7 @@
         "OctonionRank.HasDecomposition"
       ],
       "id": "algebraic-closure-reduction",
+      "informal": "Let $F$ be a field of characteristic $2$, and suppose that the split octonion tensor over the algebraic closure of $\\mathbb{F}_2$ has no decomposition of length $18$. Then the split octonion tensor over $F$ has tensor rank $19$.",
       "lemmas": [
         "OctonionRank.rank_hasDecomposition",
         "OctonionRank.rank_le_19_characteristicTwo",
@@ -8643,6 +9213,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "no-five-circuit",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a decomposition of the split octonion tensor over $F$. Then for any five distinct labels $t$ the vectors $a_t$ are linearly independent.",
       "lemmas": [
         "OctonionRank.zorn_no_five_circuit_of_singular_bounds",
         "OctonionRank.zorn_no_thirteen_label_singular_four",
@@ -8694,6 +9265,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "no-singular-six-circuit",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a decomposition of the split octonion tensor over $F$. Then for every six-label circuit $S$ of $(a_t)$ the split octonion norm does not vanish identically on the annihilator of $S$ in $(a_t)$.",
       "lemmas": [
         "OctonionRank.zorn_no_five_circuit_unconditional",
         "OctonionRank.zorn_no_singular_six_circuit_of_five"
@@ -8750,6 +9322,7 @@
         "OctonionRank.ZornFiveIndependentNoSingularSix"
       ],
       "id": "six-wise-independent",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a decomposition of the split octonion tensor over $F$ in which each of the families $(a_t)$, $(b_t)$, and $(c_t)$ is five-wise independent without singular six-circuits. Then the decomposition is six-wise independent.",
       "lemmas": [
         "OctonionRank.finrank_labelSpan_unchanged_of_injective",
         "OctonionRank.polarDualCoordinates_involutive",
@@ -8809,6 +9382,7 @@
         "OctonionRank.SixWiseFlat.ZornSixWise"
       ],
       "id": "ten-flat-annihilator",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$, and let $S$ be a set of ten labels for which the vectors $a_t$ with $t \\in S$ span a space of dimension $6$. Then the annihilator of $S$ in $(a_t)$ is polar-regular.",
       "lemmas": [
         "OctonionRank.SixWiseFlat.zorn_sixWise_null_first_card",
         "OctonionRank.SixWiseFlat.zorn_sixWise_null_second_card",
@@ -8869,6 +9443,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "no-regular-ten-flat",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$. Then there is no set $S$ of ten labels for which the vectors $a_t$ with $t \\in S$ span a space of dimension $6$ and the annihilator of $S$ in $(a_t)$ is polar-regular.",
       "lemmas": [
         "OctonionRank.regularTenFlat_cusp_side_forms",
         "OctonionRank.regularTenFlat_cuspidal_normal_form",
@@ -8929,6 +9504,7 @@
         "OctonionRank.SixWiseFlat.ZornSixWise"
       ],
       "id": "no-four-active",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$ with no ten-label flat. Then no nonzero $y \\in F^8$ has $b_t \\cdot y \\neq 0$ for exactly four labels $t$, where $\\cdot$ is the coordinate dot product.",
       "lemmas": [
         "OctonionRank.SixWiseFlat.activeVectorLabels_smul",
         "OctonionRank.SixWiseFlat.eq_smul_of_finrank_le_one",
@@ -9016,6 +9592,7 @@
         "OctonionRank.SixWiseFlat.ZornSixWise"
       ],
       "id": "mixed-pair-relations",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$. Then no decomposition of length $18$ of the split octonion tensor over $F$ is six-wise independent, has no ten-label flat, and has no short inputs.",
       "lemmas": [
         "OctonionRank.SixWiseFlat.mixed_coefficients_impossible",
         "OctonionRank.SixWiseFlat.mixed_coefficients_of_no_short"
@@ -9075,6 +9652,7 @@
         "OctonionRank.SixWiseFlat.ZornSixWise"
       ],
       "id": "mixed-coefficients",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$ with no ten-label flat and no short inputs. Then it is not true that the mixed coefficient $m(b_s, c_t)$ lies in the span of $a_s$ and $a_t$ for all labels $s$ and $t$.",
       "lemmas": [
         "OctonionRank.SixWiseFlat.eleven_spans_of_no_short",
         "OctonionRank.SixWiseFlat.finrank_labelSpan_eq_card",
@@ -9149,6 +9727,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "no-eighteen",
+      "informal": "Let $F$ be an algebraically closed field of characteristic $2$. Then the split octonion tensor over $F$ has no decomposition of length $18$.",
       "lemmas": [
         "OctonionRank.SixWiseFlat.ZornNoTenFlat.cycle",
         "OctonionRank.SixWiseFlat.ZornSixWise.cycle",
@@ -9213,6 +9792,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "border-rank-le-16",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has border rank at most $16$.",
       "lemmas": [
         "OctonionRank.BorderDegeneration.arc_zero",
         "OctonionRank.borderRankLE_of_specialization",
@@ -9266,6 +9846,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "border-rank-gt-15",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ does not have border rank at most $15$.",
       "lemmas": [
         "OctonionRank.BorderApolarity.Certificate.First.classification",
         "OctonionRank.BorderApolarity.Certificate.Second.classification",
@@ -9307,9 +9888,609 @@
       "witness": "OctonionRank.zorn_not_borderRankLE_fifteen",
       "witness_module": "OctonionRank.BorderRank.Exact",
       "witness_type": "∀ {F : Type u_1} [inst : Field.{u_1} F] [CharP.{u_1} F 2],\n  ¬OctonionRank.BorderRankLE.{u_1} OctonionRank.zornTensor.{u_1} 15"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000002"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-le",
+      "informal": "Let $R$ be a commutative ring, let $T$ be a tensor over $R$, let $r \\ge 0$, and suppose that $T$ has a decomposition of length $r$. Then the tensor rank of $T$ is at most $r$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.HasDecomposition",
+        "OctonionRank.Tensor",
+        "OctonionRank.Vec",
+        "OctonionRank.tensorRank",
+        "OctonionRank.tensorRank_le"
+      ],
+      "sources": [
+        {
+          "label": "Lean source OctonionRank.Core",
+          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/OctonionRank/Core.lean#L42"
+        }
+      ],
+      "statement": "OctonionRank.tensorRank_le",
+      "statement_declaration": "OctonionRank.tensorRank_le",
+      "statement_module": "OctonionRank.Core",
+      "statement_sha256": "3dd1e9367266c4627151f987badebfff9df01bd8356f8efffd11de699fceaf03",
+      "statement_type": "∀ {R : Type u_1} [inst : CommRing.{u_1} R] {m n k r : ℕ} {T : OctonionRank.Tensor.{u_1} m n k R}\n  (d : OctonionRank.Decomposition.{u_1} T r), LE.le.{0} (OctonionRank.tensorRank.{u_1} T) r",
+      "status": "proved",
+      "title": "A decomposition bounds the tensor rank",
+      "witness": "OctonionRank.tensorRank_le",
+      "witness_module": "OctonionRank.Core",
+      "witness_type": "∀ {R : Type u_1} [inst : CommRing.{u_1} R] {m n k r : ℕ} {T : OctonionRank.Tensor.{u_1} m n k R}\n  (d : OctonionRank.Decomposition.{u_1} T r), LE.le.{0} (OctonionRank.tensorRank.{u_1} T) r"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "split-octonion-product",
+      "informal": "For a commutative ring $R$ and elements $x = (a, u, v, b)$ and $x' = (a', u', v', b')$ of $R^8 = R \\times R^3 \\times R^3 \\times R$, $x x' \\coloneqq (a a' + u \\cdot v',\\ a u' + b' u - v \\times v',\\ a' v + b v' + u \\times u',\\ v \\cdot u' + b b')$, where $\\cdot$ and $\\times$ are the dot and cross products on $R^3$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.zorn",
+      "statement_declaration": "OctonionRank.zorn",
+      "statement_module": "OctonionRank.Zorn",
+      "statement_sha256": "172c5f373f613f9c4fadd6cf00225fa4bae3ce3822268e6de90e3606cdcc0272",
+      "statement_type": "OctonionRank.zorn.{u_1} {R : Type u_1} [CommRing R] (x y : OctonionRank.Vec 8 R) : OctonionRank.Vec 8 R",
+      "status": "definition",
+      "title": "Split octonion multiplication",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "split-octonion-tensor",
+      "informal": "For a commutative ring $R$, the split octonion tensor $T \\in R^{8 \\times 8 \\times 8}$ has entries $T_{ijo} \\coloneqq (e_i e_j)_o$, the $o$-th coordinate of the split octonion product of the standard basis vectors $e_i$ and $e_j$ of $R^8$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.zornTensor",
+      "statement_declaration": "OctonionRank.zornTensor",
+      "statement_module": "OctonionRank.Zorn",
+      "statement_sha256": "e861d89f76e9748e348602030a9aa008b2d2045f751632914dae2006f7d7d3cc",
+      "statement_type": "OctonionRank.zornTensor.{u_1} {R : Type u_1} [CommRing R] : OctonionRank.Tensor 8 8 8 R",
+      "status": "definition",
+      "title": "The split octonion tensor",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "split-octonion-norm",
+      "informal": "For a commutative ring $R$ and $x = (a, u, v, b) \\in R^8 = R \\times R^3 \\times R^3 \\times R$, $N(x) \\coloneqq ab - u \\cdot v$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.zornNorm",
+      "statement_declaration": "OctonionRank.zornNorm",
+      "statement_module": "OctonionRank.Zorn",
+      "statement_sha256": "0442877b2e6b66b22b505ad499e1a396f995c4206a2dcfc82f31e2e3104b7b4c",
+      "statement_type": "OctonionRank.zornNorm.{u_1} {R : Type u_1} [CommRing R] (x : OctonionRank.Vec 8 R) : R",
+      "status": "definition",
+      "title": "The split octonion norm",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-decomposition",
+      "informal": "For a commutative ring $R$, a tensor $T \\in R^{m \\times n \\times k}$, and $r \\ge 0$, a decomposition of $T$ of length $r$ consists of vectors $a_t \\in R^m$, $b_t \\in R^n$, and $c_t \\in R^k$ for the labels $1 \\le t \\le r$ with $T_{ijo} = \\sum_{t=1}^{r} (a_t)_i (b_t)_j (c_t)_o$ for all $i$, $j$, and $o$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.Decomposition",
+      "statement_declaration": "OctonionRank.Decomposition",
+      "statement_module": "OctonionRank.Core",
+      "statement_sha256": "1521ee598877822f9f47f12496cc84717931ca374edb8403edc58e4ffe219045",
+      "statement_type": "OctonionRank.Decomposition.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OctonionRank.Tensor m n k R) (r : ℕ) :\n  Type u_1",
+      "status": "definition",
+      "title": "Decomposition of a tensor",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-def",
+      "informal": "For a tensor $T$ over a commutative ring, the tensor rank of $T$ is the least $r$ for which $T$ has a decomposition of length $r$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.tensorRank",
+      "statement_declaration": "OctonionRank.tensorRank",
+      "statement_module": "OctonionRank.Core",
+      "statement_sha256": "c45860572c7ebb219ca00d52917f283b4c5ce5cb60375e93fdc313408b4e8abf",
+      "statement_type": "OctonionRank.tensorRank.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OctonionRank.Tensor m n k R) : ℕ",
+      "status": "definition",
+      "title": "Tensor rank",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "border-rank-at-most",
+      "informal": "For a field $F$, a tensor $T \\in F^{m \\times n \\times p}$, and $r \\ge 0$, $T$ has border rank at most $r$ if every polynomial $f$ over $F$ in $mnp$ variables for which $f\\bigl(\\sum_{t=1}^{r} a_t \\otimes b_t \\otimes c_t\\bigr)$ is the zero polynomial in the coordinates of the vectors $a_t$, $b_t$, and $c_t$ satisfies $f(T) = 0$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.BorderRankLE",
+      "statement_declaration": "OctonionRank.BorderRankLE",
+      "statement_module": "OctonionRank.BorderRank.Basic",
+      "statement_sha256": "1ced4468b4405cb46cca10e6036c2eeecf54011b035c25855f6dc86e689da3c8",
+      "statement_type": "OctonionRank.BorderRankLE.{u_1} {F : Type u_1} [Field F] {m n p : ℕ} (T : OctonionRank.Tensor m n p F) (r : ℕ) : Prop",
+      "status": "definition",
+      "title": "Border rank at most r",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "border-rank-def",
+      "informal": "For a tensor $T$ over a field, the border rank of $T$ is the least $r$ for which $T$ has border rank at most $r$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.borderRank",
+      "statement_declaration": "OctonionRank.borderRank",
+      "statement_module": "OctonionRank.BorderRank.Rank",
+      "statement_sha256": "9f5410f27c1c2202d901e6d9dbdb948a673c56544c632f951908a0644c3601cc",
+      "statement_type": "OctonionRank.borderRank.{u_1} {F : Type u_1} [Field F] {m n p : ℕ} (T : OctonionRank.Tensor m n p F) : ℕ",
+      "status": "definition",
+      "title": "Border rank",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "degeneration",
+      "informal": "For a field $F$, a tensor $T \\in F^{m \\times n \\times p}$, and $r \\ge 0$, $T$ has a degeneration of length $r$ if some tensor $Q \\in F[[t]]^{m \\times n \\times p}$ with constant term $T$ has a decomposition of length $r$ over the Laurent series field $F((t))$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.HasLaurentDegeneration",
+      "statement_declaration": "OctonionRank.HasLaurentDegeneration",
+      "statement_module": "OctonionRank.BorderRank.Degeneration",
+      "statement_sha256": "439aba261d1a21a98f496802ddb746b4d2934dbaefe116f6f3eb78e536fb779b",
+      "statement_type": "OctonionRank.HasLaurentDegeneration.{u_1} {F : Type u_1} [Field F] {m n p : ℕ} (T : OctonionRank.Tensor m n p F)\n  (r : ℕ) : Prop",
+      "status": "definition",
+      "title": "Degeneration",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "restriction",
+      "informal": "For a commutative ring $R$, a tensor $T \\in R^{m \\times n \\times k}$, and an $m \\times p$ matrix $W$ over $R$, the restriction of $T$ by $W$ is the tensor $T_W \\in R^{p \\times n \\times k}$ with $(T_W)_{ijo} \\coloneqq \\sum_{s=1}^{m} T_{sjo} W_{si}$, whose bilinear map is $(x, y) \\mapsto T(Wx, y)$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.restrictTensor",
+      "statement_declaration": "OctonionRank.restrictTensor",
+      "statement_module": "OctonionRank.Reductions.Restriction",
+      "statement_sha256": "64af2e92cc6c58f9769600783cfa80494b1c5a252e9327a71a633097915890d1",
+      "statement_type": "OctonionRank.restrictTensor.{u_1} {R : Type u_1} [CommRing R] {m n k p : ℕ} (T : OctonionRank.Tensor m n k R)\n  (W : Fin m → Fin p → R) : OctonionRank.Tensor p n k R",
+      "status": "definition",
+      "title": "Restriction of the first factor",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "polar-regular",
+      "informal": "For a field $F$, a subspace $U \\subseteq F^8$ is polar-regular if every nonzero $x = (a, u, v, b) \\in U$ has some $y = (a', u', v', b') \\in U$ with $a b' + a' b - u \\cdot v' - v \\cdot u' = 1$, that is, with value $1$ under the polar form of the split octonion norm.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.ZornPolarRegular",
+      "statement_declaration": "OctonionRank.ZornPolarRegular",
+      "statement_module": "OctonionRank.LowerBound.HyperbolicFrames",
+      "statement_sha256": "edb422c758b732bc44c4739637ab957f69cff75ffb7e4e38b92cc0cc5d207f61",
+      "statement_type": "OctonionRank.ZornPolarRegular.{u_1} {F : Type u_1} [Field F] (W : Submodule F (OctonionRank.Vec 8 F)) : Prop",
+      "status": "definition",
+      "title": "Polar-regular subspace",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "annihilator",
+      "informal": "For a field $F$, a family $(v_t)_{t \\in I}$ of vectors in $F^n$, and a finite set $S \\subseteq I$ of labels, the annihilator of $S$ in $(v_t)$ is $\\{x \\in F^n : v_t \\cdot x = 0 \\text{ for all } t \\in S\\}$, where $v \\cdot x \\coloneqq \\sum_{i} v_i x_i$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.labelKernel",
+      "statement_declaration": "OctonionRank.labelKernel",
+      "statement_module": "OctonionRank.LowerBound.Pencils",
+      "statement_sha256": "3111cb86d0ae9a676800ee6c3b25d83f2d9f8835562b8e98c50f4d60200ac085",
+      "statement_type": "OctonionRank.labelKernel.{u_1, u_2} {F : Type u_1} [Field F] {n : ℕ} {ι : Type u_2} (v : ι → OctonionRank.Vec n F)\n  (S : Finset ι) : Submodule F (OctonionRank.Vec n F)",
+      "status": "definition",
+      "title": "Annihilator of a set of labels",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "six-label-circuit",
+      "informal": "For a field $F$ and a family $(v_t)_{t=1}^{r}$ of vectors in $F^8$, a set $S$ of labels is a six-label circuit of $(v_t)$ if $|S| = 6$, the vectors $v_t$ with $t \\in S$ span a space of dimension $5$, and for every $s \\in S$ the vectors $v_t$ with $t \\in S \\setminus \\{s\\}$ also span a space of dimension $5$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.ZornSixLabelCircuit",
+      "statement_declaration": "OctonionRank.ZornSixLabelCircuit",
+      "statement_module": "OctonionRank.LowerBound.SixLabelCircuit",
+      "statement_sha256": "5dc7f318fa91457c34a6488a56675a79fd5929eaa7a71fbc9bc51b6c0a213ea9",
+      "statement_type": "OctonionRank.ZornSixLabelCircuit.{u_1} {F : Type u_1} [Field F] {r : ℕ} (v : Fin r → OctonionRank.Vec 8 F)\n  (S : Finset (Fin r)) : Prop",
+      "status": "definition",
+      "title": "Six-label circuit",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "five-independent",
+      "informal": "For a field $F$, a family $(v_t)_{t=1}^{r}$ of vectors in $F^8$ is five-wise independent without singular six-circuits if for every set $S$ of five labels the vectors $v_t$ with $t \\in S$ span a space of dimension $5$, and for every six-label circuit $S$ of $(v_t)$ the split octonion norm does not vanish identically on the annihilator of $S$ in $(v_t)$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.ZornFiveIndependentNoSingularSix",
+      "statement_declaration": "OctonionRank.ZornFiveIndependentNoSingularSix",
+      "statement_module": "OctonionRank.LowerBound.ThreeModeNullActivity",
+      "statement_sha256": "0d484e947d0db996e94f33fa906849280a399d310d4ad6d17d82de6fc1c10078",
+      "statement_type": "OctonionRank.ZornFiveIndependentNoSingularSix.{u_1} {F : Type u_1} [Field F] {r : ℕ}\n  (v : Fin r → OctonionRank.Vec 8 F) : Prop",
+      "status": "definition",
+      "title": "Five-wise independence without singular six-circuits",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "six-wise-independent-def",
+      "informal": "For a field $F$, a decomposition $(a_t, b_t, c_t)_{t=1}^{18}$ of the split octonion tensor over $F$ is six-wise independent if for every set $S$ of six labels each of the families $(a_t)_{t \\in S}$, $(b_t)_{t \\in S}$, and $(c_t)_{t \\in S}$ spans a space of dimension $6$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.SixWiseFlat.ZornSixWise",
+      "statement_declaration": "OctonionRank.SixWiseFlat.ZornSixWise",
+      "statement_module": "OctonionRank.LowerBound.SixWiseFlatBasics",
+      "statement_sha256": "46bb5c20e93e261bea74c3a1a08ba0f94411cf6f68bb79a0b25f17e24a08510c",
+      "statement_type": "OctonionRank.SixWiseFlat.ZornSixWise.{u_1} {F : Type u_1} [Field F]\n  (d : OctonionRank.Decomposition OctonionRank.zornTensor 18) : Prop",
+      "status": "definition",
+      "title": "Six-wise independent decomposition",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "no-ten-flat",
+      "informal": "For a field $F$, a decomposition $(a_t, b_t, c_t)_{t=1}^{18}$ of the split octonion tensor over $F$ has no ten-label flat if for every set $S$ of ten labels each of the families $(a_t)_{t \\in S}$, $(b_t)_{t \\in S}$, and $(c_t)_{t \\in S}$ spans a space of dimension at least $7$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+      "statement_declaration": "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+      "statement_module": "OctonionRank.LowerBound.SixWiseFlatBasics",
+      "statement_sha256": "6b24e9f38e7dd79bf19f1da3bf6cc66ae3743e714ec1769dfc75d9209aa8178d",
+      "statement_type": "OctonionRank.SixWiseFlat.ZornNoTenFlat.{u_1} {F : Type u_1} [Field F]\n  (d : OctonionRank.Decomposition OctonionRank.zornTensor 18) : Prop",
+      "status": "definition",
+      "title": "No ten-label flat",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "no-short-inputs",
+      "informal": "For a field $F$, a decomposition $(a_t, b_t, c_t)_{t=1}^{18}$ of the split octonion tensor over $F$ has no short inputs if for each of the families $(v_t) = (a_t), (b_t), (c_t)$ no nonzero $x \\in F^8$ has $v_t \\cdot x \\neq 0$ for exactly four labels $t$, where $\\cdot$ is the coordinate dot product.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.SixWiseFlat.ZornNoShort",
+      "statement_declaration": "OctonionRank.SixWiseFlat.ZornNoShort",
+      "statement_module": "OctonionRank.LowerBound.NoShortSupport",
+      "statement_sha256": "c01395fde43baea1a8206f35c17573283d104785cc7a4804ffd3a1d489cd1245",
+      "statement_type": "OctonionRank.SixWiseFlat.ZornNoShort.{u_1} {F : Type u_1} [Field F]\n  (d : OctonionRank.Decomposition OctonionRank.zornTensor 18) : Prop",
+      "status": "definition",
+      "title": "No short inputs",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "mixed-coefficient",
+      "informal": "For a field $F$ and $y, c \\in F^8$, the mixed coefficient is $m(y, c) \\coloneqq P\\bigl(\\overline{P(y)\\, \\bar c}\\bigr)$, where $\\overline{(\\alpha, u, v, \\beta)} \\coloneqq (\\beta, -u, -v, \\alpha)$ is the split octonion conjugate, the product is split octonion multiplication, and $P(\\alpha, u, v, \\beta) \\coloneqq (\\beta, -v, -u, \\alpha)$, so that $m(y, c) \\cdot x = y \\cdot (\\bar x\\, c)$ for all $x \\in F^8$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OctonionRank.SixWiseFlat.mixedCoefficient",
+      "statement_declaration": "OctonionRank.SixWiseFlat.mixedCoefficient",
+      "statement_module": "OctonionRank.LowerBound.MixedCoefficientRelations",
+      "statement_sha256": "f52c5c4c3efa14a6c59130afff4f14a8b7abf9e35e8390ced54e6bcb3e97d22a",
+      "statement_type": "OctonionRank.SixWiseFlat.mixedCoefficient.{u_1} {F : Type u_1} [Field F] (b : OctonionRank.Vec 8 F) :\n  OctonionRank.Vec 8 F →ₗ[F] OctonionRank.Vec 8 F",
+      "status": "definition",
+      "title": "Mixed coefficient",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {
+    "OctonionRank.SixWiseFlat.labels_outside_separate": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.SixWiseFlat.ZornNoShort",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.Vec",
+        "OctonionRank.dot",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoShort",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.card_le_seven_of_rank_le_six",
+        "OctonionRank.SixWiseFlat.eleven_spans_of_no_short",
+        "OctonionRank.SixWiseFlat.labels_outside_separate._proof_1_1",
+        "OctonionRank.SixWiseFlat.labels_outside_separate._proof_1_2",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven",
+        "OctonionRank.Vec",
+        "OctonionRank.dot",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.mem_labelKernel",
+        "OctonionRank.zornTensor"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.mixed_coefficients_of_no_short": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoShort",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.mixedCoefficient",
+        "OctonionRank.Vec",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoShort",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.finrank_sup_singleton_le",
+        "OctonionRank.SixWiseFlat.labels_outside_separate",
+        "OctonionRank.SixWiseFlat.mixedCoefficient",
+        "OctonionRank.SixWiseFlat.mixed_coefficients_of_no_short._proof_1_1",
+        "OctonionRank.SixWiseFlat.mixed_coefficients_of_no_short._simp_1_2",
+        "OctonionRank.SixWiseFlat.mixed_pair_on_deleted_plane",
+        "OctonionRank.SixWiseFlat.not_mem_sup_singleton",
+        "OctonionRank.SixWiseFlat.regular_deletion_avoiding",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornPolarRegular",
+        "OctonionRank.dot",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelSpan",
+        "OctonionRank.labelSpan_insert",
+        "OctonionRank.zornTensor",
+        "_private.OctonionRank.LowerBound.DeletedPlaneMixedPair.0.OctonionRank.SixWiseFlat.mem_span_of_dot_zero_on_labelKernel"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.Vec",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.activeVectorLabels_subset_support",
+        "OctonionRank.SixWiseFlat.seven_le_finrank_of_noTenFlat",
+        "OctonionRank.SixWiseFlat.six_le_finrank_labelSpan",
+        "OctonionRank.SixWiseFlat.zornNorm_eq_zero_of_mul_eq_zero_left",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_1",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_2",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_3",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_4",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_5",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_6",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_7",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_8",
+        "OctonionRank.SixWiseFlat.zorn_eight_first_rank_ge_seven._proof_1_9",
+        "OctonionRank.SixWiseFlat.zorn_eq_sum_smul",
+        "OctonionRank.SixWiseFlat.zorn_first_four_active_unique",
+        "OctonionRank.SixWiseFlat.zorn_no_sparse_singular_pencil",
+        "OctonionRank.SixWiseFlat.zorn_null_first_card_four_or_ten",
+        "OctonionRank.SixWiseFlat.zorn_null_opposing_rank_sum",
+        "OctonionRank.SixWiseFlat.zorn_tangent_support_lower",
+        "OctonionRank.SixWiseFlat.zorn_two_space_trichotomy",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornPolarRegular",
+        "OctonionRank.activeLabels",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.dot",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.mem_labelKernel",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.subspaceSupport_labelKernel_subset",
+        "OctonionRank.zorn",
+        "OctonionRank.zornConjugate._proof_1",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornPolar_alternating",
+        "OctonionRank.zornPolar_smul_right",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_exists_anisotropic",
+        "OctonionRank.zorn_exists_hyperbolic_pair"
+      ]
+    },
     "OctonionRank.SixWiseFlat.zorn_noTenFlat_impossible_of_no_short": {
       "type_references": [
         "OctonionRank.Decomposition",
@@ -9326,6 +10507,342 @@
         "OctonionRank.SixWiseFlat.mixed_coefficients_impossible",
         "OctonionRank.SixWiseFlat.mixed_coefficients_of_no_short",
         "OctonionRank.zornTensor"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_no_eight_active_first": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.Vec",
+        "OctonionRank.activeLabels",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.activeVectorLabels_subset_of_supp",
+        "OctonionRank.SixWiseFlat.exists_pair_basis",
+        "OctonionRank.SixWiseFlat.zornNorm_eq_zero_of_first_output",
+        "OctonionRank.SixWiseFlat.zornNorm_eq_zero_of_mul_eq_zero_left",
+        "OctonionRank.SixWiseFlat.zorn_cover_rank_six_contra",
+        "OctonionRank.SixWiseFlat.zorn_dot_expand",
+        "OctonionRank.SixWiseFlat.zorn_eight_active_ranks",
+        "OctonionRank.SixWiseFlat.zorn_eq_sum_smul",
+        "OctonionRank.SixWiseFlat.zorn_nine_label_configuration_impossible",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_1",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_10",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_11",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_12",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_13",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_2",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_4",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_5",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_6",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_7",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_8",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._proof_1_9",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first._simp_1_3",
+        "OctonionRank.SixWiseFlat.zorn_second_singular_pencil_support_nine",
+        "OctonionRank.SixWiseFlat.zorn_short_second_third_meet",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_frame",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_second_card",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_third_card",
+        "OctonionRank.SixWiseFlat.zorn_third_singular_pencil_support_nine",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.activeLabels",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.active_second_kernel_totallySingular",
+        "OctonionRank.dot",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.labelSpan_mono",
+        "OctonionRank.mem_labelKernel",
+        "OctonionRank.mem_subspaceSupport",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.subspaceSupport_labelKernel_subset",
+        "OctonionRank.zorn",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornPolar_eq_zero_of_totallySingular",
+        "OctonionRank.zornTensor"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_no_second_short": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.Vec",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.activeVectorLabels_smul",
+        "OctonionRank.SixWiseFlat.eq_smul_of_finrank_le_one",
+        "OctonionRank.SixWiseFlat.finrank_labelSpan_eq_card",
+        "OctonionRank.SixWiseFlat.seven_le_finrank_of_noTenFlat",
+        "OctonionRank.SixWiseFlat.tangent_selection_from_singular_three",
+        "OctonionRank.SixWiseFlat.tangent_support_bound_with_one_kernel",
+        "OctonionRank.SixWiseFlat.zornNorm_eq_zero_of_mul_eq_zero_left",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_1",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_10",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_11",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_12",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_13",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_14",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_2",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_3",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_4",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_5",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_7",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_8",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._proof_1_9",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._simp_1_15",
+        "OctonionRank.SixWiseFlat.zorn_no_second_short._simp_1_6",
+        "OctonionRank.SixWiseFlat.zorn_null_first_card_four_or_ten",
+        "OctonionRank.SixWiseFlat.zorn_short_first_second_meet",
+        "OctonionRank.SixWiseFlat.zorn_short_second_third_meet",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_third_card",
+        "OctonionRank.SixWiseFlat.zorn_ten_active_first_opposing_shorts",
+        "OctonionRank.SixWiseFlat.zorn_third_four_active_unique",
+        "OctonionRank.SixWiseFlat.zorn_third_null_of_card_lt",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.activeLabels",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.dot",
+        "OctonionRank.dot_polarDualCoordinates",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.labelSpan_mono",
+        "OctonionRank.map_labelSpan",
+        "OctonionRank.mem_activeLabels",
+        "OctonionRank.mem_activeVectorLabels",
+        "OctonionRank.mem_labelKernel",
+        "OctonionRank.polarDualCoordinates",
+        "OctonionRank.polarDualCoordinatesLinear",
+        "OctonionRank.polarDualCoordinates_involutive",
+        "OctonionRank.zorn",
+        "OctonionRank.zornConjugate",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornNorm_polar",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornPolarForm",
+        "OctonionRank.zornPolar_symm",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_first_factors_separate",
+        "OctonionRank.zorn_polarized_composition",
+        "OctonionRank.zorn_smul_right",
+        "OctonionRank.zorn_sum_dyads",
+        "OctonionRank.zorn_zero_right",
+        "_private.OctonionRank.LowerBound.FourActiveExclusion.0.OctonionRank.SixWiseFlat.mul_zero_on_second_annihilator",
+        "_private.OctonionRank.LowerBound.FourActiveExclusion.0.OctonionRank.SixWiseFlat.normals_of_singular_labelKernel",
+        "_private.OctonionRank.LowerBound.FourActiveExclusion.0.OctonionRank.SixWiseFlat.short_third_annihilator_singular"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_null_first_card_four_or_ten": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.Vec",
+        "OctonionRank.activeLabels",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.zorn_no_eight_active_first",
+        "OctonionRank.SixWiseFlat.zorn_no_nine_active_first",
+        "OctonionRank.SixWiseFlat.zorn_null_first_card_four_or_ten._proof_1_1",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_first_card",
+        "OctonionRank.Vec",
+        "OctonionRank.activeLabels",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornTensor"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_second_singular_pencil_support_nine": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.labelSpan",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat.cycle",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.ZornSixWise.cycle",
+        "OctonionRank.SixWiseFlat.finrank_labelSpan_of_dot",
+        "OctonionRank.SixWiseFlat.zornCycle",
+        "OctonionRank.SixWiseFlat.zornCycle_cycle_a",
+        "OctonionRank.SixWiseFlat.zornCycle_cycle_dot_b",
+        "OctonionRank.SixWiseFlat.zornCycle_cycle_dot_c",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.labelSpan",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.zornOutputCycleInputEquiv",
+        "OctonionRank.zornTensor"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.labelSpan",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.activeVectorLabels_subset_support",
+        "OctonionRank.SixWiseFlat.dot_smul_right'",
+        "OctonionRank.SixWiseFlat.finrank_labelSpan_union_eq_six",
+        "OctonionRank.SixWiseFlat.pencil_proportional_or_cover",
+        "OctonionRank.SixWiseFlat.zorn_cover_rank_six_contra",
+        "OctonionRank.SixWiseFlat.zorn_eight_active_ranks",
+        "OctonionRank.SixWiseFlat.zorn_first_four_active_unique",
+        "OctonionRank.SixWiseFlat.zorn_nine_active_ranks",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_1",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_10",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_11",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_12",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_15",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_2",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_3",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_4",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_5",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_6",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_7",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_8",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._proof_1_9",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._simp_1_13",
+        "OctonionRank.SixWiseFlat.zorn_singular_pencil_support_nine._simp_1_14",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_first_card",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.activeLabels",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.dot",
+        "OctonionRank.labelSpan",
+        "OctonionRank.mem_activeLabels",
+        "OctonionRank.pencil_exists_nonzero_root",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_two_subspace_support_lower"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_tangent_support_lower": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Vec",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Vec",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.subspaceSupport_mono",
+        "OctonionRank.tensorRank",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornTangentColumns",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_tangent_pair_restriction_lower"
+      ]
+    },
+    "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornPolarRegular",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.SixWiseFlat.ZornSixWise",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_first_card",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_second_card",
+        "OctonionRank.SixWiseFlat.zorn_sixWise_null_third_card",
+        "OctonionRank.SixWiseFlat.zorn_tangent_support_lower",
+        "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular._proof_1_1",
+        "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular._proof_1_2",
+        "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular._proof_1_3",
+        "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular._proof_1_4",
+        "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular._proof_1_5",
+        "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular._proof_1_6",
+        "OctonionRank.SixWiseFlat.zorn_two_space_trichotomy",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornPolarRegular",
+        "OctonionRank.activeLabels",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.subspaceSupport_labelKernel_subset",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_null_pencil_support_ge_nine"
       ]
     },
     "OctonionRank.borderRank_eq_16_characteristicTwo": {
@@ -9421,6 +10938,32 @@
         "OctonionRank.zornTensor"
       ]
     },
+    "OctonionRank.le_tensorRank_iff": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Tensor",
+        "OctonionRank.tensorRank"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.HasDecomposition",
+        "OctonionRank.Tensor",
+        "OctonionRank.rank_hasDecomposition",
+        "OctonionRank.tensorRank",
+        "OctonionRank.tensorRank_le"
+      ]
+    },
+    "OctonionRank.rank_F2_le_19": {
+      "type_references": [
+        "OctonionRank.tensorRank",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.f2Decomposition",
+        "OctonionRank.tensorRank_le",
+        "OctonionRank.zornTensor"
+      ]
+    },
     "OctonionRank.rank_eq_19_characteristicTwo": {
       "type_references": [
         "OctonionRank.tensorRank",
@@ -9468,6 +11011,283 @@
         "OctonionRank.zornTensor",
         "OctonionRank.zorn_decomposition_length_ge_18_closed",
         "OctonionRank.zorn_decomposition_over_binary_closure"
+      ]
+    },
+    "OctonionRank.rank_le_19_characteristicTwo": {
+      "type_references": [
+        "OctonionRank.tensorRank",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.characteristicTwoDecomposition",
+        "OctonionRank.tensorRank_le",
+        "OctonionRank.zornTensor"
+      ]
+    },
+    "OctonionRank.restricted_outputs_mem": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Vec",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.tensorRank",
+        "OctonionRank.zorn",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Decomposition.mk",
+        "OctonionRank.Decomposition.restrict",
+        "OctonionRank.Decomposition.retain",
+        "OctonionRank.Decomposition.retain._proof_1",
+        "OctonionRank.Decomposition.retain.eq_1",
+        "OctonionRank.Vec",
+        "OctonionRank.eval",
+        "OctonionRank.eval_restrictTensor",
+        "OctonionRank.eval_zornTensor",
+        "OctonionRank.killedTerms",
+        "OctonionRank.killedTerms_compl_subspaceSupport",
+        "OctonionRank.output_factor_mem_of_minimal",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.restricted_outputs_mem._simp_1_1",
+        "OctonionRank.restricted_outputs_mem._simp_1_2",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.tensorRank",
+        "OctonionRank.tensorRank_le",
+        "OctonionRank.zorn",
+        "OctonionRank.zornTensor"
+      ]
+    },
+    "OctonionRank.restriction_kills_terms": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Tensor",
+        "OctonionRank.killedTerms",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.tensorRank"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.restrict",
+        "OctonionRank.Decomposition.retain",
+        "OctonionRank.Tensor",
+        "OctonionRank.killedTerms",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.tensorRank",
+        "OctonionRank.tensorRank_le"
+      ]
+    },
+    "OctonionRank.restriction_rank_le_subspaceSupport": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Tensor",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.tensorRank"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Tensor",
+        "OctonionRank.killedTerms",
+        "OctonionRank.killedTerms_compl_subspaceSupport",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.restriction_kills_terms",
+        "OctonionRank.restriction_rank_le_subspaceSupport._proof_1_1",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.tensorRank"
+      ]
+    },
+    "OctonionRank.tensorRank_restrict_le": {
+      "type_references": [
+        "OctonionRank.Tensor",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.tensorRank"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.restrict",
+        "OctonionRank.HasDecomposition",
+        "OctonionRank.Tensor",
+        "OctonionRank.rank_hasDecomposition",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.tensorRank",
+        "OctonionRank.tensorRank_le"
+      ]
+    },
+    "OctonionRank.tensorRank_restrict_le_of_range_le": {
+      "type_references": [
+        "OctonionRank.Tensor",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.tensorRank"
+      ],
+      "value_references": [
+        "OctonionRank.Tensor",
+        "OctonionRank.Vec",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.restrictTensor_mul",
+        "OctonionRank.tensorRank",
+        "OctonionRank.tensorRank_restrict_le"
+      ]
+    },
+    "OctonionRank.zorn_all_modes_six_wise_independent_of_five_wise_and_no_singular_six": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Decomposition.toZornTrilinear",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.ZornTrilinearDecomposition.swapFirstSecond",
+        "OctonionRank.ZornTrilinearDecomposition.swapSecondThird",
+        "OctonionRank.ZornTrilinearDecomposition.toCoordinate",
+        "OctonionRank.finrank_labelSpan_unchanged_of_injective",
+        "OctonionRank.labelSpan",
+        "OctonionRank.polarDualCoordinates",
+        "OctonionRank.polarDualCoordinates_involutive",
+        "OctonionRank.zornConjugate",
+        "OctonionRank.zornConjugate_involutive",
+        "OctonionRank.zornOutputCycleInputEquiv",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_output_cycle_preserves_circuit_conditions",
+        "OctonionRank.zorn_six_wise_independent_of_five_wise_and_no_singular_six"
+      ]
+    },
+    "OctonionRank.zorn_canonical_mixed_six_circuit_false": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornNoFiveCircuit",
+        "OctonionRank.ZornSixLabelCircuit",
+        "OctonionRank.canonicalSingularThreeSpace",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.IsPencilGroup",
+        "OctonionRank.IsPoleGroup",
+        "OctonionRank.MinorIndependent",
+        "OctonionRank.MixedLines",
+        "OctonionRank.MixedLines.G",
+        "OctonionRank.MixedLines.X",
+        "OctonionRank.MixedLines.lB",
+        "OctonionRank.MixedLines.lC",
+        "OctonionRank.MixedLines.loss",
+        "OctonionRank.MixedLines.mixed_four_lines_false",
+        "OctonionRank.MixedLines.mixed_six_lines_false",
+        "OctonionRank.MixedLines.mk",
+        "OctonionRank.MixedLines.mult",
+        "OctonionRank.MixedLines.n",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornNoFiveCircuit",
+        "OctonionRank.ZornSingularThreeUsesTwelve",
+        "OctonionRank.ZornSixLabelCircuit",
+        "OctonionRank.activeLabels",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.canonicalLocal",
+        "OctonionRank.canonicalSingularThree",
+        "OctonionRank.canonicalSingularThreeSpace",
+        "OctonionRank.canonicalSingularThreeSpace_totallySingular",
+        "OctonionRank.dot",
+        "OctonionRank.exists_rep_of_mem_formGroups",
+        "OctonionRank.finrank_range_localOutput",
+        "OctonionRank.finrank_range_localSecond",
+        "OctonionRank.formGroup",
+        "OctonionRank.formGroups",
+        "OctonionRank.galeLossB",
+        "OctonionRank.galeLossB_localSecond",
+        "OctonionRank.galeLossC",
+        "OctonionRank.galeLossC_localOutput",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.localForm",
+        "OctonionRank.localForm_ne_zero",
+        "OctonionRank.localLabels",
+        "OctonionRank.localLabels_card",
+        "OctonionRank.localLabels_disjoint",
+        "OctonionRank.localLabels_isPencilGroup",
+        "OctonionRank.localLabels_subset",
+        "OctonionRank.localOutput",
+        "OctonionRank.localSecond",
+        "OctonionRank.local_factorization",
+        "OctonionRank.local_mult_add_activity",
+        "OctonionRank.mem_labelKernel",
+        "OctonionRank.mixed_four_no_floss",
+        "OctonionRank.mixed_four_point_activity",
+        "OctonionRank.mixed_gloss_at_most_three",
+        "OctonionRank.mixed_gloss_pair",
+        "OctonionRank.mixed_point_activity",
+        "OctonionRank.mixed_six_floss_pair",
+        "OctonionRank.mixed_six_output_loss",
+        "OctonionRank.mixed_six_point_not_four",
+        "OctonionRank.poleCountAt",
+        "OctonionRank.self_mem_formGroup",
+        "OctonionRank.sttVanishingGroups",
+        "OctonionRank.stt_form_arrangement",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.sum_card_formGroups",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_1",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_10",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_11",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_12",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_13",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_14",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_15",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_16",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_17",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_18",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_19",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_2",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_20",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_21",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_22",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_23",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_3",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_4",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_5",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_6",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_7",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_8",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false._proof_1_9",
+        "OctonionRank.zorn_canonical_right_annihilator",
+        "OctonionRank.zorn_eq_zero_of_complementary_kernels",
+        "OctonionRank.zorn_five_wise_all_modes",
+        "OctonionRank.zorn_graded_pole_bound_eight_detailed",
+        "OctonionRank.zorn_local_pencil_kernels",
+        "OctonionRank.zorn_local_second_loss_card",
+        "OctonionRank.zorn_singular_six_circuit_second_missing_input",
+        "OctonionRank.zorn_singular_six_circuit_support",
+        "OctonionRank.zorn_singular_three_uses_twelve"
       ]
     },
     "OctonionRank.zorn_decomposition_length_ge_18_closed": {
@@ -9542,6 +11362,32 @@
         "OctonionRank.borderRank_le_iff",
         "OctonionRank.zornTensor",
         "OctonionRank.zorn_laurentDegeneration_sixteen"
+      ]
+    },
+    "OctonionRank.zorn_local_second_loss_card": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Vec",
+        "OctonionRank.labelKernel",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.toZornTrilinear",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornTrilinearDecomposition.swapFirstSecond",
+        "OctonionRank.ZornTrilinearDecomposition.swapSecondThird",
+        "OctonionRank.ZornTrilinearDecomposition.toCoordinate",
+        "OctonionRank.labelKernel",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.subspaceSupport_labelKernel_subset",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_cycle_cycle_a",
+        "OctonionRank.zorn_local_second_loss_card._proof_1_1",
+        "OctonionRank.zorn_two_subspace_support_lower"
       ]
     },
     "OctonionRank.zorn_no_eighteen": {
@@ -9647,6 +11493,42 @@
         "OctonionRank.zorn_singular_three_uses_twelve"
       ]
     },
+    "OctonionRank.zorn_no_mixed_singular_six_circuit": {
+      "type_references": [
+        "OctonionRank.ZornNoFiveCircuit",
+        "OctonionRank.ZornNoMixedSingularSixCircuit"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornNoFiveCircuit",
+        "OctonionRank.ZornSixLabelCircuit",
+        "OctonionRank.canonicalSingularThreeSpace",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_canonical_mixed_six_circuit_false",
+        "OctonionRank.zorn_no_mixed_singular_six_circuit.match_1_1",
+        "OctonionRank.zorn_six_circuit_labelKernel_finrank",
+        "OctonionRank.zorn_transport_singular_three_to_canonical"
+      ]
+    },
+    "OctonionRank.zorn_no_singular_six_circuit_of_five": {
+      "type_references": [
+        "OctonionRank.ZornNoFiveCircuit",
+        "OctonionRank.ZornNoSingularSixCircuit"
+      ],
+      "value_references": [
+        "OctonionRank.ZornNoFiveCircuit",
+        "OctonionRank.zorn_no_mixed_singular_six_circuit",
+        "OctonionRank.zorn_no_singular_six_circuit",
+        "OctonionRank.zorn_singular_three_uses_twelve"
+      ]
+    },
     "OctonionRank.zorn_no_singular_six_circuit_unconditional": {
       "type_references": [
         "OctonionRank.ZornNoSingularSixCircuit"
@@ -9654,6 +11536,22 @@
       "value_references": [
         "OctonionRank.zorn_no_five_circuit_unconditional",
         "OctonionRank.zorn_no_singular_six_circuit_of_five"
+      ]
+    },
+    "OctonionRank.zorn_no_thirteen_label_singular_four": {
+      "type_references": [
+        "OctonionRank.ZornNoThirteenLabelSingularFour"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.SingularFourLocal.active",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.exists_decomposition_standard_singular_four",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen"
       ]
     },
     "OctonionRank.zorn_quaternion_restriction_lower_of_autotopy": {
@@ -9729,6 +11627,213 @@
         "OctonionRank.zorn_autotopy_maps_quad_frame",
         "OctonionRank.zorn_exists_quad_frame",
         "OctonionRank.zorn_quaternion_restriction_lower_of_autotopy"
+      ]
+    },
+    "OctonionRank.zorn_six_circuit_polar_zero_implies_totallySingular": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornSixLabelCircuit",
+        "OctonionRank.labelKernel",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornSixLabelCircuit",
+        "OctonionRank.exists_basis_columns",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.subspaceSupport_labelKernel_subset",
+        "OctonionRank.tensorRank",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_polarZero_nonnul_injective_restriction_lower",
+        "OctonionRank.zorn_six_circuit_polar_zero_implies_totallySingular._proof_1_1",
+        "OctonionRank.zorn_six_circuit_polar_zero_implies_totallySingular._proof_1_2"
+      ]
+    },
+    "OctonionRank.zorn_six_circuits_in_all_modes_are_smooth": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.zornSixCircuitSmooth",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Decomposition.toZornTrilinear",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.ZornTrilinearDecomposition.swapFirstSecond",
+        "OctonionRank.ZornTrilinearDecomposition.swapSecondThird",
+        "OctonionRank.ZornTrilinearDecomposition.toCoordinate",
+        "OctonionRank.activeLabels",
+        "OctonionRank.activeVectorLabels",
+        "OctonionRank.dot",
+        "OctonionRank.mem_activeLabels",
+        "OctonionRank.mem_activeVectorLabels",
+        "OctonionRank.polarDualCoordinates",
+        "OctonionRank.zornConjugate",
+        "OctonionRank.zornOutputCycleInputEquiv",
+        "OctonionRank.zornSixCircuitSmooth",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_circuit_smoothness_transport",
+        "OctonionRank.zorn_cycle_output_to_first_supports",
+        "OctonionRank.zorn_output_cycle_input_equiv_norm",
+        "OctonionRank.zorn_output_cycle_input_equiv_symm_norm",
+        "OctonionRank.zorn_output_cycle_preserves_circuit_conditions",
+        "OctonionRank.zorn_six_circuits_in_all_modes_are_smooth._simp_1_1",
+        "OctonionRank.zorn_six_circuits_in_first_mode_are_smooth"
+      ]
+    },
+    "OctonionRank.zorn_six_circuits_in_first_mode_are_smooth": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.zornSixCircuitSmooth",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.ZornFiveIndependentNoSingularSix.noSingularSix",
+        "OctonionRank.ZornSixLabelCircuit",
+        "OctonionRank.labelKernel",
+        "OctonionRank.labelKernel_finrank",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornPolar",
+        "OctonionRank.zornPolar_symm",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_reducible_six_circuit_frame_impossible",
+        "OctonionRank.zorn_six_circuit_polar_zero_implies_totallySingular",
+        "OctonionRank.zorn_six_circuits_in_first_mode_are_smooth._proof_1_1",
+        "OctonionRank.zorn_three_with_null_radical_frame"
+      ]
+    },
+    "OctonionRank.zorn_six_wise_independent_of_five_wise_and_no_singular_six": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Vec",
+        "OctonionRank.ZornFiveIndependentNoSingularSix",
+        "OctonionRank.labelSpan",
+        "OctonionRank.zornSixCircuitSmooth",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_six_circuits_in_all_modes_are_smooth",
+        "OctonionRank.zorn_six_wise_independent_of_smooth_circuit_conditions"
+      ]
+    },
+    "OctonionRank.zorn_standard_singular_four_not_thirteen": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.SingularFourLocal.active",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Decomposition.b",
+        "OctonionRank.Decomposition.c",
+        "OctonionRank.Decomposition.eval_eq",
+        "OctonionRank.SingularFourLocal.active",
+        "OctonionRank.SingularFourLocal.exists_small_scalar_space",
+        "OctonionRank.SingularFourLocal.scalar",
+        "OctonionRank.TotallySingular",
+        "OctonionRank.Vec",
+        "OctonionRank.canonicalSingularFour",
+        "OctonionRank.canonicalSingularFour_lower",
+        "OctonionRank.canonicalSingularFour_mulVec",
+        "OctonionRank.dot",
+        "OctonionRank.eval",
+        "OctonionRank.eval_zornTensor",
+        "OctonionRank.exists_basis_columns",
+        "OctonionRank.exists_swapped_decomposition",
+        "OctonionRank.finrank_map_conjugate",
+        "OctonionRank.mem_subspaceSupport",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.restricted_outputs_mem",
+        "OctonionRank.singularFourScalarInput",
+        "OctonionRank.singularFourScalarInput._proof_1",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.subspaceSupport_swapped",
+        "OctonionRank.tensorRank",
+        "OctonionRank.totallySingular_map_conjugate",
+        "OctonionRank.zorn",
+        "OctonionRank.zorn._proof_1",
+        "OctonionRank.zorn.match_1",
+        "OctonionRank.zornConjugate",
+        "OctonionRank.zornConjugate._proof_1",
+        "OctonionRank.zornConjugateLinear",
+        "OctonionRank.zornNorm",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_singular_three_restriction_lower",
+        "OctonionRank.zorn_singular_three_second_support_lower",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen._proof_1_3",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen._proof_1_5",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen._proof_1_6",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen._proof_1_8",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen._simp_1_2",
+        "OctonionRank.zorn_standard_singular_four_not_thirteen._simp_1_4",
+        "_private.OctonionRank.LowerBound.ThirteenSingularFourExclusion.0.OctonionRank.zorn.match_1.eq_1",
+        "_private.OctonionRank.LowerBound.ThirteenSingularFourExclusion.0.OctonionRank.zorn.match_1.eq_8"
+      ]
+    },
+    "OctonionRank.zorn_two_subspace_support_lower": {
+      "type_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Vec",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.zornTensor"
+      ],
+      "value_references": [
+        "OctonionRank.Decomposition",
+        "OctonionRank.Decomposition.a",
+        "OctonionRank.Vec",
+        "OctonionRank.exists_basis_columns",
+        "OctonionRank.restrictTensor",
+        "OctonionRank.restriction_rank_le_subspaceSupport",
+        "OctonionRank.subspaceSupport",
+        "OctonionRank.tensorRank",
+        "OctonionRank.zornTensor",
+        "OctonionRank.zorn_two_restriction_lower"
       ]
     }
   },

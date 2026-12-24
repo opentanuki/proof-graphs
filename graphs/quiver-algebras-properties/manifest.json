@@ -1,0 +1,544 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the quiver algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.LocalQuiverHopf",
+   "Catalogue.Properties.RadicalSquareZeroPathAlgebras",
+   "Catalogue.Properties.PreprojectiveAlgebrasTypeA",
+   "Catalogue.Properties.BeilinsonAlgebras",
+   "Catalogue.Properties.SymmetricNakayamaAlgebras",
+   "Catalogue.Properties.ZigzagAlgebras",
+   "Catalogue.Properties.ErdmannSchrollAlgebra",
+   "Catalogue.Properties.MonomialAlgebrasRadicalCubeZero",
+   "Catalogue.Properties.RadicalSquareZeroAlgebrasMatrixFactors"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-rszm-algebra",
+   "title": "Split algebra with radical square zero",
+   "declaration": "Catalogue.RadicalSquareZeroAlgebrasMatrixFactors",
+   "informal": "For a field $F$, $t \\in \\mathbb{N}$, sizes $b_1, \\ldots, b_t$, and multiplicities $m_{ij}$, the algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ has the basis of the matrix units of its summands, in which $M_{b_i}(F)$ acts on $F^{b_i \\times b_j}$ on the left and $M_{b_j}(F)$ on the right by matrix multiplication, distinct simple factors multiply to $0$, and the product of two bimodule elements is $0$."
+  },
+  {
+   "id": "def-rsz-algebra",
+   "title": "Radical-square-zero path algebra",
+   "declaration": "Catalogue.RadicalSquareZeroPathAlgebras",
+   "informal": "For a field $F$ and a quiver with vertices $0, \\ldots, v - 1$, arrows $0, \\ldots, a - 1$, and source and target maps $s, t$, the algebra $FQ/J^2$ has the basis of the trivial paths $e_i$ and the arrows $\\alpha$, with $e_i e_i \\coloneqq e_i$, $e_{s(\\alpha)} \\alpha \\coloneqq \\alpha$, $\\alpha e_{t(\\alpha)} \\coloneqq \\alpha$, and every other product of basis elements $0$."
+  },
+  {
+   "id": "def-ppa-algebra",
+   "title": "Preprojective algebra of type A",
+   "declaration": "Catalogue.PreprojectiveAlgebrasTypeA",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, the algebra $\\Pi(A_n)$ has the basis of the classes $(t, i, j)$ of the paths from $i$ to $j$ of length $|i - j| + 2t$, for $t \\le i, j \\le n - 1 - t$, and the product of $(t, i, j)$ and $(t', j, l)$ is the class from $i$ to $l$ of length $|i - j| + 2t + |j - l| + 2t'$ when it exists, every other product of basis elements being $0$."
+  },
+  {
+   "id": "def-bei-algebra",
+   "title": "Beilinson algebra",
+   "declaration": "Catalogue.BeilinsonAlgebras",
+   "informal": "For a field $F$ and $\\ell, m \\in \\mathbb{N}$, the algebra $B(\\ell, m)$ has the basis of the pairs of a vertex $i \\le \\ell$ and a monomial of degree $k \\le \\ell - i$ in $m$ commuting variables, a path from $i$ to $i + k$, and the product of the path from $i$ with monomial $u$ and the path from $i + k$ with monomial $u'$ is the path from $i$ with monomial $uu'$, every other product of basis elements being $0$."
+  },
+  {
+   "id": "def-nak-algebra",
+   "title": "Symmetric Nakayama algebra",
+   "declaration": "Catalogue.SymmetricNakayamaAlgebras",
+   "informal": "For a field $F$ and $r, m \\in \\mathbb{N}$, let $L \\coloneqq mr + 1$. The algebra $N(r, m)$ has the basis of the paths $(i, l)$ of length $l < L$ from the vertex $i < r$ around the oriented cycle with $r$ vertices, and two paths multiply to their concatenation when the first ends where the second starts and the total length is less than $L$, and to $0$ otherwise."
+  },
+  {
+   "id": "def-zig-algebra",
+   "title": "Zigzag algebra",
+   "declaration": "Catalogue.ZigzagAlgebras",
+   "informal": "For a field $F$ and a simple graph $\\Gamma$ on the vertices $0, \\ldots, v - 1$, the algebra $A(\\Gamma)$ has the basis of the trivial paths $e_a$, the arrows $(a|b)$ for adjacent $a, b$, and the returning paths $X_a$, with $e_a e_a \\coloneqq e_a$, $e_a (a|b) \\coloneqq (a|b) \\eqqcolon (a|b) e_b$, $e_a X_a \\coloneqq X_a \\eqqcolon X_a e_a$, $(a|b)(b|a) \\coloneqq X_a$, and every other product of basis elements $0$."
+  },
+  {
+   "id": "def-es-algebra",
+   "title": "Erdmann-Schroll algebra",
+   "declaration": "Catalogue.ErdmannSchrollAlgebra",
+   "informal": "For a field $F$, the Erdmann-Schroll algebra is the path algebra of the quiver with a loop $\\varepsilon$ at $1$ and arrows $\\alpha \\colon 1 \\to 2$, $\\beta \\colon 2 \\to 1$ modulo $\\varepsilon\\alpha$, $\\beta\\varepsilon$, and $(\\alpha\\beta)^2 - \\varepsilon^2$, with the basis $e_1, e_2, \\alpha, \\beta, \\varepsilon, \\alpha\\beta, \\beta\\alpha, \\alpha\\beta\\alpha, \\beta\\alpha\\beta, (\\alpha\\beta)^2, (\\beta\\alpha)^2$."
+  },
+  {
+   "id": "def-mon-algebra",
+   "title": "Monomial algebra with radical cube zero",
+   "declaration": "Catalogue.MonomialAlgebrasRadicalCubeZero",
+   "informal": "For a field $F$, $r, s \\in \\mathbb{N}$, a set $S$ of $s$ words of length two in the letters $x_1, \\ldots, x_r$, and a flag for the identity, the algebra $M(r, S)$ has the basis $1$ (with the flag), $x_1, \\ldots, x_r$, and the words of $S$, in which $1$ is an identity, two letters multiply to their word when it lies in $S$, and every other product of basis elements is $0$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A ring $A$ is local when it is not zero and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it has finite dimension over $F$ and some linear form $\\varphi \\colon A \\to F$ makes the bilinear form $(a, b) \\mapsto \\varphi(ab)$ nondegenerate: $\\varphi(ab) = 0$ for every $b$ forces $a = 0$, and $\\varphi(ab) = 0$ for every $a$ forces $b = 0$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent",
+   "declaration": "Catalogue.Properties.IsNilpotentAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element is nilpotent when, for some $n \\ge 1$, every product of $n$ elements of $A$, in every bracketing, is $0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rsz-associative",
+   "title": "FQ/J² is associative",
+   "informal": "Let $F$ be a field and $Q$ a finite quiver with vertices $0, \\ldots, v - 1$, arrows $0, \\ldots, a - 1$, and source and target maps $s, t$. Then $FQ/J^2$ is associative.",
+   "statement": "Catalogue.RadicalSquareZeroPathAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RadicalSquareZeroPathAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000265"
+   ]
+  },
+  {
+   "id": "rsz-unital",
+   "title": "FQ/J² is unital",
+   "informal": "Let $F$ be a field and $Q$ a finite quiver with vertices $0, \\ldots, v - 1$, arrows $0, \\ldots, a - 1$, and source and target maps $s, t$. Then $FQ/J^2$ is unital, with the sum of the trivial paths as identity.",
+   "statement": "Catalogue.RadicalSquareZeroPathAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RadicalSquareZeroPathAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000265"
+   ]
+  },
+  {
+   "id": "rsz-commutative",
+   "title": "Commutative when every arrow is a loop",
+   "informal": "Let $F$ be a field and $Q$ a finite quiver with vertices $0, \\ldots, v - 1$, arrows $0, \\ldots, a - 1$, and source and target maps $s, t$. Suppose that $s(\\alpha) = t(\\alpha)$ for every arrow $\\alpha$. Then $FQ/J^2$ is commutative.",
+   "statement": "Catalogue.RadicalSquareZeroPathAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RadicalSquareZeroPathAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000265"
+   ]
+  },
+  {
+   "id": "rsz-not-commutative",
+   "title": "Not commutative with a non-loop arrow",
+   "informal": "Let $F$ be a field and $Q$ a finite quiver with vertices $0, \\ldots, v - 1$, arrows $0, \\ldots, a - 1$, and source and target maps $s, t$. Suppose that some arrow $\\alpha$ has $s(\\alpha) \\ne t(\\alpha)$. Then $FQ/J^2$ is not commutative.",
+   "statement": "Catalogue.RadicalSquareZeroPathAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RadicalSquareZeroPathAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000265"
+   ]
+  },
+  {
+   "id": "ppa-assoc-paths",
+   "title": "The product of path classes is associative",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $x, y, z, l$ be classes of paths of $\\Pi(A_n)$. Then $(xy)z = l$ for some class $xy$ exactly when $x(yz) = l$ for some class $yz$, where the product of two classes is the class of their concatenation when it exists.",
+   "statement": "Catalogue.PreprojectiveAlgebrasTypeA.isProduct_assoc",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PreprojectiveAlgebrasTypeA.lean"
+    }
+   ]
+  },
+  {
+   "id": "ppa-associative",
+   "title": "Π(A_n) is associative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the preprojective algebra $\\Pi(A_n)$ is associative.",
+   "statement": "Catalogue.PreprojectiveAlgebrasTypeA.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PreprojectiveAlgebrasTypeA.lean"
+    }
+   ],
+   "catalogue": [
+    "O000266"
+   ]
+  },
+  {
+   "id": "ppa-unital",
+   "title": "Π(A_n) is unital",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $\\Pi(A_n)$ is unital, with the sum of the trivial paths as identity.",
+   "statement": "Catalogue.PreprojectiveAlgebrasTypeA.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PreprojectiveAlgebrasTypeA.lean"
+    }
+   ],
+   "catalogue": [
+    "O000266"
+   ]
+  },
+  {
+   "id": "ppa-not-commutative",
+   "title": "Π(A_n) is not commutative for n ≥ 2",
+   "informal": "Let $F$ be a field and $n \\ge 2$. Then $\\Pi(A_n)$ is not commutative.",
+   "statement": "Catalogue.PreprojectiveAlgebrasTypeA.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PreprojectiveAlgebrasTypeA.lean"
+    }
+   ],
+   "catalogue": [
+    "O000266"
+   ]
+  },
+  {
+   "id": "bei-assoc-paths",
+   "title": "The product of paths is associative",
+   "informal": "Let $\\ell, m \\in \\mathbb{N}$ and let $x, y, z, l$ be basis paths of $B(\\ell, m)$. Then $(xy)z = l$ for some basis path $xy$ exactly when $x(yz) = l$ for some basis path $yz$, where the product of two paths is the path with the sum of their exponent vectors.",
+   "statement": "Catalogue.BeilinsonAlgebras.isProduct_assoc",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BeilinsonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bei-associative",
+   "title": "B(ℓ, m) is associative",
+   "informal": "Let $F$ be a field and $\\ell, m \\in \\mathbb{N}$. Then the Beilinson algebra $B(\\ell, m)$ is associative.",
+   "statement": "Catalogue.BeilinsonAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BeilinsonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000267"
+   ]
+  },
+  {
+   "id": "bei-unital",
+   "title": "B(ℓ, m) is unital",
+   "informal": "Let $F$ be a field and $\\ell, m \\in \\mathbb{N}$. Then $B(\\ell, m)$ is unital, with the sum of the trivial paths as identity.",
+   "statement": "Catalogue.BeilinsonAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BeilinsonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000267"
+   ]
+  },
+  {
+   "id": "bei-not-commutative",
+   "title": "B(ℓ, m) is not commutative",
+   "informal": "Let $F$ be a field and $\\ell, m \\ge 1$. Then $B(\\ell, m)$ is not commutative.",
+   "statement": "Catalogue.BeilinsonAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BeilinsonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000267"
+   ]
+  },
+  {
+   "id": "nak-associative",
+   "title": "N(r, m) is associative",
+   "informal": "Let $F$ be a field and $r, m \\in \\mathbb{N}$. Then the symmetric Nakayama algebra $N(r, m)$ is associative.",
+   "statement": "Catalogue.SymmetricNakayamaAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricNakayamaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000268"
+   ]
+  },
+  {
+   "id": "nak-unital",
+   "title": "N(r, m) is unital",
+   "informal": "Let $F$ be a field and $r, m \\in \\mathbb{N}$. Then $N(r, m)$ is unital, with the sum of the trivial paths as identity.",
+   "statement": "Catalogue.SymmetricNakayamaAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricNakayamaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000268"
+   ]
+  },
+  {
+   "id": "nak-frobenius",
+   "title": "N(r, m) is Frobenius",
+   "informal": "Let $F$ be a field and $r, m \\in \\mathbb{N}$. Then $N(r, m)$ is Frobenius over $F$.",
+   "statement": "Catalogue.SymmetricNakayamaAlgebras.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricNakayamaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000268"
+   ]
+  },
+  {
+   "id": "nak-commutative",
+   "title": "N(1, m) is commutative",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then $N(1, m)$ is commutative.",
+   "statement": "Catalogue.SymmetricNakayamaAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricNakayamaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000268"
+   ]
+  },
+  {
+   "id": "nak-not-commutative",
+   "title": "N(r, m) is not commutative for r ≥ 2",
+   "informal": "Let $F$ be a field, $r \\ge 2$, and $m \\ge 1$. Then $N(r, m)$ is not commutative.",
+   "statement": "Catalogue.SymmetricNakayamaAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricNakayamaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000268"
+   ]
+  },
+  {
+   "id": "zig-associative",
+   "title": "A(Γ) is associative",
+   "informal": "Let $F$ be a field and $\\Gamma$ a simple graph on the vertices $0, \\ldots, v - 1$. Then the zigzag algebra $A(\\Gamma)$ is associative.",
+   "statement": "Catalogue.ZigzagAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZigzagAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000269"
+   ]
+  },
+  {
+   "id": "zig-unital",
+   "title": "A(Γ) is unital",
+   "informal": "Let $F$ be a field and $\\Gamma$ a simple graph on the vertices $0, \\ldots, v - 1$. Then $A(\\Gamma)$ is unital, with the sum of the trivial paths as identity.",
+   "statement": "Catalogue.ZigzagAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZigzagAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000269"
+   ]
+  },
+  {
+   "id": "zig-frobenius",
+   "title": "A(Γ) is Frobenius",
+   "informal": "Let $F$ be a field and $\\Gamma$ a simple graph on the vertices $0, \\ldots, v - 1$. Then $A(\\Gamma)$ is Frobenius over $F$.",
+   "statement": "Catalogue.ZigzagAlgebras.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZigzagAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000269"
+   ]
+  },
+  {
+   "id": "zig-not-commutative",
+   "title": "A(Γ) is not commutative when Γ has an edge",
+   "informal": "Let $F$ be a field and $\\Gamma$ a simple graph on the vertices $0, \\ldots, v - 1$ with at least one edge. Then $A(\\Gamma)$ is not commutative.",
+   "statement": "Catalogue.ZigzagAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZigzagAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000269"
+   ]
+  },
+  {
+   "id": "es-associative",
+   "title": "The Erdmann-Schroll algebra is associative",
+   "informal": "Let $F$ be a field. Then the Erdmann-Schroll algebra over $F$ is associative.",
+   "statement": "Catalogue.ErdmannSchrollAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ErdmannSchrollAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000270"
+   ]
+  },
+  {
+   "id": "es-unital",
+   "title": "The Erdmann-Schroll algebra is unital",
+   "informal": "Let $F$ be a field. Then the Erdmann-Schroll algebra over $F$ is unital, with identity $e_1 + e_2$.",
+   "statement": "Catalogue.ErdmannSchrollAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ErdmannSchrollAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000270"
+   ]
+  },
+  {
+   "id": "es-not-commutative",
+   "title": "The Erdmann-Schroll algebra is not commutative",
+   "informal": "Let $F$ be a field. Then the Erdmann-Schroll algebra over $F$ is not commutative.",
+   "statement": "Catalogue.ErdmannSchrollAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ErdmannSchrollAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000270"
+   ]
+  },
+  {
+   "id": "mon-associative",
+   "title": "M(r, S) is associative",
+   "informal": "Let $F$ be a field, $r, s \\in \\mathbb{N}$, and $S$ a set of $s$ words of length two in $x_1, \\ldots, x_r$. Then the monomial algebra $M(r, S)$, with an identity or without one, is associative.",
+   "statement": "Catalogue.MonomialAlgebrasRadicalCubeZero.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MonomialAlgebrasRadicalCubeZero.lean"
+    }
+   ],
+   "catalogue": [
+    "O000271"
+   ]
+  },
+  {
+   "id": "mon-local",
+   "title": "Unital M(r, S) is local",
+   "informal": "Let $F$ be a field, $r, s \\in \\mathbb{N}$, and $S$ a set of $s$ words of length two in $x_1, \\ldots, x_r$. Then the unital monomial algebra $M(r, S)$ is local.",
+   "statement": "Catalogue.MonomialAlgebrasRadicalCubeZero.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MonomialAlgebrasRadicalCubeZero.lean"
+    }
+   ],
+   "catalogue": [
+    "O000271"
+   ]
+  },
+  {
+   "id": "mon-nilpotent",
+   "title": "Nonunital M(r, S) is nilpotent",
+   "informal": "Let $F$ be a field, $r, s \\in \\mathbb{N}$, and $S$ a set of $s$ words of length two in $x_1, \\ldots, x_r$. Then the nonunital monomial algebra $M(r, S)$ is nilpotent.",
+   "statement": "Catalogue.MonomialAlgebrasRadicalCubeZero.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MonomialAlgebrasRadicalCubeZero.lean"
+    }
+   ],
+   "catalogue": [
+    "O000271"
+   ]
+  },
+  {
+   "id": "lqh-local-of-weight",
+   "title": "Local by a weight with one element of weight 0",
+   "informal": "Let $K$ be a field, $T$ a structure tensor over $K$ on the indices $0, \\ldots, d - 1$ whose algebra $A$ is associative with identity $e = e_{i_0}$, and $w$ a weight on the indices with $w(k) = 0$ only for $k = i_0$ and $w(i) + w(j) \\le w(k)$ whenever $T_{ijk} \\ne 0$. Then $A$ is local.",
+   "statement": "Catalogue.Properties.LocalQuiverHopf.isLocal_of_weight_field",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LocalQuiverHopf.lean"
+    }
+   ]
+  },
+  {
+   "id": "lqh-frobenius-of-partner",
+   "title": "Frobenius by partners of the basis",
+   "informal": "Let $K$ be a field, $T'$ a structure tensor over $K$ on a finite index set $I$, numbered by a bijection with $\\{0, \\ldots, d - 1\\}$, $c \\colon I \\to K$, and $p \\colon I \\to I$ with $\\sum_k c_k T'_{i\\,p(i)\\,k} \\ne 0$ for every $i$ and $\\sum_k c_k T'_{i'\\,p(i)\\,k} = 0$ for all $i' \\ne i$. Then the algebra of $T'$ is Frobenius over $K$.",
+   "statement": "Catalogue.Properties.LocalQuiverHopf.isFrobenius_of_partner_numbered",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LocalQuiverHopf.lean"
+    }
+   ]
+  },
+  {
+   "id": "rszm-assoc-units",
+   "title": "The product of matrix units is associative",
+   "informal": "Let $t \\in \\mathbb{N}$, $b_1, \\ldots, b_t \\in \\mathbb{N}$, and $m_{ij} \\in \\mathbb{N}$, and let $x, y, z, l$ be matrix units of the summands $M_{b_i}$ and $(F^{b_i \\times b_j})^{m_{ij}}$, where two matrix units multiply to the matrix unit of their matrix product when the column block of the first is the row block of the second, their inner indices agree, and not both lie in bimodule summands, and to $0$ otherwise. Then $(xy)z = l$ for some matrix unit $xy$ exactly when $x(yz) = l$ for some matrix unit $yz$.",
+   "statement": "Catalogue.RadicalSquareZeroAlgebrasMatrixFactors.isProduct_assoc",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RadicalSquareZeroAlgebrasMatrixFactors.lean"
+    }
+   ]
+  },
+  {
+   "id": "rszm-associative",
+   "title": "R(b, M) is associative",
+   "informal": "Let $F$ be a field, $t \\in \\mathbb{N}$, $b_1, \\ldots, b_t \\in \\mathbb{N}$, and $m_{ij} \\in \\mathbb{N}$ for $1 \\le i, j \\le t$, and let $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ be the split algebra with radical square zero. Then $R(b, M)$ is associative.",
+   "statement": "Catalogue.RadicalSquareZeroAlgebrasMatrixFactors.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RadicalSquareZeroAlgebrasMatrixFactors.lean"
+    }
+   ],
+   "catalogue": [
+    "O000272"
+   ]
+  },
+  {
+   "id": "rszm-unital",
+   "title": "R(b, M) is unital",
+   "informal": "Let $F$ be a field, $t \\in \\mathbb{N}$, $b_1, \\ldots, b_t \\in \\mathbb{N}$, and $m_{ij} \\in \\mathbb{N}$ for $1 \\le i, j \\le t$, and let $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ be the split algebra with radical square zero. Then $R(b, M)$ is unital, with identity the sum of the diagonal matrix units of the simple factors $M_{b_i}(F)$.",
+   "statement": "Catalogue.RadicalSquareZeroAlgebrasMatrixFactors.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/RadicalSquareZeroAlgebrasMatrixFactors.lean"
+    }
+   ],
+   "catalogue": [
+    "O000272"
+   ]
+  }
+ ]
+}

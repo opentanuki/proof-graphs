@@ -1,0 +1,885 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the finite general, special, and projective linear groups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Groups",
+   "Catalogue.GeneralLinearGroupsOverFiniteFields",
+   "Catalogue.Properties.Support.GroupFamilies",
+   "Catalogue.Properties.Support.GroupFamiliesLinear",
+   "Catalogue.Properties.GeneralLinearGroupsOverFiniteFields",
+   "Catalogue.SpecialLinearGroupsOverFiniteFields",
+   "Catalogue.Properties.SpecialLinearGroupsOverFiniteFields",
+   "Catalogue.ProjectiveGeneralLinearGroups",
+   "Catalogue.Properties.ProjectiveGeneralLinearGroups",
+   "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.GeneralLinearGroupAlgebrasOverFiniteFields",
+   "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.SpecialLinearGroupAlgebrasOverFiniteFields",
+   "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
+   "Catalogue.Properties.ProjectiveGeneralLinearGroupAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-commutative",
+   "title": "Abelian",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $G$ with a multiplication is abelian (commutative) when $xy = yx$ for all $x, y \\in G$."
+  },
+  {
+   "id": "def-cyclic",
+   "title": "Cyclic group",
+   "declaration": "Catalogue.Properties.IsCyclicGroup",
+   "informal": "A group $G$ is cyclic when some $g \\in G$ generates it, that is, every element of $G$ is a power $g^k$ with $k \\in \\mathbb{Z}$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent group",
+   "declaration": "Catalogue.Properties.IsNilpotentGroup",
+   "informal": "A group $G$ is nilpotent when its upper central series reaches $G$."
+  },
+  {
+   "id": "def-solvable",
+   "title": "Solvable group",
+   "declaration": "Catalogue.Properties.IsSolvableGroup",
+   "informal": "A group $G$ is solvable when its derived series $G \\supseteq [G, G] \\supseteq \\cdots$ reaches the trivial subgroup."
+  },
+  {
+   "id": "def-supersolvable",
+   "title": "Supersolvable group",
+   "declaration": "Catalogue.Properties.IsSupersolvableGroup",
+   "informal": "A group $G$ is supersolvable when it has a finite series $1 = H_0 \\leq H_1 \\leq \\cdots \\leq H_m = G$ of subgroups normal in $G$ with every quotient $H_{i+1}/H_i$ cyclic."
+  },
+  {
+   "id": "def-perfect",
+   "title": "Perfect group",
+   "declaration": "Catalogue.Properties.IsPerfectGroup",
+   "informal": "A group $G$ is perfect when its commutator subgroup $[G, G]$ is $G$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when it is a semisimple module over itself, a direct sum of simple left ideals."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it is finite-dimensional and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate."
+  },
+  {
+   "id": "def-gl",
+   "title": "General linear group GL_n(K)",
+   "declaration": "Catalogue.GeneralLinearGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a field $K$, the general linear group $\\mathrm{GL}_n(K)$ is the group of the invertible $n \\times n$ matrices over $K$."
+  },
+  {
+   "id": "def-sl",
+   "title": "Special linear group SL_n(K)",
+   "declaration": "Catalogue.SpecialLinearGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a field $K$, the special linear group $\\mathrm{SL}_n(K)$ is the group of the $n \\times n$ matrices over $K$ of determinant $1$."
+  },
+  {
+   "id": "def-pgl",
+   "title": "Projective general linear group PGL_n(K)",
+   "declaration": "Catalogue.ProjectiveGeneralLinearGroups",
+   "informal": "For $n \\geq 1$ and a field $K$, the projective general linear group $\\mathrm{PGL}_n(K) \\coloneqq \\mathrm{GL}_n(K) / Z$ is the quotient of $\\mathrm{GL}_n(K)$ by its center $Z$ of the nonzero scalar matrices."
+  },
+  {
+   "id": "def-gl-alg",
+   "title": "Group algebra of GL_n(K)",
+   "declaration": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
+   "informal": "For $n \\geq 1$, a field $K$, and a commutative ring $R$, the group algebra $R[\\mathrm{GL}_n(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{GL}_n(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-sl-alg",
+   "title": "Group algebra of SL_n(K)",
+   "declaration": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields",
+   "informal": "For $n \\geq 1$, a field $K$, and a commutative ring $R$, the group algebra $R[\\mathrm{SL}_n(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{SL}_n(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-pgl-alg",
+   "title": "Group algebra of PGL_n(K)",
+   "declaration": "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
+   "informal": "For $n \\geq 1$, a field $K$, and a commutative ring $R$, the group algebra $R[\\mathrm{PGL}_n(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{PGL}_n(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "gl-abelian",
+   "title": "GL_1(K) is abelian",
+   "informal": "Let $K$ be a field. Then $\\mathrm{GL}_1(K)$ is abelian.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-not-abelian",
+   "title": "GL_n(K) is not abelian for n ≥ 2",
+   "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{GL}_n(K)$ is not abelian, since $I + E_{12}$ and $I + E_{21}$ do not commute.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-cyclic",
+   "title": "GL_1(K) is cyclic",
+   "informal": "Let $K$ be a finite field. Then $\\mathrm{GL}_1(K)$ is cyclic.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.isCyclicGroup_one",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-not-cyclic",
+   "title": "GL_n(K) is not cyclic for n ≥ 2",
+   "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{GL}_n(K)$ is not cyclic.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCyclicGroup",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-nilpotent",
+   "title": "GL_1(K) is nilpotent",
+   "informal": "Let $K$ be a field. Then $\\mathrm{GL}_1(K)$ is nilpotent.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.isNilpotentGroup_one",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-not-nilpotent",
+   "title": "GL_n(K) is not nilpotent for n ≥ 2",
+   "informal": "Let $K$ be a finite field and $n \\geq 2$. Then $\\mathrm{GL}_n(K)$ is not nilpotent, since it contains $\\mathrm{SL}_n(K)$.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isNilpotentGroup",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-solvable-one",
+   "title": "GL_1(K) is solvable",
+   "informal": "Let $K$ be a field. Then $\\mathrm{GL}_1(K)$ is solvable.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_one",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-solvable-two",
+   "title": "GL_2(K) is solvable for |K| ≤ 3",
+   "informal": "Let $K$ be a finite field with at most three elements. Then $\\mathrm{GL}_2(K)$ is solvable.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_two",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-not-solvable",
+   "title": "GL_n(K) is not solvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{GL}_n(K)$ is not solvable, since it contains the perfect group $\\mathrm{SL}_n(K)$.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSolvableGroup",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-supersolvable",
+   "title": "GL_1(K) is supersolvable",
+   "informal": "Let $K$ be a finite field. Then $\\mathrm{GL}_1(K)$ is supersolvable.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSupersolvableGroup_one",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-not-supersolvable",
+   "title": "GL_n(K) is not supersolvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{GL}_n(K)$ is not supersolvable.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSupersolvableGroup",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-not-simple-two",
+   "title": "GL_2(K) is not simple",
+   "informal": "Let $K$ be a finite field. Then $\\mathrm{GL}_2(K)$ is not simple.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSimpleGroup_two",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-perfect-f2",
+   "title": "GL_n(F_2) is perfect for n ≥ 3",
+   "informal": "Let $K$ be a field with two elements and $n \\geq 3$. Then $\\mathrm{GL}_n(K) = \\mathrm{SL}_n(K)$ is perfect.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.isPerfectGroup_of_card_two",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-not-perfect-two",
+   "title": "GL_2(K) is not perfect",
+   "informal": "Let $K$ be a finite field. Then $\\mathrm{GL}_2(K)$ is not perfect.",
+   "statement": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isPerfectGroup_two",
+   "catalogue": [
+    "O000729"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-abelian",
+   "title": "SL_1(K) is abelian",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{SL}_1(K)$ is abelian.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-not-abelian",
+   "title": "SL_n(K) is not abelian for n ≥ 2",
+   "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{SL}_n(K)$ is not abelian.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-nilpotent",
+   "title": "SL_1(K) is nilpotent",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{SL}_1(K)$ is nilpotent.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.isNilpotentGroup_one",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-not-nilpotent",
+   "title": "SL_n(K) is not nilpotent for n ≥ 2",
+   "informal": "Let $K$ be a finite field and $n \\geq 2$. Then $\\mathrm{SL}_n(K)$ is not nilpotent.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isNilpotentGroup",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-solvable-one",
+   "title": "SL_1(K) is solvable",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{SL}_1(K)$ is solvable.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.isSolvableGroup_one",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-solvable-two",
+   "title": "SL_2(K) is solvable for |K| ≤ 3",
+   "informal": "Let $K$ be a finite field with at most three elements. Then $\\mathrm{SL}_2(K)$ is solvable.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.isSolvableGroup_two",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-not-solvable",
+   "title": "SL_n(K) is not solvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{SL}_n(K)$ is not solvable, since it is perfect and nontrivial.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isSolvableGroup",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-perfect-one",
+   "title": "SL_1(K) is perfect",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{SL}_1(K)$ is perfect.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.isPerfectGroup_one",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-perfect",
+   "title": "SL_n(K) is perfect for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{SL}_n(K)$ is perfect, since every transvection is a commutator of transvections.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.isPerfectGroup",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-perfect-two",
+   "title": "SL_2(K) is perfect for |K| ≥ 4",
+   "informal": "Let $K$ be a finite field with at least four elements. Then $\\mathrm{SL}_2(K)$ is perfect.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.isPerfectGroup_two",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-not-simple-one",
+   "title": "SL_1(K) is not simple",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{SL}_1(K)$ is not simple.",
+   "statement": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isSimpleGroup_one",
+   "catalogue": [
+    "O000730"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-abelian",
+   "title": "PGL_1(K) is abelian",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{PGL}_1(K)$ is abelian.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.isCommutative_one",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-not-abelian",
+   "title": "PGL_n(K) is not abelian for n ≥ 2",
+   "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{PGL}_n(K)$ is not abelian, since the classes of $I + E_{12}$ and $I + E_{21}$ do not commute.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-solvable-one",
+   "title": "PGL_1(K) is solvable",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{PGL}_1(K)$ is solvable.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.isSolvableGroup_one",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-solvable-two",
+   "title": "PGL_2(K) is solvable for |K| ≤ 3",
+   "informal": "Let $K$ be a finite field with at most three elements. Then $\\mathrm{PGL}_2(K)$ is solvable, as a quotient of $\\mathrm{GL}_2(K)$.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.isSolvableGroup_two",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-not-solvable",
+   "title": "PGL_n(K) is not solvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{PGL}_n(K)$ is not solvable, since it contains the nontrivial perfect image of $\\mathrm{SL}_n(K)$.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.not_isSolvableGroup",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-not-simple-one",
+   "title": "PGL_1(K) is not simple",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{PGL}_1(K)$ is not simple.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.not_isSimpleGroup_one",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-perfect-one",
+   "title": "PGL_1(K) is perfect",
+   "informal": "Let $K$ be a field. Then the trivial group $\\mathrm{PGL}_1(K)$ is perfect.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.isPerfectGroup_one",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-perfect",
+   "title": "PGL_n(K) is perfect when gcd(n, q - 1) = 1",
+   "informal": "Let $K$ be a finite field with $q$ elements, $n \\geq 2$, $\\gcd(n, q - 1) = 1$, and $(n, q) \\neq (2, 2)$. Then $\\mathrm{PGL}_n(K)$ is perfect, since it is the image of the perfect group $\\mathrm{SL}_n(K)$.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroups.isPerfectGroup",
+   "catalogue": [
+    "O000732"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-alg-of",
+   "title": "R[GL_n(K)] is the group algebra of GL_n(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[\\mathrm{GL}_n(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000768"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{GL}_n(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000768"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{GL}_n(K)]$ is associative.",
+   "statement": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000768"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{GL}_n(K)$ is not zero. Then the group algebra $F[\\mathrm{GL}_n(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000768"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{GL}_n(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000768"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-alg-commutative",
+   "title": "Commutative for n = 1",
+   "informal": "Let $K$ be a field and $R$ a commutative ring. Then the group algebra $R[\\mathrm{GL}_1(K)]$ is commutative.",
+   "statement": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000768"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-alg-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $K$ be a field, $n \\geq 2$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{GL}_n(K)]$ is not commutative.",
+   "statement": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000768"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-alg-of",
+   "title": "R[SL_n(K)] is the group algebra of SL_n(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[\\mathrm{SL}_n(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{SL}_n(K)$.",
+   "statement": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000769"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{SL}_n(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000769"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{SL}_n(K)]$ is associative.",
+   "statement": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000769"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{SL}_n(K)$ is not zero. Then the group algebra $F[\\mathrm{SL}_n(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000769"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{SL}_n(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000769"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-alg-commutative",
+   "title": "Commutative for n = 1",
+   "informal": "Let $K$ be a field and $R$ a commutative ring. Then the group algebra $R[\\mathrm{SL}_1(K)]$ is commutative.",
+   "statement": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000769"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-alg-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $K$ be a field, $n \\geq 2$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{SL}_n(K)]$ is not commutative.",
+   "statement": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000769"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-alg-of",
+   "title": "R[PGL_n(K)] is the group algebra of PGL_n(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[\\mathrm{PGL}_n(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{PGL}_n(K)$.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.algebraOf",
+   "catalogue": [
+    "O000771"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{PGL}_n(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000771"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{PGL}_n(K)]$ is associative.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000771"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{PGL}_n(K)$ is not zero. Then the group algebra $F[\\mathrm{PGL}_n(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000771"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{PGL}_n(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000771"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-alg-commutative",
+   "title": "Commutative for n = 1",
+   "informal": "Let $K$ be a field and $R$ a commutative ring. Then the group algebra $R[\\mathrm{PGL}_1(K)]$ is commutative.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isCommutative_one",
+   "catalogue": [
+    "O000771"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-alg-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $K$ be a field, $n \\geq 2$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{PGL}_n(K)]$ is not commutative.",
+   "statement": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.not_isCommutative",
+   "catalogue": [
+    "O000771"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean"
+    }
+   ]
+  }
+ ]
+}

@@ -12,11 +12,12 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "60b73d49ae94a8aa0f65f74f4c1365ce4a26fb473c72d2c416ca03301e773064",
+    "manifest_sha256": "c6ef027ea51fb9ced7e5641b5633127c4947f4089f423ef456d4b5b60e5f5493",
     "modules": [
       "QuaternionComplexity.Hom.Front",
       "QuaternionComplexity.Rot.Front",
-      "QuaternionComplexity.Rot.Quadratic"
+      "QuaternionComplexity.Rot.Quadratic",
+      "QuaternionComplexity.Front"
     ],
     "packages": [
       {
@@ -494,6 +495,7 @@
       "source": "/-- A front describes the full region of achievable upper budgets.\nRedundancy of the list is ruled out by the minimality condition. -/\nstructure IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop where\n  realizes : ∀ x ∈ points, atCost x.1 x.2\n  covers : ∀ p g, atCost p g → ∃ x ∈ points, x.1 ≤ p ∧ x.2 ≤ g\n  minimal : ∀ x ∈ points, ∀ y ∈ points, x.1 ≤ y.1 → x.2 ≤ y.2 → x = y",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L122",
       "used_by": [
+        "QuaternionComplexity.front_pair",
         "QuaternionComplexity.homRotation_front",
         "QuaternionComplexity.rotation_front",
         "QuaternionComplexity.unitQuadratic_front",
@@ -1822,6 +1824,69 @@
         "QuaternionComplexity.Weight"
       ]
     },
+    "QuaternionComplexity.front_pair": {
+      "display_name": "QuaternionComplexity.front_pair",
+      "doc": null,
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Or",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 5,
+      "module": "QuaternionComplexity.Front",
+      "name": "QuaternionComplexity.front_pair",
+      "private": false,
+      "sha256": "b04af80bcfa990ef97cfaf8fbc693ca6f09621457a98b4e64a4d9d5fa5eba6a8",
+      "signature": "QuaternionComplexity.front_pair {A : ℕ → ℕ → Prop} {a b c d : ℕ} (h : A a b) (k : A c d) (hac : a < c) (hdb : d < b)\n  (hl : ∀ (p g : ℕ), A p g → a ≤ p ∧ b ≤ g ∨ c ≤ p ∧ d ≤ g) : QuaternionComplexity.IsFront A [(a, b), (c, d)]",
+      "source": "theorem front_pair {A : ℕ → ℕ → Prop} {a b c d : ℕ}\n    (h : A a b) (k : A c d) (hac : a < c) (hdb : d < b)\n    (hl : ∀ p g, A p g → (a ≤ p ∧ b ≤ g) ∨ (c ≤ p ∧ d ≤ g)) :\n    IsFront A [(a,b),(c,d)] where\n  realizes",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Front.lean#L5",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.IsFront"
+      ]
+    },
     "QuaternionComplexity.hamilton": {
       "display_name": "QuaternionComplexity.hamilton",
       "doc": null,
@@ -2734,6 +2799,16 @@
   },
   "edges": [
     {
+      "kind": "definition",
+      "source": "affine-factors",
+      "target": "affine-rotation-program"
+    },
+    {
+      "kind": "definition",
+      "source": "affine-factors",
+      "target": "unit-rotation-program"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.homRotation_22",
@@ -2741,6 +2816,92 @@
       ],
       "source": "affine-front",
       "target": "affine-total"
+    },
+    {
+      "kind": "definition",
+      "source": "affine-rotation-program",
+      "target": "affine-front"
+    },
+    {
+      "kind": "definition",
+      "source": "affine-rotation-program",
+      "target": "affine-total"
+    },
+    {
+      "kind": "definition",
+      "source": "ambient-polynomial",
+      "target": "proper-products"
+    },
+    {
+      "kind": "definition",
+      "source": "ambient-polynomial",
+      "target": "quadratic-program"
+    },
+    {
+      "kind": "definition",
+      "source": "dyadic-program",
+      "target": "affine-rotation-program"
+    },
+    {
+      "kind": "definition",
+      "source": "dyadic-program",
+      "target": "general-at"
+    },
+    {
+      "kind": "definition",
+      "source": "dyadic-program",
+      "target": "unit-quadratic-program"
+    },
+    {
+      "kind": "definition",
+      "source": "dyadic-program",
+      "target": "unit-rotation-program"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.homRotation_front",
+        "QuaternionComplexity.front_pair"
+      ],
+      "source": "front-pair",
+      "target": "affine-front"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.rotation_front",
+        "QuaternionComplexity.front_pair"
+      ],
+      "source": "front-pair",
+      "target": "general-front"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.unitQuadratic_front",
+        "QuaternionComplexity.front_pair"
+      ],
+      "source": "front-pair",
+      "target": "quadratic-front"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.unitRotation_front",
+        "QuaternionComplexity.front_pair"
+      ],
+      "source": "front-pair",
+      "target": "unit-front"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "general-front"
+    },
+    {
+      "kind": "definition",
+      "source": "general-at",
+      "target": "general-total"
     },
     {
       "kind": "proof",
@@ -2752,6 +2913,51 @@
       "target": "general-total"
     },
     {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "affine-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "general-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "quadratic-total"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "affine-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "front-pair"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "general-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "quadratic-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "unit-front"
+    },
+    {
+      "kind": "definition",
+      "source": "proper-products",
+      "target": "unit-quadratic-program"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.unitQuadratic_20",
@@ -2759,6 +2965,51 @@
       ],
       "source": "quadratic-front",
       "target": "quadratic-total"
+    },
+    {
+      "kind": "definition",
+      "source": "quadratic-program",
+      "target": "unit-quadratic-program"
+    },
+    {
+      "kind": "definition",
+      "source": "rotation-matrix",
+      "target": "affine-rotation-program"
+    },
+    {
+      "kind": "definition",
+      "source": "rotation-matrix",
+      "target": "general-front"
+    },
+    {
+      "kind": "definition",
+      "source": "rotation-matrix",
+      "target": "general-total"
+    },
+    {
+      "kind": "definition",
+      "source": "rotation-matrix",
+      "target": "unit-quadratic-program"
+    },
+    {
+      "kind": "definition",
+      "source": "rotation-matrix",
+      "target": "unit-rotation-program"
+    },
+    {
+      "kind": "definition",
+      "source": "unit-quadratic-program",
+      "target": "quadratic-front"
+    },
+    {
+      "kind": "definition",
+      "source": "unit-quadratic-program",
+      "target": "quadratic-total"
+    },
+    {
+      "kind": "definition",
+      "source": "unit-rotation-program",
+      "target": "unit-front"
     }
   ],
   "lemmas": {
@@ -3006,6 +3257,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "general-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that compute the rotation matrix $R(q)$ from the four coordinates of $q$ consists of $(9, 15)$ and $(10, 12)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.rotHom10_attains",
         "QuaternionComplexity.Witness.rotHom9_attains",
@@ -3060,6 +3312,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "general-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that computes the rotation matrix $R(q)$ from the four coordinates of $q$ is $22$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.rotation_front"
@@ -3112,6 +3365,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "affine-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs $(p, g)$ for which the rotation matrix has an affine-factor program over $F$ with $p$ products and $g$ additions consists of $(9, 15)$ and $(10, 12)$.",
       "lemmas": [
         "QuaternionComplexity.HomRotationAt.feasible",
         "QuaternionComplexity.front_pair",
@@ -3170,6 +3424,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "affine-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least $p + g$ over the pairs $(p, g)$ for which the rotation matrix has an affine-factor program over $F$ with $p$ products and $g$ additions is $22$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.homRotation_front"
@@ -3226,6 +3481,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "unit-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs $(p, g)$ for which the rotation matrix has a unit-sphere affine-factor program over $F$ with $p$ products and $g$ additions consists of $(9, 11)$ and $(10, 10)$.",
       "lemmas": [
         "QuaternionComplexity.front_pair",
         "QuaternionComplexity.unitRotation10",
@@ -3284,6 +3540,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "quadratic-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs $(m, k)$ for which the rotation matrix has a unit-sphere quadratic program over $F$ with $m$ proper products and $k$ other operations consists of $(9, 11)$ and $(10, 10)$.",
       "lemmas": [
         "QuaternionComplexity.Rot.unit10_proper",
         "QuaternionComplexity.Rot.unit9_proper",
@@ -3346,6 +3603,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "quadratic-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least $m + k$ over the pairs $(m, k)$ for which the rotation matrix has a unit-sphere quadratic program over $F$ with $m$ proper products and $k$ other operations is $20$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.unitQuadratic_front"
@@ -3389,6 +3647,343 @@
       "witness": "QuaternionComplexity.unitQuadratic_20",
       "witness_module": "QuaternionComplexity.Rot.Quadratic",
       "witness_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.OptimalTotal (QuaternionComplexity.UnitQuadraticAt.{u_2} F) 20"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "front-pair",
+      "informal": "Let $A$ be a predicate on pairs of nonnegative integers, and let $a$, $b$, $c$, and $d$ be nonnegative integers with $a < c$ and $d < b$ such that $A$ holds at $(a, b)$ and at $(c, d)$ and every pair $(p, g)$ at which $A$ holds has $a \\le p$ and $b \\le g$, or $c \\le p$ and $d \\le g$. Then $(a, b)$ and $(c, d)$ form the Pareto front of $A$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.front_pair"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.Front",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Front.lean#L5"
+        }
+      ],
+      "statement": "QuaternionComplexity.front_pair",
+      "statement_declaration": "QuaternionComplexity.front_pair",
+      "statement_module": "QuaternionComplexity.Front",
+      "statement_sha256": "b04af80bcfa990ef97cfaf8fbc693ca6f09621457a98b4e64a4d9d5fa5eba6a8",
+      "statement_type": "∀ {A : ℕ → ℕ → Prop} {a b c d : ℕ},\n  A a b →\n    A c d →\n      LT.lt.{0} a c →\n        LT.lt.{0} d b →\n          (∀ (p g : ℕ), A p g → LE.le.{0} a p ∧ LE.le.{0} b g ∨ LE.le.{0} c p ∧ LE.le.{0} d g) →\n            QuaternionComplexity.IsFront A\n              (List.cons.{0} (Prod.mk.{0, 0} a b) (List.cons.{0} (Prod.mk.{0, 0} c d) List.nil.{0}))",
+      "status": "proved",
+      "title": "A two-point Pareto front",
+      "witness": "QuaternionComplexity.front_pair",
+      "witness_module": "QuaternionComplexity.Front",
+      "witness_type": "∀ {A : ℕ → ℕ → Prop} {a b c d : ℕ},\n  A a b →\n    A c d →\n      LT.lt.{0} a c →\n        LT.lt.{0} d b →\n          (∀ (p g : ℕ), A p g → LE.le.{0} a p ∧ LE.le.{0} b g ∨ LE.le.{0} c p ∧ LE.le.{0} d g) →\n            QuaternionComplexity.IsFront A\n              (List.cons.{0} (Prod.mk.{0, 0} a b) (List.cons.{0} (Prod.mk.{0, 0} c d) List.nil.{0}))"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "rotation-matrix",
+      "informal": "For a commutative ring $R$ and $q = (q_0, q_1, q_2, q_3) \\in R^4$, $R(q)$ is the $3 \\times 3$ matrix with rows $(q_0^2 + q_1^2 - q_2^2 - q_3^2,\\ 2(q_1 q_2 - q_0 q_3),\\ 2(q_1 q_3 + q_0 q_2))$, $(2(q_1 q_2 + q_0 q_3),\\ q_0^2 - q_1^2 + q_2^2 - q_3^2,\\ 2(q_2 q_3 - q_0 q_1))$, and $(2(q_1 q_3 - q_0 q_2),\\ 2(q_2 q_3 + q_0 q_1),\\ q_0^2 - q_1^2 - q_2^2 + q_3^2)$, the matrix of $v \\mapsto q v \\bar q$ on pure quaternions, with its nine entries as outputs.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.rotation",
+      "statement_declaration": "QuaternionComplexity.rotation",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "6f95722ab6acbe099e4b277333eb600cbd7c06e39cce1ccec6f81589edf14475",
+      "statement_type": "QuaternionComplexity.rotation.{u_1} {F : Type u_1} [CommRing F] (x : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 9 F",
+      "status": "definition",
+      "title": "The rotation matrix",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "dyadic-program",
+      "informal": "A dyadic straight-line program with $n$ inputs, $d$ outputs, $p$ products, and $g$ additions starts from the $n$ input wires, appends $p$ products $uv$ and $g$ gates $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$ in any order, where $u$ and $v$ are earlier wires, possibly equal, and outputs $d$ wires, each possibly negated.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Program",
+      "statement_declaration": "QuaternionComplexity.Program",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "d152aca7e7db443dd9aa8679d4623c7ecab35a979660bf5e7a4be8e500e0bd88",
+      "statement_type": "QuaternionComplexity.Program (n d p g : ℕ) : Type",
+      "status": "definition",
+      "title": "Dyadic straight-line program",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "general-at",
+      "informal": "For a field $F$, a map $f \\colon F^n \\to F^d$, and $p, g \\ge 0$, $f$ is computed at counts $(p, g)$ by dyadic straight-line programs if some dyadic straight-line program over $F$ with $n$ inputs, $d$ outputs, exactly $p$ products, and exactly $g$ additions outputs $f(x)$ for every $x \\in F^n$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.GeneralAt",
+      "statement_declaration": "QuaternionComplexity.GeneralAt",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "52d86274e0b6a04a0595cdac538cbf942ec8e437de685067f44620b738a23c84",
+      "statement_type": "QuaternionComplexity.GeneralAt.{u_1} {d n : ℕ} {F : Type u_1} [Field F]\n  (f : QuaternionComplexity.Vec n F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "status": "definition",
+      "title": "Programs at given counts",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "affine-factors",
+      "informal": "A dyadic straight-line program over a field $F$ whose inputs are given as functions of $x \\in F^4$ has affine factors if both factors of every product, as functions of $x$, have the form $b + a_0 x_0 + a_1 x_1 + a_2 x_2 + a_3 x_3$ with $a_0, \\ldots, a_3, b \\in F$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Net.strict",
+      "statement_declaration": "QuaternionComplexity.Net.strict",
+      "statement_module": "QuaternionComplexity.Rot.Strict",
+      "statement_sha256": "73a3649b456b954982e6a6b1d64d2a5d465db4d66eb2a273d65b7bbdedae2d0d",
+      "statement_type": "QuaternionComplexity.Net.strict.{u_1} {n : ℕ} {F : Type u_1} [Field F]\n  (load : QuaternionComplexity.Vec 4 F → QuaternionComplexity.Vec n F) {m p g : ℕ} :\n  QuaternionComplexity.Net n m p g → Prop",
+      "status": "definition",
+      "title": "Affine factors",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "affine-rotation-program",
+      "informal": "For a field $F$ and $p, g \\ge 0$, the rotation matrix has an affine-factor program over $F$ with $p$ products and $g$ additions if some dyadic straight-line program over $F$ with inputs $q_0, q_1, q_2, q_3$, exactly $p$ products, and exactly $g$ additions has affine factors and outputs the nine entries of $R(q)$ for every $q \\in F^4$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HomRotationAt",
+      "statement_declaration": "QuaternionComplexity.HomRotationAt",
+      "statement_module": "QuaternionComplexity.Rot.Strict",
+      "statement_sha256": "6ab6bb3e69c87e9c14317b6e49fa0e196c3379389081e5fc1f3525c1f638e462",
+      "statement_type": "QuaternionComplexity.HomRotationAt.{u_2} (F : Type u_2) [Field F] (p g : ℕ) : Prop",
+      "status": "definition",
+      "title": "Affine-factor rotation program",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "unit-rotation-program",
+      "informal": "For a field $F$ and $p, g \\ge 0$, the rotation matrix has a unit-sphere affine-factor program over $F$ with $p$ products and $g$ additions if some dyadic straight-line program over $F$ with inputs $q_0, q_1, q_2, q_3, 1$, exactly $p$ products, and exactly $g$ additions has affine factors and outputs the nine entries of $R(q)$ for every $q \\in F^4$ with $q_0^2 + q_1^2 + q_2^2 + q_3^2 = 1$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.UnitRotationAt",
+      "statement_declaration": "QuaternionComplexity.UnitRotationAt",
+      "statement_module": "QuaternionComplexity.Rot.Strict",
+      "statement_sha256": "bca0caa8b6c16a871700afbd30a423828a899f7727ff86ddf512fab87bbbe2f8",
+      "statement_type": "QuaternionComplexity.UnitRotationAt.{u_2} (F : Type u_2) [Field F] (p g : ℕ) : Prop",
+      "status": "definition",
+      "title": "Unit-sphere affine-factor rotation program",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "ambient-polynomial",
+      "informal": "For a dyadic straight-line program with inputs $x_0, x_1, x_2, x_3, 1$, the ambient polynomial $P_w$ of a wire $w$ is the polynomial over $\\mathbb{Q}$ in $x_0, \\ldots, x_3$ obtained by running the program on polynomials, so that a gate $\\alpha u + \\beta v$ gives $\\alpha P_u + \\beta P_v$ and a product $uv$ gives $P_u P_v$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Net.ambient",
+      "statement_declaration": "QuaternionComplexity.Net.ambient",
+      "statement_module": "QuaternionComplexity.Rot.Degree",
+      "statement_sha256": "15b8d0df6b90b79565bcaac8a8e00cca1ba086ac6bf6ac92181c47c5dc0c5fca",
+      "statement_type": "QuaternionComplexity.Net.ambient {m p g : ℕ} : QuaternionComplexity.Net 5 m p g → Fin m → QuaternionComplexity.Pol 4",
+      "status": "definition",
+      "title": "Ambient polynomial of a wire",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "quadratic-program",
+      "informal": "A dyadic straight-line program with inputs $x_0, x_1, x_2, x_3, 1$ is quadratic if the ambient polynomial of each of its wires has total degree at most $2$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Net.quadratic",
+      "statement_declaration": "QuaternionComplexity.Net.quadratic",
+      "statement_module": "QuaternionComplexity.Rot.Degree",
+      "statement_sha256": "33347d063eb96b4897e1fc963c2e3dbe9f39e0377314ce872e88b3abf616d213",
+      "statement_type": "QuaternionComplexity.Net.quadratic {m p g : ℕ} (s : QuaternionComplexity.Net 5 m p g) : Prop",
+      "status": "definition",
+      "title": "Quadratic program",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "proper-products",
+      "informal": "For a dyadic straight-line program with inputs $x_0, x_1, x_2, x_3, 1$, its number of proper products is the number of its products $uv$ for which neither of the ambient polynomials $P_u$ and $P_v$ has total degree $0$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Net.proper",
+      "statement_declaration": "QuaternionComplexity.Net.proper",
+      "statement_module": "QuaternionComplexity.Rot.Degree",
+      "statement_sha256": "92459e19480054c0eed913afdc58e5617ca2314693a9b4577c06d16c40ee3a5a",
+      "statement_type": "QuaternionComplexity.Net.proper {m p g : ℕ} : QuaternionComplexity.Net 5 m p g → ℕ",
+      "status": "definition",
+      "title": "Proper products",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "unit-quadratic-program",
+      "informal": "For a field $F$ and $m, k \\ge 0$, the rotation matrix has a unit-sphere quadratic program over $F$ with $m$ proper products and $k$ other operations if some quadratic dyadic straight-line program over $F$ with inputs $q_0, q_1, q_2, q_3, 1$, exactly $m$ proper products, and numbers $p$ of products and $g$ of additions with $p + g = m + k$ outputs the nine entries of $R(q)$ for every $q \\in F^4$ with $q_0^2 + q_1^2 + q_2^2 + q_3^2 = 1$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.UnitQuadraticAt",
+      "statement_declaration": "QuaternionComplexity.UnitQuadraticAt",
+      "statement_module": "QuaternionComplexity.Rot.Degree",
+      "statement_sha256": "91b2695e46b18dc01ee7c7707399cbb2ff8d86212a705491d6735a4ee7330599",
+      "statement_type": "QuaternionComplexity.UnitQuadraticAt.{u_2} (F : Type u_2) [Field F] (m k : ℕ) : Prop",
+      "status": "definition",
+      "title": "Unit-sphere quadratic rotation program",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pareto-front",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and a list $P$ of such pairs, $P$ is the Pareto front of $A$ if $A$ holds at every pair in $P$, every pair $(p, g)$ at which $A$ holds has $p \\ge p'$ and $g \\ge g'$ for some $(p', g')$ in $P$, and any two pairs $(p, g)$ and $(p', g')$ in $P$ with $p \\le p'$ and $g \\le g'$ are equal.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.IsFront",
+      "statement_declaration": "QuaternionComplexity.IsFront",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "0a488e666b7e81fe0e91d36b8f1ec44c6c421872e345fcfa8df4b3e9e8e3e037",
+      "statement_type": "QuaternionComplexity.IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop",
+      "status": "definition",
+      "title": "Pareto front",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "least-total",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g \\ge k$ at every pair $(p, g)$ at which $A$ holds and $p + g = k$ at some such pair.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.OptimalTotal",
+      "statement_declaration": "QuaternionComplexity.OptimalTotal",
+      "statement_module": "QuaternionComplexity.High.Optimal",
+      "statement_sha256": "bb4533a2c1d54dfffbd68005ddb062c8e5912f87d977421ef7b09b04f2fa029d",
+      "statement_type": "QuaternionComplexity.OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "status": "definition",
+      "title": "Least total",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {
@@ -3401,6 +3996,20 @@
         "QuaternionComplexity.HomRotationAt",
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.homRotation_front"
+      ]
+    },
+    "QuaternionComplexity.homRotation_front": {
+      "type_references": [
+        "QuaternionComplexity.HomRotationAt",
+        "QuaternionComplexity.IsFront"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HomRotationAt",
+        "QuaternionComplexity.HomRotationAt.feasible",
+        "QuaternionComplexity.front_pair",
+        "QuaternionComplexity.homRotation10",
+        "QuaternionComplexity.homRotation9",
+        "QuaternionComplexity.rotation_bounds"
       ]
     },
     "QuaternionComplexity.rotation_22": {
@@ -3416,6 +4025,21 @@
         "QuaternionComplexity.rotation_front"
       ]
     },
+    "QuaternionComplexity.rotation_front": {
+      "type_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.rotation"
+      ],
+      "value_references": [
+        "QuaternionComplexity.GeneralAt",
+        "QuaternionComplexity.Witness.rotHom10_attains",
+        "QuaternionComplexity.Witness.rotHom9_attains",
+        "QuaternionComplexity.front_pair",
+        "QuaternionComplexity.rotation",
+        "QuaternionComplexity.rotation_bounds"
+      ]
+    },
     "QuaternionComplexity.unitQuadratic_20": {
       "type_references": [
         "QuaternionComplexity.OptimalTotal",
@@ -3425,6 +4049,47 @@
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.UnitQuadraticAt",
         "QuaternionComplexity.unitQuadratic_front"
+      ]
+    },
+    "QuaternionComplexity.unitQuadratic_front": {
+      "type_references": [
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.UnitQuadraticAt"
+      ],
+      "value_references": [
+        "QuaternionComplexity.Net.proper",
+        "QuaternionComplexity.Net.quadratic",
+        "QuaternionComplexity.Program",
+        "QuaternionComplexity.Program.run",
+        "QuaternionComplexity.Program.steps",
+        "QuaternionComplexity.Rot.ProperOnly.count",
+        "QuaternionComplexity.Rot.ProperOnly.degree",
+        "QuaternionComplexity.Rot.unit10_proper",
+        "QuaternionComplexity.Rot.unit9_proper",
+        "QuaternionComplexity.UnitQuadraticAt",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.Witness.rotUnit10",
+        "QuaternionComplexity.Witness.rotUnit10_correct",
+        "QuaternionComplexity.Witness.rotUnit9",
+        "QuaternionComplexity.Witness.rotUnit9_correct",
+        "QuaternionComplexity.front_pair",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.rotation",
+        "QuaternionComplexity.unitQuadratic_bounds",
+        "QuaternionComplexity.withOne"
+      ]
+    },
+    "QuaternionComplexity.unitRotation_front": {
+      "type_references": [
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.UnitRotationAt"
+      ],
+      "value_references": [
+        "QuaternionComplexity.UnitRotationAt",
+        "QuaternionComplexity.front_pair",
+        "QuaternionComplexity.unitRotation10",
+        "QuaternionComplexity.unitRotation9",
+        "QuaternionComplexity.unitRotation_bounds"
       ]
     }
   },

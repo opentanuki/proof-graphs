@@ -1,0 +1,793 @@
+{
+ "schema_version": 1,
+ "title": "Border rank in the lean-proofs framework",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Algebra.AlderStrassen",
+   "OpenTanuki.Algebra.Division",
+   "OpenTanuki.Algebra.Interpolation",
+   "OpenTanuki.Algebra.MaximalIdeals",
+   "OpenTanuki.Algebra.Product",
+   "OpenTanuki.Algebra.RadicalRank",
+   "OpenTanuki.Algebra.SimpleRank",
+   "OpenTanuki.Algebra.Structure",
+   "OpenTanuki.Algebra.Wedderburn",
+   "OpenTanuki.Bilinear",
+   "OpenTanuki.Bilinear.MatrixUnits",
+   "OpenTanuki.Bilinear.Separation",
+   "OpenTanuki.Bilinear.Substitution",
+   "OpenTanuki.Bilinear.TermSpan",
+   "OpenTanuki.Border.Approximation",
+   "OpenTanuki.Border.Basic",
+   "OpenTanuki.Border.Degeneration",
+   "OpenTanuki.Border.Flattening",
+   "OpenTanuki.Border.KoszulDegree",
+   "OpenTanuki.Border.ModeFlattening",
+   "OpenTanuki.Border.Powers",
+   "OpenTanuki.Border.SecantFrame",
+   "OpenTanuki.Border.SkewFrame",
+   "OpenTanuki.Border.SliceFlattening",
+   "OpenTanuki.Border.Specialization",
+   "OpenTanuki.Border.Transform",
+   "OpenTanuki.Border.ValuationFrame",
+   "OpenTanuki.Border.WeightedFrame",
+   "OpenTanuki.Border.YoungFlattening",
+   "OpenTanuki.Complexity.BaurStrassen",
+   "OpenTanuki.Complexity.BilinearRank",
+   "OpenTanuki.Complexity.Construction",
+   "OpenTanuki.Complexity.Degree",
+   "OpenTanuki.Complexity.Division",
+   "OpenTanuki.Complexity.DivisionConstruction",
+   "OpenTanuki.Complexity.DivisionElimination",
+   "OpenTanuki.Complexity.Dyadic",
+   "OpenTanuki.Complexity.Morgenstern",
+   "OpenTanuki.Complexity.Nonscalar",
+   "OpenTanuki.Complexity.Pareto",
+   "OpenTanuki.Complexity.RationalTaylor",
+   "OpenTanuki.Complexity.StraightLine",
+   "OpenTanuki.Complexity.Taylor",
+   "OpenTanuki.Complexity.TruncatedSeries",
+   "OpenTanuki.Polynomial.Apolarity",
+   "OpenTanuki.Polynomial.BilinearZero",
+   "OpenTanuki.Polynomial.Cactus",
+   "OpenTanuki.Polynomial.FilteredExtension",
+   "OpenTanuki.Polynomial.HilbertFunction",
+   "OpenTanuki.Polynomial.Waring",
+   "OpenTanuki.Standard.AsymptoticSum",
+   "OpenTanuki.Standard.BatchedMultiplication",
+   "OpenTanuki.Standard.Blaeser",
+   "OpenTanuki.Standard.BlaeserNormalized",
+   "OpenTanuki.Standard.BlaeserOutput",
+   "OpenTanuki.Standard.BlaeserRectangular",
+   "OpenTanuki.Standard.BlaeserWitness",
+   "OpenTanuki.Standard.BorderRankTwo",
+   "OpenTanuki.Standard.CayleyDickson",
+   "OpenTanuki.Standard.Chudnovsky",
+   "OpenTanuki.Standard.ColumnFlag",
+   "OpenTanuki.Standard.ColumnFlagConstruction",
+   "OpenTanuki.Standard.Convolution",
+   "OpenTanuki.Standard.CoppersmithWinograd",
+   "OpenTanuki.Standard.CoppersmithWinogradLaser",
+   "OpenTanuki.Standard.Exponent",
+   "OpenTanuki.Standard.GroupAlgebra",
+   "OpenTanuki.Standard.Laser",
+   "OpenTanuki.Standard.LaserExponent",
+   "OpenTanuki.Standard.MatrixMultiplication",
+   "OpenTanuki.Standard.MatrixMulTwoCertificate",
+   "OpenTanuki.Standard.MatrixMulTwoFrame",
+   "OpenTanuki.Standard.Quotient",
+   "OpenTanuki.Standard.Strassen",
+   "OpenTanuki.Standard.TwoByTwo",
+   "OpenTanuki.Standard.WalshHadamard",
+   "OpenTanuki.Tensor.Basic",
+   "OpenTanuki.Tensor.FamilySum",
+   "OpenTanuki.Tensor.Flattening",
+   "OpenTanuki.Tensor.IntRank",
+   "OpenTanuki.Tensor.Koszul",
+   "OpenTanuki.Tensor.Kronecker",
+   "OpenTanuki.Tensor.KroneckerTransform",
+   "OpenTanuki.Tensor.Power",
+   "OpenTanuki.Tensor.PowerIndex",
+   "OpenTanuki.Tensor.Rank",
+   "OpenTanuki.Tensor.SparseDecomposition",
+   "OpenTanuki.Tensor.SparsePivot",
+   "OpenTanuki.Tensor.Substitution",
+   "OpenTanuki.Tensor.Sum",
+   "OpenTanuki.Tensor.Transform",
+   "OpenTanuki.Tensor.Young"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "has-polynomial-approximation-has-polynomial-degeneration",
+   "title": "Approximation gives a polynomial degeneration",
+   "statement": "OpenTanuki.HasPolynomialApproximation.hasPolynomialDegeneration",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Approximation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Approximation.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.HasPolynomialApproximation"
+   ],
+   "informal": "Let $F$ be a field and let $T$ be a tensor over $F$ with a polynomial approximation of order $h$ and length $r$. Then $T$ has a polynomial degeneration of length $r$."
+  },
+  {
+   "id": "has-polynomial-approximation-tensor-rank-le",
+   "title": "Rank bound from a polynomial approximation",
+   "statement": "OpenTanuki.HasPolynomialApproximation.tensorRank_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Approximation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Approximation.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.HasPolynomialApproximation"
+   ],
+   "informal": "Let $R$ be a commutative ring and let $T$ be a tensor over $R$ with a polynomial approximation of order $h$ and length $r$, that is, a tensor $Q$ over $R[t]$ with constant coefficient $T$ such that $t^h Q$ has a decomposition of length $r$ over $R[t]$. Then the tensor rank of $T$ is at most $\\binom{h+2}{2} r$."
+  },
+  {
+   "id": "border-rank-le-of-specialization",
+   "title": "Border rank bound by specialization",
+   "statement": "OpenTanuki.borderRankLE_of_specialization",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Basic.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean"
+    }
+   ],
+   "informal": "Let $F$ and $L$ be fields, let $R$ be a commutative ring with ring homomorphisms $\\iota \\colon F \\to R$ and $s \\colon R \\to F$ such that $s \\circ \\iota = \\mathrm{id}_F$, let $\\varphi \\colon R \\to L$ be an injective ring homomorphism, and let $Q$ be a tensor over $R$ such that $\\varphi(Q)$ has a decomposition of length $r$ over $L$. Then $s(Q)$ has border rank at most $r$ over $F$."
+  },
+  {
+   "id": "lt-border-rank-of-equation",
+   "title": "Secant equation bounds border rank",
+   "statement": "OpenTanuki.lt_borderRank_of_equation",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Basic.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $T$ be a tensor over $F$, and let $f$ be a polynomial over $F$ in the tensor coordinates that vanishes on the generic decomposition of length $r$ but not at $T$. Then the border rank of $T$ is greater than $r$."
+  },
+  {
+   "id": "secant-equation-of-decomposition",
+   "title": "Decompositions satisfy secant equations",
+   "statement": "OpenTanuki.secant_equation_of_decomposition",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Basic.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean"
+    }
+   ],
+   "informal": "Let $\\varphi \\colon F \\to L$ be a homomorphism of fields, let $T$ be a tensor over $L$ with a decomposition of length $r$, and let $f$ be a polynomial over $F$ in the tensor coordinates that vanishes on the generic decomposition of length $r$. Then $f$, with its coefficients mapped by $\\varphi$, vanishes at $T$."
+  },
+  {
+   "id": "has-polynomial-degeneration-of-decomposition",
+   "title": "Decomposition as a constant degeneration",
+   "statement": "OpenTanuki.HasPolynomialDegeneration.of_decomposition",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Degeneration.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Degeneration.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $T$ be a tensor over $F$ with a decomposition of length $r$. Then $T$ has a polynomial degeneration of length $r$."
+  },
+  {
+   "id": "natural-flattening-cast-int-matrix",
+   "title": "Integer flattening matrix under casting",
+   "statement": "OpenTanuki.NaturalFlattening.cast_intMatrix",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $\\Phi$ be a natural flattening, let $T$ be a tensor over $\\mathbb{Z}$, and let $R$ be a commutative ring. Then the image in $R$ of the integer matrix of $\\Phi$ at $T$ is $\\Phi$ applied to the image of $T$ in $R$."
+  },
+  {
+   "id": "natural-flattening-cast-int-minor",
+   "title": "Integer flattening minor under casting",
+   "statement": "OpenTanuki.NaturalFlattening.cast_intMinor",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $\\Phi$ be a natural flattening, let $T$ be a tensor over $\\mathbb{Z}$, and let $R$ be a commutative ring. Then the image in $R$ of an integer $q \\times q$ minor of $\\Phi$ at $T$ is the same minor of $\\Phi$ applied to the image of $T$ in $R$."
+  },
+  {
+   "id": "natural-flattening-det-submatrix-map",
+   "title": "Flattening minors commute with ring maps",
+   "statement": "OpenTanuki.NaturalFlattening.det_submatrix_map",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $\\Phi$ be a natural flattening, let $f \\colon R \\to S$ be a homomorphism of commutative rings, and let $T$ be a tensor over $R$. Then every $q \\times q$ minor of $\\Phi(f(T))$ is the image under $f$ of the corresponding minor of $\\Phi(T)$."
+  },
+  {
+   "id": "natural-flattening-int-matrix-eq",
+   "title": "Integer flattening matrix over the integers",
+   "statement": "OpenTanuki.NaturalFlattening.intMatrix_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $\\Phi$ be a natural flattening and let $T$ be a tensor over $\\mathbb{Z}$. Then the integer matrix of $\\Phi$ at $T$ equals $\\Phi(T)$ computed over $\\mathbb{Z}$."
+  },
+  {
+   "id": "natural-flattening-int-minor-eq-det",
+   "title": "Integer flattening minor as a determinant",
+   "statement": "OpenTanuki.NaturalFlattening.intMinor_eq_det",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $\\Phi$ be a natural flattening and let $T$ be a tensor over $\\mathbb{Z}$. Then each integer $q \\times q$ minor of $\\Phi$ at $T$ is the determinant of the corresponding submatrix of $\\Phi(T)$ computed over $\\mathbb{Z}$."
+  },
+  {
+   "id": "natural-flattening-le-border-rank-of-det-ne-zero",
+   "title": "Nonzero flattening minor bounds border rank",
+   "statement": "OpenTanuki.NaturalFlattening.le_borderRank_of_det_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a natural flattening with pure-tensor bound $s$, and let $T$ be a tensor over $F$ such that some $q \\times q$ minor of $\\Phi(T)$ is nonzero. Then $q$ is at most $s$ times the border rank of $T$."
+  },
+  {
+   "id": "natural-flattening-le-border-rank-of-int-minor",
+   "title": "Integer minor bounds border rank",
+   "statement": "OpenTanuki.NaturalFlattening.le_borderRank_of_int_minor",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a natural flattening with pure-tensor bound $s$, and let $T$ be a tensor over $\\mathbb{Z}$ such that some integer $q \\times q$ minor of $\\Phi$ at $T$ is nonzero in $F$. Then $q$ is at most $s$ times the border rank of $T$ over $F$."
+  },
+  {
+   "id": "natural-flattening-le-border-rank-of-int-mul-eq-smul-one",
+   "title": "Scaled integer inverse bounds border rank",
+   "statement": "OpenTanuki.NaturalFlattening.le_borderRank_of_int_mul_eq_smul_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a natural flattening with pure-tensor bound $s$, and let $T$ be a tensor over $\\mathbb{Z}$ such that some $q \\times q$ submatrix $M$ of the integer matrix of $\\Phi$ at $T$ has an integer matrix $B$ with $MB = dI$, where $d$ is nonzero in $F$. Then $q$ is at most $s$ times the border rank of $T$ over $F$."
+  },
+  {
+   "id": "natural-flattening-le-border-rank-of-mul-eq-one",
+   "title": "Invertible flattening block bounds border rank",
+   "statement": "OpenTanuki.NaturalFlattening.le_borderRank_of_mul_eq_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a natural flattening with pure-tensor bound $s$, and let $T$ be a tensor over $F$ such that some $q \\times q$ submatrix of $\\Phi(T)$ has a right inverse over $F$. Then $q$ is at most $s$ times the border rank of $T$."
+  },
+  {
+   "id": "natural-flattening-le-tensor-rank-of-int-minor",
+   "title": "Integer minor bounds tensor rank",
+   "statement": "OpenTanuki.NaturalFlattening.le_tensorRank_of_int_minor",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a natural flattening with pure-tensor bound $s$, and let $T$ be a tensor over $\\mathbb{Z}$ such that some integer $q \\times q$ minor of $\\Phi$ at $T$ is nonzero in $F$. Then $q$ is at most $s$ times the tensor rank of $T$ over $F$."
+  },
+  {
+   "id": "natural-flattening-le-tensor-rank-of-int-mul-eq-smul-one",
+   "title": "Scaled integer inverse bounds tensor rank",
+   "statement": "OpenTanuki.NaturalFlattening.le_tensorRank_of_int_mul_eq_smul_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a natural flattening with pure-tensor bound $s$, and let $T$ be a tensor over $\\mathbb{Z}$ such that some $q \\times q$ submatrix $M$ of the integer matrix of $\\Phi$ at $T$ has an integer matrix $B$ with $MB = dI$, where $d$ is nonzero in $F$. Then $q$ is at most $s$ times the tensor rank of $T$ over $F$."
+  },
+  {
+   "id": "wedge-right-coord",
+   "title": "Koszul slices give exterior multiplication",
+   "statement": "OpenTanuki.wedgeRight_coord",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/KoszulDegree.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/KoszulDegree.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $p \\ge 0$, let $a \\in R^m$, and let $K_1, \\dots, K_m$ be the integer Koszul slices of degree $p$. Then for every $p$-subset $S$ and $(p+1)$-subset $S'$ of $\\{1, \\dots, m\\}$, the coefficient of $e_{S'}$ in $e_S \\wedge a$ is the $(S, S')$ entry of $\\sum_i a_i K_i$."
+  },
+  {
+   "id": "tensor-mode-flattening-pure",
+   "title": "Mode flattening of a pure tensor",
+   "statement": "OpenTanuki.Tensor.modeFlattening_pure",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/ModeFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/ModeFlattening.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $(A_i)$, $(B_j)$, and $(C_o)$ be families of matrices over $R$ indexed by the three modes, and write $A(a) \\coloneqq \\sum_i a_i A_i$ and likewise $B(b)$ and $C(c)$. Then the mode flattening of $a \\otimes b \\otimes c$ is the Kronecker product $A(a) \\otimes (B(b) \\otimes C(c))$."
+  },
+  {
+   "id": "mode-flattening-method",
+   "title": "Mode flattening pure-tensor bound",
+   "statement": "OpenTanuki.modeFlattening_method",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/ModeFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/ModeFlattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $(A_i)$, $(B_j)$, and $(C_o)$ be families of matrices over $F$ such that every $\\sum_i a_i A_i$ has rank at most $s_1$, every $\\sum_j b_j B_j$ has rank at most $s_2$, and every $\\sum_o c_o C_o$ has rank at most $s_3$. Then the mode flattening of the three families is a flattening method with pure-tensor bound $s_1 s_2 s_3$."
+  },
+  {
+   "id": "border-rank-le-tensor-rank-kron-pow-le",
+   "title": "Kronecker power ranks from border rank",
+   "statement": "OpenTanuki.BorderRankLE.tensorRank_kronPow_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/Powers.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Powers.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.BorderRankLE"
+   ],
+   "informal": "Let $F$ be a field and let $T \\in F^{m \\times n \\times k}$ have border rank at most $r$. Then for every $N \\ge 0$ the tensor rank of the $N$-th Kronecker power of $T$ is at most $(3N+1)^{r(m+n+k)} (9N^2+1) \\binom{9N^2+2}{2} r^N$."
+  },
+  {
+   "id": "border-rank-le-exists-skew-frame",
+   "title": "Skew-frame condition for border rank",
+   "statement": "OpenTanuki.BorderRankLE.exists_skew_frame",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/SecantFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/SecantFrame.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.BorderRankLE"
+   ],
+   "informal": "Let $F$ be a field and let $T \\in F^{m \\times n \\times k}$ have border rank at most $r$, where $r \\le mn$. Then there are a field extension $\\varphi \\colon F \\to E$, an $(mn) \\times r$ matrix $B$ over $E$, and an $r \\times k$ matrix $D$ over $E$ such that $B$ is the identity on some $r$ rows, $\\varphi(T)$ flattened to an $(mn) \\times k$ matrix equals $BD$, and the skew-symmetrizations of $B$ in its first and second factors have ranks at most $rm - r$ and $rn - r$."
+  },
+  {
+   "id": "rank-skew-frame-product-add-le",
+   "title": "Skew-frame rank of rank-one columns",
+   "statement": "OpenTanuki.rank_skewFrame_product_add_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/SkewFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/SkewFrame.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $S$ be a finite set, and let $a_t \\in F^I$ and $b_t \\in F^J$ for $t \\in S$, with $I$ and $J$ finite, $I$ ordered, and every $a_t$ nonzero. Then the skew-symmetrization in the first factor of the frame with columns $a_t \\otimes b_t$ has rank at most $|S| \\, |I| - |S|$."
+  },
+  {
+   "id": "slice-flattening-method",
+   "title": "Slice flattening pure-tensor bound",
+   "statement": "OpenTanuki.sliceFlattening_method",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/SliceFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/SliceFlattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $C_1, \\dots, C_m$ be matrices over $F$ of the same size such that every combination $\\sum_i a_i C_i$ has rank at most $s$. Then the slice flattening of $C_1, \\dots, C_m$ is a flattening method on $F^{m \\times n \\times k}$ with pure-tensor bound $s$."
+  },
+  {
+   "id": "det-submatrix-update-eq",
+   "title": "Cramer's rule for a replaced row",
+   "statement": "OpenTanuki.det_submatrix_update_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/ValuationFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/ValuationFrame.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $A$ be a matrix over $F$ with $q$ columns, and let $A_p$ be the $q \\times q$ submatrix on rows $p_1, \\dots, p_q$, with $\\det A_p \\ne 0$. Then replacing the row $p_j$ by any row $i$ of $A$ gives a submatrix with determinant $\\det(A_p) \\, (A A_p^{-1})_{ij}$."
+  },
+  {
+   "id": "exists-det-rows-ne-zero",
+   "title": "Nonzero maximal minor of injective matrix",
+   "statement": "OpenTanuki.exists_det_rows_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/ValuationFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/ValuationFrame.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A$ be a matrix over $F$ with finitely many rows and $q$ columns such that $x \\mapsto Ax$ is injective. Then some $q$ rows of $A$ form a $q \\times q$ submatrix with nonzero determinant."
+  },
+  {
+   "id": "exists-det-submatrix-ne-zero-of-le-rank",
+   "title": "Rank witnessed by a nonzero minor",
+   "statement": "OpenTanuki.exists_det_submatrix_ne_zero_of_le_rank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/ValuationFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/ValuationFrame.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A$ be a matrix over $F$ with finitely many rows and columns and rank at least $q$. Then $A$ has a $q \\times q$ submatrix with nonzero determinant."
+  },
+  {
+   "id": "exists-valuation-frame",
+   "title": "Valuation-maximal minor gives an integral frame",
+   "statement": "OpenTanuki.exists_valuation_frame",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/ValuationFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/ValuationFrame.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field with a valuation ring $V$ and let $A$ be a matrix over $F$ with finitely many rows and $q$ columns such that $x \\mapsto Ax$ is injective. Then there are rows $p_1, \\dots, p_q$ such that the submatrix $A_p$ on them is invertible, all entries of $A A_p^{-1}$ lie in $V$, and the rows $p_1, \\dots, p_q$ of $A A_p^{-1}$ form the identity matrix."
+  },
+  {
+   "id": "matrix-rank-specialize-le",
+   "title": "Specialization does not raise matrix rank",
+   "statement": "OpenTanuki.matrix_rank_specialize_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/ValuationFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/ValuationFrame.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $f \\colon R \\to L$ be an injective ring homomorphism into a field $L$, let $g \\colon R \\to E$ be a ring homomorphism into a field $E$, and let $A$ be a matrix over $R$ with finitely many rows and columns. Then the rank of $g(A)$ over $E$ is at most the rank of $f(A)$ over $L$."
+  },
+  {
+   "id": "exists-weighted-skew-restriction",
+   "title": "Weighted skew-frame restriction",
+   "statement": "OpenTanuki.exists_weighted_skew_restriction",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/WeightedFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/WeightedFrame.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $W$ and $U$ be matrices over $F$ with rows indexed by pairs $(i, j)$ from two finite ordered sets, where $U$ has columns $0, \\dots, d-1$, let $D$ be a $d \\times 2$ matrix of rank $2$, and let $a_i, b_j, w_l \\in \\mathbb{N}$ be weights such that $W_{(i,j),l} \\ne 0$ implies $w_l = a_i + b_j$ and $U_{(i,j),l} \\ne 0$ implies $l = a_i + b_j$. Then some two distinct columns of $U$, put in place of $UD$ in $[W \\mid UD]$, give a frame whose skew-symmetrizations in each of the two factors have rank at most those of $[W \\mid UD]$."
+  },
+  {
+   "id": "young-extension-flattening-method",
+   "title": "Young flattening is a flattening method",
+   "statement": "OpenTanuki.Young.Extension.flatteningMethod",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/YoungFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/YoungFlattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, and let $1 \\le i \\le m$. Then the slice flattening of the integer Young slices, taken over $F$, is a flattening method on $F^{m \\times n \\times k}$ whose pure-tensor bound is the rank over $F$ of the one-box Young map of $e_i$."
+  },
+  {
+   "id": "young-extension-matrix-rank-eq",
+   "title": "Young map rank on nonzero vectors",
+   "statement": "OpenTanuki.Young.Extension.matrix_rank_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/YoungFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/YoungFlattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, let $a \\in F^m$ be nonzero, and let $1 \\le i \\le m$. Then the one-box Young map of $a$ has the same rank as that of the basis vector $e_i$."
+  },
+  {
+   "id": "young-extension-matrix-rank-eq-schur-map",
+   "title": "Young map rank via Schur modules",
+   "statement": "OpenTanuki.Young.Extension.matrix_rank_eq_schurMap",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/YoungFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/YoungFlattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, and let $a \\in F^m$. Then the rank of the one-box Young map of $a$ from $\\lambda$ to $\\mu$ equals the dimension of the image of the induced map between the Schur modules of $\\lambda$ and $\\mu$."
+  },
+  {
+   "id": "young-extension-matrix-rank-le",
+   "title": "Basis-vector rank bounds the Young map",
+   "statement": "OpenTanuki.Young.Extension.matrix_rank_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/YoungFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/YoungFlattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, let $a \\in F^m$, and let $1 \\le i \\le m$. Then the one-box Young map of $a$ has rank at most that of the basis vector $e_i$."
+  },
+  {
+   "id": "young-extension-slice-matrix-rank-le",
+   "title": "Rational rank bounds Young slices",
+   "statement": "OpenTanuki.Young.Extension.sliceMatrix_rank_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Border/YoungFlattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/YoungFlattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, let $Y_1, \\dots, Y_m$ be the integer Young slices, let $a \\in F^m$, and let $1 \\le i \\le m$. Then the rank over $F$ of $\\sum_j a_j Y_j$ is at most the rank of $Y_i$ over $\\mathbb{Q}$."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "def-border-rank-le",
+   "title": "Border rank at most r",
+   "declaration": "OpenTanuki.BorderRankLE",
+   "informal": "A tensor $T$ over a field $F$ has border rank at most $r$ when every polynomial $f$ over $F$ in the tensor coordinates that becomes zero after substituting the generic decomposition of length $r$ satisfies $f(T) = 0$."
+  },
+  {
+   "id": "def-decomposition",
+   "title": "Decomposition of a tensor",
+   "declaration": "OpenTanuki.Decomposition",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and $r \\in \\mathbb{N}$, a decomposition of $T$ of length $r$ consists of vectors $a_t \\in R^m$, $b_t \\in R^n$, and $c_t \\in R^k$ for $t < r$ with $T = \\sum_t a_t \\otimes b_t \\otimes c_t$, that is, $T_{ijo} = \\sum_t a_{t,i}\\, b_{t,j}\\, c_{t,o}$ for all $i$, $j$, and $o$."
+  },
+  {
+   "id": "def-decomposition-variable",
+   "title": "Variables of a generic decomposition",
+   "declaration": "OpenTanuki.DecompositionVariable",
+   "informal": "For the tensor format $m \\times n \\times k$ and $r \\in \\mathbb{N}$, the decomposition variables are the $r(m + n + k)$ symbols $x_{t,i}$, $y_{t,j}$, and $z_{t,o}$ with $t < r$, $i < m$, $j < n$, and $o < k$."
+  },
+  {
+   "id": "def-flattening-method",
+   "title": "Flattening method",
+   "declaration": "OpenTanuki.FlatteningMethod",
+   "informal": "For a field $F$ and $s \\in \\mathbb{N}$, a flattening method with bound $s$ is a map $\\Phi$ from tensors of format $m \\times n \\times k$ over $F$ to matrices over $F$ with finite row and column index sets such that $\\Phi(0) = 0$, $\\Phi(T + T') = \\Phi(T) + \\Phi(T')$, and $\\operatorname{rank} \\Phi(a \\otimes b \\otimes c) \\le s$ for every pure tensor."
+  },
+  {
+   "id": "def-has-decomposition",
+   "title": "Existence of a length-r decomposition",
+   "declaration": "OpenTanuki.HasDecomposition",
+   "informal": "A tensor $T$ over a commutative ring has a decomposition of length $r$ when at least one decomposition of $T$ of length $r$ exists."
+  },
+  {
+   "id": "def-has-polynomial-approximation",
+   "title": "Polynomial approximation of a tensor",
+   "declaration": "OpenTanuki.HasPolynomialApproximation",
+   "informal": "A tensor $T$ over a commutative ring $R$ has a polynomial approximation of length $r$ and order $h$ when there is a tensor $Q$ over $R[\\varepsilon]$ with constant coefficient $T$ such that $\\varepsilon^h Q$ has a decomposition of length $r$ over $R[\\varepsilon]$."
+  },
+  {
+   "id": "def-has-polynomial-degeneration",
+   "title": "Polynomial degeneration",
+   "declaration": "OpenTanuki.HasPolynomialDegeneration",
+   "informal": "A tensor $T$ over a field $F$ has a polynomial degeneration of length $r$ when there is a tensor $Q$ over $F[\\varepsilon]$ with $Q(0) = T$ that has a decomposition of length $r$ over the fraction field $F(\\varepsilon)$."
+  },
+  {
+   "id": "def-natural-flattening",
+   "title": "Natural flattening",
+   "declaration": "OpenTanuki.NaturalFlattening",
+   "informal": "For finite index sets and $s \\in \\mathbb{N}$, a natural flattening is a family of maps $\\Phi_R$ from tensors of format $m \\times n \\times k$ over each commutative ring $R$ to matrices over $R$ such that $\\Phi_S(f(T)) = f(\\Phi_R(T))$ for every ring homomorphism $f \\colon R \\to S$ and $\\Phi_F$ is a flattening method with bound $s$ over every field $F$."
+  },
+  {
+   "id": "def-natural-flattening-int-matrix",
+   "title": "Natural flattening of an integer tensor",
+   "declaration": "OpenTanuki.NaturalFlattening.intMatrix",
+   "informal": "For a natural flattening $\\Phi$ and a tensor $T$ over $\\mathbb{Z}$, the integer matrix of $T$ is $\\Phi_{\\mathbb{Z}}(T)$."
+  },
+  {
+   "id": "def-natural-flattening-int-minor",
+   "title": "Integer minor of a natural flattening",
+   "declaration": "OpenTanuki.NaturalFlattening.intMinor",
+   "informal": "For a natural flattening $\\Phi$, a tensor $T$ over $\\mathbb{Z}$, and row and column selections $\\rho$ and $\\gamma$ of length $q$, the integer minor is $\\det\\bigl(\\Phi_{\\mathbb{Z}}(T)_{\\rho(a)\\, \\gamma(b)}\\bigr)_{a, b < q}$."
+  },
+  {
+   "id": "def-skew-pair",
+   "title": "Index pairs of an alternating square",
+   "declaration": "OpenTanuki.SkewPair",
+   "informal": "For an ordered set $I$, the skew pairs are the pairs $(a, b) \\in I \\times I$ with $a < b$, which index the alternating square of a space with basis $I$."
+  },
+  {
+   "id": "def-tensor-kron",
+   "title": "Kronecker product of tensors",
+   "declaration": "OpenTanuki.Tensor.kron",
+   "informal": "For tensors $T$ of format $m \\times n \\times k$ and $T'$ of format $m' \\times n' \\times k'$ over a commutative ring, the Kronecker product $T \\otimes T'$ of format $mm' \\times nn' \\times kk'$ has coefficients $(T \\otimes T')_{(i,i'),(j,j'),(o,o')} \\coloneqq T_{ijo} T'_{i'j'o'}$, with index pairs numbered lexicographically."
+  },
+  {
+   "id": "def-tensor-kron-pow",
+   "title": "Kronecker power of a tensor",
+   "declaration": "OpenTanuki.Tensor.kronPow",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ and $N \\in \\mathbb{N}$, the Kronecker power $T^{\\otimes N}$ of format $m^N \\times n^N \\times k^N$ is defined by $T^{\\otimes 0} \\coloneqq \\langle 1 \\rangle$ and $T^{\\otimes (N+1)} \\coloneqq T^{\\otimes N} \\otimes T$."
+  },
+  {
+   "id": "def-tensor-mode-flattening",
+   "title": "Mode flattening by three slice tables",
+   "declaration": "OpenTanuki.Tensor.modeFlattening",
+   "informal": "For tables of matrices $A_i$, $B_j$, and $C_l$ indexed by $i < m$, $j < n$, and $l < k$ over a commutative ring and a tensor $T$ of format $m \\times n \\times k$, the mode flattening is the matrix with entry $\\sum_{i,j,l} (A_i)_{u_1 v_1} (B_j)_{u_2 v_2} (C_l)_{u_3 v_3}\\, T_{ijl}$ at row $(u_1, u_2, u_3)$ and column $(v_1, v_2, v_3)$."
+  },
+  {
+   "id": "def-tensor-polynomial-coeff",
+   "title": "Coefficient tensor of a polynomial tensor",
+   "declaration": "OpenTanuki.Tensor.polynomialCoeff",
+   "informal": "For a tensor $T$ over $R[\\varepsilon]$ and $h \\in \\mathbb{N}$, the coefficient tensor $T^{(h)}$ over $R$ takes the coefficient of $\\varepsilon^h$ at every coordinate."
+  },
+  {
+   "id": "def-tensor-pure",
+   "title": "Pure tensor of three vectors",
+   "declaration": "OpenTanuki.Tensor.pure",
+   "informal": "For vectors $a \\in R^m$, $b \\in R^n$, and $c \\in R^k$ over a commutative ring $R$, the pure tensor $a \\otimes b \\otimes c$ has coefficients $(a \\otimes b \\otimes c)_{ijo} \\coloneqq a_i b_j c_o$, so that its bilinear map is $(x, y) \\mapsto (a \\cdot x)(b \\cdot y)\\, c$."
+  },
+  {
+   "id": "def-tensor-slice-flattening",
+   "title": "Slice flattening of a tensor",
+   "declaration": "OpenTanuki.Tensor.sliceFlattening",
+   "informal": "For matrices $C_l$, $l < m$, of one size and a tensor $T$ of format $m \\times n \\times k$, the slice flattening is the matrix with entry $\\sum_l (C_l)_{uv}\\, T_{ljo}$ at row $(u, j)$ and column $(v, o)$."
+  },
+  {
+   "id": "def-tensor-slice-matrix",
+   "title": "Linear combination of slice matrices",
+   "declaration": "OpenTanuki.Tensor.sliceMatrix",
+   "informal": "For matrices $C_l$, $l < m$, of one size over a commutative ring $R$ and a vector $a \\in R^m$, the slice matrix is $\\sum_l a_l C_l$."
+  },
+  {
+   "id": "def-tensor-unit",
+   "title": "Unit tensor",
+   "declaration": "OpenTanuki.Tensor.unit",
+   "informal": "For a commutative ring $R$ and $N \\in \\mathbb{N}$, the unit tensor $\\langle N \\rangle$ of format $N \\times N \\times N$ has coefficient $1$ at each $(i, i, i)$ and $0$ elsewhere; it is the multiplication tensor of the algebra $R^N$."
+  },
+  {
+   "id": "def-tensor-coordinate",
+   "title": "Coordinates of a tensor format",
+   "declaration": "OpenTanuki.TensorCoordinate",
+   "informal": "The coordinates of the tensor format $m \\times n \\times k$ are the triples $(i, j, o)$ with $i < m$, $j < n$, and $o < k$."
+  },
+  {
+   "id": "def-young-extension",
+   "title": "Young diagram with one added box",
+   "declaration": "OpenTanuki.Young.Extension",
+   "informal": "For Young diagrams $\\lambda$ and $\\mu$, an extension of $\\lambda$ to $\\mu$ is a box $b \\notin \\lambda$ with $\\mu = \\lambda \\cup \\{b\\}$."
+  },
+  {
+   "id": "def-young-extension-cell",
+   "title": "Box labels of an extended diagram",
+   "declaration": "OpenTanuki.Young.Extension.cell",
+   "informal": "For an extension of $\\lambda$ by a box $b$, the cell map on $\\lambda \\sqcup \\{\\ast\\}$ sends each old box to itself and the new position $\\ast$ to $b$."
+  },
+  {
+   "id": "def-young-extension-matrix",
+   "title": "One-box Young map",
+   "declaration": "OpenTanuki.Young.Extension.matrix",
+   "informal": "For an extension of $\\lambda$ by a box and a vector $a \\in R^m$, the one-box Young map is the matrix product of the target symmetrizer, the insertion matrix of $a$, and the source symmetrizer of $\\lambda$."
+  },
+  {
+   "id": "def-young-extension-schur-map",
+   "title": "Young map between Schur modules",
+   "declaration": "OpenTanuki.Young.Extension.schurMap",
+   "informal": "For an extension of $\\lambda$ by one box and a vector $a \\in R^m$, the Schur map is the linear map from the source Schur module to the target Schur module that inserts $a$ at the new position and then applies the target symmetrizer."
+  },
+  {
+   "id": "def-young-extension-slices",
+   "title": "Integer Young slices",
+   "declaration": "OpenTanuki.Young.Extension.slices",
+   "informal": "For an extension of $\\lambda$ by one box and $i < m$, the Young slice $Y_i$ is the transpose of the one-box Young map over $\\mathbb{Z}$ of the basis vector $e_i$."
+  },
+  {
+   "id": "def-young-extension-source",
+   "title": "Young symmetrizer of the smaller diagram",
+   "declaration": "OpenTanuki.Young.Extension.source",
+   "informal": "For a Young diagram $\\lambda$, the source symmetrizer on tuples $\\lambda \\to \\{0, \\dots, m - 1\\}$ is the column antisymmetrizer for the columns of $\\lambda$ times the row symmetrizer for the rows of $\\lambda$."
+  },
+  {
+   "id": "def-young-extension-source-schur-module",
+   "title": "Source Schur module",
+   "declaration": "OpenTanuki.Young.Extension.sourceSchurModule",
+   "informal": "For a commutative ring $R$ and a Young diagram $\\lambda$, the source Schur module is the image of the source symmetrizer of $\\lambda$ acting on the vectors indexed by tuples $\\lambda \\to \\{0, \\dots, m - 1\\}$."
+  },
+  {
+   "id": "def-young-extension-target",
+   "title": "Young symmetrizer of the larger diagram",
+   "declaration": "OpenTanuki.Young.Extension.target",
+   "informal": "For an extension of $\\lambda$ by a box $b$, the target symmetrizer on tuples $\\lambda \\sqcup \\{\\ast\\} \\to \\{0, \\dots, m - 1\\}$ is the row symmetrizer times the column antisymmetrizer for the rows and columns of the boxes, with $\\ast$ placed at $b$."
+  },
+  {
+   "id": "def-young-extension-target-schur-module",
+   "title": "Target Schur module",
+   "declaration": "OpenTanuki.Young.Extension.targetSchurModule",
+   "informal": "For a commutative ring $R$ and an extension of a Young diagram $\\lambda$ by one box, the target Schur module is the image of the target symmetrizer acting on the vectors indexed by tuples $\\lambda \\sqcup \\{\\ast\\} \\to \\{0, \\dots, m - 1\\}$."
+  },
+  {
+   "id": "def-young-col-alt",
+   "title": "Column antisymmetrizer",
+   "declaration": "OpenTanuki.Young.colAlt",
+   "informal": "For a column labeling $\\kappa \\colon D \\to \\mathbb{N}$ of a finite set of boxes $D$, the column antisymmetrizer is the matrix $\\sum_{\\sigma} \\operatorname{sgn}(\\sigma) P_\\sigma$, summed over the permutations $\\sigma$ of $D$ that preserve $\\kappa$."
+  },
+  {
+   "id": "def-young-insert-matrix",
+   "title": "Vector insertion at a new position",
+   "declaration": "OpenTanuki.Young.insertMatrix",
+   "informal": "For a finite set $D$, a new position $\\ast$, and $a \\in R^m$, the insertion matrix has rows indexed by tuples $u \\colon D \\sqcup \\{\\ast\\} \\to \\{0, \\dots, m - 1\\}$, columns indexed by tuples $v \\colon D \\to \\{0, \\dots, m - 1\\}$, and entry $a_{u(\\ast)}$ when $u$ restricts to $v$ on $D$ and $0$ otherwise."
+  },
+  {
+   "id": "def-young-permute",
+   "title": "Permutation of tensor positions",
+   "declaration": "OpenTanuki.Young.permute",
+   "informal": "For a permutation $\\sigma$ of a finite set $D$, the matrix $P_\\sigma$ indexed by tuples $u, v \\colon D \\to \\{0, \\dots, m - 1\\}$ has entry $1$ when $v = u \\circ \\sigma$ and $0$ otherwise."
+  },
+  {
+   "id": "def-young-row-sym",
+   "title": "Row symmetrizer",
+   "declaration": "OpenTanuki.Young.rowSym",
+   "informal": "For a row labeling $\\rho \\colon D \\to \\mathbb{N}$ of a finite set of boxes $D$, the row symmetrizer is the matrix $\\sum_{\\sigma} P_\\sigma$, summed over the permutations $\\sigma$ of $D$ that preserve $\\rho$."
+  },
+  {
+   "id": "def-young-stabilizer",
+   "title": "Label-preserving permutations of boxes",
+   "declaration": "OpenTanuki.Young.stabilizer",
+   "informal": "For a labeling $\\ell \\colon D \\to \\mathbb{N}$ of a finite set $D$, the stabilizer is the set of permutations $\\sigma$ of $D$ with $\\ell(\\sigma(t)) = \\ell(t)$ for all $t \\in D$."
+  },
+  {
+   "id": "def-border-rank",
+   "title": "Border rank",
+   "declaration": "OpenTanuki.borderRank",
+   "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$."
+  },
+  {
+   "id": "def-generic-decomposition",
+   "title": "Generic decomposition",
+   "declaration": "OpenTanuki.genericDecomposition",
+   "informal": "Over a commutative ring $F$ with the decomposition variables $x_{t,i}$, $y_{t,j}$, and $z_{t,o}$, the generic decomposition of length $r$ assigns to each coordinate $(i, j, o)$ the polynomial $\\sum_{t < r} x_{t,i}\\, y_{t,j}\\, z_{t,o}$."
+  },
+  {
+   "id": "def-koszul-slices",
+   "title": "Koszul slices",
+   "declaration": "OpenTanuki.koszulSlices",
+   "informal": "For $p \\in \\mathbb{N}$ and $i < m$, the Koszul slice is the integer matrix with rows indexed by $p$-subsets $S$ and columns by $(p+1)$-subsets $U$ of $\\{0, \\dots, m - 1\\}$, with entry $(-1)^{|\\{j \\in S : j > i\\}|}$ when $i \\notin S$ and $U = S \\cup \\{i\\}$ and $0$ otherwise, which is the coefficient of $e_U$ in $e_S \\wedge e_i$."
+  },
+  {
+   "id": "def-skew-frame",
+   "title": "Skew-symmetrization of a bipartite frame",
+   "declaration": "OpenTanuki.skewFrame",
+   "informal": "For a matrix $A$ over a commutative ring with rows indexed by pairs $(a, j) \\in I \\times K$ and columns indexed by $S$, the skew frame is the matrix with rows indexed by $((a, b), j)$ with $a < b$, columns indexed by $(c, x) \\in S \\times I$, and entry $\\delta_{xa} A_{(b,j),c} - \\delta_{xb} A_{(a,j),c}$."
+  },
+  {
+   "id": "def-swap-frame",
+   "title": "Bipartite frame with swapped factors",
+   "declaration": "OpenTanuki.swapFrame",
+   "informal": "For a matrix $A$ with rows indexed by pairs $(a, j) \\in I \\times K$, the swapped frame has rows indexed by $K \\times I$, and its row $(j, a)$ is the row $(a, j)$ of $A$."
+  },
+  {
+   "id": "def-tensor-coordinates",
+   "title": "Coordinate function of a tensor",
+   "declaration": "OpenTanuki.tensorCoordinates",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$, the coordinate function sends each coordinate $(i, j, o)$ to $T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "def-wedge-right",
+   "title": "Right exterior multiplication",
+   "declaration": "OpenTanuki.wedgeRight",
+   "informal": "For a module $M$ over a commutative ring $F$, $p \\in \\mathbb{N}$, and $a \\in M$, right exterior multiplication by $a$ is the linear map $\\Lambda^p M \\to \\Lambda^{p+1} M$, $\\omega \\mapsto \\omega \\wedge a$."
+  }
+ ]
+}

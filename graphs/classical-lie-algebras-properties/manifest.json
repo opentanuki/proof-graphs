@@ -1,0 +1,584 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the classical Lie algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Lie",
+   "Catalogue.Properties.SpecialLinearLieAlgebras",
+   "Catalogue.Properties.Sl2LieAlgebra",
+   "Catalogue.Properties.Sl3LieAlgebra",
+   "Catalogue.Properties.Sl4LieAlgebra",
+   "Catalogue.Properties.OrthogonalLieAlgebras",
+   "Catalogue.Properties.GeneralLinearLieAlgebras",
+   "Catalogue.Properties.SplitSimpleLieAlgebras",
+   "Catalogue.Properties.TruncatedCurrentLieAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T \\in R^{d \\times d \\times d}$, the algebra given by $T$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-sl-tensor",
+   "title": "Structure constants of sl_n",
+   "declaration": "OpenTanuki.Tensor.slBracket",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the structure constants of $\\mathfrak{sl}_n$ are the coordinates of the commutators of the basis matrices, the off-diagonal matrix units $E_{ij}$ in lexicographic order followed by $E_{ii} - E_{i+1,i+1}$."
+  },
+  {
+   "id": "def-sl",
+   "title": "Special linear Lie algebra",
+   "declaration": "Catalogue.SpecialLinearLieAlgebras",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $\\mathfrak{sl}_n(F)$ is the algebra with the basis of these matrices and the product given by these structure constants, the commutator of trace-zero matrices."
+  },
+  {
+   "id": "def-sl2",
+   "title": "sl_2",
+   "declaration": "Catalogue.Sl2LieAlgebra",
+   "informal": "For a field $F$, $\\mathfrak{sl}_2(F)$ is $\\mathfrak{sl}_n(F)$ for $n = 2$."
+  },
+  {
+   "id": "def-sl3",
+   "title": "sl_3",
+   "declaration": "Catalogue.Sl3LieAlgebra",
+   "informal": "For a field $F$, $\\mathfrak{sl}_3(F)$ is $\\mathfrak{sl}_n(F)$ for $n = 3$."
+  },
+  {
+   "id": "def-sl4",
+   "title": "sl_4",
+   "declaration": "Catalogue.Sl4LieAlgebra",
+   "informal": "For a field $F$, $\\mathfrak{sl}_4(F)$ is $\\mathfrak{sl}_n(F)$ for $n = 4$."
+  },
+  {
+   "id": "def-so-tensor",
+   "title": "Structure constants of so_n",
+   "declaration": "Catalogue.OrthogonalLieAlgebras.tensor",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the structure constants of $\\mathfrak{so}_n$ are the coordinates, the entries above the diagonal, of the commutators of the basis matrices $A_{ij} \\coloneqq E_{ij} - E_{ji}$, $i < j$, in lexicographic order."
+  },
+  {
+   "id": "def-so",
+   "title": "Orthogonal Lie algebra",
+   "declaration": "Catalogue.OrthogonalLieAlgebras",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $\\mathfrak{so}_n(F)$ is the algebra with basis $A_{ij}$, $i < j$, and the product given by these structure constants, the commutator of alternating matrices."
+  },
+  {
+   "id": "def-gl-tensor",
+   "title": "Structure constants of gl_n",
+   "declaration": "Catalogue.GeneralLinearLieAlgebras.tensor",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the structure constants of $\\mathfrak{gl}_n$ in the basis of matrix units give $[E_{ij}, E_{kl}] \\coloneqq \\delta_{jk} E_{il} - \\delta_{li} E_{kj}$."
+  },
+  {
+   "id": "def-gl",
+   "title": "General linear Lie algebra",
+   "declaration": "Catalogue.GeneralLinearLieAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, $\\mathfrak{gl}_n(R)$ is the algebra with the basis of matrix units and the product given by these structure constants."
+  },
+  {
+   "id": "def-ss",
+   "title": "Split simple Lie algebra",
+   "declaration": "Catalogue.SplitSimpleLieAlgebras",
+   "informal": "For a Cartan type $\\Phi$ and a field $F$ of characteristic zero, $\\mathfrak{g}_\\Phi(F)$ is the algebra with the Chevalley basis of type $\\Phi$ and the product given by its integer structure constants."
+  },
+  {
+   "id": "def-tc",
+   "title": "Truncated current Lie algebra",
+   "declaration": "Catalogue.TruncatedCurrentLieAlgebras",
+   "informal": "For a Cartan type $\\Phi$, $\\ell \\in \\mathbb{N}$, and a field $F$ of characteristic zero, $\\mathfrak{g}_\\Phi(F) \\otimes F[t]/(t^\\ell)$ is the algebra with basis $b_i \\otimes t^j$, $0 \\le j < \\ell$, and the product $[b_i \\otimes t^j, b_k \\otimes t^m] \\coloneqq [b_i, b_k] \\otimes t^{j+m}$, which is $0$ for $j + m \\ge \\ell$."
+  },
+  {
+   "id": "def-lie",
+   "title": "Lie bracket",
+   "declaration": "Catalogue.Properties.IsLie",
+   "informal": "A set $A$ with an addition, a zero, and a multiplication has the property lie when $xx = 0$ for every $x \\in A$ and $x(yz) + y(zx) + z(xy) = 0$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-anticommutative",
+   "title": "Anticommutative",
+   "declaration": "Catalogue.Properties.IsAnticommutative",
+   "informal": "A set $A$ with a zero and a multiplication is anticommutative when $xx = 0$ for every $x \\in A$."
+  },
+  {
+   "id": "def-nilpotent-lie",
+   "title": "Nilpotent Lie algebra",
+   "declaration": "Catalogue.Properties.IsNilpotentLie",
+   "informal": "A Lie ring $L$ is nilpotent when its lower central series $L \\supseteq [L, L] \\supseteq [L, [L, L]] \\supseteq \\cdots$ reaches $0$."
+  },
+  {
+   "id": "def-simple-lie",
+   "title": "Simple Lie algebra",
+   "declaration": "Catalogue.Properties.IsSimpleLie",
+   "informal": "A Lie algebra $L$ over a commutative ring $R$ is simple when its bracket is not identically zero and its only ideals over $R$ are $0$ and $L$."
+  },
+  {
+   "id": "def-semisimple-lie",
+   "title": "Semisimple Lie algebra",
+   "declaration": "Catalogue.Properties.IsSemisimpleLie",
+   "informal": "A Lie algebra $L$ over a commutative ring $R$ is semisimple when its radical, the largest solvable ideal of $L$ over $R$, is $0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sl-lie",
+   "title": "sl_n is a Lie algebra",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{sl}_n(F)$ is a Lie bracket.",
+   "statement": "Catalogue.SpecialLinearLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000200"
+   ]
+  },
+  {
+   "id": "sl-anticommutative",
+   "title": "sl_n is anticommutative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $[x, x] = 0$ for every $x \\in \\mathfrak{sl}_n(F)$.",
+   "statement": "Catalogue.SpecialLinearLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000200"
+   ]
+  },
+  {
+   "id": "sl-ad-square",
+   "title": "The square of ad E_ij",
+   "informal": "Let $F$ be a field, $n \\in \\mathbb{N}$, $i \\ne j$ indices, and $X$ an $n \\times n$ matrix over $F$. Then $[E_{ij}, [E_{ij}, X]] = -2 X_{ji} E_{ij}$.",
+   "statement": "Catalogue.SpecialLinearLieAlgebras.single_lie_lie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-ad-diagonal",
+   "title": "Brackets with a diagonal matrix",
+   "informal": "Let $F$ be a field, $n \\in \\mathbb{N}$, $i, j$ indices, and $X$ a diagonal $n \\times n$ matrix over $F$. Then $[E_{ij}, X] = (X_{jj} - X_{ii}) E_{ij}$.",
+   "statement": "Catalogue.SpecialLinearLieAlgebras.single_lie_diagonal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "sl-simple",
+   "title": "sl_n is simple when 2n ≠ 0",
+   "informal": "Let $n \\ge 2$ and let $F$ be any field in which $2 \\ne 0$ and $n \\ne 0$, such as a field of characteristic zero. Then $\\mathfrak{sl}_n(F)$ is simple.",
+   "statement": "Catalogue.SpecialLinearLieAlgebras.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000200"
+   ]
+  },
+  {
+   "id": "sl2-lie",
+   "title": "sl_2 is a Lie algebra",
+   "informal": "Let $F$ be a field. Then the bracket of $\\mathfrak{sl}_2(F)$ is a Lie bracket.",
+   "statement": "Catalogue.Sl2LieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000300"
+   ]
+  },
+  {
+   "id": "sl2-anticommutative",
+   "title": "sl_2 is anticommutative",
+   "informal": "Let $F$ be a field. Then $[x, x] = 0$ for every $x \\in \\mathfrak{sl}_2(F)$.",
+   "statement": "Catalogue.Sl2LieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000300"
+   ]
+  },
+  {
+   "id": "sl2-simple",
+   "title": "sl_2 is simple when 2 ≠ 0",
+   "informal": "Let $F$ be any field in which $2 \\ne 0$, such as a field of characteristic zero. Then $\\mathfrak{sl}_2(F)$ is simple.",
+   "statement": "Catalogue.Sl2LieAlgebra.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl2LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000300"
+   ]
+  },
+  {
+   "id": "sl3-lie",
+   "title": "sl_3 is a Lie algebra",
+   "informal": "Let $F$ be a field. Then the bracket of $\\mathfrak{sl}_3(F)$ is a Lie bracket.",
+   "statement": "Catalogue.Sl3LieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000301"
+   ]
+  },
+  {
+   "id": "sl3-anticommutative",
+   "title": "sl_3 is anticommutative",
+   "informal": "Let $F$ be a field. Then $[x, x] = 0$ for every $x \\in \\mathfrak{sl}_3(F)$.",
+   "statement": "Catalogue.Sl3LieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000301"
+   ]
+  },
+  {
+   "id": "sl3-simple",
+   "title": "sl_3 is simple when 6 ≠ 0",
+   "informal": "Let $F$ be any field in which $2 \\ne 0$ and $3 \\ne 0$, such as a field of characteristic zero. Then $\\mathfrak{sl}_3(F)$ is simple.",
+   "statement": "Catalogue.Sl3LieAlgebra.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl3LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000301"
+   ]
+  },
+  {
+   "id": "sl4-lie",
+   "title": "sl_4 is a Lie algebra",
+   "informal": "Let $F$ be a field. Then the bracket of $\\mathfrak{sl}_4(F)$ is a Lie bracket.",
+   "statement": "Catalogue.Sl4LieAlgebra.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl4LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000302"
+   ]
+  },
+  {
+   "id": "sl4-anticommutative",
+   "title": "sl_4 is anticommutative",
+   "informal": "Let $F$ be a field. Then $[x, x] = 0$ for every $x \\in \\mathfrak{sl}_4(F)$.",
+   "statement": "Catalogue.Sl4LieAlgebra.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl4LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000302"
+   ]
+  },
+  {
+   "id": "sl4-simple",
+   "title": "sl_4 is simple when 2 ≠ 0",
+   "informal": "Let $F$ be any field in which $2 \\ne 0$, such as a field of characteristic zero. Then $\\mathfrak{sl}_4(F)$ is simple.",
+   "statement": "Catalogue.Sl4LieAlgebra.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sl4LieAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000302"
+   ]
+  },
+  {
+   "id": "so-lie",
+   "title": "so_n is a Lie algebra",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{so}_n(F)$ is a Lie bracket.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000201"
+   ]
+  },
+  {
+   "id": "so-anticommutative",
+   "title": "so_n is anticommutative",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $[x, x] = 0$ for every $x \\in \\mathfrak{so}_n(F)$.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000201"
+   ]
+  },
+  {
+   "id": "so-comm-comm",
+   "title": "Abelian ideals and double commutators",
+   "informal": "Let $F$ be a field, $n \\in \\mathbb{N}$, $I$ an ideal of $\\mathfrak{so}_n(F)$ whose elements have zero brackets with each other, $x \\in I$ with matrix $X$, and $Y$ an alternating $n \\times n$ matrix. Then $[X, [Y, X]] = 0$.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.comm_comm_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-entry",
+   "title": "An entry of the double commutator",
+   "informal": "Let $F$ be a field, $n \\in \\mathbb{N}$, $X$ a skew-symmetric $n \\times n$ matrix with zero diagonal, $k \\ne l$, and $Y \\coloneqq E_{kl} - E_{lk}$. Then the entry $(k, l)$ of $[X, [Y, X]]$ is $-2 X_{kl}^2 + \\sum_a X_{ka}^2 + \\sum_a X_{la}^2$.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.entry_comm_comm",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-semisimple-ne-four",
+   "title": "so_n is semisimple for n ≠ 4",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $F$ be a field in which $2 \\ne 0$, $n \\ne 2$, and $n \\ne 4$. Then $\\mathfrak{so}_n(F)$ is semisimple.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.isSemisimpleLie_of_ne_four",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-semisimple-four",
+   "title": "so_4 is semisimple when 2 ≠ 0",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$. Then $\\mathfrak{so}_4(F)$ is semisimple.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.isSemisimpleLie_four",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-semisimple",
+   "title": "so_n is semisimple in characteristic zero",
+   "informal": "Let $n \\ge 3$ and let $F$ be a field of characteristic zero. Then $\\mathfrak{so}_n(F)$ is semisimple.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.isSemisimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000201"
+   ]
+  },
+  {
+   "id": "so4-not-simple",
+   "title": "so_4 is not simple",
+   "informal": "Let $F$ be any field, of characteristic other than $2$ or not. Then $\\mathfrak{so}_4(F)$ is not simple.",
+   "statement": "Catalogue.OrthogonalLieAlgebras.not_isSimpleLie_four",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OrthogonalLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000201"
+   ]
+  },
+  {
+   "id": "gl-lie",
+   "title": "gl_n is a Lie algebra",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{gl}_n(R)$ is a Lie bracket.",
+   "statement": "Catalogue.GeneralLinearLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000320"
+   ]
+  },
+  {
+   "id": "gl-anticommutative",
+   "title": "gl_n is anticommutative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $[x, x] = 0$ for every $x \\in \\mathfrak{gl}_n(R)$.",
+   "statement": "Catalogue.GeneralLinearLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000320"
+   ]
+  },
+  {
+   "id": "gl-identity-central",
+   "title": "The identity matrix is central",
+   "informal": "Let $R$ be a commutative ring, $n \\in \\mathbb{N}$, and $y \\in \\mathfrak{gl}_n(R)$. Then $[1_n, y] = 0$ for the element $1_n$ with the coordinates of the identity matrix.",
+   "statement": "Catalogue.GeneralLinearLieAlgebras.identity_lie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gl-nilpotent-small",
+   "title": "gl_n is nilpotent for n ≤ 1",
+   "informal": "Let $n \\le 1$ and let $R$ be a commutative ring. Then $\\mathfrak{gl}_n(R)$ is nilpotent.",
+   "statement": "Catalogue.GeneralLinearLieAlgebras.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000320"
+   ]
+  },
+  {
+   "id": "gl-not-nilpotent",
+   "title": "gl_n is not nilpotent for n ≥ 2",
+   "informal": "Let $n \\ge 2$ and let $R$ be a nonzero commutative ring. Then $\\mathfrak{gl}_n(R)$ is not nilpotent, since $[E_{11}, E_{12}] = E_{12}$.",
+   "statement": "Catalogue.GeneralLinearLieAlgebras.not_isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000320"
+   ]
+  },
+  {
+   "id": "gl-not-simple",
+   "title": "gl_n is not simple",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $R$ be any commutative ring, for example a field. Then $\\mathfrak{gl}_n(R)$ is not simple.",
+   "statement": "Catalogue.GeneralLinearLieAlgebras.not_isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000320"
+   ]
+  },
+  {
+   "id": "gl-not-semisimple",
+   "title": "gl_n is not semisimple",
+   "informal": "Let $n \\ge 1$ and let $R$ be any nonzero commutative ring, for example a field. Then $\\mathfrak{gl}_n(R)$ is not semisimple, since the multiples of the identity form a nonzero abelian ideal.",
+   "statement": "Catalogue.GeneralLinearLieAlgebras.not_isSemisimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GeneralLinearLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000320"
+   ]
+  },
+  {
+   "id": "ss-lie-checked",
+   "title": "Split simple algebras of checked type are Lie algebras",
+   "informal": "Let $\\Phi$ be a Cartan type whose structure constants pass the computational check of the Lie identities on basis elements, and let $F$ be a field of characteristic zero. Then the bracket of $\\mathfrak{g}_\\Phi(F)$ is a Lie bracket.",
+   "statement": "Catalogue.SplitSimpleLieAlgebras.isLie_of_lieCheck",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitSimpleLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000202"
+   ]
+  },
+  {
+   "id": "ss-lie",
+   "title": "Split simple algebras of small type are Lie algebras",
+   "informal": "Let $\\Phi$ be one of the Cartan types $A_1$, $A_2$, $A_3$, $B_2$, $B_3$, $C_3$, or $G_2$, and let $F$ be a field of characteristic zero. Then the bracket of $\\mathfrak{g}_\\Phi(F)$ is a Lie bracket.",
+   "statement": "Catalogue.SplitSimpleLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitSimpleLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000202"
+   ]
+  },
+  {
+   "id": "tc-lie",
+   "title": "Truncated current algebras of small type are Lie algebras",
+   "informal": "Let $\\Phi$ be one of the Cartan types $A_1$, $A_2$, $A_3$, $B_2$, $B_3$, $C_3$, or $G_2$, let $\\ell \\in \\mathbb{N}$, and let $F$ be a field of characteristic zero. Then the bracket of $\\mathfrak{g}_\\Phi(F) \\otimes F[t]/(t^\\ell)$ is a Lie bracket.",
+   "statement": "Catalogue.TruncatedCurrentLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedCurrentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000203"
+   ]
+  },
+  {
+   "id": "tc-anticommutative",
+   "title": "Truncated current algebras of small type are anticommutative",
+   "informal": "Let $\\Phi$ be one of the Cartan types $A_1$, $A_2$, $A_3$, $B_2$, $B_3$, $C_3$, or $G_2$, let $\\ell \\in \\mathbb{N}$, and let $F$ be a field of characteristic zero. Then $[x, x] = 0$ for every $x \\in \\mathfrak{g}_\\Phi(F) \\otimes F[t]/(t^\\ell)$.",
+   "statement": "Catalogue.TruncatedCurrentLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedCurrentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000203"
+   ]
+  },
+  {
+   "id": "tc-not-simple",
+   "title": "Truncated current algebras of checked type are not simple",
+   "informal": "Let $\\Phi$ be a Cartan type whose structure constants pass the computational check of the Lie identities, such as $A_1$, $A_2$, $A_3$, $B_2$, $B_3$, $C_3$, or $G_2$, let $\\ell \\ge 2$, and let $F$ be a field of characteristic zero. Then $\\mathfrak{g}_\\Phi(F) \\otimes F[t]/(t^\\ell)$, with the Lie algebra structure that the check gives, is not simple.",
+   "statement": "Catalogue.TruncatedCurrentLieAlgebras.not_isSimpleLie_of_lieCheck",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedCurrentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000203"
+   ]
+  }
+ ]
+}

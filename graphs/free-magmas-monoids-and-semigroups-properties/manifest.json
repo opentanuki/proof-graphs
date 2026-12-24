@@ -1,0 +1,557 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the free magmas, monoids, and semigroups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.MagmasSemigroupsQuandles",
+   "Catalogue.Properties.FreeMagmas",
+   "Catalogue.Properties.FreeMagmaAlgebras",
+   "Catalogue.Properties.FreeMonoids",
+   "Catalogue.Properties.FreeMonoidAlgebras",
+   "Catalogue.Properties.FreeSemigroups",
+   "Catalogue.Properties.FreeSemigroupAlgebras",
+   "Catalogue.Properties.TruncatedFreeMagmaAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-free-magma",
+   "title": "Free magma",
+   "declaration": "Catalogue.FreeMagmas",
+   "informal": "For $k \\in \\mathbb{N}$, $M_k$ is the free magma of the nonassociative words in the letters $x_1, \\ldots, x_k$, with $u \\cdot v \\coloneqq (uv)$, Mathlib's `FreeMagma (Fin k)`."
+  },
+  {
+   "id": "def-free-magma-algebra",
+   "title": "Free magma algebra",
+   "declaration": "Catalogue.FreeMagmaAlgebras",
+   "informal": "For $k \\in \\mathbb{N}$ and a commutative ring $R$, the free magma algebra $R\\{X_k\\} \\coloneqq R[M_k]$ is the free $R$-module with basis $[u]$ for the words $u$ of $M_k$ and the product $[u][v] \\coloneqq [uv]$."
+  },
+  {
+   "id": "def-truncated-words",
+   "title": "Words of degree at most d",
+   "declaration": "Catalogue.TruncatedFreeMagmaAlgebras.words",
+   "informal": "For $k, d \\in \\mathbb{N}$, the list of the nonassociative words of degree at most $d$ in $x_1, \\ldots, x_k$, ordered by degree, the words of degree $m \\ge 2$ being the words $(uv)$ listed by the degree of $u$ from $1$ to $m - 1$, then by $u$, then by $v$."
+  },
+  {
+   "id": "def-truncated-free-magma-algebra",
+   "title": "Truncated free magma algebra",
+   "declaration": "Catalogue.TruncatedFreeMagmaAlgebras",
+   "informal": "For $k, d \\in \\mathbb{N}$ and a commutative ring $R$, the truncated free magma algebra $R\\{X_k\\}_{\\le d}$ is the free $R$-module with basis $[u]$ for the words $u$ of degree at most $d$ and the product $[u][v] \\coloneqq [(uv)]$ if $|u| + |v| \\le d$ and $[u][v] \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-free-monoid",
+   "title": "Free monoid",
+   "declaration": "Catalogue.FreeMonoids",
+   "informal": "For $k \\in \\mathbb{N}$, $X_k^*$ is the free monoid of the words in the letters $x_1, \\ldots, x_k$, with concatenation as product and the empty word as identity, Mathlib's `FreeMonoid (Fin k)`."
+  },
+  {
+   "id": "def-free-monoid-algebra",
+   "title": "Free monoid algebra",
+   "declaration": "Catalogue.FreeMonoidAlgebras",
+   "informal": "For $k \\in \\mathbb{N}$ and a commutative ring $R$, the free monoid algebra $R\\langle X_k \\rangle \\coloneqq R[X_k^*]$ is the free $R$-module with basis $[w]$ for the words $w$ and the product $[u][v] \\coloneqq [uv]$."
+  },
+  {
+   "id": "def-free-semigroup",
+   "title": "Free semigroup",
+   "declaration": "Catalogue.FreeSemigroups",
+   "informal": "For $k \\in \\mathbb{N}$, $X_k^+$ is the free semigroup of the nonempty words in the letters $x_1, \\ldots, x_k$, with concatenation as product, Mathlib's `FreeSemigroup (Fin k)`."
+  },
+  {
+   "id": "def-free-semigroup-algebra",
+   "title": "Free semigroup algebra",
+   "declaration": "Catalogue.FreeSemigroupAlgebras",
+   "informal": "For $k \\in \\mathbb{N}$ and a commutative ring $R$, the free semigroup algebra $R\\langle X_k \\rangle_+ \\coloneqq R[X_k^+]$ is the free $R$-module with basis $[w]$ for the nonempty words $w$ and the product $[u][v] \\coloneqq [uv]$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "free-magma-associative",
+   "title": "R[M] is associative when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a set with an associative multiplication. Then the magma algebra $R[M]$ is associative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "free-magma-associative-iff",
+   "title": "R[M] is associative exactly when M is",
+   "informal": "Let $R$ be a nonzero commutative ring and $M$ a set with a multiplication. Then the magma algebra $R[M]$ is associative if and only if $M$ is associative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isAssociative_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "free-magma-commutative",
+   "title": "R[M] is commutative when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a set with a commutative multiplication. Then the magma algebra $R[M]$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "free-magma-commutative-iff",
+   "title": "R[M] is commutative exactly when M is",
+   "informal": "Let $R$ be a nonzero commutative ring and $M$ a set with a multiplication. Then the magma algebra $R[M]$ is commutative if and only if $M$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ]
+  },
+  {
+   "id": "fm-bracketings",
+   "title": "Two bracketings of a cube",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $x$ be a word of the free magma $M_k$, the free magma of the nonassociative words in the letters $x_1, \\ldots, x_k$, with $u \\cdot v \\coloneqq (uv)$. Then $(xx)x \\ne x(xx)$.",
+   "statement": "Catalogue.FreeMagmas.mul_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmas.lean"
+    }
+   ]
+  },
+  {
+   "id": "fm-not-associative",
+   "title": "Mₖ is not associative",
+   "informal": "Let $k \\ge 1$ and let $M_k$ be the free magma of the nonassociative words in the letters $x_1, \\ldots, x_k$, with $u \\cdot v \\coloneqq (uv)$. Then $M_k$ is not associative.",
+   "statement": "Catalogue.FreeMagmas.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmas.lean"
+    }
+   ],
+   "catalogue": [
+    "O000630"
+   ]
+  },
+  {
+   "id": "fm-not-commutative",
+   "title": "Mₖ is not commutative",
+   "informal": "Let $k \\ge 1$ and let $M_k$ be the free magma of the nonassociative words in the letters $x_1, \\ldots, x_k$, with $u \\cdot v \\coloneqq (uv)$. Then $M_k$ is not commutative.",
+   "statement": "Catalogue.FreeMagmas.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmas.lean"
+    }
+   ],
+   "catalogue": [
+    "O000630"
+   ]
+  },
+  {
+   "id": "fm-not-unital",
+   "title": "Mₖ is not unital",
+   "informal": "Let $k \\ge 1$ and let $M_k$ be the free magma of the nonassociative words in the letters $x_1, \\ldots, x_k$, with $u \\cdot v \\coloneqq (uv)$. Then $M_k$ is not unital.",
+   "statement": "Catalogue.FreeMagmas.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmas.lean"
+    }
+   ],
+   "catalogue": [
+    "O000630"
+   ]
+  },
+  {
+   "id": "fm-infinite",
+   "title": "Mₖ is infinite",
+   "informal": "Let $k \\ge 1$ and let $M_k$ be the free magma of the nonassociative words in the letters $x_1, \\ldots, x_k$, with $u \\cdot v \\coloneqq (uv)$. Then $M_k$ is infinite.",
+   "statement": "Catalogue.FreeMagmas.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmas.lean"
+    }
+   ],
+   "catalogue": [
+    "O000630"
+   ]
+  },
+  {
+   "id": "fma-not-associative",
+   "title": "R{Xₖ} is not associative",
+   "informal": "Let $k \\ge 1$ and let $R$ be a nonzero commutative ring. Then the free magma algebra $R\\{X_k\\} \\coloneqq R[M_k]$ is not associative.",
+   "statement": "Catalogue.FreeMagmaAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000631"
+   ]
+  },
+  {
+   "id": "fma-not-commutative",
+   "title": "R{Xₖ} is not commutative",
+   "informal": "Let $k \\ge 1$ and let $R$ be a nonzero commutative ring. Then the free magma algebra $R\\{X_k\\} \\coloneqq R[M_k]$ is not commutative.",
+   "statement": "Catalogue.FreeMagmaAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000631"
+   ]
+  },
+  {
+   "id": "fma-not-unital",
+   "title": "R{Xₖ} is not unital",
+   "informal": "Let $k \\ge 1$ and let $R$ be a nonzero commutative ring. Then the free magma algebra $R\\{X_k\\} \\coloneqq R[M_k]$ is not unital.",
+   "statement": "Catalogue.FreeMagmaAlgebras.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMagmaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000631"
+   ]
+  },
+  {
+   "id": "tfm-not-unital",
+   "title": "R{Xₖ}_{≤ d} is not unital",
+   "informal": "Let $k \\ge 1$, $d \\ge 1$, and let $R$ be a nonzero commutative ring. Then the truncated free magma algebra $R\\{X_k\\}_{\\le d}$ is not unital.",
+   "statement": "Catalogue.TruncatedFreeMagmaAlgebras.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeMagmaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000632"
+   ]
+  },
+  {
+   "id": "fsa-not-unital",
+   "title": "R⟨Xₖ⟩₊ is not unital",
+   "informal": "Let $k \\ge 1$ and let $R$ be a nonzero commutative ring. Then the free semigroup algebra $R\\langle X_k \\rangle_+$ is not unital.",
+   "statement": "Catalogue.FreeSemigroupAlgebras.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000636"
+   ]
+  },
+  {
+   "id": "tfm-words-nodup",
+   "title": "The basis words are distinct",
+   "informal": "Let $k \\in \\mathbb{N}$ and $d \\ge 1$. Then the list of the words of degree at most $d$ in $x_1, \\ldots, x_k$ that indexes the basis of $R\\{X_k\\}_{\\le d}$ has no repeated word.",
+   "statement": "Catalogue.TruncatedFreeMagmaAlgebras.words_nodup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeMagmaAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tfm-not-associative",
+   "title": "R{Xₖ}_{≤ d} is not associative for d ≥ 3",
+   "informal": "Let $k \\ge 1$, $d \\ge 3$, and let $R$ be a nonzero commutative ring. Then the truncated free magma algebra $R\\{X_k\\}_{\\le d}$ is not associative.",
+   "statement": "Catalogue.TruncatedFreeMagmaAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeMagmaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000632"
+   ]
+  },
+  {
+   "id": "tfm-not-commutative",
+   "title": "R{Xₖ}_{≤ d} is not commutative for d ≥ 3",
+   "informal": "Let $k \\ge 1$, $d \\ge 3$, and let $R$ be a nonzero commutative ring. Then the truncated free magma algebra $R\\{X_k\\}_{\\le d}$ is not commutative.",
+   "statement": "Catalogue.TruncatedFreeMagmaAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreeMagmaAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000632"
+   ]
+  },
+  {
+   "id": "fmo-associative",
+   "title": "Xₖ* is associative",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $X_k^*$ be the free monoid of the words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^*$ is associative.",
+   "statement": "Catalogue.FreeMonoids.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoids.lean"
+    }
+   ],
+   "catalogue": [
+    "O000633"
+   ]
+  },
+  {
+   "id": "fmo-unital",
+   "title": "Xₖ* is unital",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $X_k^*$ be the free monoid of the words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^*$ is unital, with the empty word as identity.",
+   "statement": "Catalogue.FreeMonoids.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoids.lean"
+    }
+   ],
+   "catalogue": [
+    "O000633"
+   ]
+  },
+  {
+   "id": "fmo-commutative-small",
+   "title": "Xₖ* is commutative for k ≤ 1",
+   "informal": "Let $k \\le 1$ and let $X_k^*$ be the free monoid of the words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^*$ is commutative.",
+   "statement": "Catalogue.FreeMonoids.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoids.lean"
+    }
+   ],
+   "catalogue": [
+    "O000633"
+   ]
+  },
+  {
+   "id": "fmo-not-commutative",
+   "title": "Xₖ* is not commutative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $X_k^*$ be the free monoid of the words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^*$ is not commutative, since $x_1x_2 \\ne x_2x_1$.",
+   "statement": "Catalogue.FreeMonoids.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoids.lean"
+    }
+   ],
+   "catalogue": [
+    "O000633"
+   ]
+  },
+  {
+   "id": "fmo-infinite",
+   "title": "Xₖ* is infinite",
+   "informal": "Let $k \\ge 1$ and let $X_k^*$ be the free monoid of the words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^*$ is infinite.",
+   "statement": "Catalogue.FreeMonoids.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoids.lean"
+    }
+   ],
+   "catalogue": [
+    "O000633"
+   ]
+  },
+  {
+   "id": "fmoa-unital",
+   "title": "R⟨Xₖ⟩ is unital",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $R$ be a commutative ring. Then the free monoid algebra $R\\langle X_k \\rangle$ is unital.",
+   "statement": "Catalogue.FreeMonoidAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000634"
+   ]
+  },
+  {
+   "id": "fmoa-associative",
+   "title": "R⟨Xₖ⟩ is associative",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $R$ be a commutative ring. Then the free monoid algebra $R\\langle X_k \\rangle$ is associative.",
+   "statement": "Catalogue.FreeMonoidAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000634"
+   ]
+  },
+  {
+   "id": "fmoa-commutative-small",
+   "title": "R⟨Xₖ⟩ is commutative for k ≤ 1",
+   "informal": "Let $k \\le 1$ and let $R$ be a commutative ring. Then the free monoid algebra $R\\langle X_k \\rangle$ is commutative.",
+   "statement": "Catalogue.FreeMonoidAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000634"
+   ]
+  },
+  {
+   "id": "fmoa-not-commutative",
+   "title": "R⟨Xₖ⟩ is not commutative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $R$ be a nonzero commutative ring. Then the free monoid algebra $R\\langle X_k \\rangle$ is not commutative.",
+   "statement": "Catalogue.FreeMonoidAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeMonoidAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000634"
+   ]
+  },
+  {
+   "id": "fs-associative",
+   "title": "Xₖ⁺ is associative",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $X_k^+$ be the free semigroup of the nonempty words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^+$ is associative.",
+   "statement": "Catalogue.FreeSemigroups.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000635"
+   ]
+  },
+  {
+   "id": "fs-not-unital",
+   "title": "Xₖ⁺ is not unital",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $X_k^+$ be the free semigroup of the nonempty words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^+$ is not unital.",
+   "statement": "Catalogue.FreeSemigroups.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000635"
+   ]
+  },
+  {
+   "id": "fs-commutative-small",
+   "title": "Xₖ⁺ is commutative for k ≤ 1",
+   "informal": "Let $k \\le 1$ and let $X_k^+$ be the free semigroup of the nonempty words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^+$ is commutative.",
+   "statement": "Catalogue.FreeSemigroups.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000635"
+   ]
+  },
+  {
+   "id": "fs-not-commutative",
+   "title": "Xₖ⁺ is not commutative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $X_k^+$ be the free semigroup of the nonempty words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^+$ is not commutative.",
+   "statement": "Catalogue.FreeSemigroups.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000635"
+   ]
+  },
+  {
+   "id": "fs-infinite",
+   "title": "Xₖ⁺ is infinite",
+   "informal": "Let $k \\ge 1$ and let $X_k^+$ be the free semigroup of the nonempty words in the letters $x_1, \\ldots, x_k$, with concatenation as product. Then $X_k^+$ is infinite.",
+   "statement": "Catalogue.FreeSemigroups.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000635"
+   ]
+  },
+  {
+   "id": "fsa-associative",
+   "title": "R⟨Xₖ⟩₊ is associative",
+   "informal": "Let $k \\in \\mathbb{N}$ and let $R$ be a commutative ring. Then the free semigroup algebra $R\\langle X_k \\rangle_+$ is associative.",
+   "statement": "Catalogue.FreeSemigroupAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000636"
+   ]
+  },
+  {
+   "id": "fsa-commutative-small",
+   "title": "R⟨Xₖ⟩₊ is commutative for k ≤ 1",
+   "informal": "Let $k \\le 1$ and let $R$ be a commutative ring. Then the free semigroup algebra $R\\langle X_k \\rangle_+$ is commutative.",
+   "statement": "Catalogue.FreeSemigroupAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000636"
+   ]
+  },
+  {
+   "id": "fsa-not-commutative",
+   "title": "R⟨Xₖ⟩₊ is not commutative for k ≥ 2",
+   "informal": "Let $k \\ge 2$ and let $R$ be a nonzero commutative ring. Then the free semigroup algebra $R\\langle X_k \\rangle_+$ is not commutative.",
+   "statement": "Catalogue.FreeSemigroupAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000636"
+   ]
+  }
+ ]
+}

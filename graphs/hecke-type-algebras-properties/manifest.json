@@ -1,0 +1,585 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Hecke-type algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Families.HeckeTypeAlgebras",
+   "Catalogue.Properties.IwahoriHeckeAlgebras",
+   "Catalogue.Properties.NilcoxeterAlgebras",
+   "Catalogue.Properties.SchurAlgebras",
+   "Catalogue.Properties.Support.UnprovedAlgebras",
+   "Catalogue.Properties.ZeroSchurAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-ih-simple-action",
+   "title": "Action of a simple reflection",
+   "declaration": "Catalogue.IwahoriHeckeAlgebras.simpleAction",
+   "informal": "For a Coxeter system $(W, S)$ with length function $\\ell$, a field $F$, $q \\in F$, and $s \\in S$, the action of $T_s$ on a vector $v \\colon W \\to F$ is $(T_s v)_w \\coloneqq v_{sw} + (q - 1)\\,v_w$ if $\\ell(sw) < \\ell(w)$ and $(T_s v)_w \\coloneqq q\\,v_{sw}$ otherwise, so that $T_s T_w = T_{sw}$ when $\\ell(sw) > \\ell(w)$ and $T_s T_w = (q - 1)T_w + qT_{sw}$ when $\\ell(sw) < \\ell(w)$."
+  },
+  {
+   "id": "def-ih-left-action",
+   "title": "Action of T_x",
+   "declaration": "Catalogue.IwahoriHeckeAlgebras.leftAction",
+   "informal": "For a Coxeter system $(W, S)$, a field $F$, $q \\in F$, and $x \\in W$ with the chosen reduced word $s_1 \\cdots s_k$, the action of $T_x$ on $v \\colon W \\to F$ is $T_{s_1}(T_{s_2}(\\cdots(T_{s_k} v)))$."
+  },
+  {
+   "id": "def-ih",
+   "title": "Iwahori-Hecke algebra",
+   "declaration": "Catalogue.IwahoriHeckeAlgebras",
+   "informal": "For a finite Coxeter system $(W, S)$ with an enumeration of $W$, a field $F$, and $q \\in F$, the Iwahori-Hecke algebra $H_q(W)$ has the basis $T_w$ for $w \\in W$ and the product in which $T_x T_y$ is the action of $T_x$ on $T_y$."
+  },
+  {
+   "id": "def-nc",
+   "title": "NilCoxeter algebra",
+   "declaration": "Catalogue.NilcoxeterAlgebras",
+   "informal": "For a finite Coxeter system $(W, S)$ with length function $\\ell$ and an enumeration of $W$, and a field $F$, the nilCoxeter algebra $NC(W)$ has the basis $u_w$ for $w \\in W$ and the product $u_x u_y \\coloneqq u_{xy}$ if $\\ell(xy) = \\ell(x) + \\ell(y)$ and $u_x u_y \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-schur-constant",
+   "title": "Structure constants of the Schur algebra",
+   "declaration": "Catalogue.SchurAlgebras.structureConstant",
+   "informal": "For $n, r \\in \\mathbb{N}$, let $I \\coloneqq \\{1, \\ldots, n\\}^r$ and label the orbit of $(\\mathbf{i}, \\mathbf{j}) \\in I \\times I$ under $S_r$ by the matrix $A$ with $A_{ab} \\coloneqq \\#\\{t : i_t = a,\\ j_t = b\\}$. The coefficient of $\\xi_C$ in $\\xi_A \\xi_B$ is the number of $\\mathbf{s} \\in I$ with $(\\mathbf{p}, \\mathbf{s})$ in the orbit $A$ and $(\\mathbf{s}, \\mathbf{q})$ in the orbit $B$, for a representative $(\\mathbf{p}, \\mathbf{q})$ of $C$."
+  },
+  {
+   "id": "def-schur",
+   "title": "Schur algebra",
+   "declaration": "Catalogue.SchurAlgebras",
+   "informal": "For $n, r \\in \\mathbb{N}$ and a field $F$, the Schur algebra $S_F(n, r)$ has the basis $\\xi_A$ for the $n \\times n$ matrices $A$ of nonnegative integers with entry sum $r$ and the structure constants of Green's basis."
+  },
+  {
+   "id": "def-zs-star",
+   "title": "Product of orbits of flags",
+   "declaration": "Catalogue.ZeroSchurAlgebras.star",
+   "informal": "For $n \\in \\mathbb{N}$ and $n \\times n$ matrices $A$ and $B$ of nonnegative integers, $A * B$ is the matrix of the open orbit among the pairs of outer flags obtained from composable pairs of flag pairs in the orbits $A$ and $B$, computed from the maximal intersection dimensions."
+  },
+  {
+   "id": "def-zs",
+   "title": "0-Schur algebra",
+   "declaration": "Catalogue.ZeroSchurAlgebras",
+   "informal": "For $n, r \\in \\mathbb{N}$ and a field $F$, the 0-Schur algebra $S_0(n, r)$ has the basis $e_A$ for the $n \\times n$ matrices $A$ of nonnegative integers with entry sum $r$ and the product $e_A e_B \\coloneqq e_{A * B}$ if the column sums of $A$ equal the row sums of $B$ and $e_A e_B \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when, as a left module over itself, it is a direct sum of simple modules."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "For a field $F$, an algebra $A$ over $F$ is Frobenius when it has finite dimension over $F$ and some linear form $\\varphi \\colon A \\to F$ makes the bilinear form $(a, b) \\mapsto \\varphi(ab)$ nondegenerate, that is, $\\varphi(ab) = 0$ for every $b$ forces $a = 0$ and $\\varphi(ab) = 0$ for every $a$ forces $b = 0$."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A ring $A$ is local when $A \\ne 0$ and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hk-simple-not-commute",
+   "title": "Noncommuting simple reflections",
+   "informal": "Let $(W, S)$ be a Coxeter system whose group $W$ is not abelian. Then some simple reflections $s, t \\in S$ satisfy $st \\ne ts$.",
+   "statement": "Catalogue.HeckeTypeAlgebras.exists_simple_not_commute",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/HeckeTypeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "hk-length-two",
+   "title": "Length of a product of noncommuting simple reflections",
+   "informal": "Let $(W, S)$ be a Coxeter system with length function $\\ell$, and let $s, t \\in S$ with $st \\ne ts$. Then $\\ell(st) = 2$.",
+   "statement": "Catalogue.HeckeTypeAlgebras.length_simple_mul_simple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/HeckeTypeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "ih-right-identity",
+   "title": "T_x T_1 = T_x",
+   "informal": "Let $(W, S)$ be a Coxeter system, $F$ a field, $q \\in F$, and $x \\in W$ with the chosen reduced word $s_1 \\cdots s_k$. Then $T_{s_1}(\\cdots(T_{s_k} T_1)) = T_x$.",
+   "statement": "Catalogue.IwahoriHeckeAlgebras.leftAction_single_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IwahoriHeckeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "ih-unital",
+   "title": "Unital for every q",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$, let $F$ be a field, and let $q \\in F$. Then the Iwahori-Hecke algebra $H_q(W)$ is unital, with identity $T_1$.",
+   "statement": "Catalogue.IwahoriHeckeAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IwahoriHeckeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000261"
+   ]
+  },
+  {
+   "id": "ih-group-algebra",
+   "title": "For q = 1 the coordinate map to F[W] is multiplicative",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ and let $F$ be a field. Then the linear bijection $H_1(W) \\to F[W]$ that sends $T_w$ to $e_w$ preserves products.",
+   "statement": "Catalogue.IwahoriHeckeAlgebras.groupAlgebraEquiv_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IwahoriHeckeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "ih-associative-one",
+   "title": "Associative for q = 1",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ and let $F$ be a field. Then the Iwahori-Hecke algebra $H_1(W)$ with $q = 1$ is associative.",
+   "statement": "Catalogue.IwahoriHeckeAlgebras.isAssociative_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IwahoriHeckeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000261"
+   ]
+  },
+  {
+   "id": "ih-semisimple",
+   "title": "Semisimple for q = 1 when |W| is invertible",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$, let $d$ be the number of elements of $W$, and let $F$ be a field in which $d \\ne 0$, such as any field of characteristic $0$. Then the Iwahori-Hecke algebra $H_1(W)$ with $q = 1$ is semisimple.",
+   "statement": "Catalogue.IwahoriHeckeAlgebras.isSemisimple_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IwahoriHeckeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000261"
+   ]
+  },
+  {
+   "id": "ih-frobenius-one",
+   "title": "Frobenius for q = 1",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ and let $F$ be a field. Then the Iwahori-Hecke algebra $H_1(W)$ with $q = 1$ is Frobenius.",
+   "statement": "Catalogue.IwahoriHeckeAlgebras.isFrobenius_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IwahoriHeckeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000261"
+   ]
+  },
+  {
+   "id": "ih-not-commutative",
+   "title": "Not commutative for nonabelian W",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ such that $W$ is not abelian, let $F$ be a field, and let $q \\in F$. Then the Iwahori-Hecke algebra $H_q(W)$ is not commutative.",
+   "statement": "Catalogue.IwahoriHeckeAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IwahoriHeckeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000261"
+   ]
+  },
+  {
+   "id": "nc-associative",
+   "title": "Associative",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ and let $F$ be a field. Then the nilCoxeter algebra $NC(W)$ is associative.",
+   "statement": "Catalogue.NilcoxeterAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilcoxeterAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000262"
+   ]
+  },
+  {
+   "id": "nc-unital",
+   "title": "Unital",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ and let $F$ be a field. Then the nilCoxeter algebra $NC(W)$ is unital, with identity $u_1$.",
+   "statement": "Catalogue.NilcoxeterAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilcoxeterAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000262"
+   ]
+  },
+  {
+   "id": "nc-nilpotent",
+   "title": "Elements without u₁ are nilpotent",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$, let $F$ be a field, and let $x \\in NC(W)$ have coefficient $x_1 = 0$ at $u_1$. Then $x$ is nilpotent.",
+   "statement": "Catalogue.NilcoxeterAlgebras.isNilpotent_of_counit_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilcoxeterAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "nc-unit",
+   "title": "Elements with u₁ are units",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$, let $F$ be a field, and let $x \\in NC(W)$ have coefficient $x_1 \\ne 0$ at $u_1$. Then $x$ is a unit.",
+   "statement": "Catalogue.NilcoxeterAlgebras.isUnit_of_counit_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilcoxeterAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "nc-local",
+   "title": "Local",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ and let $F$ be a field. Then the nilCoxeter algebra $NC(W)$ is local.",
+   "statement": "Catalogue.NilcoxeterAlgebras.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilcoxeterAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000262"
+   ]
+  },
+  {
+   "id": "nc-commutative",
+   "title": "Commutative for abelian W",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ such that $W$ is abelian, and let $F$ be a field. Then the nilCoxeter algebra $NC(W)$ is commutative.",
+   "statement": "Catalogue.NilcoxeterAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilcoxeterAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000262"
+   ]
+  },
+  {
+   "id": "nc-not-commutative",
+   "title": "Not commutative for nonabelian W",
+   "informal": "Let $(W, S)$ be a finite Coxeter system with length function $\\ell$ and an enumeration of $W$ such that $W$ is not abelian, and let $F$ be a field. Then the nilCoxeter algebra $NC(W)$ is not commutative.",
+   "statement": "Catalogue.NilcoxeterAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilcoxeterAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000262"
+   ]
+  },
+  {
+   "id": "schur-associative-small",
+   "title": "Associative for small n and r",
+   "informal": "Let $(n, r) \\in \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\}$ and let $F$ be a field. Then the Schur algebra $S_F(n, r)$ is associative.",
+   "statement": "Catalogue.SchurAlgebras.isAssociative_small",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000263"
+   ]
+  },
+  {
+   "id": "schur-unital-small",
+   "title": "Unital for small n and r",
+   "informal": "Let $(n, r) \\in \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\}$ and let $F$ be a field. Then the Schur algebra $S_F(n, r)$ is unital.",
+   "statement": "Catalogue.SchurAlgebras.isUnital_small",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000263"
+   ]
+  },
+  {
+   "id": "zs-associative-small",
+   "title": "Associative for small n and r",
+   "informal": "Let $(n, r) \\in \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\}$ and let $F$ be a field. Then the 0-Schur algebra $S_0(n, r)$ is associative.",
+   "statement": "Catalogue.ZeroSchurAlgebras.isAssociative_small",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000264"
+   ]
+  },
+  {
+   "id": "zs-unital-small",
+   "title": "Unital for small n and r",
+   "informal": "Let $(n, r) \\in \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\}$ and let $F$ be a field. Then the 0-Schur algebra $S_0(n, r)$ is unital.",
+   "statement": "Catalogue.ZeroSchurAlgebras.isUnital_small",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000264"
+   ]
+  },
+  {
+   "id": "orb-path-count",
+   "title": "Path numbers of an orbital labelling",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, and let $a, b$ be labels. Then the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$ is the same for all pairs $(x, y)$ with a given label.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling.pathCount_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling"
+   ]
+  },
+  {
+   "id": "orb-matrix-mul",
+   "title": "Orbital algebras are algebras of matrices",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, let $R$ be a commutative ring, and let $T$ be the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{a b \\lambda(x, y)}$ is the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$, for all labels $a, b$ and all $x, y \\in X$. Then the linear map $x \\mapsto (x_{\\lambda(u, v)})_{u, v \\in X}$ to the matrices indexed by $X$ preserves products.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.toMatrix_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.CountsPaths"
+   ]
+  },
+  {
+   "id": "orb-associative",
+   "title": "Orbital algebras are associative",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, let $R$ be a commutative ring, and let $T$ be the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{a b \\lambda(x, y)}$ is the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$, for all labels $a, b$ and all $x, y \\in X$. Then the algebra is associative.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.isAssociative_orbital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.CountsPaths",
+    "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling"
+   ]
+  },
+  {
+   "id": "orb-unital",
+   "title": "Orbital algebras are unital",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, let $R$ be a commutative ring, and let $T$ be the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{a b \\lambda(x, y)}$ is the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$, for all labels $a, b$ and all $x, y \\in X$. Then the algebra is unital, with identity the sum of the $e_c$ over the labels $c$ of the pairs $(x, x)$.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.isUnital_orbital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.CountsPaths",
+    "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling"
+   ]
+  },
+  {
+   "id": "orb-semisimple",
+   "title": "Orbital algebras are semisimple when the orbit sizes are invertible",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, let $F$ be a field in which the number of pairs with each label is not $0$, and let $T$ be the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{a b \\lambda(x, y)}$ is the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$, for all labels $a, b$ and all $x, y \\in X$. Then the algebra is semisimple.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.isSemisimple_orbital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.CountsPaths",
+    "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling"
+   ]
+  },
+  {
+   "id": "schur-orbital",
+   "title": "The orbit matrices form an orbital labelling",
+   "informal": "Let $n, r \\in \\mathbb{N}$, and label each pair $(i, j)$ of words in $I \\coloneqq \\{1, \\ldots, n\\}^r$ by its orbit matrix, the $n \\times n$ matrix whose entry $(a, b)$ is the number of positions $t$ with $i_t = a$ and $j_t = b$, through its index in the list of the $n \\times n$ matrices of natural numbers with entry sum $r$. Then two pairs with the same label are related by a permutation of the positions, which preserves all labels, and every label occurs.",
+   "statement": "Catalogue.SchurAlgebras.isOrbitalLabeling",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SchurAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "schur-counts-paths",
+   "title": "Structure constants count paths",
+   "informal": "Let $n, r \\in \\mathbb{N}$, and label each pair $(i, j)$ of words in $I \\coloneqq \\{1, \\ldots, n\\}^r$ by its orbit matrix, the $n \\times n$ matrix whose entry $(a, b)$ is the number of positions $t$ with $i_t = a$ and $j_t = b$, through its index in the list of the $n \\times n$ matrices of natural numbers with entry sum $r$, and let $F$ be a field. Then the coefficient of $\\xi_C$ in $\\xi_A \\xi_B$ is the number of $s \\in I$ with $(p, s)$ labelled $A$ and $(s, q)$ labelled $B$, for every pair $(p, q)$ labelled $C$.",
+   "statement": "Catalogue.SchurAlgebras.countsPaths",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SchurAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "schur-associative",
+   "title": "Associative",
+   "informal": "Let $n, r \\in \\mathbb{N}$ and let $F$ be a field. Then the Schur algebra $S_F(n, r)$ is associative.",
+   "statement": "Catalogue.SchurAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000263"
+   ]
+  },
+  {
+   "id": "schur-unital",
+   "title": "Unital",
+   "informal": "Let $n, r \\in \\mathbb{N}$ and let $F$ be a field. Then the Schur algebra $S_F(n, r)$ is unital, with identity the sum of the $\\xi_A$ over the diagonal matrices $A$.",
+   "statement": "Catalogue.SchurAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000263"
+   ]
+  },
+  {
+   "id": "schur-semisimple",
+   "title": "Semisimple in characteristic 0",
+   "informal": "Let $n, r \\in \\mathbb{N}$ and let $F$ be a field of characteristic $0$. Then the Schur algebra $S_F(n, r)$ is semisimple.",
+   "statement": "Catalogue.SchurAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000263"
+   ]
+  },
+  {
+   "id": "zs-max-plus",
+   "title": "The product of orbits as a max-plus product",
+   "informal": "Let $n \\in \\mathbb{N}$, and for an $n \\times n$ matrix $A$ of natural numbers let $c_A(i, j)$ be the sum of its entries in the first $i$ rows and the first $j$ columns, and let $G(i, l)$ be the largest of the numbers $c_A(i, j) + c_B(j, l) - c_A(n, j)$ over $0 \\le j \\le n$, computed in the natural numbers with subtraction truncated at $0$. Then $G(i, l) = \\max_{0 \\le j \\le n} \\bigl(c_A(i, j) + c_B(j, l) - c_A(n, j)\\bigr)$ in the integers.",
+   "statement": "Catalogue.ZeroSchurAlgebras.gz_spec",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "zs-supermodular",
+   "title": "Supermodularity of the max-plus product",
+   "informal": "Let $n \\in \\mathbb{N}$, and for an $n \\times n$ matrix $A$ of natural numbers let $c_A(i, j)$ be the sum of its entries in the first $i$ rows and the first $j$ columns, and let $G(i, l) \\coloneqq \\max_{0 \\le j \\le n} \\bigl(c_A(i, j) + c_B(j, l) - c_A(n, j)\\bigr)$. Then $G(i + 1, l) + G(i, l + 1) \\le G(i, l) + G(i + 1, l + 1)$ for all $0 \\le i, l < n$.",
+   "statement": "Catalogue.ZeroSchurAlgebras.gz_supermod",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "zs-star-corners",
+   "title": "Corner sums of a product of orbits",
+   "informal": "Let $n \\in \\mathbb{N}$, and for an $n \\times n$ matrix $A$ of natural numbers let $c_A(i, j)$ be the sum of its entries in the first $i$ rows and the first $j$ columns, let $A$ and $B$ be such matrices with the column sums of $A$ equal to the row sums of $B$, let $G(i, l) \\coloneqq \\max_{0 \\le j \\le n} \\bigl(c_A(i, j) + c_B(j, l) - c_A(n, j)\\bigr)$, and let $A * B$ be the $n \\times n$ matrix whose entry in row $i + 1$ and column $l + 1$, for $0 \\le i, l < n$, is $G(i + 1, l + 1) + G(i, l) - G(i, l + 1) - G(i + 1, l)$. Then $c_{A * B}(i, l) = G(i, l)$ for all $i, l \\le n$.",
+   "statement": "Catalogue.ZeroSchurAlgebras.cz_star",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.ZeroSchurAlgebras.Compat"
+   ]
+  },
+  {
+   "id": "zs-star-assoc",
+   "title": "The product of orbits is associative",
+   "informal": "Let $n \\in \\mathbb{N}$, and for an $n \\times n$ matrix $A$ of natural numbers let $c_A(i, j)$ be the sum of its entries in the first $i$ rows and the first $j$ columns, and let $A, B, C$ be such matrices with the column sums of $A$ equal to the row sums of $B$ and the column sums of $B$ equal to the row sums of $C$. Then $(A * B) * C = A * (B * C)$.",
+   "statement": "Catalogue.ZeroSchurAlgebras.star_assoc",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.ZeroSchurAlgebras.Compat"
+   ]
+  },
+  {
+   "id": "zs-associative",
+   "title": "Associative",
+   "informal": "Let $n, r \\in \\mathbb{N}$ and let $F$ be a field. Then the 0-Schur algebra $S_0(n, r)$ is associative.",
+   "statement": "Catalogue.ZeroSchurAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000264"
+   ]
+  },
+  {
+   "id": "zs-unital",
+   "title": "Unital",
+   "informal": "Let $n, r \\in \\mathbb{N}$ and let $F$ be a field. Then the 0-Schur algebra $S_0(n, r)$ is unital, with identity the sum of the $e_D$ over the diagonal matrices $D$.",
+   "statement": "Catalogue.ZeroSchurAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZeroSchurAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000264"
+   ]
+  }
+ ]
+}

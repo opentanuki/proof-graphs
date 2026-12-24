@@ -1,409 +1,549 @@
 {
-  "schema_version": 1,
-  "title": "Tensor rank and border rank of split octonion multiplication in characteristic two",
-  "lean": {
-    "project": "../../checkouts/char2-octonion-rank",
-    "modules": [
-      "OctonionRank.Results.UnconditionalExactRank",
-      "OctonionRank.BorderRank.Exact",
-      "OctonionRank.Results.F2",
-      "OctonionRank.Results.CharacteristicTwoUpper",
-      "OctonionRank.LowerBound.QuaternionRestriction",
-      "OctonionRank.LowerBound.RegularQuaternion",
-      "OctonionRank.LowerBound.UniformLower",
-      "OctonionRank.Reductions.AlgebraicallyClosed",
-      "OctonionRank.Results.FivePencilNoFiveCircuit",
-      "OctonionRank.LowerBound.SingularSixCircuitUnconditional",
-      "OctonionRank.LowerBound.SixCircuitComplete",
-      "OctonionRank.LowerBound.SixWiseFlatExclusion",
-      "OctonionRank.Results.ExactRank",
-      "OctonionRank.LowerBound.FourActiveExclusion",
-      "OctonionRank.LowerBound.DeletedPlaneMixedPair",
-      "OctonionRank.LowerBound.MixedCoefficientRelations",
-      "OctonionRank.BorderRank.Degeneration"
-    ],
-    "repository": {
-      "url": "https://github.com/TANUKI-CD/char2-octonion-rank",
-      "rev": "7dcc0eadbc03b2aa7ff27030ff7079984898ae89"
+ "schema_version": 1,
+ "title": "Tensor rank and border rank of split octonion multiplication in characteristic two",
+ "lean": {
+  "project": "../../checkouts/char2-octonion-rank",
+  "modules": [
+   "OctonionRank.Results.UnconditionalExactRank",
+   "OctonionRank.BorderRank.Exact",
+   "OctonionRank.Results.F2",
+   "OctonionRank.Results.CharacteristicTwoUpper",
+   "OctonionRank.LowerBound.QuaternionRestriction",
+   "OctonionRank.LowerBound.RegularQuaternion",
+   "OctonionRank.LowerBound.UniformLower",
+   "OctonionRank.Reductions.AlgebraicallyClosed",
+   "OctonionRank.Results.FivePencilNoFiveCircuit",
+   "OctonionRank.LowerBound.SingularSixCircuitUnconditional",
+   "OctonionRank.LowerBound.SixCircuitComplete",
+   "OctonionRank.LowerBound.SixWiseFlatExclusion",
+   "OctonionRank.Results.ExactRank",
+   "OctonionRank.LowerBound.FourActiveExclusion",
+   "OctonionRank.LowerBound.DeletedPlaneMixedPair",
+   "OctonionRank.LowerBound.MixedCoefficientRelations",
+   "OctonionRank.BorderRank.Degeneration",
+   "OctonionRank.Core"
+  ],
+  "repository": {
+   "url": "https://github.com/TANUKI-CD/char2-octonion-rank",
+   "rev": "7dcc0eadbc03b2aa7ff27030ff7079984898ae89"
+  }
+ },
+ "nodes": [
+  {
+   "id": "rank-19",
+   "title": "Theorem 1: the tensor rank is 19 in characteristic two",
+   "statement": "OctonionRank.rank_eq_19_characteristicTwo",
+   "sources": [
+    {
+     "label": "Guide to the written proofs",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+    },
+    {
+     "label": "Verification note UnconditionalExactRank.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UnconditionalExactRank.md"
     }
+   ],
+   "catalogue": [
+    "P000002",
+    "R000001"
+   ],
+   "informal": "Let $K$ be a field of characteristic $2$. Then the split octonion tensor over $K$ has tensor rank $19$."
   },
-  "nodes": [
+  {
+   "id": "border-rank-16",
+   "title": "Theorem 2: the border rank is 16 in characteristic two",
+   "statement": "OctonionRank.borderRank_eq_16_characteristicTwo",
+   "sources": [
     {
-      "id": "rank-19",
-      "title": "Theorem 1: the tensor rank is 19 in characteristic two",
-      "statement": "OctonionRank.rank_eq_19_characteristicTwo",
-      "sources": [
-        {
-          "label": "Guide to the written proofs",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
-        },
-        {
-          "label": "Verification note UnconditionalExactRank.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UnconditionalExactRank.md"
-        }
-      ],
-      "catalogue": [
-        "P000002",
-        "R000001"
-      ]
+     "label": "Written proof: border apolarity",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
     },
     {
-      "id": "border-rank-16",
-      "title": "Theorem 2: the border rank is 16 in characteristic two",
-      "statement": "OctonionRank.borderRank_eq_16_characteristicTwo",
-      "sources": [
-        {
-          "label": "Written proof: border apolarity",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
-        },
-        {
-          "label": "Verification note ExactBorderRank.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
-        }
-      ],
-      "catalogue": [
-        "P000002",
-        "R000002"
-      ]
-    },
-    {
-      "id": "least-degeneration-16",
-      "title": "Theorem 2: the least degeneration length is 16",
-      "statement": "OctonionRank.zorn_least_laurent_length",
-      "sources": [
-        {
-          "label": "Written proof: border apolarity",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
-        },
-        {
-          "label": "Verification note ExactBorderRank.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
-        }
-      ],
-      "catalogue": [
-        "P000002",
-        "R000002"
-      ]
-    },
-    {
-      "id": "rank-f2-le-19",
-      "title": "19 terms over F_2",
-      "statement": "OctonionRank.rank_F2_le_19",
-      "sources": [
-        {
-          "label": "Verification note CharacteristicTwoUpper.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/CharacteristicTwoUpper.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "rank-le-19",
-      "title": "19 terms over every field of characteristic two",
-      "statement": "OctonionRank.rank_le_19_characteristicTwo",
-      "sources": [
-        {
-          "label": "Verification note CharacteristicTwoUpper.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/CharacteristicTwoUpper.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "quaternion-restriction",
-      "title": "Rank at least 14 on the standard quaternions",
-      "statement": "OctonionRank.zorn_standard_quaternion_restriction_lower",
-      "sources": [
-        {
-          "label": "Written proof: lower bound eighteen",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
-        },
-        {
-          "label": "Verification note QuaternionRestriction.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/QuaternionRestriction.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "regular-restriction",
-      "title": "Rank at least 14 on every regular four-space",
-      "statement": "OctonionRank.zorn_regular_restriction_lower",
-      "sources": [
-        {
-          "label": "Written proof: lower bound eighteen",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
-        },
-        {
-          "label": "Verification note UniformLower.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UniformLower.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ],
-      "hypotheses": [
-        "OctonionRank.ZornPolarRegular"
-      ]
-    },
-    {
-      "id": "rank-ge-18",
-      "title": "Rank at least 18",
-      "statement": "OctonionRank.rank_ge_18_characteristicTwo",
-      "sources": [
-        {
-          "label": "Written proof: lower bound eighteen",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
-        },
-        {
-          "label": "Verification note UniformLower.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UniformLower.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "algebraic-closure-reduction",
-      "title": "Reduction to the algebraic closure of F_2",
-      "statement": "OctonionRank.rank_eq_19_characteristicTwo_of_no_eighteen",
-      "sources": [
-        {
-          "label": "Verification note AlgebraicallyClosed.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/AlgebraicallyClosed.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ],
-      "hypotheses": [
-        "OctonionRank.HasDecomposition"
-      ]
-    },
-    {
-      "id": "no-five-circuit",
-      "title": "Every five coefficients independent",
-      "statement": "OctonionRank.zorn_no_five_circuit_unconditional",
-      "sources": [
-        {
-          "label": "Written proof: five-circuit compression",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/five_circuit_compression.pdf"
-        },
-        {
-          "label": "Verification note FivePencilNoFiveCircuit.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/FivePencilNoFiveCircuit.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "no-singular-six-circuit",
-      "title": "No dependent six coefficients with a totally singular annihilator",
-      "statement": "OctonionRank.zorn_no_singular_six_circuit_unconditional",
-      "sources": [
-        {
-          "label": "Written proof: singular six-circuit supports",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/singular_six_circuit_supports.pdf"
-        },
-        {
-          "label": "Verification note SingularSixCircuitUnconditional.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/SingularSixCircuitUnconditional.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "six-wise-independent",
-      "title": "Every six coefficients independent, in every family",
-      "statement": "OctonionRank.zorn_all_modes_six_wise_independent_of_five_wise_and_no_singular_six",
-      "sources": [
-        {
-          "label": "Written proof: smooth six-circuit two short roots",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/smooth_six_circuit_two_short_roots.pdf"
-        },
-        {
-          "label": "Verification note SixCircuitComplete.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/SixCircuitComplete.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ],
-      "hypotheses": [
-        "OctonionRank.ZornFiveIndependentNoSingularSix"
-      ]
-    },
-    {
-      "id": "ten-flat-annihilator",
-      "title": "The annihilator of a ten-label flat is regular",
-      "statement": "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular",
-      "sources": [
-        {
-          "label": "Guide to the written proofs",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
-        },
-        {
-          "label": "Verification note RegularTenFlatStages.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/RegularTenFlatStages.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ],
-      "hypotheses": [
-        "OctonionRank.SixWiseFlat.ZornSixWise"
-      ]
-    },
-    {
-      "id": "no-regular-ten-flat",
-      "title": "No ten labels span six dimensions",
-      "statement": "OctonionRank.zorn_no_regular_ten_flat",
-      "sources": [
-        {
-          "label": "Guide to the written proofs",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
-        },
-        {
-          "label": "Verification note RegularTenFlatStages.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/RegularTenFlatStages.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "no-four-active",
-      "title": "No input active on exactly four labels",
-      "statement": "OctonionRank.SixWiseFlat.zorn_no_second_short",
-      "sources": [
-        {
-          "label": "Written proof: no ten-flat mixed covectors",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
-        },
-        {
-          "label": "Verification note FourActiveExclusion.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/FourActiveExclusion.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ],
-      "hypotheses": [
-        "OctonionRank.SixWiseFlat.ZornSixWise",
-        "OctonionRank.SixWiseFlat.ZornNoTenFlat"
-      ]
-    },
-    {
-      "id": "mixed-pair-relations",
-      "title": "Relations for the mixed forms",
-      "statement": "OctonionRank.SixWiseFlat.zorn_noTenFlat_impossible_of_no_short",
-      "sources": [
-        {
-          "label": "Written proof: no ten-flat mixed covectors",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
-        },
-        {
-          "label": "Verification note DeletedPlaneMixedPair.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/DeletedPlaneMixedPair.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ],
-      "hypotheses": [
-        "OctonionRank.SixWiseFlat.ZornSixWise",
-        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
-        "OctonionRank.SixWiseFlat.ZornNoShort"
-      ]
-    },
-    {
-      "id": "mixed-coefficients",
-      "title": "The final rank contradiction",
-      "statement": "OctonionRank.SixWiseFlat.mixed_coefficients_impossible",
-      "sources": [
-        {
-          "label": "Written proof: no ten-flat mixed covectors",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
-        },
-        {
-          "label": "Verification note MixedCoefficientRelations.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/MixedCoefficientRelations.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ],
-      "hypotheses": [
-        "OctonionRank.SixWiseFlat.ZornSixWise",
-        "OctonionRank.SixWiseFlat.ZornNoTenFlat",
-        "OctonionRank.SixWiseFlat.ZornNoShort"
-      ]
-    },
-    {
-      "id": "no-eighteen",
-      "title": "No 18 terms over an algebraically closed field of characteristic two",
-      "statement": "OctonionRank.zorn_no_eighteen",
-      "sources": [
-        {
-          "label": "Guide to the written proofs",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
-        },
-        {
-          "label": "Verification note UnconditionalExactRank.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UnconditionalExactRank.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "border-rank-le-16",
-      "title": "Border rank at most 16",
-      "statement": "OctonionRank.borderRank_le_16_characteristicTwo",
-      "sources": [
-        {
-          "label": "Written proof: border-rank degeneration",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_rank_degeneration.pdf"
-        },
-        {
-          "label": "Verification note ExactBorderRank.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
-    },
-    {
-      "id": "border-rank-gt-15",
-      "title": "Border rank greater than 15",
-      "statement": "OctonionRank.zorn_not_borderRankLE_fifteen",
-      "sources": [
-        {
-          "label": "Written proof: border apolarity",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
-        },
-        {
-          "label": "Verification note ExactBorderRank.md",
-          "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
-        }
-      ],
-      "catalogue": [
-        "P000002"
-      ]
+     "label": "Verification note ExactBorderRank.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
     }
-  ]
+   ],
+   "catalogue": [
+    "P000002",
+    "R000002"
+   ],
+   "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has border rank $16$."
+  },
+  {
+   "id": "least-degeneration-16",
+   "title": "Theorem 2: the least degeneration length is 16",
+   "statement": "OctonionRank.zorn_least_laurent_length",
+   "sources": [
+    {
+     "label": "Written proof: border apolarity",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
+    },
+    {
+     "label": "Verification note ExactBorderRank.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
+    }
+   ],
+   "catalogue": [
+    "P000002",
+    "R000002"
+   ],
+   "informal": "Let $F$ be a field of characteristic $2$. Then $16$ is the least $r$ for which the split octonion tensor over $F$ has a degeneration of length $r$."
+  },
+  {
+   "id": "rank-f2-le-19",
+   "title": "19 terms over F_2",
+   "statement": "OctonionRank.rank_F2_le_19",
+   "sources": [
+    {
+     "label": "Verification note CharacteristicTwoUpper.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/CharacteristicTwoUpper.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "The split octonion tensor over $\\mathbb{F}_2$ has tensor rank at most $19$."
+  },
+  {
+   "id": "rank-le-19",
+   "title": "19 terms over every field of characteristic two",
+   "statement": "OctonionRank.rank_le_19_characteristicTwo",
+   "sources": [
+    {
+     "label": "Verification note CharacteristicTwoUpper.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/CharacteristicTwoUpper.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has tensor rank at most $19$."
+  },
+  {
+   "id": "quaternion-restriction",
+   "title": "Rank at least 14 on the standard quaternions",
+   "statement": "OctonionRank.zorn_standard_quaternion_restriction_lower",
+   "sources": [
+    {
+     "label": "Written proof: lower bound eighteen",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
+    },
+    {
+     "label": "Verification note QuaternionRestriction.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/QuaternionRestriction.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be an infinite field, and let $W$ be the $8 \\times 4$ matrix over $F$ whose columns are the standard basis vectors of $F^8 = F \\times F^3 \\times F^3 \\times F$ at the coordinates $a$, $u_1$, $v_1$, and $b$ of $(a, u, v, b)$. Then the restriction of the split octonion tensor over $F$ by $W$ has tensor rank at least $14$."
+  },
+  {
+   "id": "regular-restriction",
+   "title": "Rank at least 14 on every regular four-space",
+   "statement": "OctonionRank.zorn_regular_restriction_lower",
+   "sources": [
+    {
+     "label": "Written proof: lower bound eighteen",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
+    },
+    {
+     "label": "Verification note UniformLower.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UniformLower.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "hypotheses": [
+    "OctonionRank.ZornPolarRegular"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $W$ be an $8 \\times n$ matrix over $F$ whose column space has dimension at least $4$ and is polar-regular. Then the restriction of the split octonion tensor over $F$ by $W$ has tensor rank at least $14$."
+  },
+  {
+   "id": "rank-ge-18",
+   "title": "Rank at least 18",
+   "statement": "OctonionRank.rank_ge_18_characteristicTwo",
+   "sources": [
+    {
+     "label": "Written proof: lower bound eighteen",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/lower_bound_eighteen.pdf"
+    },
+    {
+     "label": "Verification note UniformLower.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UniformLower.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has tensor rank at least $18$."
+  },
+  {
+   "id": "algebraic-closure-reduction",
+   "title": "Reduction to the algebraic closure of F_2",
+   "statement": "OctonionRank.rank_eq_19_characteristicTwo_of_no_eighteen",
+   "sources": [
+    {
+     "label": "Verification note AlgebraicallyClosed.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/AlgebraicallyClosed.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "hypotheses": [
+    "OctonionRank.HasDecomposition"
+   ],
+   "informal": "Let $F$ be a field of characteristic $2$, and suppose that the split octonion tensor over the algebraic closure of $\\mathbb{F}_2$ has no decomposition of length $18$. Then the split octonion tensor over $F$ has tensor rank $19$."
+  },
+  {
+   "id": "no-five-circuit",
+   "title": "Every five coefficients independent",
+   "statement": "OctonionRank.zorn_no_five_circuit_unconditional",
+   "sources": [
+    {
+     "label": "Written proof: five-circuit compression",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/five_circuit_compression.pdf"
+    },
+    {
+     "label": "Verification note FivePencilNoFiveCircuit.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/FivePencilNoFiveCircuit.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a decomposition of the split octonion tensor over $F$. Then for any five distinct labels $t$ the vectors $a_t$ are linearly independent."
+  },
+  {
+   "id": "no-singular-six-circuit",
+   "title": "No dependent six coefficients with a totally singular annihilator",
+   "statement": "OctonionRank.zorn_no_singular_six_circuit_unconditional",
+   "sources": [
+    {
+     "label": "Written proof: singular six-circuit supports",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/singular_six_circuit_supports.pdf"
+    },
+    {
+     "label": "Verification note SingularSixCircuitUnconditional.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/SingularSixCircuitUnconditional.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a decomposition of the split octonion tensor over $F$. Then for every six-label circuit $S$ of $(a_t)$ the split octonion norm does not vanish identically on the annihilator of $S$ in $(a_t)$."
+  },
+  {
+   "id": "six-wise-independent",
+   "title": "Every six coefficients independent, in every family",
+   "statement": "OctonionRank.zorn_all_modes_six_wise_independent_of_five_wise_and_no_singular_six",
+   "sources": [
+    {
+     "label": "Written proof: smooth six-circuit two short roots",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/smooth_six_circuit_two_short_roots.pdf"
+    },
+    {
+     "label": "Verification note SixCircuitComplete.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/SixCircuitComplete.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "hypotheses": [
+    "OctonionRank.ZornFiveIndependentNoSingularSix"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a decomposition of the split octonion tensor over $F$ in which each of the families $(a_t)$, $(b_t)$, and $(c_t)$ is five-wise independent without singular six-circuits. Then the decomposition is six-wise independent."
+  },
+  {
+   "id": "ten-flat-annihilator",
+   "title": "The annihilator of a ten-label flat is regular",
+   "statement": "OctonionRank.SixWiseFlat.zorn_ten_flat_annihilator_regular",
+   "sources": [
+    {
+     "label": "Guide to the written proofs",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+    },
+    {
+     "label": "Verification note RegularTenFlatStages.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/RegularTenFlatStages.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "hypotheses": [
+    "OctonionRank.SixWiseFlat.ZornSixWise"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$, and let $S$ be a set of ten labels for which the vectors $a_t$ with $t \\in S$ span a space of dimension $6$. Then the annihilator of $S$ in $(a_t)$ is polar-regular."
+  },
+  {
+   "id": "no-regular-ten-flat",
+   "title": "No ten labels span six dimensions",
+   "statement": "OctonionRank.zorn_no_regular_ten_flat",
+   "sources": [
+    {
+     "label": "Guide to the written proofs",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+    },
+    {
+     "label": "Verification note RegularTenFlatStages.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/RegularTenFlatStages.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$. Then there is no set $S$ of ten labels for which the vectors $a_t$ with $t \\in S$ span a space of dimension $6$ and the annihilator of $S$ in $(a_t)$ is polar-regular."
+  },
+  {
+   "id": "no-four-active",
+   "title": "No input active on exactly four labels",
+   "statement": "OctonionRank.SixWiseFlat.zorn_no_second_short",
+   "sources": [
+    {
+     "label": "Written proof: no ten-flat mixed covectors",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
+    },
+    {
+     "label": "Verification note FourActiveExclusion.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/FourActiveExclusion.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "hypotheses": [
+    "OctonionRank.SixWiseFlat.ZornSixWise",
+    "OctonionRank.SixWiseFlat.ZornNoTenFlat"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$ with no ten-label flat. Then no nonzero $y \\in F^8$ has $b_t \\cdot y \\neq 0$ for exactly four labels $t$, where $\\cdot$ is the coordinate dot product."
+  },
+  {
+   "id": "mixed-pair-relations",
+   "title": "Relations for the mixed forms",
+   "statement": "OctonionRank.SixWiseFlat.zorn_noTenFlat_impossible_of_no_short",
+   "sources": [
+    {
+     "label": "Written proof: no ten-flat mixed covectors",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
+    },
+    {
+     "label": "Verification note DeletedPlaneMixedPair.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/DeletedPlaneMixedPair.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "hypotheses": [
+    "OctonionRank.SixWiseFlat.ZornSixWise",
+    "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+    "OctonionRank.SixWiseFlat.ZornNoShort"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$. Then no decomposition of length $18$ of the split octonion tensor over $F$ is six-wise independent, has no ten-label flat, and has no short inputs."
+  },
+  {
+   "id": "mixed-coefficients",
+   "title": "The final rank contradiction",
+   "statement": "OctonionRank.SixWiseFlat.mixed_coefficients_impossible",
+   "sources": [
+    {
+     "label": "Written proof: no ten-flat mixed covectors",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/no_ten_flat_mixed_covectors.pdf"
+    },
+    {
+     "label": "Verification note MixedCoefficientRelations.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/MixedCoefficientRelations.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "hypotheses": [
+    "OctonionRank.SixWiseFlat.ZornSixWise",
+    "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+    "OctonionRank.SixWiseFlat.ZornNoShort"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$, and let $(a_t, b_t, c_t)_{t=1}^{18}$ be a six-wise independent decomposition of the split octonion tensor over $F$ with no ten-label flat and no short inputs. Then it is not true that the mixed coefficient $m(b_s, c_t)$ lies in the span of $a_s$ and $a_t$ for all labels $s$ and $t$."
+  },
+  {
+   "id": "no-eighteen",
+   "title": "No 18 terms over an algebraically closed field of characteristic two",
+   "statement": "OctonionRank.zorn_no_eighteen",
+   "sources": [
+    {
+     "label": "Guide to the written proofs",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/PROOF.md"
+    },
+    {
+     "label": "Verification note UnconditionalExactRank.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/UnconditionalExactRank.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be an algebraically closed field of characteristic $2$. Then the split octonion tensor over $F$ has no decomposition of length $18$."
+  },
+  {
+   "id": "border-rank-le-16",
+   "title": "Border rank at most 16",
+   "statement": "OctonionRank.borderRank_le_16_characteristicTwo",
+   "sources": [
+    {
+     "label": "Written proof: border-rank degeneration",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_rank_degeneration.pdf"
+    },
+    {
+     "label": "Verification note ExactBorderRank.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ has border rank at most $16$."
+  },
+  {
+   "id": "border-rank-gt-15",
+   "title": "Border rank greater than 15",
+   "statement": "OctonionRank.zorn_not_borderRankLE_fifteen",
+   "sources": [
+    {
+     "label": "Written proof: border apolarity",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/proofs/border_apolarity.pdf"
+    },
+    {
+     "label": "Verification note ExactBorderRank.md",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/semantics/ExactBorderRank.md"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ],
+   "informal": "Let $F$ be a field of characteristic $2$. Then the split octonion tensor over $F$ does not have border rank at most $15$."
+  },
+  {
+   "id": "tensor-rank-le",
+   "title": "A decomposition bounds the tensor rank",
+   "informal": "Let $R$ be a commutative ring, let $T$ be a tensor over $R$, let $r \\ge 0$, and suppose that $T$ has a decomposition of length $r$. Then the tensor rank of $T$ is at most $r$.",
+   "statement": "OctonionRank.tensorRank_le",
+   "sources": [
+    {
+     "label": "Lean source OctonionRank.Core",
+     "url": "https://github.com/TANUKI-CD/char2-octonion-rank/blob/7dcc0eadbc03b2aa7ff27030ff7079984898ae89/lean/OctonionRank/Core.lean#L42"
+    }
+   ],
+   "catalogue": [
+    "P000002"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "split-octonion-product",
+   "title": "Split octonion multiplication",
+   "declaration": "OctonionRank.zorn",
+   "informal": "For a commutative ring $R$ and elements $x = (a, u, v, b)$ and $x' = (a', u', v', b')$ of $R^8 = R \\times R^3 \\times R^3 \\times R$, $x x' \\coloneqq (a a' + u \\cdot v',\\ a u' + b' u - v \\times v',\\ a' v + b v' + u \\times u',\\ v \\cdot u' + b b')$, where $\\cdot$ and $\\times$ are the dot and cross products on $R^3$."
+  },
+  {
+   "id": "split-octonion-tensor",
+   "title": "The split octonion tensor",
+   "declaration": "OctonionRank.zornTensor",
+   "informal": "For a commutative ring $R$, the split octonion tensor $T \\in R^{8 \\times 8 \\times 8}$ has entries $T_{ijo} \\coloneqq (e_i e_j)_o$, the $o$-th coordinate of the split octonion product of the standard basis vectors $e_i$ and $e_j$ of $R^8$."
+  },
+  {
+   "id": "split-octonion-norm",
+   "title": "The split octonion norm",
+   "declaration": "OctonionRank.zornNorm",
+   "informal": "For a commutative ring $R$ and $x = (a, u, v, b) \\in R^8 = R \\times R^3 \\times R^3 \\times R$, $N(x) \\coloneqq ab - u \\cdot v$."
+  },
+  {
+   "id": "tensor-decomposition",
+   "title": "Decomposition of a tensor",
+   "declaration": "OctonionRank.Decomposition",
+   "informal": "For a commutative ring $R$, a tensor $T \\in R^{m \\times n \\times k}$, and $r \\ge 0$, a decomposition of $T$ of length $r$ consists of vectors $a_t \\in R^m$, $b_t \\in R^n$, and $c_t \\in R^k$ for the labels $1 \\le t \\le r$ with $T_{ijo} = \\sum_{t=1}^{r} (a_t)_i (b_t)_j (c_t)_o$ for all $i$, $j$, and $o$."
+  },
+  {
+   "id": "tensor-rank-def",
+   "title": "Tensor rank",
+   "declaration": "OctonionRank.tensorRank",
+   "informal": "For a tensor $T$ over a commutative ring, the tensor rank of $T$ is the least $r$ for which $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "border-rank-at-most",
+   "title": "Border rank at most r",
+   "declaration": "OctonionRank.BorderRankLE",
+   "informal": "For a field $F$, a tensor $T \\in F^{m \\times n \\times p}$, and $r \\ge 0$, $T$ has border rank at most $r$ if every polynomial $f$ over $F$ in $mnp$ variables for which $f\\bigl(\\sum_{t=1}^{r} a_t \\otimes b_t \\otimes c_t\\bigr)$ is the zero polynomial in the coordinates of the vectors $a_t$, $b_t$, and $c_t$ satisfies $f(T) = 0$."
+  },
+  {
+   "id": "border-rank-def",
+   "title": "Border rank",
+   "declaration": "OctonionRank.borderRank",
+   "informal": "For a tensor $T$ over a field, the border rank of $T$ is the least $r$ for which $T$ has border rank at most $r$."
+  },
+  {
+   "id": "degeneration",
+   "title": "Degeneration",
+   "declaration": "OctonionRank.HasLaurentDegeneration",
+   "informal": "For a field $F$, a tensor $T \\in F^{m \\times n \\times p}$, and $r \\ge 0$, $T$ has a degeneration of length $r$ if some tensor $Q \\in F[[t]]^{m \\times n \\times p}$ with constant term $T$ has a decomposition of length $r$ over the Laurent series field $F((t))$."
+  },
+  {
+   "id": "restriction",
+   "title": "Restriction of the first factor",
+   "declaration": "OctonionRank.restrictTensor",
+   "informal": "For a commutative ring $R$, a tensor $T \\in R^{m \\times n \\times k}$, and an $m \\times p$ matrix $W$ over $R$, the restriction of $T$ by $W$ is the tensor $T_W \\in R^{p \\times n \\times k}$ with $(T_W)_{ijo} \\coloneqq \\sum_{s=1}^{m} T_{sjo} W_{si}$, whose bilinear map is $(x, y) \\mapsto T(Wx, y)$."
+  },
+  {
+   "id": "polar-regular",
+   "title": "Polar-regular subspace",
+   "declaration": "OctonionRank.ZornPolarRegular",
+   "informal": "For a field $F$, a subspace $U \\subseteq F^8$ is polar-regular if every nonzero $x = (a, u, v, b) \\in U$ has some $y = (a', u', v', b') \\in U$ with $a b' + a' b - u \\cdot v' - v \\cdot u' = 1$, that is, with value $1$ under the polar form of the split octonion norm."
+  },
+  {
+   "id": "annihilator",
+   "title": "Annihilator of a set of labels",
+   "declaration": "OctonionRank.labelKernel",
+   "informal": "For a field $F$, a family $(v_t)_{t \\in I}$ of vectors in $F^n$, and a finite set $S \\subseteq I$ of labels, the annihilator of $S$ in $(v_t)$ is $\\{x \\in F^n : v_t \\cdot x = 0 \\text{ for all } t \\in S\\}$, where $v \\cdot x \\coloneqq \\sum_{i} v_i x_i$."
+  },
+  {
+   "id": "six-label-circuit",
+   "title": "Six-label circuit",
+   "declaration": "OctonionRank.ZornSixLabelCircuit",
+   "informal": "For a field $F$ and a family $(v_t)_{t=1}^{r}$ of vectors in $F^8$, a set $S$ of labels is a six-label circuit of $(v_t)$ if $|S| = 6$, the vectors $v_t$ with $t \\in S$ span a space of dimension $5$, and for every $s \\in S$ the vectors $v_t$ with $t \\in S \\setminus \\{s\\}$ also span a space of dimension $5$."
+  },
+  {
+   "id": "five-independent",
+   "title": "Five-wise independence without singular six-circuits",
+   "declaration": "OctonionRank.ZornFiveIndependentNoSingularSix",
+   "informal": "For a field $F$, a family $(v_t)_{t=1}^{r}$ of vectors in $F^8$ is five-wise independent without singular six-circuits if for every set $S$ of five labels the vectors $v_t$ with $t \\in S$ span a space of dimension $5$, and for every six-label circuit $S$ of $(v_t)$ the split octonion norm does not vanish identically on the annihilator of $S$ in $(v_t)$."
+  },
+  {
+   "id": "six-wise-independent-def",
+   "title": "Six-wise independent decomposition",
+   "declaration": "OctonionRank.SixWiseFlat.ZornSixWise",
+   "informal": "For a field $F$, a decomposition $(a_t, b_t, c_t)_{t=1}^{18}$ of the split octonion tensor over $F$ is six-wise independent if for every set $S$ of six labels each of the families $(a_t)_{t \\in S}$, $(b_t)_{t \\in S}$, and $(c_t)_{t \\in S}$ spans a space of dimension $6$."
+  },
+  {
+   "id": "no-ten-flat",
+   "title": "No ten-label flat",
+   "declaration": "OctonionRank.SixWiseFlat.ZornNoTenFlat",
+   "informal": "For a field $F$, a decomposition $(a_t, b_t, c_t)_{t=1}^{18}$ of the split octonion tensor over $F$ has no ten-label flat if for every set $S$ of ten labels each of the families $(a_t)_{t \\in S}$, $(b_t)_{t \\in S}$, and $(c_t)_{t \\in S}$ spans a space of dimension at least $7$."
+  },
+  {
+   "id": "no-short-inputs",
+   "title": "No short inputs",
+   "declaration": "OctonionRank.SixWiseFlat.ZornNoShort",
+   "informal": "For a field $F$, a decomposition $(a_t, b_t, c_t)_{t=1}^{18}$ of the split octonion tensor over $F$ has no short inputs if for each of the families $(v_t) = (a_t), (b_t), (c_t)$ no nonzero $x \\in F^8$ has $v_t \\cdot x \\neq 0$ for exactly four labels $t$, where $\\cdot$ is the coordinate dot product."
+  },
+  {
+   "id": "mixed-coefficient",
+   "title": "Mixed coefficient",
+   "declaration": "OctonionRank.SixWiseFlat.mixedCoefficient",
+   "informal": "For a field $F$ and $y, c \\in F^8$, the mixed coefficient is $m(y, c) \\coloneqq P\\bigl(\\overline{P(y)\\, \\bar c}\\bigr)$, where $\\overline{(\\alpha, u, v, \\beta)} \\coloneqq (\\beta, -u, -v, \\alpha)$ is the split octonion conjugate, the product is split octonion multiplication, and $P(\\alpha, u, v, \\beta) \\coloneqq (\\beta, -v, -u, \\alpha)$, so that $m(y, c) \\cdot x = y \\cdot (\\bar x\\, c)$ for all $x \\in F^8$."
+  }
+ ]
 }

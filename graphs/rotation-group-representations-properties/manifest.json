@@ -1,0 +1,614 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the irreducible representations of SO(3) and SU(2)",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Support.Representations",
+   "Catalogue.Properties.So3IrreducibleRepresentations",
+   "Catalogue.Properties.Su2IrreducibleRepresentations"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-so3-rep",
+   "title": "Harmonic polynomials",
+   "declaration": "Catalogue.So3IrreducibleRepresentations",
+   "informal": "For a field $K$ and $l \\in \\mathbb{N}$, $V_l$ is the space of homogeneous polynomials $p$ of degree $l$ in $x$, $y$, $z$ over $K$ with $\\partial_x^2 p + \\partial_y^2 p + \\partial_z^2 p = 0$."
+  },
+  {
+   "id": "def-laplacian",
+   "title": "Laplacian",
+   "declaration": "OpenTanuki.RepresentationTheory.laplacian",
+   "informal": "For a commutative ring $K$, the Laplacian of $p \\in K[x, y, z]$ is $\\Delta p \\coloneqq \\partial_x^2 p + \\partial_y^2 p + \\partial_z^2 p$."
+  },
+  {
+   "id": "def-so3-action",
+   "title": "Action of SO(3)",
+   "declaration": "OpenTanuki.RepresentationTheory.representation",
+   "informal": "For a field $K$, a matrix $g \\in SO(3, K)$ acts on $V_l$ by $(g \\cdot p)(v) \\coloneqq p(g^{\\mathsf{T}} v)$ for $v = (x, y, z)$."
+  },
+  {
+   "id": "def-so3-lie-action",
+   "title": "Action of so(3)",
+   "declaration": "OpenTanuki.RepresentationTheory.harmonicLieHom",
+   "informal": "For a field $K$ of characteristic zero, a skew-symmetric matrix $A$ acts on $V_l$ by $p \\mapsto \\sum_{i, j} A_{ji} x_j \\, \\partial p / \\partial x_i$ with $(x_1, x_2, x_3) \\coloneqq (x, y, z)$."
+  },
+  {
+   "id": "def-vector-field",
+   "title": "Vector field of a matrix",
+   "declaration": "OpenTanuki.RepresentationTheory.vectorField",
+   "informal": "For a commutative ring $R$ and a square matrix $A$ over $R$, the vector field of $A$ is the derivation $p \\mapsto \\sum_{i, j} A_{ji} x_j \\, \\partial p / \\partial x_i$ of the polynomial ring."
+  },
+  {
+   "id": "def-solid-harmonics",
+   "title": "Real solid harmonics",
+   "declaration": "Catalogue.So3IrreducibleRepresentations.basis",
+   "informal": "For a field $K$ of characteristic zero, the basis of $V_l$ consists of the real solid harmonics $Y_{l, m}$, $m = -l, \\ldots, l$, with rational coefficients."
+  },
+  {
+   "id": "def-so3-lie-algebra",
+   "title": "The Lie algebra so(3)",
+   "declaration": "Catalogue.So3LieAlgebra",
+   "informal": "For a commutative ring $R$, $\\mathfrak{so}(3)_R$ is the free $R$-module with basis $L_1, L_2, L_3$ and bracket $[L_a, L_b] \\coloneqq \\sum_c \\varepsilon_{abc} L_c$."
+  },
+  {
+   "id": "def-to-skew",
+   "title": "Skew-symmetric matrix of a vector",
+   "declaration": "Catalogue.So3IrreducibleRepresentations.toSkew",
+   "informal": "For a field $K$ of characteristic zero and $u \\in \\mathfrak{so}(3)_K$, $[u]_\\times \\coloneqq u_1 L_1 + u_2 L_2 + u_3 L_3$, where $L_1 \\coloneqq E_{32} - E_{23}$, $L_2 \\coloneqq E_{13} - E_{31}$, and $L_3 \\coloneqq E_{21} - E_{12}$ generate the rotations about the $x$-, $y$-, and $z$-axes."
+  },
+  {
+   "id": "def-as-sl2",
+   "title": "V_l as a module of sl2",
+   "declaration": "OpenTanuki.RepresentationTheory.SO3Rep.AsSl2",
+   "informal": "For a field $K$ of characteristic zero and $i \\in K$ with $i^2 = -1$, $V_l$ is a module of $\\mathfrak{sl}_2(K)$ through the isomorphism of $\\mathfrak{so}_3(K)$ with $\\mathfrak{sl}_2(K)$ given by its cyclic bracket basis."
+  },
+  {
+   "id": "def-su2-rep",
+   "title": "Binary forms",
+   "declaration": "Catalogue.Su2IrreducibleRepresentations",
+   "informal": "For a field $K$ and $n \\in \\mathbb{N}$, $\\operatorname{Sym}^n K^2$ is the space of homogeneous polynomials of degree $n$ in $x$ and $y$ over $K$."
+  },
+  {
+   "id": "def-sl-action",
+   "title": "Action of SL(2)",
+   "declaration": "OpenTanuki.RepresentationTheory.SU2Rep.slRepresentation",
+   "informal": "For a commutative ring $K$, a matrix $g \\in SL(2, K)$ acts on the binary forms by $p(x, y) \\mapsto p((x, y) g)$."
+  },
+  {
+   "id": "def-su-action",
+   "title": "Action of SU(2)",
+   "declaration": "OpenTanuki.RepresentationTheory.SU2Rep.representation",
+   "informal": "For a commutative ring $K$ with an involution, a matrix $g$ of the special unitary group $SU(2)$ over $K$ acts on the binary forms by $p(x, y) \\mapsto p((x, y) g)$."
+  },
+  {
+   "id": "def-triangle",
+   "title": "Triangle condition",
+   "declaration": "OpenTanuki.RepresentationTheory.SO3Rep.Triangle",
+   "informal": "Natural numbers $l, m, k$ satisfy the triangle condition when $k \\le l + m$, $l \\le m + k$, and $m \\le l + k$."
+  },
+  {
+   "id": "def-admissible",
+   "title": "Admissible degrees",
+   "declaration": "OpenTanuki.RepresentationTheory.SU2Rep.Admissible",
+   "informal": "Natural numbers $a, b, c$ are admissible when $c = a + b - 2r$ for some $r \\le \\min(a, b)$."
+  },
+  {
+   "id": "def-equivalent",
+   "title": "Equivalent tensors",
+   "declaration": "OpenTanuki.Equivalent",
+   "informal": "Tensors $T'$ and $T$ are equivalent when each is a restriction of the other: $T' = (P \\otimes Q \\otimes S)\\, T$ and $T = (P' \\otimes Q' \\otimes S')\\, T'$ for matrices $P, Q, S, P', Q', S'$."
+  },
+  {
+   "id": "def-cg-rational",
+   "title": "Rational Clebsch-Gordan tensor of SO(3)",
+   "declaration": "OpenTanuki.RepresentationTheory.clebschGordan",
+   "informal": "For $l, m, k \\in \\mathbb{N}$, the rational Clebsch-Gordan tensor of $SO(3)$ is the $\\mathfrak{so}_3$-equivariant tensor in the bases of real solid harmonics with coprime integer entries and positive first nonzero entry under the triangle condition, and $0$ otherwise."
+  },
+  {
+   "id": "def-cg-rational-su2",
+   "title": "Rational Clebsch-Gordan tensor of SU(2)",
+   "declaration": "OpenTanuki.RepresentationTheory.clebschGordanSU2",
+   "informal": "For $a, b, c \\in \\mathbb{N}$, the rational Clebsch-Gordan tensor of $SU(2)$ is the $\\mathfrak{sl}_2$-equivariant tensor in the monomial bases with coprime integer entries and positive first nonzero entry when $a, b, c$ are admissible, and $0$ otherwise."
+  },
+  {
+   "id": "def-so3cg",
+   "title": "Clebsch-Gordan tensor of SO(3)",
+   "declaration": "Catalogue.so3ClebschGordanTensor",
+   "informal": "For a field $K$ of characteristic zero, the Clebsch-Gordan tensor of $SO(3)$ is the bilinear map $V_l \\times V_m \\to V_k$ whose coefficients in the bases of real solid harmonics are the rational Clebsch-Gordan tensor."
+  },
+  {
+   "id": "def-so3-decomposition",
+   "title": "Clebsch-Gordan decomposition of SO(3)",
+   "declaration": "Catalogue.so3TensorProductDecomposition",
+   "informal": "For a field $K$ of characteristic zero, the Clebsch-Gordan decomposition is the bilinear map $V_l \\times V_m \\to \\bigoplus_{r = 0}^{2 \\min(l, m)} V_{l + m - r}$ whose components are the Clebsch-Gordan tensors of $SO(3)$."
+  },
+  {
+   "id": "def-condon-shortley-so3",
+   "title": "Condon-Shortley tensor of SO(3)",
+   "declaration": "OpenTanuki.RepresentationTheory.CondonShortley.condonShortleySO3",
+   "informal": "For $l, m, k \\in \\mathbb{N}$, the Condon-Shortley Clebsch-Gordan tensor of $SO(3)$ is the real tensor of the coefficients $\\langle l\\, \\mu_1; m\\, \\mu_2 \\mid k\\, M \\rangle$ of Racah's formula in the bases $|l, \\mu\\rangle$, $\\mu = -l, \\ldots, l$."
+  },
+  {
+   "id": "def-condon-shortley",
+   "title": "Condon-Shortley tensor of SU(2)",
+   "declaration": "OpenTanuki.RepresentationTheory.condonShortley",
+   "informal": "For $a, b, c \\in \\mathbb{N}$, the Condon-Shortley Clebsch-Gordan tensor of $SU(2)$ is the real tensor of the coefficients $\\langle j_1\\, \\mu_1; j_2\\, \\mu_2 \\mid J\\, M \\rangle$ of Racah's formula for the spins $a/2$, $b/2$, $c/2$."
+  },
+  {
+   "id": "def-real-cg",
+   "title": "Real orthonormal Clebsch-Gordan tensor",
+   "declaration": "OpenTanuki.RepresentationTheory.SO3Rep.realClebschGordan",
+   "informal": "For $l, m, k \\in \\mathbb{N}$, the real orthonormal Clebsch-Gordan tensor of $SO(3)$ is the Clebsch-Gordan tensor in the orthonormal bases of scaled real solid harmonics, divided by its Frobenius norm."
+  },
+  {
+   "id": "def-gaunt",
+   "title": "Gaunt product",
+   "declaration": "Catalogue.gauntProduct",
+   "informal": "For a field $K$ of characteristic zero, the Gaunt product $V_l \\times V_m \\to V_k$ has the coefficients $G(i, j, o) / w(k, o)$ in the bases of real solid harmonics, where $G(i, j, o)$ is the mean over the unit sphere of $Y_i Y_j Y_o$ and $w(k, o)$ that of $Y_o^2$."
+  },
+  {
+   "id": "def-so3-wigner",
+   "title": "Wigner D-matrix of SO(3)",
+   "declaration": "Catalogue.so3WignerDMatrix",
+   "informal": "For a field $K$ of characteristic zero and $l \\in \\mathbb{N}$, the Wigner D-matrix of $SO(3)$ is the matrix of polynomials in the coordinates of a quaternion $q$ whose value is the matrix of $p(v) \\mapsto p(R(q)^{\\mathsf{T}} v)$ in the basis of real solid harmonics."
+  },
+  {
+   "id": "def-so3-wigner-at",
+   "title": "Value of the Wigner D-matrix of SO(3)",
+   "declaration": "Catalogue.so3WignerDMatrixAt",
+   "informal": "For a quaternion $q = a + bi + cj + dk$, $D(q)$ is the Wigner D-matrix of $SO(3)$ with its entries evaluated at $(a, b, c, d)$."
+  },
+  {
+   "id": "def-rotation",
+   "title": "Rotation of a quaternion",
+   "declaration": "OpenTanuki.AlgebraicGroups.Spin3.rotation",
+   "informal": "For a quaternion $q$ over a commutative ring, $R(q)$ is the $3 \\times 3$ matrix of $v \\mapsto q v \\bar q$ on the pure quaternions."
+  },
+  {
+   "id": "def-su2cg",
+   "title": "Clebsch-Gordan tensor of SU(2)",
+   "declaration": "Catalogue.su2ClebschGordanTensor",
+   "informal": "For a field $K$ of characteristic zero, the Clebsch-Gordan tensor of $SU(2)$ is the bilinear map of binary forms of degrees $a$, $b$ into binary forms of degree $c$ whose coefficients in the monomial bases are the rational Clebsch-Gordan tensor of $SU(2)$."
+  },
+  {
+   "id": "def-su2-decomposition",
+   "title": "Clebsch-Gordan decomposition of binary forms",
+   "declaration": "Catalogue.su2TensorProductDecomposition",
+   "informal": "For a field $K$, the Clebsch-Gordan decomposition of binary forms sends $(f, g)$ to the transvectants $(f, g)_r$ of degrees $a + b - 2r$, $r = 0, \\ldots, \\min(a, b)$."
+  },
+  {
+   "id": "def-su2-wigner",
+   "title": "Wigner D-matrix of SU(2)",
+   "declaration": "Catalogue.su2WignerDMatrix",
+   "informal": "For a commutative ring $K$, $i \\in K$, and $n \\in \\mathbb{N}$, entry $(s, t)$ of the Wigner D-matrix of spin $n/2$ is the coefficient of $x^s y^{n - s}$ in the image of $x^t y^{n - t}$ under the substitution by $\\begin{pmatrix} a + ib & -(c + id) \\\\ c - id & a - ib \\end{pmatrix}$, a polynomial in the coordinates of $q = a + bi + cj + dk$."
+  },
+  {
+   "id": "def-su2-wigner-at",
+   "title": "Value of the Wigner D-matrix of SU(2)",
+   "declaration": "Catalogue.su2WignerDMatrixAt",
+   "informal": "For a quaternion $q = a + bi + cj + dk$, $D(q)$ is the Wigner D-matrix of spin $n/2$ with its entries evaluated at $(a, b, c, d)$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rep-irreducible-of-lie",
+   "title": "Group invariance through a Lie algebra",
+   "informal": "Let $k$ be a field, $G$ a monoid, $L$ a Lie algebra over $k$, $V$ an irreducible module of $L$, and $\\rho$ a representation of $G$ on $V$ such that every subspace of $V$ invariant under $\\rho(G)$ is invariant under $L$. Then $\\rho$ is irreducible.",
+   "statement": "Catalogue.Properties.Representations.isIrreducible_of_lie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Representations.lean"
+    }
+   ]
+  },
+  {
+   "id": "so3-irreducible-lie-char0",
+   "title": "Irreducibility over every field of characteristic zero",
+   "informal": "Let $K$ be a field of characteristic zero and $l \\ge 0$. Then the space $V_l$ of harmonic homogeneous polynomials of degree $l$ in $x$, $y$, $z$ over $K$ is an irreducible module of the Lie algebra $\\mathfrak{so}_3(K)$ of skew-symmetric $3 \\times 3$ matrices, which acts by the vector fields $p \\mapsto \\sum_{i, j} A_{ji} x_j \\, \\partial p / \\partial x_i$.",
+   "statement": "Catalogue.Properties.Representations.So3.isIrreducible_of_charZero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Representations.lean"
+    }
+   ]
+  },
+  {
+   "id": "so3-cg-sum-bijective",
+   "title": "Clebsch-Gordan sum over every field of characteristic zero",
+   "informal": "Let $K$ be a field of characteristic zero and $l, m \\ge 0$. Then the $\\mathfrak{so}_3(K)$-module map $V_l \\otimes V_m \\to \\bigoplus_{r = 0}^{2 \\min(l, m)} V_{l + m - r}$ whose components are the rational Clebsch-Gordan tensors is bijective.",
+   "statement": "Catalogue.Properties.Representations.So3.bijective_cgSum_of_charZero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Representations.lean"
+    }
+   ]
+  },
+  {
+   "id": "su2-sl-invariant-lie",
+   "title": "Invariance under SL(2) gives invariance under sl2",
+   "informal": "Let $K$ be a field of characteristic zero, $n \\ge 0$, and $W$ a subspace of the space $\\operatorname{Sym}^n K^2$ of binary forms of degree $n$ over $K$ invariant under the special linear group $SL(2, K)$, acting by $p(x, y) \\mapsto p((x, y) g)$. Then $W$ is invariant under $\\mathfrak{sl}_2(K)$.",
+   "statement": "Catalogue.Properties.Representations.Su2.lie_mem_of_forall_slRepresentation_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Representations.lean"
+    }
+   ]
+  },
+  {
+   "id": "so3-irreducible",
+   "title": "V_l is irreducible",
+   "informal": "Let $K$ be a field of characteristic zero and $l \\ge 0$. Then the space $V_l$ of harmonic homogeneous polynomials of degree $l$ in $x$, $y$, $z$ over $K$ is an irreducible module of the Lie algebra $\\mathfrak{so}_3(K)$ of skew-symmetric $3 \\times 3$ matrices and an irreducible representation of the special orthogonal group $SO(3, K)$, which acts by $(g \\cdot p)(v) \\coloneqq p(g^{\\mathsf{T}} v)$.",
+   "statement": "Catalogue.So3IrreducibleRepresentations.isIrreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001050"
+   ]
+  },
+  {
+   "id": "so3-dimension",
+   "title": "V_l has dimension 2l + 1",
+   "informal": "Let $K$ be a field of characteristic zero and $l \\ge 0$. Then the space $V_l$ of harmonic homogeneous polynomials of degree $l$ in $x$, $y$, $z$ over $K$ has dimension $2l + 1$.",
+   "statement": "Catalogue.So3IrreducibleRepresentations.finrank_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001050"
+   ]
+  },
+  {
+   "id": "so3-irreducible-cross-product",
+   "title": "V_l is an irreducible module of so(3)",
+   "informal": "Let $K$ be a field of characteristic zero and $l \\ge 0$. Then the space $V_l$ of harmonic homogeneous polynomials of degree $l$ in $x$, $y$, $z$ over $K$ is an irreducible module of the Lie algebra $\\mathfrak{so}(3)_K$ with basis $L_1, L_2, L_3$ and bracket $[L_a, L_b] = \\sum_c \\varepsilon_{abc} L_c$, which acts through $u \\mapsto [u]_\\times$.",
+   "statement": "Catalogue.So3IrreducibleRepresentations.isIrreducible_so3LieAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001050",
+    "O000321"
+   ]
+  },
+  {
+   "id": "so3-binary-forms",
+   "title": "V_l and the binary forms of degree 2l",
+   "informal": "Let $K$ be a field of characteristic zero, $i \\in K$ with $i^2 = -1$, and $l \\ge 0$, and let $\\mathfrak{sl}_2(K)$ act on $V_l$ through the isomorphism of $\\mathfrak{so}_3(K)$ with $\\mathfrak{sl}_2(K)$. Then $V_l$ is isomorphic, as a module of $\\mathfrak{sl}_2(K)$, to the binary forms of degree $2l$ over $K$.",
+   "statement": "Catalogue.So3IrreducibleRepresentations.nonempty_lieModuleEquiv_binaryForms",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001050",
+    "O001051"
+   ]
+  },
+  {
+   "id": "su2-irreducible",
+   "title": "Sym^n K^2 is irreducible",
+   "informal": "Let $K$ be a field of characteristic zero and $n \\ge 0$. Then the space $\\operatorname{Sym}^n K^2$ of binary forms of degree $n$ over $K$ is an irreducible module of $\\mathfrak{sl}_2(K)$, which acts by $e = x \\partial_y$, $f = y \\partial_x$, $h = x \\partial_x - y \\partial_y$, and an irreducible representation of $SL(2, K)$, which acts by $p(x, y) \\mapsto p((x, y) g)$.",
+   "statement": "Catalogue.Su2IrreducibleRepresentations.isIrreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001051"
+   ]
+  },
+  {
+   "id": "su2-dimension",
+   "title": "Sym^n K^2 has dimension n + 1",
+   "informal": "Let $K$ be a field and $n \\ge 0$. Then the space of binary forms of degree $n$ over $K$ has dimension $n + 1$.",
+   "statement": "Catalogue.Su2IrreducibleRepresentations.finrank_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001051"
+   ]
+  },
+  {
+   "id": "su2-irreducible-unitary",
+   "title": "Sym^n K^2 is irreducible under SU(2)",
+   "informal": "Let $K$ be a field of characteristic zero with an involution $a \\mapsto a^*$ and an element $i$ with $i^2 = -1$ and $i^* = -i$, and let $n \\ge 0$. Then the binary forms of degree $n$ over $K$ form an irreducible representation of the special unitary group $SU(2)$ of $2 \\times 2$ matrices over $K$, which acts by $p(x, y) \\mapsto p((x, y) g)$.",
+   "statement": "Catalogue.Su2IrreducibleRepresentations.isIrreducible_specialUnitary",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001051",
+    "O000861"
+   ]
+  },
+  {
+   "id": "su2-irreducible-unitary-complex",
+   "title": "Sym^n C^2 is irreducible under SU(2)",
+   "informal": "Let $n \\ge 0$. Then the binary forms of degree $n$ over $\\mathbb{C}$ form an irreducible representation of the special unitary group $SU(2)$.",
+   "statement": "Catalogue.Su2IrreducibleRepresentations.isIrreducible_specialUnitary_complex",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "O001051",
+    "O000861"
+   ]
+  },
+  {
+   "id": "so3cg-equivariant",
+   "title": "The Clebsch-Gordan tensor of SO(3) is equivariant",
+   "informal": "Let $K$ be a field of characteristic zero, $l, m, k \\ge 0$, and $C \\colon V_l \\times V_m \\to V_k$ the Clebsch-Gordan tensor of $SO(3)$. Then $C(A u, v) + C(u, A v) = A \\, C(u, v)$ for every skew-symmetric $A \\in \\mathfrak{so}_3(K)$, $u \\in V_l$, and $v \\in V_m$.",
+   "statement": "Catalogue.so3ClebschGordanTensor_lie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003400"
+   ]
+  },
+  {
+   "id": "so3cg-nonzero",
+   "title": "The Clebsch-Gordan tensor of SO(3) is nonzero under the triangle condition",
+   "informal": "Let $K$ be a field of characteristic zero and $l, m, k \\ge 0$. Then the Clebsch-Gordan tensor $V_l \\times V_m \\to V_k$ of $SO(3)$ is nonzero exactly when $k \\le l + m$, $l \\le m + k$, and $m \\le l + k$.",
+   "statement": "Catalogue.so3ClebschGordanTensor_ne_zero_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003400"
+   ]
+  },
+  {
+   "id": "so3cg-decomposition",
+   "title": "The Clebsch-Gordan decomposition of SO(3)",
+   "informal": "Let $K$ be a field of characteristic zero and $l, m \\ge 0$. Then the linear map $V_l \\otimes V_m \\to \\bigoplus_{r = 0}^{2 \\min(l, m)} V_{l + m - r}$ induced by the Clebsch-Gordan decomposition of $SO(3)$ is bijective.",
+   "statement": "Catalogue.so3TensorProductDecomposition_bijective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003405"
+   ]
+  },
+  {
+   "id": "so3cg-condon-shortley",
+   "title": "Condon-Shortley and rational tensors of SO(3)",
+   "informal": "Let $l, m, k \\ge 0$ with $k \\le l + m$, $l \\le m + k$, and $m \\le l + k$. Then the Condon-Shortley Clebsch-Gordan tensor of $SO(3)$ over $\\mathbb{C}$ and the rational Clebsch-Gordan tensor of $SO(3)$ over $\\mathbb{C}$ are equivalent: each is obtained from the other by linear maps on its three factors.",
+   "statement": "Catalogue.so3CondonShortley_equivalent",
+   "hypotheses": [
+    "OpenTanuki.RepresentationTheory.SO3Rep.Triangle"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003401",
+    "M003400"
+   ]
+  },
+  {
+   "id": "so3cg-real",
+   "title": "Real orthonormal and rational tensors of SO(3)",
+   "informal": "Let $l, m, k \\ge 0$ with $k \\le l + m$, $l \\le m + k$, and $m \\le l + k$. Then the real orthonormal Clebsch-Gordan tensor of $SO(3)$ and the rational Clebsch-Gordan tensor of $SO(3)$ over $\\mathbb{R}$ are equivalent.",
+   "statement": "Catalogue.so3RealClebschGordan_equivalent",
+   "hypotheses": [
+    "OpenTanuki.RepresentationTheory.SO3Rep.Triangle"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003402",
+    "M003400"
+   ]
+  },
+  {
+   "id": "so3cg-su2",
+   "title": "Clebsch-Gordan tensors of SO(3) and SU(2)",
+   "informal": "Let $K$ be a field of characteristic zero, $i \\in K$ with $i^2 = -1$, and $l, m, k \\ge 0$ with $k \\le l + m$, $l \\le m + k$, and $m \\le l + k$. Then the rational Clebsch-Gordan tensor of $SU(2)$ for the degrees $2l, 2m, 2k$ and that of $SO(3)$ for $l, m, k$ are equivalent over $K$.",
+   "statement": "Catalogue.so3ClebschGordan_su2_equivalent",
+   "hypotheses": [
+    "OpenTanuki.RepresentationTheory.SO3Rep.Triangle"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003400",
+    "M003403"
+   ]
+  },
+  {
+   "id": "gaunt-multiple",
+   "title": "The Gaunt product is a multiple of the Clebsch-Gordan tensor",
+   "informal": "Let $K$ be a field of characteristic zero and $l, m, k \\ge 0$. Then the Gaunt product $V_l \\times V_m \\to V_k$ is $t\\, C$ for a rational number $t$, where $C$ is the Clebsch-Gordan tensor of $SO(3)$.",
+   "statement": "Catalogue.gauntProduct_eq_smul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003407"
+   ]
+  },
+  {
+   "id": "gaunt-nonzero",
+   "title": "Nonvanishing of the Gaunt product",
+   "informal": "Let $K$ be a field of characteristic zero and $l, m, k \\ge 0$. Then the Gaunt product $V_l \\times V_m \\to V_k$ is nonzero exactly when $l + m + k$ is even, $k \\le l + m$, $l \\le m + k$, and $m \\le l + k$.",
+   "statement": "Catalogue.gauntProduct_ne_zero_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003407"
+   ]
+  },
+  {
+   "id": "so3wigner-multiplicative",
+   "title": "The Wigner D-matrix of SO(3) is multiplicative",
+   "informal": "Let $K$ be a field of characteristic zero, $l \\ge 0$, and $q, r$ quaternions over $K$ with $q \\bar q = r \\bar r = 1$, and let $D(q)$ be the Wigner D-matrix of $SO(3)$ for degree $l$ at $q$. Then $D(qr) = D(q) D(r)$.",
+   "statement": "Catalogue.so3WignerDMatrixAt_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003409"
+   ]
+  },
+  {
+   "id": "so3wigner-representation",
+   "title": "The Wigner D-matrix of SO(3) represents the rotation",
+   "informal": "Let $K$ be a field of characteristic zero, $l \\ge 0$, and $q$ a quaternion over $K$ with $q \\bar q = 1$. Then the Wigner D-matrix of $SO(3)$ for degree $l$ at $q$ is the matrix, in the basis of real solid harmonics, of the action on $V_l$ of the rotation $R(q)$ of $q$.",
+   "statement": "Catalogue.so3WignerDMatrixAt_eq_toMatrix",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003409"
+   ]
+  },
+  {
+   "id": "so3wigner-homogeneous",
+   "title": "Degree of the Wigner D-matrix of SO(3)",
+   "informal": "Let $K$ be a field of characteristic zero and $l \\ge 0$. Then every entry of the Wigner D-matrix of $SO(3)$ for degree $l$ is a homogeneous polynomial of degree $2l$ in the coordinates of the quaternion.",
+   "statement": "Catalogue.so3WignerDMatrix_isHomogeneous",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/So3IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003409"
+   ]
+  },
+  {
+   "id": "su2cg-equivariant",
+   "title": "The Clebsch-Gordan tensor of SU(2) is equivariant",
+   "informal": "Let $K$ be a field of characteristic zero, $a, b, c \\ge 0$, and $C$ the Clebsch-Gordan tensor of $SU(2)$ for binary forms of degrees $a, b, c$. Then $C(x f, g) + C(f, x g) = x \\, C(f, g)$ for every traceless $x \\in \\mathfrak{sl}_2(K)$ and binary forms $f$, $g$ of degrees $a$, $b$.",
+   "statement": "Catalogue.su2ClebschGordanTensor_lie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003403"
+   ]
+  },
+  {
+   "id": "su2cg-nonzero",
+   "title": "The Clebsch-Gordan tensor of SU(2) is nonzero for admissible degrees",
+   "informal": "Let $K$ be a field of characteristic zero and $a, b, c \\ge 0$. Then the Clebsch-Gordan tensor of $SU(2)$ for binary forms of degrees $a, b, c$ is nonzero exactly when $c = a + b - 2r$ for some $r \\le \\min(a, b)$.",
+   "statement": "Catalogue.su2ClebschGordanTensor_ne_zero_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003403"
+   ]
+  },
+  {
+   "id": "su2cg-decomposition",
+   "title": "The Clebsch-Gordan decomposition of binary forms",
+   "informal": "Let $K$ be a field of characteristic zero and $a, b \\ge 0$. Then the linear map $\\operatorname{Sym}^a K^2 \\otimes \\operatorname{Sym}^b K^2 \\to \\bigoplus_{r = 0}^{\\min(a, b)} \\operatorname{Sym}^{a + b - 2r} K^2$ induced by the transvectants $(f, g)_r$ is bijective.",
+   "statement": "Catalogue.su2TensorProductDecomposition_bijective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003406"
+   ]
+  },
+  {
+   "id": "su2cg-condon-shortley",
+   "title": "Condon-Shortley and rational tensors of SU(2)",
+   "informal": "Let $a, b, c \\ge 0$ with $c = a + b - 2r$ for some $r \\le \\min(a, b)$. Then the Condon-Shortley Clebsch-Gordan tensor of $SU(2)$ and the rational Clebsch-Gordan tensor of $SU(2)$ over $\\mathbb{R}$ are equivalent.",
+   "statement": "Catalogue.su2CondonShortley_equivalent",
+   "hypotheses": [
+    "OpenTanuki.RepresentationTheory.SU2Rep.Admissible"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003404",
+    "M003403"
+   ]
+  },
+  {
+   "id": "su2wigner-multiplicative",
+   "title": "The Wigner D-matrix of SU(2) is multiplicative",
+   "informal": "Let $K$ be a commutative ring, $i \\in K$ with $i^2 = -1$, $n \\ge 0$, and $q, r$ quaternions over $K$, and let $D(q)$ be the Wigner D-matrix of spin $n/2$ at $q$. Then $D(qr) = D(q) D(r)$.",
+   "statement": "Catalogue.su2WignerDMatrixAt_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003408"
+   ]
+  },
+  {
+   "id": "su2wigner-homogeneous",
+   "title": "Degree of the Wigner D-matrix of SU(2)",
+   "informal": "Let $K$ be a commutative ring, $i \\in K$, and $n \\ge 0$. Then every entry of the Wigner D-matrix of spin $n/2$ is a homogeneous polynomial of degree $n$ in the coordinates of the quaternion.",
+   "statement": "Catalogue.su2WignerDMatrix_isHomogeneous",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Su2IrreducibleRepresentations.lean"
+    }
+   ],
+   "catalogue": [
+    "M003408"
+   ]
+  }
+ ]
+}

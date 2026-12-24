@@ -1,0 +1,668 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Clifford and exterior algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.CliffordGeometric",
+   "Catalogue.Properties.ExteriorAlgebras",
+   "Catalogue.Properties.CliffordAlgebras",
+   "Catalogue.Properties.EvenExteriorAlgebras",
+   "Catalogue.Properties.DegenerateCliffordAlgebras",
+   "Catalogue.Properties.EvenCliffordAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra of structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and an array $T = (T_{ijk})$ of elements of $R$ indexed by $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-blade-swaps",
+   "title": "Number of inversions",
+   "declaration": "Catalogue.Blade.swaps",
+   "informal": "For $m, a, b \\in \\mathbb{N}$, let $S$ and $T$ be the sets of binary digits below $m$ of $a$ and $b$. Then $N(S, T) \\coloneqq |\\{(s, t) \\in S \\times T : s > t\\}|$."
+  },
+  {
+   "id": "def-blade-grade",
+   "title": "Grade of a blade",
+   "declaration": "Catalogue.Blade.grade",
+   "informal": "For $m, a \\in \\mathbb{N}$, let $S$ be the set of binary digits below $m$ of $a$. Then the grade of $a$ is $|S|$, the number of these digits."
+  },
+  {
+   "id": "def-blade-sign",
+   "title": "Sign of a product of blades",
+   "declaration": "Catalogue.Blade.sign",
+   "informal": "For a commutative ring $R$, $m \\in \\mathbb{N}$, $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, and $a, b \\in \\mathbb{N}$ with sets of binary digits $S$ and $T$ below $m$, the sign is $\\sigma_\\varepsilon(S, T) \\coloneqq (-1)^{N(S, T)} \\prod_{s \\in S \\cap T} \\varepsilon_s$."
+  },
+  {
+   "id": "def-blade-tensor",
+   "title": "Clifford structure constants",
+   "declaration": "Catalogue.Blade.tensor",
+   "informal": "For a commutative ring $R$, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, let $a \\oplus b$ be the bitwise exclusive or. The Clifford structure constants of $\\varepsilon$ are $T^\\varepsilon_{abc} \\coloneqq \\sigma_\\varepsilon(a, b)$ if $a \\oplus b = c$ and $T^\\varepsilon_{abc} \\coloneqq 0$ otherwise, for $a, b, c < 2^m$, so that the blades $e_S$ of $\\mathrm{StructAlg}(R, T^\\varepsilon)$ multiply as $e_S e_T = \\sigma_\\varepsilon(S, T)\\, e_{S \\triangle T}$ and the generator $e_{\\{s\\}}$ squares to $\\varepsilon_s$."
+  },
+  {
+   "id": "def-blade-even",
+   "title": "Blades of even grade",
+   "declaration": "Catalogue.Blade.even",
+   "informal": "For $m, k \\in \\mathbb{N}$, let $\\pi(k) \\in \\{0, 1\\}$ be the parity of the number of binary digits of $k$ below $m$. Then $\\mathrm{even}_m(k) \\coloneqq 2k + \\pi(k)$, which for $k < 2^{m-1}$ is the index of the $k$-th subset of $\\{0, \\ldots, m - 1\\}$ of even size in increasing order."
+  },
+  {
+   "id": "def-blade-even-tensor",
+   "title": "Even Clifford structure constants",
+   "declaration": "Catalogue.Blade.evenTensor",
+   "informal": "For a commutative ring $R$, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, the even Clifford structure constants of $\\varepsilon$ are $T^{\\varepsilon, +}_{abc} \\coloneqq T^\\varepsilon_{\\mathrm{even}_m(a)\\, \\mathrm{even}_m(b)\\, \\mathrm{even}_m(c)}$ for $a, b, c < 2^{m-1}$, the products of the blades of even grade."
+  },
+  {
+   "id": "def-ext-algebra",
+   "title": "Exterior algebra",
+   "declaration": "Catalogue.ExteriorAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the exterior algebra $\\Lambda(R^n)$ is $R^{2^n}$ with the basis $e_S$, $S \\subseteq \\{1, \\ldots, n\\}$, where $e_S$ has the index $\\sum_{s \\in S} 2^{s-1}$, and the product $e_S e_T \\coloneqq (-1)^{N(S, T)}\\, e_{S \\cup T}$ for disjoint $S$ and $T$ and $e_S e_T \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-eext-algebra",
+   "title": "Even exterior algebra",
+   "declaration": "Catalogue.EvenExteriorAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the even exterior algebra $\\Lambda^{\\mathrm{even}}(R^n)$ is $R^{2^{n-1}}$, whose $k$-th basis vector is the basis element $e_S$ of $\\Lambda(R^n)$ with index $\\mathrm{even}_n(k)$, with the product of $\\Lambda(R^n)$."
+  },
+  {
+   "id": "def-cl-algebra",
+   "title": "Clifford algebra",
+   "declaration": "Catalogue.CliffordAlgebras",
+   "informal": "For a commutative ring $R$ and $p, q \\in \\mathbb{N}$, let $m \\coloneqq p + q$ and let $\\varepsilon_s \\coloneqq 1$ for $s < p$ and $\\varepsilon_s \\coloneqq -1$ for $s \\ge p$. The Clifford algebra $Cl_{p,q}(R)$ is $R^{2^m}$ with the basis of blades $e_S$, $S \\subseteq \\{0, \\ldots, m - 1\\}$ given by the binary digits of the index, and the product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\prod_{s \\in S \\cap T} \\varepsilon_s\\, e_{S \\triangle T}$."
+  },
+  {
+   "id": "def-dcl-square",
+   "title": "Squares of the generators",
+   "declaration": "Catalogue.DegenerateCliffordAlgebras.square",
+   "informal": "For a commutative ring $R$, $p, q, r \\in \\mathbb{N}$, and $i < p + q + r$, the square of the generator $e_{i+1}$ is $\\varepsilon_i \\coloneqq 0$ for $i < r$, $\\varepsilon_i \\coloneqq 1$ for $r \\le i < r + p$, and $\\varepsilon_i \\coloneqq -1$ for $i \\ge r + p$."
+  },
+  {
+   "id": "def-dcl-algebra",
+   "title": "Degenerate Clifford algebra",
+   "declaration": "Catalogue.DegenerateCliffordAlgebras",
+   "informal": "For a commutative ring $R$ and $p, q, r \\in \\mathbb{N}$, let $m \\coloneqq p + q + r$. The degenerate Clifford algebra $Cl_{p,q,r}(R)$ is $R^{2^m}$ with the basis of blades $e_S$, $S \\subseteq \\{0, \\ldots, m - 1\\}$ given by the binary digits of the index, and the product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\prod_{s \\in S \\cap T} \\varepsilon_s\\, e_{S \\triangle T}$, where the first $r$ generators square to $0$, the next $p$ to $1$, and the last $q$ to $-1$."
+  },
+  {
+   "id": "def-ecl-algebra",
+   "title": "Even Clifford algebra",
+   "declaration": "Catalogue.EvenCliffordAlgebras",
+   "informal": "For a commutative ring $R$ and $p, q, r \\in \\mathbb{N}$, let $m \\coloneqq p + q + r$. The even Clifford algebra $Cl^+_{p,q,r}(R)$ is $R^{2^{m-1}}$, whose $k$-th basis vector is the blade $e_S$ of $Cl_{p,q,r}(R)$ with index $\\mathrm{even}_m(k)$, with the product of $Cl_{p,q,r}(R)$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-simple",
+   "title": "Simple",
+   "declaration": "Catalogue.Properties.IsSimple",
+   "informal": "A ring $A$, not necessarily unital or associative, is simple when $A \\ne 0$ and its only two-sided ideals are $0$ and $A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when $A$, as a left module over itself, is a direct sum of simple modules."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A ring $A$ is local when $A \\ne 0$ and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "For a field $F$, an algebra $A$ over $F$ is Frobenius when $A$ has finite dimension over $F$ and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate: $\\varphi(ab) = 0$ for every $b$ forces $a = 0$, and $\\varphi(ab) = 0$ for every $a$ forces $b = 0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ext-unital",
+   "title": "Exterior algebras are unital",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then the exterior algebra $\\Lambda(R^n)$ is unital.",
+   "statement": "Catalogue.ExteriorAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000126"
+   ]
+  },
+  {
+   "id": "ext-associative",
+   "title": "Exterior algebras are associative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $\\Lambda(R^n)$ is associative.",
+   "statement": "Catalogue.ExteriorAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000126"
+   ]
+  },
+  {
+   "id": "ext-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $R$ be a commutative ring and $n \\le 1$. Then $\\Lambda(R^n)$ is commutative.",
+   "statement": "Catalogue.ExteriorAlgebras.isCommutative_of_le_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000126"
+   ]
+  },
+  {
+   "id": "ext-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$, and let $n \\in \\mathbb{N}$. Then $\\Lambda(R^n)$ is commutative.",
+   "statement": "Catalogue.ExteriorAlgebras.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000126"
+   ]
+  },
+  {
+   "id": "ext-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$, and let $n \\ge 2$. Then $\\Lambda(R^n)$ is not commutative.",
+   "statement": "Catalogue.ExteriorAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000126"
+   ]
+  },
+  {
+   "id": "ext-local",
+   "title": "Local over a field",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $\\Lambda(F^n)$ is local.",
+   "statement": "Catalogue.ExteriorAlgebras.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000126"
+   ]
+  },
+  {
+   "id": "ext-frobenius",
+   "title": "Frobenius over a field",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $\\Lambda(F^n)$ is Frobenius over $F$.",
+   "statement": "Catalogue.ExteriorAlgebras.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000126"
+   ]
+  },
+  {
+   "id": "cl-unital",
+   "title": "Clifford algebras are unital",
+   "informal": "Let $R$ be a commutative ring and $p, q \\in \\mathbb{N}$. Then the Clifford algebra $Cl_{p,q}(R)$ is unital.",
+   "statement": "Catalogue.CliffordAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000127"
+   ]
+  },
+  {
+   "id": "cl-associative",
+   "title": "Clifford algebras are associative",
+   "informal": "Let $R$ be a commutative ring and $p, q \\in \\mathbb{N}$. Then $Cl_{p,q}(R)$ is associative.",
+   "statement": "Catalogue.CliffordAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000127"
+   ]
+  },
+  {
+   "id": "cl-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$, and let $p, q \\in \\mathbb{N}$. Then $Cl_{p,q}(R)$ is commutative.",
+   "statement": "Catalogue.CliffordAlgebras.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000127"
+   ]
+  },
+  {
+   "id": "cl-not-commutative",
+   "title": "Not commutative for p + q ≥ 2",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$, and let $p, q \\in \\mathbb{N}$ with $p + q \\ge 2$. Then $Cl_{p,q}(R)$ is not commutative.",
+   "statement": "Catalogue.CliffordAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000127"
+   ]
+  },
+  {
+   "id": "cl-simple",
+   "title": "Simple for p + q even",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, and let $p, q \\in \\mathbb{N}$ with $p + q$ even, for instance $p = q$. Then $Cl_{p,q}(F)$ is simple.",
+   "statement": "Catalogue.CliffordAlgebras.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000127"
+   ]
+  },
+  {
+   "id": "cl-frobenius",
+   "title": "Frobenius over a field",
+   "informal": "Let $F$ be a field and $p, q \\in \\mathbb{N}$. Then $Cl_{p,q}(F)$ is Frobenius over $F$.",
+   "statement": "Catalogue.CliffordAlgebras.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000127"
+   ]
+  },
+  {
+   "id": "eext-unital",
+   "title": "Even exterior algebras are unital",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then the even exterior algebra $\\Lambda^{\\mathrm{even}}(R^n)$ is unital.",
+   "statement": "Catalogue.EvenExteriorAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000129"
+   ]
+  },
+  {
+   "id": "eext-associative",
+   "title": "Even exterior algebras are associative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $\\Lambda^{\\mathrm{even}}(R^n)$ is associative.",
+   "statement": "Catalogue.EvenExteriorAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000129"
+   ]
+  },
+  {
+   "id": "eext-commutative",
+   "title": "Even exterior algebras are commutative",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $\\Lambda^{\\mathrm{even}}(R^n)$ is commutative.",
+   "statement": "Catalogue.EvenExteriorAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000129"
+   ]
+  },
+  {
+   "id": "eext-local",
+   "title": "Local over a field",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $\\Lambda^{\\mathrm{even}}(F^n)$ is local.",
+   "statement": "Catalogue.EvenExteriorAlgebras.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenExteriorAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000129"
+   ]
+  },
+  {
+   "id": "dcl-unital",
+   "title": "Degenerate Clifford algebras are unital",
+   "informal": "Let $R$ be a commutative ring and $p, q, r \\in \\mathbb{N}$. Then the degenerate Clifford algebra $Cl_{p,q,r}(R)$ is unital.",
+   "statement": "Catalogue.DegenerateCliffordAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DegenerateCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000340"
+   ]
+  },
+  {
+   "id": "dcl-associative",
+   "title": "Degenerate Clifford algebras are associative",
+   "informal": "Let $R$ be a commutative ring and $p, q, r \\in \\mathbb{N}$. Then $Cl_{p,q,r}(R)$ is associative.",
+   "statement": "Catalogue.DegenerateCliffordAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DegenerateCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000340"
+   ]
+  },
+  {
+   "id": "dcl-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$, and let $p, q, r \\in \\mathbb{N}$. Then $Cl_{p,q,r}(R)$ is commutative.",
+   "statement": "Catalogue.DegenerateCliffordAlgebras.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DegenerateCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000340"
+   ]
+  },
+  {
+   "id": "dcl-not-commutative",
+   "title": "Not commutative for p + q + r ≥ 2",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$, and let $p, q, r \\in \\mathbb{N}$ with $p + q + r \\ge 2$. Then $Cl_{p,q,r}(R)$ is not commutative.",
+   "statement": "Catalogue.DegenerateCliffordAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DegenerateCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000340"
+   ]
+  },
+  {
+   "id": "dcl-not-simple",
+   "title": "Not simple for r ≥ 1",
+   "informal": "Let $R$ be a nonzero commutative ring, such as a field, and let $p, q \\in \\mathbb{N}$ and $r \\ge 1$. Then $Cl_{p,q,r}(R)$ is not simple.",
+   "statement": "Catalogue.DegenerateCliffordAlgebras.not_isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DegenerateCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000340"
+   ]
+  },
+  {
+   "id": "dcl-not-semisimple",
+   "title": "Not semisimple for r ≥ 1",
+   "informal": "Let $R$ be a nonzero commutative ring, such as a field, and let $p, q \\in \\mathbb{N}$ and $r \\ge 1$. Then $Cl_{p,q,r}(R)$ is not semisimple.",
+   "statement": "Catalogue.DegenerateCliffordAlgebras.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DegenerateCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000340"
+   ]
+  },
+  {
+   "id": "dcl-frobenius",
+   "title": "Frobenius over a field",
+   "informal": "Let $F$ be a field and $p, q, r \\in \\mathbb{N}$. Then $Cl_{p,q,r}(F)$ is Frobenius over $F$.",
+   "statement": "Catalogue.DegenerateCliffordAlgebras.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DegenerateCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000340"
+   ]
+  },
+  {
+   "id": "ecl-unital",
+   "title": "Even Clifford algebras are unital",
+   "informal": "Let $R$ be a commutative ring and $p, q, r \\in \\mathbb{N}$. Then the even Clifford algebra $Cl^+_{p,q,r}(R)$ is unital.",
+   "statement": "Catalogue.EvenCliffordAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000341"
+   ]
+  },
+  {
+   "id": "ecl-associative",
+   "title": "Even Clifford algebras are associative",
+   "informal": "Let $R$ be a commutative ring and $p, q, r \\in \\mathbb{N}$. Then $Cl^+_{p,q,r}(R)$ is associative.",
+   "statement": "Catalogue.EvenCliffordAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000341"
+   ]
+  },
+  {
+   "id": "ecl-commutative-char-two",
+   "title": "Commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$, and let $p, q, r \\in \\mathbb{N}$. Then $Cl^+_{p,q,r}(R)$ is commutative.",
+   "statement": "Catalogue.EvenCliffordAlgebras.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000341"
+   ]
+  },
+  {
+   "id": "ecl-not-commutative",
+   "title": "Not commutative for p + q ≥ 1 and p + q + r ≥ 3",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, that is, a nonzero ring whose characteristic is not $2$, and let $p, q, r \\in \\mathbb{N}$ with $p + q \\ge 1$ and $p + q + r \\ge 3$. Then $Cl^+_{p,q,r}(R)$ is not commutative.",
+   "statement": "Catalogue.EvenCliffordAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/EvenCliffordAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000341"
+   ]
+  },
+  {
+   "id": "blade-sign-comm",
+   "title": "Blades commute up to sign",
+   "informal": "Let $R$ be a commutative ring, $m \\in \\mathbb{N}$, $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, and $a, b \\in \\mathbb{N}$ with sets of binary digits $S$ and $T$ below $m$. Then $\\sigma_\\varepsilon(S, T) = (-1)^{|S|\\,|T| + |S \\cap T|}\\, \\sigma_\\varepsilon(T, S)$.",
+   "statement": "Catalogue.Blade.sign_comm",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-not-commutative",
+   "title": "Two generators anticommute",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, let $m \\ge 2$ and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, and let $T$ be equal to the Clifford structure constants $T^\\varepsilon$. Then $\\mathrm{StructAlg}(R, T)$ is not commutative.",
+   "statement": "Catalogue.Blade.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-conjugation",
+   "title": "Conjugation by a generator",
+   "informal": "Let $R$ be a commutative ring, $m \\in \\mathbb{N}$, $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, $i < m$, $x \\in \\mathrm{StructAlg}(R, T^\\varepsilon)$, and $S \\subseteq \\{0, \\ldots, m - 1\\}$, and let $e_i$ be the generator $e_{\\{i\\}}$. Then $(e_i x e_i)_S = \\varepsilon_i\\, (-1)^{|S| + [i \\in S]}\\, x_S$, where $[i \\in S]$ is $1$ if $i \\in S$ and $0$ otherwise.",
+   "statement": "Catalogue.Blade.basis_vector_mul_mul_basis_vector_apply",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-reduction",
+   "title": "Reduction of the support",
+   "informal": "Let $F$ be a field, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to F$ with $\\varepsilon_i \\ne 0$ for every $i$, let $X \\subseteq \\mathrm{StructAlg}(F, T^\\varepsilon)$ be closed under subtraction and under multiplication by every element on either side, and let $x \\in X$ be nonzero. Then some $y \\in X$ and some $B$ with $y_B \\ne 0$ satisfy $(-1)^{|S| + [i \\in S]} = (-1)^{|B| + [i \\in B]}$ for every $i < m$ and every $S$ with $y_S \\ne 0$.",
+   "statement": "Catalogue.Blade.exists_mem_conjSign_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-simple-even",
+   "title": "Simple for an even number of generators",
+   "informal": "Let $F$ be a field in which $2 \\ne 0$, let $m$ be even, let $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to F$ satisfy $\\varepsilon_i \\ne 0$ for every $i$, and let $T$ be equal to $T^\\varepsilon$. Then $\\mathrm{StructAlg}(F, T)$ is simple.",
+   "statement": "Catalogue.Blade.isSimple_of_even",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-frobenius",
+   "title": "Clifford structure constants give Frobenius algebras",
+   "informal": "Let $F$ be a field, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to F$, and let $T$ be equal to $T^\\varepsilon$. Then $\\mathrm{StructAlg}(F, T)$ is Frobenius over $F$.",
+   "statement": "Catalogue.Blade.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-null-sandwich",
+   "title": "A null generator gives e_S x e_S = 0",
+   "informal": "Let $R$ be a commutative ring, $m \\in \\mathbb{N}$, and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$ with $\\varepsilon_{i_0} = 0$, and let $S \\subseteq \\{0, \\ldots, m - 1\\}$ contain $i_0$. Then $e_S x e_S = 0$ for every $x \\in \\mathrm{StructAlg}(R, T^\\varepsilon)$.",
+   "statement": "Catalogue.Blade.basis_mul_mul_basis_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "ring-not-simple",
+   "title": "A nonzero z with zxz = 0 rules out simplicity",
+   "informal": "Let $A$ be a ring, not necessarily unital, whose product is associative, let $e \\in A$ satisfy $xe = x$ for every $x \\in A$, and let $z \\in A$ be nonzero with $zxz = 0$ for every $x \\in A$. Then $A$ is not simple.",
+   "statement": "Catalogue.CliffordGeometric.not_isSimple_of_mul_mul_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "ring-not-semisimple",
+   "title": "A nonzero z with zxz = 0 rules out semisimplicity",
+   "informal": "Let $A$ be a ring and let $z \\in A$ be nonzero with $zxz = 0$ for every $x \\in A$. Then $A$ is not semisimple.",
+   "statement": "Catalogue.CliffordGeometric.not_isSemisimple_of_mul_mul_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-local-weight",
+   "title": "Weights that the product does not lower give local algebras",
+   "informal": "Let $F$ be a field, $d \\in \\mathbb{N}$, and $T$ an array indexed by $i, j, k < d$ such that the product of $A \\coloneqq \\mathrm{StructAlg}(F, T)$ is associative with two-sided identity $e_{i_0}$, and let $w \\colon \\{0, \\ldots, d - 1\\} \\to \\mathbb{N}$ satisfy $w_k = 0$ only for $k = i_0$ and $w_i + w_j \\le w_k$ whenever $T_{ijk} \\ne 0$. Then $A$, as a ring with identity $e_{i_0}$, is local.",
+   "statement": "Catalogue.Blade.isLocal_of_weight",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-even-exterior-commutative",
+   "title": "Even blades of the exterior algebra commute",
+   "informal": "Let $R$ be a commutative ring and $m \\in \\mathbb{N}$, and let $T$ be equal to the even Clifford structure constants $T^{0, +}$ of $\\varepsilon = 0$. Then $\\mathrm{StructAlg}(R, T)$ is commutative.",
+   "statement": "Catalogue.Blade.isCommutative_evenExterior",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  },
+  {
+   "id": "blade-even-not-commutative",
+   "title": "Two even blades anticommute",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, let $m \\in \\mathbb{N}$ and $\\varepsilon \\colon \\{0, \\ldots, m - 1\\} \\to R$, let $i, j, k < m$ be distinct with $\\varepsilon_k^2 = 1$, and let $T$ be equal to the even Clifford structure constants $T^{\\varepsilon, +}$. Then $\\mathrm{StructAlg}(R, T)$ is not commutative.",
+   "statement": "Catalogue.Blade.not_isCommutative_even",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CliffordGeometric.lean"
+    }
+   ]
+  }
+ ]
+}

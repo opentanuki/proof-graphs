@@ -1,0 +1,341 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the simple Bol loop of order 96",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.LoopsQuasigroups",
+   "Catalogue.Properties.SimpleBolLoopOrder96RightBol",
+   "Catalogue.Properties.SimpleBolLoopOrder96",
+   "Catalogue.Properties.SimpleBolLoopOrder96Algebra",
+   "Catalogue.Properties.Support.UnprovedFoundationsLoops"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-loop",
+   "title": "Loop",
+   "declaration": "OpenTanuki.Structures.Loop",
+   "informal": "A loop is a quasigroup $L$ with an element $1$ such that $1x = x1 = x$ for every $x \\in L$."
+  },
+  {
+   "id": "def-right-bol",
+   "title": "Right Bol loop",
+   "declaration": "OpenTanuki.Structures.IsRightBolLoop",
+   "informal": "A loop $L$ is a right Bol loop when $((zx)y)x = z((xy)x)$ for all $x, y, z \\in L$."
+  },
+  {
+   "id": "def-left-bol",
+   "title": "Left Bol loop",
+   "declaration": "OpenTanuki.Structures.IsLeftBolLoop",
+   "informal": "A loop $L$ is a left Bol loop when $x(y(xz)) = (x(yx))z$ for all $x, y, z \\in L$."
+  },
+  {
+   "id": "def-moufang",
+   "title": "Moufang loop",
+   "declaration": "OpenTanuki.Structures.IsMoufangLoop",
+   "informal": "A loop $L$ is a Moufang loop when $(xy)(zx) = x((yz)x)$ for all $x, y, z \\in L$."
+  },
+  {
+   "id": "def-flexible",
+   "title": "Flexible",
+   "declaration": "Catalogue.Properties.IsFlexible",
+   "informal": "A set $A$ with a multiplication is flexible when $(xy)x = x(yx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-inverse-property",
+   "title": "Inverse property",
+   "declaration": "OpenTanuki.Structures.IsIPLoop",
+   "informal": "A loop $L$ has the inverse property when $x^{\\lambda}(xy) = y$ and $(yx)x^{\\rho} = y$ for all $x, y \\in L$, where $x^{\\lambda} \\coloneqq 1 / x$ and $x^{\\rho} \\coloneqq x \\backslash 1$ are the left and right inverses of $x$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-magma-algebra",
+   "title": "Algebra of a magma",
+   "declaration": "OpenTanuki.Structures.MagmaAlgebra",
+   "informal": "For a commutative ring $R$ and a set $M$ with a multiplication, the algebra $R[M]$ is the free $R$-module with basis $[m]$ for $m \\in M$ and the bilinear product with $[m][m'] \\coloneqq [mm']$."
+  },
+  {
+   "id": "def-bol96-algebra",
+   "title": "Algebra of the simple Bol loop of order 96",
+   "declaration": "Catalogue.SimpleBolLoopOrder96Algebra",
+   "informal": "For a commutative ring $R$, the algebra $R[B_{96}]$ is the algebra of the simple Bol loop of order $96$."
+  },
+  {
+   "id": "def-bol96",
+   "title": "Simple Bol loop of order 96",
+   "declaration": "Catalogue.SimpleBolLoopOrder96",
+   "informal": "The simple Bol loop $B_{96}$ of order $96$ is the set of the $96$ coset representatives $K$ of the record, numbered $0, \\ldots, 95$, with the product $x \\circ y$ the element of $K$ in the coset $Hxy$, given by its multiplication table."
+  },
+  {
+   "id": "def-simple-loop",
+   "title": "Simple loop",
+   "declaration": "Catalogue.Properties.IsSimpleLoop",
+   "informal": "A loop $L$ is simple when it is nontrivial and its only normal subloops are $\\{1\\}$ and $L$, a subloop being normal when every inner mapping preserves it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "bol96-right-bol",
+   "title": "B₉₆ is a right Bol loop",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then $B_{96}$ is a right Bol loop.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.isRightBolLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  },
+  {
+   "id": "bol96-not-left-bol",
+   "title": "B₉₆ is not a left Bol loop",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then $B_{96}$ is not a left Bol loop.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.not_isLeftBolLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  },
+  {
+   "id": "bol96-not-moufang",
+   "title": "B₉₆ is not a Moufang loop",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then $B_{96}$ is not a Moufang loop.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.not_isMoufangLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  },
+  {
+   "id": "bol96-not-flexible",
+   "title": "B₉₆ is not flexible",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then $B_{96}$ is not flexible.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.not_isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  },
+  {
+   "id": "bol96-not-associative",
+   "title": "B₉₆ is not associative",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then $B_{96}$ is not associative.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  },
+  {
+   "id": "bol96-not-commutative",
+   "title": "B₉₆ is not commutative",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then $B_{96}$ is not commutative.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  },
+  {
+   "id": "bol96-not-inverse-property",
+   "title": "B₉₆ does not have the inverse property",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then $B_{96}$ does not have the inverse property.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.not_isIPLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  },
+  {
+   "id": "bol96-right-bol-table",
+   "title": "The right Bol identity on the table",
+   "informal": "Let $B_{96}$ be the simple Bol loop of order $96$, given by its multiplication table on the elements numbered $0, \\ldots, 95$. Then its multiplication table satisfies $((zx)y)x = z((xy)x)$ for all elements $x, y, z$, checked entry by entry.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.mulTable_rightBol",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96RightBol.lean"
+    }
+   ]
+  },
+  {
+   "id": "bol96-magma-unital",
+   "title": "R[M] is unital when M is",
+   "informal": "Let $R$ be a commutative ring, and let $M$ be a set with a unital multiplication. Then the algebra $R[M]$ is unital.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsUnital"
+   ]
+  },
+  {
+   "id": "bol96-loop-unital",
+   "title": "Every loop is unital",
+   "informal": "Let $L$ be a loop. Then $L$ is unital, with identity $1$.",
+   "statement": "Catalogue.Properties.isUnital_of_loop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bol96-magma-not-associative",
+   "title": "R[M] is not associative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not associative. Then the algebra $R[M]$ is not associative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "bol96-magma-not-commutative",
+   "title": "R[M] is not commutative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not commutative. Then the algebra $R[M]$ is not commutative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "bol96-alg-unital",
+   "title": "R[B₉₆] is unital",
+   "informal": "Let $R$ be a commutative ring. Then the algebra $R[B_{96}]$ of the simple Bol loop of order $96$ is unital.",
+   "statement": "Catalogue.SimpleBolLoopOrder96Algebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96Algebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000615"
+   ]
+  },
+  {
+   "id": "bol96-alg-not-associative",
+   "title": "R[B₉₆] is not associative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the algebra $R[B_{96}]$ of the simple Bol loop of order $96$ is not associative.",
+   "statement": "Catalogue.SimpleBolLoopOrder96Algebra.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96Algebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000615"
+   ]
+  },
+  {
+   "id": "bol96-alg-not-commutative",
+   "title": "R[B₉₆] is not commutative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the algebra $R[B_{96}]$ of the simple Bol loop of order $96$ is not commutative.",
+   "statement": "Catalogue.SimpleBolLoopOrder96Algebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96Algebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000615"
+   ]
+  },
+  {
+   "id": "b96-simple-of-tree",
+   "title": "Simple through a tree of inner images",
+   "informal": "Let $L$ be a nontrivial loop, let $g \\in L$, and let every $y \\notin \\{1, g\\}$ have a parent $p(y) \\neq 1$ of smaller depth with $y = (ab)\\backslash(a(b\\,p(y)))$ or $y = (ba)\\backslash((b\\,p(y))a)$ for some $a, b \\in L$. Then $L$ is simple.",
+   "statement": "Catalogue.Properties.isSimpleLoop_of_innerTree",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "b96-tree",
+   "title": "The tree of inner images of B_96",
+   "informal": "Let $y$ be an element of $B_{96}$ other than the identity and the element numbered $1$. Then the data `treeParent`, `treeKind`, `treeA`, `treeB`, and `treeDepth` give $y$ as an inner image $(ab)\\backslash(a(b\\,p))$ or $(ba)\\backslash((bp)a)$ of a parent $p \\neq 1$ of smaller depth.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.tree_spec",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ]
+  },
+  {
+   "id": "b96-simple",
+   "title": "B_96 is simple",
+   "informal": "The simple Bol loop $B_{96}$ of order $96$ is a simple loop: its only normal subloops are the identity subloop and $B_{96}$.",
+   "statement": "Catalogue.SimpleBolLoopOrder96.isSimpleLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SimpleBolLoopOrder96.lean"
+    }
+   ],
+   "catalogue": [
+    "O000614"
+   ]
+  }
+ ]
+}

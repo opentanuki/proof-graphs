@@ -1,0 +1,610 @@
+{
+ "schema_version": 1,
+ "title": "Polynomials and Waring rank in the lean-proofs framework",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Algebra.AlderStrassen",
+   "OpenTanuki.Algebra.Division",
+   "OpenTanuki.Algebra.Interpolation",
+   "OpenTanuki.Algebra.MaximalIdeals",
+   "OpenTanuki.Algebra.Product",
+   "OpenTanuki.Algebra.RadicalRank",
+   "OpenTanuki.Algebra.SimpleRank",
+   "OpenTanuki.Algebra.Structure",
+   "OpenTanuki.Algebra.Wedderburn",
+   "OpenTanuki.Bilinear",
+   "OpenTanuki.Bilinear.MatrixUnits",
+   "OpenTanuki.Bilinear.Separation",
+   "OpenTanuki.Bilinear.Substitution",
+   "OpenTanuki.Bilinear.TermSpan",
+   "OpenTanuki.Border.Approximation",
+   "OpenTanuki.Border.Basic",
+   "OpenTanuki.Border.Degeneration",
+   "OpenTanuki.Border.Flattening",
+   "OpenTanuki.Border.KoszulDegree",
+   "OpenTanuki.Border.ModeFlattening",
+   "OpenTanuki.Border.Powers",
+   "OpenTanuki.Border.SecantFrame",
+   "OpenTanuki.Border.SkewFrame",
+   "OpenTanuki.Border.SliceFlattening",
+   "OpenTanuki.Border.Specialization",
+   "OpenTanuki.Border.Transform",
+   "OpenTanuki.Border.ValuationFrame",
+   "OpenTanuki.Border.WeightedFrame",
+   "OpenTanuki.Border.YoungFlattening",
+   "OpenTanuki.Complexity.BaurStrassen",
+   "OpenTanuki.Complexity.BilinearRank",
+   "OpenTanuki.Complexity.Construction",
+   "OpenTanuki.Complexity.Degree",
+   "OpenTanuki.Complexity.Division",
+   "OpenTanuki.Complexity.DivisionConstruction",
+   "OpenTanuki.Complexity.DivisionElimination",
+   "OpenTanuki.Complexity.Dyadic",
+   "OpenTanuki.Complexity.Morgenstern",
+   "OpenTanuki.Complexity.Nonscalar",
+   "OpenTanuki.Complexity.Pareto",
+   "OpenTanuki.Complexity.RationalTaylor",
+   "OpenTanuki.Complexity.StraightLine",
+   "OpenTanuki.Complexity.Taylor",
+   "OpenTanuki.Complexity.TruncatedSeries",
+   "OpenTanuki.Polynomial.Apolarity",
+   "OpenTanuki.Polynomial.BilinearZero",
+   "OpenTanuki.Polynomial.Cactus",
+   "OpenTanuki.Polynomial.FilteredExtension",
+   "OpenTanuki.Polynomial.HilbertFunction",
+   "OpenTanuki.Polynomial.Waring",
+   "OpenTanuki.Standard.AsymptoticSum",
+   "OpenTanuki.Standard.BatchedMultiplication",
+   "OpenTanuki.Standard.Blaeser",
+   "OpenTanuki.Standard.BlaeserNormalized",
+   "OpenTanuki.Standard.BlaeserOutput",
+   "OpenTanuki.Standard.BlaeserRectangular",
+   "OpenTanuki.Standard.BlaeserWitness",
+   "OpenTanuki.Standard.BorderRankTwo",
+   "OpenTanuki.Standard.CayleyDickson",
+   "OpenTanuki.Standard.Chudnovsky",
+   "OpenTanuki.Standard.ColumnFlag",
+   "OpenTanuki.Standard.ColumnFlagConstruction",
+   "OpenTanuki.Standard.Convolution",
+   "OpenTanuki.Standard.CoppersmithWinograd",
+   "OpenTanuki.Standard.CoppersmithWinogradLaser",
+   "OpenTanuki.Standard.Exponent",
+   "OpenTanuki.Standard.GroupAlgebra",
+   "OpenTanuki.Standard.Laser",
+   "OpenTanuki.Standard.LaserExponent",
+   "OpenTanuki.Standard.MatrixMultiplication",
+   "OpenTanuki.Standard.MatrixMulTwoCertificate",
+   "OpenTanuki.Standard.MatrixMulTwoFrame",
+   "OpenTanuki.Standard.Quotient",
+   "OpenTanuki.Standard.Strassen",
+   "OpenTanuki.Standard.TwoByTwo",
+   "OpenTanuki.Standard.WalshHadamard",
+   "OpenTanuki.Tensor.Basic",
+   "OpenTanuki.Tensor.FamilySum",
+   "OpenTanuki.Tensor.Flattening",
+   "OpenTanuki.Tensor.IntRank",
+   "OpenTanuki.Tensor.Koszul",
+   "OpenTanuki.Tensor.Kronecker",
+   "OpenTanuki.Tensor.KroneckerTransform",
+   "OpenTanuki.Tensor.Power",
+   "OpenTanuki.Tensor.PowerIndex",
+   "OpenTanuki.Tensor.Rank",
+   "OpenTanuki.Tensor.SparseDecomposition",
+   "OpenTanuki.Tensor.SparsePivot",
+   "OpenTanuki.Tensor.Substitution",
+   "OpenTanuki.Tensor.Sum",
+   "OpenTanuki.Tensor.Transform",
+   "OpenTanuki.Tensor.Young"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "apolar-ideal-is-homogeneous",
+   "title": "Homogeneity of the apolar ideal",
+   "statement": "OpenTanuki.apolarIdeal_isHomogeneous",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f \\in F[x_1, \\dots, x_n]$ be homogeneous of degree $d$. Then the apolar ideal of $f$ is a homogeneous ideal."
+  },
+  {
+   "id": "apolar-pairing-eq-coeff-differential-operator",
+   "title": "Apolar pairing by differentiation",
+   "statement": "OpenTanuki.apolarPairing_eq_coeff_differentialOperator",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f, g \\in F[x_1, \\dots, x_n]$. Then the apolar pairing $\\langle f, g \\rangle$ is the constant term of $g(\\partial) f$, where $g(\\partial)$ substitutes $\\partial / \\partial x_i$ for $x_i$."
+  },
+  {
+   "id": "apolar-pairing-linear-form-pow",
+   "title": "Apolar pairing with linear form powers",
+   "statement": "OpenTanuki.apolarPairing_linearForm_pow",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\ell \\in F^n$, let $g \\in F[x_1, \\dots, x_n]$ have homogeneous component $g_d$ of degree $d$, and let $\\ell(x) \\coloneqq \\sum_i \\ell_i x_i$. Then $\\langle \\ell(x)^d, g \\rangle = d! \\, g_d(\\ell)$."
+  },
+  {
+   "id": "apolarity-lemma",
+   "title": "Apolarity lemma",
+   "statement": "OpenTanuki.apolarity_lemma",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $f \\in F[x_1, \\dots, x_n]$ be homogeneous of degree $d$ with $d!$ nonzero in $F$, and let $\\ell_1, \\dots, \\ell_r \\in F^n$. Then the homogeneous vanishing ideal of $\\ell_1, \\dots, \\ell_r$ is contained in the apolar ideal of $f$ if and only if $f = \\sum_t c_t (\\sum_i \\ell_{t,i} x_i)^d$ for some $c_1, \\dots, c_r \\in F$."
+  },
+  {
+   "id": "differential-operator-total-degree-le",
+   "title": "Differential operators keep degree",
+   "statement": "OpenTanuki.differentialOperator_totalDegree_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f, g \\in F[x_1, \\dots, x_n]$. Then $g(\\partial) f$ has total degree at most that of $f$, where $g(\\partial)$ substitutes $\\partial / \\partial x_i$ for $x_i$."
+  },
+  {
+   "id": "mem-apolar-ideal-iff-differential-operator-eq-zero",
+   "title": "Apolar ideal in characteristic zero",
+   "statement": "OpenTanuki.mem_apolarIdeal_iff_differentialOperator_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field of characteristic zero and let $f, g \\in F[x_1, \\dots, x_n]$. Then $g$ lies in the apolar ideal of $f$ if and only if $g(\\partial) f = 0$, where $g(\\partial)$ substitutes $\\partial / \\partial x_i$ for $x_i$."
+  },
+  {
+   "id": "mem-apolar-ideal-iff-differential-operator-eq-zero-of-total",
+   "title": "Apolar ideal as differential annihilator",
+   "statement": "OpenTanuki.mem_apolarIdeal_iff_differentialOperator_eq_zero_of_totalDegree_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $f \\in F[x_1, \\dots, x_n]$ have total degree at most $d$, where $d!$ is nonzero in $F$, and let $g \\in F[x_1, \\dots, x_n]$. Then $g$ lies in the apolar ideal of $f$ if and only if $g(\\partial) f = 0$, where $g(\\partial)$ substitutes $\\partial / \\partial x_i$ for $x_i$."
+  },
+  {
+   "id": "mem-apolar-ideal-of-degree-lt",
+   "title": "High-degree operators annihilate a form",
+   "statement": "OpenTanuki.mem_apolarIdeal_of_degree_lt",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Apolarity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Apolarity.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $f \\in F[x_1, \\dots, x_n]$ be homogeneous of degree $d$, and let $g$ be homogeneous of degree $k > d$. Then $g$ lies in the apolar ideal of $f$."
+  },
+  {
+   "id": "exists-bilinear-common-zero-extension",
+   "title": "Common zero of few bilinear forms",
+   "statement": "OpenTanuki.exists_bilinear_common_zero_extension",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/BilinearZero.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/BilinearZero.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $n \\ge 0$, and let $A_1, \\dots, A_r$ be $(n+1) \\times (n+1)$ matrices over $F$ with $r \\le 2n$. Then there are a field extension $K$ of $F$ and nonzero $x, y \\in K^{n+1}$ with $x^{\\mathsf{T}} A_i y = 0$ for every $i$."
+  },
+  {
+   "id": "apolar-length-le-mul-cactus-rank",
+   "title": "Ranestad-Schreyer bound",
+   "statement": "OpenTanuki.apolarLength_le_mul_cactusRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "informal": "Let $F$ be an infinite field and let $f \\in F[x_0, \\dots, x_n]$ be homogeneous, with apolar ideal generated by homogeneous elements of degree at most $\\delta$. Then the length of the apolar algebra of $f$ is at most $\\delta$ times the cactus rank of $f$."
+  },
+  {
+   "id": "exists-finite-apolar-scheme",
+   "title": "Forms have finite apolar schemes",
+   "statement": "OpenTanuki.exists_finite_apolar_scheme",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "informal": "Let $F$ be an infinite field and let $f \\in F[x_0, \\dots, x_n]$ be homogeneous. Then some homogeneous ideal contained in the apolar ideal of $f$ defines a finite projective scheme."
+  },
+  {
+   "id": "exists-regular-homogeneous-of-span",
+   "title": "Regular element of a prescribed degree",
+   "statement": "OpenTanuki.exists_regular_homogeneous_of_span",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.IsProjectivelySaturated"
+   ],
+   "informal": "Let $F$ be an infinite field, let $P$ be a polynomial ring over $F$ in finitely many variables, let $I$ be a saturated ideal of $P$, and let $J$ be an ideal that contains a power of each variable and is generated by homogeneous elements of degree at most $\\delta$. Then $J$ contains a homogeneous element of degree $\\delta$ that is a nonzerodivisor on $P/I$."
+  },
+  {
+   "id": "finite-apolar-algebra",
+   "title": "Apolar algebra is finite-dimensional",
+   "statement": "OpenTanuki.finite_apolarAlgebra",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f \\in F[x_1, \\dots, x_n]$ be homogeneous. Then the quotient of $F[x_1, \\dots, x_n]$ by the apolar ideal of $f$ is finite-dimensional over $F$."
+  },
+  {
+   "id": "is-projectively-saturated-iff-irrelevant-pow",
+   "title": "Saturation by irrelevant ideal powers",
+   "statement": "OpenTanuki.isProjectivelySaturated_iff_irrelevantPow",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $P$ be a polynomial ring over $F$ with irrelevant ideal $\\mathfrak{m}$ generated by the variables, and let $I$ be an ideal of $P$. Then $I$ is saturated, that is, $x_i p \\in I$ for all variables $x_i$ implies $p \\in I$, if and only if $\\mathfrak{m}^a p \\subseteq I$ implies $p \\in I$ for every $a \\ge 0$."
+  },
+  {
+   "id": "point-vanishing-ideal-has-projective-length",
+   "title": "Scheme of finitely many points",
+   "statement": "OpenTanuki.pointVanishingIdeal_hasProjectiveLength",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "informal": "Let $F$ be an infinite field and let $\\ell_1, \\dots, \\ell_r \\in F^n$ be nonzero. Then the homogeneous vanishing ideal of $\\ell_1, \\dots, \\ell_r$ defines a finite projective scheme of some length $s \\le r$."
+  },
+  {
+   "id": "ranestad-schreyer-bound",
+   "title": "Ranestad-Schreyer bound for one scheme",
+   "statement": "OpenTanuki.ranestad_schreyer_bound",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.HasProjectiveLength"
+   ],
+   "informal": "Let $F$ be an infinite field, let $f \\in F[x_1, \\dots, x_n]$ be homogeneous, with apolar ideal generated by homogeneous elements of degree at most $\\delta$, and let $I$ be a homogeneous ideal contained in the apolar ideal of $f$ that defines a finite projective scheme of length $s$. Then the length of the apolar algebra of $f$ is at most $\\delta s$."
+  },
+  {
+   "id": "ranestad-schreyer-cactus-rank",
+   "title": "Ranestad-Schreyer cactus rank bound",
+   "statement": "OpenTanuki.ranestad_schreyer_cactusRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Cactus.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Cactus.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.HasProjectiveLength"
+   ],
+   "informal": "Let $F$ be an infinite field, let $f \\in F[x_1, \\dots, x_n]$ be homogeneous, with apolar ideal generated by homogeneous elements of degree at most $\\delta$, and suppose some finite projective scheme is apolar to $f$. Then the length of the apolar algebra of $f$ is at most $\\delta$ times the cactus rank of $f$."
+  },
+  {
+   "id": "finrank-pow-sup-span-le-of-mul-eq",
+   "title": "Adjoining a quotient of filtered elements",
+   "statement": "OpenTanuki.finrank_pow_sup_span_le_of_mul_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/FilteredExtension.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/FilteredExtension.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $K$ be an $F$-algebra that is an integral domain, let $V$ be an $F$-subspace of $K$ with $1 \\in V$ and every power $V^a$ finite-dimensional, and let $a, b, w \\in K$ with $a \\in V$ nonzero, $b \\in V^2$, and $aw = b$. Then $\\dim_F (V + Fw)^t \\le 2 \\dim_F V^t$ for every $t \\ge 0$."
+  },
+  {
+   "id": "finrank-pow-sup-span-le-of-quadratic",
+   "title": "Adjoining a filtered quadratic root",
+   "statement": "OpenTanuki.finrank_pow_sup_span_le_of_quadratic",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/FilteredExtension.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/FilteredExtension.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $K$ be an $F$-algebra that is an integral domain, let $V$ be an $F$-subspace of $K$ with $1 \\in V$ and every power $V^a$ finite-dimensional, and let $w \\in K$ be a root of a nonzero polynomial $q_0 + q_1 X + q_2 X^2$ with $q_i \\in V^{2-i}$. Then $\\dim_F (V + Fw)^t \\le 2 \\dim_F V^t$ for every $t \\ge 0$."
+  },
+  {
+   "id": "finite-quotient-of-hilbert-function-zero",
+   "title": "Eventually zero Hilbert function",
+   "statement": "OpenTanuki.finite_quotient_of_hilbertFunction_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/HilbertFunction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/HilbertFunction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $P$ be a polynomial ring over $F$ in finitely many variables, and let $I$ be a homogeneous ideal of $P$ with $h_I(k) = 0$ for all $k \\ge N$, where $h_J(k)$ is the dimension of the degree-$k$ part of $P/J$. Then $P/I$ is finite-dimensional over $F$."
+  },
+  {
+   "id": "finrank-ideal-quotient-le",
+   "title": "Further quotients are smaller",
+   "statement": "OpenTanuki.finrank_idealQuotient_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/HilbertFunction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/HilbertFunction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $P$ be a polynomial ring over $F$, and let $I \\subseteq J$ be ideals of $P$ with $P/I$ finite-dimensional. Then $\\dim_F P/J \\le \\dim_F P/I$."
+  },
+  {
+   "id": "finrank-quotient-cut",
+   "title": "Dimension of a regular cut",
+   "statement": "OpenTanuki.finrank_quotient_cut",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/HilbertFunction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/HilbertFunction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $P$ be a polynomial ring over $F$ in finitely many variables, let $I$ be a homogeneous ideal of $P$ with $h_I(k) = s$ for all $k \\ge N$, where $h_J(k)$ is the dimension of the degree-$k$ part of $P/J$, and let $g$ be homogeneous of degree $d$ and a nonzerodivisor on $P/I$. Then $P/(I + (g))$ is finite-dimensional over $F$ of dimension $ds$."
+  },
+  {
+   "id": "finrank-quotient-eq-sum-hilbert-function",
+   "title": "Dimension as a Hilbert function sum",
+   "statement": "OpenTanuki.finrank_quotient_eq_sum_hilbertFunction",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/HilbertFunction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/HilbertFunction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $P$ be a polynomial ring over $F$ in finitely many variables, and let $I$ be a homogeneous ideal of $P$ with $h_I(k) = 0$ for all $k \\ge N$, where $h_J(k)$ is the dimension of the degree-$k$ part of $P/J$. Then $\\dim_F P/I = \\sum_{k < N} h_I(k)$."
+  },
+  {
+   "id": "hilbert-function-cut-add",
+   "title": "Hilbert function of a regular cut",
+   "statement": "OpenTanuki.hilbertFunction_cut_add",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/HilbertFunction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/HilbertFunction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $P$ be a polynomial ring over $F$ in finitely many variables, let $I$ be a homogeneous ideal of $P$, and let $g$ be homogeneous of degree $d$ and a nonzerodivisor on $P/I$. Then $h_{I + (g)}(d + k) + h_I(k) = h_I(d + k)$ for every $k \\ge 0$, where $h_J(k)$ is the dimension of the degree-$k$ part of $P/J$."
+  },
+  {
+   "id": "hilbert-function-cut-of-lt",
+   "title": "Cuts leave low degrees unchanged",
+   "statement": "OpenTanuki.hilbertFunction_cut_of_lt",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/HilbertFunction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/HilbertFunction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $P$ be a polynomial ring over $F$, let $I$ be a homogeneous ideal of $P$, and let $g$ be homogeneous of degree $d$. Then $h_{I + (g)}(k) = h_I(k)$ for every $k < d$, where $h_J(k)$ is the dimension of the degree-$k$ part of $P/J$."
+  },
+  {
+   "id": "exp-factorial-mul-coeff-linear-form-pow",
+   "title": "Coefficients of linear form powers",
+   "statement": "OpenTanuki.expFactorial_mul_coeff_linearForm_pow",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Waring.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Waring.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\ell \\in F^n$, and let $\\gamma \\in \\mathbb{N}^n$ with $\\gamma_1 + \\dots + \\gamma_n = d$. Then $\\gamma! \\, c_\\gamma = d! \\prod_i \\ell_i^{\\gamma_i}$, where $\\gamma! \\coloneqq \\prod_i \\gamma_i!$ and $c_\\gamma$ is the coefficient of $x^\\gamma$ in $(\\sum_i \\ell_i x_i)^d$."
+  },
+  {
+   "id": "le-waring-rank",
+   "title": "Waring rank lower bound",
+   "statement": "OpenTanuki.le_waringRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Waring.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Waring.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.HasWaringDecomposition"
+   ],
+   "informal": "Let $F$ be a field and let $f \\in F[x_1, \\dots, x_n]$ have a Waring decomposition as a form of degree $d$, such that every such decomposition has length at least $q$. Then the Waring rank of $f$ as a form of degree $d$ is at least $q$."
+  },
+  {
+   "id": "lower-exp-apply",
+   "title": "Coordinates of a lowered exponent",
+   "statement": "OpenTanuki.lowerExp_apply",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Waring.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Waring.lean"
+    }
+   ],
+   "informal": "Let $\\gamma \\in \\mathbb{N}^n$ and $1 \\le i \\le n$. Then the exponent vector obtained from $\\gamma$ by removing one factor of $x_i$ has $j$-th coordinate $\\max(\\gamma_j - 1, 0)$ for $j = i$ and $\\gamma_j$ for $j \\ne i$."
+  },
+  {
+   "id": "rank-catalecticant-le",
+   "title": "Catalecticant bound for a decomposition",
+   "statement": "OpenTanuki.rank_catalecticant_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Waring.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Waring.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f \\in F[x_1, \\dots, x_n]$ have a Waring decomposition of length $r$ as a form of degree $a + b$. Then the catalecticant of $f$ with rows of degree $a$ and columns of degree $b$ has rank at most $r$."
+  },
+  {
+   "id": "rank-catalecticant-le-waring-rank",
+   "title": "Catalecticant bound on Waring rank",
+   "statement": "OpenTanuki.rank_catalecticant_le_waringRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Waring.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Waring.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.HasWaringDecomposition"
+   ],
+   "informal": "Let $F$ be a field and let $f \\in F[x_1, \\dots, x_n]$ have some Waring decomposition as a form of degree $a + b$. Then the catalecticant of $f$ with rows of degree $a$ and columns of degree $b$ has rank at most the Waring rank of $f$ as a form of degree $a + b$."
+  },
+  {
+   "id": "rank-catalecticant-linear-form-pow-le",
+   "title": "Rank-one catalecticant of a power",
+   "statement": "OpenTanuki.rank_catalecticant_linearForm_pow_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Polynomial/Waring.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Polynomial/Waring.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $\\ell \\in F^n$, let $c \\in F$, and let $a, b \\ge 0$. Then the catalecticant of $c (\\sum_i \\ell_i x_i)^{a+b}$ with rows of degree $a$ and columns of degree $b$ has rank at most $1$."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "def-has-projective-length",
+   "title": "Projective length of an ideal",
+   "declaration": "OpenTanuki.HasProjectiveLength",
+   "informal": "A homogeneous ideal $I$ of a polynomial ring over a field has projective length $s$ when it is projectively saturated and its Hilbert function satisfies $h_I(k) = s$ for all sufficiently large $k$."
+  },
+  {
+   "id": "def-has-waring-decomposition",
+   "title": "Existence of a Waring decomposition",
+   "declaration": "OpenTanuki.HasWaringDecomposition",
+   "informal": "A polynomial $f$ has a Waring decomposition of degree $d$ and length $r$ when at least one such decomposition exists."
+  },
+  {
+   "id": "def-is-projectively-saturated",
+   "title": "Projectively saturated ideal",
+   "declaration": "OpenTanuki.IsProjectivelySaturated",
+   "informal": "An ideal $I$ of a polynomial ring over a field is projectively saturated when every polynomial $p$ with $x_i p \\in I$ for all variables $x_i$ lies in $I$."
+  },
+  {
+   "id": "def-monomials",
+   "title": "Monomials of a given degree",
+   "declaration": "OpenTanuki.Monomials",
+   "informal": "For $n, a \\in \\mathbb{N}$, the monomials of degree $a$ are the exponent vectors $\\alpha \\in \\mathbb{N}^n$ with $\\alpha_1 + \\dots + \\alpha_n = a$."
+  },
+  {
+   "id": "def-waring-decomposition",
+   "title": "Waring decomposition of a form",
+   "declaration": "OpenTanuki.WaringDecomposition",
+   "informal": "For a polynomial $f \\in F[x_1, \\dots, x_n]$ and $d, r \\in \\mathbb{N}$, a Waring decomposition of $f$ of degree $d$ and length $r$ consists of scalars $c_t \\in F$ and vectors $\\ell_t \\in F^n$ for $t < r$ with $f = \\sum_t c_t\\, (\\ell_t \\cdot x)^d$."
+  },
+  {
+   "id": "def-apolar-ideal",
+   "title": "Apolar ideal of a polynomial",
+   "declaration": "OpenTanuki.apolarIdeal",
+   "informal": "For a polynomial $f \\in F[x_1, \\dots, x_n]$, the apolar ideal $f^\\perp$ is the ideal of polynomials $g$ with $\\langle f, qg \\rangle = 0$ for every polynomial $q$."
+  },
+  {
+   "id": "def-apolar-length",
+   "title": "Length of the apolar algebra",
+   "declaration": "OpenTanuki.apolarLength",
+   "informal": "For a polynomial $f \\in F[x_1, \\dots, x_n]$ over a field $F$, the apolar length is $\\dim_F\\, F[x_1, \\dots, x_n] / f^\\perp$."
+  },
+  {
+   "id": "def-apolar-pairing",
+   "title": "Apolar pairing of polynomials",
+   "declaration": "OpenTanuki.apolarPairing",
+   "informal": "For polynomials $f, g \\in F[x_1, \\dots, x_n]$, write $f_\\alpha$ and $g_\\alpha$ for the coefficients of $x^\\alpha$ and $\\alpha! \\coloneqq \\prod_i \\alpha_i!$; the apolar pairing is $\\langle f, g \\rangle \\coloneqq \\sum_\\alpha \\alpha!\\, f_\\alpha\\, g_\\alpha$, linear in $g$."
+  },
+  {
+   "id": "def-cactus-rank",
+   "title": "Cactus rank of a polynomial",
+   "declaration": "OpenTanuki.cactusRank",
+   "informal": "For a polynomial $f \\in F[x_1, \\dots, x_n]$ over a field $F$, the cactus rank is the least $s$ such that some homogeneous ideal of projective length $s$ is contained in the apolar ideal $f^\\perp$."
+  },
+  {
+   "id": "def-catalecticant",
+   "title": "Catalecticant matrix",
+   "declaration": "OpenTanuki.catalecticant",
+   "informal": "For a polynomial $f \\in F[x_1, \\dots, x_n]$ with coefficient $f_\\gamma$ at $x^\\gamma$ and $a, b \\in \\mathbb{N}$, the catalecticant is the matrix with rows indexed by monomials $\\alpha$ of degree $a$, columns indexed by monomials $\\beta$ of degree $b$, and entries $(\\alpha + \\beta)!\\, f_{\\alpha + \\beta}$."
+  },
+  {
+   "id": "def-differential-operator",
+   "title": "Differential operator of a polynomial",
+   "declaration": "OpenTanuki.differentialOperator",
+   "informal": "For a field $F$, the differential operator is the $F$-algebra homomorphism $g \\mapsto g(\\partial)$ from $F[x_1, \\dots, x_n]$ to the $F$-linear operators on $F[x_1, \\dots, x_n]$ that substitutes the commuting partial derivatives $\\partial / \\partial x_i$ for the variables $x_i$."
+  },
+  {
+   "id": "def-exp-factorial",
+   "title": "Factorial of an exponent vector",
+   "declaration": "OpenTanuki.expFactorial",
+   "informal": "For an exponent vector $\\gamma \\in \\mathbb{N}^n$, the factorial is $\\gamma! \\coloneqq \\prod_i \\gamma_i!$."
+  },
+  {
+   "id": "def-filtered-polynomial",
+   "title": "Filtered polynomials over a subspace",
+   "declaration": "OpenTanuki.filteredPolynomial",
+   "informal": "For an $F$-subspace $V$ of a commutative $F$-algebra $K$ and $t \\in \\mathbb{N}$, the filtered polynomials of degree $t$ are the polynomials $p \\in K[X]$ of degree at most $t$ whose coefficient of $X^i$ lies in $V^{t-i}$ for each $i \\le t$."
+  },
+  {
+   "id": "def-hilbert-function",
+   "title": "Hilbert function of a polynomial quotient",
+   "declaration": "OpenTanuki.hilbertFunction",
+   "informal": "For an ideal $I$ of a polynomial ring $P$ over a field $F$, the Hilbert function $h_I(k)$ is the dimension over $F$ of the image in $P / I$ of the homogeneous polynomials of degree $k$."
+  },
+  {
+   "id": "def-linear-form",
+   "title": "Linear form of a vector",
+   "declaration": "OpenTanuki.linearForm",
+   "informal": "For a vector $\\ell \\in F^n$, the linear form is $\\ell \\cdot x \\coloneqq \\sum_i \\ell_i x_i \\in F[x_1, \\dots, x_n]$."
+  },
+  {
+   "id": "def-lower-exp",
+   "title": "Lowering one exponent by one",
+   "declaration": "OpenTanuki.lowerExp",
+   "informal": "For an exponent vector $\\gamma \\in \\mathbb{N}^n$ and an index $i$, the lowered vector is $\\gamma - e_i$ with truncated subtraction, which lowers $\\gamma_i$ by one when $\\gamma_i > 0$ and leaves $\\gamma$ unchanged otherwise."
+  },
+  {
+   "id": "def-point-vanishing-ideal",
+   "title": "Homogeneous ideal of finitely many points",
+   "declaration": "OpenTanuki.pointVanishingIdeal",
+   "informal": "For vectors $\\ell_1, \\dots, \\ell_r \\in F^n$, the point ideal is the largest homogeneous ideal of $F[x_1, \\dots, x_n]$ contained in the ideal of polynomials that vanish at every $\\ell_t$, which is the ideal of their projective points when the vectors are nonzero."
+  },
+  {
+   "id": "def-quotient-degree-piece",
+   "title": "Degree piece of a polynomial quotient",
+   "declaration": "OpenTanuki.quotientDegreePiece",
+   "informal": "For an ideal $I$ of a polynomial ring $P$ over a field and $k \\in \\mathbb{N}$, the degree piece is the image in $P / I$ of the homogeneous polynomials of degree $k$."
+  },
+  {
+   "id": "def-waring-rank",
+   "title": "Waring rank",
+   "declaration": "OpenTanuki.waringRank",
+   "informal": "The Waring rank of a polynomial $f$ as a form of degree $d$ is the least $r$ such that $f$ has a Waring decomposition of degree $d$ and length $r$, or $0$ when no such decomposition exists."
+  }
+ ]
+}

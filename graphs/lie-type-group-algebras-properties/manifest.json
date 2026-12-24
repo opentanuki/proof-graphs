@@ -1,0 +1,1308 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the group algebras of the simple groups of Lie type",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Groups",
+   "Catalogue.Properties.Families.GroupAndRepresentationAlgebras",
+   "Catalogue.Properties.ProjectiveSpecialLinearGroupAlgebras",
+   "Catalogue.Properties.OddDimensionalOrthogonalGroupAlgebras",
+   "Catalogue.Properties.ProjectiveSymplecticGroupAlgebras",
+   "Catalogue.Properties.PlusTypeOrthogonalGroupAlgebras",
+   "Catalogue.Properties.ChevalleyGroupAlgebrasE6",
+   "Catalogue.Properties.ChevalleyGroupAlgebrasE7",
+   "Catalogue.Properties.ChevalleyGroupAlgebrasE8",
+   "Catalogue.Properties.ChevalleyGroupAlgebrasF4",
+   "Catalogue.Properties.ChevalleyGroupAlgebrasG2",
+   "Catalogue.Properties.ProjectiveSpecialUnitaryGroupAlgebras",
+   "Catalogue.Properties.MinusTypeOrthogonalGroupAlgebras",
+   "Catalogue.Properties.SteinbergGroupAlgebras2E6",
+   "Catalogue.Properties.SteinbergTrialityGroupAlgebras",
+   "Catalogue.Properties.SuzukiGroupAlgebras",
+   "Catalogue.Properties.SmallReeGroupAlgebras",
+   "Catalogue.Properties.LargeReeGroupAlgebras",
+   "Catalogue.Properties.OddDimensionalOrthogonalGroups",
+   "Catalogue.Properties.ProjectiveSymplecticGroups",
+   "Catalogue.Properties.PlusTypeOrthogonalGroups",
+   "Catalogue.Properties.ProjectiveSpecialUnitaryGroups",
+   "Catalogue.Properties.MinusTypeOrthogonalGroups"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when it is a semisimple module over itself, that is, a direct sum of simple left ideals."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative, or abelian for a group, when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-cyclic-group",
+   "title": "Cyclic group",
+   "declaration": "Catalogue.Properties.IsCyclicGroup",
+   "informal": "A group $G$ is cyclic when one element generates it."
+  },
+  {
+   "id": "def-psl",
+   "title": "Projective special linear group",
+   "declaration": "Catalogue.ProjectiveSpecialLinearGroups",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $K$, the projective special linear group $A_n(K) = \\mathrm{PSL}_{n+1}(K)$ is the group of the $(n+1) \\times (n+1)$ matrices over $K$ of determinant $1$ modulo its center."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it is finite-dimensional and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate."
+  },
+  {
+   "id": "def-psl-alg",
+   "title": "Group algebra of $A_n(K) = \\mathrm{PSL}_{n+1}(K)$",
+   "declaration": "Catalogue.ProjectiveSpecialLinearGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$ and a field $K$, the group algebra $R[A_n(K) = \\mathrm{PSL}_{n+1}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in A_n(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-bn-alg",
+   "title": "Group algebra of $B_n(K) = \\Omega_{2n+1}(K)$",
+   "declaration": "Catalogue.OddDimensionalOrthogonalGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$ and a field $K$, the group algebra $R[B_n(K) = \\Omega_{2n+1}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in B_n(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-psp-alg",
+   "title": "Group algebra of $C_n(K) = \\mathrm{PSp}_{2n}(K)$",
+   "declaration": "Catalogue.ProjectiveSymplecticGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$ and a field $K$, the group algebra $R[C_n(K) = \\mathrm{PSp}_{2n}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in C_n(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-dn-alg",
+   "title": "Group algebra of $D_n(K) = \\mathrm{P}\\Omega^+_{2n}(K)$",
+   "declaration": "Catalogue.PlusTypeOrthogonalGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$ and a field $K$, the group algebra $R[D_n(K) = \\mathrm{P}\\Omega^+_{2n}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in D_n(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-e6-alg",
+   "title": "Group algebra of $E_6(K)$",
+   "declaration": "Catalogue.ChevalleyGroupAlgebrasE6",
+   "informal": "For a commutative ring $R$ and a field $K$, the group algebra $R[E_6(K)]$ is the free $R$-module with basis $e_g$ for $g \\in E_6(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-e7-alg",
+   "title": "Group algebra of $E_7(K)$",
+   "declaration": "Catalogue.ChevalleyGroupAlgebrasE7",
+   "informal": "For a commutative ring $R$ and a field $K$, the group algebra $R[E_7(K)]$ is the free $R$-module with basis $e_g$ for $g \\in E_7(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-e8-alg",
+   "title": "Group algebra of $E_8(K)$",
+   "declaration": "Catalogue.ChevalleyGroupAlgebrasE8",
+   "informal": "For a commutative ring $R$ and a field $K$, the group algebra $R[E_8(K)]$ is the free $R$-module with basis $e_g$ for $g \\in E_8(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-f4-alg",
+   "title": "Group algebra of $F_4(K)$",
+   "declaration": "Catalogue.ChevalleyGroupAlgebrasF4",
+   "informal": "For a commutative ring $R$ and a field $K$, the group algebra $R[F_4(K)]$ is the free $R$-module with basis $e_g$ for $g \\in F_4(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-g2-alg",
+   "title": "Group algebra of $G_2(K)$",
+   "declaration": "Catalogue.ChevalleyGroupAlgebrasG2",
+   "informal": "For a commutative ring $R$ and a field $K$, the group algebra $R[G_2(K)]$ is the free $R$-module with basis $e_g$ for $g \\in G_2(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-psu-alg",
+   "title": "Group algebra of ${}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)$",
+   "declaration": "Catalogue.ProjectiveSpecialUnitaryGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n, f \\in \\mathbb{N}$ and a prime $p$ with $q \\coloneqq p^f$, the group algebra $R[{}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)]$ is the free $R$-module with basis $e_g$ for $g \\in {}^2A_n(q^2)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-dnm-alg",
+   "title": "Group algebra of ${}^2D_n(K) = \\mathrm{P}\\Omega^-_{2n}(K)$",
+   "declaration": "Catalogue.MinusTypeOrthogonalGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, a field $K$, and $a \\in K$, the group algebra $R[{}^2D_n(K) = \\mathrm{P}\\Omega^-_{2n}(K)]$ is the free $R$-module with basis $e_g$ for $g \\in {}^2D_n(K)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-e62-alg",
+   "title": "Group algebra of ${}^2E_6(q^2)$",
+   "declaration": "Catalogue.SteinbergGroupAlgebras2E6",
+   "informal": "For a commutative ring $R$ and a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$, the group algebra $R[{}^2E_6(q^2)]$ is the free $R$-module with basis $e_g$ for $g \\in {}^2E_6(q^2)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-d43-alg",
+   "title": "Group algebra of ${}^3D_4(q^3)$",
+   "declaration": "Catalogue.SteinbergTrialityGroupAlgebras",
+   "informal": "For a commutative ring $R$ and a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$, the group algebra $R[{}^3D_4(q^3)]$ is the free $R$-module with basis $e_g$ for $g \\in {}^3D_4(q^3)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-sz-alg",
+   "title": "Group algebra of ${}^2B_2(q)$",
+   "declaration": "Catalogue.SuzukiGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$, the group algebra $R[{}^2B_2(q)]$ is the free $R$-module with basis $e_g$ for $g \\in {}^2B_2(q)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-ree-alg",
+   "title": "Group algebra of ${}^2G_2(q)$",
+   "declaration": "Catalogue.SmallReeGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$ with $q \\coloneqq 3^{2n+1}$, the group algebra $R[{}^2G_2(q)]$ is the free $R$-module with basis $e_g$ for $g \\in {}^2G_2(q)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-lree-alg",
+   "title": "Group algebra of ${}^2F_4(q)$",
+   "declaration": "Catalogue.LargeReeGroupAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$, the group algebra $R[{}^2F_4(q)]$ is the free $R$-module with basis $e_g$ for $g \\in {}^2F_4(q)$ and product $e_ge_h \\coloneqq e_{gh}$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "psl-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000546"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[A_n(K) = \\mathrm{PSL}_{n+1}(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "psl-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000546"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[A_n(K) = \\mathrm{PSL}_{n+1}(K)]$ is associative."
+  },
+  {
+   "id": "psl-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000546"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq A_n(K) = \\mathrm{PSL}_{n+1}(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "psl-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000546"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[A_n(K) = \\mathrm{PSL}_{n+1}(K)]$ is Frobenius."
+  },
+  {
+   "id": "bn-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000547"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[B_n(K) = \\Omega_{2n+1}(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "bn-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000547"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[B_n(K) = \\Omega_{2n+1}(K)]$ is associative."
+  },
+  {
+   "id": "bn-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000547"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq B_n(K) = \\Omega_{2n+1}(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "bn-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000547"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[B_n(K) = \\Omega_{2n+1}(K)]$ is Frobenius."
+  },
+  {
+   "id": "psp-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ProjectiveSymplecticGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000548"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSymplecticGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[C_n(K) = \\mathrm{PSp}_{2n}(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "psp-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ProjectiveSymplecticGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000548"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSymplecticGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[C_n(K) = \\mathrm{PSp}_{2n}(K)]$ is associative."
+  },
+  {
+   "id": "psp-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ProjectiveSymplecticGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000548"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSymplecticGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq C_n(K) = \\mathrm{PSp}_{2n}(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "psp-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ProjectiveSymplecticGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000548"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSymplecticGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[C_n(K) = \\mathrm{PSp}_{2n}(K)]$ is Frobenius."
+  },
+  {
+   "id": "dn-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000549"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[D_n(K) = \\mathrm{P}\\Omega^+_{2n}(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "dn-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000549"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ and a field $K$. Then the group algebra $R[D_n(K) = \\mathrm{P}\\Omega^+_{2n}(K)]$ is associative."
+  },
+  {
+   "id": "dn-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000549"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq D_n(K) = \\mathrm{P}\\Omega^+_{2n}(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "dn-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000549"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ and a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[D_n(K) = \\mathrm{P}\\Omega^+_{2n}(K)]$ is Frobenius."
+  },
+  {
+   "id": "e6-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE6.isUnital",
+   "catalogue": [
+    "O000550"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE6.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[E_6(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "e6-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE6.isAssociative",
+   "catalogue": [
+    "O000550"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE6.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[E_6(K)]$ is associative."
+  },
+  {
+   "id": "e6-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE6.isSemisimple",
+   "catalogue": [
+    "O000550"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE6.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq E_6(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "e6-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE6.isFrobenius",
+   "catalogue": [
+    "O000550"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE6.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[E_6(K)]$ is Frobenius."
+  },
+  {
+   "id": "e7-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE7.isUnital",
+   "catalogue": [
+    "O000551"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE7.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[E_7(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "e7-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE7.isAssociative",
+   "catalogue": [
+    "O000551"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE7.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[E_7(K)]$ is associative."
+  },
+  {
+   "id": "e7-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE7.isSemisimple",
+   "catalogue": [
+    "O000551"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE7.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq E_7(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "e7-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE7.isFrobenius",
+   "catalogue": [
+    "O000551"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE7.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[E_7(K)]$ is Frobenius."
+  },
+  {
+   "id": "e8-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE8.isUnital",
+   "catalogue": [
+    "O000552"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE8.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[E_8(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "e8-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE8.isAssociative",
+   "catalogue": [
+    "O000552"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE8.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[E_8(K)]$ is associative."
+  },
+  {
+   "id": "e8-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE8.isSemisimple",
+   "catalogue": [
+    "O000552"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE8.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq E_8(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "e8-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasE8.isFrobenius",
+   "catalogue": [
+    "O000552"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasE8.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[E_8(K)]$ is Frobenius."
+  },
+  {
+   "id": "f4-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasF4.isUnital",
+   "catalogue": [
+    "O000553"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasF4.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[F_4(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "f4-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasF4.isAssociative",
+   "catalogue": [
+    "O000553"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasF4.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[F_4(K)]$ is associative."
+  },
+  {
+   "id": "f4-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasF4.isSemisimple",
+   "catalogue": [
+    "O000553"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasF4.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq F_4(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "f4-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasF4.isFrobenius",
+   "catalogue": [
+    "O000553"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasF4.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[F_4(K)]$ is Frobenius."
+  },
+  {
+   "id": "g2-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasG2.isUnital",
+   "catalogue": [
+    "O000554"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasG2.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[G_2(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "g2-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasG2.isAssociative",
+   "catalogue": [
+    "O000554"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasG2.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a field $K$. Then the group algebra $R[G_2(K)]$ is associative."
+  },
+  {
+   "id": "g2-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasG2.isSemisimple",
+   "catalogue": [
+    "O000554"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasG2.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq G_2(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "g2-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ChevalleyGroupAlgebrasG2.isFrobenius",
+   "catalogue": [
+    "O000554"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ChevalleyGroupAlgebrasG2.lean"
+    }
+   ],
+   "informal": "Fix a field $K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[G_2(K)]$ is Frobenius."
+  },
+  {
+   "id": "psu-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.ProjectiveSpecialUnitaryGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000555"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialUnitaryGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n, f \\in \\mathbb{N}$ and a prime $p$ with $q \\coloneqq p^f$. Then the group algebra $R[{}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "psu-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.ProjectiveSpecialUnitaryGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000555"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialUnitaryGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n, f \\in \\mathbb{N}$ and a prime $p$ with $q \\coloneqq p^f$. Then the group algebra $R[{}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)]$ is associative."
+  },
+  {
+   "id": "psu-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.ProjectiveSpecialUnitaryGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000555"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialUnitaryGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n, f \\in \\mathbb{N}$ and a prime $p$ with $q \\coloneqq p^f$, and let $F$ be a field in which the order of $G \\coloneqq {}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "psu-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.ProjectiveSpecialUnitaryGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000555"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialUnitaryGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n, f \\in \\mathbb{N}$ and a prime $p$ with $q \\coloneqq p^f$, and let $F$ be a field. Then the group algebra $F[{}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)]$ is Frobenius."
+  },
+  {
+   "id": "dnm-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000556"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$, a field $K$, and $a \\in K$. Then the group algebra $R[{}^2D_n(K) = \\mathrm{P}\\Omega^-_{2n}(K)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "dnm-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000556"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$, a field $K$, and $a \\in K$. Then the group algebra $R[{}^2D_n(K) = \\mathrm{P}\\Omega^-_{2n}(K)]$ is associative."
+  },
+  {
+   "id": "dnm-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000556"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$, a field $K$, and $a \\in K$ with $K$ finite, and let $F$ be a field in which the order of $G \\coloneqq {}^2D_n(K) = \\mathrm{P}\\Omega^-_{2n}(K)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "dnm-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.MinusTypeOrthogonalGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000556"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$, a field $K$, and $a \\in K$ with $K$ finite, and let $F$ be a field. Then the group algebra $F[{}^2D_n(K) = \\mathrm{P}\\Omega^-_{2n}(K)]$ is Frobenius."
+  },
+  {
+   "id": "e62-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.SteinbergGroupAlgebras2E6.isUnital",
+   "catalogue": [
+    "O000557"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergGroupAlgebras2E6.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$. Then the group algebra $R[{}^2E_6(q^2)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "e62-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.SteinbergGroupAlgebras2E6.isAssociative",
+   "catalogue": [
+    "O000557"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergGroupAlgebras2E6.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$. Then the group algebra $R[{}^2E_6(q^2)]$ is associative."
+  },
+  {
+   "id": "e62-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.SteinbergGroupAlgebras2E6.isSemisimple",
+   "catalogue": [
+    "O000557"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergGroupAlgebras2E6.lean"
+    }
+   ],
+   "informal": "Fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$, and let $F$ be a field in which the order of $G \\coloneqq {}^2E_6(q^2)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "e62-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.SteinbergGroupAlgebras2E6.isFrobenius",
+   "catalogue": [
+    "O000557"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergGroupAlgebras2E6.lean"
+    }
+   ],
+   "informal": "Fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$, and let $F$ be a field. Then the group algebra $F[{}^2E_6(q^2)]$ is Frobenius."
+  },
+  {
+   "id": "d43-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.SteinbergTrialityGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000558"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergTrialityGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$. Then the group algebra $R[{}^3D_4(q^3)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "d43-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.SteinbergTrialityGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000558"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergTrialityGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$. Then the group algebra $R[{}^3D_4(q^3)]$ is associative."
+  },
+  {
+   "id": "d43-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.SteinbergTrialityGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000558"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergTrialityGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$, and let $F$ be a field in which the order of $G \\coloneqq {}^3D_4(q^3)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "d43-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.SteinbergTrialityGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000558"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SteinbergTrialityGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix a prime $p$ and $f \\in \\mathbb{N}$ with $q \\coloneqq p^f$, and let $F$ be a field. Then the group algebra $F[{}^3D_4(q^3)]$ is Frobenius."
+  },
+  {
+   "id": "sz-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.SuzukiGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000559"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SuzukiGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$. Then the group algebra $R[{}^2B_2(q)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "sz-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.SuzukiGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000559"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SuzukiGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$. Then the group algebra $R[{}^2B_2(q)]$ is associative."
+  },
+  {
+   "id": "sz-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.SuzukiGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000559"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SuzukiGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$, and let $F$ be a field in which the order of $G \\coloneqq {}^2B_2(q)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "sz-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.SuzukiGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000559"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SuzukiGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$, and let $F$ be a field. Then the group algebra $F[{}^2B_2(q)]$ is Frobenius."
+  },
+  {
+   "id": "ree-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.SmallReeGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000560"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SmallReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ with $q \\coloneqq 3^{2n+1}$. Then the group algebra $R[{}^2G_2(q)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "ree-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.SmallReeGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000560"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SmallReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ with $q \\coloneqq 3^{2n+1}$. Then the group algebra $R[{}^2G_2(q)]$ is associative."
+  },
+  {
+   "id": "ree-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.SmallReeGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000560"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SmallReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ with $q \\coloneqq 3^{2n+1}$, and let $F$ be a field in which the order of $G \\coloneqq {}^2G_2(q)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "ree-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.SmallReeGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000560"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SmallReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ with $q \\coloneqq 3^{2n+1}$, and let $F$ be a field. Then the group algebra $F[{}^2G_2(q)]$ is Frobenius."
+  },
+  {
+   "id": "lree-alg-unital",
+   "title": "Unital",
+   "statement": "Catalogue.LargeReeGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000561"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LargeReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$. Then the group algebra $R[{}^2F_4(q)]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "lree-alg-associative",
+   "title": "Associative",
+   "statement": "Catalogue.LargeReeGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000561"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LargeReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, and fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$. Then the group algebra $R[{}^2F_4(q)]$ is associative."
+  },
+  {
+   "id": "lree-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "statement": "Catalogue.LargeReeGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000561"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LargeReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$, and let $F$ be a field in which the order of $G \\coloneqq {}^2F_4(q)$ is not zero. Then $F[G]$ is semisimple."
+  },
+  {
+   "id": "lree-alg-frobenius",
+   "title": "Frobenius",
+   "statement": "Catalogue.LargeReeGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000561"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LargeReeGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Fix $n \\in \\mathbb{N}$ with $q \\coloneqq 2^{2n+1}$, and let $F$ be a field. Then the group algebra $F[{}^2F_4(q)]$ is Frobenius."
+  },
+  {
+   "id": "psl-not-commute",
+   "title": "Two transvections that do not commute in PSL",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.exists_not_commute",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 1$ and let $K$ be a field. Then the images in $A_n(K) = \\mathrm{PSL}_{n+1}(K)$ of the transvections $E \\coloneqq 1 + e_{01}$ and $F \\coloneqq 1 + e_{10}$ do not commute."
+  },
+  {
+   "id": "psl-not-abelian",
+   "title": "PSL is not abelian",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.group_not_isCommutative",
+   "catalogue": [
+    "O000502"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 1$ and let $K$ be a field. Then the group $A_n(K) = \\mathrm{PSL}_{n+1}(K)$ is not abelian."
+  },
+  {
+   "id": "psl-not-cyclic",
+   "title": "PSL is not cyclic",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.group_not_isCyclicGroup",
+   "catalogue": [
+    "O000502"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 1$ and let $K$ be a field. Then the group $A_n(K) = \\mathrm{PSL}_{n+1}(K)$ is not cyclic."
+  },
+  {
+   "id": "psl-alg-not-commutative",
+   "title": "Not commutative",
+   "statement": "Catalogue.ProjectiveSpecialLinearGroupAlgebras.not_isCommutative",
+   "catalogue": [
+    "O000546"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearGroupAlgebras.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 1$, let $K$ be a field, and let $R$ be a nonzero commutative ring. Then the group algebra $R[A_n(K)]$ is not commutative."
+  },
+  {
+   "id": "ga-not-commutative",
+   "title": "Noncommuting elements give a noncommutative algebra",
+   "statement": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nonzero semiring and $M$ a monoid with elements $g, h$ such that $gh \\neq hg$. Then the monoid algebra $R[M]$ is not commutative."
+  },
+  {
+   "id": "ga-monoid-unital",
+   "title": "Monoid algebras are unital",
+   "statement": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a semiring and $M$ a monoid. Then the monoid algebra $R[M]$ is unital, with identity $e_1$."
+  },
+  {
+   "id": "ga-monoid-associative",
+   "title": "Monoid algebras are associative",
+   "statement": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean"
+    }
+   ],
+   "informal": "Let $R$ be a semiring and $M$ a monoid. Then the monoid algebra $R[M]$ is associative."
+  },
+  {
+   "id": "ga-maschke",
+   "title": "Maschke's theorem",
+   "statement": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and $G$ a finite group whose order is not zero in $F$. Then the group algebra $F[G]$ is semisimple."
+  },
+  {
+   "id": "ga-frobenius",
+   "title": "Group algebras are Frobenius",
+   "statement": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and $G$ a finite group. Then the group algebra $F[G]$ is Frobenius, with the linear form taking the coefficient of $e_1$."
+  },
+  {
+   "id": "bn-not-commute",
+   "title": "Two elements that do not commute",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroups.exists_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 2$ and let $K$ be a field. Then $B_n(K) = \\Omega_{2n+1}(K)$ has two elements that do not commute."
+  },
+  {
+   "id": "bn-alg-not-commutative",
+   "title": "Not commutative",
+   "statement": "Catalogue.OddDimensionalOrthogonalGroups.groupAlgebra_not_isCommutative",
+   "catalogue": [
+    "O000547"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 2$, let $K$ be a field, and let $R$ be a nonzero commutative ring. Then the group algebra $R[B_n(K)]$ is not commutative."
+  },
+  {
+   "id": "psp-not-commute",
+   "title": "Two elements that do not commute",
+   "statement": "Catalogue.ProjectiveSymplecticGroups.exists_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSymplecticGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 1$ and let $K$ be a field. Then $C_n(K) = \\mathrm{PSp}_{2n}(K)$ has two elements that do not commute."
+  },
+  {
+   "id": "psp-alg-not-commutative",
+   "title": "Not commutative",
+   "statement": "Catalogue.ProjectiveSymplecticGroups.groupAlgebra_not_isCommutative",
+   "catalogue": [
+    "O000548"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSymplecticGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 1$, let $K$ be a field, and let $R$ be a nonzero commutative ring. Then the group algebra $R[C_n(K)]$ is not commutative."
+  },
+  {
+   "id": "dn-not-commute",
+   "title": "Two elements that do not commute",
+   "statement": "Catalogue.PlusTypeOrthogonalGroups.exists_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 3$ and let $K$ be a field. Then $D_n(K) = \\mathrm{P}\\Omega^+_{2n}(K)$ has two elements that do not commute."
+  },
+  {
+   "id": "dn-alg-not-commutative",
+   "title": "Not commutative",
+   "statement": "Catalogue.PlusTypeOrthogonalGroups.groupAlgebra_not_isCommutative",
+   "catalogue": [
+    "O000549"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PlusTypeOrthogonalGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 3$, let $K$ be a field, and let $R$ be a nonzero commutative ring. Then the group algebra $R[D_n(K)]$ is not commutative."
+  },
+  {
+   "id": "psu-not-commute",
+   "title": "Two elements that do not commute",
+   "statement": "Catalogue.ProjectiveSpecialUnitaryGroups.exists_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialUnitaryGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 2$, let $p$ be a prime, and let $q \\coloneqq p^f$. Then ${}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)$ has two elements that do not commute."
+  },
+  {
+   "id": "psu-alg-not-commutative",
+   "title": "Not commutative",
+   "statement": "Catalogue.ProjectiveSpecialUnitaryGroups.groupAlgebra_not_isCommutative",
+   "catalogue": [
+    "O000555"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialUnitaryGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 2$, let $p$ be a prime with $q \\coloneqq p^f$, and let $R$ be a nonzero commutative ring. Then the group algebra $R[{}^2A_n(q^2)]$ is not commutative."
+  },
+  {
+   "id": "dnm-not-commute",
+   "title": "Two elements that do not commute",
+   "statement": "Catalogue.MinusTypeOrthogonalGroups.exists_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 4$, let $K$ be a field, and let $a \\in K$. Then ${}^2D_n(K) = \\mathrm{P}\\Omega^-_{2n}(K)$ has two elements that do not commute."
+  },
+  {
+   "id": "dnm-alg-not-commutative",
+   "title": "Not commutative",
+   "statement": "Catalogue.MinusTypeOrthogonalGroups.groupAlgebra_not_isCommutative",
+   "catalogue": [
+    "O000556"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroups.lean"
+    }
+   ],
+   "informal": "Let $n \\geq 4$, let $K$ be a field, let $a \\in K$, and let $R$ be a nonzero commutative ring. Then the group algebra $R[{}^2D_n(K)]$ is not commutative."
+  }
+ ]
+}

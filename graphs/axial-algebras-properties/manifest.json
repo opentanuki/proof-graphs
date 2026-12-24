@@ -1,0 +1,104 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the axial algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Nonassociative",
+   "Catalogue.Properties.NortonSakumaAlgebra3a",
+   "Catalogue.Properties.MatsuoAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-3a",
+   "title": "Norton-Sakuma algebra 3A",
+   "declaration": "Catalogue.NortonSakumaAlgebra3a",
+   "informal": "For a field $F$ of characteristic zero, $3A$ is $F^4$ with basis $a_{-1}, a_0, a_1, u_\\rho$ and the products $a_i a_i \\coloneqq a_i$, $u_\\rho u_\\rho \\coloneqq u_\\rho$, $a_i a_j \\coloneqq (2a_i + 2a_j + a_k)/2^5 - (3^3 \\cdot 5/2^{11}) u_\\rho$ and $a_i u_\\rho = u_\\rho a_i \\coloneqq (2a_i - a_j - a_k)/3^2 + (5/2^5) u_\\rho$ for $\\{i, j, k\\} = \\{-1, 0, 1\\}$."
+  },
+  {
+   "id": "def-matsuo",
+   "title": "Matsuo algebra",
+   "declaration": "Catalogue.MatsuoAlgebras",
+   "informal": "For a partial linear space $\\Gamma$ with three points on each line, a field $F$ in which $2$ is invertible, and $\\eta \\in F$, $M_\\eta(\\Gamma)$ has one basis element $a_p$ for each point and the products $a_p a_p \\coloneqq a_p$, $a_p a_q \\coloneqq (\\eta/2)(a_p + a_q - a_r)$ for distinct collinear $p, q$ with third point $r$, and $a_p a_q \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-structalg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T = (T_{ijk})$ with $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk} e_k$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "3a-commutative",
+   "title": "3A is commutative",
+   "informal": "Let $F$ be a field of characteristic zero. Then the Norton-Sakuma algebra $3A$ is commutative.",
+   "statement": "Catalogue.NortonSakumaAlgebra3a.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonSakumaAlgebra3a.lean"
+    }
+   ],
+   "catalogue": [
+    "O000222"
+   ]
+  },
+  {
+   "id": "3a-unital",
+   "title": "3A is unital",
+   "informal": "Let $F$ be a field of characteristic zero. Then the Norton-Sakuma algebra $3A$ is unital, with identity $\\frac{16}{21}(a_{-1} + a_0 + a_1) + \\frac{9}{14} u_\\rho$.",
+   "statement": "Catalogue.NortonSakumaAlgebra3a.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonSakumaAlgebra3a.lean"
+    }
+   ],
+   "catalogue": [
+    "O000222"
+   ]
+  },
+  {
+   "id": "matsuo-commutative",
+   "title": "Matsuo algebras are commutative",
+   "informal": "Let $F$ be a field in which $2$ is invertible, $\\eta \\in F$, and $\\Gamma$ a partial linear space with three points on each line, such as a Fischer space. Then the Matsuo algebra $M_\\eta(\\Gamma)$ is commutative.",
+   "statement": "Catalogue.MatsuoAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MatsuoAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000223"
+   ]
+  },
+  {
+   "id": "axial-unital-tensor-sum",
+   "title": "An identity from structure constants",
+   "informal": "Let $R$ be a commutative ring, $T$ structure constants of size $d$, and $u \\in R^d$ with $\\sum_i u_i T_{ijk} = \\sum_i u_i T_{jik} = \\delta_{jk}$ for all $j, k$. Then $\\mathrm{StructAlg}(R, T)$ is unital, with identity $\\sum_i u_i e_i$.",
+   "statement": "Catalogue.Properties.Nonassoc.isUnital_of_tensor_sum",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Nonassociative.lean"
+    }
+   ]
+  }
+ ]
+}

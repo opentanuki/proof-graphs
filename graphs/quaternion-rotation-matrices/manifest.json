@@ -1,124 +1,221 @@
 {
-  "schema_version": 1,
-  "title": "Operation counts of the rotation matrix of a quaternion",
-  "lean": {
-    "project": "../../checkouts/quaternion-complexity",
-    "modules": [
-      "QuaternionComplexity.Hom.Front",
-      "QuaternionComplexity.Rot.Front",
-      "QuaternionComplexity.Rot.Quadratic"
-    ],
-    "repository": {
-      "url": "https://github.com/algebraity/quaternion-complexity",
-      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+ "schema_version": 1,
+ "title": "Operation counts of the rotation matrix of a quaternion",
+ "lean": {
+  "project": "../../checkouts/quaternion-complexity",
+  "modules": [
+   "QuaternionComplexity.Hom.Front",
+   "QuaternionComplexity.Rot.Front",
+   "QuaternionComplexity.Rot.Quadratic",
+   "QuaternionComplexity.Front"
+  ],
+  "repository": {
+   "url": "https://github.com/algebraity/quaternion-complexity",
+   "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+  }
+ },
+ "nodes": [
+  {
+   "id": "general-front",
+   "title": "The front of the rotation matrix in straight-line programs",
+   "statement": "QuaternionComplexity.rotation_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Hom/Front.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
     }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000025"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that compute the rotation matrix $R(q)$ from the four coordinates of $q$ consists of $(9, 15)$ and $(10, 12)$."
   },
-  "nodes": [
+  {
+   "id": "general-total",
+   "title": "The rotation matrix costs 22 in straight-line programs",
+   "statement": "QuaternionComplexity.rotation_22",
+   "sources": [
     {
-      "id": "general-front",
-      "title": "The front of the rotation matrix in straight-line programs",
-      "statement": "QuaternionComplexity.rotation_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Hom/Front.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000025"
-      ]
-    },
-    {
-      "id": "general-total",
-      "title": "The rotation matrix costs 22 in straight-line programs",
-      "statement": "QuaternionComplexity.rotation_22",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Hom/Front.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000026"
-      ]
-    },
-    {
-      "id": "affine-front",
-      "title": "The front of the rotation matrix with affine factors",
-      "statement": "QuaternionComplexity.homRotation_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Hom/Front.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000027"
-      ]
-    },
-    {
-      "id": "affine-total",
-      "title": "The rotation matrix costs 22 with affine factors",
-      "statement": "QuaternionComplexity.homRotation_22",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Hom/Front.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000028"
-      ]
-    },
-    {
-      "id": "unit-front",
-      "title": "The front for unit quaternions with affine factors",
-      "statement": "QuaternionComplexity.unitRotation_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Rot/Front.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Rot/Front.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000029",
-        "R000030"
-      ]
-    },
-    {
-      "id": "quadratic-front",
-      "title": "The front for unit quaternions with quadratic intermediates",
-      "statement": "QuaternionComplexity.unitQuadratic_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Rot/Quadratic.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Rot/Quadratic.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000031"
-      ]
-    },
-    {
-      "id": "quadratic-total",
-      "title": "The rotation matrix of a unit quaternion costs 20",
-      "statement": "QuaternionComplexity.unitQuadratic_20",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Rot/Quadratic.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Rot/Quadratic.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000032"
-      ]
+     "label": "Lean source QuaternionComplexity/Hom/Front.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
     }
-  ]
+   ],
+   "catalogue": [
+    "P000004",
+    "R000026"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that computes the rotation matrix $R(q)$ from the four coordinates of $q$ is $22$."
+  },
+  {
+   "id": "affine-front",
+   "title": "The front of the rotation matrix with affine factors",
+   "statement": "QuaternionComplexity.homRotation_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Hom/Front.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000027"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs $(p, g)$ for which the rotation matrix has an affine-factor program over $F$ with $p$ products and $g$ additions consists of $(9, 15)$ and $(10, 12)$."
+  },
+  {
+   "id": "affine-total",
+   "title": "The rotation matrix costs 22 with affine factors",
+   "statement": "QuaternionComplexity.homRotation_22",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Hom/Front.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Hom/Front.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000028"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the least $p + g$ over the pairs $(p, g)$ for which the rotation matrix has an affine-factor program over $F$ with $p$ products and $g$ additions is $22$."
+  },
+  {
+   "id": "unit-front",
+   "title": "The front for unit quaternions with affine factors",
+   "statement": "QuaternionComplexity.unitRotation_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Rot/Front.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Rot/Front.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000029",
+    "R000030"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs $(p, g)$ for which the rotation matrix has a unit-sphere affine-factor program over $F$ with $p$ products and $g$ additions consists of $(9, 11)$ and $(10, 10)$."
+  },
+  {
+   "id": "quadratic-front",
+   "title": "The front for unit quaternions with quadratic intermediates",
+   "statement": "QuaternionComplexity.unitQuadratic_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Rot/Quadratic.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Rot/Quadratic.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000031"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs $(m, k)$ for which the rotation matrix has a unit-sphere quadratic program over $F$ with $m$ proper products and $k$ other operations consists of $(9, 11)$ and $(10, 10)$."
+  },
+  {
+   "id": "quadratic-total",
+   "title": "The rotation matrix of a unit quaternion costs 20",
+   "statement": "QuaternionComplexity.unitQuadratic_20",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Rot/Quadratic.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Rot/Quadratic.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000032"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the least $m + k$ over the pairs $(m, k)$ for which the rotation matrix has a unit-sphere quadratic program over $F$ with $m$ proper products and $k$ other operations is $20$."
+  },
+  {
+   "id": "front-pair",
+   "title": "A two-point Pareto front",
+   "informal": "Let $A$ be a predicate on pairs of nonnegative integers, and let $a$, $b$, $c$, and $d$ be nonnegative integers with $a < c$ and $d < b$ such that $A$ holds at $(a, b)$ and at $(c, d)$ and every pair $(p, g)$ at which $A$ holds has $a \\le p$ and $b \\le g$, or $c \\le p$ and $d \\le g$. Then $(a, b)$ and $(c, d)$ form the Pareto front of $A$.",
+   "statement": "QuaternionComplexity.front_pair",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity.Front",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Front.lean#L5"
+    }
+   ],
+   "catalogue": [
+    "P000004"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "rotation-matrix",
+   "title": "The rotation matrix",
+   "declaration": "QuaternionComplexity.rotation",
+   "informal": "For a commutative ring $R$ and $q = (q_0, q_1, q_2, q_3) \\in R^4$, $R(q)$ is the $3 \\times 3$ matrix with rows $(q_0^2 + q_1^2 - q_2^2 - q_3^2,\\ 2(q_1 q_2 - q_0 q_3),\\ 2(q_1 q_3 + q_0 q_2))$, $(2(q_1 q_2 + q_0 q_3),\\ q_0^2 - q_1^2 + q_2^2 - q_3^2,\\ 2(q_2 q_3 - q_0 q_1))$, and $(2(q_1 q_3 - q_0 q_2),\\ 2(q_2 q_3 + q_0 q_1),\\ q_0^2 - q_1^2 - q_2^2 + q_3^2)$, the matrix of $v \\mapsto q v \\bar q$ on pure quaternions, with its nine entries as outputs."
+  },
+  {
+   "id": "dyadic-program",
+   "title": "Dyadic straight-line program",
+   "declaration": "QuaternionComplexity.Program",
+   "informal": "A dyadic straight-line program with $n$ inputs, $d$ outputs, $p$ products, and $g$ additions starts from the $n$ input wires, appends $p$ products $uv$ and $g$ gates $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$ in any order, where $u$ and $v$ are earlier wires, possibly equal, and outputs $d$ wires, each possibly negated."
+  },
+  {
+   "id": "general-at",
+   "title": "Programs at given counts",
+   "declaration": "QuaternionComplexity.GeneralAt",
+   "informal": "For a field $F$, a map $f \\colon F^n \\to F^d$, and $p, g \\ge 0$, $f$ is computed at counts $(p, g)$ by dyadic straight-line programs if some dyadic straight-line program over $F$ with $n$ inputs, $d$ outputs, exactly $p$ products, and exactly $g$ additions outputs $f(x)$ for every $x \\in F^n$."
+  },
+  {
+   "id": "affine-factors",
+   "title": "Affine factors",
+   "declaration": "QuaternionComplexity.Net.strict",
+   "informal": "A dyadic straight-line program over a field $F$ whose inputs are given as functions of $x \\in F^4$ has affine factors if both factors of every product, as functions of $x$, have the form $b + a_0 x_0 + a_1 x_1 + a_2 x_2 + a_3 x_3$ with $a_0, \\ldots, a_3, b \\in F$."
+  },
+  {
+   "id": "affine-rotation-program",
+   "title": "Affine-factor rotation program",
+   "declaration": "QuaternionComplexity.HomRotationAt",
+   "informal": "For a field $F$ and $p, g \\ge 0$, the rotation matrix has an affine-factor program over $F$ with $p$ products and $g$ additions if some dyadic straight-line program over $F$ with inputs $q_0, q_1, q_2, q_3$, exactly $p$ products, and exactly $g$ additions has affine factors and outputs the nine entries of $R(q)$ for every $q \\in F^4$."
+  },
+  {
+   "id": "unit-rotation-program",
+   "title": "Unit-sphere affine-factor rotation program",
+   "declaration": "QuaternionComplexity.UnitRotationAt",
+   "informal": "For a field $F$ and $p, g \\ge 0$, the rotation matrix has a unit-sphere affine-factor program over $F$ with $p$ products and $g$ additions if some dyadic straight-line program over $F$ with inputs $q_0, q_1, q_2, q_3, 1$, exactly $p$ products, and exactly $g$ additions has affine factors and outputs the nine entries of $R(q)$ for every $q \\in F^4$ with $q_0^2 + q_1^2 + q_2^2 + q_3^2 = 1$."
+  },
+  {
+   "id": "ambient-polynomial",
+   "title": "Ambient polynomial of a wire",
+   "declaration": "QuaternionComplexity.Net.ambient",
+   "informal": "For a dyadic straight-line program with inputs $x_0, x_1, x_2, x_3, 1$, the ambient polynomial $P_w$ of a wire $w$ is the polynomial over $\\mathbb{Q}$ in $x_0, \\ldots, x_3$ obtained by running the program on polynomials, so that a gate $\\alpha u + \\beta v$ gives $\\alpha P_u + \\beta P_v$ and a product $uv$ gives $P_u P_v$."
+  },
+  {
+   "id": "quadratic-program",
+   "title": "Quadratic program",
+   "declaration": "QuaternionComplexity.Net.quadratic",
+   "informal": "A dyadic straight-line program with inputs $x_0, x_1, x_2, x_3, 1$ is quadratic if the ambient polynomial of each of its wires has total degree at most $2$."
+  },
+  {
+   "id": "proper-products",
+   "title": "Proper products",
+   "declaration": "QuaternionComplexity.Net.proper",
+   "informal": "For a dyadic straight-line program with inputs $x_0, x_1, x_2, x_3, 1$, its number of proper products is the number of its products $uv$ for which neither of the ambient polynomials $P_u$ and $P_v$ has total degree $0$."
+  },
+  {
+   "id": "unit-quadratic-program",
+   "title": "Unit-sphere quadratic rotation program",
+   "declaration": "QuaternionComplexity.UnitQuadraticAt",
+   "informal": "For a field $F$ and $m, k \\ge 0$, the rotation matrix has a unit-sphere quadratic program over $F$ with $m$ proper products and $k$ other operations if some quadratic dyadic straight-line program over $F$ with inputs $q_0, q_1, q_2, q_3, 1$, exactly $m$ proper products, and numbers $p$ of products and $g$ of additions with $p + g = m + k$ outputs the nine entries of $R(q)$ for every $q \\in F^4$ with $q_0^2 + q_1^2 + q_2^2 + q_3^2 = 1$."
+  },
+  {
+   "id": "pareto-front",
+   "title": "Pareto front",
+   "declaration": "QuaternionComplexity.IsFront",
+   "informal": "For a predicate $A$ on pairs of nonnegative integers and a list $P$ of such pairs, $P$ is the Pareto front of $A$ if $A$ holds at every pair in $P$, every pair $(p, g)$ at which $A$ holds has $p \\ge p'$ and $g \\ge g'$ for some $(p', g')$ in $P$, and any two pairs $(p, g)$ and $(p', g')$ in $P$ with $p \\le p'$ and $g \\le g'$ are equal."
+  },
+  {
+   "id": "least-total",
+   "title": "Least total",
+   "declaration": "QuaternionComplexity.OptimalTotal",
+   "informal": "For a predicate $A$ on pairs of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g \\ge k$ at every pair $(p, g)$ at which $A$ holds and $p + g = k$ at some such pair."
+  }
+ ]
 }

@@ -1,0 +1,611 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Borel subgroups and the affine general linear groups over finite fields",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Groups",
+   "Catalogue.AffineGroupsOfTheLine",
+   "Catalogue.Properties.Support.GroupFamilies",
+   "Catalogue.Properties.Support.GroupFamiliesAffine",
+   "Catalogue.Properties.AffineGroupsOfTheLine",
+   "Catalogue.BorelSubgroupsOverFiniteFields",
+   "Catalogue.Properties.BorelSubgroupsOverFiniteFields",
+   "Catalogue.AffineGeneralLinearGroupsOverFiniteFields",
+   "Catalogue.Properties.AffineGeneralLinearGroupsOverFiniteFields",
+   "Catalogue.BorelSubgroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.BorelSubgroupAlgebrasOverFiniteFields",
+   "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.AffineGeneralLinearGroupAlgebrasOverFiniteFields"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-commutative",
+   "title": "Abelian",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $G$ with a multiplication is abelian (commutative) when $xy = yx$ for all $x, y \\in G$."
+  },
+  {
+   "id": "def-cyclic",
+   "title": "Cyclic group",
+   "declaration": "Catalogue.Properties.IsCyclicGroup",
+   "informal": "A group $G$ is cyclic when some $g \\in G$ generates it, that is, every element of $G$ is a power $g^k$ with $k \\in \\mathbb{Z}$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent group",
+   "declaration": "Catalogue.Properties.IsNilpotentGroup",
+   "informal": "A group $G$ is nilpotent when its upper central series reaches $G$."
+  },
+  {
+   "id": "def-solvable",
+   "title": "Solvable group",
+   "declaration": "Catalogue.Properties.IsSolvableGroup",
+   "informal": "A group $G$ is solvable when its derived series $G \\supseteq [G, G] \\supseteq \\cdots$ reaches the trivial subgroup."
+  },
+  {
+   "id": "def-supersolvable",
+   "title": "Supersolvable group",
+   "declaration": "Catalogue.Properties.IsSupersolvableGroup",
+   "informal": "A group $G$ is supersolvable when it has a finite series $1 = H_0 \\leq H_1 \\leq \\cdots \\leq H_m = G$ of subgroups normal in $G$ with every quotient $H_{i+1}/H_i$ cyclic."
+  },
+  {
+   "id": "def-perfect",
+   "title": "Perfect group",
+   "declaration": "Catalogue.Properties.IsPerfectGroup",
+   "informal": "A group $G$ is perfect when its commutator subgroup $[G, G]$ is $G$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when it is a semisimple module over itself, a direct sum of simple left ideals."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it is finite-dimensional and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate."
+  },
+  {
+   "id": "def-agl1",
+   "title": "Affine group of the line AGL_1(K)",
+   "declaration": "Catalogue.AffineGroupsOfTheLine",
+   "informal": "For a field $K$, the affine group $\\mathrm{AGL}_1(K)$ of the line is the group of the maps $x \\mapsto \\alpha x + \\beta$ of $K$ with $\\alpha \\in K^\\times$ and $\\beta \\in K$ under composition."
+  },
+  {
+   "id": "def-borel",
+   "title": "Borel subgroup B_n(K)",
+   "declaration": "Catalogue.BorelSubgroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a field $K$, the Borel subgroup $B_n(K)$ is the group of the invertible upper triangular $n \\times n$ matrices over $K$."
+  },
+  {
+   "id": "def-agl",
+   "title": "Affine general linear group AGL_n(K)",
+   "declaration": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields",
+   "informal": "For $n \\geq 1$ and a field $K$, the affine general linear group $\\mathrm{AGL}_n(K) \\coloneqq K^n \\rtimes \\mathrm{GL}_n(K)$ is the group of the maps $x \\mapsto A x + b$ of $K^n$ with $A \\in \\mathrm{GL}_n(K)$ and $b \\in K^n$."
+  },
+  {
+   "id": "def-borel-alg",
+   "title": "Group algebra of B_n(K)",
+   "declaration": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields",
+   "informal": "For $n \\geq 1$, a field $K$, and a commutative ring $R$, the group algebra $R[B_n(K)]$ is the free $R$-module with basis $e_g$ for $g \\in B_n(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-agl-alg",
+   "title": "Group algebra of AGL_n(K)",
+   "declaration": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields",
+   "informal": "For $n \\geq 1$, a field $K$, and a commutative ring $R$, the group algebra $R[\\mathrm{AGL}_n(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{AGL}_n(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "agl1-solvable",
+   "title": "AGL_1(K) is solvable",
+   "informal": "Let $K$ be a field. Then $\\mathrm{AGL}_1(K)$ is solvable.",
+   "statement": "Catalogue.AffineGroupsOfTheLine.isSolvableGroup",
+   "catalogue": [
+    "O000715"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGroupsOfTheLine.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl1-supersolvable",
+   "title": "AGL_1(K) is supersolvable for prime |K|",
+   "informal": "Let $K$ be a finite field of prime order. Then $\\mathrm{AGL}_1(K)$ is supersolvable.",
+   "statement": "Catalogue.AffineGroupsOfTheLine.isSupersolvableGroup",
+   "catalogue": [
+    "O000715"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGroupsOfTheLine.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl1-not-abelian",
+   "title": "AGL_1(K) is not abelian for |K| ≥ 3",
+   "informal": "Let $K$ be a finite field with at least three elements. Then $\\mathrm{AGL}_1(K)$ is not abelian.",
+   "statement": "Catalogue.AffineGroupsOfTheLine.not_isCommutative",
+   "catalogue": [
+    "O000715"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGroupsOfTheLine.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl1-not-nilpotent",
+   "title": "AGL_1(K) is not nilpotent for |K| ≥ 3",
+   "informal": "Let $K$ be a finite field with at least three elements. Then $\\mathrm{AGL}_1(K)$ is not nilpotent.",
+   "statement": "Catalogue.AffineGroupsOfTheLine.not_isNilpotentGroup",
+   "catalogue": [
+    "O000715"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGroupsOfTheLine.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl1-not-simple",
+   "title": "AGL_1(K) is not simple for |K| ≥ 3",
+   "informal": "Let $K$ be a finite field with at least three elements. Then $\\mathrm{AGL}_1(K)$ is not simple, since the translations form a proper nontrivial normal subgroup.",
+   "statement": "Catalogue.AffineGroupsOfTheLine.not_isSimpleGroup",
+   "catalogue": [
+    "O000715"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGroupsOfTheLine.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl1-not-perfect",
+   "title": "AGL_1(K) is not perfect",
+   "informal": "Let $K$ be a field. Then $\\mathrm{AGL}_1(K)$ is not perfect.",
+   "statement": "Catalogue.AffineGroupsOfTheLine.not_isPerfectGroup",
+   "catalogue": [
+    "O000715"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGroupsOfTheLine.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-solvable",
+   "title": "B_n(K) is solvable",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$. Then $B_n(K)$ is solvable.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.isSolvableGroup",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-abelian",
+   "title": "B_1(K) is abelian",
+   "informal": "Let $K$ be a field. Then $B_1(K)$ is abelian.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-not-abelian",
+   "title": "B_n(K) is not abelian for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $B_n(K)$ is not abelian.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-cyclic",
+   "title": "B_1(K) is cyclic",
+   "informal": "Let $K$ be a finite field. Then $B_1(K)$ is cyclic.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.isCyclicGroup_one",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-nilpotent",
+   "title": "B_1(K) is nilpotent",
+   "informal": "Let $K$ be a field. Then $B_1(K)$ is nilpotent.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.isNilpotentGroup_one",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-not-nilpotent",
+   "title": "B_n(K) is not nilpotent for n ≥ 2, |K| ≥ 3",
+   "informal": "Let $K$ be a finite field with at least three elements and $n \\geq 2$. Then $B_n(K)$ is not nilpotent.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.not_isNilpotentGroup",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-not-simple",
+   "title": "B_n(K) is not simple for n ≥ 3",
+   "informal": "Let $K$ be a finite field and $n \\geq 3$. Then $B_n(K)$ is not simple.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.not_isSimpleGroup",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-not-perfect",
+   "title": "B_n(K) is not perfect for n ≥ 2",
+   "informal": "Let $K$ be a finite field and $n \\geq 2$. Then $B_n(K)$ is not perfect.",
+   "statement": "Catalogue.BorelSubgroupsOverFiniteFields.not_isPerfectGroup",
+   "catalogue": [
+    "O000731"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-not-abelian",
+   "title": "AGL_n(K) is not abelian for n ≥ 2",
+   "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{AGL}_n(K)$ is not abelian.",
+   "statement": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000738"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-solvable-one",
+   "title": "AGL_1(K) is solvable",
+   "informal": "Let $K$ be a field. Then $\\mathrm{AGL}_1(K)$ is solvable.",
+   "statement": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields.isSolvableGroup_one",
+   "catalogue": [
+    "O000738"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-solvable-two",
+   "title": "AGL_2(K) is solvable for |K| ≤ 3",
+   "informal": "Let $K$ be a finite field with at most three elements. Then $\\mathrm{AGL}_2(K)$ is solvable.",
+   "statement": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields.isSolvableGroup_two",
+   "catalogue": [
+    "O000738"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-not-solvable",
+   "title": "AGL_n(K) is not solvable for n ≥ 3",
+   "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{AGL}_n(K)$ is not solvable, since it contains $\\mathrm{GL}_n(K)$.",
+   "statement": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields.not_isSolvableGroup",
+   "catalogue": [
+    "O000738"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-not-simple",
+   "title": "AGL_n(K) is not simple for n ≥ 2",
+   "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{AGL}_n(K)$ is not simple, since the translations form a proper nontrivial normal subgroup.",
+   "statement": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields.not_isSimpleGroup",
+   "catalogue": [
+    "O000738"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-not-perfect",
+   "title": "AGL_n(K) is not perfect for n ≤ 2",
+   "informal": "Let $K$ be a finite field and $1 \\leq n \\leq 2$. Then $\\mathrm{AGL}_n(K)$ is not perfect.",
+   "statement": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields.not_isPerfectGroup",
+   "catalogue": [
+    "O000738"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-perfect",
+   "title": "AGL_n(F_2) is perfect for n ≥ 3",
+   "informal": "Let $K$ be a field with two elements and $n \\geq 3$. Then $\\mathrm{AGL}_n(K)$ is perfect.",
+   "statement": "Catalogue.AffineGeneralLinearGroupsOverFiniteFields.isPerfectGroup_of_card_two",
+   "catalogue": [
+    "O000738"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupsOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-alg-of",
+   "title": "R[B_n(K)] is the group algebra of B_n(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[B_n(K)]$ is, as an $R$-algebra, the group algebra of $B_n(K)$.",
+   "statement": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000770"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[B_n(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000770"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[B_n(K)]$ is associative.",
+   "statement": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000770"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $B_n(K)$ is not zero. Then the group algebra $F[B_n(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000770"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[B_n(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000770"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-alg-commutative",
+   "title": "Commutative for n = 1",
+   "informal": "Let $K$ be a field and $R$ a commutative ring. Then the group algebra $R[B_1(K)]$ is commutative.",
+   "statement": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields.isCommutative_one",
+   "catalogue": [
+    "O000770"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "borel-alg-not-commutative",
+   "title": "Not commutative for n ≥ 3",
+   "informal": "Let $K$ be a field, $n \\geq 3$, and $R$ a nonzero commutative ring. Then the group algebra $R[B_n(K)]$ is not commutative.",
+   "statement": "Catalogue.BorelSubgroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000770"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BorelSubgroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-alg-of",
+   "title": "R[AGL_n(K)] is the group algebra of AGL_n(K)",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the algebra $R[\\mathrm{AGL}_n(K)]$ is, as an $R$-algebra, the group algebra of $\\mathrm{AGL}_n(K)$.",
+   "statement": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.algebraOf",
+   "catalogue": [
+    "O000777"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-alg-of-line",
+   "title": "R[AGL_1(K)] is the group algebra of the affine group of the line",
+   "informal": "Let $R$ be a commutative ring and $K$ a field. Then the algebra $R[\\mathrm{AGL}_1(K)]$ is, as an $R$-algebra, the group algebra of the affine group of the line over $K$.",
+   "statement": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.algebraOf_line",
+   "catalogue": [
+    "O000777"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{AGL}_n(K)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.isUnital",
+   "catalogue": [
+    "O000777"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $K$ a field, and $n \\geq 1$. Then the group algebra $R[\\mathrm{AGL}_n(K)]$ is associative.",
+   "statement": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.isAssociative",
+   "catalogue": [
+    "O000777"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field in which the order of $\\mathrm{AGL}_n(K)$ is not zero. Then the group algebra $F[\\mathrm{AGL}_n(K)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.isSemisimple",
+   "catalogue": [
+    "O000777"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K$ be a finite field and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[\\mathrm{AGL}_n(K)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.isFrobenius",
+   "catalogue": [
+    "O000777"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "agl-alg-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $K$ be a field, $n \\geq 2$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{AGL}_n(K)]$ is not commutative.",
+   "statement": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.not_isCommutative",
+   "catalogue": [
+    "O000777"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineGeneralLinearGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  }
+ ]
+}

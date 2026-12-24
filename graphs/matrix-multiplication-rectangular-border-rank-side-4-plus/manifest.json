@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "title": "Border rank of rectangular matrix multiplication with sides of at least 4",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "MatrixAlgebras.R002304.Main",
+   "MatrixAlgebras.R002312.Main",
+   "MatrixAlgebras.R002329.Main",
+   "MatrixAlgebras.R002337.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r002304",
+   "title": "⟨4,4,5⟩ border rank ≥ 30 over 𝔽₂",
+   "informal": "Over $\\mathbb{F}_2$, the border rank of multiplying a $4 \\times 4$ matrix by a $4 \\times 5$ matrix is at least $30$.",
+   "statement": "MatrixAlgebras.R002304.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002304/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002304/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002304"
+   ]
+  },
+  {
+   "id": "r002312",
+   "title": "⟨4,4,5⟩ border rank ≥ 30 over 𝔽₃",
+   "informal": "Over $\\mathbb{F}_3$, the border rank of multiplying a $4 \\times 4$ matrix by a $4 \\times 5$ matrix is at least $30$.",
+   "statement": "MatrixAlgebras.R002312.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002312/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002312/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002312"
+   ]
+  },
+  {
+   "id": "r002329",
+   "title": "⟨4,4,6⟩ border rank ≥ 36 over 𝔽₂",
+   "informal": "Over $\\mathbb{F}_2$, the border rank of multiplying a $4 \\times 4$ matrix by a $4 \\times 6$ matrix is at least $36$.",
+   "statement": "MatrixAlgebras.R002329.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002329/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002329/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002329"
+   ]
+  },
+  {
+   "id": "r002337",
+   "title": "⟨4,4,6⟩ border rank ≥ 36 over 𝔽₃",
+   "informal": "Over $\\mathbb{F}_3$, the border rank of multiplying a $4 \\times 4$ matrix by a $4 \\times 6$ matrix is at least $36$.",
+   "statement": "MatrixAlgebras.R002337.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R002337/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R002337/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R002337"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "border-rank",
+   "title": "Border rank",
+   "declaration": "OpenTanuki.borderRank",
+   "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$."
+  },
+  {
+   "id": "mat-mul",
+   "title": "Matrix multiplication tensor",
+   "declaration": "OpenTanuki.Tensor.matMul",
+   "informal": "For $m, n, p \\in \\mathbb{N}$, the matrix multiplication tensor $\\langle m, n, p \\rangle$ of format $mn \\times np \\times mp$ has coefficient $1$ at $((a, b), (b, c), (a, c))$ for all $a < m$, $b < n$, and $c < p$ and $0$ elsewhere, with index pairs numbered row by row, so that its bilinear map sends $(A, B)$ to $AB$."
+  }
+ ]
+}

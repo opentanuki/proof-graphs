@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of polynomial quotient algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "FiniteFieldExtensions.AlderStrassen.Main",
+   "TruncatedPolynomialAlgebras.AlderStrassen.Main",
+   "ConstacyclicConvolutionAlgebras.R003614.Main",
+   "ConstacyclicConvolutionAlgebras.R003617.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r000083",
+   "title": "Truncated polynomial multiplication",
+   "informal": "Let $F$ be a field and $n \\ge 0$. Then multiplication in $F[x]/(x^n)$ has tensor rank at least $2n - 1$.",
+   "statement": "TruncatedPolynomialAlgebras.AlderStrassen.main",
+   "sources": [
+    {
+     "label": "Lean source results/TruncatedPolynomialAlgebras/AlderStrassen/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/TruncatedPolynomialAlgebras/AlderStrassen/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R000083"
+   ]
+  },
+  {
+   "id": "r000084",
+   "title": "Finite field extensions",
+   "informal": "Let $K$ be a finite field and $g \\in K[x]$ a monic irreducible polynomial of degree $n$. Then multiplication in $K[x]/(g)$ has tensor rank at least $2n - 1$.",
+   "statement": "FiniteFieldExtensions.AlderStrassen.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteFieldExtensions/AlderStrassen/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/FiniteFieldExtensions/AlderStrassen/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R000084"
+   ]
+  },
+  {
+   "id": "r003614",
+   "title": "c=1 rank ≤ n^2 over every field",
+   "informal": "Over every finite field, the tensor rank of multiplication in $K[x]/(x^n - c)$ for $c = 1$ is at most $n^2$.",
+   "statement": "ConstacyclicConvolutionAlgebras.R003614.main",
+   "sources": [
+    {
+     "label": "Lean source results/ConstacyclicConvolutionAlgebras/R003614/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConstacyclicConvolutionAlgebras/R003614/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R003614"
+   ]
+  },
+  {
+   "id": "r003617",
+   "title": "c=-1 rank ≤ n^2 over every field",
+   "informal": "Over every finite field, the tensor rank of multiplication in $K[x]/(x^n - c)$ for $c = -1$ is at most $n^2$.",
+   "statement": "ConstacyclicConvolutionAlgebras.R003617.main",
+   "sources": [
+    {
+     "label": "Lean source results/ConstacyclicConvolutionAlgebras/R003617/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConstacyclicConvolutionAlgebras/R003617/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R003617"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "quotient-tensor",
+   "title": "Structure tensor of a polynomial quotient",
+   "declaration": "OpenTanuki.quotientTensor",
+   "informal": "For a monic polynomial $f \\in R[x]$ of degree $d$ over a commutative ring, this is the structure tensor of $R[x] / (f)$ in the monomial basis $1, x, \\dots, x^{d-1}$."
+  },
+  {
+   "id": "tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  }
+ ]
+}

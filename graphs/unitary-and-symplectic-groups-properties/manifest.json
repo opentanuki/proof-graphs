@@ -1,0 +1,656 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the unitary and symplectic groups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Support.LieGroups",
+   "Catalogue.Properties.Families.UnitaryAndSymplecticGroups",
+   "Catalogue.Properties.UnitaryGroups",
+   "Catalogue.Properties.SpecialUnitaryGroups",
+   "Catalogue.Properties.SpecialUnitaryGroupSu2",
+   "Catalogue.Properties.SpecialUnitaryGroupSu3",
+   "Catalogue.Properties.SymplecticGroups",
+   "Catalogue.Properties.CompactSymplecticGroups",
+   "Catalogue.Properties.Support.UnprovedFoundations",
+   "Catalogue.Properties.Support.UnprovedFoundationsUnitary"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-matrix-alg-group",
+   "title": "Affine matrix group",
+   "declaration": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup",
+   "informal": "An affine matrix group $G$ of degree $n$ over a commutative ring $R$ is a finite set of polynomial equations over $R$ in the entries of an $n \\times n$ matrix and its inverse determinant whose solutions $G(S)$ form a subgroup of $\\mathrm{GL}_n(S)$ for every commutative $R$-algebra $S$."
+  },
+  {
+   "id": "def-abelian-alg-group",
+   "title": "Abelian affine matrix group",
+   "declaration": "Catalogue.Properties.IsAbelianAlgGroup",
+   "informal": "An affine matrix group $G$ over a commutative ring $R$ is abelian when its points $G(S)$ over every commutative $R$-algebra $S$ form an abelian group."
+  },
+  {
+   "id": "def-real-points",
+   "title": "Real points",
+   "declaration": "Catalogue.Properties.realPoints",
+   "informal": "The real points of an affine matrix group $G$ of degree $n$ over $\\mathbb{R}$ form the set $G(\\mathbb{R})$ of real $n \\times n$ matrices."
+  },
+  {
+   "id": "def-compact-alg-group",
+   "title": "Compact affine matrix group",
+   "declaration": "Catalogue.Properties.IsCompactAlgGroup",
+   "informal": "An affine matrix group $G$ of degree $n$ over $\\mathbb{R}$ is compact when its real points $G(\\mathbb{R})$ form a compact subset of the space of real $n \\times n$ matrices."
+  },
+  {
+   "id": "def-lie-algebra",
+   "title": "Lie algebra of an affine matrix group",
+   "declaration": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.lieAlgebra",
+   "informal": "The Lie algebra $\\mathrm{Lie}(G)$ of an affine matrix group $G$ of degree $n$ over $R$ is the set of the $n \\times n$ matrices $X$ over $R$ such that $1 + \\varepsilon X$ lies in $G(R[\\varepsilon])$ over the dual numbers $R[\\varepsilon] \\coloneqq R[t]/(t^2)$, with the commutator bracket $[X, Y] \\coloneqq XY - YX$."
+  },
+  {
+   "id": "def-unitary-group",
+   "title": "Unitary group",
+   "declaration": "Catalogue.UnitaryGroups",
+   "informal": "For a natural number $n$, the unitary group $\\mathrm{U}(n)$ is the affine matrix group of degree $2n$ over $\\mathbb{R}$ whose points over a commutative $\\mathbb{R}$-algebra $S$ are the matrices $g \\in \\mathrm{GL}_{2n}(S)$ with $g^{\\mathsf T} g = 1$ and $gJ = Jg$, where $J \\coloneqq \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ in blocks of size $n$."
+  },
+  {
+   "id": "def-special-unitary-group",
+   "title": "Special unitary group",
+   "declaration": "Catalogue.SpecialUnitaryGroups",
+   "informal": "For a natural number $n$, the special unitary group $\\mathrm{SU}(n)$ is the affine matrix group of degree $2n$ over $\\mathbb{R}$ whose points over a commutative $\\mathbb{R}$-algebra $S$ are the points $g = \\begin{pmatrix} A & -B \\\\ B & A \\end{pmatrix}$ of $\\mathrm{U}(n)$ over $S$ whose complex part $A + iB$ has determinant $1$ in $S[i] \\coloneqq S[t]/(t^2 + 1)$."
+  },
+  {
+   "id": "def-su2",
+   "title": "Special unitary group SU(2)",
+   "declaration": "Catalogue.SpecialUnitaryGroupSu2",
+   "informal": "The special unitary group $\\mathrm{SU}(2)$ is the special unitary group $\\mathrm{SU}(n)$ for $n = 2$, an affine matrix group of degree $4$ over $\\mathbb{R}$ whose points are the real forms $\\begin{pmatrix} a + bi & -(c + di) \\\\ c - di & a - bi \\end{pmatrix}$ of the unit quaternions $a + bi + cj + dk$."
+  },
+  {
+   "id": "def-su3",
+   "title": "Special unitary group SU(3)",
+   "declaration": "Catalogue.SpecialUnitaryGroupSu3",
+   "informal": "The special unitary group $\\mathrm{SU}(3)$ is the special unitary group $\\mathrm{SU}(n)$ for $n = 3$, an affine matrix group of degree $6$ over $\\mathbb{R}$."
+  },
+  {
+   "id": "def-symplectic-group",
+   "title": "Symplectic group",
+   "declaration": "Catalogue.SymplecticGroups",
+   "informal": "For a natural number $n$ and a commutative ring $R$, the symplectic group $\\mathrm{Sp}_{2n}$ is the affine matrix group of degree $2n$ over $R$ whose points over a commutative $R$-algebra $S$ are the matrices $A \\in \\mathrm{GL}_{2n}(S)$ with $A^{\\mathsf T} J A = J$, where $J \\coloneqq \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ in blocks of size $n$."
+  },
+  {
+   "id": "def-compact-symplectic-group",
+   "title": "Compact symplectic group",
+   "declaration": "Catalogue.CompactSymplecticGroups",
+   "informal": "For a natural number $n$, the compact symplectic group $\\mathrm{Sp}(n)$ is the affine matrix group of degree $4n$ over $\\mathbb{R}$ whose points over a commutative $\\mathbb{R}$-algebra $S$ are the matrices $g \\in \\mathrm{GL}_{4n}(S)$ with $g^{\\mathsf T} g = 1$ that commute with the block diagonal matrices of the right multiplications by $i$ and by $j$ on the quaternions $\\mathbb{H} = \\mathbb{R}^4$; its real points are the real forms of the quaternionic $n \\times n$ matrices $Q$ with $Q^* Q = 1$."
+  },
+  {
+   "id": "def-su2-lie-algebra",
+   "title": "Lie algebra su(2)",
+   "declaration": "Catalogue.Su2LieAlgebra",
+   "informal": "For a field $F$, the Lie algebra $\\mathfrak{su}(2)$ is the vector space over $F$ with basis $u_1, u_2, u_3$ and bracket $[u_a, u_b] \\coloneqq \\sum_c \\varepsilon_{abc} u_c$, where $\\varepsilon_{abc}$ is the Levi-Civita symbol."
+  },
+  {
+   "id": "def-su3-lie-algebra",
+   "title": "Lie algebra su(3)",
+   "declaration": "Catalogue.Su3LieAlgebra",
+   "informal": "The Lie algebra $\\mathfrak{su}(3)$ is the real vector space with basis $T_1, \\ldots, T_8$ and bracket $[T_a, T_b] \\coloneqq \\sum_c f_{abc} T_c$, where the $f_{abc}$ are the structure constants of Gell-Mann for the basis $T_a = -\\tfrac{i}{2} \\lambda_a$ of the Gell-Mann matrices."
+  },
+  {
+   "id": "def-base-change",
+   "title": "Base change",
+   "declaration": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.baseChange",
+   "informal": "For an affine matrix group $G$ over a commutative ring $R$ and a commutative $R$-algebra $K$, the base change $G_K$ is the affine matrix group over $K$ cut out by the equations of $G$ with their coefficients mapped to $K$."
+  },
+  {
+   "id": "def-normal-alg-subgroup",
+   "title": "Normal closed subgroup",
+   "declaration": "Catalogue.Properties.IsNormalAlgSubgroup",
+   "informal": "An affine matrix group $H$ is a normal closed subgroup of an affine matrix group $G$ of the same degree over $R$ when for every commutative $R$-algebra $S$ the points $H(S)$ lie in $G(S)$ and $ghg^{-1} \\in H(S)$ for all $g \\in G(S)$ and $h \\in H(S)$."
+  },
+  {
+   "id": "def-reductive-alg-group",
+   "title": "Reductive group",
+   "declaration": "Catalogue.Properties.IsReductiveAlgGroup",
+   "informal": "An affine matrix group $G$ over a field $F$ is reductive when for every algebraically closed field $K$ containing $F$, every normal closed subgroup $H$ of $G_K$ that has a reduced coordinate ring and is connected and unipotent has $H(K) = \\{1\\}$."
+  },
+  {
+   "id": "def-unipotent-alg-group",
+   "title": "Unipotent group",
+   "declaration": "Catalogue.Properties.IsUnipotentAlgGroup",
+   "informal": "An affine matrix group $G$ over $R$ is unipotent when $g - 1$ is nilpotent for every point $g$ of $G$ over every commutative $R$-algebra."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "mag-not-abelian-of-points",
+   "title": "Two noncommuting points rule out abelian",
+   "informal": "Let $G$ be an affine matrix group over a commutative ring $R$, and let $g$ and $h$ be points of $G$ over a commutative $R$-algebra $S$ with $gh \\neq hg$. Then $G$ is not abelian.",
+   "statement": "Catalogue.Properties.not_isAbelianAlgGroup_of_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "mag-abelian-of-le",
+   "title": "A subgroup of an abelian group is abelian",
+   "informal": "Let $G$ and $H$ be affine matrix groups over a commutative ring $R$ such that $G(S) \\subseteq H(S)$ for every commutative $R$-algebra $S$, and let $H$ be abelian. Then $G$ is abelian.",
+   "statement": "Catalogue.Properties.IsAbelianAlgGroup.of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAbelianAlgGroup"
+   ]
+  },
+  {
+   "id": "mag-compact-of-orthogonal",
+   "title": "Groups of orthogonal matrices are compact",
+   "informal": "Let $G$ be an affine matrix group of degree $n$ over $\\mathbb{R}$ such that $g^{\\mathsf T} g = 1$ for every real point $g \\in G(\\mathbb{R})$. Then $G$ is compact.",
+   "statement": "Catalogue.Properties.isCompactAlgGroup_of_orthogonal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "us-real-forms-noncommuting",
+   "title": "Real forms of noncommuting unitary matrices do not commute",
+   "informal": "Let $U$ and $V$ be complex unitary $n \\times n$ matrices with $UV \\neq VU$. Then their real forms, the invertible real $2n \\times 2n$ matrices $\\begin{pmatrix} A & -B \\\\ B & A \\end{pmatrix}$ of $A + iB \\coloneqq U$ and of $V$, do not commute.",
+   "statement": "Catalogue.Properties.complexRealFormUnit_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/UnitaryAndSymplecticGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "u1-points-commute",
+   "title": "Matrices commuting with J commute",
+   "informal": "Let $S$ be a commutative ring, and let $g$ and $h$ be $2 \\times 2$ matrices over $S$ that commute with $J \\coloneqq \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$. Then $gh = hg$.",
+   "statement": "Catalogue.UnitaryGroups.commute_of_commute_complexStructure",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "u1-abelian",
+   "title": "U(1) is abelian",
+   "informal": "Let $\\mathrm{U}(1)$ be the unitary group of degree $1$, an affine matrix group of degree $2$ over $\\mathbb{R}$. Then $\\mathrm{U}(1)$ is abelian.",
+   "statement": "Catalogue.UnitaryGroups.isAbelianAlgGroup_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000859"
+   ]
+  },
+  {
+   "id": "u-not-abelian",
+   "title": "U(n) is not abelian for n >= 2",
+   "informal": "Let $n \\geq 2$. Then the unitary group $\\mathrm{U}(n)$, an affine matrix group of degree $2n$ over $\\mathbb{R}$, is not abelian, since the real forms of $\\operatorname{diag}(i, 1, \\ldots, 1)$ and of the permutation matrix of the transposition of the first two coordinates do not commute.",
+   "statement": "Catalogue.UnitaryGroups.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000859"
+   ]
+  },
+  {
+   "id": "u-compact",
+   "title": "U(n) is compact",
+   "informal": "Let $n$ be a natural number. Then the unitary group $\\mathrm{U}(n)$, an affine matrix group of degree $2n$ over $\\mathbb{R}$, is compact.",
+   "statement": "Catalogue.UnitaryGroups.isCompactAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000859"
+   ]
+  },
+  {
+   "id": "su-points-le-unitary",
+   "title": "SU(n) is contained in U(n)",
+   "informal": "Let $n$ be a natural number, and let $S$ be a commutative $\\mathbb{R}$-algebra. Then every point of the special unitary group $\\mathrm{SU}(n)$ over $S$ is a point of the unitary group $\\mathrm{U}(n)$ over $S$.",
+   "statement": "Catalogue.SpecialUnitaryGroups.points_le_unitary",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "su-diagonal-witness",
+   "title": "diag(i, -i, 1, ..., 1) is special unitary",
+   "informal": "Let $m$ be a natural number. Then the complex diagonal matrix $\\operatorname{diag}(i, -i, 1, \\ldots, 1)$ of size $(m + 2) \\times (m + 2)$ is unitary of determinant $1$.",
+   "statement": "Catalogue.SpecialUnitaryGroups.diagonalWitness_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "su-rotation-witness",
+   "title": "The quarter turn of the first two coordinates is special unitary",
+   "informal": "Let $m$ be a natural number. Then the complex $(m + 2) \\times (m + 2)$ matrix that maps $e_1 \\mapsto e_2$ and $e_2 \\mapsto -e_1$ and fixes the other basis vectors is unitary of determinant $1$.",
+   "statement": "Catalogue.SpecialUnitaryGroups.rotationWitness_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "su1-abelian",
+   "title": "SU(1) is abelian",
+   "informal": "Let $\\mathrm{SU}(1)$ be the special unitary group of degree $1$, an affine matrix group of degree $2$ over $\\mathbb{R}$. Then $\\mathrm{SU}(1)$ is abelian.",
+   "statement": "Catalogue.SpecialUnitaryGroups.isAbelianAlgGroup_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000860"
+   ]
+  },
+  {
+   "id": "su-not-abelian",
+   "title": "SU(n) is not abelian for n >= 2",
+   "informal": "Let $n \\geq 2$. Then the special unitary group $\\mathrm{SU}(n)$, an affine matrix group of degree $2n$ over $\\mathbb{R}$, is not abelian, since the real forms of $\\operatorname{diag}(i, -i, 1, \\ldots, 1)$ and of the matrix that maps $e_1 \\mapsto e_2$ and $e_2 \\mapsto -e_1$ and fixes the other basis vectors do not commute.",
+   "statement": "Catalogue.SpecialUnitaryGroups.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000860"
+   ]
+  },
+  {
+   "id": "su-compact",
+   "title": "SU(n) is compact",
+   "informal": "Let $n$ be a natural number. Then the special unitary group $\\mathrm{SU}(n)$, an affine matrix group of degree $2n$ over $\\mathbb{R}$, is compact.",
+   "statement": "Catalogue.SpecialUnitaryGroups.isCompactAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000860"
+   ]
+  },
+  {
+   "id": "su2-quaternion-points",
+   "title": "Unit quaternions give points of SU(2)",
+   "informal": "Let $q = a + bi + cj + dk$ be a real unit quaternion. Then its real form $\\begin{pmatrix} a + bi & -(c + di) \\\\ c - di & a - bi \\end{pmatrix}$, a real $4 \\times 4$ matrix, is a real point of $\\mathrm{SU}(2)$.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu2.quaternionSU2Unit_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu2.lean"
+    }
+   ]
+  },
+  {
+   "id": "su2-not-abelian",
+   "title": "SU(2) is not abelian",
+   "informal": "Let $\\mathrm{SU}(2)$ be the special unitary group of degree $2$, an affine matrix group of degree $4$ over $\\mathbb{R}$. Then $\\mathrm{SU}(2)$ is not abelian, since the real points of the unit quaternions $i$ and $j$ do not commute, as $ij = k$ and $ji = -k$.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu2.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000861"
+   ]
+  },
+  {
+   "id": "su2-compact",
+   "title": "SU(2) is compact",
+   "informal": "Let $\\mathrm{SU}(2)$ be the special unitary group of degree $2$, an affine matrix group of degree $4$ over $\\mathbb{R}$. Then $\\mathrm{SU}(2)$ is compact.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu2.isCompactAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000861"
+   ]
+  },
+  {
+   "id": "su2-lie-algebra",
+   "title": "The Lie algebra of SU(2) is su(2)",
+   "informal": "Let $\\mathrm{SU}(2)$ be the special unitary group of degree $2$, an affine matrix group of degree $4$ over $\\mathbb{R}$. Then its Lie algebra $\\mathrm{Lie}(\\mathrm{SU}(2))$ is isomorphic, as a Lie algebra over $\\mathbb{R}$, to $\\mathfrak{su}(2)$ over $\\mathbb{R}$.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu2.nonempty_lieAlgebraEquiv",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000322",
+    "O000861"
+   ]
+  },
+  {
+   "id": "su3-not-abelian",
+   "title": "SU(3) is not abelian",
+   "informal": "Let $\\mathrm{SU}(3)$ be the special unitary group of degree $3$, an affine matrix group of degree $6$ over $\\mathbb{R}$. Then $\\mathrm{SU}(3)$ is not abelian, since the real forms of $\\operatorname{diag}(i, -i, 1)$ and of the matrix that maps $e_1 \\mapsto e_2$, $e_2 \\mapsto -e_1$, and $e_3 \\mapsto e_3$ do not commute.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu3.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000862"
+   ]
+  },
+  {
+   "id": "su3-compact",
+   "title": "SU(3) is compact",
+   "informal": "Let $\\mathrm{SU}(3)$ be the special unitary group of degree $3$, an affine matrix group of degree $6$ over $\\mathbb{R}$. Then $\\mathrm{SU}(3)$ is compact.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu3.isCompactAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000862"
+   ]
+  },
+  {
+   "id": "su3-lie-algebra",
+   "title": "The Lie algebra of SU(3) is su(3)",
+   "informal": "Let $\\mathrm{SU}(3)$ be the special unitary group of degree $3$, an affine matrix group of degree $6$ over $\\mathbb{R}$. Then its Lie algebra $\\mathrm{Lie}(\\mathrm{SU}(3))$ is isomorphic, as a Lie algebra over $\\mathbb{R}$, to $\\mathfrak{su}(3)$.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu3.nonempty_lieAlgebraEquiv",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000323",
+    "O000862"
+   ]
+  },
+  {
+   "id": "sp-block-points",
+   "title": "Symplectic block matrices give points of Sp_2n",
+   "informal": "Let $R$ be a commutative ring, and let $M$ and $N$ be $2n \\times 2n$ matrices over $R$ in blocks of size $n$ with $MN = NM = 1$ and $M^{\\mathsf T} J M = J$, where $J \\coloneqq \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$. Then $M$ is a point of the symplectic group $\\mathrm{Sp}_{2n}$ over $R$.",
+   "statement": "Catalogue.SymplecticGroups.blockUnit_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-not-abelian",
+   "title": "Sp_2n is not abelian",
+   "informal": "Let $n \\geq 1$, and let $R$ be a nonzero commutative ring. Then the symplectic group $\\mathrm{Sp}_{2n}$ over $R$ is not abelian, since the symplectic transvections $I + E_{1, n+1}$ and $I + E_{n+1, 1}$ do not commute.",
+   "statement": "Catalogue.SymplecticGroups.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000863"
+   ]
+  },
+  {
+   "id": "csp-scalar-points",
+   "title": "Scalar unit quaternions are unitary",
+   "informal": "Let $n$ be a natural number, and let $q$ be a real unit quaternion. Then the scalar quaternionic $n \\times n$ matrix $Q \\coloneqq qI$ satisfies $Q^* Q = 1$.",
+   "statement": "Catalogue.CompactSymplecticGroups.star_scalar_mul_scalar",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "csp-not-abelian",
+   "title": "Sp(n) is not abelian",
+   "informal": "Let $n \\geq 1$. Then the compact symplectic group $\\mathrm{Sp}(n)$, an affine matrix group of degree $4n$ over $\\mathbb{R}$, is not abelian, since the real forms of the scalar quaternionic matrices $iI$ and $jI$ do not commute.",
+   "statement": "Catalogue.CompactSymplecticGroups.not_isAbelianAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000864"
+   ]
+  },
+  {
+   "id": "csp-compact",
+   "title": "Sp(n) is compact",
+   "informal": "Let $n$ be a natural number. Then the compact symplectic group $\\mathrm{Sp}(n)$, an affine matrix group of degree $4n$ over $\\mathbb{R}$, is compact.",
+   "statement": "Catalogue.CompactSymplecticGroups.isCompactAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000864"
+   ]
+  },
+  {
+   "id": "u-burnside",
+   "title": "Burnside's theorem",
+   "informal": "Let $K$ be an algebraically closed field, let $V \\neq 0$ be a vector space of finite dimension over $K$, and let $A$ be a subalgebra of $\\operatorname{End}_K(V)$ that leaves no subspace other than $0$ and $V$ invariant. Then $A = \\operatorname{End}_K(V)$.",
+   "statement": "Catalogue.Properties.subalgebra_eq_top_of_irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundations.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-kolchin",
+   "title": "Kolchin's theorem",
+   "informal": "Let $K$ be an algebraically closed field, let $V \\neq 0$ be a vector space of finite dimension over $K$, and let $S$ be a set of endomorphisms of $V$, closed under products, with $s - 1$ nilpotent for every $s \\in S$. Then some nonzero $v \\in V$ has $sv = v$ for every $s \\in S$.",
+   "statement": "Catalogue.Properties.exists_fixed_of_isNilpotent_sub_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundations.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-kolchin-matrix",
+   "title": "Kolchin's theorem for matrices",
+   "informal": "Let $K$ be an algebraically closed field, let $n \\geq 1$, and let $H$ be a group of invertible $n \\times n$ matrices over $K$ with $h - 1$ nilpotent for every $h \\in H$. Then some nonzero $v \\in K^n$ has $hv = v$ for every $h \\in H$.",
+   "statement": "Catalogue.Properties.exists_mulVec_eq_of_unipotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundations.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-reductive-of-irreducible",
+   "title": "Reductive when irreducible",
+   "informal": "Let $G$ be an affine matrix group of degree $n$ over a field $F$ such that for every algebraically closed field $K$ containing $F$ the points $G(K)$ leave no subspace of $K^n$ other than $0$ and $K^n$ invariant. Then $G$ is reductive.",
+   "statement": "Catalogue.Properties.isReductiveAlgGroup_of_irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundations.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-transvections-irreducible",
+   "title": "Transvections act irreducibly",
+   "informal": "Let $W$ be a subspace of $K^n$, for a field $K$, that is invariant under the transvections $1 + E_{ij}$ with $i \\neq j$. Then $W = 0$ or $W = K^n$.",
+   "statement": "Catalogue.Properties.eq_bot_or_eq_top_of_transvections",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundations.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-normal-unipotent",
+   "title": "Normal unipotent subgroups act trivially",
+   "informal": "Let $K$ be an algebraically closed field, let $\\rho : \\Gamma \\to \\mathrm{GL}_n(K)$ be a homomorphism whose image leaves no subspace other than $0$ and $K^n$ invariant, and let $H$ be a normal subgroup of $\\Gamma$ with $\\rho(h) - 1$ nilpotent for every $h \\in H$. Then $\\rho(h) = 1$ for every $h \\in H$.",
+   "statement": "Catalogue.Properties.map_eq_one_of_normal_unipotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsUnitary.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-phi-injective",
+   "title": "The complex part is injective on U(n)",
+   "informal": "Let $K$ be a field of characteristic $0$ that is an $\\mathbb{R}$-algebra, and let $\\iota \\in K$ with $\\iota^2 = -1$. Then $g \\mapsto A + \\iota B$, from the points $g = \\begin{pmatrix} A & -B \\\\ B & A \\end{pmatrix}$ of $\\mathrm{U}(n)$ over $K$ to $\\mathrm{GL}_n(K)$, is injective.",
+   "statement": "Catalogue.Properties.unitaryPhi_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsUnitary.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-phi-surjective",
+   "title": "Every invertible matrix comes from U(n)",
+   "informal": "Let $K$ be a field of characteristic $0$ that is an $\\mathbb{R}$-algebra, let $\\iota \\in K$ with $\\iota^2 = -1$, and let $X \\in \\mathrm{GL}_n(K)$. Then some point $g$ of $\\mathrm{U}(n)$ over $K$ has $A + \\iota B = X$, and its complex determinant is $1$ when $\\det X = 1$.",
+   "statement": "Catalogue.Properties.exists_unitaryPhi_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsUnitary.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-reductive-lemma",
+   "title": "U(n) is reductive",
+   "informal": "Let $n \\geq 0$. Then the real algebraic group $\\mathrm{U}(n)$ is reductive.",
+   "statement": "Catalogue.Properties.isReductiveAlgGroup_unitary",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsUnitary.lean"
+    }
+   ]
+  },
+  {
+   "id": "su-reductive-lemma",
+   "title": "SU(n) is reductive",
+   "informal": "Let $n \\geq 0$. Then the real algebraic group $\\mathrm{SU}(n)$ is reductive.",
+   "statement": "Catalogue.Properties.isReductiveAlgGroup_specialUnitary",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsUnitary.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-symplectic-transvections",
+   "title": "Symplectic transvections act irreducibly",
+   "informal": "Let $K$ be a field, let $A$ be a square matrix over $K$ with $J := A - A^{\\mathsf T}$ invertible, and let $W$ be a subspace invariant under the maps $x \\mapsto x + (u^{\\mathsf T} J x)\\, u$. Then $W = 0$ or $W$ is the whole space.",
+   "statement": "Catalogue.Properties.eq_bot_or_eq_top_of_sympTransvections",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundations.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-reductive",
+   "title": "U(n) is reductive",
+   "informal": "Let $n \\geq 0$. Then the unitary group $\\mathrm{U}(n)$, a real algebraic group, is reductive.",
+   "statement": "Catalogue.UnitaryGroups.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000859"
+   ]
+  },
+  {
+   "id": "su-reductive",
+   "title": "SU(n) is reductive",
+   "informal": "Let $n \\geq 0$. Then the special unitary group $\\mathrm{SU}(n)$, a real algebraic group, is reductive.",
+   "statement": "Catalogue.SpecialUnitaryGroups.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000860"
+   ]
+  },
+  {
+   "id": "su2-reductive",
+   "title": "SU(2) is reductive",
+   "informal": "The special unitary group $\\mathrm{SU}(2)$, a real algebraic group, is reductive.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu2.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000861"
+   ]
+  },
+  {
+   "id": "su3-reductive",
+   "title": "SU(3) is reductive",
+   "informal": "The special unitary group $\\mathrm{SU}(3)$, a real algebraic group, is reductive.",
+   "statement": "Catalogue.SpecialUnitaryGroupSu3.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialUnitaryGroupSu3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000862"
+   ]
+  },
+  {
+   "id": "sp-reductive",
+   "title": "Sp_2n is reductive",
+   "informal": "Let $n \\geq 0$ and let $F$ be a field. Then the symplectic group $\\mathrm{Sp}_{2n}$ over $F$ is reductive.",
+   "statement": "Catalogue.SymplecticGroups.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000863"
+   ]
+  }
+ ]
+}

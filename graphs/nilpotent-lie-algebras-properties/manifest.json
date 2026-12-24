@@ -1,0 +1,594 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the nilpotent Lie algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Lie",
+   "Catalogue.Properties.HeisenbergLieAlgebras",
+   "Catalogue.Properties.CurrentHeisenbergLieAlgebras",
+   "Catalogue.Properties.FreeNilpotentLieAlgebras",
+   "Catalogue.Properties.GraphLieAlgebras",
+   "Catalogue.Properties.FiliformLieAlgebrasM2",
+   "Catalogue.Properties.FiliformLieAlgebrasM1",
+   "Catalogue.Properties.TruncatedPositiveWittAlgebras",
+   "Catalogue.Properties.NilpotentLieAlgebrasLieAlgdb"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-structalg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T \\in R^{d \\times d \\times d}$, the algebra given by $T$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk}\\, e_k$."
+  },
+  {
+   "id": "def-heis-tensor",
+   "title": "Structure constants of the Heisenberg algebras",
+   "declaration": "Catalogue.HeisenbergLieAlgebras.tensor",
+   "informal": "For a commutative ring $R$ and $m \\in \\mathbb{N}$, the structure constants in the basis $x_1, \\ldots, x_m, y_1, \\ldots, y_m, z$ give $[x_i, y_i] \\coloneqq z \\eqqcolon -[y_i, x_i]$ and zero for the other pairs of basis elements."
+  },
+  {
+   "id": "def-heis",
+   "title": "Heisenberg Lie algebra",
+   "declaration": "Catalogue.HeisenbergLieAlgebras",
+   "informal": "For a field $F$ and $m \\in \\mathbb{N}$, $\\mathfrak{h}_{2m+1}(F)$ is the algebra with basis $x_1, \\ldots, x_m, y_1, \\ldots, y_m, z$ and the product given by these structure constants."
+  },
+  {
+   "id": "def-cheis",
+   "title": "Current Heisenberg Lie algebra",
+   "declaration": "Catalogue.CurrentHeisenbergLieAlgebras",
+   "informal": "For a field $F$ and $m \\in \\mathbb{N}$, $\\mathfrak{h}_{2m+1}(F) \\otimes F[t]/(t^2)$ is the algebra with basis $a t^s$ for the basis elements $a$ of $\\mathfrak{h}_{2m+1}$ and $s \\in \\{0, 1\\}$, and the product $[a t^s, b t^u] \\coloneqq [a, b] t^{s+u}$, which is $0$ for $s + u = 2$."
+  },
+  {
+   "id": "def-graph",
+   "title": "Lie algebra of a graph",
+   "declaration": "Catalogue.GraphLieAlgebras",
+   "informal": "For a finite simple graph $G$ on $1, \\ldots, n$ and a field $F$, $\\mathfrak{n}_G(F)$ is the algebra with basis $v_1, \\ldots, v_n$ and $z_{ij}$ for the edges $\\{i, j\\}$, $i < j$, and the product with $[v_i, v_j] \\coloneqq z_{ij} \\eqqcolon -[v_j, v_i]$ for the edges and zero for the other pairs of basis elements."
+  },
+  {
+   "id": "def-m2",
+   "title": "Filiform Lie algebra m2(n)",
+   "declaration": "Catalogue.FiliformLieAlgebrasM2",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $\\mathfrak{m}_2(n)$ is the algebra with basis $e_1, \\ldots, e_n$ whose nonzero brackets of basis elements are, up to antisymmetry, $[e_1, e_i] \\coloneqq e_{i+1}$ for $2 \\le i \\le n - 1$ and $[e_2, e_j] \\coloneqq e_{j+2}$ for $3 \\le j \\le n - 2$."
+  },
+  {
+   "id": "def-m1",
+   "title": "Filiform Lie algebra m1(2k)",
+   "declaration": "Catalogue.FiliformLieAlgebrasM1",
+   "informal": "For a field $F$ and $k \\in \\mathbb{N}$, $\\mathfrak{m}_1(2k)$ is the algebra with basis $e_1, \\ldots, e_{2k}$ whose nonzero brackets of basis elements are, up to antisymmetry, $[e_1, e_i] \\coloneqq e_{i+1}$ for $2 \\le i \\le 2k - 1$ and $[e_j, e_{2k+1-j}] \\coloneqq (-1)^{j+1} e_{2k}$ for $2 \\le j \\le k$."
+  },
+  {
+   "id": "def-vn",
+   "title": "Truncated positive Witt algebra",
+   "declaration": "Catalogue.TruncatedPositiveWittAlgebras",
+   "informal": "For a field $F$ and $n \\in \\mathbb{N}$, $V_n$ is the algebra with basis $e_1, \\ldots, e_n$ and the product $[e_i, e_j] \\coloneqq (j - i) e_{i+j}$ for $i + j \\le n$ and $0$ otherwise."
+  },
+  {
+   "id": "def-frn-bracket",
+   "title": "Hall-basis bracket",
+   "declaration": "Catalogue.FreeNilpotentLieAlgebras.bracket",
+   "informal": "For a list $H$ of Hall elements, $c, f \\in \\mathbb{N}$, and Hall elements $a, b$, the bracket of $a$ and $b$ is a list of terms: none above degree $c$ or for $a = b$, minus the bracket of $b$ and $a$ when $b$ precedes $a$, the Hall element $[a, b]$ when it is one, and otherwise, for $b = [u, v]$, the Jacobi expansion $[[a, u], v] + [u, [a, v]]$."
+  },
+  {
+   "id": "def-frn-hall",
+   "title": "Hall basis",
+   "declaration": "Catalogue.FreeNilpotentLieAlgebras.hallList",
+   "informal": "For $r, c \\in \\mathbb{N}$, the Hall elements of degree at most $c$ in the letters $x_1, \\ldots, x_r$, ordered by degree and then lexicographically."
+  },
+  {
+   "id": "def-frn",
+   "title": "Free nilpotent Lie algebra",
+   "declaration": "Catalogue.FreeNilpotentLieAlgebras",
+   "informal": "For a field $F$ and $r, c \\in \\mathbb{N}$, $\\mathfrak{f}_{r,c}(F)$ is the algebra with the Hall basis of degree at most $c$ and the product whose structure constants are the coefficients of the Hall-basis bracket."
+  },
+  {
+   "id": "def-ldb-tensor",
+   "title": "Structure constants of a multiplication table",
+   "declaration": "Catalogue.NilpotentLieAlgebrasLieAlgdb.tensor",
+   "informal": "For a commutative ring $R$, $n \\in \\mathbb{N}$, and a table $t$ of brackets $[x_j, x_k] = c\\, x_l$, the structure constants are the coefficients of these brackets, extended by antisymmetry."
+  },
+  {
+   "id": "def-ldb-degraaf",
+   "title": "de Graaf's tables",
+   "declaration": "Catalogue.NilpotentLieAlgebrasLieAlgdb.deGraaf",
+   "informal": "For $n, i \\in \\mathbb{N}$ and a parameter $\\varepsilon$, the multiplication table of de Graaf's nilpotent Lie algebra $L_{n,i}(\\varepsilon)$ of dimension $n \\le 6$, and the empty table for the other labels."
+  },
+  {
+   "id": "def-ldb",
+   "title": "Classified nilpotent Lie algebra",
+   "declaration": "Catalogue.NilpotentLieAlgebrasLieAlgdb",
+   "informal": "For $n \\in \\mathbb{N}$, a field $F$, and a table $t$ over $F$, the algebra with basis $x_1, \\ldots, x_n$ and the product given by the structure constants of $t$."
+  },
+  {
+   "id": "def-lie",
+   "title": "Lie bracket",
+   "declaration": "Catalogue.Properties.IsLie",
+   "informal": "A set $A$ with an addition, a zero, and a multiplication has the property lie when $xx = 0$ for every $x \\in A$ and $x(yz) + y(zx) + z(xy) = 0$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-anticommutative",
+   "title": "Anticommutative",
+   "declaration": "Catalogue.Properties.IsAnticommutative",
+   "informal": "A set $A$ with a zero and a multiplication is anticommutative when $xx = 0$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-nilpotent-lie",
+   "title": "Nilpotent Lie algebra",
+   "declaration": "Catalogue.Properties.IsNilpotentLie",
+   "informal": "A Lie ring $L$ is nilpotent when its lower central series $L \\supseteq [L, L] \\supseteq [L, [L, L]] \\supseteq \\cdots$ reaches $0$."
+  },
+  {
+   "id": "def-nilpotent-algebra",
+   "title": "Nilpotent algebra",
+   "declaration": "Catalogue.Properties.IsNilpotentAlgebra",
+   "informal": "A set $A$ with a zero and a multiplication is nilpotent when, for some $n \\ge 1$, every product of $n$ elements of $A$, in every bracketing, is $0$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "nilpotent-of-central",
+   "title": "Central products give nilpotency",
+   "informal": "Let $R$ be a commutative ring and $T$ a structure tensor such that every basis element $e_c$ with $T_{abc} \\ne 0$ for some $a, b$ has $T_{ckl} = T_{kcl} = 0$ for all $k, l$. Then the product of the algebra given by $T$ is nilpotent.",
+   "statement": "Catalogue.StructAlg.isNilpotentAlgebra_of_central",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Lie.lean"
+    }
+   ]
+  },
+  {
+   "id": "nilpotent-of-index",
+   "title": "Index-raising products give nilpotency",
+   "informal": "Let $R$ be a commutative ring and $T$ a structure tensor such that $T_{ijk} \\ne 0$ implies $i < k$ and $j < k$. Then the product of the algebra given by $T$ is nilpotent.",
+   "statement": "Catalogue.StructAlg.isNilpotentAlgebra_of_lt",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Lie.lean"
+    }
+   ]
+  },
+  {
+   "id": "heis-lie",
+   "title": "Heisenberg algebras are Lie algebras",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{h}_{2m+1}(F)$ is a Lie bracket.",
+   "statement": "Catalogue.HeisenbergLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HeisenbergLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000204"
+   ]
+  },
+  {
+   "id": "heis-anticommutative",
+   "title": "Heisenberg algebras are anticommutative",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then $[x, x] = 0$ for every $x \\in \\mathfrak{h}_{2m+1}(F)$.",
+   "statement": "Catalogue.HeisenbergLieAlgebras.isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HeisenbergLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000204"
+   ]
+  },
+  {
+   "id": "heis-nilpotent-product",
+   "title": "Products of three elements vanish",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then every product of three elements of $\\mathfrak{h}_{2m+1}(F)$, in either bracketing, vanishes.",
+   "statement": "Catalogue.HeisenbergLieAlgebras.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HeisenbergLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "heis-nilpotent",
+   "title": "Heisenberg algebras are nilpotent",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then $\\mathfrak{h}_{2m+1}(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.HeisenbergLieAlgebras.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HeisenbergLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000204"
+   ]
+  },
+  {
+   "id": "heis-associative",
+   "title": "The Heisenberg product is associative",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then the product of $\\mathfrak{h}_{2m+1}(F)$ is associative, since $(xy)w = 0 = x(yw)$.",
+   "statement": "Catalogue.HeisenbergLieAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HeisenbergLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000204"
+   ]
+  },
+  {
+   "id": "cheis-lie",
+   "title": "Current Heisenberg algebras are Lie algebras",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{h}_{2m+1}(F) \\otimes F[t]/(t^2)$ is a Lie bracket.",
+   "statement": "Catalogue.CurrentHeisenbergLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CurrentHeisenbergLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000205"
+   ]
+  },
+  {
+   "id": "cheis-nilpotent",
+   "title": "Current Heisenberg algebras are nilpotent",
+   "informal": "Let $F$ be a field and $m \\in \\mathbb{N}$. Then $\\mathfrak{h}_{2m+1}(F) \\otimes F[t]/(t^2)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.CurrentHeisenbergLieAlgebras.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CurrentHeisenbergLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000205"
+   ]
+  },
+  {
+   "id": "graph-lie",
+   "title": "Graph Lie algebras are Lie algebras",
+   "informal": "Let $G$ be a finite simple graph and $F$ a field. Then the bracket of $\\mathfrak{n}_G(F)$ is a Lie bracket.",
+   "statement": "Catalogue.GraphLieAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GraphLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000208"
+   ]
+  },
+  {
+   "id": "graph-nilpotent",
+   "title": "Graph Lie algebras are nilpotent",
+   "informal": "Let $G$ be a finite simple graph and $F$ a field. Then $\\mathfrak{n}_G(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.GraphLieAlgebras.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GraphLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000208"
+   ]
+  },
+  {
+   "id": "m2-lie",
+   "title": "m2(n) is a Lie algebra",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{m}_2(n)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.FiliformLieAlgebrasM2.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiliformLieAlgebrasM2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000209"
+   ]
+  },
+  {
+   "id": "m2-nilpotent",
+   "title": "m2(n) is nilpotent",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $\\mathfrak{m}_2(n)$ over $F$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.FiliformLieAlgebrasM2.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiliformLieAlgebrasM2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000209"
+   ]
+  },
+  {
+   "id": "m1-lie",
+   "title": "m1(2k) is a Lie algebra",
+   "informal": "Let $F$ be a field and $k \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{m}_1(2k)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.FiliformLieAlgebrasM1.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiliformLieAlgebrasM1.lean"
+    }
+   ],
+   "catalogue": [
+    "O000210"
+   ]
+  },
+  {
+   "id": "m1-nilpotent",
+   "title": "m1(2k) is nilpotent",
+   "informal": "Let $F$ be a field and $k \\in \\mathbb{N}$. Then $\\mathfrak{m}_1(2k)$ over $F$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.FiliformLieAlgebrasM1.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiliformLieAlgebrasM1.lean"
+    }
+   ],
+   "catalogue": [
+    "O000210"
+   ]
+  },
+  {
+   "id": "vn-lie",
+   "title": "V_n is a Lie algebra",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the bracket of $V_n$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.TruncatedPositiveWittAlgebras.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedPositiveWittAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000211"
+   ]
+  },
+  {
+   "id": "vn-nilpotent",
+   "title": "V_n is nilpotent",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then $V_n$ over $F$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.TruncatedPositiveWittAlgebras.isNilpotentLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedPositiveWittAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000211"
+   ]
+  },
+  {
+   "id": "frn-degree",
+   "title": "The Hall bracket adds degrees",
+   "informal": "Let $H$ be a list of bracket expressions, $c, f \\in \\mathbb{N}$, and $a, b$ bracket expressions. Then every term of the Hall-basis bracket of $a$ and $b$ computed with $f$ levels of recursion has degree $\\deg a + \\deg b$.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.deg_of_mem_bracket",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "frn-nilpotent-product",
+   "title": "The free nilpotent product is nilpotent",
+   "informal": "Let $F$ be a field and $r, c \\in \\mathbb{N}$. Then every product of $c + 1$ elements of $\\mathfrak{f}_{r,c}(F)$, in every bracketing, vanishes.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-lie-class-one",
+   "title": "Free nilpotent algebras of class one",
+   "informal": "Let $F$ be a field and $r \\in \\mathbb{N}$. Then the bracket of $\\mathfrak{f}_{r,1}(F)$ vanishes, and so is a Lie bracket.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isLie_class_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-nilpotent-class-one",
+   "title": "Free nilpotent algebras of class one are nilpotent",
+   "informal": "Let $F$ be a field and $r \\in \\mathbb{N}$. Then $\\mathfrak{f}_{r,1}(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isNilpotentLie_class_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-lie-2-2",
+   "title": "f_{2,2} is a Lie algebra",
+   "informal": "Let $F$ be a field. Then the bracket of $\\mathfrak{f}_{2,2}(F)$ is a Lie bracket.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isLie_two_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-nilpotent-2-2",
+   "title": "f_{2,2} is nilpotent",
+   "informal": "Let $F$ be a field. Then $\\mathfrak{f}_{2,2}(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isNilpotentLie_two_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-lie-2-3",
+   "title": "f_{2,3} is a Lie algebra",
+   "informal": "Let $F$ be a field. Then the bracket of $\\mathfrak{f}_{2,3}(F)$ is a Lie bracket.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isLie_two_three",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-nilpotent-2-3",
+   "title": "f_{2,3} is nilpotent",
+   "informal": "Let $F$ be a field. Then $\\mathfrak{f}_{2,3}(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isNilpotentLie_two_three",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-lie-2-4",
+   "title": "f_{2,4} is a Lie algebra",
+   "informal": "Let $F$ be a field. Then the bracket of $\\mathfrak{f}_{2,4}(F)$ is a Lie bracket.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isLie_two_four",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-nilpotent-2-4",
+   "title": "f_{2,4} is nilpotent",
+   "informal": "Let $F$ be a field. Then $\\mathfrak{f}_{2,4}(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isNilpotentLie_two_four",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-lie-3-2",
+   "title": "f_{3,2} is a Lie algebra",
+   "informal": "Let $F$ be a field. Then the bracket of $\\mathfrak{f}_{3,2}(F)$ is a Lie bracket.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isLie_three_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "frn-nilpotent-3-2",
+   "title": "f_{3,2} is nilpotent",
+   "informal": "Let $F$ be a field. Then $\\mathfrak{f}_{3,2}(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.FreeNilpotentLieAlgebras.isNilpotentLie_three_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeNilpotentLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000207"
+   ]
+  },
+  {
+   "id": "ldb-table-map",
+   "title": "The tables commute with ring homomorphisms",
+   "informal": "Let $R, S$ be commutative rings, $\\varphi \\colon R \\to S$ a ring homomorphism, $n, i \\in \\mathbb{N}$, and $\\varepsilon \\in R$. Then applying $\\varphi$ to the coefficients of de Graaf's table $L_{n,i}(\\varepsilon)$ gives the table $L_{n,i}(\\varphi(\\varepsilon))$.",
+   "statement": "Catalogue.NilpotentLieAlgebrasLieAlgdb.deGraaf_map",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilpotentLieAlgebrasLieAlgdb.lean"
+    }
+   ]
+  },
+  {
+   "id": "ldb-lie",
+   "title": "Classified algebras without a parameter are Lie algebras",
+   "informal": "Let $n, i \\in \\mathbb{N}$ with $(n, i)$ not one of $(6, 19)$, $(6, 21)$, $(6, 22)$, $(6, 24)$, let $F$ be a field, and let $\\varepsilon \\in F$. Then the bracket of de Graaf's $L_{n,i}(F)$ is a Lie bracket.",
+   "statement": "Catalogue.NilpotentLieAlgebrasLieAlgdb.isLie",
+   "hypotheses": [
+    "Catalogue.NilpotentLieAlgebrasLieAlgdb.HasParameter"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilpotentLieAlgebrasLieAlgdb.lean"
+    }
+   ],
+   "catalogue": [
+    "O000213"
+   ]
+  },
+  {
+   "id": "ldb-nilpotent-product",
+   "title": "Classified algebras have nilpotent products",
+   "informal": "Let $n, i \\in \\mathbb{N}$, let $F$ be a field, and let $\\varepsilon \\in F$. Then the product of de Graaf's $L_{n,i}(\\varepsilon)$ over $F$ is nilpotent.",
+   "statement": "Catalogue.NilpotentLieAlgebrasLieAlgdb.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilpotentLieAlgebrasLieAlgdb.lean"
+    }
+   ],
+   "catalogue": [
+    "O000213"
+   ]
+  },
+  {
+   "id": "ldb-nilpotent",
+   "title": "Classified algebras without a parameter are nilpotent",
+   "informal": "Let $n, i \\in \\mathbb{N}$ with $(n, i)$ not one of $(6, 19)$, $(6, 21)$, $(6, 22)$, $(6, 24)$, let $F$ be a field, and let $\\varepsilon \\in F$. Then de Graaf's $L_{n,i}(F)$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.NilpotentLieAlgebrasLieAlgdb.isNilpotentLie",
+   "hypotheses": [
+    "Catalogue.NilpotentLieAlgebrasLieAlgdb.HasParameter"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilpotentLieAlgebrasLieAlgdb.lean"
+    }
+   ],
+   "catalogue": [
+    "O000213"
+   ]
+  }
+ ]
+}

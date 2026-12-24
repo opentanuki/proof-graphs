@@ -1,0 +1,257 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the affine quasigroups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.LoopsQuasigroups",
+   "Catalogue.Properties.AffineQuasigroups",
+   "Catalogue.Properties.AffineQuasigroupAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-quasigroup",
+   "title": "Quasigroup",
+   "declaration": "OpenTanuki.Structures.Quasigroup",
+   "informal": "A quasigroup is a set $Q$ with a multiplication and two divisions $a \\backslash b$ and $a / b$ such that $a(a \\backslash b) = b$, $a \\backslash (ab) = b$, $(a / b)b = a$, and $(ab) / b = a$ for all $a, b \\in Q$."
+  },
+  {
+   "id": "def-medial",
+   "title": "Medial",
+   "declaration": "Catalogue.Properties.IsMedial",
+   "informal": "A set $A$ with a multiplication is medial when $(xy)(zw) = (xz)(yw)$ for all $x, y, z, w \\in A$."
+  },
+  {
+   "id": "def-idempotent",
+   "title": "Idempotent",
+   "declaration": "Catalogue.Properties.IsIdempotent",
+   "informal": "A set $A$ with a multiplication is idempotent when $xx = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-magma-algebra",
+   "title": "Algebra of a magma",
+   "declaration": "OpenTanuki.Structures.MagmaAlgebra",
+   "informal": "For a commutative ring $R$ and a set $M$ with a multiplication, the algebra $R[M]$ is the free $R$-module with basis $[m]$ for $m \\in M$ and the bilinear product with $[m][m'] \\coloneqq [mm']$."
+  },
+  {
+   "id": "def-affine-quasigroup-algebra",
+   "title": "Affine quasigroup algebra",
+   "declaration": "Catalogue.AffineQuasigroupAlgebras",
+   "informal": "For an affine quasigroup $\\mathrm{Aff}(A; a, b, c)$ and a commutative ring $R$, the affine quasigroup algebra is the algebra $R[\\mathrm{Aff}(A; a, b, c)]$ of the quasigroup."
+  },
+  {
+   "id": "def-affine-quasigroup",
+   "title": "Affine quasigroup",
+   "declaration": "Catalogue.AffineQuasigroups",
+   "informal": "For a commutative ring $A$, units $a, b$ of $A$, and $c \\in A$, the affine quasigroup $\\mathrm{Aff}(A; a, b, c)$ is the set $A$ with the product $x \\cdot y \\coloneqq ax + by + c$ and the divisions $x \\backslash y \\coloneqq b^{-1}(y - ax - c)$ and $x / y \\coloneqq a^{-1}(x - by - c)$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "aff-medial",
+   "title": "Aff(A; a, b, c) is medial",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, and let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$. Then $\\mathrm{Aff}(A; a, b, c)$ is medial.",
+   "statement": "Catalogue.AffineQuasigroups.isMedial",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000620"
+   ]
+  },
+  {
+   "id": "aff-idempotent-iff",
+   "title": "Idempotent exactly when a + b = 1 and c = 0",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, and let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$. Then $\\mathrm{Aff}(A; a, b, c)$ is idempotent if and only if $a + b = 1$ and $c = 0$.",
+   "statement": "Catalogue.AffineQuasigroups.isIdempotent_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000620"
+   ]
+  },
+  {
+   "id": "aff-commutative-iff",
+   "title": "Commutative exactly when a = b",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, and let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$. Then $\\mathrm{Aff}(A; a, b, c)$ is commutative if and only if $a = b$.",
+   "statement": "Catalogue.AffineQuasigroups.isCommutative_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000620"
+   ]
+  },
+  {
+   "id": "aff-associative-iff",
+   "title": "Associative exactly when a = b = 1",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, and let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$. Then $\\mathrm{Aff}(A; a, b, c)$ is associative if and only if $a = b = 1$.",
+   "statement": "Catalogue.AffineQuasigroups.isAssociative_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000620"
+   ]
+  },
+  {
+   "id": "aff-unital-iff",
+   "title": "Unital exactly when a = b = 1",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, and let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$. Then $\\mathrm{Aff}(A; a, b, c)$ is unital if and only if $a = b = 1$, and then $-c$ is its identity.",
+   "statement": "Catalogue.AffineQuasigroups.isUnital_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000620"
+   ]
+  },
+  {
+   "id": "aff-magma-associative",
+   "title": "R[M] is associative when M is",
+   "informal": "Let $R$ be a commutative ring, and let $M$ be a set with an associative multiplication. Then the algebra $R[M]$ is associative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "aff-magma-not-associative",
+   "title": "R[M] is not associative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not associative. Then the algebra $R[M]$ is not associative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "aff-magma-commutative",
+   "title": "R[M] is commutative when M is",
+   "informal": "Let $R$ be a commutative ring, and let $M$ be a set with a commutative multiplication. Then the algebra $R[M]$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "aff-magma-not-commutative",
+   "title": "R[M] is not commutative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not commutative. Then the algebra $R[M]$ is not commutative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "aff-alg-associative",
+   "title": "R[Aff(A; a, b, c)] is associative when a = b = 1",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$, let $R$ be a commutative ring, and suppose that $a = b = 1$. Then the algebra $R[\\mathrm{Aff}(A; a, b, c)]$ is associative.",
+   "statement": "Catalogue.AffineQuasigroupAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000621"
+   ]
+  },
+  {
+   "id": "aff-alg-not-associative",
+   "title": "R[Aff(A; a, b, c)] is not associative unless a = b = 1",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$, let $R$ be a nonzero commutative ring, and suppose that $a \\ne 1$ or $b \\ne 1$. Then the algebra $R[\\mathrm{Aff}(A; a, b, c)]$ is not associative.",
+   "statement": "Catalogue.AffineQuasigroupAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000621"
+   ]
+  },
+  {
+   "id": "aff-alg-commutative",
+   "title": "R[Aff(A; a, b, c)] is commutative when a = b",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$, let $R$ be a commutative ring, and suppose that $a = b$. Then the algebra $R[\\mathrm{Aff}(A; a, b, c)]$ is commutative.",
+   "statement": "Catalogue.AffineQuasigroupAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000621"
+   ]
+  },
+  {
+   "id": "aff-alg-not-commutative",
+   "title": "R[Aff(A; a, b, c)] is not commutative when a ≠ b",
+   "informal": "Let $A$ be a commutative ring, let $a, b$ be units of $A$, let $c \\in A$, let $\\mathrm{Aff}(A; a, b, c)$ be the affine quasigroup on $A$ with the product $x \\cdot y \\coloneqq ax + by + c$, let $R$ be a nonzero commutative ring, and suppose that $a \\ne b$. Then the algebra $R[\\mathrm{Aff}(A; a, b, c)]$ is not commutative.",
+   "statement": "Catalogue.AffineQuasigroupAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineQuasigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000621"
+   ]
+  }
+ ]
+}

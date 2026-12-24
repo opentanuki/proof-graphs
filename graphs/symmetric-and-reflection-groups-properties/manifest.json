@@ -1,0 +1,1009 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the symmetric groups, wreath products, and imprimitive reflection groups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Groups",
+   "Catalogue.SymmetricGroups",
+   "Catalogue.Properties.Support.GroupFamilies",
+   "Catalogue.Properties.SymmetricGroups",
+   "Catalogue.WreathProductGroupAlgebras",
+   "Catalogue.Properties.WreathProducts",
+   "Catalogue.HyperoctahedralGroups",
+   "Catalogue.Properties.HyperoctahedralGroups",
+   "Catalogue.CoxeterGroupsOfTypeD",
+   "Catalogue.Properties.CoxeterGroupsOfTypeD",
+   "Catalogue.ComplexReflectionGroups",
+   "Catalogue.Properties.ComplexReflectionGroups",
+   "Catalogue.ComplexReflectionGroupAlgebras",
+   "Catalogue.Properties.ComplexReflectionGroupAlgebras",
+   "Catalogue.Properties.Families.ReflectionGroups",
+   "Catalogue.Properties.Families.SymmetricGroupsAndWreathProducts"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-commutative",
+   "title": "Abelian",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $G$ with a multiplication is abelian (commutative) when $xy = yx$ for all $x, y \\in G$."
+  },
+  {
+   "id": "def-cyclic",
+   "title": "Cyclic group",
+   "declaration": "Catalogue.Properties.IsCyclicGroup",
+   "informal": "A group $G$ is cyclic when some $g \\in G$ generates it, that is, every element of $G$ is a power $g^k$ with $k \\in \\mathbb{Z}$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent group",
+   "declaration": "Catalogue.Properties.IsNilpotentGroup",
+   "informal": "A group $G$ is nilpotent when its upper central series reaches $G$."
+  },
+  {
+   "id": "def-solvable",
+   "title": "Solvable group",
+   "declaration": "Catalogue.Properties.IsSolvableGroup",
+   "informal": "A group $G$ is solvable when its derived series $G \\supseteq [G, G] \\supseteq \\cdots$ reaches the trivial subgroup."
+  },
+  {
+   "id": "def-supersolvable",
+   "title": "Supersolvable group",
+   "declaration": "Catalogue.Properties.IsSupersolvableGroup",
+   "informal": "A group $G$ is supersolvable when it has a finite series $1 = H_0 \\leq H_1 \\leq \\cdots \\leq H_m = G$ of subgroups normal in $G$ with every quotient $H_{i+1}/H_i$ cyclic."
+  },
+  {
+   "id": "def-perfect",
+   "title": "Perfect group",
+   "declaration": "Catalogue.Properties.IsPerfectGroup",
+   "informal": "A group $G$ is perfect when its commutator subgroup $[G, G]$ is $G$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when it is a semisimple module over itself, a direct sum of simple left ideals."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it is finite-dimensional and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate."
+  },
+  {
+   "id": "def-sn",
+   "title": "Symmetric group S_n",
+   "declaration": "Catalogue.SymmetricGroups",
+   "informal": "For $n \\geq 1$, the symmetric group $S_n$ is the group of the permutations of $\\{1, \\ldots, n\\}$ under composition."
+  },
+  {
+   "id": "def-wr",
+   "title": "Wreath product G ≀ S_n",
+   "declaration": "Catalogue.WreathProduct",
+   "informal": "For a group $G$ and $n \\geq 1$, the wreath product $G \\wr S_n \\coloneqq G^n \\rtimes S_n$ consists of the pairs $(g, \\sigma)$ with $g \\in G^n$ and $\\sigma \\in S_n$, where $S_n$ acts on $G^n$ by permuting the coordinates."
+  },
+  {
+   "id": "def-bn",
+   "title": "Hyperoctahedral group W(B_n)",
+   "declaration": "Catalogue.HyperoctahedralGroups",
+   "informal": "For $n \\geq 1$, the hyperoctahedral group $W(B_n) \\coloneqq C_2 \\wr S_n$ is the group of the signed permutations of $\\{1, \\ldots, n\\}$, of order $2^n n!$."
+  },
+  {
+   "id": "def-dn-cox",
+   "title": "Coxeter group W(D_n)",
+   "declaration": "Catalogue.CoxeterGroupsOfTypeD",
+   "informal": "For $n \\geq 2$, the Coxeter group $W(D_n)$ is the subgroup of the signed permutations in $W(B_n)$ with an even number of sign changes, of order $2^{n-1} n!$."
+  },
+  {
+   "id": "def-gmpn",
+   "title": "Complex reflection group G(m, p, n)",
+   "declaration": "Catalogue.ComplexReflectionGroups",
+   "informal": "For $m \\geq 1$, a divisor $p$ of $m$, and $n \\in \\mathbb{N}$, the group $G(m, p, n)$ is the subgroup of $C_m \\wr S_n$ of the pairs $(a, \\sigma)$ whose coordinate sum $a_1 + \\cdots + a_n$ is divisible by $p$."
+  },
+  {
+   "id": "def-gmpn-alg",
+   "title": "Group algebra of G(m, p, n)",
+   "declaration": "Catalogue.ComplexReflectionGroupAlgebras",
+   "informal": "For a commutative ring $R$, the group algebra $R[G(m, p, n)]$ is the free $R$-module with basis $e_g$ for $g \\in G(m, p, n)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sn-abelian",
+   "title": "S_n is abelian for n ≤ 2",
+   "informal": "Let $1 \\leq n \\leq 2$. Then $S_n$ is abelian.",
+   "statement": "Catalogue.SymmetricGroups.isCommutative",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-abelian",
+   "title": "S_n is not abelian for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $S_n$ is not abelian, since the transpositions $(1\\,2)$ and $(2\\,3)$ do not commute.",
+   "statement": "Catalogue.SymmetricGroups.not_isCommutative",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-cyclic",
+   "title": "S_n is cyclic for n ≤ 2",
+   "informal": "Let $1 \\leq n \\leq 2$. Then $S_n$ is cyclic.",
+   "statement": "Catalogue.SymmetricGroups.isCyclicGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-cyclic",
+   "title": "S_n is not cyclic for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $S_n$ is not cyclic.",
+   "statement": "Catalogue.SymmetricGroups.not_isCyclicGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-nilpotent",
+   "title": "S_n is nilpotent for n ≤ 2",
+   "informal": "Let $1 \\leq n \\leq 2$. Then $S_n$ is nilpotent.",
+   "statement": "Catalogue.SymmetricGroups.isNilpotentGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-nilpotent",
+   "title": "S_n is not nilpotent for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $S_n$ is not nilpotent, since it contains $S_3$.",
+   "statement": "Catalogue.SymmetricGroups.not_isNilpotentGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-supersolvable",
+   "title": "S_n is supersolvable for n ≤ 3",
+   "informal": "Let $1 \\leq n \\leq 3$. Then $S_n$ is supersolvable.",
+   "statement": "Catalogue.SymmetricGroups.isSupersolvableGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-supersolvable",
+   "title": "S_n is not supersolvable for n ≥ 4",
+   "informal": "Let $n \\geq 4$. Then $S_n$ is not supersolvable, since it contains $S_4$.",
+   "statement": "Catalogue.SymmetricGroups.not_isSupersolvableGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-solvable",
+   "title": "S_n is solvable for n ≤ 4",
+   "informal": "Let $1 \\leq n \\leq 4$. Then $S_n$ is solvable.",
+   "statement": "Catalogue.SymmetricGroups.isSolvableGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-solvable",
+   "title": "S_n is not solvable for n ≥ 5",
+   "informal": "Let $n \\geq 5$. Then $S_n$ is not solvable.",
+   "statement": "Catalogue.SymmetricGroups.not_isSolvableGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-simple",
+   "title": "S_2 is simple",
+   "informal": "Let $S_2$ be the symmetric group of order two. Then $S_2$ is simple.",
+   "statement": "Catalogue.SymmetricGroups.isSimpleGroup_two",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-simple-one",
+   "title": "S_1 is not simple",
+   "informal": "Let $S_1$ be the trivial symmetric group. Then $S_1$ is not simple.",
+   "statement": "Catalogue.SymmetricGroups.not_isSimpleGroup_one",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-simple",
+   "title": "S_n is not simple for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $S_n$ is not simple, since the kernel of the sign is a proper nontrivial normal subgroup.",
+   "statement": "Catalogue.SymmetricGroups.not_isSimpleGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-perfect-one",
+   "title": "S_1 is perfect",
+   "informal": "Let $S_1$ be the trivial symmetric group. Then $S_1$ is perfect.",
+   "statement": "Catalogue.SymmetricGroups.isPerfectGroup_one",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-not-perfect",
+   "title": "S_n is not perfect for n ≥ 2",
+   "informal": "Let $n \\geq 2$. Then $S_n$ is not perfect, since the sign maps it onto $\\{\\pm 1\\}$.",
+   "statement": "Catalogue.SymmetricGroups.not_isPerfectGroup",
+   "catalogue": [
+    "O000717"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymmetricGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "wr-solvable",
+   "title": "G ≀ S_n is solvable for solvable G and n ≤ 4",
+   "informal": "Let $G$ be a finite solvable group and $1 \\leq n \\leq 4$. Then $G \\wr S_n$ is solvable.",
+   "statement": "Catalogue.WreathProduct.isSolvableGroup",
+   "catalogue": [
+    "O000718"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathProducts.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsSolvableGroup"
+   ]
+  },
+  {
+   "id": "wr-not-solvable",
+   "title": "G ≀ S_n is not solvable for n ≥ 5",
+   "informal": "Let $G$ be a finite group and $n \\geq 5$. Then $G \\wr S_n$ is not solvable, since it maps onto $S_n$.",
+   "statement": "Catalogue.WreathProduct.not_isSolvableGroup",
+   "catalogue": [
+    "O000718"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "wr-not-abelian",
+   "title": "G ≀ S_n is not abelian for n ≥ 3",
+   "informal": "Let $G$ be a finite group and $n \\geq 3$. Then $G \\wr S_n$ is not abelian.",
+   "statement": "Catalogue.WreathProduct.not_isCommutative",
+   "catalogue": [
+    "O000718"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "wr-not-nilpotent",
+   "title": "G ≀ S_n is not nilpotent for n ≥ 3",
+   "informal": "Let $G$ be a finite group and $n \\geq 3$. Then $G \\wr S_n$ is not nilpotent.",
+   "statement": "Catalogue.WreathProduct.not_isNilpotentGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "wr-not-supersolvable",
+   "title": "G ≀ S_n is not supersolvable for n ≥ 4",
+   "informal": "Let $G$ be a finite group and $n \\geq 4$. Then $G \\wr S_n$ is not supersolvable.",
+   "statement": "Catalogue.WreathProduct.not_isSupersolvableGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "wr-not-perfect",
+   "title": "G ≀ S_n is not perfect for n ≥ 2",
+   "informal": "Let $G$ be a finite group and $n \\geq 2$. Then $G \\wr S_n$ is not perfect, since the sign of the permutation part maps it onto $\\{\\pm 1\\}$.",
+   "statement": "Catalogue.WreathProduct.not_isPerfectGroup",
+   "catalogue": [
+    "O000718"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "wr-not-simple",
+   "title": "G ≀ S_n is not simple for n ≥ 3",
+   "informal": "Let $G$ be a finite group and $n \\geq 3$. Then $G \\wr S_n$ is not simple.",
+   "statement": "Catalogue.WreathProduct.not_isSimpleGroup",
+   "catalogue": [
+    "O000718"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/WreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-abelian",
+   "title": "W(B_1) is abelian",
+   "informal": "Let $W(B_1)$ be the hyperoctahedral group of order two. Then $W(B_1)$ is abelian.",
+   "statement": "Catalogue.HyperoctahedralGroups.isCommutative_one",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-abelian",
+   "title": "W(B_n) is not abelian for n ≥ 2",
+   "informal": "Let $n \\geq 2$. Then $W(B_n)$ is not abelian.",
+   "statement": "Catalogue.HyperoctahedralGroups.not_isCommutative",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-cyclic",
+   "title": "W(B_1) is cyclic",
+   "informal": "Let $W(B_1)$ be the hyperoctahedral group of order two. Then $W(B_1)$ is cyclic.",
+   "statement": "Catalogue.HyperoctahedralGroups.isCyclicGroup_one",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-cyclic",
+   "title": "W(B_n) is not cyclic for n ≥ 2",
+   "informal": "Let $n \\geq 2$. Then $W(B_n)$ is not cyclic.",
+   "statement": "Catalogue.HyperoctahedralGroups.not_isCyclicGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-nilpotent",
+   "title": "W(B_n) is nilpotent for n ≤ 2",
+   "informal": "Let $1 \\leq n \\leq 2$. Then $W(B_n)$ is nilpotent, as a $2$-group.",
+   "statement": "Catalogue.HyperoctahedralGroups.isNilpotentGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-nilpotent",
+   "title": "W(B_n) is not nilpotent for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $W(B_n)$ is not nilpotent, since it maps onto $S_n$.",
+   "statement": "Catalogue.HyperoctahedralGroups.not_isNilpotentGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-supersolvable",
+   "title": "W(B_n) is supersolvable for n ≤ 2",
+   "informal": "Let $1 \\leq n \\leq 2$. Then $W(B_n)$ is supersolvable.",
+   "statement": "Catalogue.HyperoctahedralGroups.isSupersolvableGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-supersolvable",
+   "title": "W(B_n) is not supersolvable for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $W(B_n)$ is not supersolvable.",
+   "statement": "Catalogue.HyperoctahedralGroups.not_isSupersolvableGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-solvable",
+   "title": "W(B_n) is solvable for n ≤ 4",
+   "informal": "Let $1 \\leq n \\leq 4$. Then $W(B_n)$ is solvable.",
+   "statement": "Catalogue.HyperoctahedralGroups.isSolvableGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-solvable",
+   "title": "W(B_n) is not solvable for n ≥ 5",
+   "informal": "Let $n \\geq 5$. Then $W(B_n)$ is not solvable.",
+   "statement": "Catalogue.HyperoctahedralGroups.not_isSolvableGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-simple",
+   "title": "W(B_1) is simple",
+   "informal": "Let $W(B_1)$ be the hyperoctahedral group of order two. Then $W(B_1)$ is simple.",
+   "statement": "Catalogue.HyperoctahedralGroups.isSimpleGroup_one",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-simple",
+   "title": "W(B_n) is not simple for n ≥ 2",
+   "informal": "Let $n \\geq 2$. Then $W(B_n)$ is not simple.",
+   "statement": "Catalogue.HyperoctahedralGroups.not_isSimpleGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-perfect",
+   "title": "W(B_n) is not perfect",
+   "informal": "Let $n \\geq 1$. Then $W(B_n)$ is not perfect, since the product of the signs maps it onto $\\{\\pm 1\\}$.",
+   "statement": "Catalogue.HyperoctahedralGroups.not_isPerfectGroup",
+   "catalogue": [
+    "O000719"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HyperoctahedralGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-abelian",
+   "title": "W(D_2) is abelian",
+   "informal": "Let $W(D_2)$ be the Coxeter group of type $D_2$, the Klein four-group. Then $W(D_2)$ is abelian.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.isCommutative_two",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-not-abelian",
+   "title": "W(D_n) is not abelian for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $W(D_n)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.not_isCommutative",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-not-cyclic",
+   "title": "W(D_n) is not cyclic",
+   "informal": "Let $n \\geq 2$. Then $W(D_n)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.not_isCyclicGroup",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-nilpotent",
+   "title": "W(D_2) is nilpotent",
+   "informal": "Let $W(D_2)$ be the Klein four-group. Then $W(D_2)$ is nilpotent.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.isNilpotentGroup_two",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-not-nilpotent",
+   "title": "W(D_n) is not nilpotent for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $W(D_n)$ is not nilpotent, since it maps onto $S_n$.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.not_isNilpotentGroup",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-supersolvable",
+   "title": "W(D_2) is supersolvable",
+   "informal": "Let $W(D_2)$ be the Klein four-group. Then $W(D_2)$ is supersolvable.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.isSupersolvableGroup_two",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-not-supersolvable",
+   "title": "W(D_n) is not supersolvable for n ≥ 3",
+   "informal": "Let $n \\geq 3$. Then $W(D_n)$ is not supersolvable.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.not_isSupersolvableGroup",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-solvable",
+   "title": "W(D_n) is solvable for n ≤ 4",
+   "informal": "Let $2 \\leq n \\leq 4$. Then $W(D_n)$ is solvable.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.isSolvableGroup",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-not-solvable",
+   "title": "W(D_n) is not solvable for n ≥ 5",
+   "informal": "Let $n \\geq 5$. Then $W(D_n)$ is not solvable.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.not_isSolvableGroup",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-not-simple",
+   "title": "W(D_n) is not simple",
+   "informal": "Let $n \\geq 2$. Then $W(D_n)$ is not simple.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.not_isSimpleGroup",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "wdn-not-perfect",
+   "title": "W(D_n) is not perfect",
+   "informal": "Let $n \\geq 2$. Then $W(D_n)$ is not perfect, since the sign of the permutation part maps it onto $\\{\\pm 1\\}$.",
+   "statement": "Catalogue.CoxeterGroupsOfTypeD.not_isPerfectGroup",
+   "catalogue": [
+    "O000720"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupsOfTypeD.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-abelian",
+   "title": "G(m, p, 1) is abelian",
+   "informal": "Let $m \\geq 1$ and let $p$ divide $m$. Then $G(m, p, 1)$ is abelian.",
+   "statement": "Catalogue.ComplexReflectionGroups.isCommutative_one",
+   "catalogue": [
+    "O000728"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-not-abelian",
+   "title": "G(m, p, n) is not abelian for n ≥ 3",
+   "informal": "Let $m \\geq 1$ and let $p$ divide $m$, and let $n \\geq 3$. Then $G(m, p, n)$ is not abelian.",
+   "statement": "Catalogue.ComplexReflectionGroups.not_isCommutative",
+   "catalogue": [
+    "O000728"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-cyclic",
+   "title": "G(m, p, 1) is cyclic",
+   "informal": "Let $m \\geq 1$ and let $p$ divide $m$. Then $G(m, p, 1)$ is cyclic.",
+   "statement": "Catalogue.ComplexReflectionGroups.isCyclicGroup_one",
+   "catalogue": [
+    "O000728"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-solvable",
+   "title": "G(m, p, n) is solvable for n ≤ 4",
+   "informal": "Let $m \\geq 1$ and let $p$ divide $m$, and let $1 \\leq n \\leq 4$. Then $G(m, p, n)$ is solvable.",
+   "statement": "Catalogue.ComplexReflectionGroups.isSolvableGroup",
+   "catalogue": [
+    "O000728"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-not-solvable",
+   "title": "G(m, p, n) is not solvable for n ≥ 5",
+   "informal": "Let $m \\geq 1$ and let $p$ divide $m$, and let $n \\geq 5$. Then $G(m, p, n)$ is not solvable.",
+   "statement": "Catalogue.ComplexReflectionGroups.not_isSolvableGroup",
+   "catalogue": [
+    "O000728"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-not-perfect",
+   "title": "G(m, p, n) is not perfect for n ≥ 2",
+   "informal": "Let $m \\geq 1$ and let $p$ divide $m$, and let $n \\geq 2$. Then $G(m, p, n)$ is not perfect.",
+   "statement": "Catalogue.ComplexReflectionGroups.not_isPerfectGroup",
+   "catalogue": [
+    "O000728"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-of",
+   "title": "R[G(m, p, n)] is the group algebra of G(m, p, n)",
+   "informal": "Let $R$ be a commutative ring, $m \\geq 1$, $p$ a divisor of $m$, and $n \\geq 1$. Then the algebra $R[G(m, p, n)]$ is, as an $R$-algebra, the group algebra of $G(m, p, n)$.",
+   "statement": "Catalogue.ComplexReflectionGroupAlgebras.algebraOf",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-unital",
+   "title": "Unital",
+   "informal": "Let $R$ be a commutative ring, $m \\geq 1$, $p$ a divisor of $m$, and $n \\geq 1$. Then the group algebra $R[G(m, p, n)]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.ComplexReflectionGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-associative",
+   "title": "Associative",
+   "informal": "Let $R$ be a commutative ring, $m \\geq 1$, $p$ a divisor of $m$, and $n \\geq 1$. Then the group algebra $R[G(m, p, n)]$ is associative.",
+   "statement": "Catalogue.ComplexReflectionGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $m \\geq 1$, $p$ a divisor of $m$, and $n \\geq 1$, and let $F$ be a field in which the order of $G(m, p, n)$ is not zero. Then the group algebra $F[G(m, p, n)]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.ComplexReflectionGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $m \\geq 1$, $p$ a divisor of $m$, and $n \\geq 1$, and let $F$ be a field. Then the group algebra $F[G(m, p, n)]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.ComplexReflectionGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-commutative",
+   "title": "Commutative for n = 1",
+   "informal": "Let $R$ be a commutative ring, $m \\geq 1$, and $p$ a divisor of $m$. Then the group algebra $R[G(m, p, 1)]$ is commutative.",
+   "statement": "Catalogue.ComplexReflectionGroupAlgebras.isCommutative_one",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-not-commutative",
+   "title": "Not commutative for n ≥ 3",
+   "informal": "Let $R$ be a nonzero commutative ring, $m \\geq 1$, $p$ a divisor of $m$, and $n \\geq 3$. Then the group algebra $R[G(m, p, n)]$ is not commutative.",
+   "statement": "Catalogue.ComplexReflectionGroupAlgebras.not_isCommutative",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexReflectionGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "gmpn-alg-of-dn",
+   "title": "R[G(2, 2, n)] is the group algebra of W(D_n)",
+   "informal": "Let $n \\geq 2$ and let $R$ be a commutative ring. Then the group algebra $R[G(2, 2, n)]$ is, as an $R$-algebra, the group algebra of the Coxeter group $W(D_n)$, since the even signed permutations form the group $G(2, 2, n)$.",
+   "statement": "Catalogue.Properties.ReflectionGroups.complexReflectionGroupAlgebras_algebraOf_typeD",
+   "catalogue": [
+    "O000766"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/ReflectionGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "sn-alg-of",
+   "title": "R[S_n] is the group algebra of S_n",
+   "informal": "Let $n \\geq 1$ and let $R$ be a commutative ring. Then the symmetric group algebra $R[S_n]$ is, as an $R$-algebra, the group algebra of $S_n$.",
+   "statement": "Catalogue.Properties.SymmetricGroupsAndWreathProducts.symmetricGroupAlgebras_algebraOf",
+   "catalogue": [
+    "O000357"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/SymmetricGroupsAndWreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "wr-alg-of",
+   "title": "R[G ≀ S_n] is the group algebra of G ≀ S_n",
+   "informal": "Let $G$ be a finite group, $n \\geq 1$, and $R$ a commutative ring. Then the wreath product group algebra $R[G \\wr S_n]$ is, as an $R$-algebra, the group algebra of $G \\wr S_n$.",
+   "statement": "Catalogue.Properties.SymmetricGroupsAndWreathProducts.wreathProductGroupAlgebras_algebraOf",
+   "catalogue": [
+    "O000360"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/SymmetricGroupsAndWreathProducts.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-alg-of",
+   "title": "R[C_2 ≀ S_n] is the group algebra of W(B_n)",
+   "informal": "Let $n \\geq 1$ and let $R$ be a commutative ring. Then the wreath product group algebra $R[C_2 \\wr S_n]$ is, as an $R$-algebra, the group algebra of the hyperoctahedral group $W(B_n)$.",
+   "statement": "Catalogue.Properties.SymmetricGroupsAndWreathProducts.wreathProductGroupAlgebras_algebraOf_hyperoctahedral",
+   "catalogue": [
+    "O000360"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/SymmetricGroupsAndWreathProducts.lean"
+    }
+   ]
+  }
+ ]
+}

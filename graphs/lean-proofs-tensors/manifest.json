@@ -1,0 +1,970 @@
+{
+ "schema_version": 1,
+ "title": "Tensors and their ranks in the lean-proofs framework",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Algebra.AlderStrassen",
+   "OpenTanuki.Algebra.Division",
+   "OpenTanuki.Algebra.Interpolation",
+   "OpenTanuki.Algebra.MaximalIdeals",
+   "OpenTanuki.Algebra.Product",
+   "OpenTanuki.Algebra.RadicalRank",
+   "OpenTanuki.Algebra.SimpleRank",
+   "OpenTanuki.Algebra.Structure",
+   "OpenTanuki.Algebra.Wedderburn",
+   "OpenTanuki.Bilinear",
+   "OpenTanuki.Bilinear.MatrixUnits",
+   "OpenTanuki.Bilinear.Separation",
+   "OpenTanuki.Bilinear.Substitution",
+   "OpenTanuki.Bilinear.TermSpan",
+   "OpenTanuki.Border.Approximation",
+   "OpenTanuki.Border.Basic",
+   "OpenTanuki.Border.Degeneration",
+   "OpenTanuki.Border.Flattening",
+   "OpenTanuki.Border.KoszulDegree",
+   "OpenTanuki.Border.ModeFlattening",
+   "OpenTanuki.Border.Powers",
+   "OpenTanuki.Border.SecantFrame",
+   "OpenTanuki.Border.SkewFrame",
+   "OpenTanuki.Border.SliceFlattening",
+   "OpenTanuki.Border.Specialization",
+   "OpenTanuki.Border.Transform",
+   "OpenTanuki.Border.ValuationFrame",
+   "OpenTanuki.Border.WeightedFrame",
+   "OpenTanuki.Border.YoungFlattening",
+   "OpenTanuki.Complexity.BaurStrassen",
+   "OpenTanuki.Complexity.BilinearRank",
+   "OpenTanuki.Complexity.Construction",
+   "OpenTanuki.Complexity.Degree",
+   "OpenTanuki.Complexity.Division",
+   "OpenTanuki.Complexity.DivisionConstruction",
+   "OpenTanuki.Complexity.DivisionElimination",
+   "OpenTanuki.Complexity.Dyadic",
+   "OpenTanuki.Complexity.Morgenstern",
+   "OpenTanuki.Complexity.Nonscalar",
+   "OpenTanuki.Complexity.Pareto",
+   "OpenTanuki.Complexity.RationalTaylor",
+   "OpenTanuki.Complexity.StraightLine",
+   "OpenTanuki.Complexity.Taylor",
+   "OpenTanuki.Complexity.TruncatedSeries",
+   "OpenTanuki.Polynomial.Apolarity",
+   "OpenTanuki.Polynomial.BilinearZero",
+   "OpenTanuki.Polynomial.Cactus",
+   "OpenTanuki.Polynomial.FilteredExtension",
+   "OpenTanuki.Polynomial.HilbertFunction",
+   "OpenTanuki.Polynomial.Waring",
+   "OpenTanuki.Standard.AsymptoticSum",
+   "OpenTanuki.Standard.BatchedMultiplication",
+   "OpenTanuki.Standard.Blaeser",
+   "OpenTanuki.Standard.BlaeserNormalized",
+   "OpenTanuki.Standard.BlaeserOutput",
+   "OpenTanuki.Standard.BlaeserRectangular",
+   "OpenTanuki.Standard.BlaeserWitness",
+   "OpenTanuki.Standard.BorderRankTwo",
+   "OpenTanuki.Standard.CayleyDickson",
+   "OpenTanuki.Standard.Chudnovsky",
+   "OpenTanuki.Standard.ColumnFlag",
+   "OpenTanuki.Standard.ColumnFlagConstruction",
+   "OpenTanuki.Standard.Convolution",
+   "OpenTanuki.Standard.CoppersmithWinograd",
+   "OpenTanuki.Standard.CoppersmithWinogradLaser",
+   "OpenTanuki.Standard.Exponent",
+   "OpenTanuki.Standard.GroupAlgebra",
+   "OpenTanuki.Standard.Laser",
+   "OpenTanuki.Standard.LaserExponent",
+   "OpenTanuki.Standard.MatrixMultiplication",
+   "OpenTanuki.Standard.MatrixMulTwoCertificate",
+   "OpenTanuki.Standard.MatrixMulTwoFrame",
+   "OpenTanuki.Standard.Quotient",
+   "OpenTanuki.Standard.Strassen",
+   "OpenTanuki.Standard.TwoByTwo",
+   "OpenTanuki.Standard.WalshHadamard",
+   "OpenTanuki.Tensor.Basic",
+   "OpenTanuki.Tensor.FamilySum",
+   "OpenTanuki.Tensor.Flattening",
+   "OpenTanuki.Tensor.IntRank",
+   "OpenTanuki.Tensor.Koszul",
+   "OpenTanuki.Tensor.Kronecker",
+   "OpenTanuki.Tensor.KroneckerTransform",
+   "OpenTanuki.Tensor.Power",
+   "OpenTanuki.Tensor.PowerIndex",
+   "OpenTanuki.Tensor.Rank",
+   "OpenTanuki.Tensor.SparseDecomposition",
+   "OpenTanuki.Tensor.SparsePivot",
+   "OpenTanuki.Tensor.Substitution",
+   "OpenTanuki.Tensor.Sum",
+   "OpenTanuki.Tensor.Transform",
+   "OpenTanuki.Tensor.Young"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "tensor-eval-single",
+   "title": "Bilinear map on basis vectors",
+   "statement": "OpenTanuki.Tensor.eval_single",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Basic.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Basic.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $T \\in R^{m \\times n \\times k}$. Then the bilinear map of $T$ sends the basis vectors $e_i$ and $e_j$ to the vector with $o$-th coordinate $T_{ijo}$."
+  },
+  {
+   "id": "tensor-ext-eval",
+   "title": "Tensors are determined by bilinear maps",
+   "statement": "OpenTanuki.Tensor.ext_eval",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Basic.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Basic.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $T, T' \\in R^{m \\times n \\times k}$ have the same bilinear map. Then $T = T'$."
+  },
+  {
+   "id": "tensor-direct-sum-family-kron-reindex",
+   "title": "Kronecker product of direct sums",
+   "statement": "OpenTanuki.Tensor.directSumFamily_kron_reindex",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/FamilySum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/FamilySum.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $(T_i)_{i \\in I}$ and $(U_j)_{j \\in J}$ be finite families of tensors over $R$. Then the direct sum of the Kronecker products $T_i \\otimes U_j$ over all pairs $(i, j)$ is a reindexing of the Kronecker product $S \\coloneqq (\\bigoplus_i T_i) \\otimes (\\bigoplus_j U_j)$, that is, it has entries $S_{x(a) y(b) z(c)}$ at $(a, b, c)$ for some index maps $x$, $y$, and $z$."
+  },
+  {
+   "id": "tensor-direct-sum-family-reindex",
+   "title": "Subfamilies of a direct sum",
+   "statement": "OpenTanuki.Tensor.directSumFamily_reindex",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/FamilySum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/FamilySum.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $(T_i)_{i \\in I}$ and $(U_j)_{j \\in J}$ be finite families of tensors over $R$, and let $s \\colon J \\to I$ be injective such that each $U_j$ is a reindexing of $T_{s(j)}$, with entries $(T_{s(j)})_{f(a) g(b) h(c)}$ for some index maps $f$, $g$, and $h$. Then $\\bigoplus_j U_j$ is a reindexing of $S \\coloneqq \\bigoplus_i T_i$, that is, it has entries $S_{x(a) y(b) z(c)}$ at $(a, b, c)$ for some index maps $x$, $y$, and $z$."
+  },
+  {
+   "id": "tensor-kron-unit-reindex-direct-sum-family",
+   "title": "Copies as a unit Kronecker product",
+   "statement": "OpenTanuki.Tensor.kron_unit_reindex_directSumFamily",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/FamilySum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/FamilySum.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $I$ be a finite set, and let $T$ be a tensor over $R$. Then the Kronecker product of the unit tensor of size $|I|$ with $T$ is a reindexing of the direct sum $S$ of $|I|$ copies of $T$, that is, it has entries $S_{x(a) y(b) z(c)}$ at $(a, b, c)$ for some index maps $x$, $y$, and $z$."
+  },
+  {
+   "id": "flattening-method-comp-cycle",
+   "title": "Flattening methods under cycled modes",
+   "statement": "OpenTanuki.FlatteningMethod.comp_cycle",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.FlatteningMethod"
+   ],
+   "informal": "Let $F$ be a field and let $\\Phi$ be a flattening method on $F^{n \\times k \\times m}$ with pure-tensor bound $s$. Then $T \\mapsto \\Phi(T')$, where $T'_{joi} \\coloneqq T_{ijo}$, is a flattening method on $F^{m \\times n \\times k}$ with pure-tensor bound $s$."
+  },
+  {
+   "id": "flattening-method-le-of-det-ne-zero",
+   "title": "Nonzero flattening minor bounds tensor rank",
+   "statement": "OpenTanuki.FlatteningMethod.le_of_det_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.FlatteningMethod"
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a flattening method on $F^{m \\times n \\times k}$ with pure-tensor bound $s$, and let $T \\in F^{m \\times n \\times k}$ be such that some $q \\times q$ minor of $\\Phi(T)$ is nonzero. Then $q$ is at most $s$ times the tensor rank of $T$."
+  },
+  {
+   "id": "flattening-method-le-of-mul-eq-one",
+   "title": "Invertible flattening block bounds tensor rank",
+   "statement": "OpenTanuki.FlatteningMethod.le_of_mul_eq_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.FlatteningMethod"
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a flattening method on $F^{m \\times n \\times k}$ with pure-tensor bound $s$, and let $T \\in F^{m \\times n \\times k}$ be such that some $q \\times q$ submatrix of $\\Phi(T)$ has a right inverse. Then $q$ is at most $s$ times the tensor rank of $T$."
+  },
+  {
+   "id": "flattening-method-rank-le",
+   "title": "Flattening lower bound on tensor rank",
+   "statement": "OpenTanuki.FlatteningMethod.rank_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.FlatteningMethod"
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a flattening method on $F^{m \\times n \\times k}$ with pure-tensor bound $s$, and let $T \\in F^{m \\times n \\times k}$. Then $\\operatorname{rank} \\Phi(T)$ is at most $s$ times the tensor rank of $T$."
+  },
+  {
+   "id": "flattening-method-rank-le-of-decomposition",
+   "title": "Flattening rank from a decomposition",
+   "statement": "OpenTanuki.FlatteningMethod.rank_le_of_decomposition",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.FlatteningMethod"
+   ],
+   "informal": "Let $F$ be a field, let $\\Phi$ be a flattening method on $F^{m \\times n \\times k}$ with pure-tensor bound $s$, and let $T \\in F^{m \\times n \\times k}$ have a decomposition of length $r$. Then $\\operatorname{rank} \\Phi(T) \\le sr$."
+  },
+  {
+   "id": "is-concise-le-tensor-rank",
+   "title": "Rank of a concise tensor",
+   "statement": "OpenTanuki.IsConcise.le_tensorRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.IsConcise"
+   ],
+   "informal": "Let $F$ be a field and let $T \\in F^{m \\times n \\times k}$ be concise, that is, its three flattenings have ranks $m$, $n$, and $k$. Then the tensor rank of $T$ is at least $\\max(m, n, k)$."
+  },
+  {
+   "id": "flat-first-method",
+   "title": "First flattening is a flattening method",
+   "statement": "OpenTanuki.flatFirst_method",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then the first flattening $F^{m \\times n \\times k} \\to F^{m \\times nk}$ is a flattening method with pure-tensor bound $1$."
+  },
+  {
+   "id": "le-rank-of-det-submatrix-ne-zero",
+   "title": "Nonzero minor bounds matrix rank",
+   "statement": "OpenTanuki.le_rank_of_det_submatrix_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A$ be a matrix over $F$ with finitely many columns that has a $q \\times q$ submatrix with nonzero determinant. Then the rank of $A$ is at least $q$."
+  },
+  {
+   "id": "le-rank-of-mul-submatrix-eq-one",
+   "title": "Invertible block bounds matrix rank",
+   "statement": "OpenTanuki.le_rank_of_mul_submatrix_eq_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative semiring with the strong rank condition and let $A$ be a matrix over $R$ with finitely many columns such that some $q \\times q$ submatrix of $A$ has a right inverse. Then the rank of $A$ is at least $q$."
+  },
+  {
+   "id": "map-mul-inv-smul-eq-one",
+   "title": "Scaled inverse after a ring map",
+   "statement": "OpenTanuki.map_mul_inv_smul_eq_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative semiring, let $f \\colon R \\to F$ be a homomorphism into a field, and let $A$ and $B$ be $q \\times q$ matrices over $R$ with $AB = dI$ and $f(d) \\ne 0$. Then $f(A) \\, f(d)^{-1} f(B) = I$."
+  },
+  {
+   "id": "matrix-rank-add-le",
+   "title": "Subadditivity of matrix rank",
+   "statement": "OpenTanuki.matrix_rank_add_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Flattening.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Flattening.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A$ and $B$ be matrices over $F$ of the same size with finitely many columns. Then $\\operatorname{rank}(A + B) \\le \\operatorname{rank} A + \\operatorname{rank} B$."
+  },
+  {
+   "id": "exists-matrix-rank-factorization",
+   "title": "Rank factorization over a PID",
+   "statement": "OpenTanuki.exists_matrix_rank_factorization",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/IntRank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/IntRank.lean"
+    }
+   ],
+   "informal": "Let $R$ be a principal ideal domain and let $A$ be a matrix over $R$ with finitely many rows and columns and rank $\\rho$. Then $A = BC$ for some matrices $B$ with $\\rho$ columns and $C$ with $\\rho$ rows over $R$."
+  },
+  {
+   "id": "matrix-rank-int-cast-le",
+   "title": "Reduction does not raise integer rank",
+   "statement": "OpenTanuki.matrix_rank_intCast_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/IntRank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/IntRank.lean"
+    }
+   ],
+   "informal": "Let $A$ be an integer matrix with finitely many rows and columns and let $F$ be a field. Then the rank of the image of $A$ over $F$ is at most the rank of $A$ over $\\mathbb{Z}$."
+  },
+  {
+   "id": "matrix-rank-int-eq-rat",
+   "title": "Integer rank equals rational rank",
+   "statement": "OpenTanuki.matrix_rank_int_eq_rat",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/IntRank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/IntRank.lean"
+    }
+   ],
+   "informal": "Let $A$ be an integer matrix with finitely many rows and columns. Then the rank of $A$ over $\\mathbb{Z}$ equals its rank over $\\mathbb{Q}$."
+  },
+  {
+   "id": "koszul-first-method",
+   "title": "Koszul flattening is a flattening method",
+   "statement": "OpenTanuki.koszulFirst_method",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Koszul.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Koszul.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then the Koszul flattening of the first mode with $p = 1$ is a flattening method on $F^{m \\times n \\times k}$ with pure-tensor bound $m - 1$."
+  },
+  {
+   "id": "rank-koszul-first-le",
+   "title": "Strassen's Koszul flattening bound",
+   "statement": "OpenTanuki.rank_koszulFirst_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Koszul.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Koszul.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $T \\in F^{m \\times n \\times k}$. Then the Koszul flattening of $T$ in the first mode with $p = 1$ has rank at most $m - 1$ times the tensor rank of $T$."
+  },
+  {
+   "id": "tensor-rank-kron-unit-le",
+   "title": "Rank of independent copies",
+   "statement": "OpenTanuki.tensorRank_kron_unit_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Kronecker.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Kronecker.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $N \\ge 0$, and let $T$ be a tensor over $R$. Then the Kronecker product of the unit tensor of size $N$ with $T$ has tensor rank at most $N$ times that of $T$."
+  },
+  {
+   "id": "is-restriction-kron-left",
+   "title": "Restrictions pass to Kronecker products",
+   "statement": "OpenTanuki.IsRestriction.kron_left",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/KroneckerTransform.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/KroneckerTransform.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.IsRestriction"
+   ],
+   "informal": "Let $R$ be a commutative ring, let $V$ be a restriction of $T$, that is, the image of $T$ under linear maps on its three modes, and let $U$ be a tensor over $R$. Then $V \\otimes U$ is a restriction of $T \\otimes U$, where $\\otimes$ is the Kronecker product."
+  },
+  {
+   "id": "unit-reindex-cast-le",
+   "title": "Unit tensor restricted to a corner",
+   "statement": "OpenTanuki.unit_reindex_castLE",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/KroneckerTransform.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/KroneckerTransform.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $a \\le b$. Then the restriction of the unit tensor of size $b$ to the first $a$ coordinates of each mode is the unit tensor of size $a$."
+  },
+  {
+   "id": "tensor-kron-pow-map",
+   "title": "Kronecker powers commute with ring maps",
+   "statement": "OpenTanuki.Tensor.kronPow_map",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Power.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Power.lean"
+    }
+   ],
+   "informal": "Let $f \\colon R \\to S$ be a homomorphism of commutative rings, let $T$ be a tensor over $R$, and let $N \\ge 0$. Then applying $f$ to every entry of the $N$-th Kronecker power of $T$ gives the $N$-th Kronecker power of $f(T)$."
+  },
+  {
+   "id": "tensor-kron-pow-apply-power-index-symm",
+   "title": "Entries of a Kronecker power",
+   "statement": "OpenTanuki.Tensor.kronPow_apply_powerIndex_symm",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/PowerIndex.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/PowerIndex.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $T \\in R^{m \\times n \\times k}$, and let $N \\ge 0$. Then the entry of the $N$-th Kronecker power of $T$ at index words $x$, $y$, and $z$ of length $N$ is $\\prod_{j=1}^N T_{x_j y_j z_j}$."
+  },
+  {
+   "id": "decomposition-eval-eq",
+   "title": "Decompositions evaluate the bilinear map",
+   "statement": "OpenTanuki.Decomposition.eval_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Rank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Rank.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $T = \\sum_{t=1}^r a_t \\otimes b_t \\otimes c_t$ be a decomposition of $T \\in R^{m \\times n \\times k}$. Then for all $x \\in R^m$ and $y \\in R^n$, the bilinear map of $T$ sends $(x, y)$ to $\\sum_t (a_t \\cdot x)(b_t \\cdot y) c_t$."
+  },
+  {
+   "id": "le-tensor-rank-iff",
+   "title": "Lower bounds on tensor rank",
+   "statement": "OpenTanuki.le_tensorRank_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Rank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Rank.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $T \\in R^{m \\times n \\times k}$, and let $b \\ge 0$. Then the tensor rank of $T$ is at least $b$ if and only if every decomposition of $T$ has length at least $b$."
+  },
+  {
+   "id": "tensor-rank-map-le",
+   "title": "Ring maps never raise tensor rank",
+   "statement": "OpenTanuki.tensorRank_map_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Rank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Rank.lean"
+    }
+   ],
+   "informal": "Let $f \\colon R \\to S$ be a homomorphism of commutative rings and let $T$ be a tensor over $R$. Then the tensor rank of $f(T)$ over $S$ is at most the tensor rank of $T$ over $R$."
+  },
+  {
+   "id": "sparse-decomposition-check-slice-eq-true-iff",
+   "title": "Sparse slice check is correct",
+   "statement": "OpenTanuki.SparseDecomposition.checkSlice_eq_true_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/SparseDecomposition.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/SparseDecomposition.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $(a_t, b_t, c_t)$ be a list of terms given by sparse vectors, let $i$ be a first-mode index, and let $S$ be a target slice given by a sparse list of entries. Then the slice check at $i$ succeeds if and only if $S_{jo} = \\sum_t a_{t,i} b_{t,j} c_{t,o}$ for all $j$ and $o$."
+  },
+  {
+   "id": "sparse-decomposition-check-eq-true-iff",
+   "title": "Sparse check works slice by slice",
+   "statement": "OpenTanuki.SparseDecomposition.check_eq_true_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/SparseDecomposition.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/SparseDecomposition.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $(a_t, b_t, c_t)$ be a list of terms given by sparse vectors, and let a target tensor be given by sparse first-mode slices. Then the sparse check succeeds if and only if the slice check succeeds at every first-mode index."
+  },
+  {
+   "id": "det-eq-prod-diagonal-of-sparse-pivots",
+   "title": "Determinant with sparse pivots",
+   "statement": "OpenTanuki.det_eq_prod_diagonal_of_sparse_pivots",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/SparsePivot.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/SparsePivot.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $A$ be a $q \\times q$ matrix over $R$ such that for every $i$, either $A_{ij} = 0$ for all $j > i$ or $A_{ji} = 0$ for all $j > i$. Then $\\det A = \\prod_i A_{ii}$."
+  },
+  {
+   "id": "le-rank-of-int-sparse-pivots",
+   "title": "Sparse unit pivots bound rank",
+   "statement": "OpenTanuki.le_rank_of_int_sparse_pivots",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/SparsePivot.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/SparsePivot.lean"
+    }
+   ],
+   "informal": "Let $A$ be an integer matrix with finitely many rows and columns, and let $(p_1, s_1), \\dots, (p_q, s_q)$ be positions with $A_{p_i s_i} = \\pm 1$ such that for every $i$, either $A_{p_i s_j} = 0$ for all $j > i$ or $A_{p_j s_i} = 0$ for all $j > i$. Then $A$ has rank at least $q$ over every field."
+  },
+  {
+   "id": "exists-map-first-of-linear-independent",
+   "title": "Quotient by independent first factors",
+   "statement": "OpenTanuki.exists_mapFirst_of_linearIndependent",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $T = \\sum_{t=1}^r a_t \\otimes b_t \\otimes c_t$ be a decomposition of $T \\in F^{m \\times n \\times k}$, and let $t_1, \\dots, t_q$ be distinct indices with $a_{t_1}, \\dots, a_{t_q}$ linearly independent. Then some $(m - q) \\times m$ matrix $P$ of rank $m - q$ satisfies $\\operatorname{R}(PT) + q \\le r$, where $PT$ is $T$ with $P$ applied to the first mode and $\\operatorname{R}$ is the tensor rank."
+  },
+  {
+   "id": "exists-substitution-first",
+   "title": "Substitution method, first mode",
+   "statement": "OpenTanuki.exists_substitution_first",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $T \\in F^{m \\times n \\times k}$ have a first flattening of rank $m$, and let $q \\le m$. Then some $(m - q) \\times m$ matrix $P$ of rank $m - q$ satisfies $\\operatorname{R}(PT) + q \\le \\operatorname{R}(T)$, where $PT$ is $T$ with $P$ applied to the first mode and $\\operatorname{R}$ is the tensor rank."
+  },
+  {
+   "id": "exists-substitution-second",
+   "title": "Substitution method, second mode",
+   "statement": "OpenTanuki.exists_substitution_second",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $T \\in F^{m \\times n \\times k}$ have a second flattening of rank $n$, and let $q \\le n$. Then some $(n - q) \\times n$ matrix $P$ of rank $n - q$ satisfies $\\operatorname{R}(PT) + q \\le \\operatorname{R}(T)$, where $PT$ is $T$ with $P$ applied to the second mode and $\\operatorname{R}$ is the tensor rank."
+  },
+  {
+   "id": "exists-substitution-third",
+   "title": "Substitution method, third mode",
+   "statement": "OpenTanuki.exists_substitution_third",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $T \\in F^{m \\times n \\times k}$ have a third flattening of rank $k$, and let $q \\le k$. Then some $(k - q) \\times k$ matrix $P$ of rank $k - q$ satisfies $\\operatorname{R}(PT) + q \\le \\operatorname{R}(T)$, where $PT$ is $T$ with $P$ applied to the third mode and $\\operatorname{R}$ is the tensor rank."
+  },
+  {
+   "id": "has-decomposition-of-finset-sum",
+   "title": "Finite sums of pure tensors",
+   "statement": "OpenTanuki.hasDecomposition_of_finsetSum",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Substitution.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $T = \\sum_{t \\in s} a_t \\otimes b_t \\otimes c_t$ be a sum of pure tensors over a finite set $s$. Then $T$ has a decomposition of length $|s|$."
+  },
+  {
+   "id": "range-flat-first-le-span",
+   "title": "First flattening in the factor span",
+   "statement": "OpenTanuki.range_flatFirst_le_span",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $T = \\sum_{t=1}^r a_t \\otimes b_t \\otimes c_t$ be a decomposition of $T \\in F^{m \\times n \\times k}$. Then the column space of the first flattening of $T$ lies in the span of $a_1, \\dots, a_r$."
+  },
+  {
+   "id": "tensor-rank-map-first-add-card-le",
+   "title": "Killed terms in the first mode",
+   "statement": "OpenTanuki.tensorRank_mapFirst_add_card_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Substitution.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $T = \\sum_{t=1}^r a_t \\otimes b_t \\otimes c_t$ be a decomposition of $T \\in R^{m \\times n \\times k}$, and let $P$ be an $m' \\times m$ matrix over $R$. Then the tensor rank of $PT$, the tensor with $P$ applied to the first mode, plus the number of $t$ with $P a_t = 0$, is at most $r$."
+  },
+  {
+   "id": "tensor-reindex-direct-sum-left",
+   "title": "First block of a direct sum",
+   "statement": "OpenTanuki.Tensor.reindex_directSum_left",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Sum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Sum.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $T \\in R^{m \\times n \\times k}$ and $T' \\in R^{m' \\times n' \\times k'}$. Then the restriction of $T \\oplus T'$ to the first $m$, $n$, and $k$ coordinates of its three modes is $T$."
+  },
+  {
+   "id": "tensor-reindex-direct-sum-right",
+   "title": "Second block of a direct sum",
+   "statement": "OpenTanuki.Tensor.reindex_directSum_right",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Sum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Sum.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $T \\in R^{m \\times n \\times k}$ and $T' \\in R^{m' \\times n' \\times k'}$. Then the restriction of $T \\oplus T'$ to the last $m'$, $n'$, and $k'$ coordinates of its three modes is $T'$."
+  },
+  {
+   "id": "tensor-rank-transform-eq",
+   "title": "Injective mode maps preserve rank",
+   "statement": "OpenTanuki.tensorRank_transform_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Transform.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Transform.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $T \\in R^{m \\times n \\times k}$, and let $P$, $Q$, and $S$ be matrices over $R$ with left inverses $P'$, $Q'$, and $S'$, so that $P'P = Q'Q = S'S = I$. Then the image of $T$ under $P$, $Q$, and $S$ on its three modes has the same tensor rank as $T$."
+  },
+  {
+   "id": "young-extension-cells-eq",
+   "title": "Boxes of the enlarged diagram",
+   "statement": "OpenTanuki.Young.Extension.cells_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Young.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Young.lean"
+    }
+   ],
+   "informal": "Let $\\mu$ be obtained from a Young diagram $\\lambda$ by adding one box $b$. Then the boxes of $\\mu$ are the boxes of $\\lambda$ together with $b$."
+  },
+  {
+   "id": "young-extension-matrix-eq-sum",
+   "title": "Linearity of the Young map",
+   "statement": "OpenTanuki.Young.Extension.matrix_eq_sum",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Young.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Young.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, and let $a \\in R^m$. Then the one-box Young map of $a$ is $\\sum_i a_i Y_i$, where $Y_i$ is the one-box Young map of the basis vector $e_i$."
+  },
+  {
+   "id": "young-extension-matrix-map",
+   "title": "Young map under ring maps",
+   "statement": "OpenTanuki.Young.Extension.matrix_map",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Young.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Young.lean"
+    }
+   ],
+   "informal": "Let $f \\colon R \\to S$ be a homomorphism of commutative rings, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, and let $a \\in R^m$. Then applying $f$ to every entry of the one-box Young map of $a$ gives the one-box Young map of $f(a)$."
+  },
+  {
+   "id": "young-extension-matrix-mul-tensor-power",
+   "title": "Young map is equivariant",
+   "statement": "OpenTanuki.Young.Extension.matrix_mul_tensorPower",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Young.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Young.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $\\lambda$ be a Young diagram, let $\\mu$ be obtained from $\\lambda$ by adding one box, let $G$ be an $m \\times m$ matrix over $R$, and let $a \\in R^m$. Then $Y(Ga) \\, G^{\\otimes \\lambda} = G^{\\otimes \\mu} \\, Y(a)$, where $Y$ denotes the one-box Young map and $G^{\\otimes \\lambda}$ and $G^{\\otimes \\mu}$ act on the tensor powers indexed by the boxes of $\\lambda$ and $\\mu$."
+  },
+  {
+   "id": "young-extension-matrix-nonzero",
+   "title": "Nonzero Young map in characteristic zero",
+   "statement": "OpenTanuki.Young.Extension.matrix_nonzero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Young.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Young.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field of characteristic zero, let $\\lambda$ be a Young diagram, and let $\\mu$ be obtained from $\\lambda$ by adding one box, where $\\mu$ has at most $m$ rows. Then the one-box Young map of some $a \\in F^m$ is nonzero."
+  },
+  {
+   "id": "young-extension-not-mem",
+   "title": "Added box is new",
+   "statement": "OpenTanuki.Young.Extension.not_mem",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Young.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Young.lean"
+    }
+   ],
+   "informal": "Let $\\mu$ be obtained from a Young diagram $\\lambda$ by adding one box $b$. Then $b$ is not a box of $\\lambda$."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "def-decomposition",
+   "title": "Decomposition of a tensor",
+   "declaration": "OpenTanuki.Decomposition",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and $r \\in \\mathbb{N}$, a decomposition of $T$ of length $r$ consists of vectors $a_t \\in R^m$, $b_t \\in R^n$, and $c_t \\in R^k$ for $t < r$ with $T = \\sum_t a_t \\otimes b_t \\otimes c_t$, that is, $T_{ijo} = \\sum_t a_{t,i}\\, b_{t,j}\\, c_{t,o}$ for all $i$, $j$, and $o$."
+  },
+  {
+   "id": "def-flattening-method",
+   "title": "Flattening method",
+   "declaration": "OpenTanuki.FlatteningMethod",
+   "informal": "For a field $F$ and $s \\in \\mathbb{N}$, a flattening method with bound $s$ is a map $\\Phi$ from tensors of format $m \\times n \\times k$ over $F$ to matrices over $F$ with finite row and column index sets such that $\\Phi(0) = 0$, $\\Phi(T + T') = \\Phi(T) + \\Phi(T')$, and $\\operatorname{rank} \\Phi(a \\otimes b \\otimes c) \\le s$ for every pure tensor."
+  },
+  {
+   "id": "def-has-decomposition",
+   "title": "Existence of a length-r decomposition",
+   "declaration": "OpenTanuki.HasDecomposition",
+   "informal": "A tensor $T$ over a commutative ring has a decomposition of length $r$ when at least one decomposition of $T$ of length $r$ exists."
+  },
+  {
+   "id": "def-is-concise",
+   "title": "Concise tensor",
+   "declaration": "OpenTanuki.IsConcise",
+   "informal": "A tensor $T$ of format $m \\times n \\times k$ over a field is concise when its first, second, and third flattenings have ranks $m$, $n$, and $k$, so that each mode is used in full."
+  },
+  {
+   "id": "def-is-restriction",
+   "title": "Restriction of a tensor",
+   "declaration": "OpenTanuki.IsRestriction",
+   "informal": "A tensor $T'$ of format $m' \\times n' \\times k'$ is a restriction of a tensor $T$ of format $m \\times n \\times k$ when $T' = (P, Q, S) \\cdot T$ for some matrices $P$, $Q$, and $S$ of sizes $m' \\times m$, $n' \\times n$, and $k' \\times k$."
+  },
+  {
+   "id": "def-sparse-decomposition-slice",
+   "title": "Sparse slice of a tensor",
+   "declaration": "OpenTanuki.SparseDecomposition.Slice",
+   "informal": "A sparse slice of format $n \\times k$ over $R$ is a list of entries $((j, o), x)$ with $j < n$, $o < k$, and $x \\in R$, which lists the coefficients of a tensor with the first index fixed."
+  },
+  {
+   "id": "def-sparse-decomposition-term",
+   "title": "Sparse pure tensor term",
+   "declaration": "OpenTanuki.SparseDecomposition.Term",
+   "informal": "A sparse term of format $m \\times n \\times k$ over $R$ consists of three lists of index-value pairs, one for each factor of a pure tensor $a \\otimes b \\otimes c$ with $a \\in R^m$, $b \\in R^n$, and $c \\in R^k$."
+  },
+  {
+   "id": "def-sparse-decomposition-check",
+   "title": "Sparse check of a decomposition",
+   "declaration": "OpenTanuki.SparseDecomposition.check",
+   "informal": "For a list of sparse terms and target slices $S_i$, $i < m$, the sparse check returns true when the slice check of the terms against $S_i$ at index $i$ succeeds for every $i < m$."
+  },
+  {
+   "id": "def-sparse-decomposition-check-slice",
+   "title": "Sparse check of one slice",
+   "declaration": "OpenTanuki.SparseDecomposition.checkSlice",
+   "informal": "For sparse terms $(a_t, b_t, c_t)$ over a commutative ring with decidable equality, an index $i$, and a target slice $S$, the slice check lists the negated entries of $S$ and the products $a_{t,i} b_{t,j} c_{t,o}$ of all terms with $a_{t,i} \\ne 0$, and returns true when, after recursively halving the range of positions $(j, o)$, the listed values at every position sum to zero."
+  },
+  {
+   "id": "def-sparse-decomposition-coefficient",
+   "title": "Coefficient of a sparse entry list",
+   "declaration": "OpenTanuki.SparseDecomposition.coefficient",
+   "informal": "For a list of index-value pairs $(i_1, x_1), \\dots, (i_\\ell, x_\\ell)$ over an additive monoid and an index $i$, the coefficient at $i$ is the sum of the $x_s$ with $i_s = i$."
+  },
+  {
+   "id": "def-tensor-cycle",
+   "title": "Cyclic rotation of the three modes",
+   "declaration": "OpenTanuki.Tensor.cycle",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$, the cycled tensor $\\operatorname{cyc}(T)$ of format $n \\times k \\times m$ has coefficients $\\operatorname{cyc}(T)_{joi} \\coloneqq T_{ijo}$, so that the second input becomes the first and the output becomes the second."
+  },
+  {
+   "id": "def-tensor-direct-sum",
+   "title": "Direct sum of two tensors",
+   "declaration": "OpenTanuki.Tensor.directSum",
+   "informal": "For tensors $T$ of format $m \\times n \\times k$ and $T'$ of format $m' \\times n' \\times k'$, the direct sum $T \\oplus T'$ is the block-diagonal tensor of format $(m + m') \\times (n + n') \\times (k + k')$ with $T$ on the first blocks of all three modes, $T'$ on the second blocks, and zeros elsewhere."
+  },
+  {
+   "id": "def-tensor-direct-sum-family",
+   "title": "Direct sum of a tensor family",
+   "declaration": "OpenTanuki.Tensor.directSumFamily",
+   "informal": "For a finite family of tensors $T_i$ of formats $m_i \\times n_i \\times k_i$ over a commutative ring, the direct sum is the tensor of format $\\sum_i m_i \\times \\sum_i n_i \\times \\sum_i k_i$ whose coefficient at the coordinates of $(a, x)$, $(b, y)$, and $(c, z)$ is $(T_a)_{xyz}$ when $a = b = c$ and $0$ otherwise."
+  },
+  {
+   "id": "def-tensor-eval",
+   "title": "Bilinear map of a tensor",
+   "declaration": "OpenTanuki.Tensor.eval",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and vectors $x \\in R^m$ and $y \\in R^n$, the bilinear map of $T$ is $T(x, y)_o \\coloneqq \\sum_{i,j} T_{ijo}\\, x_i y_j$."
+  },
+  {
+   "id": "def-tensor-family-index",
+   "title": "Coordinates of a direct sum",
+   "declaration": "OpenTanuki.Tensor.familyIndex",
+   "informal": "For a finite family of dimensions $d_i$, the coordinates of the direct sum are a fixed bijection between the pairs $(i, x)$ with $x < d_i$ and the numbers below $\\sum_i d_i$."
+  },
+  {
+   "id": "def-tensor-flat-first",
+   "title": "First flattening of a tensor",
+   "declaration": "OpenTanuki.Tensor.flatFirst",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring, the first flattening is the $m \\times nk$ matrix with rows indexed by $i$, columns indexed by pairs $(j, o)$, and entries $T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-flat-second",
+   "title": "Second flattening of a tensor",
+   "declaration": "OpenTanuki.Tensor.flatSecond",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring, the second flattening is the $n \\times km$ matrix with rows indexed by $j$, columns indexed by pairs $(o, i)$, and entries $T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-flat-third",
+   "title": "Third flattening of a tensor",
+   "declaration": "OpenTanuki.Tensor.flatThird",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring, the third flattening is the $k \\times mn$ matrix with rows indexed by $o$, columns indexed by pairs $(i, j)$, and entries $T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-koszul-first",
+   "title": "Koszul flattening matrix of a tensor",
+   "declaration": "OpenTanuki.Tensor.koszulFirst",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring, the Koszul flattening of the first mode with $p = 1$ is the matrix with rows indexed by pairs $(i, j)$, columns indexed by triples $(a, b, o)$, and entry $\\delta_{ia} T_{bjo} - \\delta_{ib} T_{ajo}$ when $a < b$ and $0$ otherwise."
+  },
+  {
+   "id": "def-tensor-kron",
+   "title": "Kronecker product of tensors",
+   "declaration": "OpenTanuki.Tensor.kron",
+   "informal": "For tensors $T$ of format $m \\times n \\times k$ and $T'$ of format $m' \\times n' \\times k'$ over a commutative ring, the Kronecker product $T \\otimes T'$ of format $mm' \\times nn' \\times kk'$ has coefficients $(T \\otimes T')_{(i,i'),(j,j'),(o,o')} \\coloneqq T_{ijo} T'_{i'j'o'}$, with index pairs numbered lexicographically."
+  },
+  {
+   "id": "def-tensor-kron-pow",
+   "title": "Kronecker power of a tensor",
+   "declaration": "OpenTanuki.Tensor.kronPow",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ and $N \\in \\mathbb{N}$, the Kronecker power $T^{\\otimes N}$ of format $m^N \\times n^N \\times k^N$ is defined by $T^{\\otimes 0} \\coloneqq \\langle 1 \\rangle$ and $T^{\\otimes (N+1)} \\coloneqq T^{\\otimes N} \\otimes T$."
+  },
+  {
+   "id": "def-tensor-map-first",
+   "title": "Linear map on the first mode",
+   "declaration": "OpenTanuki.Tensor.mapFirst",
+   "informal": "For an $m' \\times m$ matrix $P$ and a tensor $T$ of format $m \\times n \\times k$, the tensor $P \\cdot_1 T$ of format $m' \\times n \\times k$ has coefficients $(P \\cdot_1 T)_{i'jo} \\coloneqq \\sum_i P_{i'i} T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-map-second",
+   "title": "Linear map on the second mode",
+   "declaration": "OpenTanuki.Tensor.mapSecond",
+   "informal": "For an $n' \\times n$ matrix $Q$ and a tensor $T$ of format $m \\times n \\times k$, the tensor $Q \\cdot_2 T$ of format $m \\times n' \\times k$ has coefficients $(Q \\cdot_2 T)_{ij'o} \\coloneqq \\sum_j Q_{j'j} T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-map-third",
+   "title": "Linear map on the third mode",
+   "declaration": "OpenTanuki.Tensor.mapThird",
+   "informal": "For a $k' \\times k$ matrix $S$ and a tensor $T$ of format $m \\times n \\times k$, the tensor $S \\cdot_3 T$ of format $m \\times n \\times k'$ has coefficients $(S \\cdot_3 T)_{ijo'} \\coloneqq \\sum_o S_{o'o} T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-power-index",
+   "title": "Word coordinates of power indices",
+   "declaration": "OpenTanuki.Tensor.powerIndex",
+   "informal": "For $d, N \\in \\mathbb{N}$, the word index is the bijection from $\\{0, \\dots, d^N - 1\\}$ to words of length $N$ over $\\{0, \\dots, d - 1\\}$, defined recursively, that for $N + 1$ sends the index of the pair $(x, y)$ with $x < d^N$ and $y < d$ to the word of $x$ followed by the letter $y$."
+  },
+  {
+   "id": "def-tensor-pure",
+   "title": "Pure tensor of three vectors",
+   "declaration": "OpenTanuki.Tensor.pure",
+   "informal": "For vectors $a \\in R^m$, $b \\in R^n$, and $c \\in R^k$ over a commutative ring $R$, the pure tensor $a \\otimes b \\otimes c$ has coefficients $(a \\otimes b \\otimes c)_{ijo} \\coloneqq a_i b_j c_o$, so that its bilinear map is $(x, y) \\mapsto (a \\cdot x)(b \\cdot y)\\, c$."
+  },
+  {
+   "id": "def-tensor-reindex",
+   "title": "Reindexing a tensor",
+   "declaration": "OpenTanuki.Tensor.reindex",
+   "informal": "Write $[m] \\coloneqq \\{0, \\dots, m - 1\\}$. For maps $f \\colon [m'] \\to [m]$, $g \\colon [n'] \\to [n]$, and $h \\colon [k'] \\to [k]$, the reindexed tensor of a tensor $T$ of format $m \\times n \\times k$ has format $m' \\times n' \\times k'$ and coefficients $T_{f(i)\\,g(j)\\,h(o)}$."
+  },
+  {
+   "id": "def-tensor-transform",
+   "title": "Linear transform of a tensor",
+   "declaration": "OpenTanuki.Tensor.transform",
+   "informal": "For matrices $P$, $Q$, and $S$ of sizes $m' \\times m$, $n' \\times n$, and $k' \\times k$, the transform of a tensor $T$ of format $m \\times n \\times k$ is $(P, Q, S) \\cdot T \\coloneqq P \\cdot_1 (Q \\cdot_2 (S \\cdot_3 T))$, whose bilinear map is $(x', y') \\mapsto S\\, T(P^{\\mathsf T} x', Q^{\\mathsf T} y')$."
+  },
+  {
+   "id": "def-tensor-unit",
+   "title": "Unit tensor",
+   "declaration": "OpenTanuki.Tensor.unit",
+   "informal": "For a commutative ring $R$ and $N \\in \\mathbb{N}$, the unit tensor $\\langle N \\rangle$ of format $N \\times N \\times N$ has coefficient $1$ at each $(i, i, i)$ and $0$ elsewhere; it is the multiplication tensor of the algebra $R^N$."
+  },
+  {
+   "id": "def-young-extension",
+   "title": "Young diagram with one added box",
+   "declaration": "OpenTanuki.Young.Extension",
+   "informal": "For Young diagrams $\\lambda$ and $\\mu$, an extension of $\\lambda$ to $\\mu$ is a box $b \\notin \\lambda$ with $\\mu = \\lambda \\cup \\{b\\}$."
+  },
+  {
+   "id": "def-young-extension-cell",
+   "title": "Box labels of an extended diagram",
+   "declaration": "OpenTanuki.Young.Extension.cell",
+   "informal": "For an extension of $\\lambda$ by a box $b$, the cell map on $\\lambda \\sqcup \\{\\ast\\}$ sends each old box to itself and the new position $\\ast$ to $b$."
+  },
+  {
+   "id": "def-young-extension-matrix",
+   "title": "One-box Young map",
+   "declaration": "OpenTanuki.Young.Extension.matrix",
+   "informal": "For an extension of $\\lambda$ by a box and a vector $a \\in R^m$, the one-box Young map is the matrix product of the target symmetrizer, the insertion matrix of $a$, and the source symmetrizer of $\\lambda$."
+  },
+  {
+   "id": "def-young-extension-source",
+   "title": "Young symmetrizer of the smaller diagram",
+   "declaration": "OpenTanuki.Young.Extension.source",
+   "informal": "For a Young diagram $\\lambda$, the source symmetrizer on tuples $\\lambda \\to \\{0, \\dots, m - 1\\}$ is the column antisymmetrizer for the columns of $\\lambda$ times the row symmetrizer for the rows of $\\lambda$."
+  },
+  {
+   "id": "def-young-extension-target",
+   "title": "Young symmetrizer of the larger diagram",
+   "declaration": "OpenTanuki.Young.Extension.target",
+   "informal": "For an extension of $\\lambda$ by a box $b$, the target symmetrizer on tuples $\\lambda \\sqcup \\{\\ast\\} \\to \\{0, \\dots, m - 1\\}$ is the row symmetrizer times the column antisymmetrizer for the rows and columns of the boxes, with $\\ast$ placed at $b$."
+  },
+  {
+   "id": "def-young-col-alt",
+   "title": "Column antisymmetrizer",
+   "declaration": "OpenTanuki.Young.colAlt",
+   "informal": "For a column labeling $\\kappa \\colon D \\to \\mathbb{N}$ of a finite set of boxes $D$, the column antisymmetrizer is the matrix $\\sum_{\\sigma} \\operatorname{sgn}(\\sigma) P_\\sigma$, summed over the permutations $\\sigma$ of $D$ that preserve $\\kappa$."
+  },
+  {
+   "id": "def-young-insert-matrix",
+   "title": "Vector insertion at a new position",
+   "declaration": "OpenTanuki.Young.insertMatrix",
+   "informal": "For a finite set $D$, a new position $\\ast$, and $a \\in R^m$, the insertion matrix has rows indexed by tuples $u \\colon D \\sqcup \\{\\ast\\} \\to \\{0, \\dots, m - 1\\}$, columns indexed by tuples $v \\colon D \\to \\{0, \\dots, m - 1\\}$, and entry $a_{u(\\ast)}$ when $u$ restricts to $v$ on $D$ and $0$ otherwise."
+  },
+  {
+   "id": "def-young-permute",
+   "title": "Permutation of tensor positions",
+   "declaration": "OpenTanuki.Young.permute",
+   "informal": "For a permutation $\\sigma$ of a finite set $D$, the matrix $P_\\sigma$ indexed by tuples $u, v \\colon D \\to \\{0, \\dots, m - 1\\}$ has entry $1$ when $v = u \\circ \\sigma$ and $0$ otherwise."
+  },
+  {
+   "id": "def-young-row-sym",
+   "title": "Row symmetrizer",
+   "declaration": "OpenTanuki.Young.rowSym",
+   "informal": "For a row labeling $\\rho \\colon D \\to \\mathbb{N}$ of a finite set of boxes $D$, the row symmetrizer is the matrix $\\sum_{\\sigma} P_\\sigma$, summed over the permutations $\\sigma$ of $D$ that preserve $\\rho$."
+  },
+  {
+   "id": "def-young-stabilizer",
+   "title": "Label-preserving permutations of boxes",
+   "declaration": "OpenTanuki.Young.stabilizer",
+   "informal": "For a labeling $\\ell \\colon D \\to \\mathbb{N}$ of a finite set $D$, the stabilizer is the set of permutations $\\sigma$ of $D$ with $\\ell(\\sigma(t)) = \\ell(t)$ for all $t \\in D$."
+  },
+  {
+   "id": "def-young-tensor-power",
+   "title": "Tensor-power action of a matrix",
+   "declaration": "OpenTanuki.Young.tensorPower",
+   "informal": "For a finite set $D$ and an $m \\times m$ matrix $G$ over a commutative ring, the tensor power $G^{\\otimes D}$ is the matrix indexed by tuples $u, v \\colon D \\to \\{0, \\dots, m - 1\\}$ with entries $G^{\\otimes D}_{uv} \\coloneqq \\prod_{t \\in D} G_{u(t)\\, v(t)}$."
+  },
+  {
+   "id": "def-dot",
+   "title": "Dot product of coordinate vectors",
+   "declaration": "OpenTanuki.dot",
+   "informal": "For vectors $a, x \\in R^m$ over a commutative ring $R$, the standard pairing is $a \\cdot x \\coloneqq \\sum_i a_i x_i$."
+  },
+  {
+   "id": "def-tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  }
+ ]
+}

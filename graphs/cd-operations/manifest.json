@@ -1,0 +1,494 @@
+{
+ "schema_version": 1,
+ "title": "Operations and ranks of the Cayley-Dickson product, commutator, and associator",
+ "lean": {
+  "project": "../../checkouts/cd-complexity",
+  "modules": [
+   "proofs.CayleyDicksonOperations.Basic",
+   "proofs.CayleyDicksonOperations.Loop",
+   "proofs.CayleyDicksonOperations.OctonionSchedule",
+   "proofs.CayleyDicksonOperations.Operations",
+   "proofs.CayleyDicksonOperations.Programs",
+   "proofs.CayleyDicksonOperations.Ranks",
+   "proofs.CayleyDicksonOperations.Values",
+   "proofs.«2609.11588».Algorithm",
+   "proofs.«2609.11588».Basic",
+   "proofs.«2609.11588».BenchmarkComparisons",
+   "proofs.«2609.11588».Coefficients",
+   "proofs.«2609.11588».DirectBenchmark",
+   "proofs.«2609.11588».Fields",
+   "proofs.«2609.11588».Imaginary",
+   "proofs.«2609.11588».Main",
+   "proofs.«2609.11588».QuadraticRanks",
+   "proofs.«2609.11588».QuadraticTensorRanks",
+   "proofs.«2609.11588».Recursion",
+   "proofs.«2609.11588».SharpArithmetic",
+   "proofs.«2609.11588».SharpFields",
+   "proofs.«2609.11588».SharpRank",
+   "proofs.«2609.11588».StandardBenchmark",
+   "proofs.«2609.11588».StandardMultiplication"
+  ],
+  "repository": {
+   "url": "https://github.com/TANUKI-CD/cd-complexity",
+   "rev": "8cc46bae2849a8578b942cf06967b361c9522824"
+  }
+ },
+ "nodes": [
+  {
+   "id": "associator-operations-direct",
+   "title": "Associator in 4(2N² − N) + N operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.associator_operations_direct",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004892",
+    "R004929",
+    "R004944"
+   ],
+   "informal": "Let $R$ be a commutative ring, let $n \\ge 0$, and let $N \\coloneqq 2^n$. Then the associator $(x, y, z) \\coloneqq (xy)z - x(yz)$ of the standard Cayley-Dickson algebra $A_n$ over $R$ is computed by some straight-line program over $R$ of fine cost at most $4(2N^2 - N) + N$."
+  },
+  {
+   "id": "associator-operations-quasilinear",
+   "title": "Associator in O(N log N) operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.associator_operations_quasilinear",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004893"
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible. Then there is a constant $C$ such that for every $n \\ge 1$ the associator $(x, y, z) \\coloneqq (xy)z - x(yz)$ of the standard Cayley-Dickson algebra $A_n$ over $R$ is computed by some straight-line program over $R$ of fine cost at most $Cn2^n$."
+  },
+  {
+   "id": "commutator-operations-direct",
+   "title": "Commutator in 2N² − 1 operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.commutator_operations_direct",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004883",
+    "R004928",
+    "R004943"
+   ],
+   "informal": "Let $R$ be a commutative ring, let $n \\ge 0$, and let $N \\coloneqq 2^n$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $R$ is computed by some straight-line program over $R$ of fine cost at most $2N^2 - 1$."
+  },
+  {
+   "id": "commutator-operations-quasilinear",
+   "title": "Commutator in O(N log N) operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.commutator_operations_quasilinear",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004884"
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible. Then there is a constant $C$ such that for every $n \\ge 1$ the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $R$ is computed by some straight-line program over $R$ of fine cost at most $Cn2^n$."
+  },
+  {
+   "id": "commutator-tensor-rank-lower-bound",
+   "title": "Commutator rank at least N − 1",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.commutator_tensor_rank_lower_bound",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004891",
+    "R004922",
+    "R004937",
+    "R004952",
+    "R004959",
+    "R004973",
+    "R004985"
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$ and let $n \\ge 2$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $F$ has tensor rank at least $2^n - 1$ over $F$."
+  },
+  {
+   "id": "conjugation-operations",
+   "title": "Conjugation without operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.conjugation_operations",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004880",
+    "R004910",
+    "R004923",
+    "R004938"
+   ],
+   "informal": "Let $R$ be a commutative ring and let $n \\ge 0$. Then the conjugation $x \\mapsto \\bar x$ of the Cayley-Dickson algebra $A_n$ over $R$ is computed by some straight-line program over $R$ of fine cost $0$."
+  },
+  {
+   "id": "field-commutator-tensor-rank",
+   "title": "Commutator rank over fields",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.field_commutator_tensor_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004887",
+    "R004919",
+    "R004934",
+    "R004949",
+    "R004956",
+    "R004970",
+    "R004982"
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$ and let $n \\ge 2$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $F$ has tensor rank at most $(9n-21)2^{n-1} + 12$ over $F$."
+  },
+  {
+   "id": "field-multiplication-tensor-rank",
+   "title": "Multiplication rank over fields",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.field_multiplication_tensor_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Values.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Values.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the multiplication of the standard Cayley-Dickson algebra $A_n$ over $F$ has tensor rank over $F$ at most $(36n-69)2^{n-3} + 10$ for every $n \\ge 4$, and, if $-1$ is a square in $F$, at most $(3n-3)2^n + 4$ for every $n \\ge 2$."
+  },
+  {
+   "id": "multiplication-tensor-rank-lower-bound",
+   "title": "Multiplication rank at least N",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.multiplication_tensor_rank_lower_bound",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004896",
+    "R004917",
+    "R004932",
+    "R004947"
+   ],
+   "informal": "Let $R$ be a nonzero commutative ring and let $n \\ge 0$. Then the multiplication of the standard Cayley-Dickson algebra $A_n$ over $R$ has tensor rank at least $2^n$ over $R$."
+  },
+  {
+   "id": "norm-operations",
+   "title": "Norm in 2N − 1 operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.norm_operations",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004881",
+    "R004911",
+    "R004924",
+    "R004939"
+   ],
+   "informal": "Let $R$ be a commutative ring and let $n \\ge 0$. Then the norm of the standard Cayley-Dickson algebra $A_n$ over $R$, the scalar coordinate of $x\\bar x$, is computed by some straight-line program over $R$ of fine cost at most $2 \\cdot 2^n - 1$."
+  },
+  {
+   "id": "octonion-schedule-operations",
+   "title": "Octonion schedule of fastCD in 104 operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.octonion_schedule_operations",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/OctonionSchedule.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/OctonionSchedule.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R000102",
+    "R004915",
+    "R004916",
+    "R004963",
+    "R004964"
+   ],
+   "informal": "Let $R$ be a commutative ring. Then the product of the standard octonions $A_3$ over $R$ is computed by some straight-line program over $R$ of fine cost at most $104$."
+  },
+  {
+   "id": "octonion-schedule-rank",
+   "title": "Octonion schedule of fastCD with 44 products",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.octonion_schedule_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/OctonionSchedule.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/OctonionSchedule.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004909",
+    "R004921",
+    "R004953",
+    "R004958"
+   ],
+   "informal": "Let $R$ be a commutative ring. Then the product of the standard octonions $A_3$ over $R$ has bilinear complexity at most $44$ and tensor rank at most $44$ over $R$."
+  },
+  {
+   "id": "real-associator-operations",
+   "title": "Associator operations over the reals",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_associator_operations",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004894",
+    "R004914",
+    "R004927",
+    "R004942"
+   ],
+   "informal": "Let $n \\ge 1$. Then the associator $(x, y, z) \\coloneqq (xy)z - x(yz)$ of the standard Cayley-Dickson algebra $A_n$ over $\\mathbb{R}$ is computed by some straight-line program over $\\mathbb{R}$ of fine cost at most $26$, $116$, and $488$ for $n = 1, 2, 3$ and at most $(960n-2316)2^{n-4} + 160$ for $n \\ge 4$."
+  },
+  {
+   "id": "real-commutator-operations",
+   "title": "Commutator operations over the reals",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_commutator_operations",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004885",
+    "R004913",
+    "R004926",
+    "R004941"
+   ],
+   "informal": "Let $n \\ge 2$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $\\mathbb{R}$ is computed by some straight-line program over $\\mathbb{R}$ of fine cost at most $12$ and $84$ for $n = 2, 3$ and at most $(240n-663)2^{n-4} + 44$ for $n \\ge 4$."
+  },
+  {
+   "id": "real-commutator-tensor-rank",
+   "title": "Commutator rank over the reals",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_commutator_tensor_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004886",
+    "R004918",
+    "R004933",
+    "R004948",
+    "R004955",
+    "R004969",
+    "R004981"
+   ],
+   "informal": "Let $n \\ge 1$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $\\mathbb{R}$ has tensor rank over $\\mathbb{R}$ at most $0$, $6$, and $36$ for $n = 1, 2, 3$ and at most $(36n-93)2^{n-3} + 12$ for $n \\ge 4$."
+  },
+  {
+   "id": "real-multiplication-operations",
+   "title": "Multiplication operations over the reals",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.real_multiplication_operations",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ],
+   "informal": "Let $n \\ge 1$. Then the product of the standard Cayley-Dickson algebra $A_n$ over $\\mathbb{R}$ is computed by some straight-line program over $\\mathbb{R}$ of fine cost at most $6$, $28$, and $120$ for $n = 1, 2, 3$ and at most $(240n-583)2^{n-4} + 40$ for $n \\ge 4$."
+  },
+  {
+   "id": "ring-commutator-tensor-rank",
+   "title": "Commutator rank over rings",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.ring_commutator_tensor_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004889",
+    "R004936",
+    "R004951",
+    "R004972",
+    "R004984"
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n \\ge 1$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $R$ has tensor rank at most $(9n-15)2^{n-1} + 10$ over $R$."
+  },
+  {
+   "id": "ring-multiplication-tensor-rank",
+   "title": "Multiplication rank over rings",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.ring_multiplication_tensor_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004895",
+    "R004931",
+    "R004946"
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n \\ge 1$. Then the multiplication of the standard Cayley-Dickson algebra $A_n$ over $R$ has tensor rank at most $(9n-15)2^{n-1} + 10$ over $R$."
+  },
+  {
+   "id": "ring-tensor-ranks-quasilinear",
+   "title": "Ranks at most 5nN",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.ring_tensor_ranks_quasilinear",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R000067",
+    "R004890"
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n \\ge 1$. Then the multiplication and the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $R$ both have tensor rank at most $5n2^n$ over $R$."
+  },
+  {
+   "id": "square-root-field-commutator-tensor-rank",
+   "title": "Commutator rank when −1 is a square",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.square_root_field_commutator_tensor_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Ranks.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004888",
+    "R004920",
+    "R004935",
+    "R004950",
+    "R004957",
+    "R004971",
+    "R004983"
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$ in which $-1$ is a square, and let $n \\ge 2$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $F$ has tensor rank at most $(3n-6)2^n + 6$ over $F$."
+  },
+  {
+   "id": "squaring-operations",
+   "title": "Squaring in 3N − 1 operations",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.squaring_operations",
+   "sources": [
+    {
+     "label": "Lean source proofs/CayleyDicksonOperations/Operations.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Operations.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004882",
+    "R004912",
+    "R004925",
+    "R004940"
+   ],
+   "informal": "Let $R$ be a commutative ring and let $n \\ge 0$. Then the square $x^2$ in the standard Cayley-Dickson algebra $A_n$ over $R$ is computed by some straight-line program over $R$ of fine cost at most $3 \\cdot 2^n - 1$."
+  },
+  {
+   "id": "commutator-tensor-rank-iff",
+   "title": "Commutator rank and bilinear complexity",
+   "informal": "Let $R$ be a commutative ring and let $n, r \\ge 0$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the standard Cayley-Dickson algebra $A_n$ over $R$ has tensor rank at most $r$ over $R$ if and only if it has bilinear complexity at most $r$ over $R$.",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.commutator_tensor_rank_iff",
+   "sources": [
+    {
+     "label": "Lean source proofs.CayleyDicksonOperations.Ranks",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Ranks.lean#L33"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  },
+  {
+   "id": "octonion-schedule-counts",
+   "title": "Counts of the octonion schedule",
+   "informal": "Let $R$ be a commutative ring. Then the octonion schedule over $R$, the straight-line program that forms $6$ sums of coordinates of $x$, $10$ sums of coordinates of $y$, $44$ products of a coordinate or such sum of $x$ with one of $y$, and $44$ signed sums of these products, has $44$ products of two registers, $60$ additions and subtractions, no multiplications by stored constants other than $0$, $1$, and $-1$, and fine cost $104$.",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.octonion_schedule_counts",
+   "sources": [
+    {
+     "label": "Lean source proofs.CayleyDicksonOperations.OctonionSchedule",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/OctonionSchedule.lean#L43"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "cd-algebra",
+   "title": "The Cayley-Dickson algebra",
+   "declaration": "MachineProofs.CayleyDickson.multiply",
+   "informal": "For a commutative ring $R$ and parameters $\\mu_1, \\mu_2, \\dots \\in R$, let $A_0 \\coloneqq R$ with $\\bar r \\coloneqq r$, and let $A_n \\coloneqq A_{n-1} \\times A_{n-1}$, with coordinates indexed by $n$-bit words, carry the product $(a, b)(c, d) \\coloneqq (ac + \\mu_n \\bar d b,\\ da + b \\bar c)$ and the conjugation $\\overline{(a, b)} \\coloneqq (\\bar a, -b)$ for $a, b, c, d \\in A_{n-1}$, where $r \\in R$ stands for $r1 \\in A_n$ and the standard $A_n$ has every $\\mu_k = -1$."
+  },
+  {
+   "id": "straight-line-program",
+   "title": "Straight-line programs",
+   "declaration": "MachineProofs.Arithmetic.Program",
+   "informal": "A straight-line program over $R$ has read-only input registers, output and workspace registers that start at $0$, a pool of stored constants, and a list of instructions, each of which loads a stored constant, copies a register, or writes the sum, difference, or product of two registers or the product of a stored constant and a register; it computes a map $f$ if its output registers end with $f$ of its inputs for every input, and its auxiliary storage is its number of workspace registers plus stored constants."
+  },
+  {
+   "id": "fine-cost",
+   "title": "The fine cost of a program",
+   "declaration": "MachineProofs.Arithmetic.Program.fineCost",
+   "informal": "The fine cost of a straight-line program is its number of additions, subtractions, products of two registers, and multiplications by a stored constant other than $0$, $1$, and $-1$, so that loads, copies, and sign changes are free."
+  },
+  {
+   "id": "bilinear-complexity",
+   "title": "Bilinear complexity",
+   "declaration": "MachineProofs.Arithmetic.HasBilinearRankAtMost",
+   "informal": "A map $f\\colon U \\times V \\to W$ of $R$-modules has bilinear complexity at most $r$ over $R$ if $f(x, y) = \\sum_{j=1}^{r} L_j(x)M_j(y)w_j$ for all $x, y$, with $R$-linear forms $L_j$ on $U$ and $M_j$ on $V$ and fixed $w_j \\in W$."
+  },
+  {
+   "id": "tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "MachineProofs.Arithmetic.bilinearTensorRank",
+   "informal": "The tensor rank over $R$ of $T \\in U^* \\otimes V^* \\otimes W$ is the least $r$ for which $T$ is a sum of $r$ terms $\\alpha \\otimes \\beta \\otimes w$, and the tensor rank of a bilinear map $f$ on coordinate spaces, such as a multiplication or a commutator, is that of its structure tensor $\\sum_{i,j} e_i^* \\otimes e_j^* \\otimes f(e_i, e_j)$."
+  }
+ ]
+}

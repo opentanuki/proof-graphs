@@ -20,11 +20,13 @@
    "proofs.LoopAlgebras.ScalarSchedule",
    "proofs.LoopAlgebras.Splitting",
    "proofs.LoopAlgebras.Structure",
-   "proofs.LoopAlgebras.Tensor"
+   "proofs.LoopAlgebras.Tensor",
+   "proofs.LoopAlgebras.Basic",
+   "proofs.«2609.11588».StandardComplexKernel"
   ],
   "repository": {
    "url": "https://github.com/TANUKI-CD/cd-complexity",
-   "rev": "9f3f5b3043137ac0cf2415dd38a636de93f6640f"
+   "rev": "8cc46bae2849a8578b942cf06967b361c9522824"
   }
  },
  "nodes": [
@@ -35,13 +37,14 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Main.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Main.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Main.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000072"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible. Then there are constants $C$ and $C'$ such that for every $n \\ge 1$ some straight-line program over $R$ computes the product of the loop algebra $R[Q_n]$ with cost at most $Cn2^n$ and auxiliary storage at most $C'2^n$."
   },
   {
    "id": "quasilinear-central-multiplication",
@@ -50,12 +53,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Main.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Main.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Main.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible. Then there are constants $C$ and $C'$ such that for all $n, m \\ge 1$ some straight-line program over $R$ computes the product of the loop algebra $R[Q_n * Q_m]$ with cost at most $Cnm2^{n+m}$ and auxiliary storage at most $C'2^{n+m}$."
   },
   {
    "id": "standard-scalar-schedules",
@@ -64,13 +68,14 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/ScalarSchedule.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/ScalarSchedule.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/ScalarSchedule.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000068"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible. Then there are constants $C$ and $C'$ such that for every $n \\ge 1$ some straight-line program over $R$ that satisfies the scalar-schedule contract computes the product of the standard Cayley-Dickson algebra $A_n$ over $R$ with cost at most $Cn2^n$ and auxiliary storage at most $C'2^n$."
   },
   {
    "id": "splitting-lemma",
@@ -79,7 +84,7 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Splitting.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Splitting.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Splitting.lean"
     }
    ],
    "catalogue": [
@@ -88,7 +93,8 @@
    "hypotheses": [
     "MachineProofs.LoopAlgebras.HasOrderTwo",
     "MachineProofs.LoopAlgebras.IsCentralElement"
-   ]
+   ],
+   "informal": "Let $L$ be a finite loop, let $z \\in L$ be central (commuting and associating with all elements) of order $2$, let $G \\coloneqq L/\\{1, z\\}$, let $u\\colon G \\to L$ choose a representative of each class with $u_1 = 1$, define $\\sigma(s,t) \\in \\{\\pm 1\\}$ by $u_su_t = u_{st}$ or $u_su_t = zu_{st}$, and let $R$ be a commutative ring in which $2$ is invertible. Then the map $x \\mapsto (\\kappa(x), \\varepsilon(x))$ with $\\kappa(x)_t \\coloneqq a_t + b_t$ and $\\varepsilon(x)_t \\coloneqq a_t - b_t$, where $a_t$ and $b_t$ are the coefficients of $[u_t]$ and $[zu_t]$, is an $R$-linear isomorphism from the loop algebra $R[L]$ onto $R[G] \\times R^\\sigma[G]$, where $\\xi_s\\xi_t \\coloneqq \\sigma(s,t)\\xi_{st}$ in $R^\\sigma[G]$, that preserves products and the unit and has inverse $(c, d) \\mapsto \\sum_t (\\tfrac12(c_t + d_t)[u_t] + \\tfrac12(c_t - d_t)[zu_t])$."
   },
   {
    "id": "scalar-summand-rank",
@@ -97,12 +103,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/BilinearComplexity.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/BilinearComplexity.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/BilinearComplexity.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $F$ be a field, let $B$ be a finite-dimensional $F$-vector space with an $F$-bilinear product, not necessarily associative or unital, and let $k \\ge 0$. Then the bilinear complexity satisfies $R_F(F^k \\times B) = k + R_F(B)$, where $F^k$ carries the coordinatewise product."
   },
   {
    "id": "loop-decomposition-equivalence",
@@ -111,26 +118,28 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Structure.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Structure.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Structure.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n \\ge 0$. Then the map $x \\mapsto (\\kappa(x), \\varepsilon(x))$ is an $R$-linear isomorphism from the loop algebra $R[Q_n]$ onto $R[C_2^n] \\times A_n$, with inverse sending $(c, d)$ to the element with coefficients $\\tfrac12(c_p + d_p)$ of $[e_p]$ and $\\tfrac12(c_p - d_p)$ of $[-e_p]$, and it maps the product of $R[Q_n]$ to the product $(cc')_k \\coloneqq \\sum_{p \\oplus q = k} c_pc'_q$ of the group algebra $R[C_2^n]$ in the first factor and to the product of the standard Cayley-Dickson algebra $A_n$ over $R$ in the second."
   },
   {
    "id": "loop-algorithm-correct",
-   "title": "Proposition 3.4: Correctness and cost",
+   "title": "Proposition 3.4: Correctness",
    "statement": "MachineProofs.LoopAlgebras.Proofs.loop_algorithm_correct",
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Algorithm.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Algorithm.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Algorithm.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $n \\ge 0$, and let $M$ be any map equal to the product of the standard Cayley-Dickson algebra $A_n$ over $R$. Then the Walsh-Hadamard algorithm with $M$ returns $xy$ for all $x, y$ in the loop algebra $R[Q_n]$."
   },
   {
    "id": "loop-rank-identity",
@@ -139,12 +148,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/BilinearComplexity.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/BilinearComplexity.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/BilinearComplexity.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$ and let $n \\ge 1$. Then the bilinear complexity satisfies $R_F(F[Q_n]) = 2^n + R_F(A_n)$ for the loop algebra $F[Q_n]$ and the standard Cayley-Dickson algebra $A_n$ over $F$."
   },
   {
    "id": "loop-rank-explicit-bounds",
@@ -153,7 +163,7 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/BilinearComplexity.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/BilinearComplexity.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/BilinearComplexity.lean"
     }
    ],
    "catalogue": [
@@ -163,7 +173,8 @@
     "R000089",
     "R000095",
     "R000098"
-   ]
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$, let $A_n$ be the standard Cayley-Dickson algebra over $F$, and let $R_F$ be the bilinear complexity. Then for $n \\ge 4$, $R_F(A_n) \\le (36n-69)2^{n-3} + 10$ and $R_F(F[Q_n]) \\le 2^n + (36n-69)2^{n-3} + 10$ for the loop algebra $F[Q_n]$, and if $-1$ is a square in $F$, then for $n \\ge 2$, $R_F(A_n) \\le (3n-3)2^n + 4$ and $R_F(F[Q_n]) \\le 2^n + (3n-3)2^n + 4$."
   },
   {
    "id": "central-tensor-decomposition",
@@ -172,12 +183,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Tensor.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Tensor.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Tensor.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n, m \\ge 0$. Then the map $x \\mapsto (\\kappa(x), \\varepsilon(x))$, with $\\varepsilon(x)$ read as $\\sum_{p,q} \\varepsilon(x)_{p,q}\\, e_p \\otimes e_q$, is an $R$-linear isomorphism from the loop algebra $R[Q_n * Q_m]$ onto $R[C_2^{n+m}] \\times (A_n \\otimes_R A_m)$, with inverse sending $(c, d)$ to the element with coefficients $\\tfrac12(c_{p,q} + d_{p,q})$ of $[(e_p, e_q)]$ and $\\tfrac12(c_{p,q} - d_{p,q})$ of $[(-e_p, e_q)]$, and it maps products to the XOR convolution in the first factor and to the product $(a \\otimes b)(a' \\otimes b') = aa' \\otimes bb'$ of the standard Cayley-Dickson algebras in the second."
   },
   {
    "id": "tensor-coefficient-extension",
@@ -186,12 +198,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Tensor.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Tensor.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Tensor.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring, let $A$ and $B$ be $R$-modules with $R$-bilinear products $f$ on $A$ and $\\beta$ on $B$, and suppose that $f(a, a') = \\sum_{i=1}^{k} L_i(a)M_i(a')w_i$ for $R$-linear forms $L_i, M_i$ on $A$ and $w_i \\in A$. Then for all $U, V \\in A \\otimes_R B$ the product with $(a \\otimes b)(a' \\otimes b') \\coloneqq f(a, a') \\otimes \\beta(b, b')$ satisfies $UV = \\sum_{i=1}^{k} w_i \\otimes \\beta(\\tilde L_iU, \\tilde M_iV)$, where $\\tilde L_i\\colon A \\otimes_R B \\to B$ sends $a \\otimes b$ to $L_i(a)b$ and $\\tilde M_i$ is defined likewise."
   },
   {
    "id": "central-signed-program-correct",
@@ -200,7 +213,7 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/CentralAlgorithm.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/CentralAlgorithm.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/CentralAlgorithm.lean"
     }
    ],
    "catalogue": [
@@ -209,21 +222,23 @@
    "hypotheses": [
     "MachineProofs.Arithmetic.Program.Computes",
     "MachineProofs.Arithmetic.Program.SeparatedProducts"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring, let $n, m \\ge 0$, and let $P$ and $Q$ be straight-line programs over $R$ that compute the products of the standard Cayley-Dickson algebras $A_n$ and $A_m$, where each product of two registers in $P$ multiplies a linear form in $x$ by a linear form in $y$. Then the signed routine built from them, which runs $P$ on rows in $R^{2^m}$ and replaces each product of $P$ by a run of $Q$, computes the product $(a \\otimes b)(a' \\otimes b') = aa' \\otimes bb'$ of $A_n \\otimes_R A_m$ in the basis $e_p \\otimes e_q$."
   },
   {
    "id": "central-algorithm-correct",
-   "title": "Proposition 4.7: Correctness and cost",
+   "title": "Proposition 4.7: Correctness",
    "statement": "MachineProofs.LoopAlgebras.Proofs.central_algorithm_correct",
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/CentralAlgorithm.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/CentralAlgorithm.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/CentralAlgorithm.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n, m \\ge 0$. Then the Walsh-Hadamard algorithm at level $n + m$, with $M$ the product of $A_n \\otimes_R A_m$ in the basis $e_p \\otimes e_q$, returns $xy$ for all $x, y$ in the loop algebra $R[Q_n * Q_m]$."
   },
   {
    "id": "central-rank-identity",
@@ -232,12 +247,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/BilinearComplexity.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/BilinearComplexity.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/BilinearComplexity.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$, let $n, m \\ge 1$, let $A_n$ and $A_m$ be the standard Cayley-Dickson algebras over $F$, and let $R_F$ be the bilinear complexity. Then $R_F(F[Q_n * Q_m]) = 2^{n+m} + R_F(A_n \\otimes_F A_m)$ for the loop algebra $F[Q_n * Q_m]$ and $R_F(A_n \\otimes_F A_m) \\le R_F(A_n)R_F(A_m)$, and if $n, m \\ge 4$, then $R_F(F[Q_n * Q_m]) \\le 2^{n+m} + ((36n-69)2^{n-3} + 10)((36m-69)2^{m-3} + 10)$."
   },
   {
    "id": "char-two-no-splitting",
@@ -246,12 +262,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/CharacteristicTwo.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/CharacteristicTwo.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/CharacteristicTwo.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $K$ be a field of characteristic $2$, and let $K[L]$ be the loop algebra $K[Q_n]$ with $n \\ge 1$ or $K[Q_n * Q_m]$ with $n, m \\ge 1$. Then for every $x \\in K[L]$ the square $x^2$ commutes and associates with all elements, all bracketings of a product of $j$ copies of $x$ agree, and $(x^2)^2 = \\operatorname{aug}(x)^4[1]$, where $\\operatorname{aug}(x)$ is the sum of the coefficients of $x$; moreover the only idempotents of $K[L]$ are $0$ and $[1]$, and $K[L]$ is not the direct sum of two nonzero two-sided ideals."
   },
   {
    "id": "lifting-lemma",
@@ -260,12 +277,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Lifting.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Lifting.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Lifting.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $f \\in \\mathbb{F}_2[t]$ be irreducible of degree $k$, let $K \\coloneqq \\mathbb{F}_2[t]/(f)$ and $n \\ge 1$, let $x, y$ lie in the loop algebra $K[Q_n]$, and let $\\tilde x, \\tilde y \\in \\mathbb{Z}[t][Q_n]$ replace each coefficient by its representative of degree below $k$ with coefficients in $\\{0, 1\\}$. Then $xy$ is the reduction of $\\tilde x\\tilde y$ modulo $2$ and $f$, every coefficient of $\\tilde x\\tilde y$ has degree at most $2k - 2$ and integer coefficients in $[0, 2k2^n]$, and for every prime $p > 2k2^n$ and monic $\\varphi \\in \\mathbb{F}_p[t]$ of degree $2k - 1$, every coefficient of $\\tilde x\\tilde y$ has degree below $2k - 1$ and coefficients in $\\{0, \\dots, p - 1\\}$ and reduces modulo $p$ and $\\varphi$ to the corresponding coefficient of the product of the images of $\\tilde x$ and $\\tilde y$ in $E[Q_n]$, where $E \\coloneqq \\mathbb{F}_p[t]/(\\varphi)$."
   },
   {
    "id": "lifted-loop-multiplication",
@@ -274,12 +292,13 @@
    "sources": [
     {
      "label": "Lean source proofs/LoopAlgebras/Lifting.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/LoopAlgebras/Lifting.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Lifting.lean"
     }
    ],
    "catalogue": [
     "P000800"
-   ]
+   ],
+   "informal": "Let $f \\in \\mathbb{F}_2[t]$ be irreducible of degree $k$, let $K \\coloneqq \\mathbb{F}_2[t]/(f)$ and $n \\ge 1$, let $p > 2k2^n$ be prime, and let $\\varphi \\in \\mathbb{F}_p[t]$ be monic of degree $2k - 1$ with $E \\coloneqq \\mathbb{F}_p[t]/(\\varphi)$, in which $2$ is invertible. Then the lifted product with the Walsh-Hadamard algorithm over $E$, using the product of the standard $A_n$ over $E$, equals $xy$ for all $x, y$ in the loop algebra $K[Q_n]$; there is a constant $C$ independent of $f$, $n$, $p$, and $\\varphi$ such that the same holds with the routine given by the straight-line program over $E$ that carries out the Walsh-Hadamard algorithm with $M$ computed by some straight-line program $P$ over $E$ that computes the product of $A_n$, satisfies the scalar-schedule contract, and has exactly $(9n-15)2^{n-1} + 10$ products of two registers, the program around $P$ having cost at most $Cn2^n$; and $Q_n$ has $2 \\cdot 2^n$ elements."
   },
   {
    "id": "field-loop-commutator-tensor-rank",
@@ -288,7 +307,7 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Values.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Values.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Values.lean"
     }
    ],
    "catalogue": [
@@ -296,7 +315,8 @@
     "R004901",
     "R004902",
     "R004903"
-   ]
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$ and let $n \\ge 2$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $F[Q_n]$ has tensor rank over $F$ at most $(9n-21)2^{n-1} + 12$, at most $(3n-6)2^n + 6$ if $-1$ is a square in $F$, and at least $2^n - 1$."
   },
   {
    "id": "field-loop-multiplication-tensor-rank",
@@ -305,7 +325,7 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Values.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Values.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Values.lean"
     }
    ],
    "catalogue": [
@@ -314,7 +334,8 @@
     "R004967",
     "R004978",
     "R004979"
-   ]
+   ],
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the multiplication of the loop algebra $F[Q_n]$ has tensor rank over $F$ at most $2^n + (36n-69)2^{n-3} + 10$ for every $n \\ge 4$, and, if $-1$ is a square in $F$, at most $2^n + (3n-3)2^n + 4$ for every $n \\ge 2$."
   },
   {
    "id": "loop-commutator-tensor-ranks",
@@ -323,14 +344,15 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Values.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Values.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Values.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R004899",
     "R004900"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $\\mathbb{R}[Q_n]$ has tensor rank at most $(36n-93)2^{n-3} + 12$ over $\\mathbb{R}$ for every $n \\ge 4$, and if $2$ is invertible in $R$, then the commutator of $R[Q_n]$ has tensor rank at most $(9n-15)2^{n-1} + 10$ over $R$ for every $n \\ge 1$."
   },
   {
    "id": "loop-multiplication-tensor-rank-lower-bound",
@@ -339,7 +361,7 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Values.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Values.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Values.lean"
     }
    ],
    "catalogue": [
@@ -348,7 +370,8 @@
     "R004954",
     "R004968",
     "R004980"
-   ]
+   ],
+   "informal": "Let $R$ be a nonzero commutative ring and let $n \\ge 0$. Then the multiplication of the loop algebra $R[Q_n]$ has tensor rank at least $2 \\cdot 2^n$ over $R$."
   },
   {
    "id": "loop-operations-quasilinear",
@@ -357,14 +380,15 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Loop.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Loop.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R004905",
     "R004907"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible. Then there is a constant $C$ such that for every $n \\ge 1$ the commutator $[x, y] \\coloneqq xy - yx$ and the associator $(x, y, z) \\coloneqq (xy)z - x(yz)$ of the loop algebra $R[Q_n]$ are each computed by some straight-line program over $R$ of fine cost at most $Cn2^n$."
   },
   {
    "id": "loop-squaring-operations",
@@ -373,7 +397,7 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Loop.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Loop.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean"
     }
    ],
    "catalogue": [
@@ -382,7 +406,8 @@
     "R004962",
     "R004976",
     "R004988"
-   ]
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n \\ge 0$. Then the square $x^2$ in the loop algebra $R[Q_n]$ is computed by some straight-line program over $R$ of fine cost at most $(2n+10)2^n - 1$."
   },
   {
    "id": "real-loop-associator-operations",
@@ -391,7 +416,7 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Loop.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Loop.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean"
     }
    ],
    "catalogue": [
@@ -400,7 +425,8 @@
     "R004961",
     "R004975",
     "R004987"
-   ]
+   ],
+   "informal": "Let $n \\ge 3$. Then the associator $(x, y, z) \\coloneqq (xy)z - x(yz)$ of the loop algebra $\\mathbb{R}[Q_n]$ is computed by some straight-line program over $\\mathbb{R}$ of fine cost at most $520$ for $n = 3$ and at most $(960n-2252)2^{n-4} + 160$ for $n \\ge 4$."
   },
   {
    "id": "real-loop-commutator-operations",
@@ -409,7 +435,7 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Loop.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Loop.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean"
     }
    ],
    "catalogue": [
@@ -418,7 +444,8 @@
     "R004960",
     "R004974",
     "R004986"
-   ]
+   ],
+   "informal": "Let $n \\ge 2$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $\\mathbb{R}[Q_n]$ is computed by some straight-line program over $\\mathbb{R}$ of fine cost at most $15$ and $91$ for $n = 2, 3$ and at most $(240n-647)2^{n-4} + 43$ for $n \\ge 4$."
   },
   {
    "id": "real-loop-multiplication-tensor-rank",
@@ -427,13 +454,14 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Loop.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Loop.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean"
     }
    ],
    "catalogue": [
     "P000800",
     "R000074"
-   ]
+   ],
+   "informal": "Let $n \\ge 1$. Then the multiplication of the loop algebra $\\mathbb{R}[Q_n]$ has tensor rank at most $(9n-13)2^{n-1} + 10$ over $\\mathbb{R}$."
   },
   {
    "id": "ring-loop-multiplication-tensor-rank",
@@ -442,7 +470,7 @@
    "sources": [
     {
      "label": "Lean source proofs/CayleyDicksonOperations/Loop.lean",
-     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/9f3f5b3043137ac0cf2415dd38a636de93f6640f/proofs/CayleyDicksonOperations/Loop.lean"
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean"
     }
    ],
    "catalogue": [
@@ -451,7 +479,205 @@
     "R004897",
     "R004965",
     "R004977"
+   ],
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n \\ge 1$. Then the multiplication of the loop algebra $R[Q_n]$ has tensor rank at most $(9n-13)2^{n-1} + 10$ and at most $5n2^n$ over $R$."
+  },
+  {
+   "id": "decomposition-inverse",
+   "title": "Inverse of the sum and difference maps",
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $n \\ge 0$, and for $c, d \\in R^{2^n}$ let $J(c, d) \\in R[Q_n]$ have coefficients $\\tfrac12(c_p + d_p)$ of $[e_p]$ and $\\tfrac12(c_p - d_p)$ of $[-e_p]$. Then $J(\\kappa(x), \\varepsilon(x)) = x$ for every $x$ in the loop algebra $R[Q_n]$, and $\\kappa(J(c, d)) = c$ and $\\varepsilon(J(c, d)) = d$ for all $c, d \\in R^{2^n}$.",
+   "statement": "MachineProofs.LoopAlgebras.Proofs.decomposition_inverse",
+   "sources": [
+    {
+     "label": "Lean source proofs.LoopAlgebras.Basic",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/Basic.lean#L29"
+    }
+   ],
+   "catalogue": [
+    "P000800"
    ]
+  },
+  {
+   "id": "finite-dimensional-bilinear-exists",
+   "title": "Finite expressions exist",
+   "informal": "Let $F$ be a field and let $B$ be a finite-dimensional $F$-vector space with an $F$-bilinear product. Then for some $r \\ge 0$ the product of $B$ is a sum $\\sum_{j=1}^{r} \\alpha_j(x)\\beta_j(y)w_j$ with $F$-linear forms $\\alpha_j, \\beta_j$ and fixed $w_j \\in B$.",
+   "statement": "MachineProofs.LoopAlgebras.Proofs.finite_dimensional_bilinear_exists",
+   "sources": [
+    {
+     "label": "Lean source proofs.LoopAlgebras.BilinearComplexity",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/LoopAlgebras/BilinearComplexity.lean#L42"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  },
+  {
+   "id": "loop-commutator-tensor-rank-eq",
+   "title": "Equal commutator ranks",
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible and let $n \\ge 0$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $R[Q_n]$ and that of the standard Cayley-Dickson algebra $A_n$ over $R$ have the same tensor rank over $R$.",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.loop_commutator_tensor_rank_eq",
+   "sources": [
+    {
+     "label": "Lean source proofs.CayleyDicksonOperations.Loop",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean#L624"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  },
+  {
+   "id": "loop-multiplication-tensor-rank-iff",
+   "title": "Loop tensor rank as expression length",
+   "informal": "Let $R$ be a commutative ring and let $n, r \\ge 0$. Then the multiplication of the loop algebra $R[Q_n]$ has tensor rank at most $r$ over $R$ if and only if it is a sum $\\sum_{j=1}^{r} L_j(x)M_j(y)w_j$ with $R$-linear forms $L_j, M_j$ and fixed $w_j \\in R[Q_n]$.",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.loop_multiplication_tensor_rank_iff",
+   "sources": [
+    {
+     "label": "Lean source proofs.CayleyDicksonOperations.Loop",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean#L506"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  },
+  {
+   "id": "loop-associator-program-counts",
+   "title": "Loop associator from a multiplication program",
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $n \\ge 0$ and $N \\coloneqq 2^n$, and let $P$ be a straight-line program over $R$ of fine cost $c$ that computes the product of the standard Cayley-Dickson algebra $A_n$. Then the program that forms $\\varepsilon$ of three inputs, computes their associator in $A_n$ with four runs of $P$ and $N$ subtractions, halves the result $w$, and spreads it to the coefficients $w_p$ of $[e_p]$ and $-w_p$ of $[-e_p]$ computes the associator $(x, y, z) \\coloneqq (xy)z - x(yz)$ of the loop algebra $R[Q_n]$ and has fine cost exactly $4c + 4N + N\\delta$, where $\\delta \\coloneqq 0$ if $\\tfrac12 \\in \\{0, 1, -1\\}$ and $\\delta \\coloneqq 1$ otherwise.",
+   "statement": "MachineProofs.CayleyDicksonOperations.Proofs.loop_associator_program_counts",
+   "sources": [
+    {
+     "label": "Lean source proofs.CayleyDicksonOperations.Loop",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/CayleyDicksonOperations/Loop.lean#L221"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ],
+   "hypotheses": [
+    "MachineProofs.CayleyDicksonOperations.ComputesMultiplication"
+   ]
+  },
+  {
+   "id": "standard-complex-kernel-choices-exist",
+   "title": "Layout choices exist",
+   "informal": "There is a choice of the fixed coordinate layouts and pivots used by the real program of Theorem A.2 and by its complex kernel.",
+   "statement": "MachineProofs.CayleyDickson.Proofs.standard_complex_kernel_choices_exist",
+   "sources": [
+    {
+     "label": "Lean source proofs.«2609.11588».StandardComplexKernel",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/2609.11588/StandardComplexKernel.lean#L20"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "std-cd-algebra",
+   "title": "The standard Cayley-Dickson algebra",
+   "declaration": "MachineProofs.CayleyDickson.multiply",
+   "informal": "For a commutative ring $R$, let $A_0 \\coloneqq R$ with $\\bar r \\coloneqq r$, and let $A_n \\coloneqq A_{n-1} \\times A_{n-1}$, with standard basis $e_p$ indexed by $n$-bit words $p$, carry the product $(a, b)(c, d) \\coloneqq (ac - \\bar d b,\\ da + b \\bar c)$ and the conjugation $\\overline{(a, b)} \\coloneqq (\\bar a, -b)$ for $a, b, c, d \\in A_{n-1}$."
+  },
+  {
+   "id": "loop-algebra",
+   "title": "The loop algebra R[Q_n]",
+   "declaration": "MachineProofs.LoopAlgebras.loopProduct",
+   "informal": "For a commutative ring $R$, $R[Q_n]$ is the free $R$-module on the $2^{n+1}$ elements of the Cayley-Dickson loop $Q_n \\coloneqq \\{\\pm e_p\\}$ of the standard $A_n$ over $\\mathbb{Z}$, with product $[a][b] \\coloneqq [ab]$ for $a, b \\in Q_n$ extended bilinearly, so that $[-e_p] \\ne -[e_p]$."
+  },
+  {
+   "id": "central-loop-algebra",
+   "title": "The loop algebra R[Q_n * Q_m]",
+   "declaration": "MachineProofs.LoopAlgebras.centralLoopProduct",
+   "informal": "For a commutative ring $R$, $R[Q_n * Q_m]$ is the free $R$-module on the $2^{n+m+1}$ elements of the central product $Q_n * Q_m \\coloneqq (Q_n \\times Q_m)/\\{(1, 1), (-1, -1)\\}$, the classes of the pairs $(\\pm e_p, e_q)$, with product $[a][b] \\coloneqq [ab]$ extended bilinearly."
+  },
+  {
+   "id": "sum-map",
+   "title": "The sum map",
+   "declaration": "MachineProofs.LoopAlgebras.quotientCoordinates",
+   "informal": "For $x \\in R[Q_n]$ with coefficients $a_p$ of $[e_p]$ and $b_p$ of $[-e_p]$, $\\kappa(x) \\in R^{2^n}$ has coordinates $\\kappa(x)_p \\coloneqq a_p + b_p$, and on $R[Q_n * Q_m]$ the same formula is used with the class of $(e_p, e_q)$ in place of $e_p$."
+  },
+  {
+   "id": "difference-map",
+   "title": "The difference map",
+   "declaration": "MachineProofs.LoopAlgebras.evaluationCoordinates",
+   "informal": "For $x \\in R[Q_n]$ with coefficients $a_p$ of $[e_p]$ and $b_p$ of $[-e_p]$, $\\varepsilon(x) \\in R^{2^n}$ has coordinates $\\varepsilon(x)_p \\coloneqq a_p - b_p$, and on $R[Q_n * Q_m]$ the same formula is used with the class of $(e_p, e_q)$ in place of $e_p$."
+  },
+  {
+   "id": "walsh-hadamard-algorithm",
+   "title": "The Walsh-Hadamard algorithm",
+   "declaration": "MachineProofs.LoopAlgebras.loopAlgorithm",
+   "informal": "For $2$ invertible in $R$ and a map $M\\colon R^{2^n} \\times R^{2^n} \\to R^{2^n}$, the algorithm sends $x, y$ to the element with coefficients $\\tfrac12(f_p + g_p)$ of $[e_p]$ and $\\tfrac12(f_p - g_p)$ of $[-e_p]$, where $f \\coloneqq 2^{-n}H(H\\kappa(x) \\odot H\\kappa(y))$, $g \\coloneqq M(\\varepsilon(x), \\varepsilon(y))$, $\\odot$ is the coordinatewise product, and the Walsh-Hadamard transform is $H(c) \\coloneqq c$ on $R^1$ and $H(a, b) \\coloneqq (H(a + b), H(a - b))$."
+  },
+  {
+   "id": "straight-line-program",
+   "title": "Straight-line programs",
+   "declaration": "MachineProofs.Arithmetic.Program",
+   "informal": "A straight-line program over $R$ has read-only input registers, output and workspace registers that start at $0$, a pool of stored constants, and a list of instructions, each of which loads a stored constant, copies a register, or writes the sum, difference, or product of two registers or the product of a stored constant and a register; it computes a map $f$ if its output registers end with $f$ of its inputs for every input, and its auxiliary storage is its number of workspace registers plus stored constants."
+  },
+  {
+   "id": "program-cost",
+   "title": "The cost of a program",
+   "declaration": "MachineProofs.Arithmetic.Program.cost",
+   "informal": "The cost of a straight-line program is its number of additions, subtractions, products of two registers, and multiplications by a stored constant, so that loading constants and copying are free."
+  },
+  {
+   "id": "fine-cost",
+   "title": "The fine cost of a program",
+   "declaration": "MachineProofs.Arithmetic.Program.fineCost",
+   "informal": "The fine cost of a straight-line program is its number of additions, subtractions, products of two registers, and multiplications by a stored constant other than $0$, $1$, and $-1$, so that loads, copies, and sign changes are free."
+  },
+  {
+   "id": "scalar-schedule-contract",
+   "title": "The scalar-schedule contract",
+   "declaration": "MachineProofs.LoopAlgebras.ScalarScheduleContract",
+   "informal": "A straight-line program over $R$ with inputs $x, y \\in A_n$ satisfies the scalar-schedule contract if it loads no stored constant other than $0$, each of its products of two registers multiplies $L(x)$ by $M(y)$ for fixed $R$-linear forms $L, M$, at every step each register holds an $R$-linear combination of the coordinates of $x$ and $y$ and the values of its products, and its products are $L_k(x)M_k(y)$ for $R$-linear forms $L_k, M_k$ with $xy = \\sum_k L_k(x)M_k(y)w_k$ in $A_n$ for some fixed $w_k \\in A_n$."
+  },
+  {
+   "id": "bilinear-complexity",
+   "title": "Bilinear complexity",
+   "declaration": "MachineProofs.LoopAlgebras.bilinearComplexity",
+   "informal": "For a bilinear map $f$ over a field $F$, $R_F(f)$ is the least $r$ such that $f(x, y) = \\sum_{j=1}^{r} \\alpha_j(x)\\beta_j(y)w_j$ for all $x, y$, with $F$-linear forms $\\alpha_j, \\beta_j$ and fixed vectors $w_j$, and $R_F$ of an algebra is that of its product."
+  },
+  {
+   "id": "tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "MachineProofs.Arithmetic.bilinearTensorRank",
+   "informal": "The tensor rank over $R$ of $T \\in U^* \\otimes V^* \\otimes W$ is the least $r$ for which $T$ is a sum of $r$ terms $\\alpha \\otimes \\beta \\otimes w$, and the tensor rank of a bilinear map $f$ on coordinate spaces, such as a multiplication or a commutator, is that of its structure tensor $\\sum_{i,j} e_i^* \\otimes e_j^* \\otimes f(e_i, e_j)$."
+  },
+  {
+   "id": "lifted-product",
+   "title": "The lifted product",
+   "declaration": "MachineProofs.LoopAlgebras.liftedProduct",
+   "informal": "For $f \\in \\mathbb{F}_2[t]$, $K \\coloneqq \\mathbb{F}_2[t]/(f)$, a prime $p$, $\\varphi \\in \\mathbb{F}_p[t]$, $E \\coloneqq \\mathbb{F}_p[t]/(\\varphi)$, and a map $M$ on $E[L]$ for $L = Q_n$ or $L = Q_n * Q_m$, the lifted product of $x, y \\in K[L]$ replaces each coefficient of $x$ and $y$ by its representative in $\\mathbb{Z}[t]$ of degree below $\\deg f$ with coefficients in $\\{0, 1\\}$, maps these to $E[L]$, applies $M$, replaces each coefficient of the result by its representative of degree below $\\deg \\varphi$ with coefficients in $\\{0, \\dots, p - 1\\}$, and reduces these modulo $2$ and $f$."
+  },
+  {
+   "id": "loop-structure",
+   "title": "Loops",
+   "declaration": "MachineProofs.LoopAlgebras.LoopStructure",
+   "informal": "A loop is a set $L$ with a binary operation and an element $1$ such that $1a = a1 = a$ and the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijective for every $a \\in L$; associativity is not required."
+  },
+  {
+   "id": "finite-loop-algebra",
+   "title": "The loop algebra of a finite loop",
+   "declaration": "MachineProofs.LoopAlgebras.finiteConvolution",
+   "informal": "For a finite set $X$ with a binary operation and a commutative ring $R$, the product of functions $x, y\\colon X \\to R$, written $x = \\sum_g x_g[g]$, is $(xy)_g \\coloneqq \\sum_{ab = g} x_ay_b$, the bilinear extension of $[a][b] \\coloneqq [ab]$, and for a finite loop $L$ this gives the loop algebra $R[L]$."
+  },
+  {
+   "id": "twisted-loop-algebra",
+   "title": "The twisted algebra",
+   "declaration": "MachineProofs.LoopAlgebras.twistedConvolution",
+   "informal": "For a finite set $X$ with a binary operation, a commutative ring $R$, and $\\sigma\\colon X \\times X \\to R$, the twisted product of functions $x, y\\colon X \\to R$, written $x = \\sum_s x_s\\xi_s$, is $(xy)_g \\coloneqq \\sum_{st = g} \\sigma(s,t)x_sy_t$, the bilinear extension of $\\xi_s\\xi_t \\coloneqq \\sigma(s,t)\\xi_{st}$, and for $X = G$ this gives $R^\\sigma[G]$."
+  },
+  {
+   "id": "tensor-extension",
+   "title": "Extended linear forms",
+   "declaration": "MachineProofs.LoopAlgebras.tensorExtendLinear",
+   "informal": "For an $R$-linear form $L$ on an $R$-module $A$ and an $R$-module $B$, $\\tilde L\\colon A \\otimes_R B \\to B$ is the $R$-linear map with $\\tilde L(a \\otimes b) \\coloneqq L(a)b$."
   }
  ]
 }

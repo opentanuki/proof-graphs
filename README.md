@@ -9,7 +9,7 @@ results, every definition that their meaning depends on, and the statements of
 the lemmas that their proofs pass through, drawing an arrow from each
 statement to the statements whose proofs or hypotheses use it. This repository
 holds the published graphs, each with the manifest that it was built from, and
-records the Lean projects and the exact revisions that they were built from.
+records the Lean projects that they were built from.
 The graphs are built by the [proof graph tool](https://github.com/opentanuki/proof-graph),
 whose guides explain how to write a manifest and what a build checks.
 
@@ -20,12 +20,12 @@ files define and check them:
 
 - `graphs/<slug>/` holds one graph: `graph.yml` gives its permanent identifier,
   such as G000001, its project, a summary, and its contributors,
-  `manifest.json` is the manifest that the tool builds it from, and
+  `manifest.json` is the manifest that the tool builds it from, including the
+  commit of the project that the graph shows, and
   `graph.json` is the graph that the tool built, from which the tool's viewer
   draws the graph's pages.
 - `projects/<name>/project.yml` names a public Git repository holding a Lean
-  project, the revision that every graph of the project is built from, the
-  catalogue reference that cites the project, and its license.
+  project, the catalogue reference that cites the project, and its license.
 - `proof-graph.yml` pins the revision of the proof graph tool and the digest of
   its Lean exporter, which every graph must have been built with.
 - `schemas/` holds a JSON schema for each of the three kinds of record.
@@ -38,8 +38,8 @@ Each node of a manifest names the records in the Open TANUKI
 
 ## Adding a graph
 
-A graph is built from a Lean project that is public, pinned to a full commit
-ID, and cited by a catalogue reference. A first graph from a project starts with
+A graph is built from one commit of a public Lean project that a catalogue
+reference cites. A first graph from a project starts with
 its record in `projects/`, after which the project is fetched into
 `checkouts/`, which Git ignores:
 
@@ -51,8 +51,8 @@ Lake then needs the project's dependencies, for a project that uses Mathlib
 through `lake exe cache get` run inside the checkout. The graph's directory
 in `graphs/` holds `graph.yml` and a manifest whose `lean.project` is
 `../../checkouts/<name>` and whose `lean.repository` gives the project's URL
-and revision, so that every source link in the graph shows the code that was
-read. With a checkout of the tool at the pinned revision, the following command
+and the full commit ID, so that every source link in the graph shows the code
+that was read. With a checkout of the tool at the pinned revision, the following command
 then builds the graph and writes `graph.json`:
 
 ```sh
@@ -66,6 +66,23 @@ proof graphs](https://github.com/opentanuki/proof-graph/blob/main/docs/checking.
 explains. The full pages of the graph are written to `build/<slug>/` for
 viewing before the graph is committed.
 
+## Updating graphs after a new commit
+
+Each graph keeps the commit that it was built from, so a new commit of a project
+leaves every existing graph valid and needs only its new and changed graphs
+built. Rebuilding every graph for each commit would also be unnecessary work,
+because a graph whose statements are unchanged still shows code that the
+project's history keeps. A graph needs a build when its manifest names no
+commit, as a preview's does, or when its `graph.json` is missing or was built
+from an earlier version of its manifest, and the first command
+below lists these graphs. The second moves each of them to the given commit and
+builds it:
+
+```sh
+python -m tools.build stale
+python -m tools.build graph --stale --revision <commit> --tool ../proof-graph --jobs 1 --memory 12
+```
+
 ## Checking graphs
 
 The following command checks every record against its schema and every graph
@@ -77,8 +94,9 @@ python -m tools.check
 python -m unittest discover -s tests -v
 ```
 
-The check requires each manifest to read its project's checkout and name the
-pinned revision, each link into the project's repository to use that revision,
+The check requires each manifest to read its project's checkout and name a
+full commit ID of the project, each link into the project's repository to use
+that commit,
 and each graph to be built from exactly its committed manifest by the pinned
 exporter, to be written exactly as the tool writes it, to allow only the
 standard axioms `Classical.choice`, `Quot.sound`, and `propext`, and to have a

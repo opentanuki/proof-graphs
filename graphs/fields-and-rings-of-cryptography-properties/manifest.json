@@ -1,0 +1,1146 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the fields and rings of cryptography",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.PolynomialCrypto",
+   "Catalogue.Properties.Families.FieldsAndRingsOfCryptography",
+   "Catalogue.Properties.AesField",
+   "Catalogue.Properties.AesColumnRing",
+   "Catalogue.Properties.GhashField",
+   "Catalogue.Properties.BinaryExtensionFields",
+   "Catalogue.Properties.PairingQuadraticExtensionFields",
+   "Catalogue.Properties.PairingSexticExtensionFields",
+   "Catalogue.Properties.PairingDegree12ExtensionFields",
+   "Catalogue.Properties.MlKemPolynomialRing",
+   "Catalogue.Properties.MlDsaPolynomialRing",
+   "Catalogue.Properties.NtruConvolutionRings"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-aes",
+   "title": "AES field",
+   "declaration": "Catalogue.AesField",
+   "informal": "Let $K$ be the field with two elements. The AES field is the quotient $K[y]/(m)$ with $m \\coloneqq y^8 + y^4 + y^3 + y + 1$."
+  },
+  {
+   "id": "def-aes-column",
+   "title": "AES column ring",
+   "declaration": "Catalogue.AesColumnRing",
+   "informal": "Let $F$ be the AES field. The AES column ring is the quotient $F[x]/(x^4 + 1)$."
+  },
+  {
+   "id": "def-ghash",
+   "title": "GHASH field",
+   "declaration": "Catalogue.GhashField",
+   "informal": "Let $K$ be the field with two elements. The GHASH field is the quotient $K[y]/(g)$ with $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$."
+  },
+  {
+   "id": "def-bef",
+   "title": "Binary field",
+   "declaration": "Catalogue.BinaryExtensionFields",
+   "informal": "Let $K$ be the field with two elements and $g \\in K[y]$. The binary field is the quotient $K[y]/(g)$."
+  },
+  {
+   "id": "def-pq",
+   "title": "Quadratic pairing field",
+   "declaration": "Catalogue.PairingQuadraticExtensionFields",
+   "informal": "For $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, and $\\beta \\in K$, the quadratic pairing field is the quotient $K[u]/(u^2 - \\beta)$."
+  },
+  {
+   "id": "def-ps",
+   "title": "Sextic pairing field",
+   "declaration": "Catalogue.PairingSexticExtensionFields",
+   "informal": "For $p \\in \\mathbb{N}$, $\\beta \\in \\mathbb{Z}/p\\mathbb{Z}$, the quadratic pairing field $F \\coloneqq K[u]/(u^2 - \\beta)$, and $\\xi \\in F$, the sextic pairing field is the quotient $F[v]/(v^3 - \\xi)$."
+  },
+  {
+   "id": "def-p12",
+   "title": "Degree-12 pairing field",
+   "declaration": "Catalogue.PairingDegree12ExtensionFields",
+   "informal": "For $p$, $\\beta$, and $\\xi$ as for the sextic pairing field $E \\coloneqq F[v]/(v^3 - \\xi)$, the degree-12 pairing field is the quotient $E[w]/(w^2 - v)$, where $v$ is the class of the variable in $E$."
+  },
+  {
+   "id": "def-mlkem",
+   "title": "ML-KEM polynomial ring",
+   "declaration": "Catalogue.MlKemPolynomialRing",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. The ML-KEM polynomial ring is the quotient $K[X]/(X^{256} + 1)$."
+  },
+  {
+   "id": "def-mldsa",
+   "title": "ML-DSA polynomial ring",
+   "declaration": "Catalogue.MlDsaPolynomialRing",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. The ML-DSA polynomial ring is the quotient $K[X]/(X^{256} + 1)$."
+  },
+  {
+   "id": "def-ntru",
+   "title": "NTRU convolution ring",
+   "declaration": "Catalogue.NtruConvolutionRings",
+   "informal": "For $n, q \\in \\mathbb{N}$ and $R \\coloneqq \\mathbb{Z}/q\\mathbb{Z}$, the NTRU convolution ring is the quotient $R[x]/(x^n - 1)$."
+  },
+  {
+   "id": "def-bits-eval",
+   "title": "Element of a bit string",
+   "declaration": "Catalogue.bitsEval",
+   "informal": "For a commutative ring $A$, $y \\in A$, and $k \\in \\mathbb{N}$ with binary digits $k_i$, the element of the bit string $k$ is $\\sum_i k_i y^i$."
+  },
+  {
+   "id": "def-xtime-bits",
+   "title": "Multiplication by y on bit strings",
+   "declaration": "Catalogue.xtimeBits",
+   "informal": "For $n, g, b \\in \\mathbb{N}$, the product of the bit string $b$ by $y$ modulo the bit string $g$ of degree $n$ is $2b$, with $g$ added by exclusive or when bit $n$ of $2b$ is set."
+  },
+  {
+   "id": "def-mul-mod-bits",
+   "title": "Product of bit strings",
+   "declaration": "Catalogue.mulModBits",
+   "informal": "For $n, g \\in \\mathbb{N}$, the product of the bit strings $a$ and $b$ modulo $g$, from the lowest $\\ell$ bits of $a$, adds $b$ by exclusive or for each set bit of $a$ and multiplies $b$ by $y$ modulo $g$ after each bit."
+  },
+  {
+   "id": "def-benor-check",
+   "title": "Ben-Or's test on bit strings",
+   "declaration": "Catalogue.Properties.benOrCheck",
+   "informal": "For a polynomial with bit string $g$ of degree $n$ over the field with two elements, a bit string $s$, and a list of bit strings, the check squares $s$ modulo $g$ to $s'$, adds $y$ to get $t \\coloneqq s' + y$, checks that $s', t < 2^n$ and that $t$ times the first element of the list is $1$ modulo $g$, and continues with $s'$ and the rest of the list."
+  },
+  {
+   "id": "def-ghash-inverses",
+   "title": "Inverses for the GHASH certificate",
+   "declaration": "Catalogue.GhashField.inverses",
+   "informal": "The list of the 64 bit strings of the inverses of $y^{2^d} - y$ in the GHASH field for $d = 1, \\ldots, 64$, computed by the extended Euclidean algorithm."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A semiring $A$ is local when $A \\ne 0$ and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it has finite dimension over $F$ and, for some linear form $\\varphi \\colon A \\to F$, $\\varphi(ab) = 0$ for every $b$ forces $a = 0$ and $\\varphi(ab) = 0$ for every $a$ forces $b = 0$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when, as a left module over itself, it is a direct sum of simple modules."
+  },
+  {
+   "id": "def-field",
+   "title": "Field",
+   "declaration": "Catalogue.Properties.IsField",
+   "informal": "A semiring $A$ is a field when it is commutative, has an element other than $0$, and every nonzero element has a multiplicative inverse."
+  },
+  {
+   "id": "def-simple",
+   "title": "Simple",
+   "declaration": "Catalogue.Properties.IsSimple",
+   "informal": "A ring $A$ is simple when $A \\ne 0$ and its only two-sided ideals are $0$ and $A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "aes-unital",
+   "title": "Unital",
+   "informal": "Let $K$ be the field with two elements and $m \\coloneqq y^8 + y^4 + y^3 + y + 1$. Then the AES field $K[y]/(m)$ is unital.",
+   "statement": "Catalogue.AesField.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000375"
+   ]
+  },
+  {
+   "id": "aes-associative",
+   "title": "Associative",
+   "informal": "Let $K$ be the field with two elements and $m \\coloneqq y^8 + y^4 + y^3 + y + 1$. Then the AES field $K[y]/(m)$ is associative.",
+   "statement": "Catalogue.AesField.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000375"
+   ]
+  },
+  {
+   "id": "aes-commutative",
+   "title": "Commutative",
+   "informal": "Let $K$ be the field with two elements and $m \\coloneqq y^8 + y^4 + y^3 + y + 1$. Then the AES field $K[y]/(m)$ is commutative.",
+   "statement": "Catalogue.AesField.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000375"
+   ]
+  },
+  {
+   "id": "aes-field",
+   "title": "A field",
+   "informal": "Let $K$ be the field with two elements and $m \\coloneqq y^8 + y^4 + y^3 + y + 1$. Then the AES field $K[y]/(m)$ is a field.",
+   "statement": "Catalogue.AesField.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000375"
+   ]
+  },
+  {
+   "id": "aes-simple",
+   "title": "Simple",
+   "informal": "Let $K$ be the field with two elements and $m \\coloneqq y^8 + y^4 + y^3 + y + 1$. Then the AES field $K[y]/(m)$ is simple.",
+   "statement": "Catalogue.AesField.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000375"
+   ]
+  },
+  {
+   "id": "aes-irreducible",
+   "title": "The AES polynomial is irreducible",
+   "informal": "Let $K$ be the field with two elements. Then $y^8 + y^4 + y^3 + y + 1$ is irreducible over $K$.",
+   "statement": "Catalogue.AesField.irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ]
+  },
+  {
+   "id": "aes-inverses",
+   "title": "The certificate of Ben-Or's test for AES",
+   "informal": "Let $K$ be the field with two elements and $m \\coloneqq y^8 + y^4 + y^3 + y + 1$. Then the check of Ben-Or's test on bit strings passes for the bit string $283$ of $m$, of degree $8$, with the bit strings $123, 170, 63, 81$ of the inverses of $y^{2^d} - y$ in $K[y]/(m)$ for $d = 1, 2, 3, 4$.",
+   "statement": "Catalogue.AesField.benOrCheck_inverses",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ]
+  },
+  {
+   "id": "aes-bits-root",
+   "title": "The bit string of m stands for 0",
+   "informal": "Let $K$ be the field with two elements and $m \\coloneqq y^8 + y^4 + y^3 + y + 1$. Then the element of $K[y]/(m)$ with bit string $283$ is $0$.",
+   "statement": "Catalogue.AesField.bitsEval_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesField.lean"
+    }
+   ]
+  },
+  {
+   "id": "aescol-unital",
+   "title": "Unital",
+   "informal": "Let $K$ be the field with two elements, $F \\coloneqq K[y]/(y^8 + y^4 + y^3 + y + 1)$ the AES field, and $A \\coloneqq F[x]/(x^4 + 1)$ the AES column ring. Then $A$ is unital.",
+   "statement": "Catalogue.AesColumnRing.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesColumnRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000376"
+   ]
+  },
+  {
+   "id": "aescol-associative",
+   "title": "Associative",
+   "informal": "Let $K$ be the field with two elements, $F \\coloneqq K[y]/(y^8 + y^4 + y^3 + y + 1)$ the AES field, and $A \\coloneqq F[x]/(x^4 + 1)$ the AES column ring. Then $A$ is associative.",
+   "statement": "Catalogue.AesColumnRing.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesColumnRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000376"
+   ]
+  },
+  {
+   "id": "aescol-commutative",
+   "title": "Commutative",
+   "informal": "Let $K$ be the field with two elements, $F \\coloneqq K[y]/(y^8 + y^4 + y^3 + y + 1)$ the AES field, and $A \\coloneqq F[x]/(x^4 + 1)$ the AES column ring. Then $A$ is commutative.",
+   "statement": "Catalogue.AesColumnRing.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesColumnRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000376"
+   ]
+  },
+  {
+   "id": "aescol-local",
+   "title": "Local",
+   "informal": "Let $K$ be the field with two elements, $F \\coloneqq K[y]/(y^8 + y^4 + y^3 + y + 1)$ the AES field, and $A \\coloneqq F[x]/(x^4 + 1)$ the AES column ring. Then $A$ is a local ring.",
+   "statement": "Catalogue.AesColumnRing.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesColumnRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000376"
+   ]
+  },
+  {
+   "id": "aescol-not-field",
+   "title": "Not a field",
+   "informal": "Let $K$ be the field with two elements, $F \\coloneqq K[y]/(y^8 + y^4 + y^3 + y + 1)$ the AES field, and $A \\coloneqq F[x]/(x^4 + 1)$ the AES column ring. Then $A$ is not a field.",
+   "statement": "Catalogue.AesColumnRing.not_isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesColumnRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000376"
+   ]
+  },
+  {
+   "id": "aescol-not-semisimple",
+   "title": "Not semisimple",
+   "informal": "Let $K$ be the field with two elements, $F \\coloneqq K[y]/(y^8 + y^4 + y^3 + y + 1)$ the AES field, and $A \\coloneqq F[x]/(x^4 + 1)$ the AES column ring. Then $A$ is not semisimple.",
+   "statement": "Catalogue.AesColumnRing.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesColumnRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000376"
+   ]
+  },
+  {
+   "id": "aescol-fourth-power",
+   "title": "x^4 + 1 is a fourth power",
+   "informal": "Let $K$ be the field with two elements and $F \\coloneqq K[y]/(y^8 + y^4 + y^3 + y + 1)$ the AES field. Then $x^4 + 1 = (x + 1)^4$ in $F[x]$.",
+   "statement": "Catalogue.AesColumnRing.X_pow_four_add_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AesColumnRing.lean"
+    }
+   ]
+  },
+  {
+   "id": "ghash-unital",
+   "title": "Unital",
+   "informal": "Let $K$ be the field with two elements and $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$. Then the GHASH field $K[y]/(g)$ is unital.",
+   "statement": "Catalogue.GhashField.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000377"
+   ]
+  },
+  {
+   "id": "ghash-associative",
+   "title": "Associative",
+   "informal": "Let $K$ be the field with two elements and $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$. Then the GHASH field $K[y]/(g)$ is associative.",
+   "statement": "Catalogue.GhashField.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000377"
+   ]
+  },
+  {
+   "id": "ghash-commutative",
+   "title": "Commutative",
+   "informal": "Let $K$ be the field with two elements and $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$. Then the GHASH field $K[y]/(g)$ is commutative.",
+   "statement": "Catalogue.GhashField.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000377"
+   ]
+  },
+  {
+   "id": "ghash-field",
+   "title": "A field",
+   "informal": "Let $K$ be the field with two elements and $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$. Then the GHASH field $K[y]/(g)$ is a field.",
+   "statement": "Catalogue.GhashField.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000377"
+   ]
+  },
+  {
+   "id": "ghash-simple",
+   "title": "Simple",
+   "informal": "Let $K$ be the field with two elements and $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$. Then the GHASH field $K[y]/(g)$ is simple.",
+   "statement": "Catalogue.GhashField.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ],
+   "catalogue": [
+    "O000377"
+   ]
+  },
+  {
+   "id": "ghash-irreducible",
+   "title": "The GHASH polynomial is irreducible",
+   "informal": "Let $K$ be the field with two elements. Then $y^{128} + y^7 + y^2 + y + 1$ is irreducible over $K$.",
+   "statement": "Catalogue.GhashField.irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ]
+  },
+  {
+   "id": "ghash-inverses",
+   "title": "The certificate of Ben-Or's test for GHASH",
+   "informal": "Let $K$ be the field with two elements and $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$. Then the check of Ben-Or's test on bit strings passes for the bit string $2^{128} + 135$ of $g$, of degree $128$, with the list of bit strings of the inverses of $y^{2^d} - y$ in $K[y]/(g)$ for $d = 1, \\ldots, 64$.",
+   "statement": "Catalogue.GhashField.benOrCheck_inverses",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ]
+  },
+  {
+   "id": "ghash-bits-root",
+   "title": "The bit string of g stands for 0",
+   "informal": "Let $K$ be the field with two elements and $g \\coloneqq y^{128} + y^7 + y^2 + y + 1$. Then the element of $K[y]/(g)$ with bit string $2^{128} + 135$ is $0$.",
+   "statement": "Catalogue.GhashField.bitsEval_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GhashField.lean"
+    }
+   ]
+  },
+  {
+   "id": "bef-unital",
+   "title": "Unital",
+   "informal": "Let $K$ be the field with two elements and $g \\in K[y]$ any polynomial. Then $K[y]/(g)$ is unital.",
+   "statement": "Catalogue.BinaryExtensionFields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BinaryExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000378"
+   ]
+  },
+  {
+   "id": "bef-associative",
+   "title": "Associative",
+   "informal": "Let $K$ be the field with two elements and $g \\in K[y]$ any polynomial. Then $K[y]/(g)$ is associative.",
+   "statement": "Catalogue.BinaryExtensionFields.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BinaryExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000378"
+   ]
+  },
+  {
+   "id": "bef-commutative",
+   "title": "Commutative",
+   "informal": "Let $K$ be the field with two elements and $g \\in K[y]$ any polynomial. Then $K[y]/(g)$ is commutative.",
+   "statement": "Catalogue.BinaryExtensionFields.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BinaryExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000378"
+   ]
+  },
+  {
+   "id": "bef-field",
+   "title": "A field",
+   "informal": "Let $K$ be the field with two elements and $g \\in K[y]$ irreducible. Then $K[y]/(g)$ is a field.",
+   "statement": "Catalogue.BinaryExtensionFields.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BinaryExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000378"
+   ]
+  },
+  {
+   "id": "bef-simple",
+   "title": "Simple",
+   "informal": "Let $K$ be the field with two elements and $g \\in K[y]$ irreducible. Then $K[y]/(g)$ is simple.",
+   "statement": "Catalogue.BinaryExtensionFields.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BinaryExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000378"
+   ]
+  },
+  {
+   "id": "pq-unital",
+   "title": "Unital",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, and $\\beta \\in K$. Then $K[u]/(u^2 - \\beta)$ is unital.",
+   "statement": "Catalogue.PairingQuadraticExtensionFields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingQuadraticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000379"
+   ]
+  },
+  {
+   "id": "pq-associative",
+   "title": "Associative",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, and $\\beta \\in K$. Then $K[u]/(u^2 - \\beta)$ is associative.",
+   "statement": "Catalogue.PairingQuadraticExtensionFields.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingQuadraticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000379"
+   ]
+  },
+  {
+   "id": "pq-commutative",
+   "title": "Commutative",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, and $\\beta \\in K$. Then $K[u]/(u^2 - \\beta)$ is commutative.",
+   "statement": "Catalogue.PairingQuadraticExtensionFields.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingQuadraticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000379"
+   ]
+  },
+  {
+   "id": "pq-field",
+   "title": "A field",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, and $\\beta \\in K$ a non-square. Then $K[u]/(u^2 - \\beta)$ is a field.",
+   "statement": "Catalogue.PairingQuadraticExtensionFields.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingQuadraticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000379"
+   ]
+  },
+  {
+   "id": "pq-simple",
+   "title": "Simple",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, and $\\beta \\in K$ a non-square. Then $K[u]/(u^2 - \\beta)$ is simple.",
+   "statement": "Catalogue.PairingQuadraticExtensionFields.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingQuadraticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000379"
+   ]
+  },
+  {
+   "id": "pq-irreducible",
+   "title": "u^2 - β is irreducible",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, and $\\beta \\in K$ a non-square. Then $u^2 - \\beta$ is irreducible over $K$.",
+   "statement": "Catalogue.PairingQuadraticExtensionFields.irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingQuadraticExtensionFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "ps-unital",
+   "title": "Unital",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$, $F \\coloneqq K[u]/(u^2 - \\beta)$, and $\\xi \\in F$. Then $F[v]/(v^3 - \\xi)$ is unital.",
+   "statement": "Catalogue.PairingSexticExtensionFields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingSexticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000380"
+   ]
+  },
+  {
+   "id": "ps-associative",
+   "title": "Associative",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$, $F \\coloneqq K[u]/(u^2 - \\beta)$, and $\\xi \\in F$. Then $F[v]/(v^3 - \\xi)$ is associative.",
+   "statement": "Catalogue.PairingSexticExtensionFields.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingSexticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000380"
+   ]
+  },
+  {
+   "id": "ps-commutative",
+   "title": "Commutative",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$, $F \\coloneqq K[u]/(u^2 - \\beta)$, and $\\xi \\in F$. Then $F[v]/(v^3 - \\xi)$ is commutative.",
+   "statement": "Catalogue.PairingSexticExtensionFields.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingSexticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000380"
+   ]
+  },
+  {
+   "id": "ps-field",
+   "title": "A field",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, and $\\xi \\in F$ not a cube, so that $z^3 \\ne \\xi$ for every $z \\in F$. Then $F[v]/(v^3 - \\xi)$ is a field.",
+   "statement": "Catalogue.PairingSexticExtensionFields.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingSexticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000380"
+   ]
+  },
+  {
+   "id": "ps-simple",
+   "title": "Simple",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, and $\\xi \\in F$ not a cube, so that $z^3 \\ne \\xi$ for every $z \\in F$. Then $F[v]/(v^3 - \\xi)$ is simple.",
+   "statement": "Catalogue.PairingSexticExtensionFields.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingSexticExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000380"
+   ]
+  },
+  {
+   "id": "ps-irreducible",
+   "title": "v^3 - ξ is irreducible",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, and $\\xi \\in F$ not a cube, so that $z^3 \\ne \\xi$ for every $z \\in F$. Then $v^3 - \\xi$ is irreducible over $F$.",
+   "statement": "Catalogue.PairingSexticExtensionFields.irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingSexticExtensionFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "p12-unital",
+   "title": "Unital",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then $E[w]/(w^2 - v)$ is unital.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000381"
+   ]
+  },
+  {
+   "id": "p12-associative",
+   "title": "Associative",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then $E[w]/(w^2 - v)$ is associative.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000381"
+   ]
+  },
+  {
+   "id": "p12-commutative",
+   "title": "Commutative",
+   "informal": "Let $p \\in \\mathbb{N}$, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then $E[w]/(w^2 - v)$ is commutative.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000381"
+   ]
+  },
+  {
+   "id": "p12-field",
+   "title": "A field",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$ neither a square nor a cube, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then $E[w]/(w^2 - v)$ is a field.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000381"
+   ]
+  },
+  {
+   "id": "p12-simple",
+   "title": "Simple",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$ neither a square nor a cube, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then $E[w]/(w^2 - v)$ is simple.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.isSimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000381"
+   ]
+  },
+  {
+   "id": "p12-norm-root",
+   "title": "The norm of v is ξ",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then the norm from $E$ to $F$ of $v$ is $\\xi$.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.norm_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "p12-not-square",
+   "title": "v is not a square",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$ a non-square, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then $z^2 \\ne v$ for every $z \\in E$.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.not_isSquare_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "p12-irreducible",
+   "title": "w^2 - v is irreducible",
+   "informal": "Let $p$ be a prime, $K \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, $\\beta \\in K$ a non-square, $F \\coloneqq K[u]/(u^2 - \\beta)$, $\\xi \\in F$ neither a square nor a cube, and $E \\coloneqq F[v]/(v^3 - \\xi)$. Then $w^2 - v$ is irreducible over $E$.",
+   "statement": "Catalogue.PairingDegree12ExtensionFields.irreducible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PairingDegree12ExtensionFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "mlkem-unital",
+   "title": "Unital",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is unital.",
+   "statement": "Catalogue.MlKemPolynomialRing.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000382"
+   ]
+  },
+  {
+   "id": "mlkem-associative",
+   "title": "Associative",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is associative.",
+   "statement": "Catalogue.MlKemPolynomialRing.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000382"
+   ]
+  },
+  {
+   "id": "mlkem-commutative",
+   "title": "Commutative",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is commutative.",
+   "statement": "Catalogue.MlKemPolynomialRing.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000382"
+   ]
+  },
+  {
+   "id": "mlkem-semisimple",
+   "title": "Semisimple",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is semisimple.",
+   "statement": "Catalogue.MlKemPolynomialRing.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000382"
+   ]
+  },
+  {
+   "id": "mlkem-not-field",
+   "title": "Not a field",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is not a field.",
+   "statement": "Catalogue.MlKemPolynomialRing.not_isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000382"
+   ]
+  },
+  {
+   "id": "mlkem-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is a Frobenius algebra over $K$.",
+   "statement": "Catalogue.MlKemPolynomialRing.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000382"
+   ]
+  },
+  {
+   "id": "mlkem-separable",
+   "title": "X^256 + 1 is separable",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $X^{256} + 1$ is separable over $K$: $(X^{256} + 1) + 13X \\cdot 256X^{255} = 1$, since $256 \\cdot 13 = -1$ in $K$.",
+   "statement": "Catalogue.MlKemPolynomialRing.separable",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ]
+  },
+  {
+   "id": "mlkem-factorization",
+   "title": "A factorization of X^256 + 1",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/3329\\mathbb{Z}$. Then $X^{256} + 1 = (X^{128} - 1729)(X^{128} + 1729)$ in $K[X]$, since $1729^2 = -1$ in $K$.",
+   "statement": "Catalogue.MlKemPolynomialRing.factorization",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlKemPolynomialRing.lean"
+    }
+   ]
+  },
+  {
+   "id": "mldsa-unital",
+   "title": "Unital",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is unital.",
+   "statement": "Catalogue.MlDsaPolynomialRing.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000383"
+   ]
+  },
+  {
+   "id": "mldsa-associative",
+   "title": "Associative",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is associative.",
+   "statement": "Catalogue.MlDsaPolynomialRing.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000383"
+   ]
+  },
+  {
+   "id": "mldsa-commutative",
+   "title": "Commutative",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is commutative.",
+   "statement": "Catalogue.MlDsaPolynomialRing.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000383"
+   ]
+  },
+  {
+   "id": "mldsa-semisimple",
+   "title": "Semisimple",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is semisimple.",
+   "statement": "Catalogue.MlDsaPolynomialRing.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000383"
+   ]
+  },
+  {
+   "id": "mldsa-not-field",
+   "title": "Not a field",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is not a field.",
+   "statement": "Catalogue.MlDsaPolynomialRing.not_isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000383"
+   ]
+  },
+  {
+   "id": "mldsa-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $K[X]/(X^{256} + 1)$ is a Frobenius algebra over $K$.",
+   "statement": "Catalogue.MlDsaPolynomialRing.isFrobenius",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ],
+   "catalogue": [
+    "O000383"
+   ]
+  },
+  {
+   "id": "mldsa-separable",
+   "title": "X^256 + 1 is separable",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $X^{256} + 1$ is separable over $K$: $(X^{256} + 1) + 32736X \\cdot 256X^{255} = 1$, since $256 \\cdot 32736 = -1$ in $K$.",
+   "statement": "Catalogue.MlDsaPolynomialRing.separable",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ]
+  },
+  {
+   "id": "mldsa-factorization",
+   "title": "A factorization of X^256 + 1",
+   "informal": "Let $K \\coloneqq \\mathbb{Z}/8380417\\mathbb{Z}$. Then $X^{256} + 1 = (X^{128} - 4808194)(X^{128} + 4808194)$ in $K[X]$, since $4808194^2 = -1$ in $K$.",
+   "statement": "Catalogue.MlDsaPolynomialRing.factorization",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MlDsaPolynomialRing.lean"
+    }
+   ]
+  },
+  {
+   "id": "ntru-unital",
+   "title": "Unital",
+   "informal": "Let $n, q \\in \\mathbb{N}$ and $R \\coloneqq \\mathbb{Z}/q\\mathbb{Z}$. Then $R[x]/(x^n - 1)$ is unital.",
+   "statement": "Catalogue.NtruConvolutionRings.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NtruConvolutionRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000384"
+   ]
+  },
+  {
+   "id": "ntru-associative",
+   "title": "Associative",
+   "informal": "Let $n, q \\in \\mathbb{N}$ and $R \\coloneqq \\mathbb{Z}/q\\mathbb{Z}$. Then $R[x]/(x^n - 1)$ is associative.",
+   "statement": "Catalogue.NtruConvolutionRings.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NtruConvolutionRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000384"
+   ]
+  },
+  {
+   "id": "ntru-commutative",
+   "title": "Commutative",
+   "informal": "Let $n, q \\in \\mathbb{N}$ and $R \\coloneqq \\mathbb{Z}/q\\mathbb{Z}$. Then $R[x]/(x^n - 1)$ is commutative.",
+   "statement": "Catalogue.NtruConvolutionRings.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NtruConvolutionRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000384"
+   ]
+  },
+  {
+   "id": "benor-test",
+   "title": "Ben-Or's irreducibility test",
+   "informal": "Let $K$ be a finite field with $q$ elements and $f \\in K[y]$ of degree $n \\ge 1$, and suppose that $\\bar y^{q^d} - \\bar y$ is a unit of $K[y]/(f)$ for every $d$ with $1 \\le d \\le n/2$, where $\\bar y$ is the class of $y$. Then $f$ is irreducible.",
+   "statement": "Catalogue.Properties.irreducible_of_isUnit_root_pow_sub_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/FieldsAndRingsOfCryptography.lean"
+    }
+   ]
+  },
+  {
+   "id": "benor-check",
+   "title": "The check on bit strings finds units",
+   "informal": "Let $A$ be a commutative ring in which $2 = 0$, $y \\in A$ a root of the polynomial over the field with two elements with bit string $g$, and $s < 2^n$ a bit string whose element is $y^{2^e}$, and suppose that the check of Ben-Or's test on bit strings passes from $s$ for a list of length $\\ell$. Then $y^{2^{e+i+1}} - y$ is a unit of $A$ for every $i < \\ell$.",
+   "statement": "Catalogue.Properties.benOrCheck_spec",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/FieldsAndRingsOfCryptography.lean"
+    }
+   ]
+  },
+  {
+   "id": "benor-bits",
+   "title": "Ben-Or's test on bit strings",
+   "informal": "Let $f$ be a polynomial of degree $n \\ge 2$ over the field with two elements, with bit string $g$, and let $w_1, \\ldots, w_{\\lfloor n/2 \\rfloor}$ be bit strings for which the check of Ben-Or's test on bit strings passes for $f$. Then $f$ is irreducible.",
+   "statement": "Catalogue.Properties.irreducible_of_benOrCheck",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/FieldsAndRingsOfCryptography.lean"
+    }
+   ]
+  },
+  {
+   "id": "quot-frobenius",
+   "title": "Quotients by monic polynomials are Frobenius",
+   "informal": "Let $K$ be a field and $f \\in K[x]$ monic of degree $n$. Then $K[x]/(f)$ is a Frobenius algebra over $K$, with the linear form that takes the coefficient of $x^{n-1}$ of the remainder modulo $f$.",
+   "statement": "Catalogue.Properties.isFrobenius_adjoinRoot",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/PolynomialCrypto.lean"
+    }
+   ]
+  },
+  {
+   "id": "quot-local",
+   "title": "Quotients by prime powers are local",
+   "informal": "Let $K$ be a field, $p \\in K[x]$ irreducible, and $k \\ge 1$. Then $K[x]/(p^k)$ is a local ring.",
+   "statement": "Catalogue.Properties.isLocal_adjoinRoot_pow",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/PolynomialCrypto.lean"
+    }
+   ]
+  },
+  {
+   "id": "quot-semisimple",
+   "title": "Quotients by squarefree polynomials are semisimple",
+   "informal": "Let $K$ be a field and $f \\in K[x]$ squarefree. Then $K[x]/(f)$ is semisimple.",
+   "statement": "Catalogue.Properties.isSemisimple_adjoinRoot_of_squarefree",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/PolynomialCrypto.lean"
+    }
+   ]
+  },
+  {
+   "id": "quot-field",
+   "title": "Quotients by irreducible polynomials are fields",
+   "informal": "Let $K$ be a field and $f \\in K[x]$ irreducible. Then $K[x]/(f)$ is a field.",
+   "statement": "Catalogue.Properties.isField_adjoinRoot",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/PolynomialCrypto.lean"
+    }
+   ]
+  },
+  {
+   "id": "quot-not-field",
+   "title": "Quotients by products are not fields",
+   "informal": "Let $R$ be a commutative ring and $f, a, b \\in R[x]$ with $f = ab$, where $f$ divides neither $a$ nor $b$. Then $R[x]/(f)$ is not a field.",
+   "statement": "Catalogue.Properties.not_isField_adjoinRoot",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/PolynomialCrypto.lean"
+    }
+   ]
+  }
+ ]
+}

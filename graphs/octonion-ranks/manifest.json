@@ -1,0 +1,191 @@
+{
+ "schema_version": 1,
+ "title": "Tensor ranks of the octonions and the split octonions",
+ "lean": {
+  "project": "../../checkouts/cd-complexity",
+  "modules": [
+   "OctonionRank.RankTwenty.LowerBound",
+   "OctonionRank.Zorn",
+   "proofs.Octonions.DivisionUpperBound",
+   "proofs.Octonions.LowerBound",
+   "proofs.Octonions.Rank",
+   "proofs.Octonions.RankBridge",
+   "proofs.Octonions.RealDivision",
+   "proofs.Octonions.Split",
+   "proofs.Octonions.SplitBasis",
+   "proofs.Octonions.UpperBound"
+  ],
+  "repository": {
+   "url": "https://github.com/TANUKI-CD/cd-complexity",
+   "rev": "8cc46bae2849a8578b942cf06967b361c9522824"
+  }
+ },
+ "nodes": [
+  {
+   "id": "split-rank-at-least-twenty",
+   "title": "Split octonion rank at least 20",
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the tensor rank of split octonion multiplication over $F$ is at least $20$.",
+   "statement": "MachineProofs.Octonions.Proofs.split_rank_ge_twenty",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/LowerBound.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/LowerBound.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004997"
+   ]
+  },
+  {
+   "id": "split-rank-at-most-twenty-one",
+   "title": "Split octonion rank at most 21",
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the tensor rank of split octonion multiplication over $F$ is at most $21$.",
+   "statement": "MachineProofs.Octonions.Proofs.split_rank_le_twenty_one",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/Rank.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/Rank.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004998"
+   ]
+  },
+  {
+   "id": "split-rank-twenty",
+   "title": "Split octonion rank 20",
+   "informal": "Let $F$ be a field of characteristic other than $2$ with more than $5$ elements in which $-1$ is a square. Then the tensor rank of split octonion multiplication over $F$ is $20$.",
+   "statement": "MachineProofs.Octonions.Proofs.split_rank_eq_twenty",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/Rank.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/Rank.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R004999"
+   ]
+  },
+  {
+   "id": "real-rank-at-least-twenty",
+   "title": "Real octonion rank at least 20",
+   "informal": "The tensor rank of multiplication of the real octonions, the Cayley-Dickson algebra $A_3$ over $\\mathbb{R}$ with every doubling parameter $-1$, is at least $20$.",
+   "statement": "MachineProofs.Octonions.Proofs.real_division_octonion_rank_ge_twenty",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/Rank.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/Rank.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R005000"
+   ]
+  },
+  {
+   "id": "twenty-four-products",
+   "title": "Octonion product with 24 products",
+   "informal": "Let $F$ be a field in which $1200 \\neq 0$, that is, of characteristic other than $2$, $3$, and $5$. Then the product of the octonions $A_3$ over $F$, with every doubling parameter $-1$, is computed by a bilinear algorithm with $24$ products.",
+   "statement": "MachineProofs.Octonions.Proofs.standard_octonion_has_bilinear_rank_at_most_twenty_four",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/DivisionUpperBound.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/DivisionUpperBound.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800",
+    "R005001"
+   ]
+  },
+  {
+   "id": "real-rank-bounds",
+   "title": "Real octonion rank between 20 and 24",
+   "informal": "The tensor rank of multiplication of the real octonions is at least $20$ and at most $24$.",
+   "statement": "MachineProofs.Octonions.Proofs.real_division_octonion_rank_bounds",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/Rank.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/Rank.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  },
+  {
+   "id": "zorn-rank-at-least-twenty",
+   "title": "Rank of Zorn's tensor at least 20",
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the structure tensor of Zorn's vector-matrix product over $F$ has tensor rank at least $20$.",
+   "statement": "OctonionRank.zorn_rank_ge_twenty_of_char_ne_two",
+   "sources": [
+    {
+     "label": "Lean source octonion-rank/OctonionRank/RankTwenty/LowerBound.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/octonion-rank/OctonionRank/RankTwenty/LowerBound.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  },
+  {
+   "id": "split-rank-equals-zorn-rank",
+   "title": "Split rank equals Zorn rank",
+   "informal": "Let $R$ be a commutative ring. Then the tensor rank of split octonion multiplication over $R$ equals the tensor rank of the structure tensor of Zorn's product over $R$.",
+   "statement": "MachineProofs.Octonions.split_tensor_rank_eq_zorn",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/RankBridge.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/RankBridge.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  },
+  {
+   "id": "complex-split-below-real",
+   "title": "Complex split rank below real rank",
+   "informal": "The tensor rank of split octonion multiplication over $\\mathbb{C}$ is at most the tensor rank of multiplication of the real octonions over $\\mathbb{R}$.",
+   "statement": "MachineProofs.Octonions.Proofs.split_complex_rank_le_real_division_rank",
+   "sources": [
+    {
+     "label": "Lean source proofs/Octonions/RealDivision.lean",
+     "url": "https://github.com/TANUKI-CD/cd-complexity/blob/8cc46bae2849a8578b942cf06967b361c9522824/proofs/Octonions/RealDivision.lean"
+    }
+   ],
+   "catalogue": [
+    "P000800"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "split-multiplication-tensor",
+   "title": "Split octonion multiplication tensor",
+   "declaration": "MachineProofs.Octonions.splitMultiplicationTensor",
+   "informal": "The structure tensor of Zorn's product on $R^8 = R \\times R^3 \\times R^3 \\times R$, $(a, u, v, b)(c, x, y, d) \\coloneqq (ac + u \\cdot y,\\ ax + du - v \\times y,\\ cv + by + u \\times x,\\ v \\cdot x + bd)$, with $\\cdot$ and $\\times$ the dot and cross products."
+  },
+  {
+   "id": "cayley-dickson-tensor",
+   "title": "Cayley-Dickson multiplication tensor",
+   "declaration": "MachineProofs.CayleyDickson.multiplicationTensor",
+   "informal": "The structure tensor of the product of the Cayley-Dickson algebra $A_n$ with doubling parameters $\\mu_1, \\dots, \\mu_n$ in its standard basis."
+  },
+  {
+   "id": "bilinear-tensor-rank",
+   "title": "Tensor rank of a bilinear map",
+   "declaration": "MachineProofs.Arithmetic.bilinearTensorRank",
+   "informal": "The least $r$ such that a bilinear map $\\beta$ can be written as $\\beta(x, y) = \\sum_{t=1}^{r} \\ell_t(x)\\, \\ell'_t(y)\\, w_t$ with linear forms $\\ell_t, \\ell'_t$ and fixed vectors $w_t$."
+  },
+  {
+   "id": "zorn-tensor",
+   "title": "Zorn's tensor",
+   "declaration": "OctonionRank.zornTensor",
+   "informal": "The tensor $T \\in R^8 \\otimes R^8 \\otimes R^8$ whose entry $T_{ijk}$ is the $k$-th coordinate of the Zorn product of the $i$-th and the $j$-th standard basis vectors."
+  }
+ ]
+}

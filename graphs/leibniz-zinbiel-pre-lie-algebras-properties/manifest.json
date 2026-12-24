@@ -1,0 +1,454 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Leibniz, Zinbiel, and pre-Lie algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Lemmas",
+   "Catalogue.Properties.Support.Nonassociative",
+   "Catalogue.Properties.TruncatedFreePreLieAlgebras",
+   "Catalogue.Properties.DifferentiationNovikovAlgebras",
+   "Catalogue.Properties.OneParametricFiliformLeibnizAlgebras",
+   "Catalogue.Properties.NullFiliformLeibnizAlgebras",
+   "Catalogue.Properties.NullFiliformZinbielAlgebras",
+   "Catalogue.Properties.LeibnizAlgebrasL34",
+   "Catalogue.Properties.ZinbielAlgebraZ42",
+   "Catalogue.Properties.ZinbielAlgebraZ43",
+   "Catalogue.Properties.ZinbielAlgebrasZ44",
+   "Catalogue.Properties.ZinbielAlgebrasZ45",
+   "Catalogue.Properties.TwoStepNilpotentAlgebrasOneDimensionalSquare"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-prelie",
+   "title": "Truncated free pre-Lie algebra",
+   "declaration": "Catalogue.TruncatedFreePreLieAlgebras",
+   "informal": "For $N \\in \\mathbb{N}$ and a field $F$, $\\mathcal{T}_{\\le N}$ has a basis element for each rooted tree with at most $N$ vertices and the product $S \\curvearrowright T \\coloneqq \\sum_{v \\in T} S \\to_v T$, where $S \\to_v T$ attaches the root of $S$ to the vertex $v$ of $T$, discarding trees with more than $N$ vertices."
+  },
+  {
+   "id": "def-prelie-valid",
+   "title": "Level sequence",
+   "declaration": "Catalogue.TruncatedFreePreLieAlgebras.Valid",
+   "informal": "A list of natural numbers is a level sequence when it is $0$ followed by numbers at least $1$ and each entry is at most one more than the previous one."
+  },
+  {
+   "id": "def-novikov",
+   "title": "Differentiation Novikov algebra",
+   "declaration": "Catalogue.DifferentiationNovikovAlgebras",
+   "informal": "For a prime $p$ and a field $F$ of characteristic $p$, the algebra is $F^p$ with basis $1, x, \\ldots, x^{p-1}$ and $x^i \\circ x^j \\coloneqq j\\, x^{i+j-1}$, the product $f \\circ g \\coloneqq f g'$ of $F[x]/(x^p)$."
+  },
+  {
+   "id": "def-filiform",
+   "title": "One-parametric filiform Leibniz algebra",
+   "declaration": "Catalogue.OneParametricFiliformLeibnizAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, a field $F$, and $\\theta \\in F$, $F_n(\\theta)$ is $F^n$ whose only nonzero products of basis elements are $e_i e_1 \\coloneqq e_{i+1}$ for $2 \\le i \\le n - 1$ and $e_1 e_2 \\coloneqq \\theta e_n$."
+  },
+  {
+   "id": "def-nfleibniz",
+   "title": "Null-filiform Leibniz algebra",
+   "declaration": "Catalogue.NullFiliformLeibnizAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$, $NF_n$ is $F^n$ whose only nonzero products of basis elements are $e_i e_1 \\coloneqq e_{i+1}$ for $1 \\le i \\le n - 1$."
+  },
+  {
+   "id": "def-nfzinbiel",
+   "title": "Null-filiform Zinbiel algebra",
+   "declaration": "Catalogue.NullFiliformZinbielAlgebras",
+   "informal": "For $d \\in \\mathbb{N}$ and a field $F$, $Z^d_1$ is $F^d$ with $e_i e_j \\coloneqq \\binom{i + j - 1}{j} e_{i+j}$ when $i + j \\le d$ and $0$ otherwise."
+  },
+  {
+   "id": "def-l34",
+   "title": "Leibniz algebra L³₄(α)",
+   "declaration": "Catalogue.LeibnizAlgebrasL34",
+   "informal": "For a field $F$ and $\\alpha \\in F$, $L^3_4(\\alpha)$ is $F^3$ whose only nonzero products of basis elements are $e_1 e_3 \\coloneqq \\alpha e_1$, $e_2 e_3 \\coloneqq e_2$, $e_3 e_2 \\coloneqq -e_2$, and $e_3 e_3 \\coloneqq e_1$."
+  },
+  {
+   "id": "def-z42",
+   "title": "Zinbiel algebra Z⁴₂",
+   "declaration": "Catalogue.ZinbielAlgebraZ42",
+   "informal": "For a field $F$, $Z^4_2$ is $F^4$ whose only nonzero products of basis elements are $e_1 e_1 \\coloneqq e_3$, $e_1 e_3 \\coloneqq e_4$, $e_2 e_2 \\coloneqq e_4$, and $e_3 e_1 \\coloneqq 2 e_4$."
+  },
+  {
+   "id": "def-z43",
+   "title": "Zinbiel algebra Z⁴₃",
+   "declaration": "Catalogue.ZinbielAlgebraZ43",
+   "informal": "For a field $F$, $Z^4_3$ is $F^4$ whose only nonzero products of basis elements are $e_1 e_2 \\coloneqq e_3$, $e_1 e_3 \\coloneqq e_4$, $e_2 e_1 \\coloneqq -e_3$, and $e_2 e_2 \\coloneqq e_4$."
+  },
+  {
+   "id": "def-z44",
+   "title": "Zinbiel algebra Z⁴₄(α)",
+   "declaration": "Catalogue.ZinbielAlgebrasZ44",
+   "informal": "For a field $F$ and $\\alpha \\in F$, $Z^4_4(\\alpha)$ is $F^4$ whose only nonzero products of basis elements are $e_1 e_1 \\coloneqq e_3$, $e_1 e_2 \\coloneqq e_4$, $e_2 e_1 \\coloneqq -\\alpha e_3$, and $e_2 e_2 \\coloneqq -e_4$."
+  },
+  {
+   "id": "def-z45",
+   "title": "Zinbiel algebra Z⁴₅(α)",
+   "declaration": "Catalogue.ZinbielAlgebrasZ45",
+   "informal": "For a field $F$ and $\\alpha \\in F$, $Z^4_5(\\alpha)$ is $F^4$ whose only nonzero products of basis elements are $e_1 e_1 \\coloneqq e_4$, $e_1 e_2 \\coloneqq \\alpha e_4$, $e_2 e_1 \\coloneqq -\\alpha e_4$, $e_2 e_2 \\coloneqq e_4$, and $e_3 e_3 \\coloneqq e_4$."
+  },
+  {
+   "id": "def-twostep",
+   "title": "Two-step nilpotent algebra with one-dimensional square",
+   "declaration": "Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare",
+   "informal": "For $d \\in \\mathbb{N}$, a field $F$, and a $(d-1) \\times (d-1)$ matrix $B$, $N(B)$ is $F^d$ with basis $v_1, \\ldots, v_{d-1}, z$ and the products $v_i v_j \\coloneqq B_{ij} z$, all products with $z$ being $0$."
+  },
+  {
+   "id": "def-structalg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T = (T_{ijk})$ with $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk} e_k$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent",
+   "declaration": "Catalogue.Properties.IsNilpotentAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is nilpotent when for some $n \\ge 1$ every product of $n$ elements of $A$, in every bracketing, is $0$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-anticommutative",
+   "title": "Anticommutative",
+   "declaration": "Catalogue.Properties.IsAnticommutative",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is anticommutative when $xx = 0$ for every $x \\in A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "prelie-nilpotent",
+   "title": "𝒯_{≤N} is nilpotent",
+   "informal": "Let $F$ be a field and $N \\in \\mathbb{N}$. Then the truncated free pre-Lie algebra $\\mathcal{T}_{\\le N}$ on one generator, with basis the rooted trees with at most $N$ vertices and the grafting product, is nilpotent: every product of $N + 1$ elements vanishes.",
+   "statement": "Catalogue.TruncatedFreePreLieAlgebras.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreePreLieAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000242"
+   ]
+  },
+  {
+   "id": "prelie-basis-trees",
+   "title": "Basis trees are level sequences",
+   "informal": "Let $N \\in \\mathbb{N}$. Then every basis tree of $\\mathcal{T}_{\\le N}$ is a level sequence, starting with the root depth $0$ with later depths at least $1$ and steps of at most one, with between $1$ and $N$ vertices.",
+   "statement": "Catalogue.TruncatedFreePreLieAlgebras.basisTrees_valid",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreePreLieAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "prelie-graft-length",
+   "title": "Grafting adds numbers of vertices",
+   "informal": "Let $S$ and $T$ be level sequences and $U$ a tree in the list of the graftings of $S$ onto the vertices of $T$. Then $U$ is a level sequence with $|S| + |T|$ vertices.",
+   "statement": "Catalogue.TruncatedFreePreLieAlgebras.mem_graftAll",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TruncatedFreePreLieAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.TruncatedFreePreLieAlgebras.Valid"
+   ]
+  },
+  {
+   "id": "novikov-not-commutative",
+   "title": "The differentiation Novikov algebra is not commutative",
+   "informal": "Let $p$ be a prime and $F$ a field of characteristic $p$. Then the differentiation Novikov algebra on $F[x]/(x^p)$, with $f \\circ g \\coloneqq f g'$, is not commutative, since $1 \\circ x = 1$ and $x \\circ 1 = 0$.",
+   "statement": "Catalogue.DifferentiationNovikovAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DifferentiationNovikovAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000243"
+   ]
+  },
+  {
+   "id": "filiform-nilpotent",
+   "title": "F_n(θ) is nilpotent for n ≥ 3",
+   "informal": "Let $F$ be a field, $\\theta \\in F$, and $n \\ge 3$. Then the filiform Leibniz algebra $F_n(\\theta)$, with $e_i e_1 \\coloneqq e_{i+1}$ for $2 \\le i \\le n - 1$ and $e_1 e_2 \\coloneqq \\theta e_n$, is nilpotent.",
+   "statement": "Catalogue.OneParametricFiliformLeibnizAlgebras.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OneParametricFiliformLeibnizAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000244"
+   ]
+  },
+  {
+   "id": "nfleibniz-nilpotent",
+   "title": "NF_n is nilpotent",
+   "informal": "Let $F$ be a field and $n \\in \\mathbb{N}$. Then the null-filiform Leibniz algebra $NF_n$, with $e_i e_1 \\coloneqq e_{i+1}$, is nilpotent: every product of $n + 1$ elements vanishes.",
+   "statement": "Catalogue.NullFiliformLeibnizAlgebras.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NullFiliformLeibnizAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000245"
+   ]
+  },
+  {
+   "id": "nfleibniz-not-associative",
+   "title": "NF_n is not associative for n ≥ 3",
+   "informal": "Let $F$ be a field and $n \\ge 3$. Then $NF_n$ is not associative, since $(e_1 e_1) e_1 = e_3$ and $e_1 (e_1 e_1) = 0$.",
+   "statement": "Catalogue.NullFiliformLeibnizAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NullFiliformLeibnizAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000245"
+   ]
+  },
+  {
+   "id": "nfzinbiel-nilpotent",
+   "title": "Z^d_1 is nilpotent",
+   "informal": "Let $F$ be a field and $d \\in \\mathbb{N}$. Then the null-filiform Zinbiel algebra $Z^d_1$, with $e_i e_j \\coloneqq \\binom{i + j - 1}{j} e_{i+j}$, is nilpotent: every product of $d + 1$ elements vanishes.",
+   "statement": "Catalogue.NullFiliformZinbielAlgebras.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NullFiliformZinbielAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000246"
+   ]
+  },
+  {
+   "id": "nfzinbiel-not-commutative",
+   "title": "Z^d_1 is not commutative for d ≥ 3",
+   "informal": "Let $F$ be a field and $d \\ge 3$. Then $Z^d_1$ is not commutative, since $e_1 e_2 = e_3$ and $e_2 e_1 = 2 e_3$.",
+   "statement": "Catalogue.NullFiliformZinbielAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NullFiliformZinbielAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000246"
+   ]
+  },
+  {
+   "id": "l34-not-anticommutative",
+   "title": "L³₄(α) is not anticommutative",
+   "informal": "Let $F$ be a field and $\\alpha \\in F$. Then the Leibniz algebra $L^3_4(\\alpha)$ is not anticommutative: $e_3 e_3 = e_1 \\ne 0$.",
+   "statement": "Catalogue.LeibnizAlgebrasL34.not_isAnticommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LeibnizAlgebrasL34.lean"
+    }
+   ],
+   "catalogue": [
+    "O000247"
+   ]
+  },
+  {
+   "id": "z42-nilpotent",
+   "title": "Z⁴₂ is nilpotent",
+   "informal": "Let $F$ be a field. Then the Zinbiel algebra $Z^4_2$ is nilpotent: every product of four elements vanishes.",
+   "statement": "Catalogue.ZinbielAlgebraZ42.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebraZ42.lean"
+    }
+   ],
+   "catalogue": [
+    "O000248"
+   ]
+  },
+  {
+   "id": "z42-not-associative",
+   "title": "Z⁴₂ is not associative",
+   "informal": "Let $F$ be a field. Then $Z^4_2$ is not associative, since $(e_1 e_1) e_1 = 2 e_4$ and $e_1 (e_1 e_1) = e_4$.",
+   "statement": "Catalogue.ZinbielAlgebraZ42.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebraZ42.lean"
+    }
+   ],
+   "catalogue": [
+    "O000248"
+   ]
+  },
+  {
+   "id": "z43-nilpotent",
+   "title": "Z⁴₃ is nilpotent",
+   "informal": "Let $F$ be a field. Then the Zinbiel algebra $Z^4_3$ is nilpotent: every product of four elements vanishes.",
+   "statement": "Catalogue.ZinbielAlgebraZ43.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebraZ43.lean"
+    }
+   ],
+   "catalogue": [
+    "O000249"
+   ]
+  },
+  {
+   "id": "z43-not-associative",
+   "title": "Z⁴₃ is not associative",
+   "informal": "Let $F$ be a field. Then $Z^4_3$ is not associative, since $(e_1 e_1) e_2 = 0$ and $e_1 (e_1 e_2) = e_4$.",
+   "statement": "Catalogue.ZinbielAlgebraZ43.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebraZ43.lean"
+    }
+   ],
+   "catalogue": [
+    "O000249"
+   ]
+  },
+  {
+   "id": "z44-nilpotent",
+   "title": "Z⁴₄(α) is nilpotent",
+   "informal": "Let $F$ be a field and $\\alpha \\in F$. Then the Zinbiel algebra $Z^4_4(\\alpha)$ is nilpotent: every product of three elements vanishes.",
+   "statement": "Catalogue.ZinbielAlgebrasZ44.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebrasZ44.lean"
+    }
+   ],
+   "catalogue": [
+    "O000250"
+   ]
+  },
+  {
+   "id": "z44-associative",
+   "title": "Z⁴₄(α) is associative",
+   "informal": "Let $F$ be a field and $\\alpha \\in F$. Then $Z^4_4(\\alpha)$ is associative, since $(xy)z = 0 = x(yz)$.",
+   "statement": "Catalogue.ZinbielAlgebrasZ44.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebrasZ44.lean"
+    }
+   ],
+   "catalogue": [
+    "O000250"
+   ]
+  },
+  {
+   "id": "z45-nilpotent",
+   "title": "Z⁴₅(α) is nilpotent",
+   "informal": "Let $F$ be a field and $\\alpha \\in F$. Then the Zinbiel algebra $Z^4_5(\\alpha)$ is nilpotent: every product of three elements vanishes.",
+   "statement": "Catalogue.ZinbielAlgebrasZ45.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebrasZ45.lean"
+    }
+   ],
+   "catalogue": [
+    "O000251"
+   ]
+  },
+  {
+   "id": "z45-associative",
+   "title": "Z⁴₅(α) is associative",
+   "informal": "Let $F$ be a field and $\\alpha \\in F$. Then $Z^4_5(\\alpha)$ is associative, since $(xy)z = 0 = x(yz)$.",
+   "statement": "Catalogue.ZinbielAlgebrasZ45.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ZinbielAlgebrasZ45.lean"
+    }
+   ],
+   "catalogue": [
+    "O000251"
+   ]
+  },
+  {
+   "id": "twostep-nilpotent",
+   "title": "N(B) is nilpotent",
+   "informal": "Let $F$ be a field, $d \\in \\mathbb{N}$, and $B$ a $(d-1) \\times (d-1)$ matrix over $F$. Then the two-step nilpotent algebra $N(B) \\coloneqq F^{d-1} \\oplus Fz$, with $uv \\coloneqq B(u, v) z$ and $za = az \\coloneqq 0$, is nilpotent: every product of three elements vanishes.",
+   "statement": "Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare.isNilpotentAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TwoStepNilpotentAlgebrasOneDimensionalSquare.lean"
+    }
+   ],
+   "catalogue": [
+    "O000256"
+   ]
+  },
+  {
+   "id": "twostep-associative",
+   "title": "N(B) is associative",
+   "informal": "Let $F$ be a field, $d \\in \\mathbb{N}$, and $B$ a $(d-1) \\times (d-1)$ matrix over $F$. Then $N(B)$ is associative, since $(xy)w = 0 = x(yw)$.",
+   "statement": "Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TwoStepNilpotentAlgebrasOneDimensionalSquare.lean"
+    }
+   ],
+   "catalogue": [
+    "O000256"
+   ]
+  },
+  {
+   "id": "lzp-nilpotent-weight",
+   "title": "Weights that the product does not lower",
+   "informal": "Let $R$ be a commutative ring, $T$ structure constants of size $d$, and $w \\colon \\{0, \\ldots, d - 1\\} \\to \\mathbb{N}$ with $w \\ge 1$, $w_i + w_j \\le w_k$ whenever $T_{ijk} \\ne 0$, and $w \\le n$. Then $\\mathrm{StructAlg}(R, T)$ is nilpotent: every product of $n + 1$ elements vanishes.",
+   "statement": "Catalogue.StructAlg.isNilpotentAlgebra_of_weight",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Lemmas.lean"
+    }
+   ]
+  },
+  {
+   "id": "lzp-not-commutative-tensor",
+   "title": "A failed commutativity equation",
+   "informal": "Let $R$ be a commutative ring and $T$ structure constants with $T_{ijk} \\ne T_{jik}$ for some $i, j, k$. Then $\\mathrm{StructAlg}(R, T)$ is not commutative.",
+   "statement": "Catalogue.Properties.Nonassoc.not_isCommutative_of_tensor",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Nonassociative.lean"
+    }
+   ]
+  },
+  {
+   "id": "lzp-not-associative-tensor",
+   "title": "A failed associativity equation",
+   "informal": "Let $R$ be a commutative ring and $T$ structure constants with $\\sum_m T_{ijm} T_{mkl} \\ne \\sum_m T_{jkm} T_{iml}$ for some $i, j, k, l$. Then $\\mathrm{StructAlg}(R, T)$ is not associative.",
+   "statement": "Catalogue.Properties.Nonassoc.not_isAssociative_of_tensor",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Nonassociative.lean"
+    }
+   ]
+  },
+  {
+   "id": "lzp-not-anticommutative-tensor",
+   "title": "A nonzero square of a basis element",
+   "informal": "Let $R$ be a commutative ring and $T$ structure constants with $T_{iik} \\ne 0$ for some $i, k$. Then $\\mathrm{StructAlg}(R, T)$ is not anticommutative.",
+   "statement": "Catalogue.Properties.Nonassoc.not_isAnticommutative_of_tensor",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Nonassociative.lean"
+    }
+   ]
+  }
+ ]
+}

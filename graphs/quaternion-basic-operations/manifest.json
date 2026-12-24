@@ -1,139 +1,221 @@
 {
-  "schema_version": 1,
-  "title": "Operation counts of conjugation, addition, the squared norm, and squaring",
-  "lean": {
-    "project": "../../checkouts/quaternion-complexity",
-    "modules": [
-      "QuaternionComplexity.Addition",
-      "QuaternionComplexity.Totals",
-      "QuaternionComplexity.Norm",
-      "QuaternionComplexity.Square.Front"
-    ],
-    "repository": {
-      "url": "https://github.com/algebraity/quaternion-complexity",
-      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+ "schema_version": 1,
+ "title": "Operation counts of conjugation, addition, the squared norm, and squaring",
+ "lean": {
+  "project": "../../checkouts/quaternion-complexity",
+  "modules": [
+   "QuaternionComplexity.Addition",
+   "QuaternionComplexity.Totals",
+   "QuaternionComplexity.Norm",
+   "QuaternionComplexity.Square.Front"
+  ],
+  "repository": {
+   "url": "https://github.com/algebraity/quaternion-complexity",
+   "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+  }
+ },
+ "nodes": [
+  {
+   "id": "conjugation-front",
+   "title": "Conjugation needs no operations",
+   "statement": "QuaternionComplexity.conjugation_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Addition.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean"
     }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000009"
+   ],
+   "informal": "Let $F$ be a field. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that send a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its conjugate $\\bar x = x_0 - x_1 i - x_2 j - x_3 k$ is the single pair $(0, 0)$."
   },
-  "nodes": [
+  {
+   "id": "conjugation-total",
+   "title": "Conjugation costs 0",
+   "statement": "QuaternionComplexity.conjugation_0",
+   "sources": [
     {
-      "id": "conjugation-front",
-      "title": "Conjugation needs no operations",
-      "statement": "QuaternionComplexity.conjugation_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Addition.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000009"
-      ]
-    },
-    {
-      "id": "conjugation-total",
-      "title": "Conjugation costs 0",
-      "statement": "QuaternionComplexity.conjugation_0",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Totals.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000010"
-      ]
-    },
-    {
-      "id": "addition-front",
-      "title": "Addition needs four additions and no products",
-      "statement": "QuaternionComplexity.addition_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Addition.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000011"
-      ]
-    },
-    {
-      "id": "addition-total",
-      "title": "Addition costs 4",
-      "statement": "QuaternionComplexity.addition_4",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Totals.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000012"
-      ]
-    },
-    {
-      "id": "norm-front",
-      "title": "The squared norm needs four products and three additions",
-      "statement": "QuaternionComplexity.normSq_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Norm.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Norm.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000013"
-      ]
-    },
-    {
-      "id": "norm-total",
-      "title": "The squared norm costs 7",
-      "statement": "QuaternionComplexity.normSq_7",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Totals.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000014"
-      ]
-    },
-    {
-      "id": "square-front",
-      "title": "The Pareto front of squaring",
-      "statement": "QuaternionComplexity.square_front",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Square/Front.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Square/Front.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000007"
-      ]
-    },
-    {
-      "id": "square-total",
-      "title": "Squaring costs 11",
-      "statement": "QuaternionComplexity.square_11",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Totals.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000008"
-      ]
+     "label": "Lean source QuaternionComplexity/Totals.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
     }
-  ]
+   ],
+   "catalogue": [
+    "P000004",
+    "R000010"
+   ],
+   "informal": "Let $F$ be a field. Then the least total number of products and additions in a dyadic straight-line program over $F$ that sends a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its conjugate $\\bar x = x_0 - x_1 i - x_2 j - x_3 k$ is $0$."
+  },
+  {
+   "id": "addition-front",
+   "title": "Addition needs four additions and no products",
+   "statement": "QuaternionComplexity.addition_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Addition.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Addition.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000011"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that compute the sum of two quaternions over $F$ is the single pair $(0, 4)$."
+  },
+  {
+   "id": "addition-total",
+   "title": "Addition costs 4",
+   "statement": "QuaternionComplexity.addition_4",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Totals.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000012"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that computes the sum of two quaternions over $F$ is $4$."
+  },
+  {
+   "id": "norm-front",
+   "title": "The squared norm needs four products and three additions",
+   "statement": "QuaternionComplexity.normSq_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Norm.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Norm.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000013"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that send a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its squared norm $x_0^2 + x_1^2 + x_2^2 + x_3^2$ is the single pair $(4, 3)$."
+  },
+  {
+   "id": "norm-total",
+   "title": "The squared norm costs 7",
+   "statement": "QuaternionComplexity.normSq_7",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Totals.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000014"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that sends a quaternion $x = x_0 + x_1 i + x_2 j + x_3 k$ over $F$ to its squared norm $x_0^2 + x_1^2 + x_2^2 + x_3^2$ is $7$."
+  },
+  {
+   "id": "square-front",
+   "title": "The Pareto front of squaring",
+   "statement": "QuaternionComplexity.square_front",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Square/Front.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Square/Front.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000007"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the dyadic straight-line programs over $F$ that send a quaternion $x$ over $F$ to its square $x^2$ consists of $(6, 5)$ and $(7, 4)$."
+  },
+  {
+   "id": "square-total",
+   "title": "Squaring costs 11",
+   "statement": "QuaternionComplexity.square_11",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Totals.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000008"
+   ],
+   "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a dyadic straight-line program over $F$ that sends a quaternion $x$ over $F$ to its square $x^2$ is $11$."
+  },
+  {
+   "id": "optimal-total",
+   "title": "A Pareto front gives the least total",
+   "informal": "Let $A$ be a predicate on pairs of nonnegative integers with Pareto front $P$, and let $n \\ge 0$ be such that $p + g \\ge n$ for every $(p, g)$ in $P$ and $p + g = n$ for some $(p, g)$ in $P$. Then $n$ is the least total of $A$.",
+   "statement": "QuaternionComplexity.IsFront.optimalTotal",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity.Totals",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L10"
+    }
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "hypotheses": [
+    "QuaternionComplexity.IsFront"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "hamilton-product",
+   "title": "The Hamilton product",
+   "declaration": "QuaternionComplexity.hamilton",
+   "informal": "For a commutative ring $R$ and $x, y \\in R^4$, $xy \\coloneqq (x_0 y_0 - x_1 y_1 - x_2 y_2 - x_3 y_3,\\ x_0 y_1 + x_1 y_0 + x_2 y_3 - x_3 y_2,\\ x_0 y_2 - x_1 y_3 + x_2 y_0 + x_3 y_1,\\ x_0 y_3 + x_1 y_2 - x_2 y_1 + x_3 y_0)$, the product of the quaternions $x_0 + x_1 i + x_2 j + x_3 k$ and $y_0 + y_1 i + y_2 j + y_3 k$ in coordinates."
+  },
+  {
+   "id": "conjugation",
+   "title": "Quaternion conjugation",
+   "declaration": "QuaternionComplexity.conjQ",
+   "informal": "For a commutative ring $R$ and $x = (x_0, x_1, x_2, x_3) \\in R^4$, $\\bar x \\coloneqq (x_0, -x_1, -x_2, -x_3)$."
+  },
+  {
+   "id": "addition",
+   "title": "Quaternion addition",
+   "declaration": "QuaternionComplexity.add",
+   "informal": "For a commutative ring $R$ and $x = (x_0, \\ldots, x_7) \\in R^8$, $\\operatorname{add}(x) \\coloneqq (x_0 + x_4,\\ x_1 + x_5,\\ x_2 + x_6,\\ x_3 + x_7)$, the sum of the quaternions with coordinates $(x_0, \\ldots, x_3)$ and $(x_4, \\ldots, x_7)$."
+  },
+  {
+   "id": "squared-norm",
+   "title": "The squared norm",
+   "declaration": "QuaternionComplexity.normSq",
+   "informal": "For a commutative ring $R$ and $x = (x_0, x_1, x_2, x_3) \\in R^4$, $|x|^2 \\coloneqq x_0^2 + x_1^2 + x_2^2 + x_3^2$, as a single output."
+  },
+  {
+   "id": "square",
+   "title": "Quaternion squaring",
+   "declaration": "QuaternionComplexity.square",
+   "informal": "For a commutative ring $R$ and $x \\in R^4$, $\\operatorname{sq}(x) \\coloneqq xx$, the Hamilton product of $x$ with itself."
+  },
+  {
+   "id": "dyadic-program",
+   "title": "Dyadic straight-line program",
+   "declaration": "QuaternionComplexity.Program",
+   "informal": "A dyadic straight-line program with $n$ inputs, $d$ outputs, $p$ products, and $g$ additions starts from the $n$ input wires, appends $p$ products $uv$ and $g$ gates $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$ in any order, where $u$ and $v$ are earlier wires, possibly equal, and outputs $d$ wires, each possibly negated."
+  },
+  {
+   "id": "general-at",
+   "title": "Programs at given counts",
+   "declaration": "QuaternionComplexity.GeneralAt",
+   "informal": "For a field $F$, a map $f \\colon F^n \\to F^d$, and $p, g \\ge 0$, $f$ is computed at counts $(p, g)$ by dyadic straight-line programs if some dyadic straight-line program over $F$ with $n$ inputs, $d$ outputs, exactly $p$ products, and exactly $g$ additions outputs $f(x)$ for every $x \\in F^n$."
+  },
+  {
+   "id": "pareto-front",
+   "title": "Pareto front",
+   "declaration": "QuaternionComplexity.IsFront",
+   "informal": "For a predicate $A$ on pairs of nonnegative integers and a list $P$ of such pairs, $P$ is the Pareto front of $A$ if $A$ holds at every pair in $P$, every pair $(p, g)$ at which $A$ holds has $p \\ge p'$ and $g \\ge g'$ for some $(p', g')$ in $P$, and any two pairs $(p, g)$ and $(p', g')$ in $P$ with $p \\le p'$ and $g \\le g'$ are equal."
+  },
+  {
+   "id": "least-total",
+   "title": "Least total",
+   "declaration": "QuaternionComplexity.OptimalTotal",
+   "informal": "For a predicate $A$ on pairs of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g \\ge k$ at every pair $(p, g)$ at which $A$ holds and $p + g = k$ at some such pair."
+  }
+ ]
 }

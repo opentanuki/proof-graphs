@@ -1,0 +1,137 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Norton algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Nonassociative",
+   "Catalogue.Properties.NortonAlgebrasJohnsonGraphs",
+   "Catalogue.Properties.NortonAlgebrasGrassmannGraphs",
+   "Catalogue.Properties.NortonAlgebrasBilinearFormsGraphs",
+   "Catalogue.Properties.NortonAlgebrasHammingGraphs"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-johnson",
+   "title": "Norton algebra of the Johnson graph",
+   "declaration": "Catalogue.NortonAlgebrasJohnsonGraphs",
+   "informal": "For $n \\in \\mathbb{N}$ and a field $F$ of characteristic zero, $N(J(n, 2), V_2)$ is the space of edge weightings of the complete graph on $n$ points with zero row sums, with $f \\star g \\coloneqq \\pi(f \\circ g)$ for the entrywise product $\\circ$ and the orthogonal projection $\\pi$, in the basis of weightings that are $1$ on one coordinate edge."
+  },
+  {
+   "id": "def-grassmann",
+   "title": "Norton algebra of the Grassmann graph",
+   "declaration": "Catalogue.NortonAlgebrasGrassmannGraphs",
+   "informal": "For $n, k, q \\in \\mathbb{N}$, a field $K$ with $q$ elements, and a field $F$ of characteristic zero, $N(J_q(n, k), V_1)$ is the eigenspace $V_1$ with the Norton product, in the basis $c_P \\coloneqq \\chi_P - \\alpha$ for the points $P$ but the last."
+  },
+  {
+   "id": "def-bilinear",
+   "title": "Norton algebra of the bilinear forms graph",
+   "declaration": "Catalogue.NortonAlgebrasBilinearFormsGraphs",
+   "informal": "For $d, e, i, q \\in \\mathbb{N}$, a field $K$ with $q$ elements, and a field $F$, $N(H_q(d, e), V_i)$ has a basis element $\\psi_B$ for each $d \\times e$ matrix $B$ of rank $i$ over $K$, with $\\psi_B \\star \\psi_C \\coloneqq \\psi_{B+C}$ if $\\mathrm{rank}(B + C) = i$ and $0$ otherwise."
+  },
+  {
+   "id": "def-hamming",
+   "title": "Norton algebra of the Hamming graph",
+   "declaration": "Catalogue.NortonAlgebrasHammingGraphs",
+   "informal": "For $n, q, i \\in \\mathbb{N}$ and a field $F$, $N(H(n, q), V_i)$ has a basis element $\\chi_a$ for each word $a$ of length $n$ and weight $i$ over $\\{0, \\ldots, q - 1\\}$, with $\\chi_a \\star \\chi_b \\coloneqq \\chi_{a+b}$ if $\\mathrm{wt}(a + b) = i$ and $0$ otherwise."
+  },
+  {
+   "id": "def-structalg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T = (T_{ijk})$ with $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk} e_k$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "johnson-commutative",
+   "title": "N(J(n, 2), V_2) is commutative",
+   "informal": "Let $F$ be a field of characteristic zero and $n \\in \\mathbb{N}$. Then the Norton algebra $N(J(n, 2), V_2)$, with the product $f \\star g \\coloneqq \\pi(f \\circ g)$, is commutative.",
+   "statement": "Catalogue.NortonAlgebrasJohnsonGraphs.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonAlgebrasJohnsonGraphs.lean"
+    }
+   ],
+   "catalogue": [
+    "O000224"
+   ]
+  },
+  {
+   "id": "grassmann-commutative",
+   "title": "N(J_q(n, k), V_1) is commutative",
+   "informal": "Let $F$ be a field of characteristic zero, $n, k, q \\in \\mathbb{N}$, and $K$ a field with $q$ elements given by a listing $\\sigma$. Then the Norton algebra $N(J_q(n, k), V_1)$ is commutative.",
+   "statement": "Catalogue.NortonAlgebrasGrassmannGraphs.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonAlgebrasGrassmannGraphs.lean"
+    }
+   ],
+   "catalogue": [
+    "O000225"
+   ]
+  },
+  {
+   "id": "bilinear-commutative",
+   "title": "N(H_q(d, e), V_i) is commutative",
+   "informal": "Let $F$ be a field, $d, e, i, q \\in \\mathbb{N}$, and $K$ a field with $q$ elements given by a listing $\\sigma$. Then the Norton algebra $N(H_q(d, e), V_i)$, with $\\psi_B \\star \\psi_C \\coloneqq \\psi_{B+C}$ when $\\mathrm{rank}(B + C) = i$, is commutative.",
+   "statement": "Catalogue.NortonAlgebrasBilinearFormsGraphs.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonAlgebrasBilinearFormsGraphs.lean"
+    }
+   ],
+   "catalogue": [
+    "O000226"
+   ]
+  },
+  {
+   "id": "hamming-commutative",
+   "title": "N(H(n, q), V_i) is commutative",
+   "informal": "Let $F$ be a field and $n, q, i \\in \\mathbb{N}$. Then the Norton algebra $N(H(n, q), V_i)$, with $\\chi_a \\star \\chi_b \\coloneqq \\chi_{a+b}$ when $\\mathrm{wt}(a + b) = i$, is commutative.",
+   "statement": "Catalogue.NortonAlgebrasHammingGraphs.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonAlgebrasHammingGraphs.lean"
+    }
+   ],
+   "catalogue": [
+    "O000227"
+   ]
+  },
+  {
+   "id": "grassmann-online-comm",
+   "title": "Lines are symmetric in their points",
+   "informal": "Let $K$ be a field with $q$ elements given by a listing $\\sigma$, and let $P, Q, R$ be lists over $K$. Then $R = aP + bQ$ for some $a, b \\in K$ exactly when $R = a'Q + b'P$ for some $a', b' \\in K$.",
+   "statement": "Catalogue.NortonAlgebrasGrassmannGraphs.onLine_comm",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonAlgebrasGrassmannGraphs.lean"
+    }
+   ]
+  },
+  {
+   "id": "hamming-add-comm",
+   "title": "Letterwise sums of words commute",
+   "informal": "Let $q \\in \\mathbb{N}$ and let $u, v$ be words over $\\{0, \\ldots, q - 1\\}$. Then the letterwise sums $u + v$ and $v + u$ modulo $q$ are equal.",
+   "statement": "Catalogue.NortonAlgebrasHammingGraphs.add_comm'",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NortonAlgebrasHammingGraphs.lean"
+    }
+   ]
+  }
+ ]
+}

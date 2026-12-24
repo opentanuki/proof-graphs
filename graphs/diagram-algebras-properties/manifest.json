@@ -1,0 +1,346 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the diagram algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Families.DiagramAlgebras",
+   "Catalogue.Properties.TemperleyLiebAlgebras",
+   "Catalogue.Properties.MotzkinAlgebras",
+   "Catalogue.Properties.BrauerAlgebras",
+   "Catalogue.Properties.PartitionAlgebras"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-tl-stack",
+   "title": "Stacking of diagrams",
+   "declaration": "Catalogue.TemperleyLiebAlgebras.stack",
+   "informal": "For $n \\in \\mathbb{N}$ and perfect matchings $d_1$ and $d_2$ of $n$ top and $n$ bottom points, $d_1 \\circ d_2$ is the matching of the top points of $d_1$ and the bottom points of $d_2$ obtained by placing $d_1$ above $d_2$, identifying the bottom points of $d_1$ with the top points of $d_2$, and following each strand."
+  },
+  {
+   "id": "def-tl-loops",
+   "title": "Closed loops",
+   "declaration": "Catalogue.TemperleyLiebAlgebras.loops",
+   "informal": "For $n \\in \\mathbb{N}$ and perfect matchings $d_1$ and $d_2$, $\\kappa(d_1, d_2)$ is the number of closed loops formed in the middle row when $d_1$ is placed above $d_2$."
+  },
+  {
+   "id": "def-tl",
+   "title": "Temperley-Lieb algebra",
+   "declaration": "Catalogue.TemperleyLiebAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, a field $F$, and $\\delta \\in F$, $TL_n(\\delta)$ has the basis of noncrossing perfect matchings of $n$ top and $n$ bottom points, ordered by their Dyck words, and the product $d_1 d_2 \\coloneqq \\delta^{\\kappa(d_1, d_2)}\\, d_1 \\circ d_2$."
+  },
+  {
+   "id": "def-mot-stack",
+   "title": "Stacking of Motzkin diagrams",
+   "declaration": "Catalogue.MotzkinAlgebras.stack",
+   "informal": "For $n \\in \\mathbb{N}$ and Motzkin diagrams $d_1$ and $d_2$, the diagram $d_3$ joins two outer points of $d_1$ placed above $d_2$ when a path through the middle row connects them, and leaves an outer point on no edge when its path ends in the middle row."
+  },
+  {
+   "id": "def-mot",
+   "title": "Motzkin algebra",
+   "declaration": "Catalogue.MotzkinAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, a field $F$, and $x \\in F$, $M_n(x)$ has the basis of Motzkin diagrams on $n$ strands and the product $d_1 d_2 \\coloneqq x^{\\kappa(d_1, d_2)}\\, d_3$, with $\\kappa(d_1, d_2)$ the number of closed loops formed in the middle row."
+  },
+  {
+   "id": "def-br",
+   "title": "Brauer algebra",
+   "declaration": "Catalogue.BrauerAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, a field $F$, and $\\delta \\in F$, $B_n(\\delta)$ has the basis of perfect matchings of $n$ top and $n$ bottom points and the product $d_1 d_2 \\coloneqq \\delta^{\\kappa(d_1, d_2)}\\, d_1 \\circ d_2$."
+  },
+  {
+   "id": "def-pa-stack",
+   "title": "Stacking of partition diagrams",
+   "declaration": "Catalogue.PartitionAlgebras.stack",
+   "informal": "For $n \\in \\mathbb{N}$ and set partitions $d_1$ and $d_2$ of $1, \\ldots, n, 1', \\ldots, n'$, $d_1 \\circ d_2$ is the partition of the outer points induced by the connected components when $d_1$ is placed above $d_2$."
+  },
+  {
+   "id": "def-pa",
+   "title": "Partition algebra",
+   "declaration": "Catalogue.PartitionAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, a field $F$, and $\\delta \\in F$, $P_n(\\delta)$ has the basis of set partitions of $2n$ points and the product $d_1 d_2 \\coloneqq \\delta^{\\kappa(d_1, d_2)}\\, d_1 \\circ d_2$, with $\\kappa(d_1, d_2)$ the number of components that lie entirely in the middle row."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dg-table",
+   "title": "Structure constants from tables",
+   "informal": "Let $F$ be a field, $\\delta \\in F$, and $T$ the structure constants of an algebra with basis $d_0, \\ldots, d_{N-1}$ such that $T_{abc} = \\delta^{\\kappa(d_a, d_b)}$ when stacking $d_a$ above $d_b$ gives $d_c$ and $T_{abc} = 0$ otherwise, and suppose that the $d_a$ are distinct and that stacking $d_a$ above $d_b$ gives $d_{P(a, b)}$ with $\\kappa(d_a, d_b) = K(a, b)$. Then $d_a d_b = \\delta^{K(a, b)} d_{P(a, b)}$.",
+   "statement": "Catalogue.DiagramAlgebras.tensor_eq_table",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/DiagramAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "dg-associative",
+   "title": "Associativity from tables",
+   "informal": "Let $F$ be a field, $\\delta \\in F$, and $T$ the structure constants of an algebra with basis $d_0, \\ldots, d_{N-1}$ such that $T_{abc} = \\delta^{\\kappa(d_a, d_b)}$ when stacking $d_a$ above $d_b$ gives $d_c$ and $T_{abc} = 0$ otherwise, given by tables $P$ and $K$ as above, with $P(P(a, b), c) = P(a, P(b, c))$ and $K(a, b) + K(P(a, b), c) = K(b, c) + K(a, P(b, c))$ for all $a, b, c$. Then the algebra is associative.",
+   "statement": "Catalogue.DiagramAlgebras.isAssociative_of_diagramTable",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/DiagramAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "dg-unital",
+   "title": "An identity from tables",
+   "informal": "Let $F$ be a field, $\\delta \\in F$, and $T$ the structure constants of an algebra with basis $d_0, \\ldots, d_{N-1}$ such that $T_{abc} = \\delta^{\\kappa(d_a, d_b)}$ when stacking $d_a$ above $d_b$ gives $d_c$ and $T_{abc} = 0$ otherwise, given by tables $P$ and $K$ as above, and let $i_0$ satisfy $P(i_0, a) = P(a, i_0) = a$ and $K(i_0, a) = K(a, i_0) = 0$ for every $a$. Then $d_{i_0}$ is an identity.",
+   "statement": "Catalogue.DiagramAlgebras.isUnital_of_diagramTable",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/DiagramAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tl-associative-small",
+   "title": "Associative for n ≤ 4",
+   "informal": "Let $n \\le 4$, $F$ a field, and $\\delta \\in F$. Then the Temperley-Lieb algebra $TL_n(\\delta)$ is associative.",
+   "statement": "Catalogue.TemperleyLiebAlgebras.isAssociative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TemperleyLiebAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000257"
+   ]
+  },
+  {
+   "id": "tl-unital-small",
+   "title": "Unital for n ≤ 4",
+   "informal": "Let $n \\le 4$, $F$ a field, and $\\delta \\in F$. Then the Temperley-Lieb algebra $TL_n(\\delta)$ is unital.",
+   "statement": "Catalogue.TemperleyLiebAlgebras.isUnital_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TemperleyLiebAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000257"
+   ]
+  },
+  {
+   "id": "tl-commutative-small",
+   "title": "Commutative for n ≤ 2",
+   "informal": "Let $n \\le 2$, $F$ a field, and $\\delta \\in F$. Then the Temperley-Lieb algebra $TL_n(\\delta)$ is commutative.",
+   "statement": "Catalogue.TemperleyLiebAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TemperleyLiebAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000257"
+   ]
+  },
+  {
+   "id": "tl-not-commutative-small",
+   "title": "Not commutative for 3 \\le n \\le 4",
+   "informal": "Let $3 \\le n \\le 4$, $F$ a field, and $\\delta \\in F$. Then the Temperley-Lieb algebra $TL_n(\\delta)$ is not commutative.",
+   "statement": "Catalogue.TemperleyLiebAlgebras.not_isCommutative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/TemperleyLiebAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000257"
+   ]
+  },
+  {
+   "id": "mot-associative-small",
+   "title": "Associative for n ≤ 2",
+   "informal": "Let $n \\le 2$, $F$ a field, and $x \\in F$. Then the Motzkin algebra $M_n(x)$ is associative.",
+   "statement": "Catalogue.MotzkinAlgebras.isAssociative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotzkinAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000258"
+   ]
+  },
+  {
+   "id": "mot-unital-small",
+   "title": "Unital for n ≤ 2",
+   "informal": "Let $n \\le 2$, $F$ a field, and $x \\in F$. Then the Motzkin algebra $M_n(x)$ is unital.",
+   "statement": "Catalogue.MotzkinAlgebras.isUnital_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotzkinAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000258"
+   ]
+  },
+  {
+   "id": "mot-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $n \\le 1$, $F$ a field, and $x \\in F$. Then the Motzkin algebra $M_n(x)$ is commutative.",
+   "statement": "Catalogue.MotzkinAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotzkinAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000258"
+   ]
+  },
+  {
+   "id": "mot-not-commutative-small",
+   "title": "Not commutative for n = 2",
+   "informal": "Let $n = 2$, $F$ a field, and $x \\in F$. Then the Motzkin algebra $M_n(x)$ is not commutative.",
+   "statement": "Catalogue.MotzkinAlgebras.not_isCommutative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MotzkinAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000258"
+   ]
+  },
+  {
+   "id": "br-associative-small",
+   "title": "Associative for n ≤ 3",
+   "informal": "Let $n \\le 3$, $F$ a field, and $\\delta \\in F$. Then the Brauer algebra $B_n(\\delta)$ is associative.",
+   "statement": "Catalogue.BrauerAlgebras.isAssociative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrauerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000259"
+   ]
+  },
+  {
+   "id": "br-unital-small",
+   "title": "Unital for n ≤ 3",
+   "informal": "Let $n \\le 3$, $F$ a field, and $\\delta \\in F$. Then the Brauer algebra $B_n(\\delta)$ is unital.",
+   "statement": "Catalogue.BrauerAlgebras.isUnital_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrauerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000259"
+   ]
+  },
+  {
+   "id": "br-commutative-small",
+   "title": "Commutative for n ≤ 2",
+   "informal": "Let $n \\le 2$, $F$ a field, and $\\delta \\in F$. Then the Brauer algebra $B_n(\\delta)$ is commutative.",
+   "statement": "Catalogue.BrauerAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrauerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000259"
+   ]
+  },
+  {
+   "id": "br-not-commutative-small",
+   "title": "Not commutative for n = 3",
+   "informal": "Let $n = 3$, $F$ a field, and $\\delta \\in F$. Then the Brauer algebra $B_n(\\delta)$ is not commutative.",
+   "statement": "Catalogue.BrauerAlgebras.not_isCommutative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BrauerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000259"
+   ]
+  },
+  {
+   "id": "pa-associative-small",
+   "title": "Associative for n ≤ 2",
+   "informal": "Let $n \\le 2$, $F$ a field, and $\\delta \\in F$. Then the partition algebra $P_n(\\delta)$ is associative.",
+   "statement": "Catalogue.PartitionAlgebras.isAssociative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartitionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000260"
+   ]
+  },
+  {
+   "id": "pa-unital-small",
+   "title": "Unital for n ≤ 2",
+   "informal": "Let $n \\le 2$, $F$ a field, and $\\delta \\in F$. Then the partition algebra $P_n(\\delta)$ is unital.",
+   "statement": "Catalogue.PartitionAlgebras.isUnital_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartitionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000260"
+   ]
+  },
+  {
+   "id": "pa-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $n \\le 1$, $F$ a field, and $\\delta \\in F$. Then the partition algebra $P_n(\\delta)$ is commutative.",
+   "statement": "Catalogue.PartitionAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartitionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000260"
+   ]
+  },
+  {
+   "id": "pa-not-commutative-small",
+   "title": "Not commutative for n = 2",
+   "informal": "Let $n = 2$, $F$ a field, and $\\delta \\in F$. Then the partition algebra $P_n(\\delta)$ is not commutative.",
+   "statement": "Catalogue.PartitionAlgebras.not_isCommutative_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PartitionAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000260"
+   ]
+  }
+ ]
+}

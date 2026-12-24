@@ -1,0 +1,586 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Galois rings and finite chain rings",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Support.Rings",
+   "Catalogue.Properties.GaloisRings",
+   "Catalogue.Properties.FiniteChainRings"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-finite",
+   "title": "Finite ring",
+   "declaration": "Catalogue.Properties.IsFiniteRing",
+   "informal": "A ring $A$ is finite when its underlying set is finite."
+  },
+  {
+   "id": "def-local",
+   "title": "Local",
+   "declaration": "Catalogue.Properties.IsLocal",
+   "informal": "A ring $A$ is local when $1 \\ne 0$ and, whenever $a + b = 1$ in $A$, one of $a$ and $b$ is a unit."
+  },
+  {
+   "id": "def-field",
+   "title": "Field",
+   "declaration": "Catalogue.Properties.IsField",
+   "informal": "A ring $A$ is a field when it is commutative, has an element other than $0$, and every nonzero element has a multiplicative inverse."
+  },
+  {
+   "id": "def-integral-domain",
+   "title": "Integral domain",
+   "declaration": "Catalogue.Properties.IsIntegralDomain",
+   "informal": "A ring $A$ is an integral domain when it is commutative, $1 \\ne 0$, and $ab = 0$ forces $a = 0$ or $b = 0$."
+  },
+  {
+   "id": "def-reduced",
+   "title": "Reduced",
+   "declaration": "Catalogue.Properties.IsReducedRing",
+   "informal": "A ring $A$ is reduced when it has no nonzero nilpotent element, that is, $a^m = 0$ forces $a = 0$."
+  },
+  {
+   "id": "def-frobenius-over",
+   "title": "Frobenius over a ring",
+   "declaration": "Catalogue.Properties.IsFrobeniusOver",
+   "informal": "An algebra $A$ over a commutative ring $R$ is Frobenius when it is a free $R$-module of finite rank and, for some linear form $\\varphi \\colon A \\to R$, the maps $a \\mapsto (x \\mapsto \\varphi(ax))$ and $b \\mapsto (x \\mapsto \\varphi(xb))$ from $A$ to $\\operatorname{Hom}_R(A, R)$ are bijective."
+  },
+  {
+   "id": "def-galois-rings",
+   "title": "Galois ring",
+   "declaration": "Catalogue.GaloisRings",
+   "informal": "For natural numbers $p$ and $k$ and a polynomial $f$ over $\\mathbb{Z}/p^k$, the ring $(\\mathbb{Z}/p^k)[x]/(f)$ is the quotient of the polynomial ring by $f$, which is the Galois ring $\\mathrm{GR}(p^k, r)$ when $p$ is prime and $f$ is monic of degree $r$ with irreducible reduction modulo $p$."
+  },
+  {
+   "id": "def-chain-rings",
+   "title": "Finite chain ring",
+   "declaration": "Catalogue.FiniteChainRings",
+   "informal": "For natural numbers $p$ and $k$, a polynomial $f$ over $\\mathbb{Z}/p^k$, and a polynomial $g$ over $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, the ring $S[x]/(g)$ is the quotient of the polynomial ring over $S$ by $g$, a finite chain ring when $S$ is a Galois ring and $g$ is an Eisenstein polynomial."
+  },
+  {
+   "id": "def-reduction-map",
+   "title": "Reduction modulo p",
+   "declaration": "Catalogue.GaloisRings.reductionMap",
+   "informal": "For a prime $p$, $k \\ge 1$, and a polynomial $f$ over $\\mathbb{Z}/p^k$ with reduction $\\bar f$ modulo $p$, the reduction map $(\\mathbb{Z}/p^k)[x]/(f) \\to \\mathbb{F}_p[x]/(\\bar f)$ sends the class of $q$ to the class of its reduction $\\bar q$."
+  },
+  {
+   "id": "def-residue-map",
+   "title": "Residue map",
+   "declaration": "Catalogue.FiniteChainRings.residueMap",
+   "informal": "For a prime $p$, $k \\ge 1$, a polynomial $f$ over $\\mathbb{Z}/p^k$ with reduction $\\bar f$, $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and $g$ over $S$ with constant coefficient divisible by $p$, the residue map $S[x]/(g) \\to \\mathbb{F}_p[y]/(\\bar f)$ sends the class of $q$ to the reduction of its constant coefficient $q(0)$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "gr-unital",
+   "title": "Unital",
+   "informal": "Let $p$ and $k$ be natural numbers and $f$ a polynomial over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is unital, with identity $1$.",
+   "statement": "Catalogue.GaloisRings.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-associative",
+   "title": "Associative",
+   "informal": "Let $p$ and $k$ be natural numbers and $f$ a polynomial over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is associative.",
+   "statement": "Catalogue.GaloisRings.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-commutative",
+   "title": "Commutative",
+   "informal": "Let $p$ and $k$ be natural numbers and $f$ a polynomial over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is commutative.",
+   "statement": "Catalogue.GaloisRings.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-finite",
+   "title": "Finite",
+   "informal": "Let $p$ be a prime, $k$ a natural number, and $f$ a monic polynomial over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is finite.",
+   "statement": "Catalogue.GaloisRings.isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-local",
+   "title": "Local",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is local.",
+   "statement": "Catalogue.GaloisRings.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-field-one",
+   "title": "Field for k = 1",
+   "informal": "Let $p$ be a prime and $f$ a polynomial over $\\mathbb{Z}/p$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$. Then $(\\mathbb{Z}/p)[x]/(f)$ is a field.",
+   "statement": "Catalogue.GaloisRings.isField_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-not-field",
+   "title": "Not a field for k ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 2$, and $f$ a monic polynomial of positive degree over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is not a field.",
+   "statement": "Catalogue.GaloisRings.not_isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-integral-domain-one",
+   "title": "Integral domain for k = 1",
+   "informal": "Let $p$ be a prime and $f$ a polynomial over $\\mathbb{Z}/p$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$. Then $(\\mathbb{Z}/p)[x]/(f)$ is an integral domain.",
+   "statement": "Catalogue.GaloisRings.isIntegralDomain_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-not-integral-domain",
+   "title": "Not an integral domain for k ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 2$, and $f$ a monic polynomial of positive degree over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is not an integral domain.",
+   "statement": "Catalogue.GaloisRings.not_isIntegralDomain",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-reduced-one",
+   "title": "Reduced for k = 1",
+   "informal": "Let $p$ be a prime and $f$ a polynomial over $\\mathbb{Z}/p$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$. Then $(\\mathbb{Z}/p)[x]/(f)$ is reduced.",
+   "statement": "Catalogue.GaloisRings.isReducedRing_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-not-reduced",
+   "title": "Not reduced for k ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 2$, and $f$ a monic polynomial of positive degree over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is not reduced.",
+   "statement": "Catalogue.GaloisRings.not_isReducedRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-artinian",
+   "title": "Artinian",
+   "informal": "Let $p$ be a prime, $k$ a natural number, and $f$ a monic polynomial over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is an Artinian ring.",
+   "statement": "Catalogue.GaloisRings.isArtinianRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-noetherian",
+   "title": "Noetherian",
+   "informal": "Let $p$ be a prime, $k$ a natural number, and $f$ a monic polynomial over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is a noetherian ring.",
+   "statement": "Catalogue.GaloisRings.isNoetherianRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-frobenius",
+   "title": "Frobenius over Z/p^k",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a monic polynomial of degree $r$ over $\\mathbb{Z}/p^k$. Then $(\\mathbb{Z}/p^k)[x]/(f)$ is Frobenius over $\\mathbb{Z}/p^k$, with the linear form that takes the coefficient of $x^{r-1}$.",
+   "statement": "Catalogue.GaloisRings.isFrobeniusOver",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000953"
+   ]
+  },
+  {
+   "id": "gr-p-nilpotent",
+   "title": "p is nilpotent",
+   "informal": "Let $p$ and $k$ be natural numbers and $f$ a polynomial over $\\mathbb{Z}/p^k$. Then the element $p$ of $(\\mathbb{Z}/p^k)[x]/(f)$ satisfies $p^k = 0$.",
+   "statement": "Catalogue.GaloisRings.natCast_pow_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ]
+  },
+  {
+   "id": "gr-p-ne-zero",
+   "title": "p is nonzero for k ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 2$, and $f$ a monic polynomial of positive degree over $\\mathbb{Z}/p^k$. Then the element $p$ of $(\\mathbb{Z}/p^k)[x]/(f)$ is not $0$.",
+   "statement": "Catalogue.GaloisRings.natCast_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ]
+  },
+  {
+   "id": "gr-reduction-surjective",
+   "title": "Reduction modulo p is surjective",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ with reduction $\\bar f$ modulo $p$. Then the homomorphism $\\psi \\colon (\\mathbb{Z}/p^k)[x]/(f) \\to \\mathbb{F}_p[x]/(\\bar f)$ that reduces the coefficients modulo $p$ is surjective.",
+   "statement": "Catalogue.GaloisRings.reductionMap_surjective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ]
+  },
+  {
+   "id": "gr-reduction-kernel",
+   "title": "Kernel of the reduction",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ with reduction $\\bar f$ modulo $p$. Then every $z \\in (\\mathbb{Z}/p^k)[x]/(f)$ whose reduction in $\\mathbb{F}_p[x]/(\\bar f)$ is $0$ is $z = pw$ for some $w$.",
+   "statement": "Catalogue.GaloisRings.eq_mul_of_reductionMap_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/GaloisRings.lean"
+    }
+   ]
+  },
+  {
+   "id": "gr-local-criterion",
+   "title": "A surjection onto a field with nilpotent kernel",
+   "informal": "Let $A$ be a commutative ring and $K$ a field, and let $\\psi \\colon A \\to K$ be a surjective ring homomorphism whose kernel consists of nilpotent elements. Then $A$ is local.",
+   "statement": "Catalogue.Properties.isLocal_of_surjective_of_isNilpotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Rings.lean"
+    }
+   ]
+  },
+  {
+   "id": "gr-frobenius-adjoin-root",
+   "title": "Quotients by monic polynomials are Frobenius",
+   "informal": "Let $R$ be a finite nonzero commutative ring and $f$ a monic polynomial of degree $n$ over $R$. Then $R[x]/(f)$ is Frobenius over $R$, with the linear form that takes the coefficient of $x^{n-1}$ in the remainder modulo $f$.",
+   "statement": "Catalogue.Properties.isFrobeniusOver_adjoinRoot",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Rings.lean"
+    }
+   ]
+  },
+  {
+   "id": "chain-unital",
+   "title": "Unital",
+   "informal": "Let $p$ and $k$ be natural numbers, let $f$ be a polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a polynomial over $S$. Then $S[x]/(g)$ is unital, with identity $1$.",
+   "statement": "Catalogue.FiniteChainRings.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-associative",
+   "title": "Associative",
+   "informal": "Let $p$ and $k$ be natural numbers, let $f$ be a polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a polynomial over $S$. Then $S[x]/(g)$ is associative.",
+   "statement": "Catalogue.FiniteChainRings.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-commutative",
+   "title": "Commutative",
+   "informal": "Let $p$ and $k$ be natural numbers, let $f$ be a polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a polynomial over $S$. Then $S[x]/(g)$ is commutative.",
+   "statement": "Catalogue.FiniteChainRings.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-finite",
+   "title": "Finite",
+   "informal": "Let $p$ be a prime and $k$ a natural number, let $f$ be a monic polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a monic polynomial over $S$. Then $S[x]/(g)$ is finite.",
+   "statement": "Catalogue.FiniteChainRings.isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-local",
+   "title": "Local",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ a monic polynomial of degree $e$ over $S$ whose coefficients of $x^0, \\ldots, x^{e-1}$ are divisible by $p$ with $e \\ge 1$. Then $S[x]/(g)$ is local.",
+   "statement": "Catalogue.FiniteChainRings.isLocal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-field-one-one",
+   "title": "Field for k = e = 1",
+   "informal": "Let $p$ be a prime and $f$ a polynomial over $\\mathbb{Z}/p$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$, let $S \\coloneqq (\\mathbb{Z}/p)[y]/(f)$, and let $g$ be a monic polynomial of degree $1$ over $S$ whose constant coefficient is divisible by $p$. Then $S[x]/(g)$ is a field.",
+   "statement": "Catalogue.FiniteChainRings.isField_one_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-not-field-k",
+   "title": "Not a field for k ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 2$, and $f$ a monic polynomial of positive degree over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a monic polynomial of positive degree over $S$. Then $S[x]/(g)$ is not a field.",
+   "statement": "Catalogue.FiniteChainRings.not_isField_of_two_le_k",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-not-field-e",
+   "title": "Not a field for e ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ a monic polynomial of degree $e$ over $S$ whose coefficients of $x^0, \\ldots, x^{e-1}$ are divisible by $p$ with $e \\ge 2$. Then $S[x]/(g)$ is not a field.",
+   "statement": "Catalogue.FiniteChainRings.not_isField_of_two_le_e",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-reduced-one-one",
+   "title": "Reduced for k = e = 1",
+   "informal": "Let $p$ be a prime and $f$ a polynomial over $\\mathbb{Z}/p$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$, let $S \\coloneqq (\\mathbb{Z}/p)[y]/(f)$, and let $g$ be a monic polynomial of degree $1$ over $S$ whose constant coefficient is divisible by $p$. Then $S[x]/(g)$ is reduced.",
+   "statement": "Catalogue.FiniteChainRings.isReducedRing_one_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-not-reduced-k",
+   "title": "Not reduced for k ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 2$, and $f$ a monic polynomial of positive degree over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a monic polynomial of positive degree over $S$. Then $S[x]/(g)$ is not reduced.",
+   "statement": "Catalogue.FiniteChainRings.not_isReducedRing_of_two_le_k",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-not-reduced-e",
+   "title": "Not reduced for e ≥ 2",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ whose reduction $\\bar f$ modulo $p$ is irreducible over $\\mathbb{F}_p$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ a monic polynomial of degree $e$ over $S$ whose coefficients of $x^0, \\ldots, x^{e-1}$ are divisible by $p$ with $e \\ge 2$. Then $S[x]/(g)$ is not reduced.",
+   "statement": "Catalogue.FiniteChainRings.not_isReducedRing_of_two_le_e",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-artinian",
+   "title": "Artinian",
+   "informal": "Let $p$ be a prime and $k$ a natural number, let $f$ be a monic polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a monic polynomial over $S$. Then $S[x]/(g)$ is an Artinian ring.",
+   "statement": "Catalogue.FiniteChainRings.isArtinianRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-noetherian",
+   "title": "Noetherian",
+   "informal": "Let $p$ be a prime and $k$ a natural number, let $f$ be a monic polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a monic polynomial over $S$. Then $S[x]/(g)$ is a noetherian ring.",
+   "statement": "Catalogue.FiniteChainRings.isNoetherianRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ],
+   "catalogue": [
+    "O000954"
+   ]
+  },
+  {
+   "id": "chain-root-pow",
+   "title": "x^e is divisible by p",
+   "informal": "Let $p$ and $k$ be natural numbers, let $f$ be a polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ a monic polynomial of degree $e$ over $S$ whose coefficients of $x^0, \\ldots, x^{e-1}$ are divisible by $p$. Then the class $x$ of the variable in $S[x]/(g)$ satisfies $x^e = py$ for some $y \\in S[x]/(g)$.",
+   "statement": "Catalogue.FiniteChainRings.root_pow_eq_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ]
+  },
+  {
+   "id": "chain-root-nilpotent",
+   "title": "x is nilpotent",
+   "informal": "Let $p$ and $k$ be natural numbers, let $f$ be a polynomial over $\\mathbb{Z}/p^k$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ a monic polynomial of degree $e$ over $S$ whose coefficients of $x^0, \\ldots, x^{e-1}$ are divisible by $p$. Then the class $x$ of the variable in $S[x]/(g)$ is nilpotent.",
+   "statement": "Catalogue.FiniteChainRings.isNilpotent_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ]
+  },
+  {
+   "id": "chain-residue-surjective",
+   "title": "The residue map is surjective",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ with reduction $\\bar f$ modulo $p$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ be a polynomial over $S$ whose constant coefficient is divisible by $p$. Then the homomorphism $\\psi \\colon S[x]/(g) \\to \\mathbb{F}_p[y]/(\\bar f)$ that sends $x$ to $0$ and reduces $S$ modulo $p$ is surjective.",
+   "statement": "Catalogue.FiniteChainRings.residueMap_surjective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ]
+  },
+  {
+   "id": "chain-residue-kernel",
+   "title": "The kernel of the residue map is nil",
+   "informal": "Let $p$ be a prime, $k \\ge 1$, and $f$ a polynomial over $\\mathbb{Z}/p^k$ with reduction $\\bar f$ modulo $p$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g$ a monic polynomial of degree $e$ over $S$ whose coefficients of $x^0, \\ldots, x^{e-1}$ are divisible by $p$ with $e \\ge 1$. Then every element of $S[x]/(g)$ that the residue homomorphism $\\psi \\colon S[x]/(g) \\to \\mathbb{F}_p[y]/(\\bar f)$ sends to $0$ is nilpotent.",
+   "statement": "Catalogue.FiniteChainRings.isNilpotent_of_residueMap_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteChainRings.lean"
+    }
+   ]
+  }
+ ]
+}

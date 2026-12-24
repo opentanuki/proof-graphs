@@ -1,0 +1,1394 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Cayley-Dickson algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.CayleyDicksonAlgebras",
+   "Catalogue.Properties.Families.CayleyDicksonAlgebras",
+   "Catalogue.Properties.Support.Hypercomplex",
+   "Catalogue.CayleyDicksonAlgebras",
+   "Catalogue.CayleyDicksonLoops",
+   "Catalogue.CayleyDicksonLoopAlgebras",
+   "Catalogue.OctonionsCharacteristic2",
+   "Catalogue.Properties.ComplexNumbers",
+   "Catalogue.Properties.Quaternions",
+   "Catalogue.Properties.Octonions",
+   "Catalogue.Properties.Sedenions",
+   "Catalogue.Properties.Trigintaduonions",
+   "Catalogue.Properties.CayleyDicksonLoops",
+   "Catalogue.Properties.CayleyDicksonLoopAlgebras",
+   "Catalogue.Properties.SplitOctonions",
+   "Catalogue.Properties.OctonionsCharacteristic2"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-cd-sign",
+   "title": "Cayley-Dickson sign",
+   "declaration": "OpenTanuki.cdSign",
+   "informal": "For $n, i, j \\in \\mathbb{N}$, let $h \\coloneqq 2^n$, and let $\\epsilon_k \\coloneqq 1$ for $k = 0$ and $\\epsilon_k \\coloneqq -1$ for $k > 0$. The Cayley-Dickson sign is $s_0(i, j) \\coloneqq 1$ and $s_{n+1}(i, j) \\coloneqq s_n(i, j)$ if $i, j < h$, $s_n(j - h, i)$ if $i < h \\le j$, $\\epsilon_j\\, s_n(i - h, j)$ if $j < h \\le i$, and $-\\epsilon_{j - h}\\, s_n(j - h, i - h)$ if $h \\le i, j$."
+  },
+  {
+   "id": "def-cd-algebra",
+   "title": "Cayley-Dickson algebra",
+   "declaration": "Catalogue.CayleyDicksonAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, let $i \\oplus j$ be the bitwise exclusive or of indices $i, j < 2^n$. The Cayley-Dickson algebra $A_n$ over $R$ is $R^{2^n}$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i \\oplus j = k} s_n(i, j)\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = s_n(i, j)\\, e_{i \\oplus j}$."
+  },
+  {
+   "id": "def-cd-basis",
+   "title": "Standard basis",
+   "declaration": "Catalogue.CayleyDicksonAlgebras.basis",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the basis $e_0, \\ldots, e_{2^n - 1}$ of $A_n$ consists of the elements $e_i$ with coordinate $1$ at $i$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-cd-conjugation",
+   "title": "Conjugation",
+   "declaration": "Catalogue.cayleyDicksonConjugation",
+   "informal": "For a commutative ring $R$, $n \\in \\mathbb{N}$, and $x \\in A_n$, the conjugate is $\\bar{x} \\coloneqq x_0 e_0 - \\sum_{i \\ge 1} x_i e_i$."
+  },
+  {
+   "id": "def-cd-inclusion",
+   "title": "Inclusion",
+   "declaration": "Catalogue.CayleyDicksonAlgebras.inclusion",
+   "informal": "For a commutative ring $R$ and $m, n \\in \\mathbb{N}$, the inclusion $\\iota \\colon A_m \\to A_n$ sends $x$ to the element with coordinate $x_k$ at each $k < 2^m$ and $0$ at each $k \\ge 2^m$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-alternative",
+   "title": "Alternative",
+   "declaration": "Catalogue.Properties.IsAlternative",
+   "informal": "A set $A$ with a multiplication is alternative when $x(xy) = (xx)y$ and $(yx)x = y(xx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-division-algebra",
+   "title": "Division algebra",
+   "declaration": "Catalogue.Properties.IsDivisionAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is a division algebra when $A$ has an element other than $0$ and, for every $a \\ne 0$ in $A$, the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijections of $A$."
+  },
+  {
+   "id": "def-struct-alg",
+   "title": "Algebra given by structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$, $d \\in \\mathbb{N}$, and a tensor $T = (T_{ijk})$ with entries in $R$ and indices $i, j, k < d$, the algebra $\\mathrm{StructAlg}(T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$."
+  },
+  {
+   "id": "def-structure-tensor",
+   "title": "Structure tensor",
+   "declaration": "OpenTanuki.structureTensor",
+   "informal": "For an algebra $A$ over a commutative ring $R$ with a basis $b_0, \\ldots, b_{d-1}$, the structure tensor of $b$ is the tensor $(T_{ijk})$ with $b_i b_j = \\sum_k T_{ijk}\\, b_k$."
+  },
+  {
+   "id": "def-complex-numbers",
+   "title": "Complex numbers",
+   "declaration": "Catalogue.ComplexNumbers",
+   "informal": "For a commutative ring $R$, the complex numbers over $R$ are the quotient $R[X]/(X^2 + 1)$ of the polynomial ring, in which the class $i$ of $X$ satisfies $i^2 = -1$."
+  },
+  {
+   "id": "def-complex-numbers-basis",
+   "title": "Basis of the complex numbers",
+   "declaration": "Catalogue.ComplexNumbers.basis",
+   "informal": "For a commutative ring $R$, the basis of the complex numbers over $R$ is $1, i$, where $i$ is the class of $X$."
+  },
+  {
+   "id": "def-quaternions",
+   "title": "Quaternions",
+   "declaration": "Catalogue.Quaternions",
+   "informal": "For a commutative ring $R$, the quaternions over $R$ are $R^4$ with the basis $1, i, j, k$ and the bilinear product in which $1$ is the identity, $i^2 = j^2 = k^2 = -1$, $ij = -ji = k$, $jk = -kj = i$, and $ki = -ik = j$."
+  },
+  {
+   "id": "def-quaternions-basis",
+   "title": "Basis of the quaternions",
+   "declaration": "Catalogue.Quaternions.basis",
+   "informal": "For a commutative ring $R$, the basis of the quaternions over $R$ is $1, i, j, k$."
+  },
+  {
+   "id": "def-octonions",
+   "title": "Octonions",
+   "declaration": "Catalogue.Octonions",
+   "informal": "For a commutative ring $R$, the octonions over $R$ are the Cayley-Dickson algebra $A_3$ over $R$."
+  },
+  {
+   "id": "def-sedenions",
+   "title": "Sedenions",
+   "declaration": "Catalogue.Sedenions",
+   "informal": "For a commutative ring $R$, the sedenions over $R$ are the Cayley-Dickson algebra $A_4$ over $R$."
+  },
+  {
+   "id": "def-trigintaduonions",
+   "title": "Trigintaduonions",
+   "declaration": "Catalogue.Trigintaduonions",
+   "informal": "For a commutative ring $R$, the trigintaduonions over $R$ are the Cayley-Dickson algebra $A_5$ over $R$."
+  },
+  {
+   "id": "def-cd-loops",
+   "title": "Cayley-Dickson loop",
+   "declaration": "Catalogue.CayleyDicksonLoops",
+   "informal": "For $n \\in \\mathbb{N}$, the Cayley-Dickson loop $Q_n$ consists of the elements $\\varepsilon e_i$ with a sign $\\varepsilon \\in \\{1, -1\\}$ and an index $i < 2^n$, with the product $(\\varepsilon e_i)(\\delta e_j) \\coloneqq \\varepsilon \\delta\\, s_n(i, j)\\, e_{i \\oplus j}$ and the identity $e_0$."
+  },
+  {
+   "id": "def-cd-loop-element",
+   "title": "Signed basis element",
+   "declaration": "Catalogue.CayleyDicksonLoops.elem",
+   "informal": "For $n \\in \\mathbb{N}$, a sign $\\varepsilon \\in \\{1, -1\\}$, and $i < 2^n$, the element $\\varepsilon e_i$ of $Q_n$ is the pair of $\\varepsilon$ and $i$."
+  },
+  {
+   "id": "def-cd-loop-embedding",
+   "title": "Loop elements in Aₙ",
+   "declaration": "Catalogue.CayleyDicksonLoops.toCayleyDickson",
+   "informal": "For $n \\in \\mathbb{N}$, the map $\\varphi \\colon Q_n \\to A_n$ sends $\\varepsilon e_i$ to the element of $A_n$ over $\\mathbb{Z}$ with coordinate $\\varepsilon$ at $i$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-cd-loop-algebras",
+   "title": "Cayley-Dickson loop algebra",
+   "declaration": "Catalogue.CayleyDicksonLoopAlgebras",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the loop algebra $R[Q_n]$ is the free $R$-module with one basis element $[q]$ for each $q \\in Q_n$ and the product $[q][r] \\coloneqq [qr]$, extended bilinearly."
+  },
+  {
+   "id": "def-cd-loop-algebras-basis",
+   "title": "Basis of the loop algebra",
+   "declaration": "Catalogue.CayleyDicksonLoopAlgebras.basis",
+   "informal": "For a commutative ring $R$ and $n \\in \\mathbb{N}$, the basis of $R[Q_n]$ is $[e_0], \\ldots, [e_{2^n - 1}], [-e_0], \\ldots, [-e_{2^n - 1}]$."
+  },
+  {
+   "id": "def-split-octonions",
+   "title": "Split octonions",
+   "declaration": "Catalogue.SplitOctonions",
+   "informal": "For a commutative ring $R$, the split octonions over $R$ are the vector matrices $(a, u; v, b)$ with $a, b \\in R$ and $u, v \\in R^3$, with coordinatewise addition and Zorn's product $(a, u; v, b)(c, x; y, d) \\coloneqq (ac + u \\cdot y,\\ ax + du - v \\times y;\\ cv + by + u \\times x,\\ v \\cdot x + bd)$, with the dot product $\\cdot$ and the cross product $\\times$ of $R^3$."
+  },
+  {
+   "id": "def-split-octonions-basis",
+   "title": "Basis of the split octonions",
+   "declaration": "Catalogue.SplitOctonions.basis",
+   "informal": "For a commutative ring $R$, the basis $e_1, u_1, u_2, u_3, v_1, v_2, v_3, e_2$ of the split octonions consists of the vector matrices with $a = 1$, with $u$ a unit vector, with $v$ a unit vector, and with $b = 1$, all other entries $0$."
+  },
+  {
+   "id": "def-oct2",
+   "title": "Octonions in characteristic 2",
+   "declaration": "Catalogue.OctonionsCharacteristic2",
+   "informal": "For a field $F$ of characteristic $2$, the octonions in characteristic $2$ over $F$ are the vector matrices $(a, u; v, b)$ with $a, b \\in F$ and $u, v \\in F^3$, with the product $(a, u; v, b)(c, x; y, d) \\coloneqq (ac + u \\cdot y,\\ ax + du + v \\times y;\\ cv + by + u \\times x,\\ v \\cdot x + bd)$."
+  },
+  {
+   "id": "def-flexible",
+   "title": "Flexible",
+   "declaration": "Catalogue.Properties.IsFlexible",
+   "informal": "A set $A$ with a multiplication is flexible when $(xy)x = x(yx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-product-of",
+   "title": "Products of n factors",
+   "declaration": "Catalogue.Properties.IsProductOf",
+   "informal": "For a set $A$ with a multiplication, a subset $S \\subseteq A$, and $n \\in \\mathbb{N}$, the products of $n$ elements of $S$ are defined inductively: each element of $S$ is a product of $1$ element of $S$, and if $y$ is a product of $i$ elements of $S$ and $z$ a product of $j$ elements of $S$, then $yz$ is a product of $i + j$ elements of $S$."
+  },
+  {
+   "id": "def-power-associative",
+   "title": "Power-associative",
+   "declaration": "Catalogue.Properties.IsPowerAssociative",
+   "informal": "A set $A$ with a multiplication is power-associative when, for every $x \\in A$ and $n \\in \\mathbb{N}$, any two products of $n$ elements of $\\{x\\}$ are equal, whatever their bracketing."
+  },
+  {
+   "id": "def-field",
+   "title": "Field",
+   "declaration": "Catalogue.Properties.IsField",
+   "informal": "A ring $A$ is a field when it is commutative, has an element other than $0$, and every $a \\ne 0$ in $A$ has some $b \\in A$ with $ab = 1$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when $A$, as a left module over itself, is a direct sum of simple modules."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cd-unital",
+   "title": "Unital for every n",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then the Cayley-Dickson algebra $A_n$ over $R$ is unital, that is, some $e \\in A_n$ satisfies $ex = xe = x$ for every $x \\in A_n$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-commutative-small",
+   "title": "Commutative for n ≤ 1",
+   "informal": "Let $R$ be a commutative ring and $n \\le 1$. Then $A_n$ over $R$ is commutative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-not-commutative",
+   "title": "Not commutative for n ≥ 2",
+   "informal": "Let $R$ be any commutative ring in which $2 \\ne 0$, such as $\\mathbb{R}$, and let $n \\ge 2$. Then $A_n$ over $R$ is not commutative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-associative-small",
+   "title": "Associative for n ≤ 2",
+   "informal": "Let $R$ be a commutative ring and $n \\le 2$. Then $A_n$ over $R$ is associative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-not-associative",
+   "title": "Not associative for n ≥ 3",
+   "informal": "Let $R$ be any commutative ring in which $2 \\ne 0$, such as $\\mathbb{R}$, and let $n \\ge 3$. Then $A_n$ over $R$ is not associative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-alternative-small",
+   "title": "Alternative for n ≤ 3",
+   "informal": "Let $R$ be a commutative ring and $n \\le 3$. Then $A_n$ over $R$ is alternative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-not-alternative",
+   "title": "Not alternative for n ≥ 4",
+   "informal": "Let $R$ be any commutative ring in which $2 \\ne 0$, such as $\\mathbb{R}$, and let $n \\ge 4$. Then $A_n$ over $R$ is not alternative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.not_isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-division-small",
+   "title": "Division algebra for n ≤ 3",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$, and let $n \\le 3$. Then $A_n$ over $F$ is a division algebra.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-not-division",
+   "title": "Not a division algebra for n ≥ 4",
+   "informal": "Let $R$ be any commutative ring, such as $\\mathbb{R}$, and let $n \\ge 4$. Then $A_n$ over $R$ is not a division algebra.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000006"
+   ]
+  },
+  {
+   "id": "cd-inclusion",
+   "title": "Aₘ is a subalgebra of Aₙ for m ≤ n",
+   "informal": "Let $R$ be a commutative ring and $m \\le n$, and let $\\iota \\colon A_m \\to A_n$ keep the coordinates of $e_0, \\ldots, e_{2^m - 1}$ and set the others to $0$. Then $\\iota$ is injective and $\\iota(xy) = \\iota(x)\\,\\iota(y)$ for all $x, y \\in A_m$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.inclusion_injective_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-quaternion-witness",
+   "title": "Anticommuting quaternion units",
+   "informal": "Let $R$ be a commutative ring. Then $e_1 e_2 = e_3$ and $e_2 e_1 = -e_3$ in the quaternions $A_2$ over $R$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.quaternion_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-octonion-witness",
+   "title": "A nonassociative octonion triple",
+   "informal": "Let $R$ be a commutative ring. Then $(e_1 e_2) e_4 = e_7$ and $e_1 (e_2 e_4) = -e_7$ in the octonions $A_3$ over $R$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.octonion_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-sedenion-witness",
+   "title": "Sedenion zero divisors",
+   "informal": "Let $R$ be a commutative ring, and let $x \\coloneqq e_1 + e_{10}$ and $y \\coloneqq e_4 - e_{15}$ in the sedenions $A_4$ over $R$. Then $xy = 0$ and $xx = -2e_0$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.sedenion_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-conjugation-cancel",
+   "title": "Cancellation by the conjugate",
+   "informal": "Let $R$ be a commutative ring, let $n \\le 3$ and $a, x \\in A_n$, and let $N(a) \\coloneqq \\sum_i a_i^2$. Then $\\bar{a}(ax) = a(\\bar{a}x) = N(a)\\,x$ and $(xa)\\bar{a} = (x\\bar{a})a = N(a)\\,x$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.conjugation_cancel",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-commutative-char2",
+   "title": "Commutative for every n when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a field of characteristic $2$, and let $n \\in \\mathbb{N}$. Then $A_n$ over $R$ is commutative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-associative-char2",
+   "title": "Associative for every n when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a field of characteristic $2$, and let $n \\in \\mathbb{N}$. Then $A_n$ over $R$ is associative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isAssociative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-square",
+   "title": "Squares in Aₙ",
+   "informal": "Let $R$ be a commutative ring, let $n \\in \\mathbb{N}$ and $x \\in A_n$, and let $N(x) \\coloneqq \\sum_i x_i^2$. Then $xx = 2x_0\\, x - N(x)\\, e_0$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.mul_self_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-power-associative",
+   "title": "Power-associative for every n",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then $A_n$ over $R$ is power-associative.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isPowerAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-flexible-small",
+   "title": "Flexible for n ≤ 5",
+   "informal": "Let $R$ be a commutative ring and $n \\le 5$. Then $A_n$ over $R$ is flexible.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Families/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-structure-tensor-iso",
+   "title": "Algebras with the same structure tensor",
+   "informal": "Let $R$ be a commutative ring, let $A$ be an algebra over $R$ with a basis $b_0, \\ldots, b_{d-1}$ whose structure tensor is $T$, and let $f \\colon \\mathrm{StructAlg}(T) \\to A$ be the map $x \\mapsto \\sum_i x_i b_i$. Then $f(xy) = f(x)\\, f(y)$ for all $x, y \\in \\mathrm{StructAlg}(T)$.",
+   "statement": "Catalogue.Properties.structAlgEquiv_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-zero-divisors",
+   "title": "Zero divisors exclude division algebras",
+   "informal": "Let $A$ be a set with a multiplication and a zero element $0$ such that $x0 = 0x = 0$ for every $x \\in A$, and let $a, b \\in A$ with $a \\ne 0$, $b \\ne 0$, and $ab = 0$. Then $A$ is not a division algebra.",
+   "statement": "Catalogue.Properties.not_isDivisionAlgebra_of_mul_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-semisimple-of-reduced",
+   "title": "Reduced commutative algebras are semisimple",
+   "informal": "Let $K$ be a field and $A$ a commutative algebra of finite dimension over $K$ in which $xx = 0$ forces $x = 0$. Then $A$ is semisimple.",
+   "statement": "Catalogue.Properties.isSemisimple_of_mul_self_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-not-semisimple-of-square-zero",
+   "title": "A nonzero square-zero element excludes semisimplicity",
+   "informal": "Let $A$ be a commutative ring and $x \\in A$ with $x \\ne 0$ and $xx = 0$. Then $A$ is not semisimple.",
+   "statement": "Catalogue.Properties.not_isSemisimple_of_mul_self_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "cd-quadratic-reduced",
+   "title": "Quadratic quotients without square-zero elements",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$, let $g \\in K[X]$ have degree at most $2$ and coefficient $1$ at $X^2$, let $\\theta$ be the class of $X$ in $K[X]/(g)$, and suppose that $\\theta^2 = s$ for some $s \\in K$ with $s \\ne 0$. Then $xx = 0$ forces $x = 0$ for every $x \\in K[X]/(g)$.",
+   "statement": "Catalogue.Properties.AdjoinRootTwo.eq_zero_of_mul_self_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Hypercomplex.lean"
+    }
+   ]
+  },
+  {
+   "id": "cplx-structure-tensor",
+   "title": "The complex numbers are A₁",
+   "informal": "Let $R$ be a commutative ring. Then the structure tensor of the complex numbers $R[X]/(X^2 + 1)$ in the basis $1, i$ is that of $A_1$, so that $1, i$ multiply as $e_0, e_1$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.structureTensor_complexNumbers",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cplx-unital",
+   "title": "Complex numbers: unital",
+   "informal": "Let $R$ be a commutative ring. Then the complex numbers over $R$ are unital.",
+   "statement": "Catalogue.ComplexNumbers.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000304"
+   ]
+  },
+  {
+   "id": "cplx-associative",
+   "title": "Complex numbers: associative",
+   "informal": "Let $R$ be a commutative ring. Then the complex numbers over $R$ are associative.",
+   "statement": "Catalogue.ComplexNumbers.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000304"
+   ]
+  },
+  {
+   "id": "cplx-commutative",
+   "title": "Complex numbers: commutative",
+   "informal": "Let $R$ be a commutative ring. Then the complex numbers over $R$ are commutative.",
+   "statement": "Catalogue.ComplexNumbers.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000304"
+   ]
+  },
+  {
+   "id": "cplx-division",
+   "title": "Complex numbers: division algebra over formally real fields",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$. Then the complex numbers over $F$ are a division algebra.",
+   "statement": "Catalogue.ComplexNumbers.isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000304"
+   ]
+  },
+  {
+   "id": "cplx-field",
+   "title": "Complex numbers: field over formally real fields",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$. Then the complex numbers over $F$ are a field.",
+   "statement": "Catalogue.ComplexNumbers.isField",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000304"
+   ]
+  },
+  {
+   "id": "cplx-root-square",
+   "title": "The square of i",
+   "informal": "Let $R$ be a commutative ring and $i$ the class of $X$ in $R[X]/(X^2 + 1)$. Then $ii = -1$.",
+   "statement": "Catalogue.ComplexNumbers.root_mul_root",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ]
+  },
+  {
+   "id": "cplx-semisimple",
+   "title": "Complex numbers: semisimple when 2 ≠ 0",
+   "informal": "Let $K$ be a field in which $2 \\ne 0$. Then the complex numbers over $K$ are semisimple.",
+   "statement": "Catalogue.ComplexNumbers.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000304"
+   ]
+  },
+  {
+   "id": "cplx-not-semisimple",
+   "title": "Complex numbers: not semisimple when 2 = 0",
+   "informal": "Let $K$ be a field in which $2 = 0$. Then the complex numbers over $K$ are not semisimple.",
+   "statement": "Catalogue.ComplexNumbers.not_isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ComplexNumbers.lean"
+    }
+   ],
+   "catalogue": [
+    "O000304"
+   ]
+  },
+  {
+   "id": "quat-structure-tensor",
+   "title": "The quaternions are A₂",
+   "informal": "Let $R$ be a commutative ring. Then the structure tensor of the quaternions over $R$ in the basis $1, i, j, k$ is that of $A_2$, so that $1, i, j, k$ multiply as $e_0, e_1, e_2, e_3$.",
+   "statement": "Catalogue.CayleyDicksonAlgebras.structureTensor_quaternions",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/CayleyDicksonAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "quat-unital",
+   "title": "Quaternions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the quaternions over $R$ are unital.",
+   "statement": "Catalogue.Quaternions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000004"
+   ]
+  },
+  {
+   "id": "quat-associative",
+   "title": "Quaternions: associative",
+   "informal": "Let $R$ be a commutative ring. Then the quaternions over $R$ are associative.",
+   "statement": "Catalogue.Quaternions.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000004"
+   ]
+  },
+  {
+   "id": "quat-alternative",
+   "title": "Quaternions: alternative",
+   "informal": "Let $R$ be a commutative ring. Then the quaternions over $R$ are alternative.",
+   "statement": "Catalogue.Quaternions.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000004"
+   ]
+  },
+  {
+   "id": "quat-not-commutative",
+   "title": "Quaternions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the quaternions over $R$ are not commutative.",
+   "statement": "Catalogue.Quaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000004"
+   ]
+  },
+  {
+   "id": "quat-commutative-char2",
+   "title": "Quaternions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the quaternions over $R$ are commutative.",
+   "statement": "Catalogue.Quaternions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000004"
+   ]
+  },
+  {
+   "id": "quat-division",
+   "title": "Quaternions: division algebra over formally real fields",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$. Then the quaternions over $F$ are a division algebra.",
+   "statement": "Catalogue.Quaternions.isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Quaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000004"
+   ]
+  },
+  {
+   "id": "oct-unital",
+   "title": "Octonions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the octonions over $R$ are unital.",
+   "statement": "Catalogue.Octonions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Octonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000010"
+   ]
+  },
+  {
+   "id": "oct-alternative",
+   "title": "Octonions: alternative",
+   "informal": "Let $R$ be a commutative ring. Then the octonions over $R$ are alternative.",
+   "statement": "Catalogue.Octonions.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Octonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000010"
+   ]
+  },
+  {
+   "id": "oct-not-associative",
+   "title": "Octonions: not associative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the octonions over $R$ are not associative.",
+   "statement": "Catalogue.Octonions.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Octonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000010"
+   ]
+  },
+  {
+   "id": "oct-not-commutative",
+   "title": "Octonions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the octonions over $R$ are not commutative.",
+   "statement": "Catalogue.Octonions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Octonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000010"
+   ]
+  },
+  {
+   "id": "oct-associative-char2",
+   "title": "Octonions: associative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the octonions over $R$ are associative.",
+   "statement": "Catalogue.Octonions.isAssociative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Octonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000010"
+   ]
+  },
+  {
+   "id": "oct-commutative-char2",
+   "title": "Octonions: commutative when 2 = 0",
+   "informal": "Let $R$ be a commutative ring in which $2 = 0$, such as a ring of characteristic $2$. Then the octonions over $R$ are commutative.",
+   "statement": "Catalogue.Octonions.isCommutative_of_two_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Octonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000010"
+   ]
+  },
+  {
+   "id": "oct-division",
+   "title": "Octonions: division algebra over formally real fields",
+   "informal": "Let $F$ be any formally real field, that is, a field in which $\\sum_i a_i^2 = 0$ forces every $a_i = 0$, such as $\\mathbb{R}$. Then the octonions over $F$ are a division algebra.",
+   "statement": "Catalogue.Octonions.isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Octonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000010"
+   ]
+  },
+  {
+   "id": "sed-unital",
+   "title": "Sedenions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the sedenions over $R$ are unital.",
+   "statement": "Catalogue.Sedenions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sedenions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000011"
+   ]
+  },
+  {
+   "id": "sed-flexible",
+   "title": "Sedenions: flexible",
+   "informal": "Let $R$ be a commutative ring. Then the sedenions over $R$ are flexible.",
+   "statement": "Catalogue.Sedenions.isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sedenions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000011"
+   ]
+  },
+  {
+   "id": "sed-power-associative",
+   "title": "Sedenions: power-associative",
+   "informal": "Let $R$ be a commutative ring. Then the sedenions over $R$ are power-associative.",
+   "statement": "Catalogue.Sedenions.isPowerAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sedenions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000011"
+   ]
+  },
+  {
+   "id": "sed-not-associative",
+   "title": "Sedenions: not associative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the sedenions over $R$ are not associative.",
+   "statement": "Catalogue.Sedenions.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sedenions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000011"
+   ]
+  },
+  {
+   "id": "sed-not-commutative",
+   "title": "Sedenions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the sedenions over $R$ are not commutative.",
+   "statement": "Catalogue.Sedenions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sedenions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000011"
+   ]
+  },
+  {
+   "id": "sed-not-alternative",
+   "title": "Sedenions: not alternative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the sedenions over $R$ are not alternative.",
+   "statement": "Catalogue.Sedenions.not_isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sedenions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000011"
+   ]
+  },
+  {
+   "id": "sed-not-division",
+   "title": "Sedenions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, in particular any field. Then the sedenions over $R$ are not a division algebra.",
+   "statement": "Catalogue.Sedenions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Sedenions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000011"
+   ]
+  },
+  {
+   "id": "tgd-unital",
+   "title": "Trigintaduonions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the trigintaduonions over $R$ are unital.",
+   "statement": "Catalogue.Trigintaduonions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trigintaduonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000012"
+   ]
+  },
+  {
+   "id": "tgd-flexible",
+   "title": "Trigintaduonions: flexible",
+   "informal": "Let $R$ be a commutative ring. Then the trigintaduonions over $R$ are flexible.",
+   "statement": "Catalogue.Trigintaduonions.isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trigintaduonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000012"
+   ]
+  },
+  {
+   "id": "tgd-power-associative",
+   "title": "Trigintaduonions: power-associative",
+   "informal": "Let $R$ be a commutative ring. Then the trigintaduonions over $R$ are power-associative.",
+   "statement": "Catalogue.Trigintaduonions.isPowerAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trigintaduonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000012"
+   ]
+  },
+  {
+   "id": "tgd-not-associative",
+   "title": "Trigintaduonions: not associative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the trigintaduonions over $R$ are not associative.",
+   "statement": "Catalogue.Trigintaduonions.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trigintaduonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000012"
+   ]
+  },
+  {
+   "id": "tgd-not-commutative",
+   "title": "Trigintaduonions: not commutative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the trigintaduonions over $R$ are not commutative.",
+   "statement": "Catalogue.Trigintaduonions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trigintaduonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000012"
+   ]
+  },
+  {
+   "id": "tgd-not-alternative",
+   "title": "Trigintaduonions: not alternative when 2 ≠ 0",
+   "informal": "Let $R$ be a commutative ring in which $2 \\ne 0$, which holds exactly when $R$ is nonzero and its characteristic is not $2$. Then the trigintaduonions over $R$ are not alternative.",
+   "statement": "Catalogue.Trigintaduonions.not_isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trigintaduonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000012"
+   ]
+  },
+  {
+   "id": "tgd-not-division",
+   "title": "Trigintaduonions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring, in particular any field. Then the trigintaduonions over $R$ are not a division algebra.",
+   "statement": "Catalogue.Trigintaduonions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Trigintaduonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000012"
+   ]
+  },
+  {
+   "id": "cdl-embedding-mul",
+   "title": "Qₙ multiplies as in Aₙ",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $\\varphi \\colon Q_n \\to A_n$ send $\\varepsilon e_i$ to the element $\\varepsilon e_i$ of $A_n$ over $\\mathbb{Z}$. Then $\\varphi(pq) = \\varphi(p)\\, \\varphi(q)$ for all $p, q \\in Q_n$.",
+   "statement": "Catalogue.CayleyDicksonLoops.toCayleyDickson_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/CayleyDicksonLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "cdl-embedding-injective",
+   "title": "Qₙ lies in Aₙ",
+   "informal": "Let $n \\in \\mathbb{N}$ and let $\\varphi \\colon Q_n \\to A_n$ send $\\varepsilon e_i$ to the element $\\varepsilon e_i$ of $A_n$ over $\\mathbb{Z}$. Then $\\varphi$ is injective.",
+   "statement": "Catalogue.CayleyDicksonLoops.toCayleyDickson_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/CayleyDicksonLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "cdl-sign-of-le",
+   "title": "Signs of Qₘ in Qₙ",
+   "informal": "Let $m \\le n$ and $i, j < 2^m$. Then the sign $s_n(i, j)$ of $e_i e_j$ in $Q_n$ equals the sign $s_m(i, j)$ in $Q_m$.",
+   "statement": "Catalogue.CayleyDicksonLoops.cdSignUnit_of_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "cdl-comm-witness",
+   "title": "Anticommuting elements of Qₙ",
+   "informal": "Let $n \\ge 2$, so that $1, 2, 3 < 2^n$. Then $e_1 e_2 = e_3$ and $e_2 e_1 = -e_3$ in $Q_n$.",
+   "statement": "Catalogue.CayleyDicksonLoops.comm_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "cdl-assoc-witness",
+   "title": "A nonassociative triple of Qₙ",
+   "informal": "Let $n \\ge 3$, so that $1, 2, 4, 7 < 2^n$. Then $(e_1 e_2) e_4 = e_7$ and $e_1 (e_2 e_4) = -e_7$ in $Q_n$.",
+   "statement": "Catalogue.CayleyDicksonLoops.assoc_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "cdl-unital",
+   "title": "Cayley-Dickson loops: unital",
+   "informal": "Let $n \\in \\mathbb{N}$. Then the loop $Q_n$ is unital, with identity $e_0$.",
+   "statement": "Catalogue.CayleyDicksonLoops.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000007"
+   ]
+  },
+  {
+   "id": "cdl-commutative-small",
+   "title": "Cayley-Dickson loops: commutative for n ≤ 1",
+   "informal": "Let $n \\le 1$. Then the loop $Q_n$ is commutative.",
+   "statement": "Catalogue.CayleyDicksonLoops.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000007"
+   ]
+  },
+  {
+   "id": "cdl-not-commutative",
+   "title": "Cayley-Dickson loops: not commutative for n ≥ 2",
+   "informal": "Let $n \\ge 2$. Then the loop $Q_n$ is not commutative.",
+   "statement": "Catalogue.CayleyDicksonLoops.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000007"
+   ]
+  },
+  {
+   "id": "cdl-associative-small",
+   "title": "Cayley-Dickson loops: associative for n ≤ 2",
+   "informal": "Let $n \\le 2$. Then the loop $Q_n$ is associative.",
+   "statement": "Catalogue.CayleyDicksonLoops.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000007"
+   ]
+  },
+  {
+   "id": "cdl-not-associative",
+   "title": "Cayley-Dickson loops: not associative for n ≥ 3",
+   "informal": "Let $n \\ge 3$. Then the loop $Q_n$ is not associative.",
+   "statement": "Catalogue.CayleyDicksonLoops.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000007"
+   ]
+  },
+  {
+   "id": "cdla-basis-mul",
+   "title": "Basis elements multiply as the loop",
+   "informal": "Let $R$ be a commutative ring, $n \\in \\mathbb{N}$, and $q, r \\in Q_n$. Then $[q][r] = [qr]$ in $R[Q_n]$.",
+   "statement": "Catalogue.CayleyDicksonLoopAlgebras.basis_mul_basis",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/CayleyDicksonLoopAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cdla-unital",
+   "title": "Cayley-Dickson loop algebras: unital",
+   "informal": "Let $R$ be a commutative ring and $n \\in \\mathbb{N}$. Then the loop algebra $R[Q_n]$ is unital.",
+   "statement": "Catalogue.CayleyDicksonLoopAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000008"
+   ]
+  },
+  {
+   "id": "cdla-commutative-small",
+   "title": "Cayley-Dickson loop algebras: commutative for n ≤ 1",
+   "informal": "Let $R$ be a commutative ring and $n \\le 1$. Then the loop algebra $R[Q_n]$ is commutative.",
+   "statement": "Catalogue.CayleyDicksonLoopAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000008"
+   ]
+  },
+  {
+   "id": "cdla-not-commutative",
+   "title": "Cayley-Dickson loop algebras: not commutative for n ≥ 2",
+   "informal": "Let $R$ be a nonzero commutative ring and $n \\ge 2$. Then the loop algebra $R[Q_n]$ is not commutative.",
+   "statement": "Catalogue.CayleyDicksonLoopAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000008"
+   ]
+  },
+  {
+   "id": "cdla-associative-small",
+   "title": "Cayley-Dickson loop algebras: associative for n ≤ 2",
+   "informal": "Let $R$ be a commutative ring and $n \\le 2$. Then the loop algebra $R[Q_n]$ is associative.",
+   "statement": "Catalogue.CayleyDicksonLoopAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000008"
+   ]
+  },
+  {
+   "id": "cdla-not-associative",
+   "title": "Cayley-Dickson loop algebras: not associative for n ≥ 3",
+   "informal": "Let $R$ be a nonzero commutative ring and $n \\ge 3$. Then the loop algebra $R[Q_n]$ is not associative.",
+   "statement": "Catalogue.CayleyDicksonLoopAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyDicksonLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000008"
+   ]
+  },
+  {
+   "id": "soct-witnesses",
+   "title": "Products of basis elements of the split octonions",
+   "informal": "Let $R$ be a commutative ring, and let $e_1, u_1, u_2, v_3, e_2$ be the vector matrices with $a = 1$, with $u = (1, 0, 0)$, with $u = (0, 1, 0)$, with $v = (0, 0, 1)$, and with $b = 1$, all other entries $0$. Then $e_1 u_1 = u_1$, $u_1 e_1 = 0$, $(e_1 u_1) u_2 = v_3$, $e_1 (u_1 u_2) = 0$, and $e_1 e_2 = 0$ in the split octonions over $R$.",
+   "statement": "Catalogue.SplitOctonions.witnesses",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitOctonions.lean"
+    }
+   ]
+  },
+  {
+   "id": "soct-unital",
+   "title": "Split octonions: unital",
+   "informal": "Let $R$ be a commutative ring. Then the split octonions over $R$ are unital.",
+   "statement": "Catalogue.SplitOctonions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000303"
+   ]
+  },
+  {
+   "id": "soct-alternative",
+   "title": "Split octonions: alternative",
+   "informal": "Let $R$ be a commutative ring. Then the split octonions over $R$ are alternative.",
+   "statement": "Catalogue.SplitOctonions.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000303"
+   ]
+  },
+  {
+   "id": "soct-not-commutative",
+   "title": "Split octonions: not commutative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the split octonions over $R$ are not commutative.",
+   "statement": "Catalogue.SplitOctonions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000303"
+   ]
+  },
+  {
+   "id": "soct-not-associative",
+   "title": "Split octonions: not associative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the split octonions over $R$ are not associative.",
+   "statement": "Catalogue.SplitOctonions.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000303"
+   ]
+  },
+  {
+   "id": "soct-not-division",
+   "title": "Split octonions: not a division algebra",
+   "informal": "Let $R$ be any commutative ring. Then the split octonions over $R$ are not a division algebra.",
+   "statement": "Catalogue.SplitOctonions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000303"
+   ]
+  },
+  {
+   "id": "oct2-split-tensor",
+   "title": "Characteristic 2 octonions are split octonions",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the structure constants of the octonions in characteristic $2$ over $F$ are those of the split octonions over $F$.",
+   "statement": "Catalogue.OctonionsCharacteristic2.tensor_eq_splitOctonions",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/OctonionsCharacteristic2.lean"
+    }
+   ]
+  },
+  {
+   "id": "oct2-unital",
+   "title": "Octonions in characteristic 2: unital",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the octonions in characteristic $2$ over $F$ are unital.",
+   "statement": "Catalogue.OctonionsCharacteristic2.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctonionsCharacteristic2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000005"
+   ]
+  },
+  {
+   "id": "oct2-not-associative",
+   "title": "Octonions in characteristic 2: not associative",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the octonions in characteristic $2$ over $F$ are not associative.",
+   "statement": "Catalogue.OctonionsCharacteristic2.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctonionsCharacteristic2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000005"
+   ]
+  },
+  {
+   "id": "oct2-alternative",
+   "title": "Octonions in characteristic 2: alternative",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the octonions in characteristic $2$ over $F$ are alternative.",
+   "statement": "Catalogue.OctonionsCharacteristic2.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctonionsCharacteristic2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000005"
+   ]
+  },
+  {
+   "id": "oct2-not-commutative",
+   "title": "Octonions in characteristic 2: not commutative",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the octonions in characteristic $2$ over $F$ are not commutative.",
+   "statement": "Catalogue.OctonionsCharacteristic2.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctonionsCharacteristic2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000005"
+   ]
+  },
+  {
+   "id": "oct2-not-division",
+   "title": "Octonions in characteristic 2: not a division algebra",
+   "informal": "Let $F$ be a field of characteristic $2$. Then the octonions in characteristic $2$ over $F$ are not a division algebra.",
+   "statement": "Catalogue.OctonionsCharacteristic2.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctonionsCharacteristic2.lean"
+    }
+   ],
+   "catalogue": [
+    "O000005"
+   ]
+  }
+ ]
+}

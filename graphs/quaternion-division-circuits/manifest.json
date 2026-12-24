@@ -1,107 +1,163 @@
 {
-  "schema_version": 1,
-  "title": "The quaternion inverse and the sandwich product in circuits with divisions",
-  "lean": {
-    "project": "../../checkouts/quaternion-complexity",
-    "modules": [
-      "QuaternionComplexity.Division.Inverse",
-      "QuaternionComplexity.Division.Sandwich"
-    ],
-    "repository": {
-      "url": "https://github.com/algebraity/quaternion-complexity",
-      "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+ "schema_version": 1,
+ "title": "The quaternion inverse and the sandwich product in circuits with divisions",
+ "lean": {
+  "project": "../../checkouts/quaternion-complexity",
+  "modules": [
+   "QuaternionComplexity.Division.Inverse",
+   "QuaternionComplexity.Division.Sandwich"
+  ],
+  "repository": {
+   "url": "https://github.com/algebraity/quaternion-complexity",
+   "rev": "9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6"
+  }
+ },
+ "nodes": [
+  {
+   "id": "inverse-attains",
+   "title": "Four products, three additions, and four divisions invert a quaternion",
+   "statement": "QuaternionComplexity.inverse_attains",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
     }
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "informal": "Some dyadic straight-line program with divisions computes the quaternion inverse over $\\mathbb{R}$, as rational functions of the four coordinates, with exactly $4$ products, $3$ additions, and $4$ divisions."
   },
-  "nodes": [
+  {
+   "id": "inverse-bounds",
+   "title": "Every inverse circuit has at least 8 products and divisions and 3 additions",
+   "statement": "QuaternionComplexity.inverse_bounds",
+   "sources": [
     {
-      "id": "inverse-attains",
-      "title": "Four products, three additions, and four divisions invert a quaternion",
-      "statement": "QuaternionComplexity.inverse_attains",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004"
-      ]
-    },
-    {
-      "id": "inverse-bounds",
-      "title": "Every inverse circuit has at least 8 products and divisions and 3 additions",
-      "statement": "QuaternionComplexity.inverse_bounds",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004"
-      ],
-      "hypotheses": [
-        "QuaternionComplexity.DivisionAt"
-      ]
-    },
-    {
-      "id": "inverse-11",
-      "title": "The inverse takes exactly 11 operations",
-      "statement": "QuaternionComplexity.inverse_11",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000062"
-      ]
-    },
-    {
-      "id": "sandwich-attains",
-      "title": "22 products and 14 additions compute the sandwich product",
-      "statement": "QuaternionComplexity.sandwich_attains",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004"
-      ]
-    },
-    {
-      "id": "sandwich-bounds",
-      "title": "Every sandwich circuit has at least 4 products and divisions and 5 additions",
-      "statement": "QuaternionComplexity.sandwich_bounds",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004"
-      ]
-    },
-    {
-      "id": "sandwich-total",
-      "title": "The sandwich product takes between 9 and 36 operations",
-      "statement": "QuaternionComplexity.sandwich_total",
-      "sources": [
-        {
-          "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
-          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
-        }
-      ],
-      "catalogue": [
-        "P000004",
-        "R000063",
-        "R000064"
-      ]
+     "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
     }
-  ]
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "hypotheses": [
+    "QuaternionComplexity.DivisionAt"
+   ],
+   "informal": "Let $p$, $g$, and $D$ be nonnegative integers, and suppose that some dyadic straight-line program with divisions computes the quaternion inverse over $\\mathbb{R}$, as rational functions of the four coordinates, with exactly $p$ products, $g$ additions, and $D$ divisions. Then $p + D \\ge 8$ and $g \\ge 3$."
+  },
+  {
+   "id": "inverse-11",
+   "title": "The inverse takes exactly 11 operations",
+   "statement": "QuaternionComplexity.inverse_11",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Division/Inverse.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000062"
+   ],
+   "informal": "The least total number of products, additions, and divisions in a dyadic straight-line program with divisions that computes the quaternion inverse over $\\mathbb{R}$, as rational functions of the four coordinates, is $11$."
+  },
+  {
+   "id": "sandwich-attains",
+   "title": "22 products and 14 additions compute the sandwich product",
+   "statement": "QuaternionComplexity.sandwich_attains",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "informal": "Some dyadic straight-line program with divisions computes the sandwich product over $\\mathbb{R}$, as rational functions of the seven coordinates, with exactly $22$ products, $14$ additions, and no divisions."
+  },
+  {
+   "id": "sandwich-bounds",
+   "title": "Every sandwich circuit has at least 4 products and divisions and 5 additions",
+   "statement": "QuaternionComplexity.sandwich_bounds",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "informal": "Let $p$, $g$, and $D$ be nonnegative integers. Then every dyadic straight-line program with divisions that computes the sandwich product over $\\mathbb{R}$, as rational functions of the seven coordinates, with exactly $p$ products, $g$ additions, and $D$ divisions has $p + D \\ge 4$ and $g \\ge 5$, and some such program has $22$ products, $14$ additions, and no divisions."
+  },
+  {
+   "id": "sandwich-total",
+   "title": "The sandwich product takes between 9 and 36 operations",
+   "statement": "QuaternionComplexity.sandwich_total",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity/Division/Sandwich.lean",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Sandwich.lean"
+    }
+   ],
+   "catalogue": [
+    "P000004",
+    "R000063",
+    "R000064"
+   ],
+   "informal": "Every dyadic straight-line program with divisions that computes the sandwich product over $\\mathbb{R}$, as rational functions of the seven coordinates, uses at least $9$ products, additions, and divisions in total, and some such program uses exactly $36$."
+  },
+  {
+   "id": "inverse-gates",
+   "title": "Every inverse program has at least 3 additions",
+   "informal": "Let $p$, $g$, and $D$ be nonnegative integers, and suppose that a dyadic straight-line program with divisions with $4$ inputs and $4$ outputs, with exactly $p$ products, $g$ additions, and $D$ divisions, run on the variables of $\\mathbb{R}(x_0, x_1, x_2, x_3)$, divides only by nonzero rational functions and outputs the quaternion inverse of $(x_0, x_1, x_2, x_3)$. Then $g \\ge 3$.",
+   "statement": "QuaternionComplexity.inverse_gates",
+   "sources": [
+    {
+     "label": "Lean source QuaternionComplexity.Division.Inverse",
+     "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Division/Inverse.lean#L136"
+    }
+   ],
+   "catalogue": [
+    "P000004"
+   ],
+   "hypotheses": [
+    "QuaternionComplexity.DivNet.Defined"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "inverse",
+   "title": "The quaternion inverse",
+   "declaration": "QuaternionComplexity.inverse",
+   "informal": "For a field $F$ and $x = (x_0, x_1, x_2, x_3) \\in F^4$, $x^{-1} \\coloneqq (x_0, -x_1, -x_2, -x_3) / (x_0^2 + x_1^2 + x_2^2 + x_3^2)$, the conjugate of the quaternion $x$ divided by its squared norm."
+  },
+  {
+   "id": "sandwich",
+   "title": "The sandwich product",
+   "declaration": "QuaternionComplexity.sandwich",
+   "informal": "For a commutative ring $R$ and $x = (x_0, \\ldots, x_6) \\in R^7$, the sandwich product of $x$ is the triple of imaginary coordinates of the Hamilton product $q v \\bar q$, where $q \\coloneqq x_0 + x_1 i + x_2 j + x_3 k$ and $v \\coloneqq x_4 i + x_5 j + x_6 k$."
+  },
+  {
+   "id": "division-program",
+   "title": "Dyadic straight-line program with divisions",
+   "declaration": "QuaternionComplexity.DivProgram",
+   "informal": "A dyadic straight-line program with divisions with $n$ inputs, $d$ outputs, $p$ products, $g$ additions, and $D$ divisions starts from the $n$ input wires, appends $p$ products $uv$, $g$ gates $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$, and $D$ divisions, each a quotient $u / v$ or a reciprocal $1 / v$, in any order, where $u$ and $v$ are earlier wires, and outputs $d$ wires, each possibly negated."
+  },
+  {
+   "id": "division-at",
+   "title": "Programs with divisions at given counts",
+   "declaration": "QuaternionComplexity.DivisionAt",
+   "informal": "For a field $F$, a map $f$ from $n$-tuples to $d$-tuples of rational functions in $F(x_0, \\ldots, x_{n-1})$, and $p, g, D \\ge 0$, $f$ is computed at counts $(p, g, D)$ if some dyadic straight-line program with divisions with exactly $p$ products, $g$ additions, and $D$ divisions, run on the variables $x_0, \\ldots, x_{n-1}$ in the field $F(x_0, \\ldots, x_{n-1})$, divides only by nonzero rational functions and outputs $f(x_0, \\ldots, x_{n-1})$."
+  },
+  {
+   "id": "least-division-total",
+   "title": "Least total with divisions",
+   "declaration": "QuaternionComplexity.OptimalDivTotal",
+   "informal": "For a predicate $A$ on triples of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g + D \\ge k$ at every triple $(p, g, D)$ at which $A$ holds and $p + g + D = k$ at some such triple."
+  }
+ ]
 }

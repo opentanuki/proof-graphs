@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from tools import check
+from tools import build, check
 
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "0123456789abcdef0123456789abcdef01234567"
@@ -40,8 +40,7 @@ class CheckTest(unittest.TestCase):
         self.write("proof-graph.yml", {"repository": "https://github.com/opentanuki/proof-graph",
                                        "revision": "f" * 40, "exporter_sha256": EXPORTER})
         self.write("projects/demo/project.yml", {"name": "Demo", "reference": "P000001",
-                                                 "repository": {"url": URL, "revision": REVISION},
-                                                 "license": "MIT"})
+                                                 "repository": {"url": URL}, "license": "MIT"})
         self.write("graphs/demo-graph/graph.yml", {"id": "G000001", "slug": "demo-graph", "project": "demo",
                                                    "summary": "A demonstration.",
                                                    "contributors": [{"handle": "someone"}]})
@@ -91,12 +90,43 @@ class CheckTest(unittest.TestCase):
         path.write_text(json.dumps(self.graph), encoding="utf-8")
         self.assertProblem("not in the form the tool writes")
 
+    def test_graphs_keep_their_own_revisions(self):
+        """A graph built from another commit of the project than its neighbours needs no rebuild."""
+        shutil.copytree(self.root / "graphs/demo-graph", self.root / "graphs/older")
+        self.write("graphs/older/graph.yml", {"id": "G000002", "slug": "older", "project": "demo",
+                                              "summary": "An older graph.", "contributors": [{"handle": "someone"}]})
+        manifest, graph = copy.deepcopy(self.manifest), copy.deepcopy(self.graph)
+        manifest["lean"]["repository"]["rev"] = "1" * 40
+        manifest["nodes"][0]["sources"][0]["url"] = f"{URL}/blob/{'1' * 40}/PROOF.md"
+        raw = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+        graph["build"] |= {"repository": {"url": URL, "rev": "1" * 40}, "manifest_sha256": hashlib.sha256(raw).hexdigest()}
+        (self.root / "graphs/older/manifest.json").write_bytes(raw)
+        (self.root / "graphs/older/graph.json").write_text(check.serialized(graph), encoding="utf-8")
+        self.assertEqual(self.problems(), [])
+
     def test_revision_pins(self):
-        self.manifest["lean"]["repository"]["rev"] = "1" * 40
-        self.graph["build"]["repository"]["rev"] = "1" * 40
+        self.manifest["lean"]["repository"]["rev"] = "main"
         self.save()
-        self.assertProblem("lean.repository must name")
-        self.assertProblem("built from another revision")
+        self.assertProblem("lean.repository must name https://github.com/example/demo at a full commit ID")
+        self.assertProblem("built from another revision than the manifest names")
+        self.manifest["lean"]["repository"] = {"url": "https://github.com/example/other", "rev": REVISION}
+        self.save()
+        self.assertProblem("lean.repository must name https://github.com/example/demo")
+
+    def test_stale(self):
+        """Only graphs whose graph.json is missing or older than their manifest need a build."""
+        original = build.ROOT
+        build.ROOT = self.root
+        self.addCleanup(setattr, build, "ROOT", original)
+        self.assertEqual(build.stale(), [])
+        self.manifest["lean"]["repository"]["rev"] = "1" * 40
+        self.save(rehash=False)
+        self.assertEqual(build.stale(), ["demo-graph"])
+        (self.root / "graphs/demo-graph/graph.json").unlink()
+        self.assertEqual(build.stale(), ["demo-graph"])
+        del self.manifest["lean"]["repository"]
+        self.save()
+        self.assertEqual(build.stale(), ["demo-graph"])
 
     def test_source_link_at_other_revision(self):
         self.manifest["nodes"][0]["sources"][0]["url"] = f"{URL}/blob/main/PROOF.md"
@@ -134,8 +164,7 @@ class CheckTest(unittest.TestCase):
         (self.root / "graphs/demo-graph/graph.json").unlink()
         self.assertEqual(self.problems(), ["graphs/demo-graph: missing graph.json"])
         self.write("projects/unused/project.yml", {"name": "Unused", "reference": "P000002",
-                                                   "repository": {"url": URL, "revision": REVISION},
-                                                   "license": "MIT"})
+                                                   "repository": {"url": URL}, "license": "MIT"})
         self.assertProblem("projects/unused: no graph is built from this project")
 
     def test_schema(self):

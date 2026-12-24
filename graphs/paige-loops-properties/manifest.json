@@ -1,0 +1,573 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the Paige loops and the unit octavians",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.LoopsQuasigroups",
+   "Catalogue.Properties.PaigeLoops",
+   "Catalogue.Properties.PaigeLoopAlgebras",
+   "Catalogue.Properties.OctavianUnitLoop",
+   "Catalogue.Properties.OctavianUnitLoopAlgebra",
+   "Catalogue.Properties.Support.UnprovedFoundationsMoufang",
+   "Catalogue.Properties.Support.UnprovedFoundationsOctavian"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-loop",
+   "title": "Loop",
+   "declaration": "OpenTanuki.Structures.Loop",
+   "informal": "A loop is a quasigroup $L$ with an element $1$ such that $1x = x1 = x$ for every $x \\in L$."
+  },
+  {
+   "id": "def-moufang",
+   "title": "Moufang loop",
+   "declaration": "OpenTanuki.Structures.IsMoufangLoop",
+   "informal": "A loop $L$ is a Moufang loop when $(xy)(zx) = x((yz)x)$ for all $x, y, z \\in L$."
+  },
+  {
+   "id": "def-inverse-property",
+   "title": "Inverse property",
+   "declaration": "OpenTanuki.Structures.IsIPLoop",
+   "informal": "A loop $L$ has the inverse property when $x^{\\lambda}(xy) = y$ and $(yx)x^{\\rho} = y$ for all $x, y \\in L$, where $x^{\\lambda} \\coloneqq 1 / x$ and $x^{\\rho} \\coloneqq x \\backslash 1$ are the left and right inverses of $x$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-magma-algebra",
+   "title": "Algebra of a magma",
+   "declaration": "OpenTanuki.Structures.MagmaAlgebra",
+   "informal": "For a commutative ring $R$ and a set $M$ with a multiplication, the algebra $R[M]$ is the free $R$-module with basis $[m]$ for $m \\in M$ and the bilinear product with $[m][m'] \\coloneqq [mm']$."
+  },
+  {
+   "id": "def-simple-loop",
+   "title": "Simple loop",
+   "declaration": "Catalogue.Properties.IsSimpleLoop",
+   "informal": "A loop $L$ is simple when it has more than one element and its only normal subloops are $\\{1\\}$ and $L$."
+  },
+  {
+   "id": "def-octavian-loop",
+   "title": "Loop of unit octavians",
+   "declaration": "Catalogue.OctavianUnitLoop",
+   "informal": "The loop $O_{240}$ consists of the $240$ unit octavians, the octonions $\\pm e_i$ and $\\frac{1}{2}(\\pm e_a \\pm e_b \\pm e_c \\pm e_d)$ for the fourteen index sets of the record, under octonion multiplication, given by its multiplication table in the numbering of the record."
+  },
+  {
+   "id": "def-octavian-loop-algebra",
+   "title": "Algebra of the unit octavians",
+   "declaration": "Catalogue.OctavianUnitLoopAlgebra",
+   "informal": "For a commutative ring $R$, the algebra $R[O_{240}]$ is the algebra of the loop of unit octavians."
+  },
+  {
+   "id": "def-paige-loop-algebra",
+   "title": "Paige loop algebra",
+   "declaration": "Catalogue.PaigeLoopAlgebras",
+   "informal": "For a field $F$ and a commutative ring $R$, the Paige loop algebra is the algebra $R[M^*(F)]$ of the Paige loop."
+  },
+  {
+   "id": "def-zorn",
+   "title": "Split octonions",
+   "declaration": "Catalogue.PaigeLoops.Zorn",
+   "informal": "For a commutative ring $F$, the split octonions $\\mathbb{O}^{\\mathrm{s}}(F)$, the vector matrices $(a, u; v, b)$ with $a, b \\in F$ and $u, v \\in F^3$ under Zorn's product, $(a, u; v, b)(c, w; y, d) \\coloneqq (ac + u \\cdot y,\\; aw + du - v \\times y;\\; cv + by + u \\times w,\\; v \\cdot w + bd)$, with the identity $(1, 0; 0, 1)$ and the conjugation $\\overline{(a, u; v, b)} \\coloneqq (b, -u; -v, a)$."
+  },
+  {
+   "id": "def-norm-one-loop",
+   "title": "Loop of norm-one split octonions",
+   "declaration": "Catalogue.PaigeLoops.NormOneLoop",
+   "informal": "For a commutative ring $F$, the loop $M(F)$ consists of the split octonions $x$ with $x\\bar{x} = \\bar{x}x = 1$, that is, of norm $ab - u \\cdot v = 1$, under Zorn's product."
+  },
+  {
+   "id": "def-sign-congruence",
+   "title": "Congruence modulo the center",
+   "declaration": "Catalogue.PaigeLoops.signCon",
+   "informal": "For a commutative ring $F$, the congruence on $M(F)$ relates $x$ and $y$ when $y = x$ or $y = -x$."
+  },
+  {
+   "id": "def-paige-loop",
+   "title": "Paige loop",
+   "declaration": "Catalogue.PaigeLoops",
+   "informal": "For a field $F$, the Paige loop is the quotient $M^*(F) \\coloneqq M(F)/\\{\\pm 1\\}$ of the loop of norm-one split octonions by the congruence $x \\sim \\pm x$; for the field $\\mathbb{F}_q$ with $q$ elements it is $M^*(q)$."
+  },
+  {
+   "id": "def-diassociative",
+   "title": "Diassociative loop",
+   "declaration": "OpenTanuki.Structures.IsDiassociative",
+   "informal": "A loop $L$ is diassociative when the subloop generated by any two elements $x, y \\in L$ is associative."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "paige-norm-one-moufang",
+   "title": "M(F) is a Moufang loop",
+   "informal": "Let $F$ be a commutative ring, and let $M(F)$ be the loop of norm-one elements of the split octonions $\\mathbb{O}^{\\mathrm{s}}(F)$, the vector matrices $(a, u; v, b)$ with $a, b \\in F$ and $u, v \\in F^3$ under Zorn's product. Then $M(F)$ is a Moufang loop.",
+   "statement": "Catalogue.PaigeLoops.isMoufangLoop_normOneLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "paige-moufang-quotient",
+   "title": "Images of Moufang loops are Moufang",
+   "informal": "Let $L$ be a Moufang loop, let $M$ be a loop, and let $f \\colon L \\to M$ be a surjective map with $f(xy) = f(x)f(y)$. Then $M$ is a Moufang loop.",
+   "statement": "Catalogue.Properties.isMoufangLoop_of_surjective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "paige-moufang",
+   "title": "M*(F) is a Moufang loop",
+   "informal": "Let $F$ be a field. Then the Paige loop $M^*(F) \\coloneqq M(F)/\\{\\pm 1\\}$ is a Moufang loop.",
+   "statement": "Catalogue.PaigeLoops.isMoufangLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000600"
+   ]
+  },
+  {
+   "id": "paige-inverse-property",
+   "title": "M*(F) has the inverse property",
+   "informal": "Let $F$ be a field. Then the Paige loop $M^*(F)$ has the inverse property.",
+   "statement": "Catalogue.PaigeLoops.isIPLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000600"
+   ]
+  },
+  {
+   "id": "paige-not-associative",
+   "title": "M*(F) is not associative",
+   "informal": "Let $F$ be a field, let $e_1, e_2, e_3$ be the unit vectors of $F^3$, and let $x \\coloneqq (1, 0; e_1, 1)$, $y \\coloneqq (1, 0; e_2, 1)$, and $z \\coloneqq (1, 0; e_3, 1)$. Then $(xy)z \\ne \\pm x(yz)$, so the Paige loop $M^*(F)$ is not associative.",
+   "statement": "Catalogue.PaigeLoops.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000600"
+   ]
+  },
+  {
+   "id": "paige-not-commutative",
+   "title": "M*(F) is not commutative",
+   "informal": "Let $F$ be a field, let $e_1$ be the first unit vector of $F^3$, and let $x \\coloneqq (1, e_1; 0, 1)$ and $y \\coloneqq (1, 0; e_1, 1)$. Then $xy \\ne \\pm yx$, so the Paige loop $M^*(F)$ is not commutative.",
+   "statement": "Catalogue.PaigeLoops.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000600"
+   ]
+  },
+  {
+   "id": "paige-magma-unital",
+   "title": "R[M] is unital when M is",
+   "informal": "Let $R$ be a commutative ring, and let $M$ be a set with a unital multiplication. Then the algebra $R[M]$ is unital.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsUnital"
+   ]
+  },
+  {
+   "id": "paige-loop-unital",
+   "title": "Every loop is unital",
+   "informal": "Let $L$ be a loop. Then $L$ is unital, with identity $1$.",
+   "statement": "Catalogue.Properties.isUnital_of_loop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "paige-magma-not-associative",
+   "title": "R[M] is not associative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not associative. Then the algebra $R[M]$ is not associative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "paige-magma-not-commutative",
+   "title": "R[M] is not commutative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not commutative. Then the algebra $R[M]$ is not commutative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "paige-alg-unital",
+   "title": "R[M*(F)] is unital",
+   "informal": "Let $F$ be a field, and let $R$ be a commutative ring. Then the Paige loop algebra $R[M^*(F)]$ is unital.",
+   "statement": "Catalogue.PaigeLoopAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000601"
+   ]
+  },
+  {
+   "id": "paige-alg-not-associative",
+   "title": "R[M*(F)] is not associative",
+   "informal": "Let $F$ be a field, and let $R$ be a nonzero commutative ring. Then the Paige loop algebra $R[M^*(F)]$ is not associative.",
+   "statement": "Catalogue.PaigeLoopAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000601"
+   ]
+  },
+  {
+   "id": "paige-alg-not-commutative",
+   "title": "R[M*(F)] is not commutative",
+   "informal": "Let $F$ be a field, and let $R$ be a nonzero commutative ring. Then the Paige loop algebra $R[M^*(F)]$ is not commutative.",
+   "statement": "Catalogue.PaigeLoopAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000601"
+   ]
+  },
+  {
+   "id": "oct-not-associative",
+   "title": "O₂₄₀ is not associative",
+   "informal": "Let $O_{240}$ be the loop of the $240$ unit octavians. Then $(e_1e_2)e_4 \\ne e_1(e_2e_4)$, so $O_{240}$ is not associative.",
+   "statement": "Catalogue.OctavianUnitLoop.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoop.lean"
+    }
+   ],
+   "catalogue": [
+    "O000612"
+   ]
+  },
+  {
+   "id": "oct-not-commutative",
+   "title": "O₂₄₀ is not commutative",
+   "informal": "Let $O_{240}$ be the loop of the $240$ unit octavians. Then $e_1e_2 \\ne e_2e_1$, so $O_{240}$ is not commutative.",
+   "statement": "Catalogue.OctavianUnitLoop.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoop.lean"
+    }
+   ],
+   "catalogue": [
+    "O000612"
+   ]
+  },
+  {
+   "id": "oct-central-lemma",
+   "title": "A central element of order two gives a normal subloop",
+   "informal": "Let $L$ be a loop with an element $m \\ne 1$ such that $(xm)m = x$, $(am)c = (ac)m$, and $a(cm) = (ac)m$ for all $x, a, c \\in L$, and with an element outside $\\{1, m\\}$. Then $\\{1, m\\}$ is a normal subloop of $L$, so $L$ is not simple.",
+   "statement": "Catalogue.Properties.not_isSimpleLoop_of_central",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "oct-not-simple",
+   "title": "O₂₄₀ is not simple",
+   "informal": "Let $O_{240}$ be the loop of the $240$ unit octavians. Then its center $\\{\\pm 1\\}$ is a normal subloop, so $O_{240}$ is not simple.",
+   "statement": "Catalogue.OctavianUnitLoop.not_isSimpleLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoop.lean"
+    }
+   ],
+   "catalogue": [
+    "O000612"
+   ]
+  },
+  {
+   "id": "oct-alg-unital",
+   "title": "R[O₂₄₀] is unital",
+   "informal": "Let $R$ be a commutative ring. Then the algebra $R[O_{240}]$ of the loop of unit octavians is unital.",
+   "statement": "Catalogue.OctavianUnitLoopAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoopAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000613"
+   ]
+  },
+  {
+   "id": "oct-alg-not-associative",
+   "title": "R[O₂₄₀] is not associative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the algebra $R[O_{240}]$ of the loop of unit octavians is not associative.",
+   "statement": "Catalogue.OctavianUnitLoopAlgebra.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoopAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000613"
+   ]
+  },
+  {
+   "id": "oct-alg-not-commutative",
+   "title": "R[O₂₄₀] is not commutative",
+   "informal": "Let $R$ be a nonzero commutative ring. Then the algebra $R[O_{240}]$ of the loop of unit octavians is not commutative.",
+   "statement": "Catalogue.OctavianUnitLoopAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoopAlgebra.lean"
+    }
+   ],
+   "catalogue": [
+    "O000613"
+   ]
+  },
+  {
+   "id": "pl-moufang-cycle",
+   "title": "Associating triples rotate",
+   "informal": "Let $L$ be a Moufang loop and let $x, y, z \\in L$ with $(xy)z = x(yz)$. Then $(yz)x^{-1} = y(zx^{-1})$.",
+   "statement": "Catalogue.Properties.Moufang.assoc_cycle_inv",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Assoc",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "pl-moufang-semi",
+   "title": "An inner mapping is a semi-automorphism",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $\\alpha(w) := (xy)^{-1}(x(yw))$. Then $\\alpha(u(vu)) = \\alpha(u)(\\alpha(v)\\alpha(u))$ for all $u, v \\in L$.",
+   "statement": "Catalogue.Properties.Moufang.innerMap_semi",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "pl-moufang-inv-right",
+   "title": "Associating triples allow an inverse",
+   "informal": "Let $L$ be a Moufang loop and let $x, y, z \\in L$ with $(xy)z = x(yz)$. Then $(xy)z^{-1} = x(yz^{-1})$.",
+   "statement": "Catalogue.Properties.Moufang.assoc_inv_right",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Assoc",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "pl-moufang-gen",
+   "title": "Three of x, y and their inverses associate",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $a, b, c \\in \\{x, x^{-1}, y, y^{-1}\\}$. Then $(ab)c = a(bc)$.",
+   "statement": "Catalogue.Properties.Moufang.assoc_of_gen",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Gen",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "pl-moufang-lr",
+   "title": "Right and left products agree",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $u_1, \\ldots, u_k \\in \\{x, x^{-1}, y, y^{-1}\\}$. Then $u_1(u_2(\\cdots u_k)) = ((u_1u_2)\\cdots)u_k$.",
+   "statement": "Catalogue.Properties.Moufang.lprod_eq_rprod",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Gen",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "pl-moufang-append",
+   "title": "Products of lists multiply",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $u, v$ be lists over $\\{x, x^{-1}, y, y^{-1}\\}$ with right-associated products $\\ell(u), \\ell(v)$. Then $\\ell(u)\\ell(v) = \\ell(uv)$.",
+   "statement": "Catalogue.Properties.Moufang.lprod_append",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Gen",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "pl-moufang-theorem",
+   "title": "Moufang's theorem: Moufang loops are diassociative",
+   "informal": "Let $L$ be a Moufang loop. Then $L$ is diassociative: any two elements generate an associative subloop.",
+   "statement": "Catalogue.Properties.Moufang.isDiassociative_of_isMoufangLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "pl-diassociative",
+   "title": "M*(F) is diassociative",
+   "informal": "Let $F$ be a field. Then the Paige loop $M^*(F)$ is diassociative.",
+   "statement": "Catalogue.PaigeLoops.isDiassociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/PaigeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000600"
+   ]
+  },
+  {
+   "id": "oct-alt-moufang",
+   "title": "Alternative rings satisfy the Moufang identity",
+   "informal": "Let $A$ be an alternative ring, possibly without identity. Then $(xy)(zx) = x((yz)x)$ for all $x, y, z \\in A$.",
+   "statement": "Catalogue.Properties.Octavian.moufang_of_isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsOctavian.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAlternative"
+   ]
+  },
+  {
+   "id": "oct-to-oct-mul",
+   "title": "Unit octavians multiply as octonions",
+   "informal": "Let $x, y$ be unit octavians, and let $u_x, u_y$ be the octonions over $\\mathbb{Q}$ with their coordinates. Then $u_{xy} = u_x u_y$.",
+   "statement": "Catalogue.Properties.Octavian.toOct_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsOctavian.lean"
+    }
+   ]
+  },
+  {
+   "id": "oct-to-oct-injective",
+   "title": "Distinct unit octavians are distinct octonions",
+   "informal": "Let $x, y$ be unit octavians with $u_x = u_y$. Then $x = y$.",
+   "statement": "Catalogue.Properties.Octavian.toOct_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsOctavian.lean"
+    }
+   ]
+  },
+  {
+   "id": "oct-moufang",
+   "title": "O_240 is a Moufang loop",
+   "informal": "The loop $O_{240}$ of the unit octavians satisfies $(xy)(zx) = x((yz)x)$ for all $x, y, z \\in O_{240}$.",
+   "statement": "Catalogue.OctavianUnitLoop.isMoufangLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoop.lean"
+    }
+   ],
+   "catalogue": [
+    "O000612"
+   ]
+  },
+  {
+   "id": "oct-diassociative",
+   "title": "O_240 is diassociative",
+   "informal": "The loop $O_{240}$ of the unit octavians is diassociative.",
+   "statement": "Catalogue.OctavianUnitLoop.isDiassociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OctavianUnitLoop.lean"
+    }
+   ],
+   "catalogue": [
+    "O000612"
+   ]
+  }
+ ]
+}

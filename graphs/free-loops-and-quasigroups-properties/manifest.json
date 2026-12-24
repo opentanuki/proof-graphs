@@ -1,0 +1,743 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the free loops and quasigroups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.LoopsQuasigroups",
+   "Catalogue.Properties.FreeQuasigroups",
+   "Catalogue.Properties.FreeLoops",
+   "Catalogue.Properties.FreeCommutativeMoufangLoopsExponent3",
+   "Catalogue.Properties.FreeCommutativeMoufangLoopAlgebrasExponent3",
+   "Catalogue.Properties.FreeLoopAlgebras",
+   "Catalogue.Properties.FreeQuasigroupAlgebras",
+   "Catalogue.Properties.Support.UnprovedFoundationsMoufang"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-quasigroup",
+   "title": "Quasigroup",
+   "declaration": "OpenTanuki.Structures.Quasigroup",
+   "informal": "A quasigroup is a set $Q$ with a multiplication and two divisions $a \\backslash b$ and $a / b$ such that $a(a \\backslash b) = b$, $a \\backslash (ab) = b$, $(a / b)b = a$, and $(ab) / b = a$ for all $a, b \\in Q$."
+  },
+  {
+   "id": "def-loop",
+   "title": "Loop",
+   "declaration": "OpenTanuki.Structures.Loop",
+   "informal": "A loop is a quasigroup $L$ with an element $1$ such that $1x = x1 = x$ for every $x \\in L$."
+  },
+  {
+   "id": "def-moufang",
+   "title": "Moufang loop",
+   "declaration": "OpenTanuki.Structures.IsMoufangLoop",
+   "informal": "A loop $L$ is a Moufang loop when $(xy)(zx) = x((yz)x)$ for all $x, y, z \\in L$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-idempotent",
+   "title": "Idempotent",
+   "declaration": "Catalogue.Properties.IsIdempotent",
+   "informal": "A set $A$ with a multiplication is idempotent when $xx = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-magma-algebra",
+   "title": "Algebra of a magma",
+   "declaration": "OpenTanuki.Structures.MagmaAlgebra",
+   "informal": "For a commutative ring $R$ and a set $M$ with a multiplication, the algebra $R[M]$ is the free $R$-module with basis $[m]$ for $m \\in M$ and the bilinear product with $[m][m'] \\coloneqq [mm']$."
+  },
+  {
+   "id": "def-free-loop-algebra",
+   "title": "Free loop algebra",
+   "declaration": "Catalogue.FreeLoopAlgebras",
+   "informal": "For $k \\in \\mathbb{N}$ and a commutative ring $R$, the free loop algebra is the algebra of the free loop on $k$ generators."
+  },
+  {
+   "id": "def-free-quasigroup-algebra",
+   "title": "Free quasigroup algebra",
+   "declaration": "Catalogue.FreeQuasigroupAlgebras",
+   "informal": "For $k \\in \\mathbb{N}$ and a commutative ring $R$, the free quasigroup algebra is the algebra of the free quasigroup on $k$ generators."
+  },
+  {
+   "id": "def-fcml-algebra",
+   "title": "Algebra of the free commutative Moufang loop",
+   "declaration": "Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3",
+   "informal": "For $n \\in \\mathbb{N}$ and a commutative ring $R$, the algebra $R[F_n]$ is the algebra of the free commutative Moufang loop $F_n$ of exponent three."
+  },
+  {
+   "id": "def-quasigroup-term",
+   "title": "Quasigroup terms",
+   "declaration": "Catalogue.QuasigroupTerm",
+   "informal": "For a set $\\alpha$ of variables, the quasigroup terms are the variables and the formal products $s \\cdot t$, left divisions $s \\backslash t$, and right divisions $s / t$ of terms."
+  },
+  {
+   "id": "def-presented-quasigroup",
+   "title": "Presented quasigroup",
+   "declaration": "Catalogue.PresentedQuasigroup",
+   "informal": "For a set $\\alpha$ of variables and a relation $E$ on terms, the quasigroup presented by $\\alpha$ and $E$ is the set of terms modulo the smallest congruence that contains the pairs of $E$ and the quasigroup axioms $s(s \\backslash t) \\sim t$, $s \\backslash (st) \\sim t$, $(s / t)t \\sim s$, and $(st) / t \\sim s$."
+  },
+  {
+   "id": "def-presented-loop",
+   "title": "Presented loop",
+   "declaration": "Catalogue.PresentedLoop",
+   "informal": "For a set $\\beta$ of generators and a relation $E$ on terms over $\\beta$ and an extra variable $1$, the loop presented by $\\beta$ and $E$ is the quasigroup presented by these variables, the identity laws $1 \\cdot s \\sim s \\sim s \\cdot 1$, and $E$."
+  },
+  {
+   "id": "def-free-quasigroup",
+   "title": "Free quasigroup",
+   "declaration": "Catalogue.FreeQuasigroups",
+   "informal": "For $k \\in \\mathbb{N}$, the free quasigroup on $k$ generators $x_1, \\ldots, x_k$ is the quasigroup presented by them and no relations."
+  },
+  {
+   "id": "def-free-loop",
+   "title": "Free loop",
+   "declaration": "Catalogue.FreeLoops",
+   "informal": "For $k \\in \\mathbb{N}$, the free loop on $k$ generators $x_1, \\ldots, x_k$ is the loop presented by them and no relations."
+  },
+  {
+   "id": "def-fcml-laws",
+   "title": "Laws of commutative Moufang loops of exponent three",
+   "declaration": "Catalogue.FreeCommutativeMoufangLoopsExponent3.laws",
+   "informal": "For $n \\in \\mathbb{N}$, the laws are the pairs $ab \\sim ba$, $(ab)(ca) \\sim a((bc)a)$, and $a(aa) \\sim 1$ for all terms $a, b, c$ over the generators $x_1, \\ldots, x_n$ and $1$."
+  },
+  {
+   "id": "def-fcml",
+   "title": "Free commutative Moufang loop of exponent three",
+   "declaration": "Catalogue.FreeCommutativeMoufangLoopsExponent3",
+   "informal": "For $n \\in \\mathbb{N}$, the free commutative Moufang loop $F_n$ of exponent three is the loop presented by the generators $x_1, \\ldots, x_n$ and these laws."
+  },
+  {
+   "id": "def-affine-quasigroup",
+   "title": "Affine quasigroup",
+   "declaration": "Catalogue.AffineQuasigroups",
+   "informal": "For a commutative ring $A$, units $a, b$ of $A$, and $c \\in A$, the affine quasigroup $\\mathrm{Aff}(A; a, b, c)$ is the set $A$ with the product $x \\cdot y \\coloneqq ax + by + c$."
+  },
+  {
+   "id": "def-loop-five",
+   "title": "A loop of order five",
+   "declaration": "Catalogue.Properties.LoopFive",
+   "informal": "The loop of order five on $\\{0, 1, 2, 3, 4\\}$ with identity $0$ and the rows $01234$, $12043$, $23401$, $34120$, $40312$ of its multiplication table."
+  },
+  {
+   "id": "def-cml81",
+   "title": "The commutative Moufang loop of order 81",
+   "declaration": "Catalogue.Properties.CML81",
+   "informal": "The loop on $(\\mathbb{Z}/3)^4$ with the product $x \\circ y \\coloneqq (x_1 + y_1, x_2 + y_2, x_3 + y_3, x_4 + y_4 + (x_3 - y_3)(x_1y_2 - x_2y_1))$ and identity $0$."
+  },
+  {
+   "id": "def-diassociative",
+   "title": "Diassociative loop",
+   "declaration": "OpenTanuki.Structures.IsDiassociative",
+   "informal": "A loop $L$ is diassociative when the subloop generated by any two elements $x, y \\in L$ is associative."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "free-z3-witness",
+   "title": "A nonassociative triple in ℤ/3 with 2x + y",
+   "informal": "Let $Z_3$ be the quasigroup $\\mathbb{Z}/3$ with the product $x \\cdot y \\coloneqq 2x + y$. Then $(1 \\cdot 1) \\cdot 1 = 1$ and $1 \\cdot (1 \\cdot 1) = 2$ in $Z_3$.",
+   "statement": "Catalogue.FreeQuasigroups.z3_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "free-z3-not-idempotent",
+   "title": "1 · 1 ≠ 1 in ℤ/3 with 2x + y",
+   "informal": "Let $Z_3$ be the quasigroup $\\mathbb{Z}/3$ with the product $x \\cdot y \\coloneqq 2x + y$. Then $1 \\cdot 1 = 0$ in $Z_3$.",
+   "statement": "Catalogue.FreeQuasigroups.z3_not_idempotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "free-integer-terms",
+   "title": "Terms take every integer value",
+   "informal": "Let $\\alpha$ be a set of variables, let $g$ be an assignment of elements of the multiplicative group of the integers to the variables, and let $a$ be a variable with $g(a) = 1$. Then every integer is the value under $g$ of some quasigroup term.",
+   "statement": "Catalogue.Properties.FreeTerms.exists_eval_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fq-not-associative",
+   "title": "The free quasigroup is not associative",
+   "informal": "Let $k \\ge 1$. Then the free quasigroup on $k$ generators is not associative: $(x_1x_1)x_1 \\ne x_1(x_1x_1)$.",
+   "statement": "Catalogue.FreeQuasigroups.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000618"
+   ]
+  },
+  {
+   "id": "fq-not-commutative",
+   "title": "The free quasigroup is not commutative",
+   "informal": "Let $k \\ge 1$. Then the free quasigroup on $k$ generators is not commutative: the products of $x_1x_1$ and $x_1$ in the two orders differ.",
+   "statement": "Catalogue.FreeQuasigroups.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000618"
+   ]
+  },
+  {
+   "id": "fq-not-idempotent",
+   "title": "The free quasigroup is not idempotent",
+   "informal": "Let $k \\ge 1$. Then the free quasigroup on $k$ generators is not idempotent: $x_1x_1 \\ne x_1$.",
+   "statement": "Catalogue.FreeQuasigroups.not_isIdempotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000618"
+   ]
+  },
+  {
+   "id": "fq-infinite",
+   "title": "The free quasigroup is infinite",
+   "informal": "Let $k \\ge 1$. Then the free quasigroup on $k$ generators is infinite.",
+   "statement": "Catalogue.FreeQuasigroups.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000618"
+   ]
+  },
+  {
+   "id": "free-loop-five-witness",
+   "title": "(aa)a ≠ a(aa) in a loop of order five",
+   "informal": "Let $L_5$ be the loop of order five with identity $0$ and the rows $01234$, $12043$, $23401$, $34120$, $40312$ of its multiplication table, and let $a \\coloneqq 1$. Then $(aa)a = 3$ and $a(aa) = 0$ in $L_5$.",
+   "statement": "Catalogue.Properties.loopFive_witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fl-not-associative",
+   "title": "The free loop is not associative",
+   "informal": "Let $k \\ge 1$. Then the free loop on $k$ generators is not associative: $(x_1x_1)x_1 \\ne x_1(x_1x_1)$.",
+   "statement": "Catalogue.FreeLoops.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000616"
+   ]
+  },
+  {
+   "id": "fl-not-commutative",
+   "title": "The free loop is not commutative",
+   "informal": "Let $k \\ge 1$. Then the free loop on $k$ generators is not commutative: the products of $x_1x_1$ and $x_1$ in the two orders differ.",
+   "statement": "Catalogue.FreeLoops.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000616"
+   ]
+  },
+  {
+   "id": "fl-infinite",
+   "title": "The free loop is infinite",
+   "informal": "Let $k \\ge 1$. Then the free loop on $k$ generators is infinite.",
+   "statement": "Catalogue.FreeLoops.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLoops.lean"
+    }
+   ],
+   "catalogue": [
+    "O000616"
+   ]
+  },
+  {
+   "id": "fl-unital",
+   "title": "The free loop is unital",
+   "informal": "Let $k \\in \\mathbb{N}$. Then the free loop on $k$ generators is unital.",
+   "statement": "Catalogue.FreeLoops.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLoops.lean"
+    }
+   ]
+  },
+  {
+   "id": "fcml-commutative",
+   "title": "F_n is commutative",
+   "informal": "Let $n \\in \\mathbb{N}$. Then the free commutative Moufang loop $F_n$ of exponent three is commutative.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopsExponent3.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopsExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000610"
+   ]
+  },
+  {
+   "id": "fcml-moufang",
+   "title": "F_n is a Moufang loop",
+   "informal": "Let $n \\in \\mathbb{N}$. Then the free commutative Moufang loop $F_n$ of exponent three is a Moufang loop.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopsExponent3.isMoufangLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopsExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000610"
+   ]
+  },
+  {
+   "id": "fcml-exponent-three",
+   "title": "x(xx) = 1 in F_n",
+   "informal": "Let $n \\in \\mathbb{N}$, and let $x \\in F_n$. Then $x(xx) = 1$.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopsExponent3.mul_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopsExponent3.lean"
+    }
+   ]
+  },
+  {
+   "id": "cml81-commutative",
+   "title": "The loop of order 81 is commutative",
+   "informal": "Let $C_{81}$ be the loop on $(\\mathbb{Z}/3)^4$ with the product $x \\circ y \\coloneqq (x_1 + y_1, x_2 + y_2, x_3 + y_3, x_4 + y_4 + (x_3 - y_3)(x_1y_2 - x_2y_1))$. Then $C_{81}$ is commutative.",
+   "statement": "Catalogue.Properties.CML81.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cml81-moufang",
+   "title": "The loop of order 81 is a Moufang loop",
+   "informal": "Let $C_{81}$ be the loop on $(\\mathbb{Z}/3)^4$ with the product $x \\circ y \\coloneqq (x_1 + y_1, x_2 + y_2, x_3 + y_3, x_4 + y_4 + (x_3 - y_3)(x_1y_2 - x_2y_1))$. Then $C_{81}$ is a Moufang loop.",
+   "statement": "Catalogue.Properties.CML81.isMoufangLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cml81-exponent-three",
+   "title": "x(xx) = 1 in the loop of order 81",
+   "informal": "Let $C_{81}$ be the loop on $(\\mathbb{Z}/3)^4$ with the product $x \\circ y \\coloneqq (x_1 + y_1, x_2 + y_2, x_3 + y_3, x_4 + y_4 + (x_3 - y_3)(x_1y_2 - x_2y_1))$, and let $x \\in C_{81}$. Then $x \\circ (x \\circ x) = 0$.",
+   "statement": "Catalogue.Properties.CML81.mul_mul_self",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "cml81-witness",
+   "title": "A nonassociative triple in the loop of order 81",
+   "informal": "Let $C_{81}$ be the loop on $(\\mathbb{Z}/3)^4$ with the product $x \\circ y \\coloneqq (x_1 + y_1, x_2 + y_2, x_3 + y_3, x_4 + y_4 + (x_3 - y_3)(x_1y_2 - x_2y_1))$, and let $e_1, e_2, e_3$ be its first three unit vectors. Then $(e_1 \\circ e_2) \\circ e_3 = (1, 1, 1, 0)$ and $e_1 \\circ (e_2 \\circ e_3) = (1, 1, 1, 2)$.",
+   "statement": "Catalogue.Properties.CML81.witness",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "fcml-not-associative",
+   "title": "F_n is not associative for n ≥ 3",
+   "informal": "Let $n \\ge 3$. Then the free commutative Moufang loop $F_n$ of exponent three is not associative: $(x_1x_2)x_3 \\ne x_1(x_2x_3)$.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopsExponent3.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopsExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000610"
+   ]
+  },
+  {
+   "id": "free-magma-unital",
+   "title": "R[M] is unital when M is",
+   "informal": "Let $R$ be a commutative ring, and let $M$ be a set with a unital multiplication. Then the algebra $R[M]$ is unital.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isUnital",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsUnital"
+   ]
+  },
+  {
+   "id": "free-loop-unital",
+   "title": "Every loop is unital",
+   "informal": "Let $L$ be a loop. Then $L$ is unital, with identity $1$.",
+   "statement": "Catalogue.Properties.isUnital_of_loop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "free-magma-not-associative",
+   "title": "R[M] is not associative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not associative. Then the algebra $R[M]$ is not associative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "free-magma-commutative",
+   "title": "R[M] is commutative when M is",
+   "informal": "Let $R$ be a commutative ring, and let $M$ be a set with a commutative multiplication. Then the algebra $R[M]$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "free-magma-not-commutative",
+   "title": "R[M] is not commutative when M is not",
+   "informal": "Let $R$ be a nonzero commutative ring, and let $M$ be a set with a multiplication that is not commutative. Then the algebra $R[M]$ is not commutative.",
+   "statement": "Catalogue.Properties.MagmaAlgebra.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LoopsQuasigroups.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "fla-unital",
+   "title": "R[L_k] is unital",
+   "informal": "Let $k \\in \\mathbb{N}$, and let $R$ be a commutative ring. Then the free loop algebra on $k$ generators over $R$ is unital.",
+   "statement": "Catalogue.FreeLoopAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000617"
+   ]
+  },
+  {
+   "id": "fla-not-associative",
+   "title": "R[L_k] is not associative",
+   "informal": "Let $k \\ge 1$, and let $R$ be a nonzero commutative ring. Then the free loop algebra on $k$ generators over $R$ is not associative.",
+   "statement": "Catalogue.FreeLoopAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000617"
+   ]
+  },
+  {
+   "id": "fla-not-commutative",
+   "title": "R[L_k] is not commutative",
+   "informal": "Let $k \\ge 1$, and let $R$ be a nonzero commutative ring. Then the free loop algebra on $k$ generators over $R$ is not commutative.",
+   "statement": "Catalogue.FreeLoopAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeLoopAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000617"
+   ]
+  },
+  {
+   "id": "fqa-not-associative",
+   "title": "R[Q_k] is not associative",
+   "informal": "Let $k \\ge 1$, and let $R$ be a nonzero commutative ring. Then the free quasigroup algebra on $k$ generators over $R$ is not associative.",
+   "statement": "Catalogue.FreeQuasigroupAlgebras.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000619"
+   ]
+  },
+  {
+   "id": "fqa-not-commutative",
+   "title": "R[Q_k] is not commutative",
+   "informal": "Let $k \\ge 1$, and let $R$ be a nonzero commutative ring. Then the free quasigroup algebra on $k$ generators over $R$ is not commutative.",
+   "statement": "Catalogue.FreeQuasigroupAlgebras.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeQuasigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000619"
+   ]
+  },
+  {
+   "id": "fcml-alg-unital",
+   "title": "R[F_n] is unital",
+   "informal": "Let $n \\in \\mathbb{N}$, and let $R$ be a commutative ring. Then the algebra $R[F_n]$ of the free commutative Moufang loop of exponent three is unital.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopAlgebrasExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000611"
+   ]
+  },
+  {
+   "id": "fcml-alg-commutative",
+   "title": "R[F_n] is commutative",
+   "informal": "Let $n \\in \\mathbb{N}$, and let $R$ be a commutative ring. Then the algebra $R[F_n]$ of the free commutative Moufang loop of exponent three is commutative.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopAlgebrasExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000611"
+   ]
+  },
+  {
+   "id": "fcml-alg-not-associative",
+   "title": "R[F_n] is not associative for n ≥ 3",
+   "informal": "Let $n \\ge 3$, and let $R$ be a nonzero commutative ring. Then the algebra $R[F_n]$ of the free commutative Moufang loop of exponent three is not associative.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopAlgebrasExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000611"
+   ]
+  },
+  {
+   "id": "fcml-moufang-cycle",
+   "title": "Associating triples rotate",
+   "informal": "Let $L$ be a Moufang loop and let $x, y, z \\in L$ with $(xy)z = x(yz)$. Then $(yz)x^{-1} = y(zx^{-1})$.",
+   "statement": "Catalogue.Properties.Moufang.assoc_cycle_inv",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Assoc",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "fcml-moufang-semi",
+   "title": "An inner mapping is a semi-automorphism",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $\\alpha(w) := (xy)^{-1}(x(yw))$. Then $\\alpha(u(vu)) = \\alpha(u)(\\alpha(v)\\alpha(u))$ for all $u, v \\in L$.",
+   "statement": "Catalogue.Properties.Moufang.innerMap_semi",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "fcml-moufang-inv-right",
+   "title": "Associating triples allow an inverse",
+   "informal": "Let $L$ be a Moufang loop and let $x, y, z \\in L$ with $(xy)z = x(yz)$. Then $(xy)z^{-1} = x(yz^{-1})$.",
+   "statement": "Catalogue.Properties.Moufang.assoc_inv_right",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Assoc",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "fcml-moufang-gen",
+   "title": "Three of x, y and their inverses associate",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $a, b, c \\in \\{x, x^{-1}, y, y^{-1}\\}$. Then $(ab)c = a(bc)$.",
+   "statement": "Catalogue.Properties.Moufang.assoc_of_gen",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Gen",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "fcml-moufang-lr",
+   "title": "Right and left products agree",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $u_1, \\ldots, u_k \\in \\{x, x^{-1}, y, y^{-1}\\}$. Then $u_1(u_2(\\cdots u_k)) = ((u_1u_2)\\cdots)u_k$.",
+   "statement": "Catalogue.Properties.Moufang.lprod_eq_rprod",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Gen",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "fcml-moufang-append",
+   "title": "Products of lists multiply",
+   "informal": "Let $L$ be a Moufang loop, let $x, y \\in L$, and let $u, v$ be lists over $\\{x, x^{-1}, y, y^{-1}\\}$ with right-associated products $\\ell(u), \\ell(v)$. Then $\\ell(u)\\ell(v) = \\ell(uv)$.",
+   "statement": "Catalogue.Properties.Moufang.lprod_append",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.Moufang.Gen",
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "fcml-moufang-theorem",
+   "title": "Moufang's theorem: Moufang loops are diassociative",
+   "informal": "Let $L$ be a Moufang loop. Then $L$ is diassociative: any two elements generate an associative subloop.",
+   "statement": "Catalogue.Properties.Moufang.isDiassociative_of_isMoufangLoop",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedFoundationsMoufang.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsMoufangLoop"
+   ]
+  },
+  {
+   "id": "fcml-diassociative",
+   "title": "F_n is diassociative",
+   "informal": "Let $n \\geq 0$. Then the free commutative Moufang loop $F_n$ of exponent three is diassociative.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopsExponent3.isDiassociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopsExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000610"
+   ]
+  },
+  {
+   "id": "fcml-generated",
+   "title": "F_n is generated by its generators",
+   "informal": "Let $n \\geq 0$ and let $s$ be a subset of $F_n$ containing the generators $x_1, \\ldots, x_n$. Then every element of $F_n$ lies in the subloop generated by $s$.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopsExponent3.mem_closure_of_gen",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopsExponent3.lean"
+    }
+   ]
+  },
+  {
+   "id": "fcml-associative",
+   "title": "F_n is associative for n at most 2",
+   "informal": "Let $n \\leq 2$. Then the free commutative Moufang loop $F_n$ of exponent three is associative.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopsExponent3.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopsExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000610"
+   ]
+  },
+  {
+   "id": "fcmla-associative",
+   "title": "R[F_n] is associative for n at most 2",
+   "informal": "Let $n \\leq 2$ and let $R$ be a commutative ring. Then the algebra $R[F_n]$ is associative.",
+   "statement": "Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FreeCommutativeMoufangLoopAlgebrasExponent3.lean"
+    }
+   ],
+   "catalogue": [
+    "O000611"
+   ]
+  }
+ ]
+}

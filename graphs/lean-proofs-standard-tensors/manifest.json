@@ -1,0 +1,1228 @@
+{
+ "schema_version": 1,
+ "title": "Standard tensors and algebras in the lean-proofs framework",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Algebra.AlderStrassen",
+   "OpenTanuki.Algebra.Division",
+   "OpenTanuki.Algebra.Interpolation",
+   "OpenTanuki.Algebra.MaximalIdeals",
+   "OpenTanuki.Algebra.Product",
+   "OpenTanuki.Algebra.RadicalRank",
+   "OpenTanuki.Algebra.SimpleRank",
+   "OpenTanuki.Algebra.Structure",
+   "OpenTanuki.Algebra.Wedderburn",
+   "OpenTanuki.Bilinear",
+   "OpenTanuki.Bilinear.MatrixUnits",
+   "OpenTanuki.Bilinear.Separation",
+   "OpenTanuki.Bilinear.Substitution",
+   "OpenTanuki.Bilinear.TermSpan",
+   "OpenTanuki.Border.Approximation",
+   "OpenTanuki.Border.Basic",
+   "OpenTanuki.Border.Degeneration",
+   "OpenTanuki.Border.Flattening",
+   "OpenTanuki.Border.KoszulDegree",
+   "OpenTanuki.Border.ModeFlattening",
+   "OpenTanuki.Border.Powers",
+   "OpenTanuki.Border.SecantFrame",
+   "OpenTanuki.Border.SkewFrame",
+   "OpenTanuki.Border.SliceFlattening",
+   "OpenTanuki.Border.Specialization",
+   "OpenTanuki.Border.Transform",
+   "OpenTanuki.Border.ValuationFrame",
+   "OpenTanuki.Border.WeightedFrame",
+   "OpenTanuki.Border.YoungFlattening",
+   "OpenTanuki.Complexity.BaurStrassen",
+   "OpenTanuki.Complexity.BilinearRank",
+   "OpenTanuki.Complexity.Construction",
+   "OpenTanuki.Complexity.Degree",
+   "OpenTanuki.Complexity.Division",
+   "OpenTanuki.Complexity.DivisionConstruction",
+   "OpenTanuki.Complexity.DivisionElimination",
+   "OpenTanuki.Complexity.Dyadic",
+   "OpenTanuki.Complexity.Morgenstern",
+   "OpenTanuki.Complexity.Nonscalar",
+   "OpenTanuki.Complexity.Pareto",
+   "OpenTanuki.Complexity.RationalTaylor",
+   "OpenTanuki.Complexity.StraightLine",
+   "OpenTanuki.Complexity.Taylor",
+   "OpenTanuki.Complexity.TruncatedSeries",
+   "OpenTanuki.Polynomial.Apolarity",
+   "OpenTanuki.Polynomial.BilinearZero",
+   "OpenTanuki.Polynomial.Cactus",
+   "OpenTanuki.Polynomial.FilteredExtension",
+   "OpenTanuki.Polynomial.HilbertFunction",
+   "OpenTanuki.Polynomial.Waring",
+   "OpenTanuki.Standard.AsymptoticSum",
+   "OpenTanuki.Standard.BatchedMultiplication",
+   "OpenTanuki.Standard.Blaeser",
+   "OpenTanuki.Standard.BlaeserNormalized",
+   "OpenTanuki.Standard.BlaeserOutput",
+   "OpenTanuki.Standard.BlaeserRectangular",
+   "OpenTanuki.Standard.BlaeserWitness",
+   "OpenTanuki.Standard.BorderRankTwo",
+   "OpenTanuki.Standard.CayleyDickson",
+   "OpenTanuki.Standard.Chudnovsky",
+   "OpenTanuki.Standard.ColumnFlag",
+   "OpenTanuki.Standard.ColumnFlagConstruction",
+   "OpenTanuki.Standard.Convolution",
+   "OpenTanuki.Standard.CoppersmithWinograd",
+   "OpenTanuki.Standard.CoppersmithWinogradLaser",
+   "OpenTanuki.Standard.Exponent",
+   "OpenTanuki.Standard.GroupAlgebra",
+   "OpenTanuki.Standard.Laser",
+   "OpenTanuki.Standard.LaserExponent",
+   "OpenTanuki.Standard.MatrixMultiplication",
+   "OpenTanuki.Standard.MatrixMulTwoCertificate",
+   "OpenTanuki.Standard.MatrixMulTwoFrame",
+   "OpenTanuki.Standard.Quotient",
+   "OpenTanuki.Standard.Strassen",
+   "OpenTanuki.Standard.TwoByTwo",
+   "OpenTanuki.Standard.WalshHadamard",
+   "OpenTanuki.Tensor.Basic",
+   "OpenTanuki.Tensor.FamilySum",
+   "OpenTanuki.Tensor.Flattening",
+   "OpenTanuki.Tensor.IntRank",
+   "OpenTanuki.Tensor.Koszul",
+   "OpenTanuki.Tensor.Kronecker",
+   "OpenTanuki.Tensor.KroneckerTransform",
+   "OpenTanuki.Tensor.Power",
+   "OpenTanuki.Tensor.PowerIndex",
+   "OpenTanuki.Tensor.Rank",
+   "OpenTanuki.Tensor.SparseDecomposition",
+   "OpenTanuki.Tensor.SparsePivot",
+   "OpenTanuki.Tensor.Substitution",
+   "OpenTanuki.Tensor.Sum",
+   "OpenTanuki.Tensor.Transform",
+   "OpenTanuki.Tensor.Young"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "border-rank-le-asymptotic-sum",
+   "title": "Schönhage's asymptotic sum inequality",
+   "statement": "OpenTanuki.BorderRankLE.asymptoticSum",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/AsymptoticSum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/AsymptoticSum.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.BorderRankLE"
+   ],
+   "informal": "Let $F$ be a field and let $\\langle m_i, n_i, p_i \\rangle$, for $i$ in a finite set $I$, be matrix multiplication tensors with all dimensions positive whose direct sum has border rank at most $r$. Then $\\sum_{i \\in I} (m_i n_i p_i)^{\\omega/3} \\le r$, where $\\omega$ is the exponent of matrix multiplication over $F$."
+  },
+  {
+   "id": "border-rank-le-mat-mul-exponent-le-of-tau",
+   "title": "Exponent bound from the asymptotic sum",
+   "statement": "OpenTanuki.BorderRankLE.matMulExponent_le_of_tau",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/AsymptoticSum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/AsymptoticSum.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.BorderRankLE"
+   ],
+   "informal": "Let $F$ be a field, let $\\langle m_i, n_i, p_i \\rangle$, for $i$ in a finite set $I$, be matrix multiplication tensors with all dimensions positive and some $m_i n_i p_i > 1$, suppose their direct sum has border rank at most $r$, and let $\\tau$ be a real number with $r \\le \\sum_{i \\in I} (m_i n_i p_i)^\\tau$. Then $\\omega \\le 3\\tau$, where $\\omega$ is the exponent of matrix multiplication over $F$."
+  },
+  {
+   "id": "asymptotic-sum-border-rank",
+   "title": "Asymptotic sum bound by border rank",
+   "statement": "OpenTanuki.asymptoticSum_borderRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/AsymptoticSum.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/AsymptoticSum.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $\\langle m_i, n_i, p_i \\rangle$, for $i$ in a finite set $I$, be matrix multiplication tensors with all dimensions positive. Then $\\sum_{i \\in I} (m_i n_i p_i)^{\\omega/3}$ is at most the border rank of the direct sum of these tensors, where $\\omega$ is the exponent of matrix multiplication over $F$."
+  },
+  {
+   "id": "batch-volume-le-tensor-rank",
+   "title": "Volume bound for batched multiplication",
+   "statement": "OpenTanuki.batch_volume_le_tensorRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BatchedMultiplication.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BatchedMultiplication.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $B \\ge 0$, and let $m, n, p \\ge 1$. Then $B (mnp)^{\\omega/3}$ is at most the tensor rank of the direct sum of $B$ copies of $\\langle m, n, p \\rangle$, where $\\omega$ is the exponent of matrix multiplication over $F$."
+  },
+  {
+   "id": "mat-mul-exponent-bound-of-pow",
+   "title": "Exponent bound from power sizes",
+   "statement": "OpenTanuki.matMulExponentBound_of_pow",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BatchedMultiplication.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BatchedMultiplication.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $q > 1$ be an integer, and let $b \\ge 1$ and $C \\ge 0$ be real numbers such that $\\langle q^l, q^l, q^l \\rangle$ has tensor rank at most $C b^l$ over $F$ for every $l \\ge 0$. Then there is a constant $C'$ such that $\\langle n, n, n \\rangle$ has tensor rank at most $C' n^{\\log_q b}$ for every $n \\ge 1$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-blaeser-square",
+   "title": "Bläser's square lower bound",
+   "statement": "OpenTanuki.tensorRank_matMul_blaeser_square",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Blaeser.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Blaeser.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $n \\ge 0$. Then $5n^2 \\le 2 R + 6n$, where $R$ is the tensor rank of $\\langle n, n, n \\rangle$ over $F$, so that $R \\ge \\frac{5}{2} n^2 - 3n$."
+  },
+  {
+   "id": "composition-card-blaeser-of-singular-left",
+   "title": "Bläser bound, singular left input",
+   "statement": "OpenTanuki.composition_card_blaeser_of_singular_left",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BlaeserNormalized.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BlaeserNormalized.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$, $Y$, and $U$ be $F$-vector spaces of dimensions $n$, $m$, and $n$ with $3 \\le n \\le m$, let $AB = \\sum_{i \\in I} a_i(A) b_i(B) c_i$, for all linear maps $A \\colon Y \\to U$ and $B \\colon X \\to Y$, be a decomposition of composition over a finite set $I$, and let $G$ and $T$ be disjoint subsets of $I$ with $|T| \\ge nm + n - m - 1$, such that the forms $b_i$ with $i \\in G$ are a basis of the dual of $\\operatorname{Hom}(X, Y)$ and some nonzero, nonsurjective $x \\colon Y \\to U$ has $a_i(x) = 0$ for $i \\in T$. Then $|I| \\ge 2nm + 2n - m - 2$."
+  },
+  {
+   "id": "exists-column-flag-of-hyperplane",
+   "title": "Column flag from a hyperplane",
+   "statement": "OpenTanuki.exists_columnFlag_of_hyperplane",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BlaeserOutput.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BlaeserOutput.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$ and $U$ be $F$-vector spaces of dimension $n \\ge 3$, let $(c_i)_{i \\in I}$ be a finite family of linear maps that spans $\\operatorname{Hom}(X, U)$, let $H \\subseteq X$ be a hyperplane, and let $J \\subseteq I$ be such that the span of $\\{c_i\\}_{i \\in J}$ contains every map $X \\to U$ vanishing on $H$ and has dimension at most $2n - 2$. Then there are $s \\subseteq I$ with $|s| \\ge 2n - 2$ and a nonzero linear form $\\rho$ on $U$ such that the span of $\\{c_i\\}_{i \\in s}$ has a column flag for $\\rho$ starting at $0$."
+  },
+  {
+   "id": "exists-column-flag-of-maps-into",
+   "title": "Column flag from subspace-valued maps",
+   "statement": "OpenTanuki.exists_columnFlag_of_mapsInto",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BlaeserOutput.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BlaeserOutput.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$ and $U$ be $F$-vector spaces of dimension $n \\ge 3$, let $(c_i)_{i \\in I}$ be a finite family of linear maps that spans $\\operatorname{Hom}(X, U)$, let $P \\subseteq U$ be a subspace with $2 \\le \\dim P < n$, and let $J \\subseteq I$ be such that the span of $\\{c_i\\}_{i \\in J}$ contains every map $X \\to P$ and has dimension at most $n \\dim P + n - 2$. Then there are $s \\subseteq I$ with $|s| \\ge 2n - 2$ and a nonzero linear form $\\rho$ on $U$ such that the span of $\\{c_i\\}_{i \\in s}$ has a column flag for $\\rho$ starting at $0$."
+  },
+  {
+   "id": "finrank-maps-vanishing-on",
+   "title": "Dimension of vanishing maps",
+   "statement": "OpenTanuki.finrank_mapsVanishingOn",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BlaeserOutput.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BlaeserOutput.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$ and $U$ be finite-dimensional $F$-vector spaces, and let $Q \\subseteq X$ be a subspace. Then the linear maps $X \\to U$ that vanish on $Q$ form a space of dimension $\\dim(X/Q) \\dim U$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-blaeser-rectangular",
+   "title": "Bläser's rectangular lower bound",
+   "statement": "OpenTanuki.tensorRank_matMul_blaeser_rectangular",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BlaeserRectangular.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BlaeserRectangular.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $3 \\le n \\le m$. Then the tensor rank of $\\langle n, m, n \\rangle$ over $F$ is at least $2nm + 2n - m - 2$."
+  },
+  {
+   "id": "composition-not-short-of-common-zero",
+   "title": "Common zero excludes short decompositions",
+   "statement": "OpenTanuki.composition_not_short_of_common_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BlaeserWitness.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BlaeserWitness.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$, $Y$, and $U$ be $F$-vector spaces of dimensions $n$, $m$, and $n$ with $3 \\le n \\le m$, let $AB = \\sum_{i \\in I} a_i(A) b_i(B) c_i$, for all linear maps $A \\colon Y \\to U$ and $B \\colon X \\to Y$, be a decomposition of composition over a finite set $I$, let $S$ and $W$ be disjoint subsets of $I$ with $|W| = 2n - 2$ such that the forms $a_i$ with $i \\in S$ are a basis of the dual of $\\operatorname{Hom}(Y, U)$, and let $\\rho$ be a nonzero linear form on $U$ and $v$ a nonzero vector of $X$ with $\\rho(c_i(v)) = 0$ for all $i \\in W$. Then $|I| \\ne 2nm + 2n - m - 3$."
+  },
+  {
+   "id": "exists-eval-equiv-of-basis",
+   "title": "Dual basis gives coordinates",
+   "statement": "OpenTanuki.exists_evalEquiv_of_basis",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BlaeserWitness.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BlaeserWitness.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $M$ be a finite-dimensional $F$-vector space, and let $(f_i)_{i \\in G}$ be a finite, linearly independent family of linear forms on $M$ that spans the dual space. Then $x \\mapsto (f_i(x))_{i \\in G}$ is an isomorphism $M \\to F^G$."
+  },
+  {
+   "id": "border-rank-mat-mul-two",
+   "title": "Border rank of 2-by-2 matrix multiplication",
+   "statement": "OpenTanuki.borderRank_matMul_two",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/BorderRankTwo.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/BorderRankTwo.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then the matrix multiplication tensor $\\langle 2, 2, 2 \\rangle$ has border rank $7$ over $F$."
+  },
+  {
+   "id": "chudnovsky-chudnovsky",
+   "title": "Chudnovsky-Chudnovsky bound",
+   "statement": "OpenTanuki.chudnovsky_chudnovsky",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Chudnovsky.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Chudnovsky.lean"
+    }
+   ],
+   "informal": "Let $K$ be a function field of genus $g$ over a field $k$ that is algebraically closed in $K$, let $Q$ be a place of degree $n$, and let $T$ be a set of more than $2n + 2g - 2$ places of degree $1$. Then the rank of multiplication in the residue field of $Q$ over $k$ is at most $2n + g - 1$."
+  },
+  {
+   "id": "chudnovsky-chudnovsky-finite-field",
+   "title": "Chudnovsky-Chudnovsky over finite fields",
+   "statement": "OpenTanuki.chudnovsky_chudnovsky_finiteField",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Chudnovsky.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Chudnovsky.lean"
+    }
+   ],
+   "informal": "Let $k$ be a finite field, let $K$ be a function field of genus $g$ over $k$ that is algebraically closed in $K$, let $Q$ be a place of degree $n$, let $T$ be a set of more than $2n + 2g - 2$ places of degree $1$, and let $L$ be a field extension of $k$ of degree $n$. Then the rank of multiplication in $L$ over $k$ is at most $2n + g - 1$."
+  },
+  {
+   "id": "chudnovsky-rank-le-dim",
+   "title": "Chudnovsky interpolation bound",
+   "statement": "OpenTanuki.chudnovsky_rank_le_dim",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Chudnovsky.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Chudnovsky.lean"
+    }
+   ],
+   "informal": "Let $K$ be a function field over a field $k$, let $Q$ be a place, let $T$ be a finite set of places of degree $1$, and let $D$ be a divisor with coefficient $0$ at $Q$ and at every place of $T$ such that $2 \\deg D < |T|$ and evaluation at $Q$ maps $L(D)$ onto the residue field $k_Q$ of $Q$. Then the rank of multiplication in $k_Q$ over $k$ is at most $\\dim_k L(2D)$."
+  },
+  {
+   "id": "place-evaluation-eq-zero-iff",
+   "title": "Kernel of evaluation at a place",
+   "statement": "OpenTanuki.placeEvaluation_eq_zero_iff",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Chudnovsky.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Chudnovsky.lean"
+    }
+   ],
+   "informal": "Let $K$ be a field extension of a field $k$, let $P$ be a place of $K$ over $k$, let $D$ be a divisor with coefficient $0$ at $P$, and let $x$ lie in the Riemann-Roch space $L(D)$. Then the value of $x$ at $P$ is zero if and only if $x \\in L(D - P)$."
+  },
+  {
+   "id": "place-evaluation-surjective-of-dim-sub-eq-zero",
+   "title": "Surjective evaluation at a place",
+   "statement": "OpenTanuki.placeEvaluation_surjective_of_dim_sub_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Chudnovsky.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Chudnovsky.lean"
+    }
+   ],
+   "informal": "Let $K$ be a function field of genus $g$ over a field $k$, let $P$ be a place, and let $D$ be a divisor with coefficient $0$ at $P$, degree $\\deg P + g - 1$, and $\\dim_k L(D - P) = 0$. Then evaluation at $P$ maps $L(D)$ onto the residue field of $P$."
+  },
+  {
+   "id": "column-flag-separates-of-bot",
+   "title": "Column flag gives separation",
+   "statement": "OpenTanuki.ColumnFlag.separates_of_bot",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/ColumnFlag.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/ColumnFlag.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.ColumnFlag"
+   ],
+   "informal": "Let $F$ be a field, let $X$, $Y$, and $U$ be finite-dimensional $F$-vector spaces with $U \\ne 0$, let $AB = \\sum_{i \\in I} a_i(A) b_i(B) c_i$, for all linear maps $A \\colon Y \\to U$ and $B \\colon X \\to Y$, be a decomposition of composition over a finite set $I$, and let $W \\subseteq \\operatorname{Hom}(X, U)$ have a column flag starting at $0$ for a nonzero linear form on $U$. Then for some nonzero $v \\in X$ the decomposition separates all of $\\operatorname{Hom}(Y, U)$ and the maps $X \\to Y$ vanishing at $v$ modulo $W$."
+  },
+  {
+   "id": "exists-map-vanishing-on-eval",
+   "title": "Vanishing maps take any value",
+   "statement": "OpenTanuki.exists_mapVanishingOn_eval",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/ColumnFlag.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/ColumnFlag.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$ and $Y$ be $F$-vector spaces, let $Q \\subseteq X$ be a subspace, let $v \\in X \\setminus Q$, and let $y \\in Y$. Then some linear map $b \\colon X \\to Y$ vanishes on $Q$ and has $b(v) = y$."
+  },
+  {
+   "id": "column-flag-exists-of-terminal-subspace",
+   "title": "Column flag with a terminal subspace",
+   "statement": "OpenTanuki.ColumnFlag.exists_of_terminal_subspace",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/ColumnFlagConstruction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/ColumnFlagConstruction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$ and $U$ be finite-dimensional $F$-vector spaces, let $W \\subseteq \\operatorname{Hom}(X, U)$, $Q \\subseteq H \\subseteq X$, and $E \\subseteq U$ be subspaces, write $W_Q$ and $W_H$ for the maps in $W$ that vanish on $Q$ and on $H$, and suppose $\\dim W_H < \\dim U$, $\\dim Q + \\dim W_Q - \\dim W_H < \\dim H$, and $\\dim E + \\dim W_Q - \\dim W_H < \\dim U$. Then $W$ has a column flag starting at $Q$ for some nonzero linear form on $U$ that vanishes on $E$."
+  },
+  {
+   "id": "column-flag-of-small-remaining",
+   "title": "Column flag from a small remainder",
+   "statement": "OpenTanuki.ColumnFlag.of_small_remaining",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/ColumnFlagConstruction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/ColumnFlagConstruction.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $X$ and $U$ be finite-dimensional $F$-vector spaces, let $\\rho$ be a linear form on $U$, let $W \\subseteq \\operatorname{Hom}(X, U)$ and $Q \\subseteq X$ be subspaces, and suppose that the space $W_Q$ of maps in $W$ that vanish on $Q$ satisfies $\\dim Q + \\dim W_Q < \\dim X$ and $\\dim W_Q < \\dim U$. Then $W$ has a column flag for $\\rho$ starting at $Q$."
+  },
+  {
+   "id": "coppersmith-winograd-has-polynomial-approximation",
+   "title": "Approximation of the Coppersmith-Winograd tensor",
+   "statement": "OpenTanuki.coppersmithWinograd_hasPolynomialApproximation",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/CoppersmithWinograd.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/CoppersmithWinograd.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $q \\ge 0$. Then the simple Coppersmith-Winograd tensor of parameter $q$, which has entry $1$ at the index triples with one index $0$ and the other two equal and nonzero, and $0$ elsewhere, has a polynomial approximation over $R$ of order $3$ with $q + 2$ terms."
+  },
+  {
+   "id": "coppersmith-winograd-has-polynomial-degeneration",
+   "title": "Degeneration of the Coppersmith-Winograd tensor",
+   "statement": "OpenTanuki.coppersmithWinograd_hasPolynomialDegeneration",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/CoppersmithWinograd.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/CoppersmithWinograd.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $q \\ge 0$. Then the simple Coppersmith-Winograd tensor of parameter $q$, which has entry $1$ at the index triples with one index $0$ and the other two equal and nonzero, and $0$ elsewhere, has a polynomial degeneration of length $q + 2$ over $F$."
+  },
+  {
+   "id": "coppersmith-winograd-laser",
+   "title": "Laser method for Coppersmith-Winograd powers",
+   "statement": "OpenTanuki.coppersmithWinograd_laser",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/CoppersmithWinogradLaser.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/CoppersmithWinogradLaser.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.IsInducedMatching",
+    "OpenTanuki.IsPartitionTriple"
+   ],
+   "informal": "Let $F$ be a field, let $q \\ge 1$, $L$, and $d$ be integers, and let $(A_i, B_i, C_i)_{i \\in I}$ be a finite family of $d$-element subsets of $\\{1, \\dots, L\\}$ that is an induced matching for the partition relation, that is, the $A_i$, the $B_i$, and the $C_i$ are each distinct, and $A_i$, $B_j$, and $C_l$ partition $\\{1, \\dots, L\\}$ exactly when $i = j = l$. Then $|I| \\, q^{d\\omega} \\le (q + 2)^L$, where $\\omega$ is the exponent of matrix multiplication over $F$."
+  },
+  {
+   "id": "algebra-rank-monoid-algebra-eq",
+   "title": "Group algebra rank as tensor rank",
+   "statement": "OpenTanuki.algebraRank_monoidAlgebra_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/GroupAlgebra.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/GroupAlgebra.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $G$ be a finite monoid with an enumeration $e \\colon G \\to \\{1, \\dots, n\\}$. Then the rank of multiplication in the monoid algebra $R[G]$ equals the tensor rank of the group algebra tensor of $G$ labeled by $e$."
+  },
+  {
+   "id": "exists-monoid-algebra-fourier",
+   "title": "Fourier transform bounds group algebra rank",
+   "statement": "OpenTanuki.exists_monoidAlgebra_fourier",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/GroupAlgebra.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/GroupAlgebra.lean"
+    }
+   ],
+   "informal": "Let $F$ be an algebraically closed field and let $G$ be a finite group whose order is nonzero in $F$. Then there are $d_1, \\dots, d_t \\ge 1$ with $\\sum_i d_i^2 = |G|$, homomorphisms $\\rho_i \\colon G \\to M_{d_i}(F)$, and an algebra isomorphism $F[G] \\cong \\prod_i M_{d_i}(F)$ sending $\\sum_g x_g g$ to $(\\sum_g x_g \\rho_i(g))_i$, and the rank of multiplication in $F[G]$ is at least the tensor rank of each $\\langle d_i, d_i, d_i \\rangle$ and at most the sum of these tensor ranks."
+  },
+  {
+   "id": "structure-tensor-monoid-algebra",
+   "title": "Group algebra structure tensor",
+   "statement": "OpenTanuki.structureTensor_monoidAlgebra",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/GroupAlgebra.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/GroupAlgebra.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $G$ be a finite monoid with an enumeration $e \\colon G \\to \\{1, \\dots, n\\}$. Then the structure tensor of the monoid algebra $R[G]$ in the basis $G$, ordered by $e$, is the group algebra tensor of $G$ labeled by $e$."
+  },
+  {
+   "id": "border-rank-le-laser-of-induced-matching",
+   "title": "Laser method from an induced matching",
+   "statement": "OpenTanuki.BorderRankLE.laser_of_inducedMatching",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Laser.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Laser.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.BorderRankLE",
+    "OpenTanuki.IsInducedMatching"
+   ],
+   "informal": "Let $F$ be a field, let $T \\in F^{a \\times b \\times c}$ have border rank at most $r$, let maps $x_0$, $y_0$, and $z_0$ label the indices of the three modes of $T$ by elements of sets $X$, $Y$, and $Z$ so that every nonzero entry has its labels in a relation $S \\subseteq X \\times Y \\times Z$, let $(x_i, y_i, z_i)_{i \\in I}$ be a finite family that is an induced matching for $S$, that is, the $x_i$, the $y_i$, and the $z_i$ are each distinct and $(x_i, y_j, z_l) \\in S$ exactly when $i = j = l$, and suppose that for each $i$ some reindexing of $T$ by index maps into the indices labeled $x_i$, $y_i$, and $z_i$ is $\\langle m_i, n_i, p_i \\rangle$ with $m_i, n_i, p_i \\ge 1$. Then $\\sum_{i \\in I} (m_i n_i p_i)^{\\omega/3} \\le r$, where $\\omega$ is the exponent of matrix multiplication over $F$."
+  },
+  {
+   "id": "tensor-reindex-direct-sum-family-of-induced-matching",
+   "title": "Induced matching gives a direct sum",
+   "statement": "OpenTanuki.Tensor.reindex_directSumFamily_of_inducedMatching",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Laser.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Laser.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.IsInducedMatching"
+   ],
+   "informal": "Let $F$ be a field, let $T \\in F^{a \\times b \\times c}$, let maps $x_0$, $y_0$, and $z_0$ label the indices of the three modes of $T$ by elements of sets $X$, $Y$, and $Z$ so that every nonzero entry has its labels in a relation $S \\subseteq X \\times Y \\times Z$, let $(x_i, y_i, z_i)_{i \\in I}$ be a finite family that is an induced matching for $S$, that is, the $x_i$, the $y_i$, and the $z_i$ are each distinct and $(x_i, y_j, z_l) \\in S$ exactly when $i = j = l$, and let each $U_i$ be a reindexing of $T$ by index maps into the indices labeled $x_i$, $y_i$, and $z_i$. Then some reindexing of $T$ equals the direct sum of the $U_i$."
+  },
+  {
+   "id": "mat-mul-exponent-le-fourteen-fifths",
+   "title": "Exponent at most fourteen fifths",
+   "statement": "OpenTanuki.matMulExponent_le_fourteen_fifths",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/LaserExponent.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/LaserExponent.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then the exponent of matrix multiplication over $F$ is at most $14/5$."
+  },
+  {
+   "id": "mat-mul-exponent-lt-logb-seven",
+   "title": "Exponent below Strassen's bound",
+   "statement": "OpenTanuki.matMulExponent_lt_logb_seven",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/LaserExponent.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/LaserExponent.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then the exponent of matrix multiplication over $F$ is less than $\\log_2 7$."
+  },
+  {
+   "id": "matrix-mul-two-frame-coordinate-frame-rank",
+   "title": "Skew rank of a coordinate frame",
+   "statement": "OpenTanuki.MatrixMulTwoFrame.coordinate_frame_rank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/MatrixMulTwoCertificate.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/MatrixMulTwoCertificate.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $S$ be the $16 \\times 4$ matrix whose columns are the four third-mode slices of $\\langle 2, 2, 2 \\rangle$, as vectors in $F^4 \\otimes F^4$, and let $B$ be $S$ followed by two distinct columns among the twelve coordinate columns complementary to the slice space. Then at least one of the skew-symmetrizations of $B$ in its two factors has rank at least $19$."
+  },
+  {
+   "id": "matrix-mul-two-frame-exists-coordinate-frame",
+   "title": "Coordinate frame from a six-column frame",
+   "statement": "OpenTanuki.MatrixMulTwoFrame.exists_coordinate_frame",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/MatrixMulTwoFrame.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/MatrixMulTwoFrame.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $S$ be the $16 \\times 4$ matrix whose columns are the four third-mode slices of $\\langle 2, 2, 2 \\rangle$, as vectors in $F^4 \\otimes F^4$, and let $A$ be a $16 \\times 6$ matrix over $F$ that is the identity on some $6$ rows and satisfies $S = AJ$ for some $6 \\times 4$ matrix $J$. Then some two distinct columns among the twelve coordinate columns complementary to the slice space, appended to $S$, give a frame whose skew-symmetrizations in each factor have rank at most those of $A$."
+  },
+  {
+   "id": "tensor-eval-mat-mul",
+   "title": "Matrix multiplication tensor multiplies matrices",
+   "statement": "OpenTanuki.Tensor.eval_matMul",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/MatrixMultiplication.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/MatrixMultiplication.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $A$ be an $m \\times n$ matrix, and let $B$ be an $n \\times p$ matrix over $R$. Then the bilinear map of $\\langle m, n, p \\rangle$ sends the row-by-row flattenings of $A$ and $B$ to that of $AB$."
+  },
+  {
+   "id": "tensor-mat-mul-map-first-apply",
+   "title": "First-mode image of matrix multiplication",
+   "statement": "OpenTanuki.Tensor.matMul_mapFirst_apply",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/MatrixMultiplication.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/MatrixMultiplication.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $M$ be a $d \\times mn$ matrix over $R$ with columns indexed by pairs $(a, b)$. Then applying $M$ to the first mode of $\\langle m, n, p \\rangle$ gives the tensor whose entry at $(i, (b, c), (a, c'))$ is $M_{i,(a,b)}$ if $c = c'$ and $0$ otherwise."
+  },
+  {
+   "id": "tensor-to-tensor-mat-mul-sparse",
+   "title": "Sparse slices of matrix multiplication",
+   "statement": "OpenTanuki.Tensor.toTensor_matMulSparse",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/MatrixMultiplication.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/MatrixMultiplication.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $m, n, p \\ge 0$. Then the sparse first-mode slices of matrix multiplication, read as a coordinate tensor, give $\\langle m, n, p \\rangle$ over $R$."
+  },
+  {
+   "id": "adjoin-root-prod-alg-equiv-mk-apply",
+   "title": "Chinese remainder components",
+   "statement": "OpenTanuki.adjoinRootProdAlgEquiv_mk_apply",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Quotient.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Quotient.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $f_i \\in R[x]$, for $i$ in a finite set, be pairwise coprime. Then for every $p \\in R[x]$, the Chinese remainder isomorphism $R[x]/(\\prod_i f_i) \\cong \\prod_i R[x]/(f_i)$ sends the class of $p$ to the class of $p$ modulo $f_i$ in each component."
+  },
+  {
+   "id": "quotient-tensor-alder-strassen",
+   "title": "Alder-Strassen bound for polynomial quotients",
+   "statement": "OpenTanuki.quotientTensor_alderStrassen",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Quotient.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Quotient.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f \\in F[x]$ be monic of degree $n$ with $t$ distinct monic irreducible factors. Then the structure tensor of $F[x]/(f)$ in the monomial basis has tensor rank at least $2n - t$."
+  },
+  {
+   "id": "quotient-tensor-alder-strassen-irreducible",
+   "title": "Alder-Strassen bound for irreducible quotients",
+   "statement": "OpenTanuki.quotientTensor_alderStrassen_irreducible",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Quotient.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Quotient.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f \\in F[x]$ be monic and irreducible of degree $n$. Then the structure tensor of $F[x]/(f)$ in the monomial basis has tensor rank at least $2n - 1$."
+  },
+  {
+   "id": "quotient-tensor-prod-rank-bounds",
+   "title": "Rank bounds for coprime factorizations",
+   "statement": "OpenTanuki.quotientTensor_prod_rank_bounds",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Quotient.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Quotient.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $f_i \\in R[x]$, for $i$ in a finite set, be monic and pairwise coprime. Then the structure tensor of $R[x]/(\\prod_i f_i)$ in the monomial basis has tensor rank at least that of each $R[x]/(f_i)$ and at most the sum of these ranks."
+  },
+  {
+   "id": "mat-mul-exponent-bound-nonneg",
+   "title": "Exponent bounds are nonnegative",
+   "statement": "OpenTanuki.MatMulExponentBound.nonneg",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.MatMulExponentBound"
+   ],
+   "informal": "Let $F$ be a field and let $\\tau$ be a real number such that, for some constant $C$, the tensor rank of $\\langle n, n, n \\rangle$ over $F$ is at most $C n^\\tau$ for every $n \\ge 1$. Then $\\tau \\ge 0$."
+  },
+  {
+   "id": "tensor-mat-mul-kron-reindex",
+   "title": "Kronecker product of matrix multiplications",
+   "statement": "OpenTanuki.Tensor.matMul_kron_reindex",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring. Then the Kronecker product of $\\langle m, n, p \\rangle$ and $\\langle m', n', p' \\rangle$ over $R$, with its indices regrouped, is $\\langle mm', nn', pp' \\rangle$."
+  },
+  {
+   "id": "tensor-mat-mul-map",
+   "title": "Matrix multiplication tensor under ring maps",
+   "statement": "OpenTanuki.Tensor.matMul_map",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $f \\colon R \\to S$ be a homomorphism of commutative rings and let $m, n, p \\ge 0$. Then applying $f$ to every entry of $\\langle m, n, p \\rangle$ over $R$ gives $\\langle m, n, p \\rangle$ over $S$."
+  },
+  {
+   "id": "mat-mul-exponent-bound-strassen",
+   "title": "Strassen's rank growth bound",
+   "statement": "OpenTanuki.matMulExponentBound_strassen",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then there is a constant $C$ such that the tensor rank of $\\langle n, n, n \\rangle$ over $F$ is at most $C n^{\\log_2 7}$ for every $n \\ge 1$."
+  },
+  {
+   "id": "mat-mul-exponent-le-logb-seven",
+   "title": "Strassen's exponent bound",
+   "statement": "OpenTanuki.matMulExponent_le_logb_seven",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then the exponent of matrix multiplication over $F$ is at most $\\log_2 7$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-mono",
+   "title": "Monotonicity of matrix multiplication rank",
+   "statement": "OpenTanuki.tensorRank_matMul_mono",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $m \\le M$, $n \\le N$, and $p \\le P$. Then the tensor rank of $\\langle m, n, p \\rangle$ over $R$ is at most that of $\\langle M, N, P \\rangle$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-mul-le",
+   "title": "Submultiplicativity of matrix multiplication rank",
+   "statement": "OpenTanuki.tensorRank_matMul_mul_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring. Then the tensor rank of $\\langle mm', nn', pp' \\rangle$ over $R$ is at most the product of the tensor ranks of $\\langle m, n, p \\rangle$ and $\\langle m', n', p' \\rangle$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-two-le",
+   "title": "Strassen's bound for 2-by-2 matrices",
+   "statement": "OpenTanuki.tensorRank_matMul_two_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring. Then the tensor rank of $\\langle 2, 2, 2 \\rangle$ over $R$ is at most $7$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-two-pow-le",
+   "title": "Strassen's bound for powers of two",
+   "statement": "OpenTanuki.tensorRank_matMul_two_pow_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/Strassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/Strassen.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $l \\ge 0$. Then the tensor rank of $\\langle 2^l, 2^l, 2^l \\rangle$ over $R$ is at most $7^l$."
+  },
+  {
+   "id": "seven-mul-le-twice-tensor-rank-mat-mul-two-two",
+   "title": "Shitov's lower bound for 2-by-2-by-p",
+   "statement": "OpenTanuki.seven_mul_le_twice_tensorRank_matMul_two_two",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/TwoByTwo.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/TwoByTwo.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $p \\ge 0$. Then $7p$ is at most twice the tensor rank of $\\langle 2, 2, p \\rangle$ over $F$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-add-right-le",
+   "title": "Subadditivity in the last dimension",
+   "statement": "OpenTanuki.tensorRank_matMul_add_right_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/TwoByTwo.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/TwoByTwo.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $m, n, u, v \\ge 0$. Then the tensor rank of $\\langle m, n, u + v \\rangle$ over $R$ is at most the sum of the tensor ranks of $\\langle m, n, u \\rangle$ and $\\langle m, n, v \\rangle$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-two-two",
+   "title": "Rank of 2-by-2-by-p multiplication",
+   "statement": "OpenTanuki.tensorRank_matMul_two_two",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/TwoByTwo.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/TwoByTwo.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $p \\ge 0$. Then the tensor rank of $\\langle 2, 2, p \\rangle$ over $F$ is $\\lceil 7p/2 \\rceil$."
+  },
+  {
+   "id": "tensor-rank-mat-mul-two-two-le",
+   "title": "Upper bound for 2-by-2-by-p",
+   "statement": "OpenTanuki.tensorRank_matMul_two_two_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/TwoByTwo.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/TwoByTwo.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $p \\ge 0$. Then the tensor rank of $\\langle 2, 2, p \\rangle$ over $R$ is at most $\\lceil 7p/2 \\rceil$."
+  },
+  {
+   "id": "straight-line-walsh-hadamard-le-additive-cost",
+   "title": "Walsh-Hadamard transform needs many additions",
+   "statement": "OpenTanuki.StraightLine.walshHadamard_le_additive_cost",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/WalshHadamard.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/WalshHadamard.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.StraightLine.Program.BoundedLinear",
+    "OpenTanuki.StraightLine.Program.Computes"
+   ],
+   "informal": "Let $\\mathbb{K}$ be $\\mathbb{R}$ or $\\mathbb{C}$, let $n \\ge 0$, let $H_n$ be the $2^n \\times 2^n$ Walsh-Hadamard matrix over $\\mathbb{K}$, whose $(i, j)$ entry is $(-1)^{|i \\wedge j|}$, where $|i \\wedge j|$ counts the binary digits set in both $i$ and $j$, and let $P$ be a straight-line program over $\\mathbb{K}$ that uses only constants, sums, differences, and multiplications by scalars of absolute value at most $1$ and computes the linear forms of $x \\mapsto H_n x$. Then $P$ has at least $n 2^{n-1}$ sums and differences."
+  },
+  {
+   "id": "det-walsh-hadamard-sq",
+   "title": "Squared Walsh-Hadamard determinant",
+   "statement": "OpenTanuki.det_walshHadamard_sq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/WalshHadamard.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/WalshHadamard.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $n \\ge 0$, and let $H_n$ be the $2^n \\times 2^n$ Walsh-Hadamard matrix over $R$, whose $(i, j)$ entry is $(-1)^{|i \\wedge j|}$, where $|i \\wedge j|$ counts the binary digits set in both $i$ and $j$. Then $(\\det H_n)^2 = 2^{n 2^n}$."
+  },
+  {
+   "id": "norm-det-walsh-hadamard",
+   "title": "Absolute Walsh-Hadamard determinant",
+   "statement": "OpenTanuki.norm_det_walshHadamard",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/WalshHadamard.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/WalshHadamard.lean"
+    }
+   ],
+   "informal": "Let $\\mathbb{K}$ be $\\mathbb{R}$ or $\\mathbb{C}$, let $n \\ge 0$, and let $H_n$ be the $2^n \\times 2^n$ Walsh-Hadamard matrix over $\\mathbb{K}$, whose $(i, j)$ entry is $(-1)^{|i \\wedge j|}$, where $|i \\wedge j|$ counts the binary digits set in both $i$ and $j$. Then $|\\det H_n| = 2^{n 2^{n-1}}$."
+  },
+  {
+   "id": "walsh-hadamard-mul-self",
+   "title": "Walsh-Hadamard matrix squared",
+   "statement": "OpenTanuki.walshHadamard_mul_self",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Standard/WalshHadamard.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Standard/WalshHadamard.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $n \\ge 0$, and let $H_n$ be the $2^n \\times 2^n$ Walsh-Hadamard matrix over $R$, whose $(i, j)$ entry is $(-1)^{|i \\wedge j|}$, where $|i \\wedge j|$ counts the binary digits set in both $i$ and $j$. Then $H_n^2 = 2^n I$."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "def-border-rank-le",
+   "title": "Border rank at most r",
+   "declaration": "OpenTanuki.BorderRankLE",
+   "informal": "A tensor $T$ over a field $F$ has border rank at most $r$ when every polynomial $f$ over $F$ in the tensor coordinates that becomes zero after substituting the generic decomposition of length $r$ satisfies $f(T) = 0$."
+  },
+  {
+   "id": "def-column-flag",
+   "title": "Column flag of a map space",
+   "declaration": "OpenTanuki.ColumnFlag",
+   "informal": "For a linear form $\\rho$ on $U$ and a subspace $W$ of linear maps $X \\to U$, let $W_Q$ be the maps in $W$ that vanish on a subspace $Q \\le X$. A column flag from $Q$ either finishes with some $v \\notin Q$ such that $\\dim W_Q < \\dim U$ and $w(v) = 0$ for all $w \\in W_Q$, or picks some $v \\notin Q$ with $\\rho(w(v)) = 0$ for all $w \\in W_Q$ and continues with a column flag from $Q + Fv$."
+  },
+  {
+   "id": "def-decomposition",
+   "title": "Decomposition of a tensor",
+   "declaration": "OpenTanuki.Decomposition",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and $r \\in \\mathbb{N}$, a decomposition of $T$ of length $r$ consists of vectors $a_t \\in R^m$, $b_t \\in R^n$, and $c_t \\in R^k$ for $t < r$ with $T = \\sum_t a_t \\otimes b_t \\otimes c_t$, that is, $T_{ijo} = \\sum_t a_{t,i}\\, b_{t,j}\\, c_{t,o}$ for all $i$, $j$, and $o$."
+  },
+  {
+   "id": "def-decomposition-variable",
+   "title": "Variables of a generic decomposition",
+   "declaration": "OpenTanuki.DecompositionVariable",
+   "informal": "For the tensor format $m \\times n \\times k$ and $r \\in \\mathbb{N}$, the decomposition variables are the $r(m + n + k)$ symbols $x_{t,i}$, $y_{t,j}$, and $z_{t,o}$ with $t < r$, $i < m$, $j < n$, and $o < k$."
+  },
+  {
+   "id": "def-has-decomposition",
+   "title": "Existence of a length-r decomposition",
+   "declaration": "OpenTanuki.HasDecomposition",
+   "informal": "A tensor $T$ over a commutative ring has a decomposition of length $r$ when at least one decomposition of $T$ of length $r$ exists."
+  },
+  {
+   "id": "def-has-polynomial-approximation",
+   "title": "Polynomial approximation of a tensor",
+   "declaration": "OpenTanuki.HasPolynomialApproximation",
+   "informal": "A tensor $T$ over a commutative ring $R$ has a polynomial approximation of length $r$ and order $h$ when there is a tensor $Q$ over $R[\\varepsilon]$ with constant coefficient $T$ such that $\\varepsilon^h Q$ has a decomposition of length $r$ over $R[\\varepsilon]$."
+  },
+  {
+   "id": "def-has-polynomial-degeneration",
+   "title": "Polynomial degeneration",
+   "declaration": "OpenTanuki.HasPolynomialDegeneration",
+   "informal": "A tensor $T$ over a field $F$ has a polynomial degeneration of length $r$ when there is a tensor $Q$ over $F[\\varepsilon]$ with $Q(0) = T$ that has a decomposition of length $r$ over the fraction field $F(\\varepsilon)$."
+  },
+  {
+   "id": "def-is-induced-matching",
+   "title": "Induced matching in a support",
+   "declaration": "OpenTanuki.IsInducedMatching",
+   "informal": "For a relation $S$ on triples in $X \\times Y \\times Z$ and families $x \\colon I \\to X$, $y \\colon I \\to Y$, and $z \\colon I \\to Z$, the families form an induced matching when $x$, $y$, and $z$ are injective and $S(x_i, y_j, z_l)$ holds exactly when $j = i$ and $l = i$."
+  },
+  {
+   "id": "def-is-partition-triple",
+   "title": "Partition of positions into three parts",
+   "declaration": "OpenTanuki.IsPartitionTriple",
+   "informal": "Subsets $A$, $B$, and $C$ of $\\{0, \\dots, L - 1\\}$ form a partition triple when every position lies in exactly one of $A$, $B$, and $C$."
+  },
+  {
+   "id": "def-mat-mul-exponent-bound",
+   "title": "Exponent bound for matrix multiplication",
+   "declaration": "OpenTanuki.MatMulExponentBound",
+   "informal": "A real number $\\tau$ is an exponent bound over a field $F$ when there is a constant $C \\in \\mathbb{R}$ with $\\operatorname{R}(\\langle n, n, n \\rangle) \\le C n^\\tau$ for every $n \\ge 1$."
+  },
+  {
+   "id": "def-matrix-mul-two-frame-complement",
+   "title": "Complement of the 2-by-2 slices",
+   "declaration": "OpenTanuki.MatrixMulTwoFrame.complement",
+   "informal": "The complement is the integer matrix with rows indexed by pairs $(x, y)$ of first-mode and second-mode indices of $\\langle 2, 2, 2 \\rangle$ and twelve columns, whose column $i$ is the coordinate vector of the complement row of $i$."
+  },
+  {
+   "id": "def-matrix-mul-two-frame-complement-row",
+   "title": "Rows of the 2-by-2 slice complement",
+   "declaration": "OpenTanuki.MatrixMulTwoFrame.complementRow",
+   "informal": "For $i < 12$, write $i = 6a + 2t + c$ with $a, c < 2$ and $t < 3$, and let $(b, b')$ be $(0, 1)$, $(0, 0)$, or $(1, 0)$ for $t = 0$, $1$, or $2$; the complement row of $i$ is the pair of the index of $A_{ab}$ and the index of $B_{b'c}$."
+  },
+  {
+   "id": "def-matrix-mul-two-frame-slices",
+   "title": "Slices of 2-by-2 matrix multiplication",
+   "declaration": "OpenTanuki.MatrixMulTwoFrame.slices",
+   "informal": "The slice matrix is the integer matrix with rows indexed by pairs $(x, y)$ of first-mode and second-mode indices of $\\langle 2, 2, 2 \\rangle$, four columns indexed by $o$, and entries $\\langle 2, 2, 2 \\rangle_{xyo}$."
+  },
+  {
+   "id": "def-separates",
+   "title": "Separation of two input subspaces",
+   "declaration": "OpenTanuki.Separates",
+   "informal": "For linear forms $a_t$ on $M$ and $b_t$ on $N$ and vectors $c_t \\in P$ over a field, subspaces $U \\le M$ and $V \\le N$ are separated outside $W \\le P$ when there are disjoint finite index sets $S$ and $S'$ with $c_t \\notin W$ for all $t \\in S \\cup S'$ such that $0$ is the only $x \\in U$ with $a_t(x) = 0$ for all $t \\in S$ and the only $y \\in V$ with $b_t(y) = 0$ for all $t \\in S'$."
+  },
+  {
+   "id": "def-skew-pair",
+   "title": "Index pairs of an alternating square",
+   "declaration": "OpenTanuki.SkewPair",
+   "informal": "For an ordered set $I$, the skew pairs are the pairs $(a, b) \\in I \\times I$ with $a < b$, which index the alternating square of a space with basis $I$."
+  },
+  {
+   "id": "def-sparse-decomposition-slice",
+   "title": "Sparse slice of a tensor",
+   "declaration": "OpenTanuki.SparseDecomposition.Slice",
+   "informal": "A sparse slice of format $n \\times k$ over $R$ is a list of entries $((j, o), x)$ with $j < n$, $o < k$, and $x \\in R$, which lists the coefficients of a tensor with the first index fixed."
+  },
+  {
+   "id": "def-sparse-decomposition-coefficient",
+   "title": "Coefficient of a sparse entry list",
+   "declaration": "OpenTanuki.SparseDecomposition.coefficient",
+   "informal": "For a list of index-value pairs $(i_1, x_1), \\dots, (i_\\ell, x_\\ell)$ over an additive monoid and an index $i$, the coefficient at $i$ is the sum of the $x_s$ with $i_s = i$."
+  },
+  {
+   "id": "def-sparse-decomposition-to-tensor",
+   "title": "Tensor from sparse slices",
+   "declaration": "OpenTanuki.SparseDecomposition.toTensor",
+   "informal": "For sparse slices $S_i$ of format $n \\times k$, one for each $i < m$, the tensor of the slices has format $m \\times n \\times k$, and its coefficient $T_{ijo}$ is the coefficient of $S_i$ at $(j, o)$."
+  },
+  {
+   "id": "def-straight-line-costs",
+   "title": "Weights of instruction kinds",
+   "declaration": "OpenTanuki.StraightLine.Costs",
+   "informal": "A cost model assigns a weight in $\\mathbb{N}$ to each of constants, sums and differences (which share one weight), scalar multiplications, and products of two wires."
+  },
+  {
+   "id": "def-straight-line-costs-additive",
+   "title": "Additive cost model",
+   "declaration": "OpenTanuki.StraightLine.Costs.additive",
+   "informal": "The additive cost model gives weight $1$ to sums and differences and weight $0$ to constants, scalar multiplications, and products."
+  },
+  {
+   "id": "def-straight-line-instr",
+   "title": "Straight-line instruction",
+   "declaration": "OpenTanuki.StraightLine.Instr",
+   "informal": "An instruction over a commutative ring $F$ on earlier wires $v_0, \\dots, v_{m-1}$ is a constant $c \\in F$, a sum $v_i + v_j$, a difference $v_i - v_j$, a scalar multiple $c\\, v_i$ with $c \\in F$, or a product $v_i v_j$."
+  },
+  {
+   "id": "def-straight-line-instr-cost",
+   "title": "Weight of an instruction",
+   "declaration": "OpenTanuki.StraightLine.Instr.cost",
+   "informal": "Under a cost model $w$, the weight of an instruction is the weight that $w$ gives to its kind, with sums and differences both weighted by the additive weight."
+  },
+  {
+   "id": "def-straight-line-instr-eval",
+   "title": "Value of an instruction",
+   "declaration": "OpenTanuki.StraightLine.Instr.eval",
+   "informal": "For a commutative $F$-algebra $A$ and wire values $v \\in A^m$, the value of an instruction is $c \\cdot 1_A$, $v_i + v_j$, $v_i - v_j$, $c\\, v_i$, or $v_i v_j$, according to its kind."
+  },
+  {
+   "id": "def-straight-line-program",
+   "title": "Straight-line program",
+   "declaration": "OpenTanuki.StraightLine.Program",
+   "informal": "A straight-line program over $F$ on $n$ inputs with $m$ wires is either the bare input, with its $n$ input wires, or a program with $m - 1$ wires followed by one instruction on those wires, whose value becomes the new wire."
+  },
+  {
+   "id": "def-straight-line-program-bounded-linear",
+   "title": "Linear program with bounded scalars",
+   "declaration": "OpenTanuki.StraightLine.Program.BoundedLinear",
+   "informal": "A straight-line program over a normed field is bounded linear with bound $c$ when it has no products of two wires and each of its scalar multiplications uses a scalar of norm at most $c$."
+  },
+  {
+   "id": "def-straight-line-program-computes",
+   "title": "Program computing a family of polynomials",
+   "declaration": "OpenTanuki.StraightLine.Program.Computes",
+   "informal": "A program $P$ on $n$ inputs over $F$ computes polynomials $f_1, \\dots, f_d \\in F[x_1, \\dots, x_n]$ at output wires $o_1, \\dots, o_d$ when running $P$ on the variables gives the value $f_s$ at the wire $o_s$ for every $s$."
+  },
+  {
+   "id": "def-straight-line-program-cost",
+   "title": "Cost of a program",
+   "declaration": "OpenTanuki.StraightLine.Program.cost",
+   "informal": "Under a cost model $w$, the cost of a straight-line program is the sum of the weights of its instructions."
+  },
+  {
+   "id": "def-straight-line-program-run",
+   "title": "Wire values of a program",
+   "declaration": "OpenTanuki.StraightLine.Program.run",
+   "informal": "For a commutative $F$-algebra $A$ and inputs $x \\in A^n$, running a program gives the values of all its wires: the input wires carry $x$, and each instruction appends its value on the earlier wires."
+  },
+  {
+   "id": "def-tensor-batched-mat-mul",
+   "title": "Batched matrix multiplication tensor",
+   "declaration": "OpenTanuki.Tensor.batchedMatMul",
+   "informal": "For $B, m, n, p \\in \\mathbb{N}$, the batched matrix multiplication tensor is $\\langle B \\rangle \\otimes \\langle m, n, p \\rangle$, which consists of $B$ independent copies of $\\langle m, n, p \\rangle$."
+  },
+  {
+   "id": "def-tensor-coppersmith-winograd",
+   "title": "Simple Coppersmith-Winograd tensor",
+   "declaration": "OpenTanuki.Tensor.coppersmithWinograd",
+   "informal": "For $q \\in \\mathbb{N}$, the simple Coppersmith-Winograd tensor of format $(q + 1) \\times (q + 1) \\times (q + 1)$ has coefficient $1$ at the triples $(0, j, j)$, $(j, 0, j)$, and $(j, j, 0)$ with $1 \\le j \\le q$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-tensor-direct-sum-family",
+   "title": "Direct sum of a tensor family",
+   "declaration": "OpenTanuki.Tensor.directSumFamily",
+   "informal": "For a finite family of tensors $T_i$ of formats $m_i \\times n_i \\times k_i$ over a commutative ring, the direct sum is the tensor of format $\\sum_i m_i \\times \\sum_i n_i \\times \\sum_i k_i$ whose coefficient at the coordinates of $(a, x)$, $(b, y)$, and $(c, z)$ is $(T_a)_{xyz}$ when $a = b = c$ and $0$ otherwise."
+  },
+  {
+   "id": "def-tensor-eval",
+   "title": "Bilinear map of a tensor",
+   "declaration": "OpenTanuki.Tensor.eval",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and vectors $x \\in R^m$ and $y \\in R^n$, the bilinear map of $T$ is $T(x, y)_o \\coloneqq \\sum_{i,j} T_{ijo}\\, x_i y_j$."
+  },
+  {
+   "id": "def-tensor-family-index",
+   "title": "Coordinates of a direct sum",
+   "declaration": "OpenTanuki.Tensor.familyIndex",
+   "informal": "For a finite family of dimensions $d_i$, the coordinates of the direct sum are a fixed bijection between the pairs $(i, x)$ with $x < d_i$ and the numbers below $\\sum_i d_i$."
+  },
+  {
+   "id": "def-tensor-group-algebra",
+   "title": "Group algebra tensor",
+   "declaration": "OpenTanuki.Tensor.groupAlgebra",
+   "informal": "For a set $G$ with a multiplication and a bijection $e$ from $G$ to $\\{0, \\dots, N - 1\\}$, the group algebra tensor of format $N \\times N \\times N$ has coefficient $1$ at each $(e(g), e(h), e(gh))$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-tensor-kron",
+   "title": "Kronecker product of tensors",
+   "declaration": "OpenTanuki.Tensor.kron",
+   "informal": "For tensors $T$ of format $m \\times n \\times k$ and $T'$ of format $m' \\times n' \\times k'$ over a commutative ring, the Kronecker product $T \\otimes T'$ of format $mm' \\times nn' \\times kk'$ has coefficients $(T \\otimes T')_{(i,i'),(j,j'),(o,o')} \\coloneqq T_{ijo} T'_{i'j'o'}$, with index pairs numbered lexicographically."
+  },
+  {
+   "id": "def-tensor-map-first",
+   "title": "Linear map on the first mode",
+   "declaration": "OpenTanuki.Tensor.mapFirst",
+   "informal": "For an $m' \\times m$ matrix $P$ and a tensor $T$ of format $m \\times n \\times k$, the tensor $P \\cdot_1 T$ of format $m' \\times n \\times k$ has coefficients $(P \\cdot_1 T)_{i'jo} \\coloneqq \\sum_i P_{i'i} T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-mat-mul",
+   "title": "Matrix multiplication tensor",
+   "declaration": "OpenTanuki.Tensor.matMul",
+   "informal": "For $m, n, p \\in \\mathbb{N}$, the matrix multiplication tensor $\\langle m, n, p \\rangle$ of format $mn \\times np \\times mp$ has coefficient $1$ at $((a, b), (b, c), (a, c))$ for all $a < m$, $b < n$, and $c < p$ and $0$ elsewhere, with index pairs numbered row by row, so that its bilinear map sends $(A, B)$ to $AB$."
+  },
+  {
+   "id": "def-tensor-mat-mul-family",
+   "title": "Direct sum of matrix multiplications",
+   "declaration": "OpenTanuki.Tensor.matMulFamily",
+   "informal": "For a finite family of dimension triples $(m_i, n_i, p_i)$ over a field, this is the direct sum of the matrix multiplication tensors $\\langle m_i, n_i, p_i \\rangle$."
+  },
+  {
+   "id": "def-tensor-mat-mul-kron-index",
+   "title": "Regrouping matrix Kronecker indices",
+   "declaration": "OpenTanuki.Tensor.matMulKronIndex",
+   "informal": "For indices $i < m$, $i' < m'$, $j < n$, and $j' < n'$, the regrouping sends the index of $((i, i'), (j, j'))$ below $(mm')(nn')$ to the index of $((i, j), (i', j'))$ below $(mn)(m'n')$."
+  },
+  {
+   "id": "def-tensor-mat-mul-sparse",
+   "title": "Sparse slices of matrix multiplication",
+   "declaration": "OpenTanuki.Tensor.matMulSparse",
+   "informal": "For $m, n, p \\in \\mathbb{N}$ and a first-mode index $(a, b)$ of $\\langle m, n, p \\rangle$, the sparse slice lists the entries $((b, c), (a, c))$ with value $1$ for $c = 0, \\dots, p - 1$."
+  },
+  {
+   "id": "def-tensor-polynomial-coeff",
+   "title": "Coefficient tensor of a polynomial tensor",
+   "declaration": "OpenTanuki.Tensor.polynomialCoeff",
+   "informal": "For a tensor $T$ over $R[\\varepsilon]$ and $h \\in \\mathbb{N}$, the coefficient tensor $T^{(h)}$ over $R$ takes the coefficient of $\\varepsilon^h$ at every coordinate."
+  },
+  {
+   "id": "def-tensor-reindex",
+   "title": "Reindexing a tensor",
+   "declaration": "OpenTanuki.Tensor.reindex",
+   "informal": "Write $[m] \\coloneqq \\{0, \\dots, m - 1\\}$. For maps $f \\colon [m'] \\to [m]$, $g \\colon [n'] \\to [n]$, and $h \\colon [k'] \\to [k]$, the reindexed tensor of a tensor $T$ of format $m \\times n \\times k$ has format $m' \\times n' \\times k'$ and coefficients $T_{f(i)\\,g(j)\\,h(o)}$."
+  },
+  {
+   "id": "def-tensor-twisted-group",
+   "title": "Twisted group algebra tensor",
+   "declaration": "OpenTanuki.Tensor.twistedGroup",
+   "informal": "For a set $G$ with a multiplication, a bijection $e$ from $G$ to $\\{0, \\dots, N - 1\\}$, and a function $\\sigma \\colon G \\times G \\to R$, the twisted group tensor of format $N \\times N \\times N$ has coefficient $\\sigma(g, h)$ at $(e(g), e(h), e(gh))$ and $0$ elsewhere."
+  },
+  {
+   "id": "def-tensor-unit",
+   "title": "Unit tensor",
+   "declaration": "OpenTanuki.Tensor.unit",
+   "informal": "For a commutative ring $R$ and $N \\in \\mathbb{N}$, the unit tensor $\\langle N \\rangle$ of format $N \\times N \\times N$ has coefficient $1$ at each $(i, i, i)$ and $0$ elsewhere; it is the multiplication tensor of the algebra $R^N$."
+  },
+  {
+   "id": "def-tensor-coordinate",
+   "title": "Coordinates of a tensor format",
+   "declaration": "OpenTanuki.TensorCoordinate",
+   "informal": "The coordinates of the tensor format $m \\times n \\times k$ are the triples $(i, j, o)$ with $i < m$, $j < n$, and $o < k$."
+  },
+  {
+   "id": "def-adjoin-root-prod-alg-equiv",
+   "title": "Chinese remainder isomorphism",
+   "declaration": "OpenTanuki.adjoinRootProdAlgEquiv",
+   "informal": "For a finite family of pairwise coprime polynomials $f_i \\in R[x]$ over a commutative ring, this is the $R$-algebra isomorphism $R[x] / (\\prod_i f_i) \\to \\prod_i R[x] / (f_i)$ that reduces modulo each $f_i$."
+  },
+  {
+   "id": "def-algebra-rank",
+   "title": "Rank of an algebra",
+   "declaration": "OpenTanuki.algebraRank",
+   "informal": "For an algebra $A$ over a commutative ring with the strong rank condition that is free of finite rank as a module, the rank $\\operatorname{R}(A)$ is the bilinear rank of the multiplication $A \\times A \\to A$."
+  },
+  {
+   "id": "def-bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "def-bilinear-tensor",
+   "title": "Coordinate tensor of a bilinear map",
+   "declaration": "OpenTanuki.bilinearTensor",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of modules over a commutative ring and bases $(u_i)_{i<m}$, $(v_j)_{j<n}$, and $(w_o)_{o<k}$ of $M$, $N$, and $P$, the coordinate tensor is the tensor $T$ of format $m \\times n \\times k$ whose coefficient $T_{ijo}$ is the $w_o$-coordinate of $f(u_i, v_j)$."
+  },
+  {
+   "id": "def-border-rank",
+   "title": "Border rank",
+   "declaration": "OpenTanuki.borderRank",
+   "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$."
+  },
+  {
+   "id": "def-generic-decomposition",
+   "title": "Generic decomposition",
+   "declaration": "OpenTanuki.genericDecomposition",
+   "informal": "Over a commutative ring $F$ with the decomposition variables $x_{t,i}$, $y_{t,j}$, and $z_{t,o}$, the generic decomposition of length $r$ assigns to each coordinate $(i, j, o)$ the polynomial $\\sum_{t < r} x_{t,i}\\, y_{t,j}\\, z_{t,o}$."
+  },
+  {
+   "id": "def-maps-into",
+   "title": "Linear maps into a subspace",
+   "declaration": "OpenTanuki.mapsInto",
+   "informal": "For a subspace $P \\le U$, the maps into $P$ form the subspace of linear maps $X \\to U$ whose range lies in $P$."
+  },
+  {
+   "id": "def-maps-vanishing-on",
+   "title": "Linear maps vanishing on a subspace",
+   "declaration": "OpenTanuki.mapsVanishingOn",
+   "informal": "For a subspace $Q \\le X$, this is the subspace of linear maps $X \\to Y$ that vanish on $Q$."
+  },
+  {
+   "id": "def-mat-mul-exponent",
+   "title": "Exponent of matrix multiplication",
+   "declaration": "OpenTanuki.matMulExponent",
+   "informal": "The exponent $\\omega(F)$ of matrix multiplication over a field $F$ is the infimum of the exponent bounds $\\tau$ over $F$."
+  },
+  {
+   "id": "def-place-evaluation",
+   "title": "Evaluation at a place",
+   "declaration": "OpenTanuki.placeEvaluation",
+   "informal": "For a field extension $K / k$, a place $P$ of $K$, and a divisor $D$ with $D(P) = 0$, the place evaluation is the $k$-linear map from the Riemann-Roch space $L(D)$ to the residue field of $P$ that sends each function to its residue at $P$."
+  },
+  {
+   "id": "def-quotient-tensor",
+   "title": "Structure tensor of a polynomial quotient",
+   "declaration": "OpenTanuki.quotientTensor",
+   "informal": "For a monic polynomial $f \\in R[x]$ of degree $d$ over a commutative ring, this is the structure tensor of $R[x] / (f)$ in the monomial basis $1, x, \\dots, x^{d-1}$."
+  },
+  {
+   "id": "def-skew-frame",
+   "title": "Skew-symmetrization of a bipartite frame",
+   "declaration": "OpenTanuki.skewFrame",
+   "informal": "For a matrix $A$ over a commutative ring with rows indexed by pairs $(a, j) \\in I \\times K$ and columns indexed by $S$, the skew frame is the matrix with rows indexed by $((a, b), j)$ with $a < b$, columns indexed by $(c, x) \\in S \\times I$, and entry $\\delta_{xa} A_{(b,j),c} - \\delta_{xb} A_{(a,j),c}$."
+  },
+  {
+   "id": "def-structure-tensor",
+   "title": "Structure tensor of an algebra",
+   "declaration": "OpenTanuki.structureTensor",
+   "informal": "For an algebra $A$ over a commutative ring, not necessarily associative or unital, and a basis $(u_i)_{i<d}$ of $A$, the structure tensor is the tensor $T$ of format $d \\times d \\times d$ whose coefficient $T_{ijo}$ is the $u_o$-coordinate of $u_i u_j$."
+  },
+  {
+   "id": "def-swap-frame",
+   "title": "Bipartite frame with swapped factors",
+   "declaration": "OpenTanuki.swapFrame",
+   "informal": "For a matrix $A$ with rows indexed by pairs $(a, j) \\in I \\times K$, the swapped frame has rows indexed by $K \\times I$, and its row $(j, a)$ is the row $(a, j)$ of $A$."
+  },
+  {
+   "id": "def-tensor-coordinates",
+   "title": "Coordinate function of a tensor",
+   "declaration": "OpenTanuki.tensorCoordinates",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$, the coordinate function sends each coordinate $(i, j, o)$ to $T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "def-term-span",
+   "title": "Span of terms at indices",
+   "declaration": "OpenTanuki.termSpan",
+   "informal": "For vectors $c_t$ in a vector space and a finite index set $S$, the term span is the span of $\\{c_t : t \\in S\\}$."
+  },
+  {
+   "id": "def-vec-of-matrix",
+   "title": "Row-by-row vectorization of a matrix",
+   "declaration": "OpenTanuki.vecOfMatrix",
+   "informal": "For an $m \\times n$ matrix $A$, the vectorization is the vector in $R^{mn}$ with entry $A_{ab}$ at the index of the pair $(a, b)$, which lists the entries of $A$ row by row."
+  },
+  {
+   "id": "def-walsh-hadamard",
+   "title": "Walsh-Hadamard matrix",
+   "declaration": "OpenTanuki.walshHadamard",
+   "informal": "For $n \\in \\mathbb{N}$ and indices $i, j < 2^n$, let $|i \\wedge j|$ count the binary digits set in both $i$ and $j$; the Walsh-Hadamard matrix of size $2^n$ has entries $(-1)^{|i \\wedge j|}$."
+  }
+ ]
+}

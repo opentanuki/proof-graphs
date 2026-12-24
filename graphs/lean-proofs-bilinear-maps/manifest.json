@@ -1,0 +1,793 @@
+{
+ "schema_version": 1,
+ "title": "Bilinear maps and algebras in the lean-proofs framework",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Algebra.AlderStrassen",
+   "OpenTanuki.Algebra.Division",
+   "OpenTanuki.Algebra.Interpolation",
+   "OpenTanuki.Algebra.MaximalIdeals",
+   "OpenTanuki.Algebra.Product",
+   "OpenTanuki.Algebra.RadicalRank",
+   "OpenTanuki.Algebra.SimpleRank",
+   "OpenTanuki.Algebra.Structure",
+   "OpenTanuki.Algebra.Wedderburn",
+   "OpenTanuki.Bilinear",
+   "OpenTanuki.Bilinear.MatrixUnits",
+   "OpenTanuki.Bilinear.Separation",
+   "OpenTanuki.Bilinear.Substitution",
+   "OpenTanuki.Bilinear.TermSpan",
+   "OpenTanuki.Border.Approximation",
+   "OpenTanuki.Border.Basic",
+   "OpenTanuki.Border.Degeneration",
+   "OpenTanuki.Border.Flattening",
+   "OpenTanuki.Border.KoszulDegree",
+   "OpenTanuki.Border.ModeFlattening",
+   "OpenTanuki.Border.Powers",
+   "OpenTanuki.Border.SecantFrame",
+   "OpenTanuki.Border.SkewFrame",
+   "OpenTanuki.Border.SliceFlattening",
+   "OpenTanuki.Border.Specialization",
+   "OpenTanuki.Border.Transform",
+   "OpenTanuki.Border.ValuationFrame",
+   "OpenTanuki.Border.WeightedFrame",
+   "OpenTanuki.Border.YoungFlattening",
+   "OpenTanuki.Complexity.BaurStrassen",
+   "OpenTanuki.Complexity.BilinearRank",
+   "OpenTanuki.Complexity.Construction",
+   "OpenTanuki.Complexity.Degree",
+   "OpenTanuki.Complexity.Division",
+   "OpenTanuki.Complexity.DivisionConstruction",
+   "OpenTanuki.Complexity.DivisionElimination",
+   "OpenTanuki.Complexity.Dyadic",
+   "OpenTanuki.Complexity.Morgenstern",
+   "OpenTanuki.Complexity.Nonscalar",
+   "OpenTanuki.Complexity.Pareto",
+   "OpenTanuki.Complexity.RationalTaylor",
+   "OpenTanuki.Complexity.StraightLine",
+   "OpenTanuki.Complexity.Taylor",
+   "OpenTanuki.Complexity.TruncatedSeries",
+   "OpenTanuki.Polynomial.Apolarity",
+   "OpenTanuki.Polynomial.BilinearZero",
+   "OpenTanuki.Polynomial.Cactus",
+   "OpenTanuki.Polynomial.FilteredExtension",
+   "OpenTanuki.Polynomial.HilbertFunction",
+   "OpenTanuki.Polynomial.Waring",
+   "OpenTanuki.Standard.AsymptoticSum",
+   "OpenTanuki.Standard.BatchedMultiplication",
+   "OpenTanuki.Standard.Blaeser",
+   "OpenTanuki.Standard.BlaeserNormalized",
+   "OpenTanuki.Standard.BlaeserOutput",
+   "OpenTanuki.Standard.BlaeserRectangular",
+   "OpenTanuki.Standard.BlaeserWitness",
+   "OpenTanuki.Standard.BorderRankTwo",
+   "OpenTanuki.Standard.CayleyDickson",
+   "OpenTanuki.Standard.Chudnovsky",
+   "OpenTanuki.Standard.ColumnFlag",
+   "OpenTanuki.Standard.ColumnFlagConstruction",
+   "OpenTanuki.Standard.Convolution",
+   "OpenTanuki.Standard.CoppersmithWinograd",
+   "OpenTanuki.Standard.CoppersmithWinogradLaser",
+   "OpenTanuki.Standard.Exponent",
+   "OpenTanuki.Standard.GroupAlgebra",
+   "OpenTanuki.Standard.Laser",
+   "OpenTanuki.Standard.LaserExponent",
+   "OpenTanuki.Standard.MatrixMultiplication",
+   "OpenTanuki.Standard.MatrixMulTwoCertificate",
+   "OpenTanuki.Standard.MatrixMulTwoFrame",
+   "OpenTanuki.Standard.Quotient",
+   "OpenTanuki.Standard.Strassen",
+   "OpenTanuki.Standard.TwoByTwo",
+   "OpenTanuki.Standard.WalshHadamard",
+   "OpenTanuki.Tensor.Basic",
+   "OpenTanuki.Tensor.FamilySum",
+   "OpenTanuki.Tensor.Flattening",
+   "OpenTanuki.Tensor.IntRank",
+   "OpenTanuki.Tensor.Koszul",
+   "OpenTanuki.Tensor.Kronecker",
+   "OpenTanuki.Tensor.KroneckerTransform",
+   "OpenTanuki.Tensor.Power",
+   "OpenTanuki.Tensor.PowerIndex",
+   "OpenTanuki.Tensor.Rank",
+   "OpenTanuki.Tensor.SparseDecomposition",
+   "OpenTanuki.Tensor.SparsePivot",
+   "OpenTanuki.Tensor.Substitution",
+   "OpenTanuki.Tensor.Sum",
+   "OpenTanuki.Tensor.Transform",
+   "OpenTanuki.Tensor.Young"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "algebra-rank-alder-strassen",
+   "title": "Alder-Strassen bound",
+   "statement": "OpenTanuki.algebraRank_alderStrassen",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/AlderStrassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/AlderStrassen.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $A$ be a finite-dimensional associative $F$-algebra, and let $t$ be the number of maximal two-sided ideals of $A$. Then the rank of multiplication in $A$ over $F$ is at least $2 \\dim_F A - t$."
+  },
+  {
+   "id": "algebra-rank-alder-strassen-simple",
+   "title": "Alder-Strassen bound for simple algebras",
+   "statement": "OpenTanuki.algebraRank_alderStrassen_simple",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/AlderStrassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/AlderStrassen.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A$ be a finite-dimensional simple associative $F$-algebra. Then the rank of multiplication in $A$ over $F$ is at least $2 \\dim_F A - 1$."
+  },
+  {
+   "id": "finite-maximal-two-sided-ideal",
+   "title": "Finitely many maximal two-sided ideals",
+   "statement": "OpenTanuki.finite_maximalTwoSidedIdeal",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/AlderStrassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/AlderStrassen.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A$ be a finite-dimensional associative $F$-algebra. Then $A$ has only finitely many maximal two-sided ideals."
+  },
+  {
+   "id": "sum-simple-algebra-rank-le",
+   "title": "Alder-Strassen sum over simple factors",
+   "statement": "OpenTanuki.sum_simple_algebraRank_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/AlderStrassen.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/AlderStrassen.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A_1, \\dots, A_n$ be finite-dimensional simple associative $F$-algebras. Then the rank of multiplication in $A_1 \\times \\dots \\times A_n$ over $F$ is at least $\\sum_{i=1}^n (2 \\dim_F A_i - 1)$."
+  },
+  {
+   "id": "eval-structure-tensor",
+   "title": "Structure tensor evaluates multiplication",
+   "statement": "OpenTanuki.eval_structureTensor",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Division.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Division.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $A$ be a (not necessarily associative) $R$-algebra with a basis $b_1, \\dots, b_n$, and let $T$ be its structure tensor in this basis. Then for all $x, y \\in R^n$, the bilinear map of $T$ sends $(x, y)$ to the coordinate vector of $(\\sum_i x_i b_i)(\\sum_j y_j b_j)$."
+  },
+  {
+   "id": "two-finrank-sub-one-le-algebra-rank",
+   "title": "De Groote bound without zero divisors",
+   "statement": "OpenTanuki.two_finrank_sub_one_le_algebraRank",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Division.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Division.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $D$ be a finite-dimensional (not necessarily associative) $F$-algebra without zero divisors. Then the rank of multiplication in $D$ over $F$ is at least $2 \\dim_F D - 1$."
+  },
+  {
+   "id": "algebra-rank-le-finrank-of-scalar-interpolation",
+   "title": "Interpolation bound by product dimension",
+   "statement": "OpenTanuki.algebraRank_le_finrank_of_scalar_interpolation",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Interpolation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Interpolation.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $K$ be a commutative $F$-algebra with $F$-subspaces $V$ and $W$ such that $W$ is finite-dimensional and $xy \\in W$ for $x, y \\in V$, let $B$ be a finite-dimensional commutative $F$-algebra, let $I$ be a finite set, and let $t \\colon V \\to B$, $t' \\colon W \\to B$, $s \\colon V \\to F^I$, and $s' \\colon W \\to F^I$ be linear maps with $t$ surjective, $s'$ injective, $t'(xy) = t(x) t(y)$, and $s'(xy) = s(x) s(y)$ for $x, y \\in V$. Then the rank of multiplication in $B$ over $F$ is at most $\\dim_F W$."
+  },
+  {
+   "id": "algebra-rank-le-of-interpolation",
+   "title": "Rank bound by interpolation",
+   "statement": "OpenTanuki.algebraRank_le_of_interpolation",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Interpolation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Interpolation.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $K$ be a commutative $F$-algebra with $F$-subspaces $V$ and $W$ such that $xy \\in W$ for $x, y \\in V$, let $A$ and $B$ be finite-dimensional commutative $F$-algebras, and let $t \\colon V \\to B$, $t' \\colon W \\to B$, $s \\colon V \\to A$, and $s' \\colon W \\to A$ be linear maps with $t$ surjective, $s'$ injective, $t'(xy) = t(x) t(y)$, and $s'(xy) = s(x) s(y)$ for $x, y \\in V$. Then the rank of multiplication in $B$ over $F$ is at most that in $A$."
+  },
+  {
+   "id": "algebra-rank-pi-self-le",
+   "title": "Componentwise product rank bound",
+   "statement": "OpenTanuki.algebraRank_pi_self_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Interpolation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Interpolation.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $I$ be a finite set. Then componentwise multiplication in $F^I$ has rank at most $|I|$ over $F$."
+  },
+  {
+   "id": "algebra-rank-self-le-one",
+   "title": "Rank of a field over itself",
+   "statement": "OpenTanuki.algebraRank_self_le_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Interpolation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Interpolation.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field. Then multiplication in $F$, as an $F$-bilinear map, has rank at most $1$."
+  },
+  {
+   "id": "exists-restrict-evaluation-injective",
+   "title": "Injective evaluation on few coordinates",
+   "statement": "OpenTanuki.exists_restrict_evaluation_injective",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Interpolation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Interpolation.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $I$ be a finite set, let $V$ be a finite-dimensional $F$-vector space of dimension $n$, and let $e \\colon V \\to F^I$ be an injective linear map. Then there are distinct $i_1, \\dots, i_n \\in I$ such that $v \\mapsto (e(v)_{i_1}, \\dots, e(v)_{i_n})$ is injective."
+  },
+  {
+   "id": "nat-card-maximal-two-sided-ideal-simple",
+   "title": "Simple ring has one maximal ideal",
+   "statement": "OpenTanuki.natCard_maximalTwoSidedIdeal_simple",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/MaximalIdeals.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/MaximalIdeals.lean"
+    }
+   ],
+   "informal": "Let $A$ be a simple ring. Then $A$ has exactly one maximal two-sided ideal."
+  },
+  {
+   "id": "algebra-rank-le-pi",
+   "title": "Finite product rank, lower bound",
+   "statement": "OpenTanuki.algebraRank_le_pi",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Product.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Product.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring, let $A_j$, for $j$ in a finite set $I$, be (not necessarily associative) $R$-algebras that are free of finite rank as $R$-modules, and let $i \\in I$. Then the rank of multiplication in $A_i$ is at most that in $\\prod_{j \\in I} A_j$."
+  },
+  {
+   "id": "algebra-rank-pi-bounds-of-alg-equiv",
+   "title": "Rank bounds for a product decomposition",
+   "statement": "OpenTanuki.algebraRank_pi_bounds_of_algEquiv",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Product.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Product.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring, and let $A$ and $B_i$, for $i$ in a finite set $I$, be associative $R$-algebras that are free of finite rank as $R$-modules, with $A \\cong \\prod_{i \\in I} B_i$ as $R$-algebras. Then the rank of multiplication in $A$ is at least the rank in each $B_i$ and at most the sum of the ranks in the $B_i$."
+  },
+  {
+   "id": "algebra-rank-pi-le",
+   "title": "Finite product rank, upper bound",
+   "statement": "OpenTanuki.algebraRank_pi_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Product.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Product.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $A_i$, for $i$ in a finite set $I$, be (not necessarily associative) $R$-algebras that are free of finite rank as $R$-modules. Then the rank of multiplication in $\\prod_{i \\in I} A_i$ is at most the sum of the ranks of multiplication in the $A_i$."
+  },
+  {
+   "id": "algebra-rank-quotient-add-two-finrank-le",
+   "title": "Rank drop modulo a nilpotent ideal",
+   "statement": "OpenTanuki.algebraRank_quotient_add_two_finrank_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/RadicalRank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/RadicalRank.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $A$ be a finite-dimensional associative $F$-algebra, and let $I$ be a nilpotent two-sided ideal of $A$. Then the rank of multiplication in $A/I$ over $F$, plus $2 \\dim_F I$, is at most the rank of multiplication in $A$."
+  },
+  {
+   "id": "algebra-rank-prod-simple-add-le",
+   "title": "Simple factor adds to product rank",
+   "statement": "OpenTanuki.algebraRank_prod_simple_add_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/SimpleRank.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/SimpleRank.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $A$ be a finite-dimensional simple associative $F$-algebra, and let $B$ be a finite-dimensional associative $F$-algebra. Then the rank of multiplication in $A \\times B$ over $F$ is at least the rank in $B$ plus $2 \\dim_F A - 1$."
+  },
+  {
+   "id": "algebra-rank-congr",
+   "title": "Isomorphic algebras have equal rank",
+   "statement": "OpenTanuki.algebraRank_congr",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Structure.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Structure.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring, let $A$ and $B$ be (not necessarily associative) $R$-algebras that are free of finite rank, and let $e \\colon A \\to B$ be a linear isomorphism with $e(xy) = e(x) e(y)$. Then multiplication in $A$ and multiplication in $B$ have equal rank."
+  },
+  {
+   "id": "algebra-rank-eq",
+   "title": "Algebra rank from any structure tensor",
+   "statement": "OpenTanuki.algebraRank_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Structure.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Structure.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring, let $A$ be a (not necessarily associative) $R$-algebra that is free of finite rank, and let $b$ be a finite basis of $A$. Then the rank of multiplication in $A$ equals the tensor rank of the structure tensor of $A$ in the basis $b$."
+  },
+  {
+   "id": "algebra-rank-le-of-factor",
+   "title": "Rank bound through a linear retract",
+   "statement": "OpenTanuki.algebraRank_le_of_factor",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Structure.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Structure.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring, let $A$ and $B$ be (not necessarily associative) $R$-algebras that are free of finite rank, and let $\\iota \\colon B \\to A$ and $\\pi \\colon A \\to B$ be linear maps with $xy = \\pi(\\iota(x) \\iota(y))$ for all $x, y \\in B$. Then the rank of multiplication in $B$ is at most that in $A$."
+  },
+  {
+   "id": "algebra-rank-le-prod-left",
+   "title": "Two-factor product rank, first factor",
+   "statement": "OpenTanuki.algebraRank_le_prod_left",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Structure.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Structure.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $A$ and $B$ be (not necessarily associative) $R$-algebras that are free of finite rank. Then the rank of multiplication in $A$ is at most that in $A \\times B$."
+  },
+  {
+   "id": "algebra-rank-le-prod-right",
+   "title": "Two-factor product rank, second factor",
+   "statement": "OpenTanuki.algebraRank_le_prod_right",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Structure.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Structure.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $A$ and $B$ be (not necessarily associative) $R$-algebras that are free of finite rank. Then the rank of multiplication in $B$ is at most that in $A \\times B$."
+  },
+  {
+   "id": "algebra-rank-prod-le",
+   "title": "Two-factor product rank, upper bound",
+   "statement": "OpenTanuki.algebraRank_prod_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Structure.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Structure.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $A$ and $B$ be (not necessarily associative) $R$-algebras that are free of finite rank. Then the rank of multiplication in $A \\times B$ is at most the rank in $A$ plus the rank in $B$."
+  },
+  {
+   "id": "structure-tensor-prod",
+   "title": "Structure tensor of a product algebra",
+   "statement": "OpenTanuki.structureTensor_prod",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Structure.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Structure.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $A$ and $B$ be (not necessarily associative) $R$-algebras with finite bases. Then the structure tensor of $A \\times B$ in the basis of $A$ followed by the basis of $B$ is the direct sum of the structure tensors of $A$ and $B$."
+  },
+  {
+   "id": "algebra-rank-matrix-eq",
+   "title": "Matrix algebra rank as tensor rank",
+   "statement": "OpenTanuki.algebraRank_matrix_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Wedderburn.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Wedderburn.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $n \\ge 0$. Then the rank of multiplication in the matrix algebra $M_n(R)$ equals the tensor rank of the matrix multiplication tensor $\\langle n, n, n \\rangle$ over $R$."
+  },
+  {
+   "id": "algebra-rank-wedderburn",
+   "title": "Wedderburn rank bounds",
+   "statement": "OpenTanuki.algebraRank_wedderburn",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Wedderburn.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Wedderburn.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $A$ be a finite-dimensional semisimple $F$-algebra. Then $A \\cong \\prod_{i=1}^t M_{d_i}(D_i)$ for some $t$, some $d_i \\ge 1$, and some finite-dimensional division $F$-algebras $D_i$, and the rank of multiplication in $A$ over $F$ is at least the rank in each $M_{d_i}(D_i)$ and at most the sum of these ranks."
+  },
+  {
+   "id": "algebra-rank-wedderburn-is-alg-closed",
+   "title": "Wedderburn bounds, algebraically closed field",
+   "statement": "OpenTanuki.algebraRank_wedderburn_isAlgClosed",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Algebra/Wedderburn.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Algebra/Wedderburn.lean"
+    }
+   ],
+   "informal": "Let $F$ be an algebraically closed field and let $A$ be a finite-dimensional semisimple $F$-algebra. Then $A \\cong \\prod_{i=1}^t M_{d_i}(F)$ for some $t$ and some $d_i \\ge 1$, and the rank of multiplication in $A$ over $F$ is at least the tensor rank of each $\\langle d_i, d_i, d_i \\rangle$ and at most the sum of these tensor ranks."
+  },
+  {
+   "id": "bilinear-rank-comp-le",
+   "title": "Bilinear rank under composition",
+   "statement": "OpenTanuki.bilinearRank_comp_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring, let $f \\colon M \\times N \\to P$ and $f' \\colon M' \\times N' \\to P'$ be bilinear maps of $R$-modules that are free of finite rank, and let $g_1 \\colon M' \\to M$, $g_2 \\colon N' \\to N$, and $h \\colon P \\to P'$ be linear maps with $f'(x, y) = h(f(g_1 x, g_2 y))$. Then the rank of $f'$ is at most the rank of $f$."
+  },
+  {
+   "id": "bilinear-rank-congr",
+   "title": "Isomorphic bilinear maps have equal rank",
+   "statement": "OpenTanuki.bilinearRank_congr",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring, let $f \\colon M \\times N \\to P$ and $f' \\colon M' \\times N' \\to P'$ be bilinear maps of $R$-modules that are free of finite rank, and let $e_M \\colon M \\to M'$, $e_N \\colon N \\to N'$, and $e_P \\colon P \\to P'$ be linear isomorphisms with $f'(e_M x, e_N y) = e_P(f(x, y))$. Then $f$ and $f'$ have equal rank."
+  },
+  {
+   "id": "bilinear-rank-eq",
+   "title": "Bilinear rank in any bases",
+   "statement": "OpenTanuki.bilinearRank_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear.lean"
+    }
+   ],
+   "informal": "Let $R$ be a nontrivial commutative ring and let $f \\colon M \\times N \\to P$ be a bilinear map of $R$-modules that are free of finite rank. Then the rank of $f$ equals the tensor rank of its coordinate tensor in any finite bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "bilinear-tensor-comp",
+   "title": "Coordinate tensor under composition",
+   "statement": "OpenTanuki.bilinearTensor_comp",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $f \\colon M \\times N \\to P$ and $f' \\colon M' \\times N' \\to P'$ be bilinear maps of $R$-modules with finite bases and coordinate tensors $T$ and $T'$, and let $g_1 \\colon M' \\to M$, $g_2 \\colon N' \\to N$, and $h \\colon P \\to P'$ be linear maps with matrices $G_1$, $G_2$, and $H$ such that $f'(x, y) = h(f(g_1 x, g_2 y))$. Then $T'_{i'j'o'} = \\sum_{i, j, o} (G_1)_{i i'} (G_2)_{j j'} H_{o' o} T_{ijo}$ for all $i'$, $j'$, and $o'$."
+  },
+  {
+   "id": "bilinear-tensor-congr",
+   "title": "Coordinate tensors of isomorphic maps",
+   "statement": "OpenTanuki.bilinearTensor_congr",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $f \\colon M \\times N \\to P$ and $f' \\colon M' \\times N' \\to P'$ be bilinear maps of $R$-modules, and let $e_M \\colon M \\to M'$, $e_N \\colon N \\to N'$, and $e_P \\colon P \\to P'$ be linear isomorphisms with $f'(e_M x, e_N y) = e_P(f(x, y))$. Then for finite bases of $M$, $N$, and $P$, the coordinate tensor of $f'$ in the image bases equals that of $f$."
+  },
+  {
+   "id": "tensor-rank-bilinear-tensor-comp-le",
+   "title": "Composition never raises coordinate rank",
+   "statement": "OpenTanuki.tensorRank_bilinearTensor_comp_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring, let $f \\colon M \\times N \\to P$ and $f' \\colon M' \\times N' \\to P'$ be bilinear maps of $R$-modules with finite bases, and let $g_1 \\colon M' \\to M$, $g_2 \\colon N' \\to N$, and $h \\colon P \\to P'$ be linear maps with $f'(x, y) = h(f(g_1 x, g_2 y))$. Then the tensor rank of the coordinate tensor of $f'$ is at most that of $f$."
+  },
+  {
+   "id": "tensor-rank-bilinear-tensor-eq",
+   "title": "Coordinate tensor rank is basis-free",
+   "statement": "OpenTanuki.tensorRank_bilinearTensor_eq",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear.lean"
+    }
+   ],
+   "informal": "Let $R$ be a commutative ring and let $f \\colon M \\times N \\to P$ be a bilinear map of $R$-modules. Then the coordinate tensors of $f$ in any two choices of finite bases of $M$, $N$, and $P$ have equal tensor rank."
+  },
+  {
+   "id": "rank-bound-of-matrix-units",
+   "title": "Rank bound from matrix unit relations",
+   "statement": "OpenTanuki.rank_bound_of_matrix_units",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/MatrixUnits.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/MatrixUnits.lean"
+    }
+   ],
+   "informal": "Let $K$ be a field, let $A$, $M$, and $N$ be $K$-vector spaces with $M$ finite-dimensional, let $\\Psi(a, m) = \\sum_{t=1}^r \\alpha_t(a) \\beta_t(m) b_t$ with linear forms $\\alpha_t$ on $A$ and $\\beta_t$ on $M$ and vectors $b_t \\in N$, and let $a_1, e_0, e_1, e_2 \\in A$, a subspace $U \\subseteq M$, and a linear map $g \\colon M \\to M$ be such that $\\Psi(a_1, \\cdot)$ is injective, $\\alpha_t(e_0) \\ne 0$ for all $t$, $\\Psi(e_0, u) = \\Psi(e_2, u) = 0$ and $\\Psi(e_1, u) = \\Psi(e_0, g u)$ for $u \\in U$, and $\\Psi(e_2, g u) = \\Psi(e_1, v)$ with $u, v \\in U$ forces $u = 0$. Then $3 \\dim U + 2 \\dim M \\le 2r$."
+  },
+  {
+   "id": "separates-bot-bot",
+   "title": "Zero subspaces are separated",
+   "statement": "OpenTanuki.Separates.bot_bot",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Separation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Separation.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $(a_i, b_i, c_i)_{i \\in I}$ be a family of terms with linear forms $a_i$ on $M$ and $b_i$ on $N$ and vectors $c_i \\in P$, where $M$, $N$, and $P$ are $F$-vector spaces. Then the family separates the zero subspaces of $M$ and $N$ modulo every subspace $W$ of $P$."
+  },
+  {
+   "id": "separates-card-le",
+   "title": "Separation bound on term count",
+   "statement": "OpenTanuki.Separates.card_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Separation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Separation.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Separates"
+   ],
+   "informal": "Let $F$ be a field, let $(a_i, b_i, c_i)_{i \\in I}$ be a family of terms with linear forms $a_i$ on $M$ and $b_i$ on $N$ and vectors $c_i \\in P$ over a finite set $I$, suppose the family separates finite-dimensional subspaces $U \\subseteq M$ and $V \\subseteq N$ modulo $W \\subseteq P$, and let $w \\subseteq I$ with $c_i \\in W$ for every $i \\in w$. Then $\\dim U + \\dim V + |w| \\le |I|$."
+  },
+  {
+   "id": "separates-extend-first",
+   "title": "Extending separation, first input",
+   "statement": "OpenTanuki.Separates.extend_first",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Separation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Separation.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Separates"
+   ],
+   "informal": "Let $F$ be a field, let $f(x, y) = \\sum_{i \\in I} a_i(x) b_i(y) c_i$ be a bilinear map $M \\times N \\to P$ written with finitely many terms, suppose $(a_i, b_i, c_i)_{i \\in I}$ separates $U \\subseteq M$ and a finite-dimensional $V \\subseteq N$ modulo $W \\subseteq P$, and let $U' \\subseteq M$ be a subspace such that every $x \\in U' \\setminus U$ has some $y$ with $f(x, y) \\notin f(x, V) + W$. Then the family separates $U'$ and $V$ modulo $W$."
+  },
+  {
+   "id": "separates-extend-second",
+   "title": "Extending separation, second input",
+   "statement": "OpenTanuki.Separates.extend_second",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Separation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Separation.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Separates"
+   ],
+   "informal": "Let $F$ be a field, let $f(x, y) = \\sum_{i \\in I} a_i(x) b_i(y) c_i$ be a bilinear map $M \\times N \\to P$ written with finitely many terms, suppose $(a_i, b_i, c_i)_{i \\in I}$ separates a finite-dimensional $U \\subseteq M$ and $V \\subseteq N$ modulo $W \\subseteq P$, and let $V' \\subseteq N$ be a subspace such that every $y \\in V' \\setminus V$ has some $x$ with $f(x, y) \\notin f(U, y) + W$. Then the family separates $U$ and $V'$ modulo $W$."
+  },
+  {
+   "id": "separates-flip",
+   "title": "Separation is symmetric in the inputs",
+   "statement": "OpenTanuki.Separates.flip",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Separation.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Separation.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.Separates"
+   ],
+   "informal": "Let $F$ be a field and let $(a_i, b_i, c_i)_{i \\in I}$ be a family of terms with linear forms $a_i$ on $M$ and $b_i$ on $N$ and vectors $c_i \\in P$, which separates subspaces $U \\subseteq M$ and $V \\subseteq N$ modulo a subspace $W \\subseteq P$. Then the family $(b_i, a_i, c_i)_{i \\in I}$ separates $V$ and $U$ modulo $W$."
+  },
+  {
+   "id": "bilinear-rank-le-of-sum",
+   "title": "Bilinear formula gives a rank bound",
+   "statement": "OpenTanuki.bilinearRank_le_of_sum",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $f \\colon M \\times N \\to P$ be a bilinear map of finite-dimensional $F$-vector spaces, and let $s$ be a finite set with linear forms $a_i$ on $M$ and $b_i$ on $N$ and vectors $c_i \\in P$ such that $f(x, y) = \\sum_{i \\in s} a_i(x) b_i(y) c_i$ for all $x$ and $y$. Then the rank of $f$ is at most $|s|$."
+  },
+  {
+   "id": "exists-basis-in",
+   "title": "Spanning family contains a basis",
+   "statement": "OpenTanuki.exists_basis_in",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $M$ be an $F$-vector space, and let $(a_i)_{i \\in u}$ be a finite family that spans $M$. Then there is a subset $s \\subseteq u$ such that $(a_i)_{i \\in s}$ is a basis of $M$."
+  },
+  {
+   "id": "exists-bilinear-rank-sum",
+   "title": "Rank attained by a decomposition",
+   "statement": "OpenTanuki.exists_bilinearRank_sum",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field and let $f \\colon M \\times N \\to P$ be a bilinear map of finite-dimensional $F$-vector spaces with rank $r$. Then there are linear forms $a_1, \\dots, a_r$ on $M$ and $b_1, \\dots, b_r$ on $N$ and vectors $c_1, \\dots, c_r \\in P$ with $f(x, y) = \\sum_{i=1}^r a_i(x) b_i(y) c_i$ for all $x$ and $y$."
+  },
+  {
+   "id": "exists-eval-basis-in",
+   "title": "Separating forms contain a dual basis",
+   "statement": "OpenTanuki.exists_eval_basis_in",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $M$ be a finite-dimensional $F$-vector space, and let $(a_i)_{i \\in u}$ be a finite family of linear forms on $M$ with no common zero other than $0$. Then there is a subset $s \\subseteq u$ of size $\\dim M$ such that $x \\mapsto (a_i(x))_{i \\in s}$ is an isomorphism $M \\to F^s$."
+  },
+  {
+   "id": "exists-substitution-of-eval-basis",
+   "title": "Linear correction killing chosen forms",
+   "statement": "OpenTanuki.exists_substitution_of_eval_basis",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $V$ be a subspace of an $F$-vector space $M$, and let $a_i$, for $i$ in a finite set $s$, be linear forms on $M$ such that $x \\mapsto (a_i(x))_{i \\in s}$ is an isomorphism $V \\to F^s$. Then there is a linear map $p \\colon M \\to V$ with $a_i(x - p(x)) = 0$ for all $x \\in M$ and $i \\in s$."
+  },
+  {
+   "id": "sum-smul-mem-span-of-zero",
+   "title": "Sums supported on a subset",
+   "statement": "OpenTanuki.sum_smul_mem_span_of_zero",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/Substitution.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/Substitution.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $c_i$, for $i$ in a finite set $I$, be vectors of an $F$-vector space, let $s \\subseteq I$, and let $v_i \\in F$ with $v_i = 0$ for $i \\notin s$. Then $\\sum_{i \\in I} v_i c_i$ lies in the span of the $c_i$ with $i \\in s$."
+  },
+  {
+   "id": "term-span-exists-complement-independent",
+   "title": "Independent images outside a killed group",
+   "statement": "OpenTanuki.termSpan.exists_complement_independent",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Bilinear/TermSpan.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Bilinear/TermSpan.lean"
+    }
+   ],
+   "informal": "Let $F$ be a field, let $(c_i)_{i \\in I}$ be a finite family spanning an $F$-vector space $M$, let $l \\colon M \\to N$ be a surjective linear map onto a finite-dimensional space with $l(c_i) = 0$ for $i$ in a subset $J \\subseteq I$, and let $k \\le \\dim N$. Then there is a set $O \\subseteq I \\setminus J$ of size $k$ such that the vectors $l(c_i)$ with $i \\in O$ are linearly independent."
+  }
+ ],
+ "definitions": [
+  {
+   "id": "def-decomposition",
+   "title": "Decomposition of a tensor",
+   "declaration": "OpenTanuki.Decomposition",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and $r \\in \\mathbb{N}$, a decomposition of $T$ of length $r$ consists of vectors $a_t \\in R^m$, $b_t \\in R^n$, and $c_t \\in R^k$ for $t < r$ with $T = \\sum_t a_t \\otimes b_t \\otimes c_t$, that is, $T_{ijo} = \\sum_t a_{t,i}\\, b_{t,j}\\, c_{t,o}$ for all $i$, $j$, and $o$."
+  },
+  {
+   "id": "def-has-decomposition",
+   "title": "Existence of a length-r decomposition",
+   "declaration": "OpenTanuki.HasDecomposition",
+   "informal": "A tensor $T$ over a commutative ring has a decomposition of length $r$ when at least one decomposition of $T$ of length $r$ exists."
+  },
+  {
+   "id": "def-maximal-two-sided-ideal",
+   "title": "Maximal two-sided ideals of a ring",
+   "declaration": "OpenTanuki.MaximalTwoSidedIdeal",
+   "informal": "The maximal two-sided ideals of a ring $A$ are the proper two-sided ideals that are maximal among proper two-sided ideals."
+  },
+  {
+   "id": "def-separates",
+   "title": "Separation of two input subspaces",
+   "declaration": "OpenTanuki.Separates",
+   "informal": "For linear forms $a_t$ on $M$ and $b_t$ on $N$ and vectors $c_t \\in P$ over a field, subspaces $U \\le M$ and $V \\le N$ are separated outside $W \\le P$ when there are disjoint finite index sets $S$ and $S'$ with $c_t \\notin W$ for all $t \\in S \\cup S'$ such that $0$ is the only $x \\in U$ with $a_t(x) = 0$ for all $t \\in S$ and the only $y \\in V$ with $b_t(y) = 0$ for all $t \\in S'$."
+  },
+  {
+   "id": "def-tensor-direct-sum",
+   "title": "Direct sum of two tensors",
+   "declaration": "OpenTanuki.Tensor.directSum",
+   "informal": "For tensors $T$ of format $m \\times n \\times k$ and $T'$ of format $m' \\times n' \\times k'$, the direct sum $T \\oplus T'$ is the block-diagonal tensor of format $(m + m') \\times (n + n') \\times (k + k')$ with $T$ on the first blocks of all three modes, $T'$ on the second blocks, and zeros elsewhere."
+  },
+  {
+   "id": "def-tensor-eval",
+   "title": "Bilinear map of a tensor",
+   "declaration": "OpenTanuki.Tensor.eval",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and vectors $x \\in R^m$ and $y \\in R^n$, the bilinear map of $T$ is $T(x, y)_o \\coloneqq \\sum_{i,j} T_{ijo}\\, x_i y_j$."
+  },
+  {
+   "id": "def-tensor-map-first",
+   "title": "Linear map on the first mode",
+   "declaration": "OpenTanuki.Tensor.mapFirst",
+   "informal": "For an $m' \\times m$ matrix $P$ and a tensor $T$ of format $m \\times n \\times k$, the tensor $P \\cdot_1 T$ of format $m' \\times n \\times k$ has coefficients $(P \\cdot_1 T)_{i'jo} \\coloneqq \\sum_i P_{i'i} T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-map-second",
+   "title": "Linear map on the second mode",
+   "declaration": "OpenTanuki.Tensor.mapSecond",
+   "informal": "For an $n' \\times n$ matrix $Q$ and a tensor $T$ of format $m \\times n \\times k$, the tensor $Q \\cdot_2 T$ of format $m \\times n' \\times k$ has coefficients $(Q \\cdot_2 T)_{ij'o} \\coloneqq \\sum_j Q_{j'j} T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-map-third",
+   "title": "Linear map on the third mode",
+   "declaration": "OpenTanuki.Tensor.mapThird",
+   "informal": "For a $k' \\times k$ matrix $S$ and a tensor $T$ of format $m \\times n \\times k$, the tensor $S \\cdot_3 T$ of format $m \\times n \\times k'$ has coefficients $(S \\cdot_3 T)_{ijo'} \\coloneqq \\sum_o S_{o'o} T_{ijo}$."
+  },
+  {
+   "id": "def-tensor-mat-mul",
+   "title": "Matrix multiplication tensor",
+   "declaration": "OpenTanuki.Tensor.matMul",
+   "informal": "For $m, n, p \\in \\mathbb{N}$, the matrix multiplication tensor $\\langle m, n, p \\rangle$ of format $mn \\times np \\times mp$ has coefficient $1$ at $((a, b), (b, c), (a, c))$ for all $a < m$, $b < n$, and $c < p$ and $0$ elsewhere, with index pairs numbered row by row, so that its bilinear map sends $(A, B)$ to $AB$."
+  },
+  {
+   "id": "def-tensor-transform",
+   "title": "Linear transform of a tensor",
+   "declaration": "OpenTanuki.Tensor.transform",
+   "informal": "For matrices $P$, $Q$, and $S$ of sizes $m' \\times m$, $n' \\times n$, and $k' \\times k$, the transform of a tensor $T$ of format $m \\times n \\times k$ is $(P, Q, S) \\cdot T \\coloneqq P \\cdot_1 (Q \\cdot_2 (S \\cdot_3 T))$, whose bilinear map is $(x', y') \\mapsto S\\, T(P^{\\mathsf T} x', Q^{\\mathsf T} y')$."
+  },
+  {
+   "id": "def-algebra-rank",
+   "title": "Rank of an algebra",
+   "declaration": "OpenTanuki.algebraRank",
+   "informal": "For an algebra $A$ over a commutative ring with the strong rank condition that is free of finite rank as a module, the rank $\\operatorname{R}(A)$ is the bilinear rank of the multiplication $A \\times A \\to A$."
+  },
+  {
+   "id": "def-bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "def-bilinear-tensor",
+   "title": "Coordinate tensor of a bilinear map",
+   "declaration": "OpenTanuki.bilinearTensor",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of modules over a commutative ring and bases $(u_i)_{i<m}$, $(v_j)_{j<n}$, and $(w_o)_{o<k}$ of $M$, $N$, and $P$, the coordinate tensor is the tensor $T$ of format $m \\times n \\times k$ whose coefficient $T_{ijo}$ is the $w_o$-coordinate of $f(u_i, v_j)$."
+  },
+  {
+   "id": "def-prod-basis",
+   "title": "Basis of a product of algebras",
+   "declaration": "OpenTanuki.prodBasis",
+   "informal": "For bases $(u_i)_{i<d}$ of $A$ and $(v_j)_{j<e}$ of $B$, the product basis of $A \\times B$ of size $d + e$ lists $(u_i, 0)$ for $i < d$ followed by $(0, v_j)$ for $j < e$."
+  },
+  {
+   "id": "def-structure-tensor",
+   "title": "Structure tensor of an algebra",
+   "declaration": "OpenTanuki.structureTensor",
+   "informal": "For an algebra $A$ over a commutative ring, not necessarily associative or unital, and a basis $(u_i)_{i<d}$ of $A$, the structure tensor is the tensor $T$ of format $d \\times d \\times d$ whose coefficient $T_{ijo}$ is the $u_o$-coordinate of $u_i u_j$."
+  },
+  {
+   "id": "def-tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "def-term-span",
+   "title": "Span of terms at indices",
+   "declaration": "OpenTanuki.termSpan",
+   "informal": "For vectors $c_t$ in a vector space and a finite index set $S$, the term span is the span of $\\{c_t : t \\in S\\}$."
+  }
+ ]
+}

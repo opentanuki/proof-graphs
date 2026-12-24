@@ -1,0 +1,396 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the finite semifields, matrix mutations, structure constants, incidence algebras, and Verlinde algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.Nonassociative",
+   "Catalogue.Properties.FiniteSemifields",
+   "Catalogue.Properties.QuasiassociativeMatrixMutations",
+   "Catalogue.Properties.AlgebrasWithStructureConstants",
+   "Catalogue.Properties.IncidenceAlgebrasPreorders",
+   "Catalogue.Properties.VerlindeFusionAlgebrasA1"
+  ],
+  "repository": {
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "url": "https://github.com/opentanuki/lean-proofs"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-semifield-tensor",
+   "title": "Semifield tensor",
+   "declaration": "Catalogue.IsSemifieldTensor",
+   "informal": "Structure constants $T$ of size $N$ over $\\mathbb{Z}/p$ are those of a semifield when the product $(x \\star y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$ on $(\\mathbb{Z}/p)^N$ has a two-sided identity and $x \\star y = 0$ only when $x = 0$ or $y = 0$."
+  },
+  {
+   "id": "def-semifield",
+   "title": "Finite semifield",
+   "declaration": "Catalogue.FiniteSemifields",
+   "informal": "For a prime $p$ and semifield structure constants $T$ of size $N$, the finite semifield is $(\\mathbb{Z}/p)^N$ with the product $x \\star y$ of $T$."
+  },
+  {
+   "id": "def-mutation",
+   "title": "Mutation of a full matrix algebra",
+   "declaration": "Catalogue.QuasiassociativeMatrixMutations",
+   "informal": "For $n \\in \\mathbb{N}$, a field $F$, and $\\lambda \\in F$, $M_n(F)^{(\\lambda)}$ is $F^{n^2}$, the $n \\times n$ matrices, with $X \\cdot_\\lambda Y \\coloneqq \\lambda XY + (1 - \\lambda) YX$."
+  },
+  {
+   "id": "def-structconst",
+   "title": "Algebra with given structure constants",
+   "declaration": "Catalogue.AlgebrasWithStructureConstants",
+   "informal": "For $d \\in \\mathbb{N}$, a commutative ring $R$, and $c_{ijk} \\in R$, $(R^d, c)$ is $R^d$ with $e_i e_j \\coloneqq \\sum_k c_{ijk} e_k$."
+  },
+  {
+   "id": "def-incidence",
+   "title": "Incidence algebra of a preorder",
+   "declaration": "Catalogue.IncidenceAlgebrasPreorders",
+   "informal": "For a preorder $P$ on $\\{1, \\ldots, N\\}$ and a field $F$, $I(P, F)$ is the algebra of the $N \\times N$ matrices $x$ over $F$ with $x_{ij} = 0$ unless $i \\preceq j$, with the matrix product."
+  },
+  {
+   "id": "def-verlinde",
+   "title": "Verlinde fusion algebra of type A1",
+   "declaration": "Catalogue.VerlindeFusionAlgebrasA1",
+   "informal": "For $k \\in \\mathbb{N}$ and a field $F$, $V_k(\\mathfrak{sl}_2)$ is $F^{k+1}$ with basis $V_0, \\ldots, V_k$ and $V_i V_j \\coloneqq \\sum_l V_l$ over $|i - j| \\le l \\le \\min(i + j, 2k - i - j)$ with $i + j + l$ even."
+  },
+  {
+   "id": "def-verlinde-adm",
+   "title": "Admissible triple",
+   "declaration": "Catalogue.VerlindeFusionAlgebrasA1.Adm",
+   "informal": "For $K, a, b, x \\in \\mathbb{N}$, $(a, b, x)$ is admissible at level $K$ when $a \\le b + x$, $b \\le a + x$, $x \\le a + b$, $a + b + x \\le 2K$, and $a + b + x$ is even."
+  },
+  {
+   "id": "def-structalg",
+   "title": "Algebra with structure constants",
+   "declaration": "Catalogue.StructAlg",
+   "informal": "For a commutative ring $R$ and a tensor $T = (T_{ijk})$ with $i, j, k < d$, the algebra $\\mathrm{StructAlg}(R, T)$ is $R^d$ with coordinatewise addition and the product $(xy)_k \\coloneqq \\sum_{i, j} T_{ijk}\\, x_i y_j$, so that the standard basis vectors satisfy $e_i e_j = \\sum_k T_{ijk} e_k$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-flexible",
+   "title": "Flexible",
+   "declaration": "Catalogue.Properties.IsFlexible",
+   "informal": "A set $A$ with a multiplication is flexible when $(xy)x = x(yx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-division-algebra",
+   "title": "Division algebra",
+   "declaration": "Catalogue.Properties.IsDivisionAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero element $0$ is a division algebra when $A$ has an element other than $0$ and, for every $a \\ne 0$ in $A$, the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijections of $A$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "semifield-division",
+   "title": "Finite semifields are division algebras",
+   "informal": "Let $p$ be a prime, $N \\ge 1$, and $T$ structure constants of size $N$ over $\\mathbb{Z}/p$ whose product has a two-sided identity and no zero divisors. Then the finite semifield $\\mathrm{StructAlg}(\\mathbb{Z}/p, T)$ is a division algebra.",
+   "statement": "Catalogue.FiniteSemifields.isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteSemifields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000221"
+   ],
+   "hypotheses": [
+    "Catalogue.IsSemifieldTensor"
+   ]
+  },
+  {
+   "id": "semifield-unital",
+   "title": "Finite semifields are unital",
+   "informal": "Let $p$ be a prime and $T$ structure constants of size $N$ over $\\mathbb{Z}/p$ whose product has a two-sided identity and no zero divisors. Then the finite semifield $\\mathrm{StructAlg}(\\mathbb{Z}/p, T)$ is unital.",
+   "statement": "Catalogue.FiniteSemifields.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteSemifields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000221"
+   ],
+   "hypotheses": [
+    "Catalogue.IsSemifieldTensor"
+   ]
+  },
+  {
+   "id": "semifield-not-associative",
+   "title": "A semifield that is not a field is not associative",
+   "informal": "Let $p$ be a prime, $N \\ge 1$, and $T$ structure constants of size $N$ over $\\mathbb{Z}/p$ whose product has a two-sided identity and no zero divisors, such that the finite semifield $\\mathrm{StructAlg}(\\mathbb{Z}/p, T)$ is not both associative and commutative, that is, not a field. Then it is not associative.",
+   "statement": "Catalogue.FiniteSemifields.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteSemifields.lean"
+    }
+   ],
+   "catalogue": [
+    "O000221"
+   ],
+   "hypotheses": [
+    "Catalogue.IsSemifieldTensor",
+    "Catalogue.Properties.IsAssociative",
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "semifield-wedderburn",
+   "title": "Associative finite semifields are commutative",
+   "informal": "Let $p$ be a prime, $N \\ge 1$, and $T$ structure constants of size $N$ over $\\mathbb{Z}/p$ whose product has a two-sided identity and no zero divisors, and suppose that the finite semifield $\\mathrm{StructAlg}(\\mathbb{Z}/p, T)$ is associative. Then it is commutative, by Wedderburn's little theorem.",
+   "statement": "Catalogue.FiniteSemifields.isCommutative_of_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/FiniteSemifields.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.IsSemifieldTensor",
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "mutation-unital",
+   "title": "M_n(F)^(λ) is unital",
+   "informal": "Let $F$ be a field, $n \\in \\mathbb{N}$, and $\\lambda \\in F$. Then the mutation $M_n(F)^{(\\lambda)}$, the $n \\times n$ matrices with $X \\cdot_\\lambda Y \\coloneqq \\lambda XY + (1 - \\lambda) YX$, is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.QuasiassociativeMatrixMutations.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuasiassociativeMatrixMutations.lean"
+    }
+   ],
+   "catalogue": [
+    "O000234"
+   ]
+  },
+  {
+   "id": "mutation-flexible",
+   "title": "M_n(F)^(λ) is flexible",
+   "informal": "Let $F$ be a field, $n \\in \\mathbb{N}$, and $\\lambda \\in F$. Then $M_n(F)^{(\\lambda)}$ is flexible: $(X \\cdot_\\lambda Y) \\cdot_\\lambda X = X \\cdot_\\lambda (Y \\cdot_\\lambda X)$.",
+   "statement": "Catalogue.QuasiassociativeMatrixMutations.isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/QuasiassociativeMatrixMutations.lean"
+    }
+   ],
+   "catalogue": [
+    "O000234"
+   ]
+  },
+  {
+   "id": "structconst-commutative",
+   "title": "(R^d, c) is commutative for symmetric c",
+   "informal": "Let $R$ be a commutative ring and $c$ structure constants with $c_{ijk} = c_{jik}$ for all $i, j, k$. Then the algebra $(R^d, c)$ with $e_i e_j \\coloneqq \\sum_k c_{ijk} e_k$ is commutative.",
+   "statement": "Catalogue.AlgebrasWithStructureConstants.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlgebrasWithStructureConstants.lean"
+    }
+   ],
+   "catalogue": [
+    "O000128"
+   ]
+  },
+  {
+   "id": "structconst-not-commutative",
+   "title": "(R^d, c) is not commutative for nonsymmetric c",
+   "informal": "Let $R$ be a commutative ring and $c$ structure constants with $c_{ijk} \\ne c_{jik}$ for some $i, j, k$. Then the algebra $(R^d, c)$ with $e_i e_j \\coloneqq \\sum_k c_{ijk} e_k$ is not commutative.",
+   "statement": "Catalogue.AlgebrasWithStructureConstants.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlgebrasWithStructureConstants.lean"
+    }
+   ],
+   "catalogue": [
+    "O000128"
+   ]
+  },
+  {
+   "id": "structconst-associative",
+   "title": "(R^d, c) is associative when c satisfies the equations",
+   "informal": "Let $R$ be a commutative ring and $c$ structure constants with $\\sum_m c_{ijm} c_{mkl} = \\sum_m c_{jkm} c_{iml}$ for all $i, j, k, l$. Then the algebra $(R^d, c)$ with $e_i e_j \\coloneqq \\sum_k c_{ijk} e_k$ is associative.",
+   "statement": "Catalogue.AlgebrasWithStructureConstants.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlgebrasWithStructureConstants.lean"
+    }
+   ],
+   "catalogue": [
+    "O000128"
+   ]
+  },
+  {
+   "id": "structconst-not-associative",
+   "title": "(R^d, c) is not associative when an equation fails",
+   "informal": "Let $R$ be a commutative ring and $c$ structure constants with $\\sum_m c_{ijm} c_{mkl} \\ne \\sum_m c_{jkm} c_{iml}$ for some $i, j, k, l$. Then the algebra $(R^d, c)$ with $e_i e_j \\coloneqq \\sum_k c_{ijk} e_k$ is not associative.",
+   "statement": "Catalogue.AlgebrasWithStructureConstants.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlgebrasWithStructureConstants.lean"
+    }
+   ],
+   "catalogue": [
+    "O000128"
+   ]
+  },
+  {
+   "id": "structconst-unital",
+   "title": "(R^d, c) is unital when an identity solves the equations",
+   "informal": "Let $R$ be a commutative ring and $c$ structure constants for which some $u \\in R^d$ satisfies $\\sum_i u_i c_{ijk} = \\sum_i u_i c_{jik} = \\delta_{jk}$ for all $j, k$. Then the algebra $(R^d, c)$ with $e_i e_j \\coloneqq \\sum_k c_{ijk} e_k$ is unital, with identity $\\sum_i u_i e_i$.",
+   "statement": "Catalogue.AlgebrasWithStructureConstants.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlgebrasWithStructureConstants.lean"
+    }
+   ],
+   "catalogue": [
+    "O000128"
+   ]
+  },
+  {
+   "id": "structconst-not-unital",
+   "title": "(R^d, c) is not unital when no identity solves the equations",
+   "informal": "Let $R$ be a commutative ring and $c$ structure constants for which no $u \\in R^d$ satisfies $\\sum_i u_i c_{ijk} = \\sum_i u_i c_{jik} = \\delta_{jk}$ for all $j, k$. Then the algebra $(R^d, c)$ with $e_i e_j \\coloneqq \\sum_k c_{ijk} e_k$ is not unital.",
+   "statement": "Catalogue.AlgebrasWithStructureConstants.not_isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AlgebrasWithStructureConstants.lean"
+    }
+   ],
+   "catalogue": [
+    "O000128"
+   ]
+  },
+  {
+   "id": "incidence-associative",
+   "title": "I(P, F) is associative",
+   "informal": "Let $F$ be a field and $P$ a preorder on $\\{1, \\ldots, N\\}$. Then the incidence algebra $I(P, F)$, the matrices $x$ with $x_{ij} = 0$ unless $i \\preceq j$, is associative.",
+   "statement": "Catalogue.IncidenceAlgebrasPreorders.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IncidenceAlgebrasPreorders.lean"
+    }
+   ],
+   "catalogue": [
+    "O000285"
+   ]
+  },
+  {
+   "id": "incidence-unital",
+   "title": "I(P, F) is unital",
+   "informal": "Let $F$ be a field and $P$ a preorder on $\\{1, \\ldots, N\\}$. Then $I(P, F)$ is unital, with the identity matrix as identity.",
+   "statement": "Catalogue.IncidenceAlgebrasPreorders.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/IncidenceAlgebrasPreorders.lean"
+    }
+   ],
+   "catalogue": [
+    "O000285"
+   ]
+  },
+  {
+   "id": "verlinde-commutative",
+   "title": "V_k(sl_2) is commutative",
+   "informal": "Let $F$ be a field and $k \\in \\mathbb{N}$. Then the Verlinde fusion algebra $V_k(\\mathfrak{sl}_2)$ is commutative.",
+   "statement": "Catalogue.VerlindeFusionAlgebrasA1.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/VerlindeFusionAlgebrasA1.lean"
+    }
+   ],
+   "catalogue": [
+    "O000299"
+   ]
+  },
+  {
+   "id": "verlinde-unital",
+   "title": "V_k(sl_2) is unital",
+   "informal": "Let $F$ be a field and $k \\in \\mathbb{N}$. Then the Verlinde fusion algebra $V_k(\\mathfrak{sl}_2)$ is unital, with identity $V_0$.",
+   "statement": "Catalogue.VerlindeFusionAlgebrasA1.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/VerlindeFusionAlgebrasA1.lean"
+    }
+   ],
+   "catalogue": [
+    "O000299"
+   ]
+  },
+  {
+   "id": "verlinde-associative",
+   "title": "V_k(sl_2) is associative",
+   "informal": "Let $F$ be a field and $k \\in \\mathbb{N}$. Then the Verlinde fusion algebra $V_k(\\mathfrak{sl}_2)$ is associative.",
+   "statement": "Catalogue.VerlindeFusionAlgebrasA1.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/VerlindeFusionAlgebrasA1.lean"
+    }
+   ],
+   "catalogue": [
+    "O000299"
+   ]
+  },
+  {
+   "id": "verlinde-admissible",
+   "title": "Fusion coefficients are admissibility indicators",
+   "informal": "Let $F$ be a field, $k \\in \\mathbb{N}$, and $a, b, x \\le k$. Then the coefficient of $V_x$ in $V_a V_b$ is $1$ when $a \\le b + x$, $b \\le a + x$, $x \\le a + b$, $a + b + x \\le 2k$, and $a + b + x$ is even, and $0$ otherwise.",
+   "statement": "Catalogue.VerlindeFusionAlgebrasA1.tensor_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/VerlindeFusionAlgebrasA1.lean"
+    }
+   ]
+  },
+  {
+   "id": "verlinde-progression",
+   "title": "Common third entries form a progression",
+   "informal": "Let $a, b, c, d, k, m \\in \\mathbb{N}$, and let $L \\coloneqq \\max(|a - b|, |c - d|)$ and $H \\coloneqq \\min(a + b, 2k - a - b, c + d, 2k - c - d)$. Then $(a, b, m)$ and $(c, d, m)$ are both admissible at level $k$ exactly when $a + b + c + d$ is even, $L \\le m \\le H$, and $m \\equiv L \\pmod 2$.",
+   "statement": "Catalogue.VerlindeFusionAlgebrasA1.adm_and_adm_iff",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/VerlindeFusionAlgebrasA1.lean"
+    }
+   ]
+  },
+  {
+   "id": "verlinde-length",
+   "title": "Both pairings give progressions of equal length",
+   "informal": "Let $i, j, c, l, k \\in \\mathbb{N}$. Then $\\min(i + j, 2k - i - j, c + l, 2k - c - l) - \\max(|i - j|, |c - l|) = \\min(j + c, 2k - j - c, i + l, 2k - i - l) - \\max(|j - c|, |i - l|)$.",
+   "statement": "Catalogue.VerlindeFusionAlgebrasA1.hi_sub_lo",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/VerlindeFusionAlgebrasA1.lean"
+    }
+   ]
+  },
+  {
+   "id": "verlinde-card-shift",
+   "title": "Progressions of equal length have equal size",
+   "informal": "Let $K \\in \\mathbb{N}$, let $e_1 \\leftrightarrow e_2$ be equivalent propositions, and let $0 \\le L_1, L_2$ and $H_1, H_2 \\le K$ be integers with $H_1 - L_1 = H_2 - L_2$. Then the numbers of $m \\le K$ with $e_1$, $L_1 \\le m \\le H_1$, and $m \\equiv L_1 \\pmod 2$, and with $e_2$, $L_2 \\le m \\le H_2$, and $m \\equiv L_2 \\pmod 2$, are equal.",
+   "statement": "Catalogue.VerlindeFusionAlgebrasA1.card_shift",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/VerlindeFusionAlgebrasA1.lean"
+    }
+   ]
+  }
+ ]
+}

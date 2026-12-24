@@ -12,7 +12,7 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "e492a7f034f453913e692bf960a29b56e803a77030a2b61a663b94c0d65c9d73",
+    "manifest_sha256": "138da5e624993dc520dd9d291761c9e954e6bef7bb0a41b16fba5e84fa8ec7dc",
     "modules": [
       "QuaternionComplexity.Inner.Bounds",
       "QuaternionComplexity.Inner.Basic",
@@ -1508,6 +1508,31 @@
       "target": "bounds-ordered"
     },
     {
+      "kind": "definition",
+      "source": "quaternionic-inner-product",
+      "target": "bounds-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternionic-inner-product",
+      "target": "decomposition"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternionic-inner-product",
+      "target": "rank-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternionic-inner-product",
+      "target": "rank-real"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternionic-inner-product",
+      "target": "seven-le"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.quaternionInner_tensorRank_real",
@@ -1524,6 +1549,36 @@
       ],
       "source": "seven-le",
       "target": "bounds-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "bounds-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "decomposition"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "seven-le"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "tensor-rank-def"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "rank-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "rank-real"
     }
   ],
   "lemmas": {
@@ -1651,6 +1706,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "decomposition",
+      "informal": "Let $F$ be a field of characteristic $0$, and let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of quaternions over $F$ has a decomposition of length $8n$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.hasDecomposition_eight"
       ],
@@ -1693,6 +1749,7 @@
         "QuaternionComplexity.HasTensorDecomposition"
       ],
       "id": "seven-le",
+      "informal": "Let $F$ be a field of characteristic $0$ in which $-1$ is not a square, let $n, r \\ge 0$, and suppose that the quaternionic inner product of $n$-tuples of quaternions over $F$ has a decomposition of length $r$ over $F$. Then $r \\ge 7n$.",
       "lemmas": [
         "QuaternionComplexity.quaternionInner_baseChange",
         "QuaternionComplexity.seven_le_of_units",
@@ -1735,6 +1792,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "bounds-ordered",
+      "informal": "Let $F$ be an ordered field, and let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of quaternions over $F$ has a decomposition of length $8n$ over $F$, and every decomposition of it over $F$ has length at least $7n$.",
       "lemmas": [
         "QuaternionComplexity.mul_self_ne_neg_one",
         "QuaternionComplexity.quaternionInner_decomposition",
@@ -1779,6 +1837,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "rank-ordered",
+      "informal": "Let $F$ be an ordered field, and let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of quaternions over $F$ has tensor rank $k$ over $F$ for some $k$ with $7n \\le k \\le 8n$.",
       "lemmas": [
         "QuaternionComplexity.quaternionInner_bounds_ordered"
       ],
@@ -1820,6 +1879,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "rank-real",
+      "informal": "Let $n \\ge 0$. Then the quaternionic inner product of $n$-tuples of real quaternions has tensor rank $k$ over $\\mathbb{R}$ for some $k$ with $7n \\le k \\le 8n$.",
       "lemmas": [
         "QuaternionComplexity.quaternionInner_tensorRank_ordered"
       ],
@@ -1847,6 +1907,81 @@
       "witness": "QuaternionComplexity.quaternionInner_tensorRank_real",
       "witness_module": "QuaternionComplexity.Inner.Bounds",
       "witness_type": "∀ (n : ℕ),\n  ∃ k,\n    QuaternionComplexity.HasTensorRank.{0, 0, 0, 0} ℝ (QuaternionComplexity.quaternionInner.{0} n) k ∧\n      LE.le.{0} (HMul.hMul.{0, 0, 0} 7 n) k ∧ LE.le.{0} k (HMul.hMul.{0, 0, 0} 8 n)"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "quaternionic-inner-product",
+      "informal": "For a commutative ring $R$, $n \\ge 0$, and $n$-tuples $p$ and $q$ of quaternions over $R$ ($i^2 = j^2 = -1$, $ij = -ji = k$), $\\langle p, q \\rangle \\coloneqq \\sum_{i=1}^{n} \\bar p_i q_i$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.quaternionInner",
+      "statement_declaration": "QuaternionComplexity.quaternionInner",
+      "statement_module": "QuaternionComplexity.Inner.Basic",
+      "statement_sha256": "925469382ae78aef4bdff2a4682597f289a6fdcf20ed7ae077f9ca0c28788441",
+      "statement_type": "QuaternionComplexity.quaternionInner.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (p q : Fin n → Quaternion R) :\n  Quaternion R",
+      "status": "definition",
+      "title": "The quaternionic inner product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-decomposition",
+      "informal": "For a commutative ring $R$, $R$-modules $X$, $Y$, and $Z$, a map $f \\colon X \\times Y \\to Z$, and $n \\ge 0$, a decomposition of $f$ of length $n$ consists of $R$-linear forms $a_1, \\ldots, a_n$ on $X$ and $b_1, \\ldots, b_n$ on $Y$ and vectors $c_1, \\ldots, c_n \\in Z$ with $f(x, y) = \\sum_{t=1}^{n} a_t(x)\\, b_t(y)\\, c_t$ for all $x \\in X$ and $y \\in Y$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HasTensorDecomposition",
+      "statement_declaration": "QuaternionComplexity.HasTensorDecomposition",
+      "statement_module": "QuaternionComplexity.TensorRank.Basic",
+      "statement_sha256": "6c1dd2d25ca9d7357bbdf6443ae29ae65e37c635817c86ba0af8a13260849b73",
+      "statement_type": "QuaternionComplexity.HasTensorDecomposition.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2}\n  {Y : Type u_3} {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X]\n  [_root_.Module R Y] [_root_.Module R Z] (f : X → Y → Z) (n : ℕ) : Prop",
+      "status": "definition",
+      "title": "Decomposition of a bilinear map",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-def",
+      "informal": "For a map $f \\colon X \\times Y \\to Z$ of modules over a commutative ring $R$ and $r \\ge 0$, $f$ has tensor rank $r$ over $R$ if $f$ has a decomposition of length $r$ and every decomposition of $f$ has length at least $r$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HasTensorRank",
+      "statement_declaration": "QuaternionComplexity.HasTensorRank",
+      "statement_module": "QuaternionComplexity.TensorRank.Basic",
+      "statement_sha256": "2c0ecd63baec30fcf510262fbbf4743329ffb63dbcd512ca43e1ec4e5d2b6496",
+      "statement_type": "QuaternionComplexity.HasTensorRank.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2} {Y : Type u_3}\n  {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X] [_root_.Module R Y]\n  [_root_.Module R Z] (f : X → Y → Z) (r : ℕ) : Prop",
+      "status": "definition",
+      "title": "Tensor rank",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {

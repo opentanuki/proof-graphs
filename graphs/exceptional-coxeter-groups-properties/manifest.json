@@ -1,0 +1,1178 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the exceptional finite Coxeter groups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Groups",
+   "Catalogue.CoxeterGroupE6",
+   "Catalogue.Properties.Support.GroupFamilies",
+   "Catalogue.Properties.CoxeterGroupE6",
+   "Catalogue.CoxeterGroupE7",
+   "Catalogue.Properties.CoxeterGroupE7",
+   "Catalogue.CoxeterGroupE8",
+   "Catalogue.Properties.CoxeterGroupE8",
+   "Catalogue.CoxeterGroupF4",
+   "Catalogue.Properties.CoxeterGroupF4",
+   "Catalogue.CoxeterGroupG2",
+   "Catalogue.Properties.CoxeterGroupG2",
+   "Catalogue.CoxeterGroupH3",
+   "Catalogue.Properties.CoxeterGroupH3",
+   "Catalogue.CoxeterGroupH4",
+   "Catalogue.Properties.CoxeterGroupH4",
+   "Catalogue.ExceptionalCoxeterGroupAlgebras",
+   "Catalogue.Properties.ExceptionalCoxeterGroupAlgebras",
+   "Catalogue.Properties.Support.CoxeterOrders",
+   "Catalogue.Properties.Support.CoxeterTablesE6",
+   "Catalogue.Properties.Support.CoxeterTablesE7",
+   "Catalogue.Properties.Support.CoxeterTablesE8",
+   "Catalogue.Properties.Support.CoxeterTablesF4",
+   "Catalogue.Properties.Support.CoxeterTablesH4",
+   "Catalogue.Properties.Support.CoxeterF4Data",
+   "Catalogue.Properties.CoxeterGroupF4Order"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-commutative",
+   "title": "Abelian",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $G$ with a multiplication is abelian (commutative) when $xy = yx$ for all $x, y \\in G$."
+  },
+  {
+   "id": "def-cyclic",
+   "title": "Cyclic group",
+   "declaration": "Catalogue.Properties.IsCyclicGroup",
+   "informal": "A group $G$ is cyclic when some $g \\in G$ generates it, that is, every element of $G$ is a power $g^k$ with $k \\in \\mathbb{Z}$."
+  },
+  {
+   "id": "def-nilpotent",
+   "title": "Nilpotent group",
+   "declaration": "Catalogue.Properties.IsNilpotentGroup",
+   "informal": "A group $G$ is nilpotent when its upper central series reaches $G$."
+  },
+  {
+   "id": "def-solvable",
+   "title": "Solvable group",
+   "declaration": "Catalogue.Properties.IsSolvableGroup",
+   "informal": "A group $G$ is solvable when its derived series $G \\supseteq [G, G] \\supseteq \\cdots$ reaches the trivial subgroup."
+  },
+  {
+   "id": "def-supersolvable",
+   "title": "Supersolvable group",
+   "declaration": "Catalogue.Properties.IsSupersolvableGroup",
+   "informal": "A group $G$ is supersolvable when it has a finite series $1 = H_0 \\leq H_1 \\leq \\cdots \\leq H_m = G$ of subgroups normal in $G$ with every quotient $H_{i+1}/H_i$ cyclic."
+  },
+  {
+   "id": "def-perfect",
+   "title": "Perfect group",
+   "declaration": "Catalogue.Properties.IsPerfectGroup",
+   "informal": "A group $G$ is perfect when its commutator subgroup $[G, G]$ is $G$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-we6",
+   "title": "Coxeter group W(E_6)",
+   "declaration": "Catalogue.CoxeterGroupE6",
+   "informal": "The Coxeter group $W(E_6)$ is the Coxeter group of the Coxeter matrix of type $E_6$, with 6 generators $s_1, \\ldots, s_6$."
+  },
+  {
+   "id": "def-we7",
+   "title": "Coxeter group W(E_7)",
+   "declaration": "Catalogue.CoxeterGroupE7",
+   "informal": "The Coxeter group $W(E_7)$ is the Coxeter group of the Coxeter matrix of type $E_7$, with 7 generators $s_1, \\ldots, s_7$."
+  },
+  {
+   "id": "def-we8",
+   "title": "Coxeter group W(E_8)",
+   "declaration": "Catalogue.CoxeterGroupE8",
+   "informal": "The Coxeter group $W(E_8)$ is the Coxeter group of the Coxeter matrix of type $E_8$, with 8 generators $s_1, \\ldots, s_8$."
+  },
+  {
+   "id": "def-wf4",
+   "title": "Coxeter group W(F_4)",
+   "declaration": "Catalogue.CoxeterGroupF4",
+   "informal": "The Coxeter group $W(F_4)$ is the Coxeter group of the Coxeter matrix of type $F_4$, with 4 generators $s_1, \\ldots, s_4$."
+  },
+  {
+   "id": "def-wg2",
+   "title": "Coxeter group W(G_2)",
+   "declaration": "Catalogue.CoxeterGroupG2",
+   "informal": "The Coxeter group $W(G_2)$ is the Coxeter group of the Coxeter matrix of type $G_2$, with 2 generators $s_1, \\ldots, s_2$."
+  },
+  {
+   "id": "def-wh3",
+   "title": "Coxeter group W(H_3)",
+   "declaration": "Catalogue.CoxeterGroupH3",
+   "informal": "The Coxeter group $W(H_3)$ is the Coxeter group of the Coxeter matrix of type $H_3$, with 3 generators $s_1, \\ldots, s_3$."
+  },
+  {
+   "id": "def-wh4",
+   "title": "Coxeter group W(H_4)",
+   "declaration": "Catalogue.CoxeterGroupH4",
+   "informal": "The Coxeter group $W(H_4)$ is the Coxeter group of the Coxeter matrix of type $H_4$, with 4 generators $s_1, \\ldots, s_4$."
+  },
+  {
+   "id": "def-excox-alg",
+   "title": "Exceptional Coxeter group algebra",
+   "declaration": "Catalogue.ExceptionalCoxeterGroupAlgebras",
+   "informal": "For an exceptional Coxeter group $W$ of type $E_6$, $E_7$, $E_8$, $F_4$, $H_3$, or $H_4$ and a commutative ring $R$, the group algebra $R[W]$ is the free $R$-module with basis $e_w$ for $w \\in W$ and product $e_v e_w \\coloneqq e_{vw}$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when it is a semisimple module over itself, a direct sum of simple left ideals."
+  },
+  {
+   "id": "def-frobenius",
+   "title": "Frobenius",
+   "declaration": "Catalogue.Properties.IsFrobenius",
+   "informal": "An algebra $A$ over a field $F$ is Frobenius when it is finite-dimensional and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "we6-reflections-not-commuting",
+   "title": "Two simple reflections of W(E_6) do not commute",
+   "informal": "Let $s_1$ and $s_3$ be the simple reflections of $W(E_6)$ joined in the Coxeter diagram. Then $s_1 s_3 \\neq s_3 s_1$, since their images under the permutation representation on the $27$ cosets of a maximal parabolic subgroup do not commute.",
+   "statement": "Catalogue.CoxeterGroupE6.s_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we6-not-abelian",
+   "title": "W(E_6) is not abelian",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$. Then $W(E_6)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupE6.not_isCommutative",
+   "catalogue": [
+    "O000721"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we6-not-cyclic",
+   "title": "W(E_6) is not cyclic",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$. Then $W(E_6)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupE6.not_isCyclicGroup",
+   "catalogue": [
+    "O000721"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we6-not-perfect",
+   "title": "W(E_6) is not perfect",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$. Then $W(E_6)$ is not perfect, since its sign maps it onto $C_2$.",
+   "statement": "Catalogue.CoxeterGroupE6.not_isPerfectGroup",
+   "catalogue": [
+    "O000721"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we6-not-simple",
+   "title": "W(E_6) is not simple",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$. Then $W(E_6)$ is not simple, since the kernel of its sign is a proper normal subgroup containing $s_1 s_3 \\neq 1$.",
+   "statement": "Catalogue.CoxeterGroupE6.not_isSimpleGroup",
+   "catalogue": [
+    "O000721"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we6-not-nilpotent",
+   "title": "W(E_6) is not nilpotent",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$. Then $W(E_6)$ is not nilpotent, since the images under the permutation representation on the $27$ cosets of a maximal parabolic subgroup of suitable iterated commutators repeat without reaching the identity.",
+   "statement": "Catalogue.CoxeterGroupE6.not_isNilpotentGroup",
+   "catalogue": [
+    "O000721"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we6-not-solvable",
+   "title": "W(E_6) is not solvable",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$. Then $W(E_6)$ is not solvable, since the image under the permutation representation on the $27$ cosets of a maximal parabolic subgroup of the rotation subgroup is perfect and nontrivial, certified by commutator words.",
+   "statement": "Catalogue.CoxeterGroupE6.not_isSolvableGroup",
+   "catalogue": [
+    "O000721"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-reflections-not-commuting",
+   "title": "Two simple reflections of W(E_7) do not commute",
+   "informal": "Let $s_1$ and $s_3$ be the simple reflections of $W(E_7)$ joined in the Coxeter diagram. Then $s_1 s_3 \\neq s_3 s_1$, since their images under the permutation representation on the $56$ cosets of a maximal parabolic subgroup do not commute.",
+   "statement": "Catalogue.CoxeterGroupE7.s_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-not-abelian",
+   "title": "W(E_7) is not abelian",
+   "informal": "Let $W(E_7)$ be the Coxeter group of type $E_7$. Then $W(E_7)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupE7.not_isCommutative",
+   "catalogue": [
+    "O000722"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-not-cyclic",
+   "title": "W(E_7) is not cyclic",
+   "informal": "Let $W(E_7)$ be the Coxeter group of type $E_7$. Then $W(E_7)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupE7.not_isCyclicGroup",
+   "catalogue": [
+    "O000722"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-not-perfect",
+   "title": "W(E_7) is not perfect",
+   "informal": "Let $W(E_7)$ be the Coxeter group of type $E_7$. Then $W(E_7)$ is not perfect, since its sign maps it onto $C_2$.",
+   "statement": "Catalogue.CoxeterGroupE7.not_isPerfectGroup",
+   "catalogue": [
+    "O000722"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-not-simple",
+   "title": "W(E_7) is not simple",
+   "informal": "Let $W(E_7)$ be the Coxeter group of type $E_7$. Then $W(E_7)$ is not simple, since the kernel of its sign is a proper normal subgroup containing $s_1 s_3 \\neq 1$.",
+   "statement": "Catalogue.CoxeterGroupE7.not_isSimpleGroup",
+   "catalogue": [
+    "O000722"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-not-nilpotent",
+   "title": "W(E_7) is not nilpotent",
+   "informal": "Let $W(E_7)$ be the Coxeter group of type $E_7$. Then $W(E_7)$ is not nilpotent, since the images under the permutation representation on the $56$ cosets of a maximal parabolic subgroup of suitable iterated commutators repeat without reaching the identity.",
+   "statement": "Catalogue.CoxeterGroupE7.not_isNilpotentGroup",
+   "catalogue": [
+    "O000722"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-not-solvable",
+   "title": "W(E_7) is not solvable",
+   "informal": "Let $W(E_7)$ be the Coxeter group of type $E_7$. Then $W(E_7)$ is not solvable, since the image under the permutation representation on the $56$ cosets of a maximal parabolic subgroup of the rotation subgroup is perfect and nontrivial, certified by commutator words.",
+   "statement": "Catalogue.CoxeterGroupE7.not_isSolvableGroup",
+   "catalogue": [
+    "O000722"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-reflections-not-commuting",
+   "title": "Two simple reflections of W(E_8) do not commute",
+   "informal": "Let $s_1$ and $s_3$ be the simple reflections of $W(E_8)$ joined in the Coxeter diagram. Then $s_1 s_3 \\neq s_3 s_1$, since their images under the reflection representation on $\\mathbb{Z}^8$ do not commute.",
+   "statement": "Catalogue.CoxeterGroupE8.s_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-not-abelian",
+   "title": "W(E_8) is not abelian",
+   "informal": "Let $W(E_8)$ be the Coxeter group of type $E_8$. Then $W(E_8)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupE8.not_isCommutative",
+   "catalogue": [
+    "O000723"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-not-cyclic",
+   "title": "W(E_8) is not cyclic",
+   "informal": "Let $W(E_8)$ be the Coxeter group of type $E_8$. Then $W(E_8)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupE8.not_isCyclicGroup",
+   "catalogue": [
+    "O000723"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-not-perfect",
+   "title": "W(E_8) is not perfect",
+   "informal": "Let $W(E_8)$ be the Coxeter group of type $E_8$. Then $W(E_8)$ is not perfect, since its sign maps it onto $C_2$.",
+   "statement": "Catalogue.CoxeterGroupE8.not_isPerfectGroup",
+   "catalogue": [
+    "O000723"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-not-simple",
+   "title": "W(E_8) is not simple",
+   "informal": "Let $W(E_8)$ be the Coxeter group of type $E_8$. Then $W(E_8)$ is not simple, since the kernel of its sign is a proper normal subgroup containing $s_1 s_3 \\neq 1$.",
+   "statement": "Catalogue.CoxeterGroupE8.not_isSimpleGroup",
+   "catalogue": [
+    "O000723"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-not-nilpotent",
+   "title": "W(E_8) is not nilpotent",
+   "informal": "Let $W(E_8)$ be the Coxeter group of type $E_8$. Then $W(E_8)$ is not nilpotent, since the images under the reflection representation on $\\mathbb{Z}^8$ of suitable iterated commutators repeat without reaching the identity.",
+   "statement": "Catalogue.CoxeterGroupE8.not_isNilpotentGroup",
+   "catalogue": [
+    "O000723"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-not-solvable",
+   "title": "W(E_8) is not solvable",
+   "informal": "Let $W(E_8)$ be the Coxeter group of type $E_8$. Then $W(E_8)$ is not solvable, since the image under the reflection representation on $\\mathbb{Z}^8$ of the rotation subgroup of the parabolic subgroup $W(E_6)$ is perfect and nontrivial, certified by commutator words.",
+   "statement": "Catalogue.CoxeterGroupE8.not_isSolvableGroup",
+   "catalogue": [
+    "O000723"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-reflections-not-commuting",
+   "title": "Two simple reflections of W(F_4) do not commute",
+   "informal": "Let $s_1$ and $s_2$ be the simple reflections of $W(F_4)$ joined in the Coxeter diagram. Then $s_1 s_2 \\neq s_2 s_1$, since their images under the permutation representation on $24$ points do not commute.",
+   "statement": "Catalogue.CoxeterGroupF4.s_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-not-abelian",
+   "title": "W(F_4) is not abelian",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupF4.not_isCommutative",
+   "catalogue": [
+    "O000724"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-not-cyclic",
+   "title": "W(F_4) is not cyclic",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupF4.not_isCyclicGroup",
+   "catalogue": [
+    "O000724"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-not-perfect",
+   "title": "W(F_4) is not perfect",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is not perfect, since its sign maps it onto $C_2$.",
+   "statement": "Catalogue.CoxeterGroupF4.not_isPerfectGroup",
+   "catalogue": [
+    "O000724"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-not-simple",
+   "title": "W(F_4) is not simple",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is not simple, since the kernel of its sign is a proper normal subgroup containing $s_1 s_2 \\neq 1$.",
+   "statement": "Catalogue.CoxeterGroupF4.not_isSimpleGroup",
+   "catalogue": [
+    "O000724"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-not-nilpotent",
+   "title": "W(F_4) is not nilpotent",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is not nilpotent, since the images under the permutation representation on $24$ points of suitable iterated commutators repeat without reaching the identity.",
+   "statement": "Catalogue.CoxeterGroupF4.not_isNilpotentGroup",
+   "catalogue": [
+    "O000724"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-reflections-not-commuting",
+   "title": "Two simple reflections of W(G_2) do not commute",
+   "informal": "Let $s_1$ and $s_2$ be the simple reflections of $W(G_2)$ joined in the Coxeter diagram. Then $s_1 s_2 \\neq s_2 s_1$, since their images under the permutation representation on $6$ points do not commute.",
+   "statement": "Catalogue.CoxeterGroupG2.s_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-not-abelian",
+   "title": "W(G_2) is not abelian",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupG2.not_isCommutative",
+   "catalogue": [
+    "O000725"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-not-cyclic",
+   "title": "W(G_2) is not cyclic",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupG2.not_isCyclicGroup",
+   "catalogue": [
+    "O000725"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-not-perfect",
+   "title": "W(G_2) is not perfect",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ is not perfect, since its sign maps it onto $C_2$.",
+   "statement": "Catalogue.CoxeterGroupG2.not_isPerfectGroup",
+   "catalogue": [
+    "O000725"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-not-simple",
+   "title": "W(G_2) is not simple",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ is not simple, since the kernel of its sign is a proper normal subgroup containing $s_1 s_2 \\neq 1$.",
+   "statement": "Catalogue.CoxeterGroupG2.not_isSimpleGroup",
+   "catalogue": [
+    "O000725"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-not-nilpotent",
+   "title": "W(G_2) is not nilpotent",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ is not nilpotent, since the images under the permutation representation on $6$ points of suitable iterated commutators repeat without reaching the identity.",
+   "statement": "Catalogue.CoxeterGroupG2.not_isNilpotentGroup",
+   "catalogue": [
+    "O000725"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-reflections-not-commuting",
+   "title": "Two simple reflections of W(H_3) do not commute",
+   "informal": "Let $s_1$ and $s_2$ be the simple reflections of $W(H_3)$ joined in the Coxeter diagram. Then $s_1 s_2 \\neq s_2 s_1$, since their images under the permutation representation on $12$ points do not commute.",
+   "statement": "Catalogue.CoxeterGroupH3.s_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH3.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-not-abelian",
+   "title": "W(H_3) is not abelian",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupH3.not_isCommutative",
+   "catalogue": [
+    "O000726"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH3.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-not-cyclic",
+   "title": "W(H_3) is not cyclic",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupH3.not_isCyclicGroup",
+   "catalogue": [
+    "O000726"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH3.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-not-perfect",
+   "title": "W(H_3) is not perfect",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ is not perfect, since its sign maps it onto $C_2$.",
+   "statement": "Catalogue.CoxeterGroupH3.not_isPerfectGroup",
+   "catalogue": [
+    "O000726"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH3.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-not-simple",
+   "title": "W(H_3) is not simple",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ is not simple, since the kernel of its sign is a proper normal subgroup containing $s_1 s_2 \\neq 1$.",
+   "statement": "Catalogue.CoxeterGroupH3.not_isSimpleGroup",
+   "catalogue": [
+    "O000726"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH3.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-not-nilpotent",
+   "title": "W(H_3) is not nilpotent",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ is not nilpotent, since the images under the permutation representation on $12$ points of suitable iterated commutators repeat without reaching the identity.",
+   "statement": "Catalogue.CoxeterGroupH3.not_isNilpotentGroup",
+   "catalogue": [
+    "O000726"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH3.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-not-solvable",
+   "title": "W(H_3) is not solvable",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ is not solvable, since the image under the permutation representation on $12$ points of the rotation subgroup is perfect and nontrivial, certified by commutator words.",
+   "statement": "Catalogue.CoxeterGroupH3.not_isSolvableGroup",
+   "catalogue": [
+    "O000726"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH3.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-reflections-not-commuting",
+   "title": "Two simple reflections of W(H_4) do not commute",
+   "informal": "Let $s_1$ and $s_2$ be the simple reflections of $W(H_4)$ joined in the Coxeter diagram. Then $s_1 s_2 \\neq s_2 s_1$, since their images under the permutation representation on the $120$ cosets of the parabolic subgroup $W(H_3)$ do not commute.",
+   "statement": "Catalogue.CoxeterGroupH4.s_mul_ne",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-not-abelian",
+   "title": "W(H_4) is not abelian",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$. Then $W(H_4)$ is not abelian.",
+   "statement": "Catalogue.CoxeterGroupH4.not_isCommutative",
+   "catalogue": [
+    "O000727"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-not-cyclic",
+   "title": "W(H_4) is not cyclic",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$. Then $W(H_4)$ is not cyclic.",
+   "statement": "Catalogue.CoxeterGroupH4.not_isCyclicGroup",
+   "catalogue": [
+    "O000727"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-not-perfect",
+   "title": "W(H_4) is not perfect",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$. Then $W(H_4)$ is not perfect, since its sign maps it onto $C_2$.",
+   "statement": "Catalogue.CoxeterGroupH4.not_isPerfectGroup",
+   "catalogue": [
+    "O000727"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-not-simple",
+   "title": "W(H_4) is not simple",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$. Then $W(H_4)$ is not simple, since the kernel of its sign is a proper normal subgroup containing $s_1 s_2 \\neq 1$.",
+   "statement": "Catalogue.CoxeterGroupH4.not_isSimpleGroup",
+   "catalogue": [
+    "O000727"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-not-nilpotent",
+   "title": "W(H_4) is not nilpotent",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$. Then $W(H_4)$ is not nilpotent, since the images under the permutation representation on the $120$ cosets of the parabolic subgroup $W(H_3)$ of suitable iterated commutators repeat without reaching the identity.",
+   "statement": "Catalogue.CoxeterGroupH4.not_isNilpotentGroup",
+   "catalogue": [
+    "O000727"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-not-solvable",
+   "title": "W(H_4) is not solvable",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$. Then $W(H_4)$ is not solvable, since the image under the permutation representation on the $120$ cosets of the parabolic subgroup $W(H_3)$ of the rotation subgroup is perfect and nontrivial, certified by commutator words.",
+   "statement": "Catalogue.CoxeterGroupH4.not_isSolvableGroup",
+   "catalogue": [
+    "O000727"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-dichotomy",
+   "title": "Every element of W(G_2) is c^k or c^k s_1",
+   "informal": "Let $c \\coloneqq s_1 s_2$ in $W(G_2)$. Then every element of $W(G_2)$ is $c^k$ or $c^k s_1$ for an integer $k$.",
+   "statement": "Catalogue.CoxeterGroupG2.dichotomy",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-supersolvable",
+   "title": "W(G_2) is supersolvable",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ is supersolvable, since $\\langle s_1 s_2 \\rangle$ is cyclic and normal with cyclic quotient.",
+   "statement": "Catalogue.CoxeterGroupG2.isSupersolvableGroup",
+   "catalogue": [
+    "O000725"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-solvable",
+   "title": "W(G_2) is solvable",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ is solvable.",
+   "statement": "Catalogue.CoxeterGroupG2.isSolvableGroup",
+   "catalogue": [
+    "O000725"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-dihedral",
+   "title": "W(G_2) is the dihedral group D_6",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then the homomorphism $W(G_2) \\to D_6$ with $s_1 \\mapsto s$ and $s_2 \\mapsto s r$ is bijective.",
+   "statement": "Catalogue.CoxeterGroupG2.toDihedral_bijective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "wg2-alg-of",
+   "title": "R[D_6] is the group algebra of W(G_2)",
+   "informal": "Let $R$ be a commutative ring. Then the dihedral group algebra $R[D_6]$ is, as an $R$-algebra, the group algebra of $W(G_2)$.",
+   "statement": "Catalogue.CoxeterGroupG2.dihedralGroupAlgebras_algebraOf",
+   "catalogue": [
+    "O000358"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-of-e6",
+   "title": "R[W] for W = W(E_6) is its group algebra",
+   "informal": "Let $R$ be a commutative ring. Then the exceptional Coxeter group algebra $R[W]$ for $W = W(E_6)$ is, as an $R$-algebra, the group algebra of $W(E_6)$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.algebraOf_E6",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-of-e7",
+   "title": "R[W] for W = W(E_7) is its group algebra",
+   "informal": "Let $R$ be a commutative ring. Then the exceptional Coxeter group algebra $R[W]$ for $W = W(E_7)$ is, as an $R$-algebra, the group algebra of $W(E_7)$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.algebraOf_E7",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-of-e8",
+   "title": "R[W] for W = W(E_8) is its group algebra",
+   "informal": "Let $R$ be a commutative ring. Then the exceptional Coxeter group algebra $R[W]$ for $W = W(E_8)$ is, as an $R$-algebra, the group algebra of $W(E_8)$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.algebraOf_E8",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-of-f4",
+   "title": "R[W] for W = W(F_4) is its group algebra",
+   "informal": "Let $R$ be a commutative ring. Then the exceptional Coxeter group algebra $R[W]$ for $W = W(F_4)$ is, as an $R$-algebra, the group algebra of $W(F_4)$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.algebraOf_F4",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-of-h3",
+   "title": "R[W] for W = W(H_3) is its group algebra",
+   "informal": "Let $R$ be a commutative ring. Then the exceptional Coxeter group algebra $R[W]$ for $W = W(H_3)$ is, as an $R$-algebra, the group algebra of $W(H_3)$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.algebraOf_H3",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-of-h4",
+   "title": "R[W] for W = W(H_4) is its group algebra",
+   "informal": "Let $R$ be a commutative ring. Then the exceptional Coxeter group algebra $R[W]$ for $W = W(H_4)$ is, as an $R$-algebra, the group algebra of $W(H_4)$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.algebraOf_H4",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-unital",
+   "title": "Unital",
+   "informal": "Let $W$ be an exceptional Coxeter group and $R$ a commutative ring. Then the group algebra $R[W]$ is unital, with identity $e_1$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.isUnital",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-associative",
+   "title": "Associative",
+   "informal": "Let $W$ be an exceptional Coxeter group and $R$ a commutative ring. Then the group algebra $R[W]$ is associative.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.isAssociative",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $W$ be an exceptional Coxeter group and $R$ a nonzero commutative ring. Then the group algebra $R[W]$ is not commutative, since two simple reflections of $W$ do not commute.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.not_isCommutative",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "cox-presented-onto",
+   "title": "A finite Coxeter presentation bounds the Coxeter group",
+   "informal": "Let $M$ be a Coxeter matrix on the generators $s_1, \\ldots, s_r$, and let the group $P$ presented by the relators $s_i^2$ and $(s_i s_j)^{m_{ij}}$, written as braid relators, be finite. Then the Coxeter group $W_M$ is finite and $|W_M| \\leq |P|$, since $P$ maps onto $W_M$.",
+   "statement": "Catalogue.Properties.CoxeterOrders.card_coxeter_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterOrders.lean"
+    }
+   ]
+  },
+  {
+   "id": "cox-covering-card",
+   "title": "A checked coset covering bounds the order",
+   "informal": "Let $P$ be a group presented by relators in $s_1, \\ldots, s_r$, let $H \\leq P$ be generated by images of the generators of a finite presented group $P'$ whose relators map to relators, and let words $w_1 = 1, w_2, \\ldots, w_n$ be such that each $s_a^{\\pm 1} w_i$ is rewritten by relators into some $w_j$ followed by a generator of $H$. Then $P$ is finite and $|P| \\leq n |P'|$.",
+   "statement": "Catalogue.Properties.CoxeterOrders.Covering.card_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterOrders.lean"
+    }
+   ]
+  },
+  {
+   "id": "cox-solvable-chain",
+   "title": "A chain of permutation groups certifies solvability",
+   "informal": "Let $G = G_0 \\geq G_1 \\geq \\cdots \\geq G_k = 1$ be groups of permutations, each given by generators and a checked Schreier-Sims certificate, such that the commutators of generators of $G_i$ and the conjugates of generators of $G_{i+1}$ by generators of $G_i$ and their inverses lie in $G_{i+1}$. Then $G$ is solvable.",
+   "statement": "Catalogue.Properties.CoxeterOrders.isSolvable_of_chainCheck",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterOrders.lean"
+    }
+   ]
+  },
+  {
+   "id": "we6-finite",
+   "title": "W(E_6) is finite of order at most 51840",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$. Then $W(E_6)$ is finite and $|W(E_6)| \\leq 51840$, by coset tables of the parabolic subgroups $W(A_3) \\subset W(D_4) \\subset W(D_5) \\subset W(E_6)$ checked by braid moves.",
+   "statement": "Catalogue.CoxeterGroupE6.finite_and_card_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterTablesE6.lean"
+    }
+   ]
+  },
+  {
+   "id": "we7-finite",
+   "title": "W(E_7) is finite of order at most 2903040",
+   "informal": "Let $W(E_7)$ be the Coxeter group of type $E_7$. Then $W(E_7)$ is finite and $|W(E_7)| \\leq 2903040$, by coset tables of the parabolic subgroups $W(E_6) \\subset W(E_7)$ checked by braid moves.",
+   "statement": "Catalogue.CoxeterGroupE7.finite_and_card_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterTablesE7.lean"
+    }
+   ]
+  },
+  {
+   "id": "we8-finite",
+   "title": "W(E_8) is finite of order at most 696729600",
+   "informal": "Let $W(E_8)$ be the Coxeter group of type $E_8$. Then $W(E_8)$ is finite and $|W(E_8)| \\leq 696729600$, by coset tables of the parabolic subgroups $W(E_7) \\subset W(E_8)$ checked by braid moves.",
+   "statement": "Catalogue.CoxeterGroupE8.finite_and_card_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterTablesE8.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-finite",
+   "title": "W(F_4) is finite of order at most 1152",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is finite and $|W(F_4)| \\leq 1152$, by coset tables of the parabolic subgroups $W(B_3) \\subset W(F_4)$ checked by braid moves.",
+   "statement": "Catalogue.CoxeterGroupF4.finite_and_card_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterTablesF4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh3-finite",
+   "title": "W(H_3) is finite of order at most 120",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ is finite and $|W(H_3)| \\leq 120$, by coset tables of the parabolic subgroups $1 \\subset W(H_3)$ checked by braid moves.",
+   "statement": "Catalogue.CoxeterGroupH3.finite_and_card_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterTablesH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wh4-finite",
+   "title": "W(H_4) is finite of order at most 14400",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$. Then $W(H_4)$ is finite and $|W(H_4)| \\leq 14400$, by coset tables of the parabolic subgroups $W(H_3) \\subset W(H_4)$ checked by braid moves.",
+   "statement": "Catalogue.CoxeterGroupH4.finite_and_card_le",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/CoxeterTablesH4.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-order",
+   "title": "W(F_4) has order 1152",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $|W(F_4)| = 1152$: at most $1152$ by its coset tables, and at least the order $1152$ of its image in $S_{24}$, computed by the Schreier-Sims checker.",
+   "statement": "Catalogue.CoxeterGroupF4.natCard",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4Order.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-faithful",
+   "title": "The permutation representation of W(F_4) is faithful",
+   "informal": "Let $W(F_4)$ act on the $24$ cosets of a maximal parabolic subgroup. Then the action is faithful, since $W(F_4)$ and its image both have order $1152$.",
+   "statement": "Catalogue.CoxeterGroupF4.perm_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4Order.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-solvable",
+   "title": "W(F_4) is solvable",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is solvable, since its faithful image in $S_{24}$ has the derived series of orders $1152, 288, 32, 2, 1$.",
+   "statement": "Catalogue.CoxeterGroupF4.isSolvableGroup",
+   "catalogue": [
+    "O000724"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4Order.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-a4-not-supersolvable",
+   "title": "The subgroup A_4 of the image of W(F_4) is not supersolvable",
+   "informal": "Let $A \\leq S_{24}$ be the listed subgroup of order $12$ of the image of $W(F_4)$, isomorphic to $A_4$. Then $A$ is not supersolvable, since no element $g \\neq 1$ of $A$ has all its conjugates among its powers.",
+   "statement": "Catalogue.CoxeterGroupF4.a4Sub_not_isSupersolvableGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4Order.lean"
+    }
+   ]
+  },
+  {
+   "id": "wf4-not-supersolvable",
+   "title": "W(F_4) is not supersolvable",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$. Then $W(F_4)$ is not supersolvable, since its image in $S_{24}$ contains a subgroup isomorphic to $A_4$, and subgroups and quotients of supersolvable groups are supersolvable.",
+   "statement": "Catalogue.CoxeterGroupF4.not_isSupersolvableGroup",
+   "catalogue": [
+    "O000724"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4Order.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-finite",
+   "title": "The exceptional Coxeter groups are finite",
+   "informal": "Let $W$ be one of the Coxeter groups $W(E_6)$, $W(E_7)$, $W(E_8)$, $W(F_4)$, $W(H_3)$, and $W(H_4)$. Then $W$ is finite.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.instFinite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-semisimple",
+   "title": "Semisimple when the order is invertible",
+   "informal": "Let $W$ be an exceptional Coxeter group of type $E_6$, $E_7$, $E_8$, $F_4$, $H_3$, or $H_4$, and let $F$ be a field in which the order of $W$ is not zero. Then the group algebra $F[W]$ is semisimple, by Maschke's theorem.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.isSemisimple",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "excox-alg-frobenius",
+   "title": "Frobenius",
+   "informal": "Let $W$ be an exceptional Coxeter group of type $E_6$, $E_7$, $E_8$, $F_4$, $H_3$, or $H_4$, and let $F$ be a field. Then the group algebra $F[W]$ is Frobenius, with the linear form taking the coefficient of $e_1$.",
+   "statement": "Catalogue.ExceptionalCoxeterGroupAlgebras.isFrobenius",
+   "catalogue": [
+    "O000767"
+   ],
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ExceptionalCoxeterGroupAlgebras.lean"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,415 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the integral quaternions and octonions",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Support.Rings",
+   "Catalogue.Properties.LipschitzQuaternions",
+   "Catalogue.Properties.HurwitzQuaternions",
+   "Catalogue.Properties.CayleyIntegralOctonions"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-alternative",
+   "title": "Alternative",
+   "declaration": "Catalogue.Properties.IsAlternative",
+   "informal": "A set $A$ with a multiplication is alternative when $x(xy) = (xx)y$ and $(yx)x = y(xx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-flexible",
+   "title": "Flexible",
+   "declaration": "Catalogue.Properties.IsFlexible",
+   "informal": "A set $A$ with a multiplication is flexible when $(xy)x = x(yx)$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-power-associative",
+   "title": "Power-associative",
+   "declaration": "Catalogue.Properties.IsPowerAssociative",
+   "informal": "A set $A$ with a multiplication is power-associative when, for every $x \\in A$ and every $n \\ge 1$, all products of $n$ copies of $x$ are equal, whatever their bracketing."
+  },
+  {
+   "id": "def-division-ring",
+   "title": "Division ring",
+   "declaration": "Catalogue.Properties.IsDivisionRing",
+   "informal": "A ring $A$ is a division ring when its operations extend to a division ring structure, that is, $1 \\ne 0$ and every nonzero element has a two-sided inverse."
+  },
+  {
+   "id": "def-division-algebra",
+   "title": "Division algebra",
+   "declaration": "Catalogue.Properties.IsDivisionAlgebra",
+   "informal": "A set $A$ with a multiplication and a zero is a division algebra when it has an element other than $0$ and, for every $a \\ne 0$, the maps $x \\mapsto ax$ and $x \\mapsto xa$ are bijections of $A$."
+  },
+  {
+   "id": "def-finite",
+   "title": "Finite ring",
+   "declaration": "Catalogue.Properties.IsFiniteRing",
+   "informal": "A ring $A$ is finite when its underlying set is finite."
+  },
+  {
+   "id": "def-lipschitz",
+   "title": "Lipschitz quaternions",
+   "declaration": "Catalogue.LipschitzQuaternions",
+   "informal": "The Lipschitz quaternions $\\mathbb{H}(\\mathbb{Z})$ are the quaternions $a + bi + cj + dk$ with integer coordinates, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$."
+  },
+  {
+   "id": "def-hurwitz",
+   "title": "Hurwitz quaternions",
+   "declaration": "Catalogue.HurwitzQuaternions",
+   "informal": "The Hurwitz quaternions are the free $\\mathbb{Z}$-module with basis $1, i, j, h$, where $h \\coloneqq (1 + i + j + k)/2$, and the quaternion product, given by integer structure constants."
+  },
+  {
+   "id": "def-hurwitz-ring",
+   "title": "Ring of Hurwitz quaternions",
+   "declaration": "Catalogue.HurwitzQuaternions.instRing",
+   "informal": "The ring structure on the Hurwitz quaternions has their product, the identity $1$, and the associativity of the structure constants."
+  },
+  {
+   "id": "def-octavians",
+   "title": "Cayley integral octonions",
+   "declaration": "Catalogue.CayleyIntegralOctonions",
+   "informal": "The Cayley integral octonions are the free $\\mathbb{Z}$-module with the basis $b_0, \\ldots, b_7$ of the record and the octonion product, given by integer structure constants."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lip-unital",
+   "title": "Unital",
+   "informal": "Let $L \\coloneqq \\mathbb{H}(\\mathbb{Z})$ be the ring of Lipschitz quaternions $a + bi + cj + dk$ with $a, b, c, d \\in \\mathbb{Z}$. Then $L$ is unital, with identity $1$.",
+   "statement": "Catalogue.LipschitzQuaternions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LipschitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000966"
+   ]
+  },
+  {
+   "id": "lip-associative",
+   "title": "Associative",
+   "informal": "Let $L \\coloneqq \\mathbb{H}(\\mathbb{Z})$ be the ring of Lipschitz quaternions $a + bi + cj + dk$ with $a, b, c, d \\in \\mathbb{Z}$. Then $L$ is associative.",
+   "statement": "Catalogue.LipschitzQuaternions.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LipschitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000966"
+   ]
+  },
+  {
+   "id": "lip-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $L \\coloneqq \\mathbb{H}(\\mathbb{Z})$ be the ring of Lipschitz quaternions $a + bi + cj + dk$ with $a, b, c, d \\in \\mathbb{Z}$. Then $L$ is not commutative.",
+   "statement": "Catalogue.LipschitzQuaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LipschitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000966"
+   ]
+  },
+  {
+   "id": "lip-not-division-ring",
+   "title": "Not a division ring",
+   "informal": "Let $L \\coloneqq \\mathbb{H}(\\mathbb{Z})$ be the ring of Lipschitz quaternions $a + bi + cj + dk$ with $a, b, c, d \\in \\mathbb{Z}$. Then $L$ is not a division ring.",
+   "statement": "Catalogue.LipschitzQuaternions.not_isDivisionRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LipschitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000966"
+   ]
+  },
+  {
+   "id": "lip-noetherian",
+   "title": "Noetherian",
+   "informal": "Let $L \\coloneqq \\mathbb{H}(\\mathbb{Z})$ be the ring of Lipschitz quaternions $a + bi + cj + dk$ with $a, b, c, d \\in \\mathbb{Z}$. Then $L$ is a noetherian ring, in which every left ideal is finitely generated.",
+   "statement": "Catalogue.LipschitzQuaternions.isNoetherianRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LipschitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000966"
+   ]
+  },
+  {
+   "id": "lip-infinite",
+   "title": "Infinite",
+   "informal": "Let $L \\coloneqq \\mathbb{H}(\\mathbb{Z})$ be the ring of Lipschitz quaternions $a + bi + cj + dk$ with $a, b, c, d \\in \\mathbb{Z}$. Then $L$ is infinite.",
+   "statement": "Catalogue.LipschitzQuaternions.not_isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/LipschitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000966"
+   ]
+  },
+  {
+   "id": "hur-tensor-assoc",
+   "title": "The structure constants are associative",
+   "informal": "Let $T$ be the structure constants of the Hurwitz quaternions in the basis $1, i, j, h$ with $h \\coloneqq (1 + i + j + k)/2$. Then $\\sum_m T_{ijm} T_{mkl} = \\sum_m T_{jkm} T_{iml}$ for all indices $i, j, k, l$.",
+   "statement": "Catalogue.HurwitzQuaternions.tensor_assoc",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Rings.lean"
+    }
+   ]
+  },
+  {
+   "id": "hur-unital",
+   "title": "Unital",
+   "informal": "Let $H$ be the ring of Hurwitz quaternions $a + bi + cj + dh$ with $a, b, c, d \\in \\mathbb{Z}$ and $h \\coloneqq (1 + i + j + k)/2$. Then $H$ is unital, with identity $1$.",
+   "statement": "Catalogue.HurwitzQuaternions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HurwitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000967"
+   ]
+  },
+  {
+   "id": "hur-associative",
+   "title": "Associative",
+   "informal": "Let $H$ be the ring of Hurwitz quaternions $a + bi + cj + dh$ with $a, b, c, d \\in \\mathbb{Z}$ and $h \\coloneqq (1 + i + j + k)/2$. Then $H$ is associative.",
+   "statement": "Catalogue.HurwitzQuaternions.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HurwitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000967"
+   ]
+  },
+  {
+   "id": "hur-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $H$ be the ring of Hurwitz quaternions $a + bi + cj + dh$ with $a, b, c, d \\in \\mathbb{Z}$ and $h \\coloneqq (1 + i + j + k)/2$. Then $H$ is not commutative.",
+   "statement": "Catalogue.HurwitzQuaternions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HurwitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000967"
+   ]
+  },
+  {
+   "id": "hur-not-division-ring",
+   "title": "Not a division ring",
+   "informal": "Let $H$ be the ring of Hurwitz quaternions $a + bi + cj + dh$ with $a, b, c, d \\in \\mathbb{Z}$ and $h \\coloneqq (1 + i + j + k)/2$. Then $H$ is not a division ring.",
+   "statement": "Catalogue.HurwitzQuaternions.not_isDivisionRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HurwitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000967"
+   ]
+  },
+  {
+   "id": "hur-noetherian",
+   "title": "Noetherian",
+   "informal": "Let $H$ be the ring of Hurwitz quaternions $a + bi + cj + dh$ with $a, b, c, d \\in \\mathbb{Z}$ and $h \\coloneqq (1 + i + j + k)/2$. Then $H$ is a noetherian ring, in which every left ideal is finitely generated.",
+   "statement": "Catalogue.HurwitzQuaternions.isNoetherianRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HurwitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000967"
+   ]
+  },
+  {
+   "id": "hur-infinite",
+   "title": "Infinite",
+   "informal": "Let $H$ be the ring of Hurwitz quaternions $a + bi + cj + dh$ with $a, b, c, d \\in \\mathbb{Z}$ and $h \\coloneqq (1 + i + j + k)/2$. Then $H$ is infinite.",
+   "statement": "Catalogue.HurwitzQuaternions.not_isFiniteRing",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HurwitzQuaternions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000967"
+   ]
+  },
+  {
+   "id": "oct-unital",
+   "title": "Unital",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is unital, with identity $b_0$.",
+   "statement": "Catalogue.CayleyIntegralOctonions.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-not-associative",
+   "title": "Not associative",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is not associative.",
+   "statement": "Catalogue.CayleyIntegralOctonions.not_isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-alternative",
+   "title": "Alternative",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is alternative.",
+   "statement": "Catalogue.CayleyIntegralOctonions.isAlternative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-flexible",
+   "title": "Flexible",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is flexible.",
+   "statement": "Catalogue.CayleyIntegralOctonions.isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-power-associative",
+   "title": "Power-associative",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is power-associative.",
+   "statement": "Catalogue.CayleyIntegralOctonions.isPowerAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-not-commutative",
+   "title": "Not commutative",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is not commutative.",
+   "statement": "Catalogue.CayleyIntegralOctonions.not_isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-not-division",
+   "title": "Not a division algebra",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is not a division algebra.",
+   "statement": "Catalogue.CayleyIntegralOctonions.not_isDivisionAlgebra",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-infinite",
+   "title": "Infinite",
+   "informal": "Let $O$ be the ring of Cayley integral octonions, the span over $\\mathbb{Z}$ of the basis $b_0, \\ldots, b_7$ of the record. Then $O$ is infinite.",
+   "statement": "Catalogue.CayleyIntegralOctonions.not_finite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CayleyIntegralOctonions.lean"
+    }
+   ],
+   "catalogue": [
+    "O000968"
+   ]
+  },
+  {
+   "id": "oct-alternative-flexible",
+   "title": "Alternative implies flexible",
+   "informal": "Let $A$ be a nonassociative ring, not necessarily unital, that is alternative. Then $A$ is flexible.",
+   "statement": "Catalogue.Properties.IsAlternative.isFlexible",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Rings.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAlternative"
+   ]
+  },
+  {
+   "id": "ord-not-division-ring",
+   "title": "Not a division ring over a Z-basis",
+   "informal": "Let $A$ be a nonzero ring with a basis over $\\mathbb{Z}$. Then $A$ is not a division ring.",
+   "statement": "Catalogue.Properties.not_isDivisionRing_of_basis",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/Rings.lean"
+    }
+   ]
+  }
+ ]
+}

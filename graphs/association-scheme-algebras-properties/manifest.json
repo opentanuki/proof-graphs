@@ -1,0 +1,367 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the association scheme algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "Catalogue.Properties.Support.GroupsDiagrams",
+   "Catalogue.Properties.HammingSchemeBoseMesnerAlgebras",
+   "Catalogue.Properties.HammingTerwilligerAlgebras",
+   "Catalogue.Properties.Support.UnprovedAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-bm-dist",
+   "title": "Hamming distance",
+   "declaration": "Catalogue.HammingSchemeBoseMesnerAlgebras.dist",
+   "informal": "For words $u$ and $v$, the Hamming distance $d(u, v)$ is the number of positions in which they differ."
+  },
+  {
+   "id": "def-bm-intersection",
+   "title": "Intersection numbers of the Hamming scheme",
+   "declaration": "Catalogue.HammingSchemeBoseMesnerAlgebras.intersectionNumber",
+   "informal": "For $n, q, i, j, k \\in \\mathbb{N}$, the intersection number $p^k_{ij}$ is the number of words $z$ of length $n$ over $\\{0, \\ldots, q - 1\\}$ at Hamming distance $i$ from $0 \\cdots 0$ and at distance $j$ from the word $1 \\cdots 1 0 \\cdots 0$ with $k$ letters $1$."
+  },
+  {
+   "id": "def-bm",
+   "title": "Bose-Mesner algebra of the Hamming scheme",
+   "declaration": "Catalogue.HammingSchemeBoseMesnerAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, $q \\ge 2$, and a field $F$, the algebra $\\mathcal{A}(H(n, q))$ has the basis $A_0, \\ldots, A_n$ and the product $A_i A_j \\coloneqq \\sum_k p^k_{ij} A_k$."
+  },
+  {
+   "id": "def-tw-constant",
+   "title": "Structure constants of the Terwilliger algebra",
+   "declaration": "Catalogue.HammingTerwilligerAlgebras.structureConstant",
+   "informal": "For $n, q \\in \\mathbb{N}$, the coefficient of $M_c$ in $M_a M_b$ is the number of words $w$ of length $n$ over $\\{0, \\ldots, q - 1\\}$ with $(u, w)$ in $M_a$ and $(w, v)$ in $M_b$, for the first pair $(u, v)$ of words in $M_c$, where $(u, v)$ lies in $M^{t,p}_{i,j}$ when $|S(u)| = i$, $|S(v)| = j$, $|S(u) \\cap S(v)| = t$, and $|\\{k : u_k = v_k \\ne 0\\}| = p$."
+  },
+  {
+   "id": "def-tw",
+   "title": "Terwilliger algebra of the Hamming scheme",
+   "declaration": "Catalogue.HammingTerwilligerAlgebras",
+   "informal": "For $n \\in \\mathbb{N}$, $q \\ge 2$, and a field $F$, the algebra $\\mathcal{A}_{q,n}$ has the basis of nonzero matrices $M^{t,p}_{i,j}$, ordered lexicographically by $(i, j, t, p)$, with these structure constants."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-semisimple",
+   "title": "Semisimple",
+   "declaration": "Catalogue.Properties.IsSemisimple",
+   "informal": "A ring $A$ is semisimple when, as a left module over itself, it is a direct sum of simple modules."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sc-nat-associative",
+   "title": "Associativity from a table of natural numbers",
+   "informal": "Let $R$ be a commutative ring and $T$ the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{abc}$ is the natural number $f(a, b, c)$, and let $t$ be a table with $f(a, b, c) = t(a, b, c)$ for all $a, b, c < N$, such that $\\sum_m t(i, j, m)\\,t(m, k, l) = \\sum_m t(j, k, m)\\,t(i, m, l)$ for all $i, j, k, l < N$. Then the algebra is associative.",
+   "statement": "Catalogue.Properties.GroupsDiagrams.isAssociative_of_natTable",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/GroupsDiagrams.lean"
+    }
+   ]
+  },
+  {
+   "id": "sc-nat-unital",
+   "title": "An identity from a table of natural numbers",
+   "informal": "Let $R$ be a commutative ring and $T$ the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{abc}$ is the natural number $f(a, b, c)$, and let $t$ be a table with $f(a, b, c) = t(a, b, c)$ for all $a, b, c < N$, and let $S$ be a set of indices with $\\sum_{i \\in S} t(i, j, k) = \\sum_{i \\in S} t(j, i, k) = \\delta_{jk}$ for all $j, k < N$. Then $\\sum_{i \\in S} e_i$ is an identity.",
+   "statement": "Catalogue.Properties.GroupsDiagrams.isUnital_of_natTable",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/GroupsDiagrams.lean"
+    }
+   ]
+  },
+  {
+   "id": "sc-nat-commutative",
+   "title": "Commutativity from a table of natural numbers",
+   "informal": "Let $R$ be a commutative ring and $T$ the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{abc}$ is the natural number $f(a, b, c)$, and let $t$ be a table with $f(a, b, c) = t(a, b, c)$ for all $a, b, c < N$, such that $t(a, b, c) = t(b, a, c)$ for all $a, b, c < N$. Then the algebra is commutative.",
+   "statement": "Catalogue.Properties.GroupsDiagrams.isCommutative_of_natTable",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/GroupsDiagrams.lean"
+    }
+   ]
+  },
+  {
+   "id": "bm-generating-polynomial",
+   "title": "The generating polynomial depends only on the distance",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and let $x$ and $y$ be words of length $n$ over $\\{0, \\ldots, q - 1\\}$ at Hamming distance $k$. Then $\\sum_z X^{d(x, z)} Y^{d(z, y)}$, over the words $z$ of length $n$, equals $P_{0,0}^{n-k} P_{0,1}^k$ with $P_{a,b} \\coloneqq \\sum_{c < q} X^{[a \\ne c]} Y^{[c \\ne b]}$.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.gf_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bm-count",
+   "title": "Intersection numbers at every pair",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, let $x$ and $y$ be words of length $n$ over $\\{0, \\ldots, q - 1\\}$ at Hamming distance $k$, and let $i, j \\in \\mathbb{N}$. Then the number of words $z$ with $d(x, z) = i$ and $d(z, y) = j$ is the intersection number $p^k_{ij}$.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.count_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bm-matrix-mul",
+   "title": "The distance matrices multiply by the intersection numbers",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, let $F$ be a field, and let $A_k$ be the matrix indexed by the words with entry $1$ at $(x, y)$ when $d(x, y) = k$ and $0$ otherwise. Then $x \\mapsto \\sum_k x_k A_k$ preserves products on $\\mathcal{A}(H(n, q))$.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.toMatrix_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bm-matrix-injective",
+   "title": "The matrix map is injective",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and $F$ a field. Then $x \\mapsto \\sum_k x_k A_k$ is injective on $\\mathcal{A}(H(n, q))$.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.toMatrix_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "bm-associative",
+   "title": "Associative",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and $F$ a field. Then the Bose-Mesner algebra $\\mathcal{A}(H(n, q))$ is associative.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000283"
+   ]
+  },
+  {
+   "id": "bm-commutative",
+   "title": "Commutative",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and $F$ a field. Then the Bose-Mesner algebra $\\mathcal{A}(H(n, q))$ is commutative.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000283"
+   ]
+  },
+  {
+   "id": "bm-unital",
+   "title": "Unital",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and $F$ a field. Then the Bose-Mesner algebra $\\mathcal{A}(H(n, q))$ is unital, with identity $A_0$.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000283"
+   ]
+  },
+  {
+   "id": "bm-semisimple",
+   "title": "Semisimple in characteristic 0",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and $F$ a field of characteristic $0$. Then the Bose-Mesner algebra $\\mathcal{A}(H(n, q))$ is semisimple.",
+   "statement": "Catalogue.HammingSchemeBoseMesnerAlgebras.isSemisimple",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingSchemeBoseMesnerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000283"
+   ]
+  },
+  {
+   "id": "tw-associative-small",
+   "title": "Associative for small n and q",
+   "informal": "Let $(n, q) \\in \\{(1, 2), (1, 3), (2, 2)\\}$ and $F$ a field. Then the Terwilliger algebra $\\mathcal{A}_{q,n}$ is associative.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.isAssociative_small",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000284"
+   ]
+  },
+  {
+   "id": "tw-unital-small",
+   "title": "Unital for small n and q",
+   "informal": "Let $(n, q) \\in \\{(1, 2), (1, 3), (2, 2)\\}$ and $F$ a field. Then the Terwilliger algebra $\\mathcal{A}_{q,n}$ is unital.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.isUnital_small",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000284"
+   ]
+  },
+  {
+   "id": "orb-path-count",
+   "title": "Path numbers of an orbital labelling",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, and let $a, b$ be labels. Then the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$ is the same for all pairs $(x, y)$ with a given label.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling.pathCount_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling"
+   ]
+  },
+  {
+   "id": "orb-matrix-mul",
+   "title": "Orbital algebras are algebras of matrices",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, let $R$ be a commutative ring, and let $T$ be the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{a b \\lambda(x, y)}$ is the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$, for all labels $a, b$ and all $x, y \\in X$. Then the linear map $x \\mapsto (x_{\\lambda(u, v)})_{u, v \\in X}$ to the matrices indexed by $X$ preserves products.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.toMatrix_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.CountsPaths"
+   ]
+  },
+  {
+   "id": "orb-associative",
+   "title": "Orbital algebras are associative",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, let $R$ be a commutative ring, and let $T$ be the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{a b \\lambda(x, y)}$ is the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$, for all labels $a, b$ and all $x, y \\in X$. Then the algebra is associative.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.isAssociative_orbital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.CountsPaths",
+    "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling"
+   ]
+  },
+  {
+   "id": "orb-unital",
+   "title": "Orbital algebras are unital",
+   "informal": "Let $X$ be a finite set and $\\lambda \\colon X \\times X \\to \\{0, \\ldots, N - 1\\}$ a labelling of its pairs of points such that every label occurs and any two pairs with the same label are related by a permutation $g$ of $X$ with $\\lambda(g(u), g(v)) = \\lambda(u, v)$ for all $u, v \\in X$, let $R$ be a commutative ring, and let $T$ be the structure constants of an algebra with basis $e_0, \\ldots, e_{N-1}$ such that $T_{a b \\lambda(x, y)}$ is the number of $z \\in X$ with $\\lambda(x, z) = a$ and $\\lambda(z, y) = b$, for all labels $a, b$ and all $x, y \\in X$. Then the algebra is unital, with identity the sum of the $e_c$ over the labels $c$ of the pairs $(x, x)$.",
+   "statement": "Catalogue.Properties.UnprovedAlgebras.isUnital_orbital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/UnprovedAlgebras.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.UnprovedAlgebras.CountsPaths",
+    "Catalogue.Properties.UnprovedAlgebras.IsOrbitalLabeling"
+   ]
+  },
+  {
+   "id": "tw-type-counts",
+   "title": "Numbers of positions of each type",
+   "informal": "Let $n, q \\in \\mathbb{N}$ and let $u, v$ be words of length $n$ over $\\{0, \\ldots, q - 1\\}$ with parameters $[i, j, t, p]$, and let $c_0, \\ldots, c_4$ be the numbers of positions $k$ with $u_k = v_k = 0$, with $u_k = 0 \\ne v_k$, with $u_k \\ne 0 = v_k$, with $u_k = v_k \\ne 0$, and with distinct nonzero $u_k, v_k$. Then $c_0 + c_1 + c_2 + c_3 + c_4 = n$, $c_2 + c_3 + c_4 = i$, $c_1 + c_3 + c_4 = j$, $c_3 + c_4 = t$, and $c_3 = p$.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.typeCount_eqs",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tw-letter-perm",
+   "title": "Permutations of letters fixing 0",
+   "informal": "Let $q \\ge 1$ and let $(a, b)$ and $(a', b')$ be pairs of letters of $\\{0, \\ldots, q - 1\\}$ of the same type, one of $(0, 0)$, $(0, \\ne 0)$, $(\\ne 0, 0)$, equal nonzero, and distinct nonzero. Then some permutation $\\pi$ of the letters has $\\pi(0) = 0$, $\\pi(a) = a'$, and $\\pi(b) = b'$.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.exists_perm_of_posType",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tw-orbital",
+   "title": "The parameters form an orbital labelling",
+   "informal": "Let $n \\in \\mathbb{N}$ and $q \\ge 2$, and label each pair $(u, v)$ of words of length $n$ over $\\{0, \\ldots, q - 1\\}$ by its parameters $[i, j, t, p]$, where $i \\coloneqq |S(u)|$, $j \\coloneqq |S(v)|$, $t \\coloneqq |S(u) \\cap S(v)|$, and $p$ is the number of positions with $u_k = v_k \\ne 0$, for the supports $S(\\cdot)$, through their index in the list of the parameters of all such pairs. Then two pairs with the same label are related by a permutation of the positions followed by permutations of the letters fixing $0$, which preserve all labels, and every label occurs.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.isOrbitalLabeling",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tw-counts-paths",
+   "title": "Structure constants count paths",
+   "informal": "Let $n \\in \\mathbb{N}$ and $q \\ge 2$, and label each pair $(u, v)$ of words of length $n$ over $\\{0, \\ldots, q - 1\\}$ by its parameters $[i, j, t, p]$, where $i \\coloneqq |S(u)|$, $j \\coloneqq |S(v)|$, $t \\coloneqq |S(u) \\cap S(v)|$, and $p$ is the number of positions with $u_k = v_k \\ne 0$, for the supports $S(\\cdot)$, through their index in the list of the parameters of all such pairs, and let $F$ be a field. Then the coefficient of $M_c$ in $M_a M_b$ is the number of words $w$ with $(u, w)$ labelled $a$ and $(w, v)$ labelled $b$, for every pair $(u, v)$ labelled $c$.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.countsPaths",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "tw-associative",
+   "title": "Associative",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and $F$ a field. Then the Terwilliger algebra $\\mathcal{A}_{q,n}$ of the Hamming scheme is associative.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000284"
+   ]
+  },
+  {
+   "id": "tw-unital",
+   "title": "Unital",
+   "informal": "Let $n \\in \\mathbb{N}$, $q \\ge 2$, and $F$ a field. Then the Terwilliger algebra $\\mathcal{A}_{q,n}$ of the Hamming scheme is unital, with identity the sum of the basis matrices $M^{i,i}_{i,i}$.",
+   "statement": "Catalogue.HammingTerwilligerAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/HammingTerwilligerAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000284"
+   ]
+  }
+ ]
+}

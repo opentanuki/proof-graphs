@@ -1,0 +1,280 @@
+{
+ "schema_version": 1,
+ "title": "Properties of the semilattices and inverse semigroups",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "Catalogue.Properties.Basic",
+   "OpenTanuki.Structures.MagmaAlgebra",
+   "Catalogue.Properties.Support.MagmasSemigroupsQuandles",
+   "Catalogue.Properties.Semilattices",
+   "Catalogue.Properties.SemilatticeAlgebras",
+   "Catalogue.Properties.InverseSemigroups",
+   "Catalogue.Properties.InverseSemigroupAlgebras"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+  }
+ },
+ "definitions": [
+  {
+   "id": "def-associative",
+   "title": "Associative",
+   "declaration": "Catalogue.Properties.IsAssociative",
+   "informal": "A set $A$ with a multiplication is associative when $(xy)z = x(yz)$ for all $x, y, z \\in A$."
+  },
+  {
+   "id": "def-commutative",
+   "title": "Commutative",
+   "declaration": "Catalogue.Properties.IsCommutative",
+   "informal": "A set $A$ with a multiplication is commutative when $xy = yx$ for all $x, y \\in A$."
+  },
+  {
+   "id": "def-unital",
+   "title": "Unital",
+   "declaration": "Catalogue.Properties.IsUnital",
+   "informal": "A set $A$ with a multiplication is unital when some $e \\in A$ satisfies $ex = xe = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-idempotent",
+   "title": "Idempotent",
+   "declaration": "Catalogue.Properties.IsIdempotent",
+   "informal": "A set $A$ with a multiplication is idempotent when $xx = x$ for every $x \\in A$."
+  },
+  {
+   "id": "def-semilattice",
+   "title": "Semilattice",
+   "declaration": "Catalogue.Semilattices",
+   "informal": "For a finite partially ordered set $S$ in which every two elements $x, y$ have a greatest lower bound $x \\wedge y$, the semilattice $(S, \\wedge)$ is $S$ with the product $xy \\coloneqq x \\wedge y$."
+  },
+  {
+   "id": "def-semilattice-algebra",
+   "title": "Semilattice algebra",
+   "declaration": "Catalogue.SemilatticeAlgebras",
+   "informal": "For a finite meet-semilattice $S$ and a commutative ring $R$, $R[S]$ is the free $R$-module with basis $[x]$ for $x \\in S$ and the product $[x][y] \\coloneqq [x \\wedge y]$."
+  },
+  {
+   "id": "def-solomon-zeta",
+   "title": "Solomon's map",
+   "declaration": "Catalogue.SemilatticeAlgebras.zeta",
+   "informal": "For a finite meet-semilattice $S$ and a commutative ring $R$, Solomon's map $\\zeta \\colon R[S] \\to R^S$ is the linear map with $\\zeta([x])(y) \\coloneqq 1$ for $y \\le x$ and $\\zeta([x])(y) \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "def-inverse-semigroup-condition",
+   "title": "Inverse semigroup",
+   "declaration": "Catalogue.IsInverseSemigroup",
+   "informal": "A semigroup $S$ is an inverse semigroup when every $x \\in S$ has exactly one $y \\in S$ with $xyx = x$ and $yxy = y$."
+  },
+  {
+   "id": "def-inverse-semigroup",
+   "title": "Finite inverse semigroup",
+   "declaration": "Catalogue.InverseSemigroups",
+   "informal": "For a finite semigroup $S$ that is an inverse semigroup, the record's structure is $S$ itself."
+  },
+  {
+   "id": "def-inverse-semigroup-algebra",
+   "title": "Inverse semigroup algebra",
+   "declaration": "Catalogue.InverseSemigroupAlgebras",
+   "informal": "For a finite inverse semigroup $S$ and a commutative ring $R$, $R[S]$ is the free $R$-module with basis $[x]$ for $x \\in S$ and the product $[x][y] \\coloneqq [xy]$."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slis-magma-associative",
+   "title": "R[M] is associative when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a set with an associative multiplication. Then the magma algebra $R[M]$ is associative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsAssociative"
+   ]
+  },
+  {
+   "id": "slis-magma-commutative",
+   "title": "R[M] is commutative when M is",
+   "informal": "Let $R$ be a commutative ring and $M$ a set with a commutative multiplication. Then the magma algebra $R[M]$ is commutative.",
+   "statement": "OpenTanuki.Structures.MagmaAlgebra.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Structures/MagmaAlgebra.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.Properties.IsCommutative"
+   ]
+  },
+  {
+   "id": "sl-associative",
+   "title": "(S, ∧) is associative",
+   "informal": "Let $(S, \\wedge)$ be the semilattice of a finite meet-semilattice $S$, the set $S$ with the product $xy \\coloneqq x \\wedge y$. Then $(S, \\wedge)$ is associative.",
+   "statement": "Catalogue.Semilattices.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Semilattices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000646"
+   ]
+  },
+  {
+   "id": "sl-commutative",
+   "title": "(S, ∧) is commutative",
+   "informal": "Let $(S, \\wedge)$ be the semilattice of a finite meet-semilattice $S$, the set $S$ with the product $xy \\coloneqq x \\wedge y$. Then $(S, \\wedge)$ is commutative.",
+   "statement": "Catalogue.Semilattices.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Semilattices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000646"
+   ]
+  },
+  {
+   "id": "sl-idempotent",
+   "title": "(S, ∧) is idempotent",
+   "informal": "Let $(S, \\wedge)$ be the semilattice of a finite meet-semilattice $S$, the set $S$ with the product $xy \\coloneqq x \\wedge y$. Then $(S, \\wedge)$ is idempotent.",
+   "statement": "Catalogue.Semilattices.isIdempotent",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Semilattices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000646"
+   ]
+  },
+  {
+   "id": "sl-unital",
+   "title": "(S, ∧) is unital with a greatest element",
+   "informal": "Let $(S, \\wedge)$ be the semilattice of a finite meet-semilattice $S$, the set $S$ with the product $xy \\coloneqq x \\wedge y$, and let $t \\in S$ be a greatest element. Then $(S, \\wedge)$ is unital, with identity $t$.",
+   "statement": "Catalogue.Semilattices.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Semilattices.lean"
+    }
+   ],
+   "catalogue": [
+    "O000646"
+   ]
+  },
+  {
+   "id": "sla-associative",
+   "title": "R[S] is associative",
+   "informal": "Let $S$ be a finite meet-semilattice and $R$ a commutative ring. Then the semilattice algebra $R[S]$, with $[x][y] \\coloneqq [x \\wedge y]$, is associative.",
+   "statement": "Catalogue.SemilatticeAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000647"
+   ]
+  },
+  {
+   "id": "sla-commutative",
+   "title": "R[S] is commutative",
+   "informal": "Let $S$ be a finite meet-semilattice and $R$ a commutative ring. Then the semilattice algebra $R[S]$, with $[x][y] \\coloneqq [x \\wedge y]$, is commutative.",
+   "statement": "Catalogue.SemilatticeAlgebras.isCommutative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000647"
+   ]
+  },
+  {
+   "id": "is-associative",
+   "title": "S is associative",
+   "informal": "Let $S$ be a finite inverse semigroup, in which every $x$ has exactly one $y$ with $xyx = x$ and $yxy = y$. Then $S$ is associative.",
+   "statement": "Catalogue.InverseSemigroups.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/InverseSemigroups.lean"
+    }
+   ],
+   "catalogue": [
+    "O000648"
+   ],
+   "hypotheses": [
+    "Catalogue.IsInverseSemigroup"
+   ]
+  },
+  {
+   "id": "isa-associative",
+   "title": "R[S] is associative",
+   "informal": "Let $S$ be a finite inverse semigroup and $R$ a commutative ring. Then the inverse semigroup algebra $R[S]$ is associative.",
+   "statement": "Catalogue.InverseSemigroupAlgebras.isAssociative",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/InverseSemigroupAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000649"
+   ],
+   "hypotheses": [
+    "Catalogue.IsInverseSemigroup"
+   ]
+  },
+  {
+   "id": "sla-zeta-injective",
+   "title": "Solomon's map is injective",
+   "informal": "Let $S$ be a finite meet-semilattice, $R$ a commutative ring, and $\\zeta \\colon R[S] \\to R^S$ the linear map with $\\zeta([x])(y) \\coloneqq 1$ for $y \\le x$ and $0$ otherwise. Then $\\zeta$ is injective.",
+   "statement": "Catalogue.SemilatticeAlgebras.zeta_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SemilatticeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "sla-zeta-surjective",
+   "title": "Solomon's map is surjective",
+   "informal": "Let $S$ be a finite meet-semilattice, $R$ a commutative ring, and $\\zeta \\colon R[S] \\to R^S$ the linear map with $\\zeta([x])(y) \\coloneqq 1$ for $y \\le x$ and $0$ otherwise. Then $\\zeta$ is surjective.",
+   "statement": "Catalogue.SemilatticeAlgebras.zeta_surjective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SemilatticeAlgebras.lean"
+    }
+   ]
+  },
+  {
+   "id": "sla-zeta-bijective",
+   "title": "Solomon's isomorphism R[S] ≅ R^|S|",
+   "informal": "Let $S$ be a finite meet-semilattice, $R$ a commutative ring, and $\\zeta \\colon R[S] \\to R^S$ the linear map with $\\zeta([x])(y) \\coloneqq 1$ for $y \\le x$ and $0$ otherwise, which satisfies $\\zeta(ab) = \\zeta(a)\\zeta(b)$. Then $\\zeta$ is a bijection, so that $R[S] \\cong R^{|S|}$.",
+   "statement": "Catalogue.SemilatticeAlgebras.zeta_bijective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000647"
+   ]
+  },
+  {
+   "id": "sla-unital",
+   "title": "R[S] is unital",
+   "informal": "Let $S$ be a finite meet-semilattice and $R$ a commutative ring. Then the semilattice algebra $R[S]$ is unital.",
+   "statement": "Catalogue.SemilatticeAlgebras.isUnital",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SemilatticeAlgebras.lean"
+    }
+   ],
+   "catalogue": [
+    "O000647"
+   ]
+  }
+ ]
+}

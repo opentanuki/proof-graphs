@@ -12,7 +12,7 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "7e19674e8f9262daba4d57bf11effda8c58fad6ce1b0385c7aefef30b7df6da5",
+    "manifest_sha256": "819f1e0810eb2db5113aae2612961fdc4c0c2e066f2121837f9d0b457c4c7125",
     "modules": [
       "QuaternionComplexity.TensorRank",
       "QuaternionComplexity.TensorRank.Quaternion",
@@ -20,7 +20,8 @@
       "QuaternionComplexity.Dot",
       "QuaternionComplexity.Totals",
       "QuaternionComplexity.Cross.Front",
-      "QuaternionComplexity.Imag.Front"
+      "QuaternionComplexity.Imag.Front",
+      "QuaternionComplexity.TensorRank.Basic"
     ],
     "packages": [
       {
@@ -802,12 +803,15 @@
       "source": "/-- The least possible length of a decomposition of `f` is `r`. -/\nabbrev HasTensorRank (f : X → Y → Z) (r : ℕ) : Prop :=\n  IsLeast {n | HasTensorDecomposition R f n} r",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Basic.lean#L18",
       "used_by": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.commutator_tensorRank",
         "QuaternionComplexity.commutator_tensorRank_charTwo",
+        "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
         "QuaternionComplexity.pureCross_tensorRank",
         "QuaternionComplexity.pureDot_tensorRank",
         "QuaternionComplexity.pureProduct_tensorRank",
         "QuaternionComplexity.pureProduct_tensorRank_charTwo",
+        "QuaternionComplexity.pureProduct_tensorRank_field",
         "QuaternionComplexity.pureProduct_tensorRank_of_sum_sq",
         "QuaternionComplexity.pureProduct_tensorRank_six_iff",
         "QuaternionComplexity.quaternionDot_tensorRank",
@@ -815,6 +819,85 @@
       ],
       "uses": [
         "QuaternionComplexity.HasTensorDecomposition"
+      ]
+    },
+    "QuaternionComplexity.HasTensorRank.of_equiv": {
+      "display_name": "QuaternionComplexity.HasTensorRank.of_equiv",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFinsupp.instEquivLikeLinearEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "EquivLike.toFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHomInvPair.ids",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "theorem",
+      "line": 78,
+      "module": "QuaternionComplexity.TensorRank.Basic",
+      "name": "QuaternionComplexity.HasTensorRank.of_equiv",
+      "private": false,
+      "sha256": "48656a19fec61af26ef6ffd3dcc50ccad87cf334eccd02d498d4b84f9ce4d4e9",
+      "signature": "QuaternionComplexity.HasTensorRank.of_equiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} [CommRing R] {n : ℕ}\n  {X : Type u_2} {Y : Type u_3} {Z : Type u_4} {X' : Type u_5} {Y' : Type u_6} {Z' : Type u_7} [AddCommGroup X]\n  [AddCommGroup Y] [AddCommGroup Z] [AddCommGroup X'] [AddCommGroup Y'] [AddCommGroup Z'] [_root_.Module R X]\n  [_root_.Module R Y] [_root_.Module R Z] [_root_.Module R X'] [_root_.Module R Y'] [_root_.Module R Z'] {f : X → Y → Z}\n  {g : X' → Y' → Z'} (h : QuaternionComplexity.HasTensorRank R g n) (l : X ≃ₗ[R] X') (r : Y ≃ₗ[R] Y') (p : Z ≃ₗ[R] Z')\n  (e : ∀ (x : X) (y : Y), p (f x y) = g (l x) (r y)) : QuaternionComplexity.HasTensorRank R f n",
+      "source": "theorem HasTensorRank.of_equiv (h : HasTensorRank R g n)\n    (l : X ≃ₗ[R] X') (r : Y ≃ₗ[R] Y') (p : Z ≃ₗ[R] Z')\n    (e : ∀ x y, p (f x y) = g (l x) (r y)) : HasTensorRank R f n",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Basic.lean#L78",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank"
       ]
     },
     "QuaternionComplexity.IsFront": {
@@ -880,6 +963,7 @@
       "source": "/-- A front describes the full region of achievable upper budgets.\nRedundancy of the list is ruled out by the minimality condition. -/\nstructure IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop where\n  realizes : ∀ x ∈ points, atCost x.1 x.2\n  covers : ∀ p g, atCost p g → ∃ x ∈ points, x.1 ≤ p ∧ x.2 ≤ g\n  minimal : ∀ x ∈ points, ∀ y ∈ points, x.1 ≤ y.1 → x.2 ≤ y.2 → x = y",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Model.lean#L122",
       "used_by": [
+        "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.commutator_front",
         "QuaternionComplexity.cross_front",
         "QuaternionComplexity.dot3_front",
@@ -887,6 +971,86 @@
         "QuaternionComplexity.imagProduct_front"
       ],
       "uses": []
+    },
+    "QuaternionComplexity.IsFront.optimalTotal": {
+      "display_name": "QuaternionComplexity.IsFront.optimalTotal",
+      "doc": null,
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "List",
+          "origin": "lean"
+        },
+        {
+          "name": "List.instMembership",
+          "origin": "lean"
+        },
+        {
+          "name": "Membership.mem",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 10,
+      "module": "QuaternionComplexity.Totals",
+      "name": "QuaternionComplexity.IsFront.optimalTotal",
+      "private": false,
+      "sha256": "e9cc6c0755ef179b5f3b303325d843abe38c473d4e0862f21e6915a603cc3b6f",
+      "signature": "QuaternionComplexity.IsFront.optimalTotal {A : ℕ → ℕ → Prop} {P : List (ℕ × ℕ)} {n : ℕ}\n  (h : QuaternionComplexity.IsFront A P) (lb : ∀ x ∈ P, n ≤ x.1 + x.2) (ub : ∃ x ∈ P, x.1 + x.2 = n) :\n  QuaternionComplexity.OptimalTotal A n",
+      "source": "theorem IsFront.optimalTotal {A : ℕ → ℕ → Prop} {P : List (ℕ × ℕ)} {n : ℕ} (h : IsFront A P)\n    (lb : ∀ x ∈ P, n ≤ x.1 + x.2) (ub : ∃ x ∈ P, x.1 + x.2 = n) :\n    OptimalTotal A n where\n  lower",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L10",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.OptimalTotal"
+      ]
     },
     "QuaternionComplexity.OptimalTotal": {
       "display_name": "QuaternionComplexity.OptimalTotal",
@@ -939,6 +1103,7 @@
       "source": "structure OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop where\n  lower : ∀ p g, A p g → k ≤ p + g\n  attains : ∃ p g, A p g ∧ p + g = k",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/High/Optimal.lean#L10",
       "used_by": [
+        "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.commutator_9",
         "QuaternionComplexity.cross_9",
         "QuaternionComplexity.dot3_5",
@@ -1104,6 +1269,7 @@
         "QuaternionComplexity.pureProduct",
         "QuaternionComplexity.pureProduct_tensorRank",
         "QuaternionComplexity.pureProduct_tensorRank_charTwo",
+        "QuaternionComplexity.pureProduct_tensorRank_field",
         "QuaternionComplexity.pureProduct_tensorRank_of_sum_sq",
         "QuaternionComplexity.pureProduct_tensorRank_six_iff",
         "QuaternionComplexity.tensorRanks_field",
@@ -1330,6 +1496,7 @@
         "QuaternionComplexity.commutator",
         "QuaternionComplexity.commutator_tensorRank",
         "QuaternionComplexity.commutator_tensorRank_charTwo",
+        "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
         "QuaternionComplexity.cross",
         "QuaternionComplexity.dot",
         "QuaternionComplexity.hamilton",
@@ -1587,7 +1754,8 @@
         "QuaternionComplexity.commutator_9",
         "QuaternionComplexity.commutator_front",
         "QuaternionComplexity.commutator_tensorRank",
-        "QuaternionComplexity.commutator_tensorRank_charTwo"
+        "QuaternionComplexity.commutator_tensorRank_charTwo",
+        "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero"
       ],
       "uses": [
         "QuaternionComplexity.Vec",
@@ -1952,6 +2120,139 @@
       "signature": "QuaternionComplexity.commutator_tensorRank_charTwo.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  QuaternionComplexity.HasTensorRank F QuaternionComplexity.commutator 0",
       "source": "theorem commutator_tensorRank_charTwo [CharP F 2] : HasTensorRank F (commutator (F := F)) 0",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Coordinates.lean#L41",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.commutator"
+      ]
+    },
+    "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero": {
+      "display_name": "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
+      "doc": "In characteristic two the commutator is identically zero. ",
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAtLeastTwoHAddOfNat",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 33,
+      "module": "QuaternionComplexity.TensorRank.Coordinates",
+      "name": "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
+      "private": false,
+      "sha256": "1fa79b761fe96ca3be6809cc59bc495be2188e644238791945c23768fbf7b768",
+      "signature": "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero.{u_1} (F : Type u_1) [Field F] (h : 2 = 0) :\n  QuaternionComplexity.HasTensorRank F QuaternionComplexity.commutator 0",
+      "source": "/-- In characteristic two the commutator is identically zero. -/\ntheorem commutator_tensorRank_of_two_eq_zero (h : (2 : F) = 0) :\n    HasTensorRank F (commutator (F := F)) 0",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Coordinates.lean#L33",
       "used_by": [],
       "uses": [
         "QuaternionComplexity.HasTensorRank",
@@ -3720,6 +4021,7 @@
         "QuaternionComplexity.pureCross",
         "QuaternionComplexity.pureProduct_tensorRank",
         "QuaternionComplexity.pureProduct_tensorRank_charTwo",
+        "QuaternionComplexity.pureProduct_tensorRank_field",
         "QuaternionComplexity.pureProduct_tensorRank_of_sum_sq",
         "QuaternionComplexity.pureProduct_tensorRank_six_iff",
         "QuaternionComplexity.tensorRanks_field"
@@ -4073,6 +4375,252 @@
       "signature": "QuaternionComplexity.pureProduct_tensorRank_charTwo.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  QuaternionComplexity.HasTensorRank F QuaternionComplexity.pureProduct 6",
       "source": "theorem pureProduct_tensorRank_charTwo [CharP F 2] : HasTensorRank F (pureProduct (F := F)) 6",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean#L167",
+      "used_by": [],
+      "uses": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureSubspace"
+      ]
+    },
+    "QuaternionComplexity.pureProduct_tensorRank_field": {
+      "display_name": "QuaternionComplexity.pureProduct_tensorRank_field",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Classical.propDecidable",
+          "origin": "lean"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAtLeastTwoHAddOfNat",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "Ne",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Quaternion",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "QuaternionAlgebra.instRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Submodule.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Submodule.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableAnd",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableNot",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 172,
+      "module": "QuaternionComplexity.TensorRank.Quaternion",
+      "name": "QuaternionComplexity.pureProduct_tensorRank_field",
+      "private": false,
+      "sha256": "5bd511997ec349d86765f1fe4b0e30c50863f04d700e3a8bdd78e09cb971800d",
+      "signature": "QuaternionComplexity.pureProduct_tensorRank_field.{u_1} (F : Type u_1) [Field F] :\n  QuaternionComplexity.HasTensorRank F QuaternionComplexity.pureProduct\n    (if 2 ≠ 0 ∧ ∃ u v, u ^ 2 + v ^ 2 = -1 then 5 else 6)",
+      "source": "theorem pureProduct_tensorRank_field :\n    HasTensorRank F (pureProduct (F := F))\n      (if (2 : F) ≠ 0 ∧ ∃ u v : F, u ^ 2 + v ^ 2 = -1 then 5 else 6)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean#L172",
       "used_by": [],
       "uses": [
         "QuaternionComplexity.HasTensorRank",
@@ -4778,6 +5326,7 @@
         "QuaternionComplexity.pureProduct",
         "QuaternionComplexity.pureProduct_tensorRank",
         "QuaternionComplexity.pureProduct_tensorRank_charTwo",
+        "QuaternionComplexity.pureProduct_tensorRank_field",
         "QuaternionComplexity.pureProduct_tensorRank_of_sum_sq",
         "QuaternionComplexity.pureProduct_tensorRank_six_iff",
         "QuaternionComplexity.tensorRanks_field",
@@ -5732,6 +6281,51 @@
   },
   "edges": [
     {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "commutator-front"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "commutator-total"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "cross-front"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "cross-total"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "dot3-front"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "dot3-total"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "dot4-front"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "dot4-total"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-at",
+      "target": "pure-product-front"
+    },
+    {
       "kind": "proof",
       "path": [
         "QuaternionComplexity.commutator_9",
@@ -5748,6 +6342,24 @@
         "QuaternionComplexity.commutator_tensorRank"
       ],
       "source": "commutator-rank",
+      "target": "ranks-field"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.commutator_tensorRank_charTwo",
+        "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero"
+      ],
+      "source": "commutator-tensor-rank-of-two-eq-zero",
+      "target": "commutator-rank-char-two"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.tensorRanks_field",
+        "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero"
+      ],
+      "source": "commutator-tensor-rank-of-two-eq-zero",
       "target": "ranks-field"
     },
     {
@@ -5803,6 +6415,358 @@
       ],
       "source": "dot4-rank",
       "target": "ranks-field"
+    },
+    {
+      "kind": "definition",
+      "source": "imaginary-commutator",
+      "target": "commutator-front"
+    },
+    {
+      "kind": "definition",
+      "source": "imaginary-commutator",
+      "target": "commutator-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "imaginary-commutator",
+      "target": "commutator-rank-char-two"
+    },
+    {
+      "kind": "definition",
+      "source": "imaginary-commutator",
+      "target": "commutator-tensor-rank-of-two-eq-zero"
+    },
+    {
+      "kind": "definition",
+      "source": "imaginary-commutator",
+      "target": "commutator-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "commutator-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "cross-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "dot3-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "dot4-total"
+    },
+    {
+      "kind": "definition",
+      "source": "least-total",
+      "target": "optimal-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.pureCross_tensorRank",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "source": "of-equiv",
+      "target": "cross-rank"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.pureDot_tensorRank",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "source": "of-equiv",
+      "target": "dot3-rank"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.quaternionDot_tensorRank",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "source": "of-equiv",
+      "target": "dot4-rank"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.pureProduct_tensorRank_charTwo",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "source": "of-equiv",
+      "target": "imag-rank-char-two"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.pureProduct_tensorRank_of_sum_sq",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "source": "of-equiv",
+      "target": "imag-rank-five"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.pureProduct_tensorRank",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "source": "of-equiv",
+      "target": "imag-rank-ordered"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.pureProduct_tensorRank_field",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "source": "of-equiv",
+      "target": "pure-product-tensor-rank-field"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.commutator_9",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "commutator-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.cross_9",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "cross-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.dot3_5",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "dot3-total"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.dot4_7",
+        "QuaternionComplexity.IsFront.optimalTotal"
+      ],
+      "source": "optimal-total",
+      "target": "dot4-total"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "commutator-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "cross-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "dot3-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "dot4-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "optimal-total"
+    },
+    {
+      "kind": "definition",
+      "source": "pareto-front",
+      "target": "pure-product-front"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-cross",
+      "target": "cross-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-cross",
+      "target": "ranks-field"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-dot",
+      "target": "dot3-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-dot",
+      "target": "ranks-field"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product",
+      "target": "imag-rank-char-two"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product",
+      "target": "imag-rank-five"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product",
+      "target": "imag-rank-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product",
+      "target": "imag-rank-six"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product",
+      "target": "pure-cross"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product",
+      "target": "pure-product-tensor-rank-field"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product",
+      "target": "ranks-field"
+    },
+    {
+      "kind": "definition",
+      "source": "pure-product-coordinates",
+      "target": "pure-product-front"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.pureProduct_tensorRank_six_iff",
+        "QuaternionComplexity.pureProduct_tensorRank_field"
+      ],
+      "source": "pure-product-tensor-rank-field",
+      "target": "imag-rank-six"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "QuaternionComplexity.tensorRanks_field",
+        "QuaternionComplexity.pureProduct_tensorRank_field"
+      ],
+      "source": "pure-product-tensor-rank-field",
+      "target": "ranks-field"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternion-commutator",
+      "target": "ranks-field"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternion-dot",
+      "target": "dot4-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternion-dot",
+      "target": "pure-dot"
+    },
+    {
+      "kind": "definition",
+      "source": "quaternion-dot",
+      "target": "ranks-field"
+    },
+    {
+      "kind": "definition",
+      "source": "separated-circuit",
+      "target": "bilinear-at"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-decomposition",
+      "target": "tensor-rank-def"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "commutator-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "commutator-rank-char-two"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "commutator-tensor-rank-of-two-eq-zero"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "cross-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "dot3-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "dot4-rank"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "imag-rank-char-two"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "imag-rank-five"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "imag-rank-ordered"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "imag-rank-six"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "of-equiv"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "pure-product-tensor-rank-field"
+    },
+    {
+      "kind": "definition",
+      "source": "tensor-rank-def",
+      "target": "ranks-field"
     }
   ],
   "lemmas": {
@@ -5817,6 +6781,18 @@
       "signature": "QuaternionComplexity.Cross.rank.{u_1} {n : ℕ} {F : Type u_1} [Field F] (d : QuaternionComplexity.Cross.Directions F n) :\n  5 ≤ n",
       "source": "theorem rank (d : Directions F n) : 5 ≤ n",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Cross/Plane.lean#L98"
+    },
+    "QuaternionComplexity.HasTensorDecomposition.iff_of_equiv": {
+      "display_name": "QuaternionComplexity.HasTensorDecomposition.iff_of_equiv",
+      "doc": "A change of coordinates preserves every attainable length. ",
+      "kind": "theorem",
+      "line": 57,
+      "module": "QuaternionComplexity.TensorRank.Basic",
+      "name": "QuaternionComplexity.HasTensorDecomposition.iff_of_equiv",
+      "private": false,
+      "signature": "QuaternionComplexity.HasTensorDecomposition.iff_of_equiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {R : Type u_1} [CommRing R]\n  {n : ℕ} {X : Type u_2} {Y : Type u_3} {Z : Type u_4} {X' : Type u_5} {Y' : Type u_6} {Z' : Type u_7} [AddCommGroup X]\n  [AddCommGroup Y] [AddCommGroup Z] [AddCommGroup X'] [AddCommGroup Y'] [AddCommGroup Z'] [_root_.Module R X]\n  [_root_.Module R Y] [_root_.Module R Z] [_root_.Module R X'] [_root_.Module R Y'] [_root_.Module R Z'] {f : X → Y → Z}\n  {g : X' → Y' → Z'} (l : X ≃ₗ[R] X') (r : Y ≃ₗ[R] Y') (p : Z ≃ₗ[R] Z')\n  (e : ∀ (x : X) (y : Y), p (f x y) = g (l x) (r y)) :\n  QuaternionComplexity.HasTensorDecomposition R f n ↔ QuaternionComplexity.HasTensorDecomposition R g n",
+      "source": "/-- A change of coordinates preserves every attainable length. -/\ntheorem HasTensorDecomposition.iff_of_equiv\n    (l : X ≃ₗ[R] X') (r : Y ≃ₗ[R] Y') (p : Z ≃ₗ[R] Z')\n    (e : ∀ x y, p (f x y) = g (l x) (r y)) :\n    HasTensorDecomposition R f n ↔ HasTensorDecomposition R g n",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Basic.lean#L57"
     },
     "QuaternionComplexity.HasTensorRank.of_equiv": {
       "display_name": "QuaternionComplexity.HasTensorRank.of_equiv",
@@ -6010,6 +6986,18 @@
       "source": "theorem commutator_bounds (h : BilinearAt (commutator (F := F)) p g) :\n    (5 ≤ p ∧ 8 ≤ g) ∨ (6 ≤ p ∧ 3 ≤ g)",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Cross/Front.lean#L75"
     },
+    "QuaternionComplexity.commutator_eq": {
+      "display_name": "QuaternionComplexity.commutator_eq",
+      "doc": null,
+      "kind": "theorem",
+      "line": 27,
+      "module": "QuaternionComplexity.Maps",
+      "name": "QuaternionComplexity.commutator_eq",
+      "private": false,
+      "signature": "QuaternionComplexity.commutator_eq.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.hamilton x y - QuaternionComplexity.hamilton y x =\n    QuaternionComplexity.pureQ (2 • QuaternionComplexity.cross (QuaternionComplexity.im x) (QuaternionComplexity.im y))",
+      "source": "theorem commutator_eq (x y : Vec 4 F) :\n    hamilton x y - hamilton y x = pureQ ((2 : F) • cross (im x) (im y))",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Maps.lean#L27"
+    },
     "QuaternionComplexity.commutator_front": {
       "display_name": "QuaternionComplexity.commutator_front",
       "doc": null,
@@ -6153,6 +7141,18 @@
       "signature": "QuaternionComplexity.imagProduct_tensorRank.{u_1} (F : Type u_1) [Field F] [LinearOrder F] [IsStrictOrderedRing F] :\n  QuaternionComplexity.HasTensorRank F QuaternionComplexity.imagProduct 6",
       "source": "theorem imagProduct_tensorRank [LinearOrder F] [IsStrictOrderedRing F] :\n    HasTensorRank F (imagProduct (F := F)) 6",
       "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Coordinates.lean#L52"
+    },
+    "QuaternionComplexity.imagProduct_tensorRank_field": {
+      "display_name": "QuaternionComplexity.imagProduct_tensorRank_field",
+      "doc": "The pure product is classified over every field by the characteristic\nand the solvability of `u² + v² = -1`. ",
+      "kind": "theorem",
+      "line": 70,
+      "module": "QuaternionComplexity.TensorRank.Coordinates",
+      "name": "QuaternionComplexity.imagProduct_tensorRank_field",
+      "private": false,
+      "signature": "QuaternionComplexity.imagProduct_tensorRank_field.{u_1} (F : Type u_1) [Field F] :\n  QuaternionComplexity.HasTensorRank F QuaternionComplexity.imagProduct\n    (if 2 ≠ 0 ∧ ∃ u v, u ^ 2 + v ^ 2 = -1 then 5 else 6)",
+      "source": "/-- The pure product is classified over every field by the characteristic\nand the solvability of `u² + v² = -1`. -/\ntheorem imagProduct_tensorRank_field :\n    HasTensorRank F (imagProduct (F := F))\n      (if (2 : F) ≠ 0 ∧ ∃ u v : F, u ^ 2 + v ^ 2 = -1 then 5 else 6)",
+      "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Coordinates.lean#L70"
     },
     "QuaternionComplexity.imagProduct_tensorRank_of_sum_sq": {
       "display_name": "QuaternionComplexity.imagProduct_tensorRank_of_sum_sq",
@@ -6326,6 +7326,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "dot4-rank",
+      "informal": "Let $F$ be a field. Then the dot product of two quaternions $x = x_0 + x_1 i + x_2 j + x_3 k$ and $y = y_0 + y_1 i + y_2 j + y_3 k$ over $F$, namely $\\operatorname{Re}(\\bar x y) = x_0 y_0 + x_1 y_1 + x_2 y_2 + x_3 y_3$, has tensor rank $4$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.pairing_eq_re",
@@ -6370,6 +7371,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "dot3-rank",
+      "informal": "Let $F$ be a field. Then the dot product of two pure quaternions $x = x_1 i + x_2 j + x_3 k$ and $y = y_1 i + y_2 j + y_3 k$ over $F$, namely $x_1 y_1 + x_2 y_2 + x_3 y_3$, has tensor rank $3$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.pairing_tensorRank",
@@ -6417,6 +7419,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "cross-rank",
+      "informal": "Let $F$ be a field. Then the cross product of two pure quaternions over $F$, the imaginary part of their product, has tensor rank $5$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.cross_tensorRank",
@@ -6465,6 +7468,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "commutator-rank",
+      "informal": "Let $F$ be a field of characteristic other than $2$. Then the imaginary commutator over $F$ has tensor rank $5$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.Cross.rank",
         "QuaternionComplexity.HasTensorRank.of_formula",
@@ -6512,6 +7516,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "commutator-rank-char-two",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the imaginary commutator over $F$ has tensor rank $0$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero"
       ],
@@ -6557,6 +7562,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "imag-rank-ordered",
+      "informal": "Let $F$ be an ordered field. Then the pure product over $F$ has tensor rank $6$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.imagProduct_tensorRank",
@@ -6603,6 +7609,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "imag-rank-five",
+      "informal": "Let $F$ be a field of characteristic other than $2$ in which $-1$ is a sum of two squares. Then the pure product over $F$ has tensor rank $5$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.imagProduct_tensorRank_of_sum_sq",
@@ -6649,6 +7656,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "imag-rank-char-two",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the pure product over $F$ has tensor rank $6$ over $F$.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_equiv",
         "QuaternionComplexity.imagProduct_tensorRank_of_two_eq_zero",
@@ -6695,6 +7703,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "imag-rank-six",
+      "informal": "Let $F$ be a field. Then the pure product over $F$ has tensor rank $6$ over $F$ if and only if $F$ has characteristic $2$ or $-1$ is not a sum of two squares in $F$.",
       "lemmas": [
         "QuaternionComplexity.pureProduct_tensorRank_field"
       ],
@@ -6738,6 +7747,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "ranks-field",
+      "informal": "Let $F$ be a field. Then, over $F$, the tensor rank is $5$ for the pure cross product; $3$ for the pure dot product; $5$ for the pure product if $F$ has characteristic other than $2$ and $-1$ is a sum of two squares in $F$, and $6$ otherwise; $0$ for the quaternion commutator if $F$ has characteristic $2$, and $5$ otherwise; and $4$ for the quaternion dot product.",
       "lemmas": [
         "QuaternionComplexity.HasTensorRank.of_iff",
         "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
@@ -6794,6 +7804,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "dot4-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the separated dyadic circuits over $F$ that compute the dot product of two quaternions $x$ and $y$ with coordinates $x_0, \\ldots, x_3$ and $y_0, \\ldots, y_3$, namely $x_0 y_0 + x_1 y_1 + x_2 y_2 + x_3 y_3$, is the single pair $(4, 3)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.dot4_attains",
         "QuaternionComplexity.dot_bounds",
@@ -6848,6 +7859,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "dot4-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a separated dyadic circuit over $F$ that computes the dot product of two quaternions $x$ and $y$ with coordinates $x_0, \\ldots, x_3$ and $y_0, \\ldots, y_3$, namely $x_0 y_0 + x_1 y_1 + x_2 y_2 + x_3 y_3$, is $7$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.dot4_front"
@@ -6901,6 +7913,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "dot3-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the separated dyadic circuits over $F$ that compute the dot product of two pure quaternions $x$ and $y$ with imaginary coordinates $x_1, x_2, x_3$ and $y_1, y_2, y_3$, namely $x_1 y_1 + x_2 y_2 + x_3 y_3$, is the single pair $(3, 2)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.dot3_attains",
         "QuaternionComplexity.dot_bounds",
@@ -6955,6 +7968,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "dot3-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a separated dyadic circuit over $F$ that computes the dot product of two pure quaternions $x$ and $y$ with imaginary coordinates $x_1, x_2, x_3$ and $y_1, y_2, y_3$, namely $x_1 y_1 + x_2 y_2 + x_3 y_3$, is $5$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.dot3_front"
@@ -7008,6 +8022,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "cross-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the separated dyadic circuits over $F$ that compute the cross product of two pure quaternions over $F$, the imaginary part of their product, consists of $(5, 8)$ and $(6, 3)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.cross5_attains",
         "QuaternionComplexity.Witness.cross6_attains",
@@ -7062,6 +8077,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "cross-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a separated dyadic circuit over $F$ that computes the cross product of two pure quaternions over $F$, the imaginary part of their product, is $9$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.cross_front"
@@ -7114,6 +8130,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "commutator-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the separated dyadic circuits over $F$ that compute the imaginary commutator consists of $(5, 8)$ and $(6, 3)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.comm5_attains",
         "QuaternionComplexity.Witness.comm6_attains",
@@ -7170,6 +8187,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "commutator-total",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the least total number of products and additions in a separated dyadic circuit over $F$ that computes the imaginary commutator is $9$.",
       "lemmas": [
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.commutator_front"
@@ -7225,6 +8243,7 @@
       "certificates": [],
       "hypotheses": [],
       "id": "pure-product-front",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the Pareto front of the pairs (products, additions) of the separated dyadic circuits over $F$ that compute the pure product in coordinates consists of $(6, 13)$, $(7, 11)$, $(8, 8)$, and $(9, 5)$.",
       "lemmas": [
         "QuaternionComplexity.Witness.imag6_attains",
         "QuaternionComplexity.Witness.imag7_attains",
@@ -7268,6 +8287,503 @@
       "witness": "QuaternionComplexity.imagProduct_front",
       "witness_module": "QuaternionComplexity.Imag.Front",
       "witness_type": "∀ (F : Type u_2) [inst : Field.{u_2} F] [CharZero.{u_2} F],\n  QuaternionComplexity.IsFront (QuaternionComplexity.BilinearAt.{u_2} QuaternionComplexity.imagProduct.{u_2})\n    (List.cons.{0} (Prod.mk.{0, 0} 6 13)\n      (List.cons.{0} (Prod.mk.{0, 0} 7 11)\n        (List.cons.{0} (Prod.mk.{0, 0} 8 8) (List.cons.{0} (Prod.mk.{0, 0} 9 5) List.nil.{0}))))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [
+        "QuaternionComplexity.HasTensorRank"
+      ],
+      "id": "of-equiv",
+      "informal": "Let $R$ be a commutative ring, let $f \\colon X \\times Y \\to Z$ and $g \\colon X' \\times Y' \\to Z'$ be maps of $R$-modules such that $g$ has tensor rank $n$ over $R$, and let $l \\colon X \\to X'$, $r \\colon Y \\to Y'$, and $p \\colon Z \\to Z'$ be $R$-linear isomorphisms with $p(f(x, y)) = g(l(x), r(y))$ for all $x \\in X$ and $y \\in Y$. Then $f$ has tensor rank $n$ over $R$.",
+      "lemmas": [
+        "QuaternionComplexity.HasTensorDecomposition.iff_of_equiv",
+        "QuaternionComplexity.HasTensorRank.of_iff"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.HasTensorRank.of_equiv"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.TensorRank.Basic",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Basic.lean#L78"
+        }
+      ],
+      "statement": "QuaternionComplexity.HasTensorRank.of_equiv",
+      "statement_declaration": "QuaternionComplexity.HasTensorRank.of_equiv",
+      "statement_module": "QuaternionComplexity.TensorRank.Basic",
+      "statement_sha256": "48656a19fec61af26ef6ffd3dcc50ccad87cf334eccd02d498d4b84f9ce4d4e9",
+      "statement_type": "∀ {R : Type u_1} [inst : CommRing.{u_1} R] {n : ℕ} {X : Type u_2} {Y : Type u_3} {Z : Type u_4} {X' : Type u_5}\n  {Y' : Type u_6} {Z' : Type u_7} [inst_1 : AddCommGroup.{u_2} X] [inst_2 : AddCommGroup.{u_3} Y]\n  [inst_3 : AddCommGroup.{u_4} Z] [inst_4 : AddCommGroup.{u_5} X'] [inst_5 : AddCommGroup.{u_6} Y']\n  [inst_6 : AddCommGroup.{u_7} Z'] [inst_7 : _root_.Module.{u_1, u_2} R X] [inst_8 : _root_.Module.{u_1, u_3} R Y]\n  [inst_9 : _root_.Module.{u_1, u_4} R Z] [inst_10 : _root_.Module.{u_1, u_5} R X']\n  [inst_11 : _root_.Module.{u_1, u_6} R Y'] [inst_12 : _root_.Module.{u_1, u_7} R Z'] {f : X → Y → Z}\n  {g : X' → Y' → Z'},\n  QuaternionComplexity.HasTensorRank.{u_1, u_5, u_6, u_7} R g n →\n    ∀ (l : LinearEquiv.{u_1, u_1, u_2, u_5} (RingHom.id.{u_1} R) X X')\n      (r : LinearEquiv.{u_1, u_1, u_3, u_6} (RingHom.id.{u_1} R) Y Y')\n      (p : LinearEquiv.{u_1, u_1, u_4, u_7} (RingHom.id.{u_1} R) Z Z'),\n      (∀ (x : X) (y : Y), Eq.{u_7 + 1} (p (f x y)) (g (l x) (r y))) →\n        IsLeast.{0} (Set.ofPred.{0} fun n => QuaternionComplexity.HasTensorDecomposition.{u_1, u_2, u_3, u_4} R f n) n",
+      "status": "proved",
+      "title": "Tensor rank is invariant under linear isomorphisms",
+      "witness": "QuaternionComplexity.HasTensorRank.of_equiv",
+      "witness_module": "QuaternionComplexity.TensorRank.Basic",
+      "witness_type": "∀ {R : Type u_1} [inst : CommRing.{u_1} R] {n : ℕ} {X : Type u_2} {Y : Type u_3} {Z : Type u_4} {X' : Type u_5}\n  {Y' : Type u_6} {Z' : Type u_7} [inst_1 : AddCommGroup.{u_2} X] [inst_2 : AddCommGroup.{u_3} Y]\n  [inst_3 : AddCommGroup.{u_4} Z] [inst_4 : AddCommGroup.{u_5} X'] [inst_5 : AddCommGroup.{u_6} Y']\n  [inst_6 : AddCommGroup.{u_7} Z'] [inst_7 : _root_.Module.{u_1, u_2} R X] [inst_8 : _root_.Module.{u_1, u_3} R Y]\n  [inst_9 : _root_.Module.{u_1, u_4} R Z] [inst_10 : _root_.Module.{u_1, u_5} R X']\n  [inst_11 : _root_.Module.{u_1, u_6} R Y'] [inst_12 : _root_.Module.{u_1, u_7} R Z'] {f : X → Y → Z}\n  {g : X' → Y' → Z'},\n  QuaternionComplexity.HasTensorRank.{u_1, u_5, u_6, u_7} R g n →\n    ∀ (l : LinearEquiv.{u_1, u_1, u_2, u_5} (RingHom.id.{u_1} R) X X')\n      (r : LinearEquiv.{u_1, u_1, u_3, u_6} (RingHom.id.{u_1} R) Y Y')\n      (p : LinearEquiv.{u_1, u_1, u_4, u_7} (RingHom.id.{u_1} R) Z Z'),\n      (∀ (x : X) (y : Y), Eq.{u_7 + 1} (p (f x y)) (g (l x) (r y))) →\n        IsLeast.{0} (Set.ofPred.{0} fun n => QuaternionComplexity.HasTensorDecomposition.{u_1, u_2, u_3, u_4} R f n) n"
+    },
+    {
+      "axioms": [],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [
+        "QuaternionComplexity.IsFront"
+      ],
+      "id": "optimal-total",
+      "informal": "Let $A$ be a predicate on pairs of nonnegative integers with Pareto front $P$, and let $n \\ge 0$ be such that $p + g \\ge n$ for every $(p, g)$ in $P$ and $p + g = n$ for some $(p, g)$ in $P$. Then $n$ is the least total of $A$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.IsFront",
+        "QuaternionComplexity.IsFront.optimalTotal",
+        "QuaternionComplexity.OptimalTotal"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.Totals",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/Totals.lean#L10"
+        }
+      ],
+      "statement": "QuaternionComplexity.IsFront.optimalTotal",
+      "statement_declaration": "QuaternionComplexity.IsFront.optimalTotal",
+      "statement_module": "QuaternionComplexity.Totals",
+      "statement_sha256": "e9cc6c0755ef179b5f3b303325d843abe38c473d4e0862f21e6915a603cc3b6f",
+      "statement_type": "∀ {A : ℕ → ℕ → Prop} {P : List.{0} (Prod.{0, 0} ℕ ℕ)} {n : ℕ},\n  QuaternionComplexity.IsFront A P →\n    (∀ (x : Prod.{0, 0} ℕ ℕ), Membership.mem.{0, 0} P x → LE.le.{0} n (HAdd.hAdd.{0, 0, 0} x.1 x.2)) →\n      (∃ x, Membership.mem.{0, 0} P x ∧ Eq.{1} (HAdd.hAdd.{0, 0, 0} x.1 x.2) n) → QuaternionComplexity.OptimalTotal A n",
+      "status": "proved",
+      "title": "A Pareto front gives the least total",
+      "witness": "QuaternionComplexity.IsFront.optimalTotal",
+      "witness_module": "QuaternionComplexity.Totals",
+      "witness_type": "∀ {A : ℕ → ℕ → Prop} {P : List.{0} (Prod.{0, 0} ℕ ℕ)} {n : ℕ},\n  QuaternionComplexity.IsFront A P →\n    (∀ (x : Prod.{0, 0} ℕ ℕ), Membership.mem.{0, 0} P x → LE.le.{0} n (HAdd.hAdd.{0, 0, 0} x.1 x.2)) →\n      (∃ x, Membership.mem.{0, 0} P x ∧ Eq.{1} (HAdd.hAdd.{0, 0, 0} x.1 x.2) n) → QuaternionComplexity.OptimalTotal A n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "commutator-tensor-rank-of-two-eq-zero",
+      "informal": "Let $F$ be a field in which $2 = 0$. Then the imaginary commutator over $F$ has tensor rank $0$ over $F$.",
+      "lemmas": [
+        "QuaternionComplexity.commutator_eq"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.commutator",
+        "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
+        "QuaternionComplexity.hamilton",
+        "QuaternionComplexity.im"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.TensorRank.Coordinates",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Coordinates.lean#L33"
+        }
+      ],
+      "statement": "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
+      "statement_declaration": "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
+      "statement_module": "QuaternionComplexity.TensorRank.Coordinates",
+      "statement_sha256": "1fa79b761fe96ca3be6809cc59bc495be2188e644238791945c23768fbf7b768",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  Eq.{u_1 + 1} 2 0 →\n    IsLeast.{0}\n      (Set.ofPred.{0} fun n =>\n        QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F QuaternionComplexity.commutator.{u_1} n)\n      0",
+      "status": "proved",
+      "title": "The imaginary commutator vanishes when 2 = 0",
+      "witness": "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero",
+      "witness_module": "QuaternionComplexity.TensorRank.Coordinates",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  Eq.{u_1 + 1} 2 0 →\n    IsLeast.{0}\n      (Set.ofPred.{0} fun n =>\n        QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F QuaternionComplexity.commutator.{u_1} n)\n      0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000004"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pure-product-tensor-rank-field",
+      "informal": "Let $F$ be a field. Then the pure product over $F$ has tensor rank $5$ over $F$ if $F$ has characteristic other than $2$ and $-1$ is a sum of two squares in $F$, and $6$ otherwise.",
+      "lemmas": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.imagProduct_tensorRank_field",
+        "QuaternionComplexity.pureProduct_coordinates"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureProduct_tensorRank_field",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "sources": [
+        {
+          "label": "Lean source QuaternionComplexity.TensorRank.Quaternion",
+          "url": "https://github.com/algebraity/quaternion-complexity/blob/9605b4cb77dc06f4a57336fec5ab8e7316fd1ee6/lean/QuaternionComplexity/TensorRank/Quaternion.lean#L172"
+        }
+      ],
+      "statement": "QuaternionComplexity.pureProduct_tensorRank_field",
+      "statement_declaration": "QuaternionComplexity.pureProduct_tensorRank_field",
+      "statement_module": "QuaternionComplexity.TensorRank.Quaternion",
+      "statement_sha256": "5bd511997ec349d86765f1fe4b0e30c50863f04d700e3a8bdd78e09cb971800d",
+      "statement_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  IsLeast.{0}\n    (Set.ofPred.{0} fun n =>\n      QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F QuaternionComplexity.pureProduct.{u_1} n)\n    (ite.{1}\n      (Ne.{u_1 + 1} 2 0 ∧\n        ∃ u v,\n          Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1))\n      5 6)",
+      "status": "proved",
+      "title": "Tensor rank of the pure product over every field",
+      "witness": "QuaternionComplexity.pureProduct_tensorRank_field",
+      "witness_module": "QuaternionComplexity.TensorRank.Quaternion",
+      "witness_type": "∀ (F : Type u_1) [inst : Field.{u_1} F],\n  IsLeast.{0}\n    (Set.ofPred.{0} fun n =>\n      QuaternionComplexity.HasTensorDecomposition.{u_1, u_1, u_1, u_1} F QuaternionComplexity.pureProduct.{u_1} n)\n    (ite.{1}\n      (Ne.{u_1 + 1} 2 0 ∧\n        ∃ u v,\n          Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} u 2) (HPow.hPow.{u_1, 0, u_1} v 2)) (-1))\n      5 6)"
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-decomposition",
+      "informal": "For a commutative ring $R$, $R$-modules $X$, $Y$, and $Z$, a map $f \\colon X \\times Y \\to Z$, and $n \\ge 0$, a decomposition of $f$ of length $n$ consists of $R$-linear forms $a_1, \\ldots, a_n$ on $X$ and $b_1, \\ldots, b_n$ on $Y$ and vectors $c_1, \\ldots, c_n \\in Z$ with $f(x, y) = \\sum_{t=1}^{n} a_t(x)\\, b_t(y)\\, c_t$ for all $x \\in X$ and $y \\in Y$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HasTensorDecomposition",
+      "statement_declaration": "QuaternionComplexity.HasTensorDecomposition",
+      "statement_module": "QuaternionComplexity.TensorRank.Basic",
+      "statement_sha256": "6c1dd2d25ca9d7357bbdf6443ae29ae65e37c635817c86ba0af8a13260849b73",
+      "statement_type": "QuaternionComplexity.HasTensorDecomposition.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2}\n  {Y : Type u_3} {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X]\n  [_root_.Module R Y] [_root_.Module R Z] (f : X → Y → Z) (n : ℕ) : Prop",
+      "status": "definition",
+      "title": "Decomposition of a bilinear map",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "tensor-rank-def",
+      "informal": "For a map $f \\colon X \\times Y \\to Z$ of modules over a commutative ring $R$ and $r \\ge 0$, $f$ has tensor rank $r$ over $R$ if $f$ has a decomposition of length $r$ and every decomposition of $f$ has length at least $r$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.HasTensorRank",
+      "statement_declaration": "QuaternionComplexity.HasTensorRank",
+      "statement_module": "QuaternionComplexity.TensorRank.Basic",
+      "statement_sha256": "2c0ecd63baec30fcf510262fbbf4743329ffb63dbcd512ca43e1ec4e5d2b6496",
+      "statement_type": "QuaternionComplexity.HasTensorRank.{u_1, u_2, u_3, u_4} (R : Type u_1) [CommRing R] {X : Type u_2} {Y : Type u_3}\n  {Z : Type u_4} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z] [_root_.Module R X] [_root_.Module R Y]\n  [_root_.Module R Z] (f : X → Y → Z) (r : ℕ) : Prop",
+      "status": "definition",
+      "title": "Tensor rank",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "quaternion-dot",
+      "informal": "For a field $F$ and quaternions $x$ and $y$ over $F$ ($i^2 = j^2 = -1$, $ij = -ji = k$), $x \\cdot y \\coloneqq \\operatorname{Re}(\\bar x y)$, which is $x_0 y_0 + x_1 y_1 + x_2 y_2 + x_3 y_3$ for $x = x_0 + x_1 i + x_2 j + x_3 k$ and $y = y_0 + y_1 i + y_2 j + y_3 k$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.quaternionDot",
+      "statement_declaration": "QuaternionComplexity.quaternionDot",
+      "statement_module": "QuaternionComplexity.TensorRank.Quaternion",
+      "statement_sha256": "56b4bb7f70b8ad3633d70f32dff471ed5653caa3e3491bca2b2c326a547d4fcd",
+      "statement_type": "QuaternionComplexity.quaternionDot.{u_1} {F : Type u_1} [Field F] (x y : Quaternion F) : F",
+      "status": "definition",
+      "title": "The quaternion dot product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pure-dot",
+      "informal": "For a field $F$ and pure quaternions $x$ and $y$ over $F$ ($i^2 = j^2 = -1$, $ij = -ji = k$), that is, quaternions with real part $0$, the pure dot product is $\\operatorname{Re}(\\bar x y)$, which is $x_1 y_1 + x_2 y_2 + x_3 y_3$ for $x = x_1 i + x_2 j + x_3 k$ and $y = y_1 i + y_2 j + y_3 k$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.pureDot",
+      "statement_declaration": "QuaternionComplexity.pureDot",
+      "statement_module": "QuaternionComplexity.TensorRank.Quaternion",
+      "statement_sha256": "33d2f5510b5c4a9f67026509d7b0a22ef18887f1e6fd30994412d5779cd7280b",
+      "statement_type": "QuaternionComplexity.pureDot.{u_1} {F : Type u_1} [Field F] (x y : QuaternionComplexity.PureQuaternion F) : F",
+      "status": "definition",
+      "title": "The pure dot product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pure-cross",
+      "informal": "For a field $F$ and pure quaternions $x$ and $y$ over $F$ ($i^2 = j^2 = -1$, $ij = -ji = k$), $x \\times y \\coloneqq \\operatorname{Im}(xy)$, the imaginary part of their product, as a pure quaternion.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.pureCross",
+      "statement_declaration": "QuaternionComplexity.pureCross",
+      "statement_module": "QuaternionComplexity.TensorRank.Quaternion",
+      "statement_sha256": "362da1b9185b7599c9c3149c5fa33739126dafb253b6b7e61ccc7b19765d2372",
+      "statement_type": "QuaternionComplexity.pureCross.{u_1} {F : Type u_1} [Field F] (x y : QuaternionComplexity.PureQuaternion F) :\n  QuaternionComplexity.PureQuaternion F",
+      "status": "definition",
+      "title": "The pure cross product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pure-product",
+      "informal": "For a field $F$, the pure product sends two pure quaternions $x$ and $y$ over $F$ ($i^2 = j^2 = -1$, $ij = -ji = k$) to their product $xy$, a quaternion with all four coordinates.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.pureProduct",
+      "statement_declaration": "QuaternionComplexity.pureProduct",
+      "statement_module": "QuaternionComplexity.TensorRank.Quaternion",
+      "statement_sha256": "50885f310e0539e3821e474c73b0b71c144f27af7efe98b819601644daf42e4f",
+      "statement_type": "QuaternionComplexity.pureProduct.{u_1} {F : Type u_1} [Field F] (x y : QuaternionComplexity.PureQuaternion F) :\n  Quaternion F",
+      "status": "definition",
+      "title": "The pure product",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "quaternion-commutator",
+      "informal": "For a field $F$ and quaternions $x$ and $y$ over $F$ ($i^2 = j^2 = -1$, $ij = -ji = k$), $[x, y] \\coloneqq xy - yx$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.quaternionCommutator",
+      "statement_declaration": "QuaternionComplexity.quaternionCommutator",
+      "statement_module": "QuaternionComplexity.TensorRank.Quaternion",
+      "statement_sha256": "a6b01846ea50bf37dfe6d61a142700837f194ce4763f861268c4ec18839492fa",
+      "statement_type": "QuaternionComplexity.quaternionCommutator.{u_1} {F : Type u_1} [Field F] (x y : Quaternion F) : Quaternion F",
+      "status": "definition",
+      "title": "The quaternion commutator",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "imaginary-commutator",
+      "informal": "For a commutative ring $R$ and $x, y \\in R^4$, read as quaternions in the basis $1, i, j, k$, the imaginary commutator of $x$ and $y$ is the triple of imaginary coordinates of $xy - yx$, with the Hamilton product.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.commutator",
+      "statement_declaration": "QuaternionComplexity.commutator",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "7af4b3d6335f934439fab68a80155532a321e58147d3289b680286b82304bf8b",
+      "statement_type": "QuaternionComplexity.commutator.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 4 F) :\n  QuaternionComplexity.Vec 3 F",
+      "status": "definition",
+      "title": "The imaginary commutator",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pure-product-coordinates",
+      "informal": "For a commutative ring $R$ and $x, y \\in R^3$, the pure product of $x$ and $y$ in coordinates is the Hamilton product of $(0, x_1, x_2, x_3)$ and $(0, y_1, y_2, y_3)$, with all four coordinates.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.imagProduct",
+      "statement_declaration": "QuaternionComplexity.imagProduct",
+      "statement_module": "QuaternionComplexity.Maps",
+      "statement_sha256": "a6426cbe08b05c0a14afdad1e8a10bee2a26a02c0f3801defb78abb023c93c5f",
+      "statement_type": "QuaternionComplexity.imagProduct.{u_1} {F : Type u_1} [CommRing F] (x y : QuaternionComplexity.Vec 3 F) :\n  QuaternionComplexity.Vec 4 F",
+      "status": "definition",
+      "title": "The pure product in coordinates",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "separated-circuit",
+      "informal": "A separated dyadic circuit with inputs $x \\in F^a$ and $y \\in F^b$ and $d$ outputs extends the wires $x_1, \\ldots, x_a$ by $l$ gates and the wires $y_1, \\ldots, y_b$ by $r$ gates, forms $p$ products each of one wire from the $x$ side and one wire from the $y$ side, extends the products by $o$ gates, and outputs $d$ wires of this last stage, each possibly negated, where each gate appends $\\alpha u + \\beta v$ with $\\alpha, \\beta \\in \\{\\pm 1, \\pm 2, \\pm \\tfrac{1}{2}\\}$ for earlier wires $u$ and $v$ of its stage, possibly equal, and the circuit has $l + r + o$ additions.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.Circuit",
+      "statement_declaration": "QuaternionComplexity.Circuit",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "cdb1845bd708f66b31391a6aa07116cc55c0c2139b39ae3bcae76066afdbc03a",
+      "statement_type": "QuaternionComplexity.Circuit (a b d l r p o : ℕ) : Type",
+      "status": "definition",
+      "title": "Separated dyadic circuit",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "bilinear-at",
+      "informal": "For a field $F$, a map $f \\colon F^a \\times F^b \\to F^d$, and $p, g \\ge 0$, $f$ is computed at counts $(p, g)$ if some separated dyadic circuit over $F$ with exactly $p$ products and $g$ additions outputs $f(x, y)$ for all $x \\in F^a$ and $y \\in F^b$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.BilinearAt",
+      "statement_declaration": "QuaternionComplexity.BilinearAt",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "c63b87d7180afe6c80fe4ee0329207917d944404c33f94cb7c0ab2c77820feea",
+      "statement_type": "QuaternionComplexity.BilinearAt.{u_1} {a b d : ℕ} {F : Type u_1} [Field F]\n  (f : QuaternionComplexity.Vec a F → QuaternionComplexity.Vec b F → QuaternionComplexity.Vec d F) (p g : ℕ) : Prop",
+      "status": "definition",
+      "title": "Circuits at given counts",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pareto-front",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and a list $P$ of such pairs, $P$ is the Pareto front of $A$ if $A$ holds at every pair in $P$, every pair $(p, g)$ at which $A$ holds has $p \\ge p'$ and $g \\ge g'$ for some $(p', g')$ in $P$, and any two pairs $(p, g)$ and $(p', g')$ in $P$ with $p \\le p'$ and $g \\le g'$ are equal.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.IsFront",
+      "statement_declaration": "QuaternionComplexity.IsFront",
+      "statement_module": "QuaternionComplexity.Model",
+      "statement_sha256": "0a488e666b7e81fe0e91d36b8f1ec44c6c421872e345fcfa8df4b3e9e8e3e037",
+      "statement_type": "QuaternionComplexity.IsFront (atCost : ℕ → ℕ → Prop) (points : List (ℕ × ℕ)) : Prop",
+      "status": "definition",
+      "title": "Pareto front",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "least-total",
+      "informal": "For a predicate $A$ on pairs of nonnegative integers and $k \\ge 0$, $k$ is the least total of $A$ if $p + g \\ge k$ at every pair $(p, g)$ at which $A$ holds and $p + g = k$ at some such pair.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "QuaternionComplexity.OptimalTotal",
+      "statement_declaration": "QuaternionComplexity.OptimalTotal",
+      "statement_module": "QuaternionComplexity.High.Optimal",
+      "statement_sha256": "bb4533a2c1d54dfffbd68005ddb062c8e5912f87d977421ef7b09b04f2fa029d",
+      "statement_type": "QuaternionComplexity.OptimalTotal (A : ℕ → ℕ → Prop) (k : ℕ) : Prop",
+      "status": "definition",
+      "title": "Least total",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {
@@ -7282,6 +8798,16 @@
         "QuaternionComplexity.IsFront.optimalTotal",
         "QuaternionComplexity.commutator",
         "QuaternionComplexity.commutator_front"
+      ]
+    },
+    "QuaternionComplexity.commutator_tensorRank_charTwo": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.commutator"
+      ],
+      "value_references": [
+        "QuaternionComplexity.commutator_tensorRank_of_two_eq_zero"
       ]
     },
     "QuaternionComplexity.cross_9": {
@@ -7323,6 +8849,140 @@
         "QuaternionComplexity.dot4_front"
       ]
     },
+    "QuaternionComplexity.pureCross_tensorRank": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureCross",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.cross",
+        "QuaternionComplexity.cross_tensorRank",
+        "QuaternionComplexity.pureCross",
+        "QuaternionComplexity.pureCross_coordinates",
+        "QuaternionComplexity.pureSubspace",
+        "QuaternionComplexity.pureTuple"
+      ]
+    },
+    "QuaternionComplexity.pureDot_tensorRank": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureDot",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.pairing_tensorRank",
+        "QuaternionComplexity.pureDot",
+        "QuaternionComplexity.pureDot_coordinates",
+        "QuaternionComplexity.pureSubspace",
+        "QuaternionComplexity.pureTuple"
+      ]
+    },
+    "QuaternionComplexity.pureProduct_tensorRank": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.imagProduct",
+        "QuaternionComplexity.imagProduct_tensorRank",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureProduct_coordinates",
+        "QuaternionComplexity.pureSubspace",
+        "QuaternionComplexity.pureTuple",
+        "QuaternionComplexity.tuple"
+      ]
+    },
+    "QuaternionComplexity.pureProduct_tensorRank_charTwo": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.imagProduct",
+        "QuaternionComplexity.imagProduct_tensorRank_of_two_eq_zero",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureProduct_coordinates",
+        "QuaternionComplexity.pureSubspace",
+        "QuaternionComplexity.pureTuple",
+        "QuaternionComplexity.tuple"
+      ]
+    },
+    "QuaternionComplexity.pureProduct_tensorRank_field": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.imagProduct",
+        "QuaternionComplexity.imagProduct_tensorRank_field",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureProduct_coordinates",
+        "QuaternionComplexity.pureSubspace",
+        "QuaternionComplexity.pureTuple",
+        "QuaternionComplexity.tuple"
+      ]
+    },
+    "QuaternionComplexity.pureProduct_tensorRank_of_sum_sq": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.imagProduct",
+        "QuaternionComplexity.imagProduct_tensorRank_of_sum_sq",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureProduct_coordinates",
+        "QuaternionComplexity.pureSubspace",
+        "QuaternionComplexity.pureTuple",
+        "QuaternionComplexity.tuple"
+      ]
+    },
+    "QuaternionComplexity.pureProduct_tensorRank_six_iff": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureSubspace"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorDecomposition",
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.PureQuaternion",
+        "QuaternionComplexity.pureProduct",
+        "QuaternionComplexity.pureProduct_tensorRank_field",
+        "QuaternionComplexity.pureSubspace"
+      ]
+    },
     "QuaternionComplexity.quaternionCommutator_tensorRank": {
       "type_references": [
         "QuaternionComplexity.HasTensorRank",
@@ -7335,6 +8995,21 @@
         "QuaternionComplexity.commutator_tensorRank",
         "QuaternionComplexity.quaternionCommutator",
         "QuaternionComplexity.quaternionCommutator_iff"
+      ]
+    },
+    "QuaternionComplexity.quaternionDot_tensorRank": {
+      "type_references": [
+        "QuaternionComplexity.HasTensorRank",
+        "QuaternionComplexity.quaternionDot"
+      ],
+      "value_references": [
+        "QuaternionComplexity.HasTensorRank.of_equiv",
+        "QuaternionComplexity.Vec",
+        "QuaternionComplexity.pairing",
+        "QuaternionComplexity.pairing_eq_re",
+        "QuaternionComplexity.pairing_tensorRank",
+        "QuaternionComplexity.quaternionDot",
+        "QuaternionComplexity.tuple"
       ]
     },
     "QuaternionComplexity.tensorRanks_field": {

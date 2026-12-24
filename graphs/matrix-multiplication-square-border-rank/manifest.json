@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "title": "Border rank of square matrix multiplication",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "MatrixAlgebras.BorderRankFour.Main",
+   "MatrixAlgebras.BorderRankTwo.Main",
+   "MatrixAlgebras.R003484.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r000090",
+   "title": "Border rank of 2 by 2 matrices",
+   "informal": "Let $F$ be a field. Then the border rank of $\\langle 2, 2, 2 \\rangle$ over $F$ is $7$.",
+   "statement": "MatrixAlgebras.BorderRankTwo.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/BorderRankTwo/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/BorderRankTwo/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R000090"
+   ]
+  },
+  {
+   "id": "r000082",
+   "title": "Border rank of 4 by 4 matrices",
+   "informal": "Let $F$ be a field. Then the border rank of $\\langle 4, 4, 4 \\rangle$ over $F$ is at least $27$.",
+   "statement": "MatrixAlgebras.BorderRankFour.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/BorderRankFour/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/BorderRankFour/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R000082"
+   ]
+  },
+  {
+   "id": "r003484",
+   "title": "⟨3,3,3⟩ border rank ≥ 15 over 𝔽₂",
+   "informal": "Over $\\mathbb{F}_2$, the border rank of $3 \\times 3$ matrix multiplication is at least $15$.",
+   "statement": "MatrixAlgebras.R003484.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R003484/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R003484/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R003484"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "matrix-multiplication-tensor",
+   "title": "Matrix multiplication tensor",
+   "declaration": "OpenTanuki.Tensor.matMul",
+   "informal": "For $m, n, p \\in \\mathbb{N}$, the matrix multiplication tensor $\\langle m, n, p \\rangle$ of format $mn \\times np \\times mp$ has coefficient $1$ at $((a, b), (b, c), (a, c))$ for all $a < m$, $b < n$, and $c < p$ and $0$ elsewhere, with index pairs numbered row by row, so that its bilinear map sends $(A, B)$ to $AB$."
+  },
+  {
+   "id": "border-rank",
+   "title": "Border rank",
+   "declaration": "OpenTanuki.borderRank",
+   "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$."
+  }
+ ]
+}
