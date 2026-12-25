@@ -1,17 +1,41 @@
 {
  "schema_version": 1,
- "title": "Tensor rank of polynomial quotient algebras",
+ "title": "Tensor rank of polynomial multiplication and polynomial quotient algebras",
  "lean": {
   "project": "../../checkouts/lean-proofs",
   "modules": [
    "FiniteFieldExtensions.AlderStrassen.Main",
    "TruncatedPolynomialAlgebras.AlderStrassen.Main",
    "ConstacyclicConvolutionAlgebras.R003614.Main",
-   "ConstacyclicConvolutionAlgebras.R003617.Main"
+   "ConstacyclicConvolutionAlgebras.R003617.Main",
+   "MultivariateTruncatedPolynomialAlgebras.R009010.Main",
+   "MultivariateTruncatedPolynomialAlgebras.R009011.Main",
+   "ConstacyclicConvolutionAlgebras.R009016.Main",
+   "ConstacyclicConvolutionAlgebras.R009017.Main",
+   "FiniteFieldExtensions.R009026.Main",
+   "LinearizedPolynomialAlgebras.R009044.Main",
+   "LinearizedPolynomialAlgebras.R009045.Main",
+   "FiniteFieldExtensions.R009046.Main",
+   "FiniteFieldExtensions.R009047.Main",
+   "TruncatedPolynomialAlgebras.R009061.Main",
+   "TruncatedPolynomialAlgebrasOverFieldExtensions.R009062.Main",
+   "TruncatedPolynomialAlgebrasOverFieldExtensions.R009063.Main",
+   "UnivariatePolynomialQuotients.R009067.Main",
+   "UnivariatePolynomialQuotients.R009068.Main",
+   "TotalDegreeTruncatedPolynomialAlgebras.R009071.Main",
+   "TotalDegreeTruncatedPolynomialAlgebras.R009072.Main",
+   "PolynomialMultiplication.R010148.Main",
+   "PolynomialMultiplication.R010149.Main",
+   "LinearCrossCorrelation.R010150.Main",
+   "LinearCrossCorrelation.R010151.Main",
+   "FiniteImpulseResponseFiltering.R010152.Main",
+   "FiniteImpulseResponseFiltering.R010153.Main",
+   "TwoDimensionalFiniteImpulseResponseFiltering.R010154.Main",
+   "MultivariatePolynomialMultiplication.R010155.Main"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
   }
  },
  "nodes": [
@@ -23,7 +47,7 @@
    "sources": [
     {
      "label": "Lean source results/TruncatedPolynomialAlgebras/AlderStrassen/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/TruncatedPolynomialAlgebras/AlderStrassen/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TruncatedPolynomialAlgebras/AlderStrassen/Main.lean"
     }
    ],
    "catalogue": [
@@ -39,7 +63,7 @@
    "sources": [
     {
      "label": "Lean source results/FiniteFieldExtensions/AlderStrassen/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/FiniteFieldExtensions/AlderStrassen/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteFieldExtensions/AlderStrassen/Main.lean"
     }
    ],
    "catalogue": [
@@ -55,7 +79,7 @@
    "sources": [
     {
      "label": "Lean source results/ConstacyclicConvolutionAlgebras/R003614/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConstacyclicConvolutionAlgebras/R003614/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConstacyclicConvolutionAlgebras/R003614/Main.lean"
     }
    ],
    "catalogue": [
@@ -71,12 +95,396 @@
    "sources": [
     {
      "label": "Lean source results/ConstacyclicConvolutionAlgebras/R003617/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConstacyclicConvolutionAlgebras/R003617/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConstacyclicConvolutionAlgebras/R003617/Main.lean"
     }
    ],
    "catalogue": [
     "P000500",
     "R003617"
+   ]
+  },
+  {
+   "id": "r009010",
+   "title": "Bivariate truncated multiplication, rank ≥ 2ab - 1",
+   "informal": "Let $a, b \\ge 1$ and let $F$ be a field. Then multiplication in $F[x, y]/(x^a, y^b)$ has tensor rank at least $2ab - 1$.",
+   "statement": "MultivariateTruncatedPolynomialAlgebras.R009010.main",
+   "sources": [
+    {
+     "label": "Lean source results/MultivariateTruncatedPolynomialAlgebras/R009010/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MultivariateTruncatedPolynomialAlgebras/R009010/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009010"
+   ]
+  },
+  {
+   "id": "r009011",
+   "title": "Bivariate truncated multiplication, rank ≤ (ab)^2",
+   "informal": "Let $a, b \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication in $R[x, y]/(x^a, y^b)$ has tensor rank at most $(ab)^2$.",
+   "statement": "MultivariateTruncatedPolynomialAlgebras.R009011.main",
+   "sources": [
+    {
+     "label": "Lean source results/MultivariateTruncatedPolynomialAlgebras/R009011/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MultivariateTruncatedPolynomialAlgebras/R009011/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009011"
+   ]
+  },
+  {
+   "id": "r009016",
+   "title": "Constacyclic convolution, rank ≥ n",
+   "informal": "Let $n \\ge 1$, let $R$ be a nontrivial commutative ring, and let $c$ be a unit of $R$. Then constacyclic convolution, the multiplication of $R[x]/(x^n - c)$, has tensor rank at least $n$.",
+   "statement": "ConstacyclicConvolutionAlgebras.R009016.main",
+   "sources": [
+    {
+     "label": "Lean source results/ConstacyclicConvolutionAlgebras/R009016/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConstacyclicConvolutionAlgebras/R009016/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009016"
+   ]
+  },
+  {
+   "id": "r009017",
+   "title": "Constacyclic convolution, rank ≤ n^2",
+   "informal": "Let $n \\ge 1$, let $R$ be a commutative ring with the strong rank condition, and let $c$ be a unit of $R$. Then constacyclic convolution, the multiplication of $R[x]/(x^n - c)$, has tensor rank at most $n^2$.",
+   "statement": "ConstacyclicConvolutionAlgebras.R009017.main",
+   "sources": [
+    {
+     "label": "Lean source results/ConstacyclicConvolutionAlgebras/R009017/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConstacyclicConvolutionAlgebras/R009017/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009017"
+   ]
+  },
+  {
+   "id": "r009026",
+   "title": "Finite field multiplication, rank ≤ n^2",
+   "informal": "Let $n \\ge 0$, let $K$ be a finite field, and let $g \\in K[y]$ be a monic polynomial of degree $n$. Then multiplication in $K[y]/(g)$ over $K$ has tensor rank at most $n^2$.",
+   "statement": "FiniteFieldExtensions.R009026.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteFieldExtensions/R009026/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteFieldExtensions/R009026/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009026"
+   ]
+  },
+  {
+   "id": "r009044",
+   "title": "Linearized polynomial composition, rank ≥ 2m^2 - 1",
+   "informal": "Let $m \\ge 1$, let $K$ be a finite field with $q$ elements, and let $g \\in K[y]$ be a monic irreducible polynomial of degree $m$. Then composition of the linearized polynomials $\\sum_{i<m} a_i z^{q^i}$ with coefficients $a_i \\in K[y]/(g)$ modulo $z^{q^m} - z$, as a bilinear map over $K$, has tensor rank at least $2m^2 - 1$.",
+   "statement": "LinearizedPolynomialAlgebras.R009044.main",
+   "sources": [
+    {
+     "label": "Lean source results/LinearizedPolynomialAlgebras/R009044/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/LinearizedPolynomialAlgebras/R009044/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009044"
+   ]
+  },
+  {
+   "id": "r009045",
+   "title": "Linearized polynomial composition, rank ≤ m^4",
+   "informal": "Let $m \\ge 0$, let $K$ be a finite field with $q$ elements, and let $g \\in K[y]$. Then composition in the algebra of linearized polynomials $\\sum_{i<m} a_i z^{q^i}$ with coefficients $a_i \\in K[y]/(g)$ modulo $z^{q^m} - z$, as a bilinear map over $K$, has tensor rank at most $m^4$.",
+   "statement": "LinearizedPolynomialAlgebras.R009045.main",
+   "sources": [
+    {
+     "label": "Lean source results/LinearizedPolynomialAlgebras/R009045/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/LinearizedPolynomialAlgebras/R009045/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009045"
+   ]
+  },
+  {
+   "id": "r009046",
+   "title": "Linearized polynomial evaluation, rank ≥ m^2",
+   "informal": "Let $m \\ge 0$, let $K$ be a finite field with $q$ elements, let $g \\in K[y]$ be a monic irreducible polynomial of degree $m$, and let $L \\coloneqq K[y]/(g)$. Then the evaluation $(A, \\beta) \\mapsto A(\\beta)$ of the linearized polynomials $A = \\sum_{i<m} a_i z^{q^i}$ with $a_i \\in L$ at the elements $\\beta \\in L$, as a bilinear map over $K$, has tensor rank at least $m^2$.",
+   "statement": "FiniteFieldExtensions.R009046.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteFieldExtensions/R009046/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteFieldExtensions/R009046/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009046"
+   ]
+  },
+  {
+   "id": "r009047",
+   "title": "Linearized polynomial evaluation, rank ≤ m^2",
+   "informal": "Let $m \\ge 0$, let $K$ be a finite field with $q$ elements, let $g \\in K[y]$ be a monic polynomial of degree $m$, and let $L \\coloneqq K[y]/(g)$. Then the evaluation $(A, \\beta) \\mapsto A(\\beta)$ of the linearized polynomials $A = \\sum_{i<m} a_i z^{q^i}$ with $a_i \\in L$ at the elements $\\beta \\in L$, as a bilinear map over $K$, has tensor rank at most $m^2$.",
+   "statement": "FiniteFieldExtensions.R009047.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteFieldExtensions/R009047/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteFieldExtensions/R009047/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009047"
+   ]
+  },
+  {
+   "id": "r009061",
+   "title": "Truncated polynomial multiplication, rank ≤ n^2",
+   "informal": "Let $n \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication in $R[x]/(x^n)$ has tensor rank at most $n^2$.",
+   "statement": "TruncatedPolynomialAlgebras.R009061.main",
+   "sources": [
+    {
+     "label": "Lean source results/TruncatedPolynomialAlgebras/R009061/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TruncatedPolynomialAlgebras/R009061/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009061"
+   ]
+  },
+  {
+   "id": "r009062",
+   "title": "L[t]/(t^l) multiplication over K, rank ≥ 2rl - 1",
+   "informal": "Let $r \\ge 0$ and $l \\ge 1$, let $K$ be a field, let $g \\in K[y]$ be a monic irreducible polynomial of degree $r$, and let $L \\coloneqq K[y]/(g)$. Then multiplication in $L[t]/(t^l)$, as a bilinear map over $K$, has tensor rank at least $2rl - 1$.",
+   "statement": "TruncatedPolynomialAlgebrasOverFieldExtensions.R009062.main",
+   "sources": [
+    {
+     "label": "Lean source results/TruncatedPolynomialAlgebrasOverFieldExtensions/R009062/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TruncatedPolynomialAlgebrasOverFieldExtensions/R009062/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009062"
+   ]
+  },
+  {
+   "id": "r009063",
+   "title": "L[t]/(t^l) multiplication over K, rank ≤ (rl)^2",
+   "informal": "Let $r, l \\ge 0$, let $K$ be a field, let $g \\in K[y]$ be a monic polynomial of degree $r$, and let $L \\coloneqq K[y]/(g)$. Then multiplication in $L[t]/(t^l)$, as a bilinear map over $K$, has tensor rank at most $(rl)^2$.",
+   "statement": "TruncatedPolynomialAlgebrasOverFieldExtensions.R009063.main",
+   "sources": [
+    {
+     "label": "Lean source results/TruncatedPolynomialAlgebrasOverFieldExtensions/R009063/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TruncatedPolynomialAlgebrasOverFieldExtensions/R009063/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009063"
+   ]
+  },
+  {
+   "id": "r009067",
+   "title": "Multiplication modulo f, rank ≥ n",
+   "informal": "Let $n \\ge 0$, let $R$ be a nontrivial commutative ring, and let $f \\in R[x]$ be a monic polynomial of degree $n$. Then multiplication in $R[x]/(f)$ has tensor rank at least $n$.",
+   "statement": "UnivariatePolynomialQuotients.R009067.main",
+   "sources": [
+    {
+     "label": "Lean source results/UnivariatePolynomialQuotients/R009067/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/UnivariatePolynomialQuotients/R009067/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009067"
+   ]
+  },
+  {
+   "id": "r009068",
+   "title": "Multiplication modulo f, rank ≤ n^2",
+   "informal": "Let $n \\ge 0$, let $R$ be a commutative ring with the strong rank condition, and let $f \\in R[x]$ be a monic polynomial of degree $n$. Then multiplication in $R[x]/(f)$ has tensor rank at most $n^2$.",
+   "statement": "UnivariatePolynomialQuotients.R009068.main",
+   "sources": [
+    {
+     "label": "Lean source results/UnivariatePolynomialQuotients/R009068/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/UnivariatePolynomialQuotients/R009068/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009068"
+   ]
+  },
+  {
+   "id": "r009071",
+   "title": "Total-degree truncated multiplication, rank ≥ 2·C(r+d, r) - 1",
+   "informal": "Let $r, d \\ge 0$ and let $F$ be a field. Then multiplication in $F[x_1, \\ldots, x_r]/(x_1, \\ldots, x_r)^{d+1}$ has tensor rank at least $2\\binom{r+d}{r} - 1$.",
+   "statement": "TotalDegreeTruncatedPolynomialAlgebras.R009071.main",
+   "sources": [
+    {
+     "label": "Lean source results/TotalDegreeTruncatedPolynomialAlgebras/R009071/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TotalDegreeTruncatedPolynomialAlgebras/R009071/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009071"
+   ]
+  },
+  {
+   "id": "r009072",
+   "title": "Total-degree truncated multiplication, rank ≤ C(r+d, r)^2",
+   "informal": "Let $r, d \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication in $R[x_1, \\ldots, x_r]/(x_1, \\ldots, x_r)^{d+1}$ has tensor rank at most $\\binom{r+d}{r}^2$.",
+   "statement": "TotalDegreeTruncatedPolynomialAlgebras.R009072.main",
+   "sources": [
+    {
+     "label": "Lean source results/TotalDegreeTruncatedPolynomialAlgebras/R009072/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TotalDegreeTruncatedPolynomialAlgebras/R009072/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009072"
+   ]
+  },
+  {
+   "id": "r010148",
+   "title": "Polynomial multiplication, rank ≥ m + n - 1",
+   "informal": "Let $m, n \\ge 1$ and let $F$ be a field. Then multiplication of a polynomial with $m$ coefficients by a polynomial with $n$ coefficients over $F$ has tensor rank at least $m + n - 1$.",
+   "statement": "PolynomialMultiplication.R010148.main",
+   "sources": [
+    {
+     "label": "Lean source results/PolynomialMultiplication/R010148/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PolynomialMultiplication/R010148/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010148"
+   ]
+  },
+  {
+   "id": "r010149",
+   "title": "Polynomial multiplication, rank ≤ mn",
+   "informal": "Let $m, n \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication of a polynomial with $m$ coefficients by a polynomial with $n$ coefficients over $R$ has tensor rank at most $mn$.",
+   "statement": "PolynomialMultiplication.R010149.main",
+   "sources": [
+    {
+     "label": "Lean source results/PolynomialMultiplication/R010149/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PolynomialMultiplication/R010149/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010149"
+   ]
+  },
+  {
+   "id": "r010150",
+   "title": "Linear cross-correlation, rank ≥ m + n - 1",
+   "informal": "Let $m, n \\ge 1$ and let $F$ be a field. Then the linear cross-correlation of sequences of lengths $m$ and $n$ over $F$ has tensor rank at least $m + n - 1$.",
+   "statement": "LinearCrossCorrelation.R010150.main",
+   "sources": [
+    {
+     "label": "Lean source results/LinearCrossCorrelation/R010150/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/LinearCrossCorrelation/R010150/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010150"
+   ]
+  },
+  {
+   "id": "r010151",
+   "title": "Linear cross-correlation, rank ≤ mn",
+   "informal": "Let $m, n \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the linear cross-correlation of sequences of lengths $m$ and $n$ over $R$ has tensor rank at most $mn$.",
+   "statement": "LinearCrossCorrelation.R010151.main",
+   "sources": [
+    {
+     "label": "Lean source results/LinearCrossCorrelation/R010151/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/LinearCrossCorrelation/R010151/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010151"
+   ]
+  },
+  {
+   "id": "r010152",
+   "title": "FIR filtering, rank ≥ m + r - 1",
+   "informal": "Let $m, r \\ge 1$ and let $F$ be a field. Then finite impulse response filtering with $r$ taps and $m$ outputs over $F$ has tensor rank at least $m + r - 1$.",
+   "statement": "FiniteImpulseResponseFiltering.R010152.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteImpulseResponseFiltering/R010152/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteImpulseResponseFiltering/R010152/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010152"
+   ]
+  },
+  {
+   "id": "r010153",
+   "title": "FIR filtering, rank ≤ rm",
+   "informal": "Let $m, r \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then finite impulse response filtering with $r$ taps and $m$ outputs over $R$ has tensor rank at most $rm$.",
+   "statement": "FiniteImpulseResponseFiltering.R010153.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteImpulseResponseFiltering/R010153/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteImpulseResponseFiltering/R010153/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010153"
+   ]
+  },
+  {
+   "id": "r010154",
+   "title": "Two-dimensional FIR filtering, rank ≤ rsmn",
+   "informal": "Let $m, n, r, s \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then two-dimensional finite impulse response filtering with an $r \\times s$ filter and $m \\times n$ outputs over $R$ has tensor rank at most $rsmn$.",
+   "statement": "TwoDimensionalFiniteImpulseResponseFiltering.R010154.main",
+   "sources": [
+    {
+     "label": "Lean source results/TwoDimensionalFiniteImpulseResponseFiltering/R010154/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TwoDimensionalFiniteImpulseResponseFiltering/R010154/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010154"
+   ]
+  },
+  {
+   "id": "r010155",
+   "title": "Multivariate polynomial multiplication, rank ≤ m^r n^r",
+   "informal": "Let $r, m, n \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication of polynomials in $r$ variables over $R$ of degree less than $m$ and less than $n$ in each variable has tensor rank at most $m^r n^r$.",
+   "statement": "MultivariatePolynomialMultiplication.R010155.main",
+   "sources": [
+    {
+     "label": "Lean source results/MultivariatePolynomialMultiplication/R010155/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MultivariatePolynomialMultiplication/R010155/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010155"
    ]
   }
  ],
@@ -92,6 +500,96 @@
    "title": "Tensor rank",
    "declaration": "OpenTanuki.tensorRank",
    "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "bivariate-truncated-polynomial-multiplication",
+   "title": "Bivariate truncated polynomial multiplication",
+   "declaration": "Catalogue.bivariateTruncatedPolynomialMultiplication",
+   "informal": "For $a, b \\ge 0$ and a commutative ring $R$, bivariate truncated polynomial multiplication is the bilinear map $(u, v) \\mapsto uv$ of $R[x, y]/(x^a, y^b)$, the free module with basis $x^i y^j$ for $0 \\le i < a$ and $0 \\le j < b$ and product $(x^i y^j)(x^k y^l) \\coloneqq x^{i+k} y^{j+l}$, read as $0$ when $i + k \\ge a$ or $j + l \\ge b$."
+  },
+  {
+   "id": "constacyclic-convolution",
+   "title": "Constacyclic convolution",
+   "declaration": "Catalogue.constacyclicConvolution",
+   "informal": "For $n \\ge 0$, a commutative ring $R$, and a unit $c$ of $R$, constacyclic convolution is the bilinear map $(u, v) \\mapsto uv$ of the quotient $R[x]/(x^n - c)$, which for $n \\ge 1$ has coefficients $(uv)_k = \\sum_{i \\le k} u_i v_{k-i} + c \\sum_{k < i < n} u_i v_{n+k-i}$ in the basis $1, x, \\ldots, x^{n-1}$."
+  },
+  {
+   "id": "finite-field-multiplication",
+   "title": "Finite field multiplication",
+   "declaration": "Catalogue.finiteFieldMultiplication",
+   "informal": "For a finite field $K$ and $g \\in K[y]$, finite field multiplication is the bilinear map $(a, b) \\mapsto ab$ of the quotient $K[y]/(g)$ over $K$."
+  },
+  {
+   "id": "linearized-polynomial-composition",
+   "title": "Linearized polynomial composition",
+   "declaration": "Catalogue.linearizedPolynomialComposition",
+   "informal": "For $m \\ge 0$, a finite field $K$ with $q$ elements, and $g \\in K[y]$, the algebra of linearized polynomials over $K[y]/(g)$ is the free $K$-module with basis $y^a z^{q^i}$ for $0 \\le a, i < m$ and product $(y^a z^{q^i}) \\circ (y^c z^{q^j}) \\coloneqq (y^{a + cq^i} \\bmod g)\\, z^{q^{(i+j) \\bmod m}}$, of which only the terms $y^e z^{q^k}$ with $e < m$ are kept. Linearized polynomial composition is its bilinear map $(A, B) \\mapsto A \\circ B$, the composition of the linearized polynomials $\\sum_{i<m} a_i z^{q^i}$ with $a_i \\in K[y]/(g)$ modulo $z^{q^m} - z$."
+  },
+  {
+   "id": "linearized-polynomial-evaluation",
+   "title": "Linearized polynomial evaluation",
+   "declaration": "Catalogue.linearizedPolynomialEvaluation",
+   "informal": "For $m \\ge 0$, a finite field $K$ with $q$ elements, $g \\in K[y]$, and $L \\coloneqq K[y]/(g)$, write an element $A$ of the algebra of linearized polynomials over $L$ by its coordinates $A_{e,i}$ at the basis elements $y^e z^{q^i}$, $0 \\le e, i < m$, and let $a_i \\coloneqq \\sum_{e<m} A_{e,i}\\, y^e \\in L$. Linearized polynomial evaluation is the $K$-bilinear map $(A, \\beta) \\mapsto A(\\beta) \\coloneqq \\sum_{i<m} a_i \\beta^{q^i}$ from this algebra and $L$ to $L$."
+  },
+  {
+   "id": "truncated-polynomial-multiplication",
+   "title": "Truncated polynomial multiplication",
+   "declaration": "Catalogue.truncatedPolynomialMultiplication",
+   "informal": "For $n \\ge 0$ and a commutative ring $R$, truncated polynomial multiplication is the bilinear map $(u, v) \\mapsto uv$ of the quotient $R[x]/(x^n)$, which has coefficients $(uv)_k = \\sum_{i \\le k} u_i v_{k-i}$ in the basis $1, x, \\ldots, x^{n-1}$."
+  },
+  {
+   "id": "truncated-polynomial-multiplication-over-field-extensions",
+   "title": "Truncated polynomial multiplication over L = K[y]/(g)",
+   "declaration": "Catalogue.truncatedPolynomialMultiplicationOverFieldExtensions",
+   "informal": "For $l \\ge 0$, a field $K$, $g \\in K[y]$, and $L \\coloneqq K[y]/(g)$, truncated polynomial multiplication over $L$ is the bilinear map $(u, v) \\mapsto uv$ of the quotient $L[t]/(t^l)$, viewed over $K$."
+  },
+  {
+   "id": "univariate-polynomial-quotient-multiplication",
+   "title": "Multiplication modulo f",
+   "declaration": "Catalogue.univariatePolynomialQuotientMultiplication",
+   "informal": "For a commutative ring $R$ and $f \\in R[x]$, multiplication modulo $f$ is the bilinear map $(u, v) \\mapsto uv$ of the quotient $R[x]/(f)$."
+  },
+  {
+   "id": "total-degree-truncated-polynomial-multiplication",
+   "title": "Total-degree truncated polynomial multiplication",
+   "declaration": "Catalogue.totalDegreeTruncatedPolynomialMultiplication",
+   "informal": "For $r, d \\ge 0$ and a commutative ring $R$, total-degree truncated polynomial multiplication is the bilinear map $(u, v) \\mapsto uv$ of $R[x_1, \\ldots, x_r]/(x_1, \\ldots, x_r)^{d+1}$, the free module with basis the monomials $x^\\alpha$ of total degree $|\\alpha| \\le d$ and product $x^\\alpha x^\\beta \\coloneqq x^{\\alpha + \\beta}$ when $|\\alpha + \\beta| \\le d$ and $x^\\alpha x^\\beta \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "polynomial-multiplication",
+   "title": "Polynomial multiplication",
+   "declaration": "Catalogue.polynomialMultiplication",
+   "informal": "For $m, n \\ge 0$ and a commutative ring $R$, polynomial multiplication is the bilinear map $R^m \\times R^n \\to R^{m+n-1}$ that sends $(u, v)$ to $w$ with $w_k \\coloneqq \\sum_{i + j = k} u_i v_j$ for $0 \\le k \\le m + n - 2$, the sum over $0 \\le i < m$ and $0 \\le j < n$, the coefficients of the product of $\\sum_{i<m} u_i x^i$ and $\\sum_{j<n} v_j x^j$."
+  },
+  {
+   "id": "linear-cross-correlation",
+   "title": "Linear cross-correlation",
+   "declaration": "Catalogue.linearCrossCorrelation",
+   "informal": "For $m, n \\ge 0$ and a commutative ring $R$, set $y_j \\coloneqq 0$ for $j < 0$ and $j \\ge n$. Linear cross-correlation is the bilinear map $R^m \\times R^n \\to R^{m+n-1}$ that sends $(x, y)$ to the vector of the values $c_l \\coloneqq \\sum_{i=0}^{m-1} x_i y_{i+l}$ at the lags $1 - m \\le l \\le n - 1$, in increasing order."
+  },
+  {
+   "id": "finite-impulse-response-filtering",
+   "title": "Finite impulse response filtering",
+   "declaration": "Catalogue.finiteImpulseResponseFiltering",
+   "informal": "For $m, r \\ge 0$ and a commutative ring $R$, finite impulse response filtering is the bilinear map $R^r \\times R^{m+r-1} \\to R^m$ that sends the taps $g$ and the samples $d$ to $y$ with $y_i \\coloneqq \\sum_{k=0}^{r-1} d_{i+k} g_k$ for $0 \\le i < m$."
+  },
+  {
+   "id": "two-dimensional-finite-impulse-response-filtering",
+   "title": "Two-dimensional finite impulse response filtering",
+   "declaration": "Catalogue.twoDimensionalFiniteImpulseResponseFiltering",
+   "informal": "For $m, n, r, s \\ge 0$ and a commutative ring $R$, two-dimensional finite impulse response filtering is the bilinear map $R^{r \\times s} \\times R^{(m+r-1) \\times (n+s-1)} \\to R^{m \\times n}$ that sends a filter $g$ and a tile $d$ to $y$ with $y_{i,j} \\coloneqq \\sum_{k=0}^{r-1} \\sum_{l=0}^{s-1} d_{i+k, j+l}\\, g_{k,l}$ for $0 \\le i < m$ and $0 \\le j < n$."
+  },
+  {
+   "id": "multivariate-polynomial-multiplication",
+   "title": "Multivariate polynomial multiplication",
+   "declaration": "Catalogue.multivariatePolynomialMultiplication",
+   "informal": "For $r, m, n \\ge 0$ and a commutative ring $R$, multivariate polynomial multiplication is the bilinear map $R^{m^r} \\times R^{n^r} \\to R^{(m+n-1)^r}$ that sends the coefficients $u_\\alpha$ and $v_\\beta$ of two polynomials in $x_1, \\ldots, x_r$ of degree less than $m$ and less than $n$ in each variable to the coefficients $w_\\gamma \\coloneqq \\sum_{\\alpha + \\beta = \\gamma} u_\\alpha v_\\beta$ of their product, for the exponent vectors $\\gamma$ with entries at most $m + n - 2$."
   }
  ]
 }

@@ -1,0 +1,143 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of the integers and the integral quaternions and octonions",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "HurwitzQuaternions.R009038.Main",
+   "HurwitzQuaternions.R009039.Main",
+   "Integers.R009042.Main",
+   "Integers.R009043.Main",
+   "CayleyIntegralOctonions.R009056.Main",
+   "CayleyIntegralOctonions.R009057.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r009038",
+   "title": "Hurwitz quaternion multiplication, rank ≥ 4",
+   "informal": "Multiplication of the Hurwitz quaternions, the quaternions whose coordinates are all integers or all halves of odd integers, as a bilinear map over $\\mathbb{Z}$, has tensor rank at least $4$.",
+   "statement": "HurwitzQuaternions.R009038.main",
+   "sources": [
+    {
+     "label": "Lean source results/HurwitzQuaternions/R009038/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/HurwitzQuaternions/R009038/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009038"
+   ]
+  },
+  {
+   "id": "r009039",
+   "title": "Hurwitz quaternion multiplication, rank ≤ 16",
+   "informal": "Multiplication of the Hurwitz quaternions, the quaternions whose coordinates are all integers or all halves of odd integers, as a bilinear map over $\\mathbb{Z}$, has tensor rank at most $16$.",
+   "statement": "HurwitzQuaternions.R009039.main",
+   "sources": [
+    {
+     "label": "Lean source results/HurwitzQuaternions/R009039/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/HurwitzQuaternions/R009039/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009039"
+   ]
+  },
+  {
+   "id": "r009042",
+   "title": "Integer multiplication, rank ≥ 1",
+   "informal": "Multiplication of integers, as a bilinear map $\\mathbb{Z} \\times \\mathbb{Z} \\to \\mathbb{Z}$ over $\\mathbb{Z}$, has tensor rank at least $1$.",
+   "statement": "Integers.R009042.main",
+   "sources": [
+    {
+     "label": "Lean source results/Integers/R009042/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/Integers/R009042/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009042"
+   ]
+  },
+  {
+   "id": "r009043",
+   "title": "Integer multiplication, rank ≤ 1",
+   "informal": "Multiplication of integers, as a bilinear map $\\mathbb{Z} \\times \\mathbb{Z} \\to \\mathbb{Z}$ over $\\mathbb{Z}$, has tensor rank at most $1$.",
+   "statement": "Integers.R009043.main",
+   "sources": [
+    {
+     "label": "Lean source results/Integers/R009043/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/Integers/R009043/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009043"
+   ]
+  },
+  {
+   "id": "r009056",
+   "title": "Octavian multiplication, rank ≥ 8",
+   "informal": "Multiplication of the Cayley integral octonions, the octavians, as a bilinear map over $\\mathbb{Z}$, has tensor rank at least $8$.",
+   "statement": "CayleyIntegralOctonions.R009056.main",
+   "sources": [
+    {
+     "label": "Lean source results/CayleyIntegralOctonions/R009056/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CayleyIntegralOctonions/R009056/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009056"
+   ]
+  },
+  {
+   "id": "r009057",
+   "title": "Octavian multiplication, rank ≤ 64",
+   "informal": "Multiplication of the Cayley integral octonions, the octavians, as a bilinear map over $\\mathbb{Z}$, has tensor rank at most $64$.",
+   "statement": "CayleyIntegralOctonions.R009057.main",
+   "sources": [
+    {
+     "label": "Lean source results/CayleyIntegralOctonions/R009057/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CayleyIntegralOctonions/R009057/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009057"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "hurwitz-quaternion-multiplication",
+   "title": "Hurwitz quaternion multiplication",
+   "declaration": "Catalogue.hurwitzQuaternionMultiplication",
+   "informal": "Hurwitz quaternion multiplication is the bilinear map $(q, r) \\mapsto qr$ over $\\mathbb{Z}$ of the Hurwitz quaternions, the free $\\mathbb{Z}$-module with basis $1, i, j, h \\coloneqq (1 + i + j + k)/2$ in the rational quaternions, under the quaternion product with $i^2 = j^2 = k^2 = -1$, $ij = -ji = k$, $jk = -kj = i$, and $ki = -ik = j$."
+  },
+  {
+   "id": "integer-multiplication",
+   "title": "Integer multiplication",
+   "declaration": "Catalogue.integerMultiplication",
+   "informal": "Integer multiplication is the bilinear map $\\mathbb{Z} \\times \\mathbb{Z} \\to \\mathbb{Z}$, $(a, b) \\mapsto ab$, over the integers $\\mathbb{Z}$, a free module over itself with basis $1$."
+  },
+  {
+   "id": "octavian-multiplication",
+   "title": "Octavian multiplication",
+   "declaration": "Catalogue.octavianMultiplication",
+   "informal": "Let $e_0, \\ldots, e_7$ be the Cayley-Dickson basis of the rational octonions, with product $(a, b)(c, d) \\coloneqq (ac - \\bar{d} b, da + b \\bar{c})$. Octavian multiplication is the bilinear map $(x, y) \\mapsto xy$ over $\\mathbb{Z}$ of the Cayley integral octonions, the free $\\mathbb{Z}$-module with basis $b_0 \\coloneqq e_0$, $b_1 \\coloneqq e_1$, $b_2 \\coloneqq e_2$, $b_3 \\coloneqq (e_0 + e_1 + e_2 + e_3)/2$, $b_4 \\coloneqq e_4$, $b_5 \\coloneqq (e_0 + e_1 + e_4 + e_5)/2$, $b_6 \\coloneqq (e_1 + e_2 + e_4 + e_6)/2$, and $b_7 \\coloneqq (e_0 + e_2 + e_4 + e_7)/2$ under the octonion product."
+  }
+ ]
+}

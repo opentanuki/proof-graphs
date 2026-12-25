@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "title": "Tensor rank of rectangular matrix multiplication",
+ "title": "Tensor rank of rectangular matrix multiplication and Coppersmith-Winograd tensors",
  "lean": {
   "project": "../../checkouts/lean-proofs",
   "modules": [
@@ -11,11 +11,17 @@
    "MatrixAlgebras.R000154.Main",
    "MatrixAlgebras.R000155.Main",
    "MatrixAlgebras.R000160.Main",
-   "MatrixAlgebras.R000161.Main"
+   "MatrixAlgebras.R000161.Main",
+   "MatrixAlgebras.R010045.Main",
+   "MatrixAlgebras.R010046.Main",
+   "CoppersmithWinogradTensors.R010156.Main",
+   "LittleCoppersmithWinogradTensors.R010157.Main",
+   "SkewLittleCoppersmithWinogradTensors.R010158.Main",
+   "Permanent3Polarization.R010159.Main"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
   }
  },
  "nodes": [
@@ -27,7 +33,7 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/RankTwoTwoP/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/RankTwoTwoP/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/RankTwoTwoP/Main.lean"
     }
    ],
    "catalogue": [
@@ -43,7 +49,7 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/BlaeserRectangular/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/BlaeserRectangular/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/BlaeserRectangular/Main.lean"
     }
    ],
    "catalogue": [
@@ -59,7 +65,7 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/R000148/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R000148/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R000148/Main.lean"
     }
    ],
    "catalogue": [
@@ -75,7 +81,7 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/R000153/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R000153/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R000153/Main.lean"
     }
    ],
    "catalogue": [
@@ -91,7 +97,7 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/R000154/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R000154/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R000154/Main.lean"
     }
    ],
    "catalogue": [
@@ -107,7 +113,7 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/R000155/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R000155/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R000155/Main.lean"
     }
    ],
    "catalogue": [
@@ -123,7 +129,7 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/R000160/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R000160/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R000160/Main.lean"
     }
    ],
    "catalogue": [
@@ -139,12 +145,108 @@
    "sources": [
     {
      "label": "Lean source results/MatrixAlgebras/R000161/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/MatrixAlgebras/R000161/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R000161/Main.lean"
     }
    ],
    "catalogue": [
     "P000500",
     "R000161"
+   ]
+  },
+  {
+   "id": "r010045",
+   "title": "<m, n, p>, rank ≥ max(mn, np, mp)",
+   "informal": "Let $m, n, p \\ge 1$ and let $F$ be a field. Then the multiplication of an $m \\times n$ matrix and an $n \\times p$ matrix over $F$ has tensor rank at least $\\max(mn, np, mp)$.",
+   "statement": "MatrixAlgebras.R010045.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R010045/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R010045/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010045"
+   ]
+  },
+  {
+   "id": "r010046",
+   "title": "<m, n, p>, rank ≤ mnp",
+   "informal": "Let $m, n, p \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the multiplication of an $m \\times n$ matrix and an $n \\times p$ matrix over $R$ has tensor rank at most $mnp$.",
+   "statement": "MatrixAlgebras.R010046.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R010046/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MatrixAlgebras/R010046/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010046"
+   ]
+  },
+  {
+   "id": "r010156",
+   "title": "Kronecker power of T_CW,q, rank ≤ (q+2)^(2N)",
+   "informal": "Let $q, N \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the $N$th Kronecker power of the Coppersmith-Winograd tensor $T_{CW,q}$ over $R$ has tensor rank at most $(q+2)^{2N}$.",
+   "statement": "CoppersmithWinogradTensors.R010156.main",
+   "sources": [
+    {
+     "label": "Lean source results/CoppersmithWinogradTensors/R010156/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CoppersmithWinogradTensors/R010156/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010156"
+   ]
+  },
+  {
+   "id": "r010157",
+   "title": "Kronecker power of T_cw,q, rank ≤ (q+1)^(2N)",
+   "informal": "Let $q, N \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the $N$th Kronecker power of the little Coppersmith-Winograd tensor $T_{cw,q}$ over $R$ has tensor rank at most $(q+1)^{2N}$.",
+   "statement": "LittleCoppersmithWinogradTensors.R010157.main",
+   "sources": [
+    {
+     "label": "Lean source results/LittleCoppersmithWinogradTensors/R010157/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/LittleCoppersmithWinogradTensors/R010157/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010157"
+   ]
+  },
+  {
+   "id": "r010158",
+   "title": "Kronecker power of T_skewcw,q, rank ≤ (q+1)^(2N)",
+   "informal": "Let $q \\ge 0$ be even, let $N \\ge 0$, and let $R$ be a commutative ring with the strong rank condition. Then the $N$th Kronecker power of the skew little Coppersmith-Winograd tensor $T_{skewcw,q}$ over $R$ has tensor rank at most $(q+1)^{2N}$.",
+   "statement": "SkewLittleCoppersmithWinogradTensors.R010158.main",
+   "sources": [
+    {
+     "label": "Lean source results/SkewLittleCoppersmithWinogradTensors/R010158/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SkewLittleCoppersmithWinogradTensors/R010158/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010158"
+   ]
+  },
+  {
+   "id": "r010159",
+   "title": "Polarized 3 x 3 permanent, rank ≤ 81",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the polarization $\\pi_3$ of the $3 \\times 3$ permanent over $R$ has tensor rank at most $81$.",
+   "statement": "Permanent3Polarization.R010159.main",
+   "sources": [
+    {
+     "label": "Lean source results/Permanent3Polarization/R010159/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/Permanent3Polarization/R010159/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010159"
    ]
   }
  ],
@@ -178,6 +280,42 @@
    "title": "Border rank",
    "declaration": "OpenTanuki.borderRank",
    "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$."
+  },
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "matrix-multiplication",
+   "title": "Matrix multiplication <m, n, p>",
+   "declaration": "Catalogue.matrixMultiplication",
+   "informal": "For $m, n, p \\ge 0$ and a commutative ring $R$, matrix multiplication is the bilinear map $R^{m \\times n} \\times R^{n \\times p} \\to R^{m \\times p}$, $(X, Y) \\mapsto XY$, $z_{ik} \\coloneqq \\sum_{j=1}^{n} x_{ij} y_{jk}$, with all matrices given by their entries in row-major order."
+  },
+  {
+   "id": "coppersmith-winograd-tensors",
+   "title": "Kronecker powers of T_CW,q",
+   "declaration": "Catalogue.coppersmithWinogradTensors",
+   "informal": "For $q, N \\ge 0$ and a commutative ring $R$, let $\\tau_{ijk}$ be the coefficient of $x_i y_j$ in $\\psi(x, y)_k$ for the Coppersmith-Winograd product $\\psi$ on $R^{q+2}$ with coordinates $0, \\ldots, q + 1$, $\\psi(x, y)_0 \\coloneqq \\sum_{i=1}^{q} x_i y_i + x_0 y_{q+1} + x_{q+1} y_0$, $\\psi(x, y)_i \\coloneqq x_0 y_i + x_i y_0$ for $1 \\le i \\le q$, and $\\psi(x, y)_{q+1} \\coloneqq x_0 y_0$, whose coefficient tensor is $T_{CW,q}$. Its $N$th Kronecker power is the bilinear map $R^{(q+2)^N} \\times R^{(q+2)^N} \\to R^{(q+2)^N}$ with coordinates indexed by the tuples in $\\{0, \\ldots, q + 1\\}^N$ in lexicographic order and $z_k \\coloneqq \\sum_{i, j} \\bigl(\\prod_{t=1}^{N} \\tau_{i_t j_t k_t}\\bigr) x_i y_j$."
+  },
+  {
+   "id": "little-coppersmith-winograd-tensors",
+   "title": "Kronecker powers of T_cw,q",
+   "declaration": "Catalogue.littleCoppersmithWinogradTensors",
+   "informal": "For $q, N \\ge 0$ and a commutative ring $R$, let $\\tau_{ijk}$ be the coefficient of $x_i y_j$ in $\\varphi(x, y)_k$ for the little Coppersmith-Winograd product $\\varphi$ on $R^{q+1}$ with coordinates $0, \\ldots, q$, $\\varphi(x, y)_0 \\coloneqq \\sum_{i=1}^{q} x_i y_i$ and $\\varphi(x, y)_i \\coloneqq x_0 y_i + x_i y_0$ for $1 \\le i \\le q$, whose coefficient tensor is $T_{cw,q}$. Its $N$th Kronecker power is the bilinear map $R^{(q+1)^N} \\times R^{(q+1)^N} \\to R^{(q+1)^N}$ with coordinates indexed by the tuples in $\\{0, \\ldots, q\\}^N$ in lexicographic order and $z_k \\coloneqq \\sum_{i, j} \\bigl(\\prod_{t=1}^{N} \\tau_{i_t j_t k_t}\\bigr) x_i y_j$."
+  },
+  {
+   "id": "skew-little-coppersmith-winograd-tensors",
+   "title": "Kronecker powers of T_skewcw,q",
+   "declaration": "Catalogue.skewLittleCoppersmithWinogradTensors",
+   "informal": "For an even $q \\ge 0$, for $N \\ge 0$, and for a commutative ring $R$, let $h \\coloneqq q/2$ and let $\\tau_{ijk}$ be the coefficient of $x_i y_j$ in $\\varphi(x, y)_k$ for the skew little Coppersmith-Winograd product $\\varphi$ on $R^{q+1}$ with coordinates $0, \\ldots, q$, $\\varphi(x, y)_0 \\coloneqq \\sum_{i=1}^{h} (x_i y_{i+h} - x_{i+h} y_i)$ and $\\varphi(x, y)_i \\coloneqq x_0 y_i + x_i y_0$ for $1 \\le i \\le q$, whose coefficient tensor is $T_{skewcw,q}$. Its $N$th Kronecker power is the bilinear map $R^{(q+1)^N} \\times R^{(q+1)^N} \\to R^{(q+1)^N}$ with coordinates indexed by the tuples in $\\{0, \\ldots, q\\}^N$ in lexicographic order and $z_k \\coloneqq \\sum_{i, j} \\bigl(\\prod_{t=1}^{N} \\tau_{i_t j_t k_t}\\bigr) x_i y_j$."
+  },
+  {
+   "id": "permanent3-polarization",
+   "title": "Polarization of the 3 x 3 permanent",
+   "declaration": "Catalogue.permanent3Polarization",
+   "informal": "For a commutative ring $R$, the polarization of the $3 \\times 3$ permanent is the bilinear map $\\pi_3$ on the $3 \\times 3$ matrices over $R$ with $\\pi_3(x, y)_{ij} \\coloneqq \\sum_{\\sigma, \\tau \\in S_3,\\ \\sigma(3) = i,\\ \\tau(3) = j} x_{\\sigma(1)\\tau(1)} y_{\\sigma(2)\\tau(2)}$ for $1 \\le i, j \\le 3$, where $S_3$ is the symmetric group on $\\{1, 2, 3\\}$."
   }
  ]
 }

@@ -1,14 +1,16 @@
 {
  "schema_version": 1,
- "title": "Multiplication of the conjugation quandle algebras",
+ "title": "Quandle algebras",
  "lean": {
   "project": "../../checkouts/lean-proofs",
   "modules": [
-   "ConjugationQuandleAlgebras.R004371.Main"
+   "ConjugationQuandleAlgebras.R004371.Main",
+   "DihedralQuandleAlgebras.R007032.Main",
+   "DihedralQuandleAlgebras.R007097.Main"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
   }
  },
  "nodes": [
@@ -20,12 +22,44 @@
    "sources": [
     {
      "label": "Lean source results/ConjugationQuandleAlgebras/R004371/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConjugationQuandleAlgebras/R004371/Main.lean"
     }
    ],
    "catalogue": [
     "P000500",
     "R004371"
+   ]
+  },
+  {
+   "id": "r007032",
+   "title": "Dihedral quandle algebra multiplication, rank ≤ n^2",
+   "informal": "Let $n \\ge 1$ and let $F$ be a field. Then multiplication in the dihedral quandle algebra $F[\\mathrm{Dih}_n]$ has tensor rank at most $n^2$.",
+   "statement": "DihedralQuandleAlgebras.R007032.main",
+   "sources": [
+    {
+     "label": "Lean source results/DihedralQuandleAlgebras/R007032/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DihedralQuandleAlgebras/R007032/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R007032"
+   ]
+  },
+  {
+   "id": "r007097",
+   "title": "Dihedral quandle algebra multiplication, rank ≥ n",
+   "informal": "Let $n \\ge 1$ and let $F$ be a field. Then multiplication in the dihedral quandle algebra $F[\\mathrm{Dih}_n]$ has tensor rank at least $n$.",
+   "statement": "DihedralQuandleAlgebras.R007097.main",
+   "sources": [
+    {
+     "label": "Lean source results/DihedralQuandleAlgebras/R007097/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DihedralQuandleAlgebras/R007097/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R007097"
    ]
   }
  ],
@@ -35,6 +69,18 @@
    "title": "Border rank",
    "declaration": "OpenTanuki.borderRank",
    "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$."
+  },
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "dihedral-quandle-algebra-multiplication",
+   "title": "Multiplication of F[Dih_n]",
+   "declaration": "Catalogue.dihedralQuandleAlgebraMultiplication",
+   "informal": "For $n \\ge 0$ and a field $F$, multiplication in the dihedral quandle algebra $F[\\mathrm{Dih}_n]$ is the bilinear map $F[\\mathrm{Dih}_n] \\times F[\\mathrm{Dih}_n] \\to F[\\mathrm{Dih}_n]$, $(x, y) \\mapsto xy$, where $F[\\mathrm{Dih}_n]$ has basis $e_a$ for $a \\in \\mathbb{Z}/n$ and product $e_a e_b \\coloneqq e_{2b - a}$."
   }
  ]
 }

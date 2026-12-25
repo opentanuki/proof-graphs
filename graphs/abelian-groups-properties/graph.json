@@ -8,11 +8,11 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "6f9a86d89a88446f4c3328c3185af28cfe43dbe785b71ef771196ff1d77effa5"
+      "lakefile.toml": "d037c17356cc363924bf468cec59762ef310803b1929c72829ab5c95ea8ce256"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "70bb41f63206d9f92330307341541e76b25e375cb02bde8b164d76f58f3c7616",
+    "manifest_sha256": "d1e61107d90b2291df975f6058d075468307f1f7a2fdbd3da47d946ea1d9a6a5",
     "modules": [
       "Catalogue.Properties.Basic",
       "Catalogue.Properties.Groups",
@@ -29,7 +29,8 @@
       "Catalogue.Properties.ElementaryAbelianGroups",
       "Catalogue.FinitelyGeneratedAbelianGroupAlgebras",
       "Catalogue.Properties.FinitelyGeneratedAbelianGroupAlgebras",
-      "Catalogue.Properties.Families.AbelianGroups"
+      "Catalogue.Properties.Families.AbelianGroups",
+      "Catalogue.Properties.Characters.AbelianGroups"
     ],
     "packages": [
       {
@@ -95,13 +96,14 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3",
+      "rev": "aee85fee8f6a768e843f36c68a078623ba79adfb",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
       "Catalogue.Basic": "ba61b69ae03e129a785fff72c82da5b010c4d2ea5a2bab6f7a4017cf7d980760",
       "Catalogue.CyclicGroupAlgebras": "72f6bb0f30ba6bca7e9e664a294e3afaa802af937c80de94d3cdfc7f9678948e",
       "Catalogue.CyclicGroups": "ce3233bd48eee53ce4d81ebcce3a779d2838f6fe89446b122c18c1a8025e16b7",
+      "Catalogue.CyclicGroupsOfPrimeOrder": "47d831d2a8704ab2ad2cb96a13d301a19e1fcce6b0bbb75d811b2ffe32e8cb22",
       "Catalogue.ElementaryAbelian2GroupAlgebras": "b39bc00c65c40f91740b64a4410b5fe0cb0dab8fe1b08e5fa10c399c879bccde",
       "Catalogue.ElementaryAbelianGroups": "9a2b2d5f33ae0b6f201e84005c8f04276b30b184f9132f8c5b1610a51b34a308",
       "Catalogue.FiniteAbelianGroupAlgebras": "427c9b7ac9c3c5dc0a05e6a21b10916574d359333187a181a1c613255234cfbf",
@@ -111,6 +113,7 @@
       "Catalogue.FreeAbelianGroups": "84b200f31f4538284aef4fbcadc5cdee2275541a525f25789fcd1c8676f19c6f",
       "Catalogue.Maps.MultivariatePolynomialMultiplication": "4915a535c98d17850ef7bd4c9971b567d9f8040d22b6910b44053d5992d4c3c7",
       "Catalogue.Properties.Basic": "82b0034e1a67a58a0465fad66709b318a90a4fa380e7c9632636e1cce1e0add9",
+      "Catalogue.Properties.Characters.AbelianGroups": "17d43cfc650ce952da233f27a7c93ddab382523e3f12815ad6cad4ed18292e51",
       "Catalogue.Properties.CyclicGroups": "1dc1be4e07402cc86f2c49b53a77d6b5c1c709dd0c9c05b4b7c32f23cb2449b1",
       "Catalogue.Properties.ElementaryAbelianGroups": "51d63fae304368081d918c908c2fb214b91eb9000cb3e4aa4be7b7dfea307340",
       "Catalogue.Properties.Families.AbelianGroups": "dbbcaaa34b9e921503336357f5a25c74c2c7bf65ac1a68110593945411177a74",
@@ -122,35 +125,55 @@
       "Catalogue.Properties.Groups": "243de1827d9e765ad502637af910aa6283dd53c64b5437810a43d273f3e7dc67",
       "Catalogue.Properties.Lemmas": "81075f6750e01377295117b367753dcaa9af9ce9f4afd715736bf21e5a5c2bf9",
       "Catalogue.Properties.Support.GroupFamilies": "bf8f2dcefe20df5a45f192ec68dc3f68abe9cab56dd9cccdf9847d97400a1dd0",
+      "Catalogue.Properties.Support.Hypercomplex": "72908a9688af3ff7034b9298f03edd0da5bb373e2fa27792be03ccfaa4b5859b",
       "Catalogue.Properties.Support.SimpleGroups": "ae5ae122d8dccd5df703639a4f46cfcaca6b67af96ec6f1a49e7c54552fa91cc",
       "Catalogue.Properties.Transfer": "5ca772abe612901eecfae8b901ba757bb03a15e22f7e6df84d1b504e18248e86",
       "Catalogue.Support.GroupsTransforms": "5082454e782201b89f09f6c5df7cb3138f4790b8dd48ea74f8006864e9673213",
       "Catalogue.Support.Hypercomplex": "0a82f02f4659f24beb3826f91aaac423b29899cdc2235df8e3b7b2f56906fa98",
+      "OpenTanuki.Algebra.AlderStrassen": "ac190fdad1dd7aaede2a8b042b47190111c16cd181ef45a8cb063564d1344308",
+      "OpenTanuki.Algebra.MaximalIdeals": "986dcd4d8d6210dc763d1f2f22718dab492132dbddda3bb8e396cf11d2a98550",
       "OpenTanuki.Algebra.Product": "d3ee4ec1c37c768571052f0dd65d41819bce614f73533b7b34c12e447e7818d3",
+      "OpenTanuki.Algebra.RadicalRank": "73974666231df515bfe000f9a0c50ae2849cd9ee22c0cc284ccf352c46542dc6",
+      "OpenTanuki.Algebra.SimpleRank": "dd6485c844a704daf1ce65e877f88159cf5512b1fa30063fcfedf33b2ba42ea6",
       "OpenTanuki.Algebra.Structure": "9ef4a59fb9bfc94881c35072d147aaae3dc43eb97108b44826b3b62fda52d8de",
       "OpenTanuki.Algebra.Wedderburn": "c390199ff79169a104fd50d019c05e5b8ac970e724961863e0588be48abe4f17",
       "OpenTanuki.Bilinear": "1504ec8b85eed3993d31902e0d1744484e3c36fc130f934f1bf2dbc301caa9b9",
+      "OpenTanuki.Bilinear.Substitution": "b7f71cd6863e971d3d5147ade9acd404a73558d2cbf8a85e9078a7a2a4845f7b",
       "OpenTanuki.Complexity.Division": "1ec3b0d72aa79fe4e8512203f7f479af14235ccf9abf1972dbb531f3a349cb02",
       "OpenTanuki.Complexity.StraightLine": "27d5f36b6ca145bade12f5f8a4a749b813fa36fcde9e674001b8251b8fbe6046",
+      "OpenTanuki.FieldTheory.CyclotomicFast": "ffb914f523298fd5a0a2a238291ce8cb9952525e4884fd4fcb07cdf077299dfa",
+      "OpenTanuki.FieldTheory.CyclotomicModel": "8387ccfc5181ce633cf7ccc5cbe498a53bfda09c6add2c0d062b7082bb3ecbe1",
       "OpenTanuki.GroupTheory.Certificates.Simplicity": "4a1abdcb030ff0dd838042636ec302a848aee2d4354305cb1fcfaed83c9d0d51",
       "OpenTanuki.GroupTheory.FGAbelian": "ecd2924479eac4f5b2786410d2368424875afddf72a79901ade587109fd516f6",
       "OpenTanuki.GroupTheory.FGAbelianAlgebra": "75016b9b1cc8005d6cf67eb0e7e0f6bc38c098f2b651ac242041b97daf85a1ca",
+      "OpenTanuki.GroupTheory.GroupAlgebra": "b9e50ac6bcf101f31fd76890c2a430da062b92b4c95c6dacba0a56fe7d176c3c",
       "OpenTanuki.GroupTheory.PermGroup": "8db2ca5eea449ed5c6c20d358162d0b940d40199b6a0d63422b8650c5a63e39e",
       "OpenTanuki.GroupTheory.Word": "1e6c37ac7fab736099a13a4c6214ac0a9cefdb65425b1708506355693c1b95a3",
+      "OpenTanuki.LinearAlgebra.InverseCertificate": "416c5e00f410b6bb95f0e82c66080636e063eaf47c086f032e8b52153c65cdc7",
+      "OpenTanuki.RepresentationTheory.CharacterBasis": "59f35de8e3cc07d893daf228acdc960bdce067f327f92e604659e30a887316d2",
+      "OpenTanuki.RepresentationTheory.CharacterDegrees": "4ee1ad16e5059c9cd047bf1f8cda088728d425f0957d5111f1c1973a69760160",
+      "OpenTanuki.RepresentationTheory.Characters": "0e207b8efc5dae0d53a3ea6ecc1c024ab988fcef864fff02ec8e128bd3cc5035",
+      "OpenTanuki.RepresentationTheory.CompleteFamily": "9fcd98e0b33df25db2d1de8633c688a09fbfb5d7e59412dbd469988b46cc225f",
+      "OpenTanuki.RepresentationTheory.Decomposition": "44919c13e1296104cd102f3af8c54fcb3d8b4dff4c381931d9b94e86ec87fcdd",
+      "OpenTanuki.RepresentationTheory.Finite": "839956b8cd8b9fdc87c55aac1ddef8c9ddcc9f3a260da445598ffc5287ace91e",
+      "OpenTanuki.RepresentationTheory.Matrix": "c29816e751cac1be8c5041cf5c6e06d5327e11b55a8d8eb7b369a7535fd783ce",
       "OpenTanuki.Standard.Convolution": "65a3715ec5cabcf1fede143334ca144e6548532135c3c4b4771261f50014fbe0",
       "OpenTanuki.Standard.GroupAlgebra": "4d6d12d1cb12cd251f86c117f08abb33ec6076aa165263962ecc6a29cf956fe0",
       "OpenTanuki.Standard.MatrixMultiplication": "935002ed835f45697469bd2340d076b12f7e3cd92ebf5f09c9227514e081c9ce",
+      "OpenTanuki.Standard.Quotient": "20bad881a06b911e6ceb9af688efd14cd71b8e8233ec9030747c61aa067693e5",
       "OpenTanuki.Structures.Loop": "153578034a56d512943fc79bf91a1aa3f36493495577e54c98a424d529a6832c",
       "OpenTanuki.Structures.MagmaAlgebra": "1750f9c148d18c6be36a7b43a5e01dca0115415f6f931f0d1b86db835c091c14",
       "OpenTanuki.Structures.Quasigroup": "a05f89402bc5f498f420ef21e6b00c9b9b447bc2570b6bd0248259e918f6c900",
       "OpenTanuki.Structures.Table": "c86e099ebd6f360bb9e62709ea30046d580b04a033ba0c66c570ffba994d3e34",
       "OpenTanuki.Structures.TableChecks": "907dcbc182187c3a90bbda75fac29ad3cbc5785b3f8aa2cc5271cf5e78f647ff",
       "OpenTanuki.Tensor.Basic": "7c712486745ab90f6c64aaaee3507b75458159e93f97390f8b9dc884a6502c43",
+      "OpenTanuki.Tensor.Flattening": "f96f9539b1ba1c414f9d29acc37694cc401f3007ae1522da2d783d3d537a9d34",
       "OpenTanuki.Tensor.Kronecker": "eb3d3c0d4ea4799117a6c852631609472bb35dd57a5b5c1f5fa4af98e9be93d9",
       "OpenTanuki.Tensor.Power": "99b75615642ee26a24cf3fbd9c05ab2ba618a495a4a8b78af5c955ad02c25744",
       "OpenTanuki.Tensor.PowerIndex": "e64bd6fba1f6252b6b3d6492cda4fc6d584839fb48b5610aceb86921c377b85e",
       "OpenTanuki.Tensor.Rank": "7f8048bb9365ee2d80648ade44624e082067b5cbf0fa93fbfb3e54e01436377e",
       "OpenTanuki.Tensor.SparseDecomposition": "75bdbd7e8d28cd5ee4349ba2513575ed7c1919ae08ae6bcd4d2b97bc14c77a56",
+      "OpenTanuki.Tensor.Substitution": "72a8a60a213312c06c9f83351a45592ff9f29ad292fdb6595e0791d9a0a8fd71",
       "OpenTanuki.Tensor.Sum": "b9857cddf5440ec88a4afbb23fab29b377721fed0a2930f18bde81f18c62d476",
       "OpenTanuki.Tensor.Transform": "fd7e9e9eee695813f33854e78a75030b5515208f3dce5e1c8f968486738171ca"
     },
@@ -198,7 +221,7 @@
       "sha256": "4cbc729a374ac298558457d2dca2e60bada0985c0c619be2b12713381ad06b3c",
       "signature": "Catalogue.CyclicGroupAlgebras.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The group algebra `R[C_n]` of the cyclic group of order `n` over a commutative ring `R`:\nthe free `R`-module with basis `e_0, …, e_{n-1}` and product `e_i e_j := e_{(i + j) mod n}`. -/\nabbrev CyclicGroupAlgebras (n : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (Multiplicative (Fin n))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/CyclicGroupAlgebras.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/CyclicGroupAlgebras.lean#L20",
       "used_by": [
         "Catalogue.Properties.AbelianGroups.cyclicGroupAlgebras_algebraOf"
       ],
@@ -241,8 +264,9 @@
       "sha256": "4ff6e10bc29b1a51404cd275e029e31a9cfcb47d358939fb30a2baa55da8f436",
       "signature": "Catalogue.CyclicGroups (n : ℕ) [NeZero n] : Type",
       "source": "/-- The cyclic group `C_n` of order `n ≥ 1`: the residues modulo `n` under addition, written\nmultiplicatively, so that the power `g^a` of the generator `g := ofAdd 1` is `ofAdd a`. -/\nabbrev CyclicGroups (n : ℕ) [NeZero n] : Type := Multiplicative (Fin n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/CyclicGroups.lean#L11",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/CyclicGroups.lean#L11",
       "used_by": [
+        "Catalogue.CyclicGroups.characterData",
         "Catalogue.CyclicGroups.isCommutative",
         "Catalogue.CyclicGroups.isCyclicGroup",
         "Catalogue.CyclicGroups.isNilpotentGroup",
@@ -257,6 +281,70 @@
         "Catalogue.Properties.AbelianGroups.cyclicGroupAlgebras_algebraOf"
       ],
       "uses": []
+    },
+    "Catalogue.CyclicGroups.characterData": {
+      "display_name": "Catalogue.CyclicGroups.characterData",
+      "doc": "Let `n ≥ 1`. Then the cyclic group `C_n` has `n` conjugacy classes, and its `n` irreducible\ncomplex characters have degree `1`. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiplicative.group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 17,
+      "module": "Catalogue.Properties.Characters.AbelianGroups",
+      "name": "Catalogue.CyclicGroups.characterData",
+      "private": false,
+      "sha256": "336493219bca9b2ae5c7df45001eda15bd69cb9894902ad61d117d9150b64640",
+      "signature": "Catalogue.CyclicGroups.characterData (n : ℕ) [NeZero n] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.CyclicGroups n) n (Multiset.replicate n 1)",
+      "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` has `n` conjugacy classes, and its `n` irreducible\ncomplex characters have degree `1`. -/\ntheorem CyclicGroups.characterData (n : ℕ) [NeZero n] :\n    CharacterData (CyclicGroups n) n (Multiset.replicate n 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean#L17",
+      "used_by": [],
+      "uses": [
+        "Catalogue.CyclicGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ]
     },
     "Catalogue.CyclicGroups.isCommutative": {
       "display_name": "Catalogue.CyclicGroups.isCommutative",
@@ -299,7 +387,7 @@
       "sha256": "c30c9d8859c141a7276f6cf51d10613d2b6a4b6223c62f75851fbe2a46710ed4",
       "signature": "Catalogue.CyclicGroups.isCommutative (n : ℕ) [NeZero n] : Catalogue.Properties.IsCommutative (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` is abelian. -/\ntheorem isCommutative : IsCommutative (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L19",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups",
@@ -351,7 +439,7 @@
       "sha256": "38fcfb68b1c9eceb4f1ab26ad98f7d70b735766e7ed576028c98202e57ce3a31",
       "signature": "Catalogue.CyclicGroups.isCyclicGroup (n : ℕ) [NeZero n] : Catalogue.Properties.IsCyclicGroup (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` is cyclic, generated by `g ≔ ofAdd 1`. -/\ntheorem isCyclicGroup : IsCyclicGroup (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L23",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups",
@@ -403,7 +491,7 @@
       "sha256": "6f047b20137903e9c65a018bee6506413eb0f8d01a94f4f0bc9f9c3796b84c7b",
       "signature": "Catalogue.CyclicGroups.isNilpotentGroup (n : ℕ) [NeZero n] :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` is nilpotent. -/\ntheorem isNilpotentGroup : IsNilpotentGroup (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L28",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups",
@@ -487,7 +575,7 @@
       "sha256": "c6846812b8283bcce08636dfabad0f28df5d102921d6a3ea199dd361068b0170",
       "signature": "Catalogue.CyclicGroups.isPGroup (p k : ℕ) [Fact (Nat.Prime p)] [NeZero (p ^ k)] :\n  IsPGroup p (Catalogue.CyclicGroups (p ^ k))",
       "source": "/-- Let `p` be a prime and `k ∈ ℕ`. Then the cyclic group `C_{p^k}` is a `p`-group. -/\ntheorem isPGroup (p k : ℕ) [Fact p.Prime] [NeZero (p ^ k)] : IsPGroup p (CyclicGroups (p ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L50",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L50",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups"
@@ -538,7 +626,7 @@
       "sha256": "64a825f0582e70b030ad97669dad8ffe3f40097d93925ce90661092a68f051dc",
       "signature": "Catalogue.CyclicGroups.isPerfectGroup_one : Catalogue.Properties.IsPerfectGroup (Catalogue.CyclicGroups 1)",
       "source": "/-- The trivial group `C_1` is perfect. -/\ntheorem isPerfectGroup_one : IsPerfectGroup (CyclicGroups 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L54",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups",
@@ -598,7 +686,7 @@
       "sha256": "53bf8579b7a68bf58fb40d1a6e4b1f251d295783eb08ebdbaec9b67660e70497",
       "signature": "Catalogue.CyclicGroups.isSimpleGroup (n : ℕ) [NeZero n] (hn : Nat.Prime n) : IsSimpleGroup (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n` be a prime. Then the cyclic group `C_n` is simple. -/\ntheorem isSimpleGroup (hn : n.Prime) : IsSimpleGroup (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L41",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L41",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups"
@@ -649,7 +737,7 @@
       "sha256": "9fad531fe32b78ca4c266ca65bd72e49846303aa0f50f7e86c089ece5c031c1a",
       "signature": "Catalogue.CyclicGroups.isSolvableGroup (n : ℕ) [NeZero n] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` is solvable. -/\ntheorem isSolvableGroup : IsSolvableGroup (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L32",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups",
@@ -701,7 +789,7 @@
       "sha256": "9b6add7df23942e075b5c0b5d64bdfb2c41a1869f21140cfbd0dea75e212be5b",
       "signature": "Catalogue.CyclicGroups.isSupersolvableGroup (n : ℕ) [NeZero n] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` is supersolvable. -/\ntheorem isSupersolvableGroup : IsSupersolvableGroup (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L36",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L36",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups",
@@ -745,7 +833,7 @@
       "sha256": "99c23639228c85500046776659020fd7733480b9dde070bd755d2089991b844f",
       "signature": "Catalogue.CyclicGroups.natCard (n : ℕ) [NeZero n] : Nat.card (Catalogue.CyclicGroups n) = n",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` has order `n`. -/\ntheorem natCard : Nat.card (CyclicGroups n) = n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L15",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups"
@@ -816,7 +904,7 @@
       "sha256": "c366839c8f7d71689a578d69424607a15d5c121a8fd62bbf5dc662d8a0486e7c",
       "signature": "Catalogue.CyclicGroups.not_isPerfectGroup (n : ℕ) [NeZero n] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n ≥ 2`. Then the cyclic group `C_n` is not perfect. -/\ntheorem not_isPerfectGroup (hn : 2 ≤ n) : ¬ IsPerfectGroup (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L58",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L58",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups",
@@ -876,7 +964,7 @@
       "sha256": "362958bc66a5b3b00535d451044146e8d34721c64a35bd07893fc01e0c7f477c",
       "signature": "Catalogue.CyclicGroups.not_isSimpleGroup_one : ¬IsSimpleGroup (Catalogue.CyclicGroups 1)",
       "source": "/-- The trivial group `C_1` is not simple. -/\ntheorem not_isSimpleGroup_one : ¬ IsSimpleGroup (CyclicGroups 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L46",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroups"
@@ -935,7 +1023,7 @@
       "sha256": "2f67d1c4e5a183359a6359af789dc86c416ab927d522fd5f78ed2519dae5c39b",
       "signature": "Catalogue.ElementaryAbelian2GroupAlgebras.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The group algebra `R[C_2^n]` of the elementary abelian group of order `2^n` over a\ncommutative ring `R`: the free `R`-module with basis `e_g` for the bit strings `g ∈ 𝔽_2^n` and\nproduct `e_g e_h := e_{g ⊕ h}`. -/\nabbrev ElementaryAbelian2GroupAlgebras (n : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (Multiplicative (Fin n → ZMod 2))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/ElementaryAbelian2GroupAlgebras.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/ElementaryAbelian2GroupAlgebras.lean#L20",
       "used_by": [
         "Catalogue.Properties.AbelianGroups.elementaryAbelian2GroupAlgebras_algebraOf"
       ],
@@ -970,8 +1058,9 @@
       "sha256": "9443a47008a1afd5c83e4bb61f445b49fb38cbe555f50c6e69da18907a85b7c9",
       "signature": "Catalogue.ElementaryAbelianGroups (p n : ℕ) : Type",
       "source": "/-- The elementary abelian group `C_p^n`: the vectors `a : Fin n → ZMod p` under coordinatewise\naddition modulo `p`, written multiplicatively. -/\nabbrev ElementaryAbelianGroups (p n : ℕ) : Type := Multiplicative (Fin n → ZMod p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/ElementaryAbelianGroups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/ElementaryAbelianGroups.lean#L12",
       "used_by": [
+        "Catalogue.ElementaryAbelianGroups.characterData",
         "Catalogue.ElementaryAbelianGroups.isCommutative",
         "Catalogue.ElementaryAbelianGroups.isCyclicGroup",
         "Catalogue.ElementaryAbelianGroups.isNilpotentGroup",
@@ -988,6 +1077,106 @@
         "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf_elementary"
       ],
       "uses": []
+    },
+    "Catalogue.ElementaryAbelianGroups.characterData": {
+      "display_name": "Catalogue.ElementaryAbelianGroups.characterData",
+      "doc": "Let `p` be a prime and `n ≥ 0`. Then the elementary abelian group `C_p^n` has `p^n` conjugacy\nclasses, and its `p^n` irreducible complex characters have degree `1`. The statement holds for\nevery `p ≥ 1`. ",
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiplicative.group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.addGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 33,
+      "module": "Catalogue.Properties.Characters.AbelianGroups",
+      "name": "Catalogue.ElementaryAbelianGroups.characterData",
+      "private": false,
+      "sha256": "2dc0db7fa42a38981029bdb734b216d65d7bed5fafd134780ef384786d97723d",
+      "signature": "Catalogue.ElementaryAbelianGroups.characterData (p n : ℕ) [NeZero p] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.ElementaryAbelianGroups p n) (p ^ n)\n    (Multiset.replicate (p ^ n) 1)",
+      "source": "/-- Let `p` be a prime and `n ≥ 0`. Then the elementary abelian group `C_p^n` has `p^n` conjugacy\nclasses, and its `p^n` irreducible complex characters have degree `1`. The statement holds for\nevery `p ≥ 1`. -/\ntheorem ElementaryAbelianGroups.characterData (p n : ℕ) [NeZero p] :\n    CharacterData (ElementaryAbelianGroups p n) (p ^ n) (Multiset.replicate (p ^ n) 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean#L33",
+      "used_by": [],
+      "uses": [
+        "Catalogue.ElementaryAbelianGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ]
     },
     "Catalogue.ElementaryAbelianGroups.isCommutative": {
       "display_name": "Catalogue.ElementaryAbelianGroups.isCommutative",
@@ -1050,7 +1239,7 @@
       "sha256": "15cc7fcd9f4a26488e6c251f509a553e6b3745886c9f749ebe38f5b3fecffaa8",
       "signature": "Catalogue.ElementaryAbelianGroups.isCommutative (p n : ℕ) [Fact (Nat.Prime p)] :\n  Catalogue.Properties.IsCommutative (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime. Then `C_p^n` is abelian. -/\ntheorem isCommutative [Fact p.Prime] : IsCommutative (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L24",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1130,7 +1319,7 @@
       "sha256": "f4c93f1cbaf055a21aef18a72f520ed7ada26a259a3bc63b9151dc005cccba78",
       "signature": "Catalogue.ElementaryAbelianGroups.isCyclicGroup (p n : ℕ) [Fact (Nat.Prime p)] (hn : n ≤ 1) :\n  Catalogue.Properties.IsCyclicGroup (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime and `n ≤ 1`. Then `C_p^n` is cyclic: it is trivial for `n = 0` and of prime\norder `p` for `n = 1`. -/\ntheorem isCyclicGroup [Fact p.Prime] (hn : n ≤ 1) : IsCyclicGroup (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L34",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1194,7 +1383,7 @@
       "sha256": "b18f994a753f8c0646a716fa92a5091d159bdc53ab134600cf6cefbb0e3bdf22",
       "signature": "Catalogue.ElementaryAbelianGroups.isNilpotentGroup (p n : ℕ) [Fact (Nat.Prime p)] :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime. Then `C_p^n` is nilpotent. -/\ntheorem isNilpotentGroup [Fact p.Prime] : IsNilpotentGroup (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L53",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1262,7 +1451,7 @@
       "sha256": "b1c8a92e083734d5fc48a71e61acb8253b23e1deef40f5519c197a0e527d69a5",
       "signature": "Catalogue.ElementaryAbelianGroups.isPGroup (p n : ℕ) [Fact (Nat.Prime p)] :\n  IsPGroup p (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime. Then `C_p^n` is a `p`-group. -/\ntheorem isPGroup [Fact p.Prime] : IsPGroup p (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L49",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L49",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups"
@@ -1333,7 +1522,7 @@
       "sha256": "89db8e5c6eb73fe8e9b17f7ccd5d0e379953a2e0bc963ed89c1ce824e389ab2a",
       "signature": "Catalogue.ElementaryAbelianGroups.isPerfectGroup_zero (p : ℕ) [Fact (Nat.Prime p)] :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.ElementaryAbelianGroups p 0)",
       "source": "/-- Let `p` be a prime. Then `C_p^0` is trivial, hence perfect. -/\ntheorem isPerfectGroup_zero [Fact p.Prime] : IsPerfectGroup (ElementaryAbelianGroups p 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L79",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L79",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1409,7 +1598,7 @@
       "sha256": "9ddadf1f59c4199e61c00c419212af2dbcfc7f0d9e63c5903b6dc714d041c19f",
       "signature": "Catalogue.ElementaryAbelianGroups.isSimpleGroup (p : ℕ) [Fact (Nat.Prime p)] :\n  IsSimpleGroup (Catalogue.ElementaryAbelianGroups p 1)",
       "source": "/-- Let `p` be a prime. Then `C_p^1` is simple. -/\ntheorem isSimpleGroup [Fact p.Prime] : IsSimpleGroup (ElementaryAbelianGroups p 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L65",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L65",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups"
@@ -1472,7 +1661,7 @@
       "sha256": "1fdddf243716ab6441ce4dfbc841c09eaf673854575617af6fee00fc3420e6f1",
       "signature": "Catalogue.ElementaryAbelianGroups.isSolvableGroup (p n : ℕ) [Fact (Nat.Prime p)] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime. Then `C_p^n` is solvable. -/\ntheorem isSolvableGroup [Fact p.Prime] : IsSolvableGroup (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L57",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L57",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1536,7 +1725,7 @@
       "sha256": "4da716ddbd3e167bf00a35062daed357c644eb8e1f5f7b3d2b10c82798375721",
       "signature": "Catalogue.ElementaryAbelianGroups.isSupersolvableGroup (p n : ℕ) [Fact (Nat.Prime p)] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime. Then `C_p^n` is supersolvable. -/\ntheorem isSupersolvableGroup [Fact p.Prime] : IsSupersolvableGroup (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L61",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L61",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1596,7 +1785,7 @@
       "sha256": "bd96a201d7f6821d808aeffbc7a4b4f0649dee22b5dfe24caadad37fe3fb2519",
       "signature": "Catalogue.ElementaryAbelianGroups.natCard (p n : ℕ) [Fact (Nat.Prime p)] :\n  Nat.card (Catalogue.ElementaryAbelianGroups p n) = p ^ n",
       "source": "/-- Let `p` be a prime. Then `C_p^n` has order `p^n`. -/\ntheorem natCard [Fact p.Prime] : Nat.card (ElementaryAbelianGroups p n) = p ^ n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L20",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups"
@@ -1679,7 +1868,7 @@
       "sha256": "b0a94694acef705490af7c8c2fb42ae9ed831b9cef27fc04cc17b64251904e16",
       "signature": "Catalogue.ElementaryAbelianGroups.not_isCyclicGroup (p n : ℕ) [Fact (Nat.Prime p)] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime and `n ≥ 2`. Then `C_p^n` is not cyclic, since `x^p = 1` for every element `x`\nwhile the order `p^n` is larger than `p`. -/\ntheorem not_isCyclicGroup [Fact p.Prime] (hn : 2 ≤ n) : ¬ IsCyclicGroup (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L41",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L41",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1763,7 +1952,7 @@
       "sha256": "45f4d048df7d921587920e37a2a3d7c144a976b0832bc701f33ad7e31bb152b7",
       "signature": "Catalogue.ElementaryAbelianGroups.not_isPerfectGroup (p n : ℕ) [Fact (Nat.Prime p)] (hn : 1 ≤ n) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime and `n ≥ 1`. Then `C_p^n` is not perfect. -/\ntheorem not_isPerfectGroup [Fact p.Prime] (hn : 1 ≤ n) : ¬ IsPerfectGroup (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L83",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L83",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -1847,7 +2036,7 @@
       "sha256": "ba2dcb50a8d3cd24158286f0dd2bd3c6dc51235d4011188b1d3b4b1a20d4f7cd",
       "signature": "Catalogue.ElementaryAbelianGroups.not_isSimpleGroup (p n : ℕ) [Fact (Nat.Prime p)] (hn : n ≠ 1) :\n  ¬IsSimpleGroup (Catalogue.ElementaryAbelianGroups p n)",
       "source": "/-- Let `p` be a prime and `n ≠ 1`. Then `C_p^n` is not simple: it is trivial for `n = 0`, and its\norder `p^n` is not a prime for `n ≥ 2`. -/\ntheorem not_isSimpleGroup [Fact p.Prime] (hn : n ≠ 1) : ¬ IsSimpleGroup (ElementaryAbelianGroups p n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L69",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L69",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups"
@@ -1906,7 +2095,7 @@
       "sha256": "fb4a84bc0040f5fcc4407ffece03b042c01ef77024fd5d67d4f3888fab90dfbd",
       "signature": "Catalogue.FiniteAbelianGroupAlgebras.{u_1} (d : ℕ) (n : Fin d → ℕ) [∀ (i : Fin d), NeZero (n i)] (R : Type u_1)\n  [CommRing R] : Type u_1",
       "source": "/-- The group algebra `R[ℤ_{n_1} × ⋯ × ℤ_{n_d}]` over a commutative ring `R`: the free `R`-module\nwith basis `e_a` for the index vectors `a` with `0 ≤ a_i < n_i` and product `e_a e_b := e_{a+b}`. -/\nabbrev FiniteAbelianGroupAlgebras (d : ℕ) (n : Fin d → ℕ) [∀ i, NeZero (n i)] (R : Type*)\n    [CommRing R] : Type _ :=\n  MonoidAlgebra R (Multiplicative ((i : Fin d) → Fin (n i)))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/FiniteAbelianGroupAlgebras.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/FiniteAbelianGroupAlgebras.lean#L18",
       "used_by": [
         "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf",
         "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf_elementary"
@@ -1950,8 +2139,9 @@
       "sha256": "e5830aee3b94caedfc319d63247f7e25d0fc28d5234bdf487c1bbe47c05d83be",
       "signature": "Catalogue.FiniteAbelianGroups (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] : Type",
       "source": "/-- The finite abelian group `C_{d_1} × ⋯ × C_{d_k}`: the index vectors `a` with `a i : Fin (d i)`\nunder coordinatewise addition modulo `d_i`, written multiplicatively. -/\nabbrev FiniteAbelianGroups (k : ℕ) (d : Fin k → ℕ) [∀ i, NeZero (d i)] : Type :=\n  Multiplicative ((i : Fin k) → Fin (d i))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/FiniteAbelianGroups.lean#L13",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/FiniteAbelianGroups.lean#L13",
       "used_by": [
+        "Catalogue.FiniteAbelianGroups.characterData",
         "Catalogue.FiniteAbelianGroups.isCommutative",
         "Catalogue.FiniteAbelianGroups.isCyclicGroup",
         "Catalogue.FiniteAbelianGroups.isNilpotentGroup",
@@ -1967,6 +2157,90 @@
         "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf"
       ],
       "uses": []
+    },
+    "Catalogue.FiniteAbelianGroups.characterData": {
+      "display_name": "Catalogue.FiniteAbelianGroups.characterData",
+      "doc": "Let `d_1, …, d_k ≥ 1`. Then the finite abelian group `C_{d_1} × ⋯ × C_{d_k}` has\n`d_1 d_2 ⋯ d_k` conjugacy classes, and its irreducible complex characters all have degree `1`. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.prod",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiplicative.group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.addGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 43,
+      "module": "Catalogue.Properties.Characters.AbelianGroups",
+      "name": "Catalogue.FiniteAbelianGroups.characterData",
+      "private": false,
+      "sha256": "2a213b9616b9072fb53f925acd8566152dca97b9437b81a2d253424b67790a46",
+      "signature": "Catalogue.FiniteAbelianGroups.characterData (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.FiniteAbelianGroups k d) (∏ i, d i)\n    (Multiset.replicate (∏ i, d i) 1)",
+      "source": "/-- Let `d_1, …, d_k ≥ 1`. Then the finite abelian group `C_{d_1} × ⋯ × C_{d_k}` has\n`d_1 d_2 ⋯ d_k` conjugacy classes, and its irreducible complex characters all have degree `1`. -/\ntheorem FiniteAbelianGroups.characterData (k : ℕ) (d : Fin k → ℕ) [∀ i, NeZero (d i)] :\n    CharacterData (FiniteAbelianGroups k d) (∏ i, d i) (Multiset.replicate (∏ i, d i) 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean#L43",
+      "used_by": [],
+      "uses": [
+        "Catalogue.FiniteAbelianGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ]
     },
     "Catalogue.FiniteAbelianGroups.isCommutative": {
       "display_name": "Catalogue.FiniteAbelianGroups.isCommutative",
@@ -2013,7 +2287,7 @@
       "sha256": "1a6ea9ff351a62b0baf8ec23c64367bb7b9d281168369875897c52cec9cd2adc",
       "signature": "Catalogue.FiniteAbelianGroups.isCommutative (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] :\n  Catalogue.Properties.IsCommutative (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `d_1, …, d_k ≥ 1`. Then `C_{d_1} × ⋯ × C_{d_k}` is abelian. -/\ntheorem isCommutative : IsCommutative (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L23",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2085,7 +2359,7 @@
       "sha256": "28a749ae60df2dc5582307070738c044c543b0310df9cad28d19a115a93758b3",
       "signature": "Catalogue.FiniteAbelianGroups.isCyclicGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] (hk : k ≤ 1) :\n  Catalogue.Properties.IsCyclicGroup (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `k ≤ 1` and `d_1, …, d_k ≥ 1`. Then `C_{d_1} × ⋯ × C_{d_k}` is cyclic: it is trivial for\n`k = 0` and the cyclic group `C_{d_1}` for `k = 1`. -/\ntheorem isCyclicGroup (hk : k ≤ 1) : IsCyclicGroup (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L27",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L27",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2141,7 +2415,7 @@
       "sha256": "5001c7634ee6ea0449d99419f92c7bb8123555b89f49d0d2a5c33c3947f768c9",
       "signature": "Catalogue.FiniteAbelianGroups.isNilpotentGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `d_1, …, d_k ≥ 1`. Then `C_{d_1} × ⋯ × C_{d_k}` is nilpotent. -/\ntheorem isNilpotentGroup : IsNilpotentGroup (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L47",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L47",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2229,7 +2503,7 @@
       "sha256": "38be23448def4e11d224f4a442cd80bf78ed4f3a5ea3c08d8e7460e6b507339c",
       "signature": "Catalogue.FiniteAbelianGroups.isPGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] (p m : ℕ)\n  (hd : ∀ (i : Fin k), d i ∣ p ^ m) : IsPGroup p (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `p, m` be natural numbers and let `d_1, …, d_k ≥ 1` all divide `p^m`. Then\n`C_{d_1} × ⋯ × C_{d_k}` is a `p`-group, since `x^{p^m} = 1` for every element `x`. -/\ntheorem isPGroup (p m : ℕ) (hd : ∀ i, d i ∣ p ^ m) : IsPGroup p (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L59",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L59",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups"
@@ -2368,7 +2642,7 @@
       "sha256": "bc0eb0b2cdccef01de309acea41d8138e3122089e49277a9c10dc9ba133992db",
       "signature": "Catalogue.FiniteAbelianGroups.isPGroup_of_isInvariantFactors (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)]\n  (p m : ℕ) (hk : 1 ≤ k) (hd : OpenTanuki.GroupTheory.IsInvariantFactors d) (hlast : d ⟨k - 1, ⋯⟩ = p ^ m) :\n  IsPGroup p (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `k ≥ 1`, let `d_1, …, d_k` be invariant factors, and let `d_k = p^m`. Then\n`C_{d_1} × ⋯ × C_{d_k}` is a `p`-group. -/\ntheorem isPGroup_of_isInvariantFactors (p m : ℕ) (hk : 1 ≤ k) (hd : IsInvariantFactors d)\n    (hlast : d ⟨k - 1, by omega⟩ = p ^ m) : IsPGroup p (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L65",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L65",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2432,7 +2706,7 @@
       "sha256": "495ca36c150dcf2b723292460531d3f2f550d1a5d392701ddae82239c25f8c06",
       "signature": "Catalogue.FiniteAbelianGroups.isPerfectGroup_zero (d : Fin 0 → ℕ) [∀ (i : Fin 0), NeZero (d i)] :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.FiniteAbelianGroups 0 d)",
       "source": "/-- The group with no factors, `k = 0`, is trivial, hence perfect. -/\ntheorem isPerfectGroup_zero (d : Fin 0 → ℕ) [∀ i, NeZero (d i)] :\n    IsPerfectGroup (FiniteAbelianGroups 0 d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L77",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L77",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2512,7 +2786,7 @@
       "sha256": "7ef41c4dca7486f26bee9bd81eb423807a74e8a4cbb2e8019d4bcd116853036c",
       "signature": "Catalogue.FiniteAbelianGroups.isSimpleGroup (d : Fin 1 → ℕ) [∀ (i : Fin 1), NeZero (d i)] (hd : Nat.Prime (d 0)) :\n  IsSimpleGroup (Catalogue.FiniteAbelianGroups 1 d)",
       "source": "/-- Let `d_1` be a prime. Then the group `C_{d_1}` with one factor is simple. -/\ntheorem isSimpleGroup (d : Fin 1 → ℕ) [∀ i, NeZero (d i)] (hd : (d 0).Prime) :\n    IsSimpleGroup (FiniteAbelianGroups 1 d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L71",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L71",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups"
@@ -2567,7 +2841,7 @@
       "sha256": "b3a6e5ab0e73f64fdba9185143e928db0c55e142ec8ebb0f60d40626e9b12bfb",
       "signature": "Catalogue.FiniteAbelianGroups.isSolvableGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `d_1, …, d_k ≥ 1`. Then `C_{d_1} × ⋯ × C_{d_k}` is solvable. -/\ntheorem isSolvableGroup : IsSolvableGroup (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L51",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2623,7 +2897,7 @@
       "sha256": "57eaadb98811660712d4f2abcbe564eb8e3c37b1e4650dc809b9ccd0ecaf112f",
       "signature": "Catalogue.FiniteAbelianGroups.isSupersolvableGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `d_1, …, d_k ≥ 1`. Then `C_{d_1} × ⋯ × C_{d_k}` is supersolvable. -/\ntheorem isSupersolvableGroup : IsSupersolvableGroup (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L55",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L55",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2687,7 +2961,7 @@
       "sha256": "433aaaa381254260cd401d070a2ec1182523f489e5fbabbdcaf4c5de3bf80141",
       "signature": "Catalogue.FiniteAbelianGroups.natCard (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] :\n  Nat.card (Catalogue.FiniteAbelianGroups k d) = ∏ i, d i",
       "source": "/-- Let `d_1, …, d_k ≥ 1`. Then `C_{d_1} × ⋯ × C_{d_k}` has order `d_1 ⋯ d_k`. -/\ntheorem natCard : Nat.card (FiniteAbelianGroups k d) = ∏ i, d i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L19",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups"
@@ -2762,7 +3036,7 @@
       "sha256": "976816daccc02b564e22584d62ab6a0cdf079a4fb81ee976441b50713b9da471",
       "signature": "Catalogue.FiniteAbelianGroups.not_isCyclicGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] (hk : 2 ≤ k)\n  (hd : OpenTanuki.GroupTheory.IsInvariantFactors d) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `k ≥ 2` and let `d_1, …, d_k` be invariant factors. Then `C_{d_1} × ⋯ × C_{d_k}` is not cyclic,\nsince `x^{d_k} = 1` for every element `x` while the order `d_1 ⋯ d_k` is larger than `d_k`. -/\ntheorem not_isCyclicGroup (hk : 2 ≤ k) (hd : IsInvariantFactors d) :\n    ¬ IsCyclicGroup (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L35",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L35",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2839,7 +3113,7 @@
       "sha256": "140b2e5522cdb37702c581850b6af55cb831995b2bdef83925891d5e06db2549",
       "signature": "Catalogue.FiniteAbelianGroups.not_isPerfectGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] (hk : 1 ≤ k)\n  (hd : ∀ (i : Fin k), 2 ≤ d i) : ¬Catalogue.Properties.IsPerfectGroup (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `k ≥ 1` and `d_1, …, d_k ≥ 2`. Then `C_{d_1} × ⋯ × C_{d_k}` is not perfect. -/\ntheorem not_isPerfectGroup (hk : 1 ≤ k) (hd : ∀ i, 2 ≤ d i) :\n    ¬ IsPerfectGroup (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L82",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L82",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroups",
@@ -2951,7 +3225,7 @@
       "sha256": "789e35766090cb1206efcb136fb644237d52a3d02d46c67c68d2a5663a50f3ab",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf.{u_1} {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (R : Type u_1)\n  [CommRing R] :\n  Nonempty\n    (OpenTanuki.GroupTheory.FGAbAlgebra R r d ≃ₐ[R] MonoidAlgebra R (Catalogue.FinitelyGeneratedAbelianGroups r d))",
       "source": "/-- Let `R` be a commutative ring. Then the algebra `R[A]` of record O000760 is, as an `R`-algebra,\nthe group algebra of the finitely generated abelian group `A = ℤ^r ⊕ ℤ/d_1 ⊕ ⋯ ⊕ ℤ/d_k` of record\nO000701. -/\ntheorem algebraOf (R : Type*) [CommRing R] :\n    Nonempty (FGAbAlgebra R r d ≃ₐ[R] MonoidAlgebra R (FinitelyGeneratedAbelianGroups r d))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L18",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3072,7 +3346,7 @@
       "sha256": "6acd5f47f5c1935b2d3dc41c82752243c32920bf578e96d5bf12fcf58a514d63",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf_free.{u_1} (r : ℕ) (d : Fin 0 → ℕ) (R : Type u_1)\n  [CommRing R] :\n  Nonempty (OpenTanuki.GroupTheory.FGAbAlgebra R r d ≃ₐ[R] MonoidAlgebra R (Catalogue.FreeAbelianGroups r))",
       "source": "/-- Let `R` be a commutative ring. Then for `k = 0` the algebra `R[A]` of record O000760 is, as an\n`R`-algebra, the group algebra of the free abelian group `ℤ^r` of record O000703. -/\ntheorem algebraOf_free (d : Fin 0 → ℕ) (R : Type*) [CommRing R] :\n    Nonempty (FGAbAlgebra R r d ≃ₐ[R] MonoidAlgebra R (FreeAbelianGroups r))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L25",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -3157,7 +3431,7 @@
       "sha256": "f176e1d92c39de23fbc74c5a13328ecd921b7a93f5947dfa16bfde224d701c0b",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isAssociative.{u_1} {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsAssociative (OpenTanuki.GroupTheory.FGAbAlgebra R r d)",
       "source": "/-- Let `R` be a commutative ring. Then `R[A]` is associative. -/\ntheorem isAssociative (R : Type*) [CommRing R] : IsAssociative (FGAbAlgebra R r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L35",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L35",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsAssociative",
@@ -3242,7 +3516,7 @@
       "sha256": "333af69c1da4697923dea69221588b3a9f2c3a78750db817dc5f19d59f79ddd0",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isCommutative.{u_1} {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsCommutative (OpenTanuki.GroupTheory.FGAbAlgebra R r d)",
       "source": "/-- Let `R` be a commutative ring. Then `R[A]` is commutative, since `A` is abelian. -/\ntheorem isCommutative (R : Type*) [CommRing R] : IsCommutative (FGAbAlgebra R r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L39",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L39",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsCommutative",
@@ -3327,7 +3601,7 @@
       "sha256": "5453a836b352680730958e85af5e65d5188cae78f344c9dd4e2abd09b7246ee9",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isUnital.{u_1} {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsUnital (OpenTanuki.GroupTheory.FGAbAlgebra R r d)",
       "source": "/-- Let `R` be a commutative ring. Then `R[A]` is unital, with identity `e_0`. -/\ntheorem isUnital (R : Type*) [CommRing R] : Properties.IsUnital (FGAbAlgebra R r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroupAlgebras.lean#L31",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsUnital",
@@ -3360,7 +3634,7 @@
       "sha256": "6a72ae146fd65819d3f5e7df63c5ada0533e0fd0bc2015db92efe496a7115e01",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups {k : ℕ} (r : ℕ) (d : Fin k → ℕ) : Type",
       "source": "/-- The finitely generated abelian group `ℤ^r ⊕ ℤ/d_1 ⊕ ⋯ ⊕ ℤ/d_k`: the framework's `FGAb r d` of the\npairs `(a, b)` with `a : Fin r → ℤ` and `b i : ZMod (d i)`, written multiplicatively. -/\nabbrev FinitelyGeneratedAbelianGroups {k : ℕ} (r : ℕ) (d : Fin k → ℕ) : Type :=\n  Multiplicative (OpenTanuki.GroupTheory.FGAb r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/FinitelyGeneratedAbelianGroups.lean#L11",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/FinitelyGeneratedAbelianGroups.lean#L11",
       "used_by": [
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf",
         "Catalogue.FinitelyGeneratedAbelianGroups.finite",
@@ -3419,7 +3693,7 @@
       "sha256": "864a0acb4944929fb7418acb2f41c6a024ac8b7e38cca1df6eb797c3ea322c83",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.finite {k : ℕ} (d : Fin k → ℕ) (hd : ∀ (i : Fin k), d i ≠ 0) :\n  Finite (Catalogue.FinitelyGeneratedAbelianGroups 0 d)",
       "source": "/-- Let `r = 0` and `d_1, …, d_k ≥ 1`. Then `A = ℤ/d_1 ⊕ ⋯ ⊕ ℤ/d_k` is finite. -/\ntheorem finite (hd : ∀ i, d i ≠ 0) : Finite (FinitelyGeneratedAbelianGroups 0 d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L47",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L47",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups"
@@ -3490,7 +3764,7 @@
       "sha256": "ab4ced09363ff7a95bb1a31332cb0f7b54f8a6b73cf7ff8613c587eb3a2781c5",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.isCommutative {k : ℕ} (r : ℕ) (d : Fin k → ℕ) :\n  Catalogue.Properties.IsCommutative (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- The group `A` is abelian. -/\ntheorem isCommutative : IsCommutative (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L43",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3567,7 +3841,7 @@
       "sha256": "43445119c5cf4374f14e0f6e608e2244469fa6b1a12bb0a1c3678702246b7ac9",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.isCyclicGroup_of_rank_one (d : Fin 0 → ℕ) :\n  Catalogue.Properties.IsCyclicGroup (Catalogue.FinitelyGeneratedAbelianGroups 1 d)",
       "source": "/-- Let `r = 1` and `k = 0`. Then `A = ℤ` is cyclic. -/\ntheorem isCyclicGroup_of_rank_one (d : Fin 0 → ℕ) : IsCyclicGroup (FinitelyGeneratedAbelianGroups 1 d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L73",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L73",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3652,7 +3926,7 @@
       "sha256": "ce803a74f23f14b0d6d3eea60651aaeec129ef1e2bfab200e21b6f2ab228579c",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.isCyclicGroup_of_rank_zero {k : ℕ} (d : Fin k → ℕ) (hk : k ≤ 1) :\n  Catalogue.Properties.IsCyclicGroup (Catalogue.FinitelyGeneratedAbelianGroups 0 d)",
       "source": "/-- Let `r = 0` and `k ≤ 1`. Then `A` is cyclic: it is trivial for `k = 0` and `ℤ/d_1` for\n`k = 1`. -/\ntheorem isCyclicGroup_of_rank_zero (hk : k ≤ 1) : IsCyclicGroup (FinitelyGeneratedAbelianGroups 0 d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L64",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L64",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3721,7 +3995,7 @@
       "sha256": "1cad2e2efef5e1528686e4b30db2948b2d6b9781339f98d817bc29cc303ee22b",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.isNilpotentGroup {k : ℕ} (r : ℕ) (d : Fin k → ℕ) :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- The group `A` is nilpotent. -/\ntheorem isNilpotentGroup : IsNilpotentGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L158",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L158",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3798,7 +4072,7 @@
       "sha256": "80e9c37c7fbb68ef4bbda8f79722b5173c64f7a3884c40847c8ff361fbc2bc98",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.isPerfectGroup_trivial (d : Fin 0 → ℕ) :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.FinitelyGeneratedAbelianGroups 0 d)",
       "source": "/-- Let `r = k = 0`. Then `A` is trivial, hence perfect. -/\ntheorem isPerfectGroup_trivial (d : Fin 0 → ℕ) : IsPerfectGroup (FinitelyGeneratedAbelianGroups 0 d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L180",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L180",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3867,7 +4141,7 @@
       "sha256": "c5d458d3c8553b9ce554e84efd7d6f7a5c4d9d8d3eac1e243392e4f6c5250cbf",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.isSolvableGroup {k : ℕ} (r : ℕ) (d : Fin k → ℕ) :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- The group `A` is solvable. -/\ntheorem isSolvableGroup : IsSolvableGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L162",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L162",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3936,7 +4210,7 @@
       "sha256": "ea634ce76114dffafea931b47f576c2bc62c6de54c53367e803d43dc2e19da3f",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.isSupersolvableGroup {k : ℕ} (r : ℕ) (d : Fin k → ℕ) :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- The group `A` is supersolvable: the subgroups generated by the first `j` of the generators\n`x_1, …, x_r, y_1, …, y_k` form a normal series with cyclic factors. -/\ntheorem isSupersolvableGroup : IsSupersolvableGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L175",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L175",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -3989,7 +4263,7 @@
       "sha256": "455540260e68586881a97a908be951e5dda99d759101f92692ad7b533cec4ac4",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.not_finite {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (hr : 1 ≤ r) :\n  ¬Finite (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- Let `r ≥ 1`. Then `A` is infinite, since the powers of the generator `x_1` are pairwise\ndistinct. -/\ntheorem not_finite (hr : 1 ≤ r) : ¬ Finite (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L52",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L52",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups"
@@ -4080,7 +4354,7 @@
       "sha256": "db329eea1b9623b4d06bc9d4ad73adf4341975fc769248d254b5496754b5d40e",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.not_isCyclicGroup_of_rank_of_torsion {k : ℕ} (r : ℕ) (d : Fin k → ℕ)\n  (hr : 1 ≤ r) (hk : 1 ≤ k) (hd : 2 ≤ d ⟨0, hk⟩) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- Let `r ≥ 1`, `k ≥ 1`, and `d_1 ≥ 2`. Then `A` is not cyclic: a generator `g` would have a power\n`y_1 ≠ 1` of finite order, so `g` would have finite order, while `x_1 = g^a` has infinite order. -/\ntheorem not_isCyclicGroup_of_rank_of_torsion (hr : 1 ≤ r) (hk : 1 ≤ k) (hd : 2 ≤ d ⟨0, hk⟩) :\n    ¬ IsCyclicGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L101",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L101",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -4169,7 +4443,7 @@
       "sha256": "e44d967746fc73c95e47274dc7e159f1cc0de26f8ac48d82147643df85c1b376",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.not_isCyclicGroup_of_two_le_rank {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- Let `r ≥ 2`. Then `A` is not cyclic: if `x_1 = g^a` and `x_2 = g^b`, then `x_1^b = x_2^a`, which\nforces `a = b = 0` and `x_1 = 1`. -/\ntheorem not_isCyclicGroup_of_two_le_rank (hr : 2 ≤ r) :\n    ¬ IsCyclicGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L78",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -4258,7 +4532,7 @@
       "sha256": "65cc42114d201d5c891852e3040af21f1268c54ecb0ec7ac4a8b77168be58f0c",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.not_isCyclicGroup_of_two_le_torsion {k : ℕ} (r : ℕ) (d : Fin k → ℕ)\n  (hk : 2 ≤ k) (hd : OpenTanuki.GroupTheory.IsInvariantFactors d) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- Let `k ≥ 2` and let `d_1, …, d_k` be invariant factors. Then `A` is not cyclic: its finite part\n`ℤ/d_1 ⊕ ⋯ ⊕ ℤ/d_k` would be a cyclic subgroup, while `x^{d_k} = 1` for each of its elements `x` and\nits order `d_1 ⋯ d_k` is larger than `d_k`. -/\ntheorem not_isCyclicGroup_of_two_le_torsion (hk : 2 ≤ k) (hd : IsInvariantFactors d) :\n    ¬ IsCyclicGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L136",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L136",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -4348,7 +4622,7 @@
       "sha256": "5748ea2345f3e724ac20698f846a4bab073c5ee509dfbf3e753c3deda68f24f2",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.not_isPerfectGroup_of_rank {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (hr : 1 ≤ r) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- Let `r ≥ 1`. Then `A` is not perfect. -/\ntheorem not_isPerfectGroup_of_rank (hr : 1 ≤ r) : ¬ IsPerfectGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L184",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L184",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -4441,7 +4715,7 @@
       "sha256": "c04330b884e6b4dd460e3680250e6acea5cdab4b29edb85c7bb67e2fadbe34c5",
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.not_isPerfectGroup_of_torsion {k : ℕ} (r : ℕ) (d : Fin k → ℕ) (hk : 1 ≤ k)\n  (hd : 2 ≤ d ⟨0, hk⟩) : ¬Catalogue.Properties.IsPerfectGroup (Catalogue.FinitelyGeneratedAbelianGroups r d)",
       "source": "/-- Let `k ≥ 1` and `d_1 ≥ 2`. Then `A` is not perfect. -/\ntheorem not_isPerfectGroup_of_torsion (hk : 1 ≤ k) (hd : 2 ≤ d ⟨0, hk⟩) :\n    ¬ IsPerfectGroup (FinitelyGeneratedAbelianGroups r d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L193",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L193",
       "used_by": [],
       "uses": [
         "Catalogue.FinitelyGeneratedAbelianGroups",
@@ -4478,7 +4752,7 @@
       "sha256": "d6d609387aeb6a3d33f8958b2f6a0632c9e6855edcf7c398c502251fe1342161",
       "signature": "Catalogue.FreeAbelianGroups (r : ℕ) : Type",
       "source": "/-- The free abelian group `ℤ^r`: the integer vectors `a : Fin r → ℤ` under addition, written\nmultiplicatively. -/\nabbrev FreeAbelianGroups (r : ℕ) : Type := Multiplicative (Fin r → ℤ)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/FreeAbelianGroups.lean#L11",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/FreeAbelianGroups.lean#L11",
       "used_by": [
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf_free",
         "Catalogue.FreeAbelianGroups.finite_zero",
@@ -4523,7 +4797,7 @@
       "sha256": "404663769feb9077fd03cdcd76a43fd40e93480d2592a213d17c31e3b59b56df",
       "signature": "Catalogue.FreeAbelianGroups.finite_zero : Finite (Catalogue.FreeAbelianGroups 0)",
       "source": "/-- The group `ℤ^0` is finite. -/\ntheorem finite_zero : Finite (FreeAbelianGroups 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L36",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L36",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups"
@@ -4566,7 +4840,7 @@
       "sha256": "71c1fbfb1522a7d020bf67e75a07f0071c583ad4544a26ab6c49dd31a08de64d",
       "signature": "Catalogue.FreeAbelianGroups.isCommutative (r : ℕ) : Catalogue.Properties.IsCommutative (Catalogue.FreeAbelianGroups r)",
       "source": "/-- The group `ℤ^r` is abelian. -/\ntheorem isCommutative : IsCommutative (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L32",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -4626,7 +4900,7 @@
       "sha256": "3b9b28a9faa507e068ee6901d7b5a3a3eb1c94418e23366f766ef5bc28e5ab8c",
       "signature": "Catalogue.FreeAbelianGroups.isCyclicGroup (r : ℕ) (hr : r ≤ 1) :\n  Catalogue.Properties.IsCyclicGroup (Catalogue.FreeAbelianGroups r)",
       "source": "/-- Let `r ≤ 1`. Then `ℤ^r` is cyclic: it is trivial for `r = 0` and generated by `1` for `r = 1`. -/\ntheorem isCyclicGroup (hr : r ≤ 1) : IsCyclicGroup (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L51",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -4670,7 +4944,7 @@
       "sha256": "8e7c038d33f5b33dbc69d8a92c59648b513fc1c938a7917400ccf900bc2f022c",
       "signature": "Catalogue.FreeAbelianGroups.isNilpotentGroup (r : ℕ) :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.FreeAbelianGroups r)",
       "source": "/-- The group `ℤ^r` is nilpotent. -/\ntheorem isNilpotentGroup : IsNilpotentGroup (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L81",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L81",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -4722,7 +4996,7 @@
       "sha256": "0a5c9e51df8564fca78496d40f690e34ece48907d27529ff97c17983906cec58",
       "signature": "Catalogue.FreeAbelianGroups.isPerfectGroup_zero : Catalogue.Properties.IsPerfectGroup (Catalogue.FreeAbelianGroups 0)",
       "source": "/-- The group `ℤ^0` is trivial, hence perfect. -/\ntheorem isPerfectGroup_zero : IsPerfectGroup (FreeAbelianGroups 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L102",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L102",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -4766,7 +5040,7 @@
       "sha256": "ad13184abeeabae2334c22f7bf1c4f54829b9d1424567034b808941080fc1d06",
       "signature": "Catalogue.FreeAbelianGroups.isSolvableGroup (r : ℕ) :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.FreeAbelianGroups r)",
       "source": "/-- The group `ℤ^r` is solvable. -/\ntheorem isSolvableGroup : IsSolvableGroup (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L85",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L85",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -4810,7 +5084,7 @@
       "sha256": "7efb20b10d7c44730b469ab23218fdf6684df6af6d65053e82004eb4ecdff4b8",
       "signature": "Catalogue.FreeAbelianGroups.isSupersolvableGroup (r : ℕ) :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.FreeAbelianGroups r)",
       "source": "/-- The group `ℤ^r` is supersolvable: the subgroups generated by the first `j` free generators form a\nnormal series with cyclic factors. -/\ntheorem isSupersolvableGroup : IsSupersolvableGroup (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L97",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L97",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -4858,7 +5132,7 @@
       "sha256": "b29ce7d7e0a24bbf235390e1b0c5b0f96f681cd660e41ee1237a3a4a22c6e44f",
       "signature": "Catalogue.FreeAbelianGroups.not_finite (r : ℕ) (hr : 1 ≤ r) : ¬Finite (Catalogue.FreeAbelianGroups r)",
       "source": "/-- Let `r ≥ 1`. Then `ℤ^r` is infinite, since the powers of the first free generator are pairwise\ndistinct. -/\ntheorem not_finite (hr : 1 ≤ r) : ¬ Finite (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L40",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups"
@@ -4921,7 +5195,7 @@
       "sha256": "2d1c9174b63d158a7cbce55df65828c62a8d195858dd4ffeaa8e2bdbf548e4f7",
       "signature": "Catalogue.FreeAbelianGroups.not_isCyclicGroup (r : ℕ) (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.FreeAbelianGroups r)",
       "source": "/-- Let `r ≥ 2`. Then `ℤ^r` is not cyclic: if `x_1 = g^a` and `x_2 = g^b`, then `x_1^b = x_2^a`, which\nforces `a = b = 0` and `x_1 = 1`. -/\ntheorem not_isCyclicGroup (hr : 2 ≤ r) : ¬ IsCyclicGroup (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L59",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L59",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -4985,7 +5259,7 @@
       "sha256": "a37a163f08b955255b12549ac6b58db03fa8c48cdbc8a222c159a8f089b3a042",
       "signature": "Catalogue.FreeAbelianGroups.not_isPerfectGroup (r : ℕ) (hr : 1 ≤ r) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.FreeAbelianGroups r)",
       "source": "/-- Let `r ≥ 1`. Then `ℤ^r` is not perfect. -/\ntheorem not_isPerfectGroup (hr : 1 ≤ r) : ¬ IsPerfectGroup (FreeAbelianGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L106",
       "used_by": [],
       "uses": [
         "Catalogue.FreeAbelianGroups",
@@ -5085,7 +5359,7 @@
       "sha256": "e4c3475e10d1b70bc92757621d41f35cc23766a30f332bab5688ed89c58586b4",
       "signature": "Catalogue.Properties.AbelianGroups.cyclicGroupAlgebras_algebraOf.{u_1} (n : ℕ) [NeZero n] (R : Type u_1) [CommRing R] :\n  Nonempty (Catalogue.CyclicGroupAlgebras n R ≃ₐ[R] MonoidAlgebra R (Catalogue.CyclicGroups n))",
       "source": "/-- Let `n ≥ 1` and let `R` be a commutative ring. Then the cyclic group algebra `R[C_n]` of record\nO000355 is the group algebra of the cyclic group `C_n` of record O000700. -/\ntheorem cyclicGroupAlgebras_algebraOf (n : ℕ) [NeZero n] (R : Type*) [CommRing R] :\n    Nonempty (CyclicGroupAlgebras n R ≃ₐ[R] MonoidAlgebra R (CyclicGroups n))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L18",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupAlgebras",
@@ -5193,7 +5467,7 @@
       "sha256": "973f3301b87141e626ccf2afbfc85322f6a3793ec859a11889e2cec5b2881ed5",
       "signature": "Catalogue.Properties.AbelianGroups.elementaryAbelian2GroupAlgebras_algebraOf.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Nonempty (Catalogue.ElementaryAbelian2GroupAlgebras n R ≃ₐ[R] MonoidAlgebra R (Catalogue.ElementaryAbelianGroups 2 n))",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[𝔽_2^n]` of record O000009 is the group\nalgebra of the elementary abelian group `C_2^n` of record O000704. -/\ntheorem elementaryAbelian2GroupAlgebras_algebraOf (n : ℕ) (R : Type*) [CommRing R] :\n    Nonempty (ElementaryAbelian2GroupAlgebras n R ≃ₐ[R] MonoidAlgebra R (ElementaryAbelianGroups 2 n))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L42",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L42",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelian2GroupAlgebras",
@@ -5297,7 +5571,7 @@
       "sha256": "d418f9e8a8e760f49ba06c6628dd162ef4f30092b177fb76a92c833eafdc2b70",
       "signature": "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf.{u_1} (d : ℕ) (sizes : Fin d → ℕ)\n  [∀ (i : Fin d), NeZero (sizes i)] (R : Type u_1) [CommRing R] :\n  Nonempty\n    (Catalogue.FiniteAbelianGroupAlgebras d sizes R ≃ₐ[R] MonoidAlgebra R (Catalogue.FiniteAbelianGroups d sizes))",
       "source": "/-- Let `n_1, …, n_d ≥ 1` and let `R` be a commutative ring. Then the finite abelian group algebra\n`R[ℤ_{n_1} × ⋯ × ℤ_{n_d}]` of record O000356 is the group algebra of the finite abelian group\n`C_{n_1} × ⋯ × C_{n_d}` of record O000702. -/\ntheorem finiteAbelianGroupAlgebras_algebraOf (d : ℕ) (sizes : Fin d → ℕ) [∀ i, NeZero (sizes i)]\n    (R : Type*) [CommRing R] :\n    Nonempty (FiniteAbelianGroupAlgebras d sizes R ≃ₐ[R] MonoidAlgebra R (FiniteAbelianGroups d sizes))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L23",
       "used_by": [],
       "uses": [
         "Catalogue.FiniteAbelianGroupAlgebras",
@@ -5441,7 +5715,7 @@
       "sha256": "bad5a688e0288a63a68eb500ef20e1f20e8113e39453cb9eb420ff1c883716a8",
       "signature": "Catalogue.Properties.AbelianGroups.finiteAbelianGroupAlgebras_algebraOf_elementary.{u_1} (d p : ℕ)\n  [hp : Fact (Nat.Prime p)] (R : Type u_1) [CommRing R] :\n  Nonempty\n    (Catalogue.FiniteAbelianGroupAlgebras d (fun x => p) R ≃ₐ[R]\n      MonoidAlgebra R (Catalogue.ElementaryAbelianGroups p d))",
       "source": "/-- Let `p` be a prime and let `R` be a commutative ring. Then the finite abelian group algebra\n`R[ℤ_p × ⋯ × ℤ_p]` of record O000356 with `d` sizes all equal to `p` is the group algebra of the\nelementary abelian group `C_p^d` of record O000704. -/\ntheorem finiteAbelianGroupAlgebras_algebraOf_elementary (d p : ℕ) [hp : Fact p.Prime]\n    (R : Type*) [CommRing R] :\n    letI : NeZero p",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/AbelianGroups.lean#L31",
       "used_by": [],
       "uses": [
         "Catalogue.ElementaryAbelianGroups",
@@ -5509,7 +5783,7 @@
       "sha256": "fcad3749cbd6d2ed01e702bab2dc09c078f2bc9df954d3f234c57af72643cce9",
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) (L : List G) (hL : Subgroup.closure {x | x ∈ L} = ⊤) :\n  Catalogue.Properties.IsSupersolvableGroup G",
       "source": "/-- Let `S` be a list of elements of a commutative group `G` that generate `G`. Then `G` is\nsupersolvable. -/\ntheorem isSupersolvableGroup_of_comm_of_closure (hcomm : ∀ a b : G, a * b = b * a) (L : List G)\n    (hL : Subgroup.closure {x | x ∈ L} = ⊤) : IsSupersolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L378",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L378",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsSupersolvableGroup",
@@ -5611,7 +5885,7 @@
       "sha256": "61a1e4bf90a1915410e4c89c7eac10b0c10f57197ff46cf7188c184cc8c17560",
       "signature": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_pow_eq_one.{u_1} {G : Type u_1} [Group G] {e : ℕ} (he0 : 0 < e)\n  (he : ∀ (x : G), x ^ e = 1) (hlt : e < Nat.card G) : ¬Catalogue.Properties.IsCyclicGroup G",
       "source": "/-- Let `G` be a group and `e ≥ 1` with `x^e = 1` for every `x ∈ G` and `e` smaller than the order of\n`G`. Then `G` is not cyclic. -/\ntheorem not_isCyclicGroup_of_pow_eq_one {e : ℕ} (he0 : 0 < e) (he : ∀ x : G, x ^ e = 1)\n    (hlt : e < Nat.card G) : ¬ IsCyclicGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L640",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L640",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsCyclicGroup"
@@ -5646,7 +5920,7 @@
       "sha256": "3a4a9bdbf6560eb4c07060542e9b78865dabdf56aa979137272962e816ff22f6",
       "signature": "Catalogue.Properties.IsAssociative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `associative`: `(xy)z = x(yz)` for all `x, y, z ∈ A`, which is Lean's\n`Std.Associative` for the product of `A`. -/\ndef IsAssociative (A : Type*) [Mul A] : Prop :=\n  Std.Associative (fun x y : A => x * y)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L59",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L59",
       "used_by": [
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isAssociative"
       ],
@@ -5673,7 +5947,7 @@
       "sha256": "d9987f001b08752cc8faf5f7f070def34576cadbdce76615acf7dd441c961794",
       "signature": "Catalogue.Properties.IsCommutative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `commutative`: `xy = yx` for all `x, y ∈ A`, which is Mathlib's\n`IsMulCommutative A`. -/\ndef IsCommutative (A : Type*) [Mul A] : Prop :=\n  IsMulCommutative A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L54",
       "used_by": [
         "Catalogue.CyclicGroups.isCommutative",
         "Catalogue.ElementaryAbelianGroups.isCommutative",
@@ -5717,7 +5991,7 @@
       "sha256": "3504641b7b4b49998ef07020bb26fb515fec2231aad6eb08489ff19f04274f2a",
       "signature": "Catalogue.Properties.IsCyclicGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is cyclic when it is generated by a single element. -/\ndef IsCyclicGroup (G : Type*) [Group G] : Prop := IsCyclic G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L12",
       "used_by": [
         "Catalogue.CyclicGroups.isCyclicGroup",
         "Catalogue.ElementaryAbelianGroups.isCyclicGroup",
@@ -5756,7 +6030,7 @@
       "sha256": "4b38aae713c298ba9b0f7781315883cb2d88e44d435d2e34ecd5c6ded168d360",
       "signature": "Catalogue.Properties.IsNilpotentGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is nilpotent when its upper central series reaches the whole group. -/\ndef IsNilpotentGroup (G : Type*) [Group G] : Prop := Group.IsNilpotent G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L15",
       "used_by": [
         "Catalogue.CyclicGroups.isNilpotentGroup",
         "Catalogue.ElementaryAbelianGroups.isNilpotentGroup",
@@ -5787,7 +6061,7 @@
       "sha256": "3c19853854311589f0abfd5415a586d328f655fbc7438abee1789da266c70f64",
       "signature": "Catalogue.Properties.IsPerfectGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is perfect when its commutator subgroup is the whole group. -/\ndef IsPerfectGroup (G : Type*) [Group G] : Prop := Group.IsPerfect G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L31",
       "used_by": [
         "Catalogue.CyclicGroups.isPerfectGroup_one",
         "Catalogue.CyclicGroups.not_isPerfectGroup",
@@ -5824,7 +6098,7 @@
       "sha256": "2012db53de3d8fc8719affe9c850c811c0df7cb705ff793f97913b33de4f76d9",
       "signature": "Catalogue.Properties.IsSolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is solvable when its derived series reaches the trivial subgroup. -/\ndef IsSolvableGroup (G : Type*) [Group G] : Prop := Group.IsSolvable G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L18",
       "used_by": [
         "Catalogue.CyclicGroups.isSolvableGroup",
         "Catalogue.ElementaryAbelianGroups.isSolvableGroup",
@@ -6007,7 +6281,7 @@
       "sha256": "9a0eebacbcf35a89457b18738de1b9d7bb52d17cfc0a08c950150869cc42e9d5",
       "signature": "Catalogue.Properties.IsSupersolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is supersolvable when it has a finite series of subgroups normal in the whole group,\nfrom the trivial subgroup to the whole group, with cyclic successive quotients. -/\ndef IsSupersolvableGroup (G : Type*) [Group G] : Prop :=\n  ∃ (n : ℕ) (series : Fin (n + 1) → Subgroup G) (normal : ∀ i, (series i).Normal),\n    series 0 = ⊥ ∧ series (Fin.last n) = ⊤ ∧\n      ∀ i : Fin n,\n        letI := (normal i.castSucc).subgroupOf (series i.succ)\n        series i.castSucc ≤ series i.succ ∧\n          IsCyclic (series i.succ ⧸ (series i.castSucc).subgroupOf (series i.succ))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L21",
       "used_by": [
         "Catalogue.CyclicGroups.isSupersolvableGroup",
         "Catalogue.ElementaryAbelianGroups.isSupersolvableGroup",
@@ -6039,7 +6313,7 @@
       "sha256": "3e0be17cb6bdfb8193dce78ca4bf528f06c889f829c9bebfa27fa38f617c4b69",
       "signature": "Catalogue.Properties.IsUnital.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `unital`: some element `e` of `A` is a two-sided identity, that is, `ex = x` and\n`xe = x` for every `x ∈ A`, which is Mathlib's `IsUnital A`. -/\ndef IsUnital (A : Type*) [Mul A] : Prop :=\n  _root_.IsUnital A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L49",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L49",
       "used_by": [
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.isUnital"
       ],
@@ -6078,7 +6352,7 @@
       "sha256": "3bd2213c1cc37b3dd9f4b94bd648f2857e491de2223d09843ccc97e12df61d59",
       "signature": "OpenTanuki.GroupTheory.FGAb {k : ℕ} (r : ℕ) (d : Fin k → ℕ) : Type",
       "source": "/-- An abelian group on `r` free coordinates and one cyclic coordinate for each modulus in `d`. -/\nabbrev FGAb {k : ℕ} (r : ℕ) (d : Fin k → ℕ) :=\n  (Fin r → ℤ) × ((i : Fin k) → ZMod (d i))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/GroupTheory/FGAbelian.lean#L13",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/GroupTheory/FGAbelian.lean#L13",
       "used_by": [
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf",
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf_free",
@@ -6175,7 +6449,7 @@
       "sha256": "6062558d739286e34a983f123638e454eeb30ce68eab2768d5d51382c7e94d2e",
       "signature": "OpenTanuki.GroupTheory.FGAbAlgebra.{u_1} (R : Type u_1) [CommRing R] {k : ℕ} (r : ℕ) (d : Fin k → ℕ) : Type u_1",
       "source": "/-- The group algebra of the free and cyclic coordinates of a finitely generated abelian group. -/\nabbrev FGAbAlgebra (R : Type*) [CommRing R] {k : ℕ} (r : ℕ) (d : Fin k → ℕ) :=\n  Structures.MagmaAlgebra R (Multiplicative (FGAb r d))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/GroupTheory/FGAbelianAlgebra.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/GroupTheory/FGAbelianAlgebra.lean#L20",
       "used_by": [
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf",
         "Catalogue.FinitelyGeneratedAbelianGroupAlgebras.algebraOf_free",
@@ -6241,11 +6515,168 @@
       "sha256": "e67994b06de85d1c9f9b8e1df7a8bce07c40009fc24ff527040c796ca006057d",
       "signature": "OpenTanuki.GroupTheory.IsInvariantFactors {k : ℕ} (d : Fin k → ℕ) : Prop",
       "source": "/-- The moduli are invariant factors when they are at least two and each divides every later one. -/\ndef IsInvariantFactors {k : ℕ} (d : Fin k → ℕ) : Prop :=\n  (∀ i, 2 ≤ d i) ∧ ∀ ⦃i j⦄, i ≤ j → d i ∣ d j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/GroupTheory/FGAbelian.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/GroupTheory/FGAbelian.lean#L17",
       "used_by": [
         "Catalogue.FiniteAbelianGroups.isPGroup_of_isInvariantFactors",
         "Catalogue.FiniteAbelianGroups.not_isCyclicGroup",
         "Catalogue.FinitelyGeneratedAbelianGroups.not_isCyclicGroup_of_two_le_torsion"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.RepresentationTheory.CharacterData": {
+      "display_name": "OpenTanuki.RepresentationTheory.CharacterData",
+      "doc": "The complex character data of a group `G`: it has `k` conjugacy classes, and its complex group\nalgebra is a product `ℂ[G] ≃ₐ M_{d_1}(ℂ) × ⋯ × M_{d_k}(ℂ)` of `k` matrix algebras of positive sizes\nwhose multiset `{d_1, …, d_k}` is `D`. The sizes `d_i` are the degrees of the irreducible complex\ncharacters of `G` (`characterData_iff_exists_complete`). ",
+      "external": [
+        {
+          "name": "AlgEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Complex",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ConjClasses",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.val",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Group.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.instAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.algebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.map",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nonempty",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.algebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 30,
+      "module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "name": "OpenTanuki.RepresentationTheory.CharacterData",
+      "private": false,
+      "sha256": "f261a8487f4fdbe1ef64a938c8ad06376f04ad326241a6fd053f52bd8dd73a73",
+      "signature": "OpenTanuki.RepresentationTheory.CharacterData.{u_1} (G : Type u_1) [Group G] (k : ℕ) (D : Multiset ℕ) : Prop",
+      "source": "/-- The complex character data of a group `G`: it has `k` conjugacy classes, and its complex group\nalgebra is a product `ℂ[G] ≃ₐ M_{d_1}(ℂ) × ⋯ × M_{d_k}(ℂ)` of `k` matrix algebras of positive sizes\nwhose multiset `{d_1, …, d_k}` is `D`. The sizes `d_i` are the degrees of the irreducible complex\ncharacters of `G` (`characterData_iff_exists_complete`). -/\nstructure CharacterData (k : ℕ) (D : Multiset ℕ) : Prop where\n  /-- The group has `k` conjugacy classes. -/\n  card_conjClasses : Nat.card (ConjClasses G) = k\n  /-- The group algebra is a product of `k` matrix algebras with the sizes `D`. -/\n  wedderburn : ∃ d : Fin k → ℕ, (∀ i, 0 < d i) ∧ Multiset.map d Finset.univ.val = D ∧\n    Nonempty (MonoidAlgebra ℂ G ≃ₐ[ℂ] ((i : Fin k) → Matrix (Fin (d i)) (Fin (d i)) ℂ))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/RepresentationTheory/CharacterDegrees.lean#L30",
+      "used_by": [
+        "Catalogue.CyclicGroups.characterData",
+        "Catalogue.ElementaryAbelianGroups.characterData",
+        "Catalogue.FiniteAbelianGroups.characterData"
       ],
       "uses": []
     },
@@ -6286,7 +6717,7 @@
       "sha256": "f1c659e0a5275e9f78d9302debc3efcff7575c213505c1ff508be70fc9fc6296",
       "signature": "OpenTanuki.Structures.Loop.{u_1} (L : Type u_1) : Type u_1",
       "source": "/-- A quasigroup with a two-sided identity. -/\nclass Loop (L : Type*) extends Quasigroup L, MulOneClass L",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Loop.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/Structures/Loop.lean#L18",
       "used_by": [
         "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure",
         "OpenTanuki.Structures.Loop.instOfGroup"
@@ -6400,7 +6831,7 @@
       "sha256": "4738533233018888bc046e867d957ab4b8c63f639363e1035785228157ea0177",
       "signature": "OpenTanuki.Structures.Loop.instOfGroup.{u_1} {L : Type u_1} [Group L] : OpenTanuki.Structures.Loop L",
       "source": "/-- Every group is a loop with its existing multiplication and identity. -/\ninstance (priority := 100) [Group L] : Loop L where\n  toMulOneClass := inferInstance\n  ldiv a b := a⁻¹ * b\n  rdiv a b := a * b⁻¹\n  mul_ldiv a b := mul_inv_cancel_left a b\n  ldiv_mul a b := inv_mul_cancel_left a b\n  rdiv_mul a b := inv_mul_cancel_right a b\n  mul_rdiv a b := mul_inv_cancel_right a b",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Loop.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/Structures/Loop.lean#L25",
       "used_by": [
         "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure"
       ],
@@ -6442,7 +6873,7 @@
       "sha256": "349b7a5baa732117c48885c97242397f3224859c1dbc317e08237d2b89d2f0b0",
       "signature": "OpenTanuki.Structures.MagmaAlgebra.{u_1, u_2} (R : Type u_1) (M : Type u_2) [CommRing R] [Mul M] : Type (max u_1 u_2)",
       "source": "/-- The free `R`-module on a magma, with its product extended bilinearly. -/\nabbrev MagmaAlgebra (R M : Type*) [CommRing R] [Mul M] := MonoidAlgebra R M",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/MagmaAlgebra.lean#L13",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/Structures/MagmaAlgebra.lean#L13",
       "used_by": [
         "OpenTanuki.GroupTheory.FGAbAlgebra"
       ],
@@ -6477,7 +6908,7 @@
       "sha256": "a3fd614724a127d7f650b5f285379fd4b52684f0193d0750c169a802bfe4d4f3",
       "signature": "OpenTanuki.Structures.Quasigroup.{u_1} (Q : Type u_1) : Type u_1",
       "source": "/-- A magma in which left and right multiplication have specified inverses. -/\nclass Quasigroup (Q : Type*) extends Mul Q where\n  ldiv : Q → Q → Q\n  rdiv : Q → Q → Q\n  mul_ldiv : ∀ a b, a * ldiv a b = b\n  ldiv_mul : ∀ a b, ldiv a (a * b) = b\n  rdiv_mul : ∀ a b, rdiv a b * b = a\n  mul_rdiv : ∀ a b, rdiv (a * b) b = a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Quasigroup.lean#L10",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/Structures/Quasigroup.lean#L10",
       "used_by": [
         "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure",
         "OpenTanuki.Structures.Loop",
@@ -6584,6 +7015,21 @@
     },
     {
       "kind": "definition",
+      "source": "def-character-data",
+      "target": "cn-characters"
+    },
+    {
+      "kind": "definition",
+      "source": "def-character-data",
+      "target": "cpn-characters"
+    },
+    {
+      "kind": "definition",
+      "source": "def-character-data",
+      "target": "finab-characters"
+    },
+    {
+      "kind": "definition",
       "source": "def-cn",
       "target": "cn-abelian"
     },
@@ -6591,6 +7037,11 @@
       "kind": "definition",
       "source": "def-cn",
       "target": "cn-alg-of"
+    },
+    {
+      "kind": "definition",
+      "source": "def-cn",
+      "target": "cn-characters"
     },
     {
       "kind": "definition",
@@ -6686,6 +7137,11 @@
       "kind": "definition",
       "source": "def-cpn",
       "target": "cpn-alg-of"
+    },
+    {
+      "kind": "definition",
+      "source": "def-cpn",
+      "target": "cpn-characters"
     },
     {
       "kind": "definition",
@@ -6916,6 +7372,11 @@
       "kind": "definition",
       "source": "def-finab",
       "target": "finab-alg-of"
+    },
+    {
+      "kind": "definition",
+      "source": "def-finab",
+      "target": "finab-characters"
     },
     {
       "kind": "definition",
@@ -7295,7 +7756,7 @@
       "private": false,
       "signature": "Catalogue.CyclicGroups.isCyclicGroup (n : ℕ) [NeZero n] : Catalogue.Properties.IsCyclicGroup (Catalogue.CyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` is cyclic, generated by `g ≔ ofAdd 1`. -/\ntheorem isCyclicGroup : IsCyclicGroup (CyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L23"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L23"
     },
     "Catalogue.CyclicGroups.natCard": {
       "display_name": "Catalogue.CyclicGroups.natCard",
@@ -7307,7 +7768,7 @@
       "private": false,
       "signature": "Catalogue.CyclicGroups.natCard (n : ℕ) [NeZero n] : Nat.card (Catalogue.CyclicGroups n) = n",
       "source": "/-- Let `n ≥ 1`. Then the cyclic group `C_n` has order `n`. -/\ntheorem natCard : Nat.card (CyclicGroups n) = n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroups.lean#L15"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroups.lean#L15"
     },
     "Catalogue.ElementaryAbelianGroups.natCard": {
       "display_name": "Catalogue.ElementaryAbelianGroups.natCard",
@@ -7319,7 +7780,7 @@
       "private": false,
       "signature": "Catalogue.ElementaryAbelianGroups.natCard (p n : ℕ) [Fact (Nat.Prime p)] :\n  Nat.card (Catalogue.ElementaryAbelianGroups p n) = p ^ n",
       "source": "/-- Let `p` be a prime. Then `C_p^n` has order `p^n`. -/\ntheorem natCard [Fact p.Prime] : Nat.card (ElementaryAbelianGroups p n) = p ^ n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L20"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L20"
     },
     "Catalogue.ElementaryAbelianGroups.neZero": {
       "display_name": "Catalogue.ElementaryAbelianGroups.neZero",
@@ -7331,7 +7792,7 @@
       "private": false,
       "signature": "Catalogue.ElementaryAbelianGroups.neZero (p : ℕ) [Fact (Nat.Prime p)] : NeZero p",
       "source": "/-- A prime is not zero. -/\ntheorem neZero [Fact p.Prime] : NeZero p",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L15"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L15"
     },
     "Catalogue.ElementaryAbelianGroups.pow_prime_eq_one": {
       "display_name": "Catalogue.ElementaryAbelianGroups.pow_prime_eq_one",
@@ -7343,7 +7804,7 @@
       "private": false,
       "signature": "Catalogue.ElementaryAbelianGroups.pow_prime_eq_one (p n : ℕ) (x : Catalogue.ElementaryAbelianGroups p n) : x ^ p = 1",
       "source": "/-- Let `p` be a natural number. Then every element `x` of `C_p^n` satisfies `x^p = 1`. -/\ntheorem pow_prime_eq_one (x : ElementaryAbelianGroups p n) : x ^ p = 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L28"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/ElementaryAbelianGroups.lean#L28"
     },
     "Catalogue.FiniteAbelianGroups.isPGroup": {
       "display_name": "Catalogue.FiniteAbelianGroups.isPGroup",
@@ -7355,7 +7816,7 @@
       "private": false,
       "signature": "Catalogue.FiniteAbelianGroups.isPGroup (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] (p m : ℕ)\n  (hd : ∀ (i : Fin k), d i ∣ p ^ m) : IsPGroup p (Catalogue.FiniteAbelianGroups k d)",
       "source": "/-- Let `p, m` be natural numbers and let `d_1, …, d_k ≥ 1` all divide `p^m`. Then\n`C_{d_1} × ⋯ × C_{d_k}` is a `p`-group, since `x^{p^m} = 1` for every element `x`. -/\ntheorem isPGroup (p m : ℕ) (hd : ∀ i, d i ∣ p ^ m) : IsPGroup p (FiniteAbelianGroups k d)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L59"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L59"
     },
     "Catalogue.FiniteAbelianGroups.natCard": {
       "display_name": "Catalogue.FiniteAbelianGroups.natCard",
@@ -7367,7 +7828,7 @@
       "private": false,
       "signature": "Catalogue.FiniteAbelianGroups.natCard (k : ℕ) (d : Fin k → ℕ) [∀ (i : Fin k), NeZero (d i)] :\n  Nat.card (Catalogue.FiniteAbelianGroups k d) = ∏ i, d i",
       "source": "/-- Let `d_1, …, d_k ≥ 1`. Then `C_{d_1} × ⋯ × C_{d_k}` has order `d_1 ⋯ d_k`. -/\ntheorem natCard : Nat.card (FiniteAbelianGroups k d) = ∏ i, d i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L19"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FiniteAbelianGroups.lean#L19"
     },
     "Catalogue.FinitelyGeneratedAbelianGroups.closure_generators": {
       "display_name": "Catalogue.FinitelyGeneratedAbelianGroups.closure_generators",
@@ -7379,7 +7840,7 @@
       "private": false,
       "signature": "Catalogue.FinitelyGeneratedAbelianGroups.closure_generators {k : ℕ} (r : ℕ) (d : Fin k → ℕ) :\n  Subgroup.closure\n      {x |\n        x ∈\n          List.ofFn (Catalogue.FinitelyGeneratedAbelianGroups.freeGenerator r d) ++\n            List.ofFn (Catalogue.FinitelyGeneratedAbelianGroups.torsionGenerator r d)} =\n    ⊤",
       "source": "/-- The generators `x_1, …, x_r, y_1, …, y_k` generate `A`. -/\ntheorem closure_generators : Subgroup.closure\n    {x | x ∈ List.ofFn (freeGenerator r d) ++ List.ofFn (torsionGenerator r d)} = ⊤",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L166"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FinitelyGeneratedAbelianGroups.lean#L166"
     },
     "Catalogue.FreeAbelianGroups.closure_generators": {
       "display_name": "Catalogue.FreeAbelianGroups.closure_generators",
@@ -7391,7 +7852,7 @@
       "private": false,
       "signature": "Catalogue.FreeAbelianGroups.closure_generators (r : ℕ) :\n  Subgroup.closure {x | x ∈ List.ofFn (Catalogue.FreeAbelianGroups.generator r)} = ⊤",
       "source": "/-- The free generators `x_1, …, x_r` generate `ℤ^r`. -/\ntheorem closure_generators :\n    Subgroup.closure {x | x ∈ List.ofFn (generator r)} = ⊤",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L89"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L89"
     },
     "Catalogue.FreeAbelianGroups.eq_prod_generator": {
       "display_name": "Catalogue.FreeAbelianGroups.eq_prod_generator",
@@ -7403,7 +7864,7 @@
       "private": false,
       "signature": "Catalogue.FreeAbelianGroups.eq_prod_generator (r : ℕ) (x : Catalogue.FreeAbelianGroups r) :\n  x = ∏ i, Catalogue.FreeAbelianGroups.generator r i ^ Multiplicative.toAdd x i",
       "source": "/-- Every element `x` of `ℤ^r` is the product `∏ x_i^{a_i}` of the powers of the free generators,\nwith `a_i` the coordinates of `x`. -/\ntheorem eq_prod_generator (x : FreeAbelianGroups r) :\n    x = ∏ i, generator r i ^ (Multiplicative.toAdd x i)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L18"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/FreeAbelianGroups.lean#L18"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative",
@@ -7415,7 +7876,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative.{u_1, u_2} (R : Type u_1) (M : Type u_2)\n  [Semiring R] [Monoid M] : Catalogue.Properties.IsAssociative (MonoidAlgebra R M)",
       "source": "/-- For every semiring `R` and every monoid `M`, the monoid algebra `R[M]` is associative. -/\ntheorem monoidAlgebra_isAssociative (R M : Type*) [Semiring R] [Monoid M] :\n    IsAssociative (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L33"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L33"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative",
@@ -7427,7 +7888,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative.{u_1, u_2} (R : Type u_1) (M : Type u_2)\n  [CommSemiring R] [Monoid M] (h : ∀ (g h : M), g * h = h * g) : Catalogue.Properties.IsCommutative (MonoidAlgebra R M)",
       "source": "/-- For every commutative semiring `R` and every monoid `M` whose elements commute with each other,\nthe monoid algebra `R[M]` is commutative. -/\ntheorem monoidAlgebra_isCommutative (R M : Type*) [CommSemiring R] [Monoid M]\n    (h : ∀ g h : M, g * h = h * g) : IsCommutative (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L38"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L38"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital",
@@ -7439,7 +7900,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R]\n  [Monoid M] : Catalogue.Properties.IsUnital (MonoidAlgebra R M)",
       "source": "/-- For every semiring `R` and every monoid `M`, the monoid algebra `R[M]` is unital, with identity\n`e_1`. -/\ntheorem monoidAlgebra_isUnital (R M : Type*) [Semiring R] [Monoid M] :\n    Properties.IsUnital (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L27"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L27"
     },
     "Catalogue.Properties.GroupFamilies.isCommutative_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.isCommutative_of_comm",
@@ -7451,7 +7912,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isCommutative_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsCommutative G",
       "source": "/-- Let `G` be a group whose elements commute. Then `G` is abelian. -/\ntheorem isCommutative_of_comm (hcomm : ∀ a b : G, a * b = b * a) : IsCommutative G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L626"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L626"
     },
     "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_comm",
@@ -7463,7 +7924,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsNilpotentGroup G",
       "source": "/-- Let `G` be a commutative group. Then `G` is nilpotent. -/\ntheorem isNilpotentGroup_of_comm (hcomm : ∀ a b : G, a * b = b * a) : IsNilpotentGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L507"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L507"
     },
     "Catalogue.Properties.GroupFamilies.isPerfectGroup_of_subsingleton": {
       "display_name": "Catalogue.Properties.GroupFamilies.isPerfectGroup_of_subsingleton",
@@ -7475,7 +7936,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isPerfectGroup_of_subsingleton.{u_1} {G : Type u_1} [Group G] [Subsingleton G] :\n  Catalogue.Properties.IsPerfectGroup G",
       "source": "/-- Let `G` be a group with at most one element. Then `G` is perfect. -/\ntheorem isPerfectGroup_of_subsingleton [Subsingleton G] : IsPerfectGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L586"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L586"
     },
     "Catalogue.Properties.GroupFamilies.isSolvableGroup_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSolvableGroup_of_comm",
@@ -7487,7 +7948,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSolvableGroup_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsSolvableGroup G",
       "source": "/-- Let `G` be a commutative group. Then `G` is solvable. -/\ntheorem isSolvableGroup_of_comm (hcomm : ∀ a b : G, a * b = b * a) : IsSolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L519"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L519"
     },
     "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_iff_chain": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_iff_chain",
@@ -7499,7 +7960,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_iff_chain.{u_1} {G : Type u_1} [Group G] :\n  Catalogue.Properties.IsSupersolvableGroup G ↔ Catalogue.Properties.GroupFamilies.SupersolvableChain ⊥",
       "source": "/-- A group is supersolvable exactly when a supersolvable chain starts at its trivial subgroup. -/\ntheorem isSupersolvableGroup_iff_chain :\n    IsSupersolvableGroup G ↔ SupersolvableChain (⊥ : Subgroup G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L118"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L118"
     },
     "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure",
@@ -7511,7 +7972,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_closure.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) (L : List G) (hL : Subgroup.closure {x | x ∈ L} = ⊤) :\n  Catalogue.Properties.IsSupersolvableGroup G",
       "source": "/-- Let `S` be a list of elements of a commutative group `G` that generate `G`. Then `G` is\nsupersolvable. -/\ntheorem isSupersolvableGroup_of_comm_of_closure (hcomm : ∀ a b : G, a * b = b * a) (L : List G)\n    (hL : Subgroup.closure {x | x ∈ L} = ⊤) : IsSupersolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L378"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L378"
     },
     "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_fintype": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_fintype",
@@ -7523,7 +7984,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_comm_of_fintype.{u_1} {G : Type u_1} [Group G] [Fintype G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsSupersolvableGroup G",
       "source": "/-- Let `G` be a finite commutative group. Then `G` is supersolvable. -/\ntheorem isSupersolvableGroup_of_comm_of_fintype [Fintype G] (hcomm : ∀ a b : G, a * b = b * a) :\n    IsSupersolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L388"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L388"
     },
     "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_isCyclic": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_isCyclic",
@@ -7535,7 +7996,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_isCyclic.{u_1} {G : Type u_1} [Group G] [IsCyclic G] :\n  Catalogue.Properties.IsSupersolvableGroup G",
       "source": "/-- Let `G` be a cyclic group. Then `G` is supersolvable. -/\ntheorem isSupersolvableGroup_of_isCyclic [IsCyclic G] : IsSupersolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L203"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L203"
     },
     "Catalogue.Properties.GroupFamilies.lt_prod_of_two_le": {
       "display_name": "Catalogue.Properties.GroupFamilies.lt_prod_of_two_le",
@@ -7547,7 +8008,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.lt_prod_of_two_le {k : ℕ} (d : Fin k → ℕ) (hd : ∀ (i : Fin k), 2 ≤ d i)\n  {j j' : Fin k} (hjj : j ≠ j') : d j < ∏ i, d i",
       "source": "/-- Let `d_1, …, d_k` be natural numbers that are all at least `2`, and let `j ≠ j'` be two indices.\nThen `d_j < d_1 ⋯ d_k`. -/\ntheorem lt_prod_of_two_le {k : ℕ} (d : Fin k → ℕ) (hd : ∀ i, 2 ≤ d i) {j j' : Fin k}\n    (hjj : j ≠ j') : d j < ∏ i, d i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L650"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L650"
     },
     "Catalogue.Properties.GroupFamilies.multiplicative_pow_eq_one": {
       "display_name": "Catalogue.Properties.GroupFamilies.multiplicative_pow_eq_one",
@@ -7559,7 +8020,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.multiplicative_pow_eq_one.{u_2} {A : Type u_2} [AddGroup A] {m : ℕ}\n  (hm : ∀ (a : A), m • a = 0) (x : Multiplicative A) : x ^ m = 1",
       "source": "/-- Let `A` be an additive group with `m a = 0` for every `a ∈ A`. Then `x^m = 1` for every `x` in\nthe multiplicative group `Multiplicative A`. -/\ntheorem multiplicative_pow_eq_one {A : Type*} [AddGroup A] {m : ℕ} (hm : ∀ a : A, m • a = 0)\n    (x : Multiplicative A) : x ^ m = 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L671"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L671"
     },
     "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_pow_eq_one": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_pow_eq_one",
@@ -7571,7 +8032,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_pow_eq_one.{u_1} {G : Type u_1} [Group G] {e : ℕ} (he0 : 0 < e)\n  (he : ∀ (x : G), x ^ e = 1) (hlt : e < Nat.card G) : ¬Catalogue.Properties.IsCyclicGroup G",
       "source": "/-- Let `G` be a group and `e ≥ 1` with `x^e = 1` for every `x ∈ G` and `e` smaller than the order of\n`G`. Then `G` is not cyclic. -/\ntheorem not_isCyclicGroup_of_pow_eq_one {e : ℕ} (he0 : 0 < e) (he : ∀ x : G, x ^ e = 1)\n    (hlt : e < Nat.card G) : ¬ IsCyclicGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L640"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L640"
     },
     "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_comm",
@@ -7583,7 +8044,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_comm.{u_1} {G : Type u_1} [Group G] [Nontrivial G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : ¬Catalogue.Properties.IsPerfectGroup G",
       "source": "/-- Let `G` be a nontrivial commutative group. Then `G` is not perfect. -/\ntheorem not_isPerfectGroup_of_comm [Nontrivial G] (hcomm : ∀ a b : G, a * b = b * a) :\n    ¬ IsPerfectGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L603"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L603"
     },
     "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_comm",
@@ -7595,7 +8056,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) (hp : ¬Nat.Prime (Nat.card G)) : ¬IsSimpleGroup G",
       "source": "/-- Let `G` be a commutative group whose order is not a prime. Then `G` is not simple. -/\ntheorem not_isSimpleGroup_of_comm (hcomm : ∀ a b : G, a * b = b * a) (hp : ¬ (Nat.card G).Prime) :\n    ¬ IsSimpleGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L580"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L580"
     },
     "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_subsingleton": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_subsingleton",
@@ -7607,7 +8068,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_subsingleton.{u_1} {G : Type u_1} [Group G] [Subsingleton G] :\n  ¬IsSimpleGroup G",
       "source": "/-- Let `G` be a group with at most one element. Then `G` is not simple. -/\ntheorem not_isSimpleGroup_of_subsingleton [Subsingleton G] : ¬ IsSimpleGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L555"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L555"
     },
     "Catalogue.Properties.GroupFamilies.pi_nsmul_eq_zero": {
       "display_name": "Catalogue.Properties.GroupFamilies.pi_nsmul_eq_zero",
@@ -7619,7 +8080,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.pi_nsmul_eq_zero.{u_2} {k : ℕ} {A : Fin k → Type u_2} [(i : Fin k) → AddGroup (A i)]\n  [(i : Fin k) → Fintype (A i)] {m : ℕ} (hm : ∀ (i : Fin k), Fintype.card (A i) ∣ m) (v : (i : Fin k) → A i) : m • v = 0",
       "source": "/-- Let `A_1, …, A_k` be finite additive groups whose orders divide `m`. Then `m v = 0` for every\n`v ∈ A_1 × ⋯ × A_k`. -/\ntheorem pi_nsmul_eq_zero {k : ℕ} {A : Fin k → Type*} [∀ i, AddGroup (A i)] [∀ i, Fintype (A i)]\n    {m : ℕ} (hm : ∀ i, Fintype.card (A i) ∣ m) (v : (i : Fin k) → A i) : m • v = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L662"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L662"
     },
     "Catalogue.Properties.GroupFamilies.supersolvableChain_bot_of_list": {
       "display_name": "Catalogue.Properties.GroupFamilies.supersolvableChain_bot_of_list",
@@ -7631,7 +8092,19 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.supersolvableChain_bot_of_list.{u_1} {G : Type u_1} [Group G] (L : List G)\n  (hcomm : ∀ x ∈ Subgroup.closure {x | x ∈ L}, ∀ y ∈ Subgroup.closure {x | x ∈ L}, x * y = y * x)\n  (hnormal : ∀ K ≤ Subgroup.closure {x | x ∈ L}, K.Normal)\n  (h : Catalogue.Properties.GroupFamilies.SupersolvableChain (Subgroup.closure {x | x ∈ L})) :\n  Catalogue.Properties.GroupFamilies.SupersolvableChain ⊥",
       "source": "/-- Let `L` be a list of elements of `G` whose closure `C` is commutative, such that every subgroup of\n`C` is normal in `G`, and let a supersolvable chain start at `C`. Then a supersolvable chain starts at\nthe trivial subgroup: the subgroups generated by the first `j` elements of `L` rise from the trivial\nsubgroup to `C`, each cyclic over the one before. -/\ntheorem supersolvableChain_bot_of_list (L : List G)\n    (hcomm : ∀ x ∈ Subgroup.closure {x | x ∈ L}, ∀ y ∈ Subgroup.closure {x | x ∈ L}, x * y = y * x)\n    (hnormal : ∀ K : Subgroup G, K ≤ Subgroup.closure {x | x ∈ L} → K.Normal)\n    (h : SupersolvableChain (Subgroup.closure {x | x ∈ L})) : SupersolvableChain (⊥ : Subgroup G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L316"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L316"
+    },
+    "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup": {
+      "display_name": "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup",
+      "doc": "Let `G` be a finite abelian group. Then `G` has `|G|` conjugacy classes and all of its\nirreducible complex characters have degree `1`. ",
+      "kind": "theorem",
+      "line": 484,
+      "module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "name": "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup",
+      "private": false,
+      "signature": "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup.{u_2} {A : Type u_2} [CommGroup A] [Fintype A] :\n  OpenTanuki.RepresentationTheory.CharacterData A (Fintype.card A) (Multiset.replicate (Fintype.card A) 1)",
+      "source": "/-- Let `G` be a finite abelian group. Then `G` has `|G|` conjugacy classes and all of its\nirreducible complex characters have degree `1`. -/\ntheorem CharacterData.of_commGroup {A : Type*} [CommGroup A] [Fintype A] :\n    CharacterData A (Fintype.card A) (Multiset.replicate (Fintype.card A) 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/RepresentationTheory/CharacterDegrees.lean#L484"
     }
   },
   "nodes": [
@@ -8064,6 +8537,48 @@
       "witness": "Catalogue.CyclicGroups.not_isPerfectGroup",
       "witness_module": "Catalogue.Properties.CyclicGroups",
       "witness_type": "∀ (n : ℕ) [inst : NeZero.{0} n], LE.le.{0} 2 n → ¬Catalogue.Properties.IsPerfectGroup.{0} (Catalogue.CyclicGroups n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "O000700"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "cn-characters",
+      "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ has $n$ conjugacy classes, and $\\mathbb{C}[C_n]$ is isomorphic to a product of $n$ copies of $\\mathbb{C}$.",
+      "lemmas": [
+        "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.CyclicGroups",
+        "Catalogue.CyclicGroups.characterData",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/AbelianGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.CyclicGroups.characterData",
+      "statement_declaration": "Catalogue.CyclicGroups.characterData",
+      "statement_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "statement_sha256": "336493219bca9b2ae5c7df45001eda15bd69cb9894902ad61d117d9150b64640",
+      "statement_type": "∀ (n : ℕ) [inst : NeZero.{0} n],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.CyclicGroups n) n (Multiset.replicate.{0} n 1)",
+      "status": "proved",
+      "title": "Character data of C_n",
+      "witness": "Catalogue.CyclicGroups.characterData",
+      "witness_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "witness_type": "∀ (n : ℕ) [inst : NeZero.{0} n],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.CyclicGroups n) n (Multiset.replicate.{0} n 1)"
     },
     {
       "axioms": [
@@ -9111,6 +9626,48 @@
     },
     {
       "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "O000702"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "finab-characters",
+      "informal": "Let $d_1, \\ldots, d_k \\geq 1$ and $G \\coloneqq C_{d_1} \\times \\cdots \\times C_{d_k}$. Then $G$ has $d_1 \\cdots d_k$ conjugacy classes, and $\\mathbb{C}[G]$ is isomorphic to a product of $d_1 \\cdots d_k$ copies of $\\mathbb{C}$.",
+      "lemmas": [
+        "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.FiniteAbelianGroups",
+        "Catalogue.FiniteAbelianGroups.characterData",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/AbelianGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.FiniteAbelianGroups.characterData",
+      "statement_declaration": "Catalogue.FiniteAbelianGroups.characterData",
+      "statement_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "statement_sha256": "2a213b9616b9072fb53f925acd8566152dca97b9437b81a2d253424b67790a46",
+      "statement_type": "∀ (k : ℕ) (d : Fin k → ℕ) [inst : ∀ (i : Fin k), NeZero.{0} (d i)],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.FiniteAbelianGroups k d) (∏ i, d i)\n    (Multiset.replicate.{0} (∏ i, d i) 1)",
+      "status": "proved",
+      "title": "Character data of C_{d_1} × ⋯ × C_{d_k}",
+      "witness": "Catalogue.FiniteAbelianGroups.characterData",
+      "witness_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "witness_type": "∀ (k : ℕ) (d : Fin k → ℕ) [inst : ∀ (i : Fin k), NeZero.{0} (d i)],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.FiniteAbelianGroups k d) (∏ i, d i)\n    (Multiset.replicate.{0} (∏ i, d i) 1)"
+    },
+    {
+      "axioms": [
         "Quot.sound",
         "propext"
       ],
@@ -9986,6 +10543,48 @@
         "propext"
       ],
       "catalogue": [
+        "P000500",
+        "O000704"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "cpn-characters",
+      "informal": "Let $p \\geq 1$ and $n \\in \\mathbb{N}$. Then $C_p^n$ has $p^n$ conjugacy classes, and $\\mathbb{C}[C_p^n]$ is isomorphic to a product of $p^n$ copies of $\\mathbb{C}$.",
+      "lemmas": [
+        "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.ElementaryAbelianGroups",
+        "Catalogue.ElementaryAbelianGroups.characterData",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/AbelianGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.ElementaryAbelianGroups.characterData",
+      "statement_declaration": "Catalogue.ElementaryAbelianGroups.characterData",
+      "statement_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "statement_sha256": "2dc0db7fa42a38981029bdb734b216d65d7bed5fafd134780ef384786d97723d",
+      "statement_type": "∀ (p n : ℕ) [NeZero.{0} p],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.ElementaryAbelianGroups p n) (HPow.hPow.{0, 0, 0} p n)\n    (Multiset.replicate.{0} (HPow.hPow.{0, 0, 0} p n) 1)",
+      "status": "proved",
+      "title": "Character data of C_p^n",
+      "witness": "Catalogue.ElementaryAbelianGroups.characterData",
+      "witness_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "witness_type": "∀ (p n : ℕ) [NeZero.{0} p],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.ElementaryAbelianGroups p n) (HPow.hPow.{0, 0, 0} p n)\n    (Multiset.replicate.{0} (HPow.hPow.{0, 0, 0} p n) 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
         "O000760"
       ],
       "certificate": null,
@@ -10784,6 +11383,31 @@
       "statement_type": "OpenTanuki.GroupTheory.FGAbAlgebra.{u_1} (R : Type u_1) [CommRing R] {k : ℕ} (r : ℕ) (d : Fin k → ℕ) : Type u_1",
       "status": "definition",
       "title": "Group algebra of a finitely generated abelian group",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "def-character-data",
+      "informal": "For a group $G$, $k \\in \\mathbb{N}$, and a finite multiset $D$ of natural numbers, $G$ has character data $(k, D)$ when $G$ has exactly $k$ conjugacy classes and there are $d_1, \\ldots, d_k \\geq 1$ forming the multiset $D$ such that the complex group algebra $\\mathbb{C}[G]$ is isomorphic as a $\\mathbb{C}$-algebra to the product $M_{d_1}(\\mathbb{C}) \\times \\cdots \\times M_{d_k}(\\mathbb{C})$ of algebras of complex square matrices; the $d_i$ are then the degrees of the irreducible complex characters of $G$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OpenTanuki.RepresentationTheory.CharacterData",
+      "statement_declaration": "OpenTanuki.RepresentationTheory.CharacterData",
+      "statement_module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "statement_sha256": "f261a8487f4fdbe1ef64a938c8ad06376f04ad326241a6fd053f52bd8dd73a73",
+      "statement_type": "OpenTanuki.RepresentationTheory.CharacterData.{u_1} (G : Type u_1) [Group G] (k : ℕ) (D : Multiset ℕ) : Prop",
+      "status": "definition",
+      "title": "Character data",
       "witness": null,
       "witness_module": null,
       "witness_type": null

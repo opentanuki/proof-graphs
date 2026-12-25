@@ -1,0 +1,696 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of loop and quasigroup algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "SteinerLoopAlgebras.R006030.Main",
+   "SteinerLoopAlgebras.R006031.Main",
+   "SteinerQuasigroupAlgebras.R006032.Main",
+   "SteinerQuasigroupAlgebras.R006033.Main",
+   "SimpleBolLoopOrder96Algebra.R006034.Main",
+   "SimpleBolLoopOrder96Algebra.R006035.Main",
+   "SimpleBolLoopOrder96Algebra.R006036.Main",
+   "SimpleBolLoopOrder96Algebra.R006037.Main",
+   "SimpleBolLoopOrder96Algebra.R006038.Main",
+   "SimpleBolLoopOrder96Algebra.R006039.Main",
+   "SimpleBolLoopOrder96Algebra.R006040.Main",
+   "ParkerLoopAlgebra.R006041.Main",
+   "ParkerLoopAlgebra.R006042.Main",
+   "ParkerLoopAlgebra.R006043.Main",
+   "ParkerLoopAlgebra.R006044.Main",
+   "ParkerLoopAlgebra.R006045.Main",
+   "ParkerLoopAlgebra.R006046.Main",
+   "ParkerLoopAlgebra.R006047.Main",
+   "OctavianUnitLoopAlgebra.R006048.Main",
+   "OctavianUnitLoopAlgebra.R006049.Main",
+   "OctavianUnitLoopAlgebra.R006050.Main",
+   "OctavianUnitLoopAlgebra.R006051.Main",
+   "OctavianUnitLoopAlgebra.R006052.Main",
+   "OctavianUnitLoopAlgebra.R006053.Main",
+   "OctavianUnitLoopAlgebra.R006054.Main",
+   "CodeLoopAlgebras.R006055.Main",
+   "CodeLoopAlgebras.R006056.Main",
+   "CodeLoopAlgebras.R006057.Main",
+   "CodeLoopAlgebras.R006058.Main",
+   "CodeLoopAlgebras.R006059.Main",
+   "CodeLoopAlgebras.R006060.Main",
+   "CodeLoopAlgebras.R006061.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r006030",
+   "title": "Steiner loop algebra multiplication, rank ≥ v + 1",
+   "informal": "Let $t$ be the table of a Steiner triple system $S$ on $v$ points and let $F$ be a field. Then multiplication in the loop algebra $F[L(S)]$ of the Steiner loop $L(S)$ has tensor rank at least $v + 1$.",
+   "statement": "SteinerLoopAlgebras.R006030.main",
+   "sources": [
+    {
+     "label": "Lean source results/SteinerLoopAlgebras/R006030/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SteinerLoopAlgebras/R006030/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006030"
+   ]
+  },
+  {
+   "id": "r006031",
+   "title": "Steiner loop algebra multiplication, rank ≤ (v + 1)^2",
+   "informal": "Let $t$ be the table of a Steiner triple system $S$ on $v$ points and let $R$ be a commutative ring with the strong rank condition. Then multiplication in the loop algebra $R[L(S)]$ of the Steiner loop $L(S)$ has tensor rank at most $(v + 1)^2$.",
+   "statement": "SteinerLoopAlgebras.R006031.main",
+   "sources": [
+    {
+     "label": "Lean source results/SteinerLoopAlgebras/R006031/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SteinerLoopAlgebras/R006031/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006031"
+   ]
+  },
+  {
+   "id": "r006032",
+   "title": "Steiner quasigroup algebra multiplication, rank ≥ v",
+   "informal": "Let $v \\ge 1$, let $t$ be the table of a Steiner triple system $S$ on $v$ points, and let $F$ be a field. Then multiplication in the quasigroup algebra $F[Q(S)]$ of the Steiner quasigroup $Q(S)$ has tensor rank at least $v$.",
+   "statement": "SteinerQuasigroupAlgebras.R006032.main",
+   "sources": [
+    {
+     "label": "Lean source results/SteinerQuasigroupAlgebras/R006032/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SteinerQuasigroupAlgebras/R006032/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006032"
+   ]
+  },
+  {
+   "id": "r006033",
+   "title": "Steiner quasigroup algebra multiplication, rank ≤ v^2",
+   "informal": "Let $t$ be the table of a Steiner triple system $S$ on $v$ points and let $R$ be a commutative ring with the strong rank condition. Then multiplication in the quasigroup algebra $R[Q(S)]$ of the Steiner quasigroup $Q(S)$ has tensor rank at most $v^2$.",
+   "statement": "SteinerQuasigroupAlgebras.R006033.main",
+   "sources": [
+    {
+     "label": "Lean source results/SteinerQuasigroupAlgebras/R006033/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SteinerQuasigroupAlgebras/R006033/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006033"
+   ]
+  },
+  {
+   "id": "r006034",
+   "title": "Simple Bol loop algebra multiplication, rank ≥ 96",
+   "informal": "Let $F$ be a field. Then multiplication in the loop algebra $F[B_{96}]$ of the simple Bol loop $B_{96}$ of order $96$ has tensor rank at least $96$.",
+   "statement": "SimpleBolLoopOrder96Algebra.R006034.main",
+   "sources": [
+    {
+     "label": "Lean source results/SimpleBolLoopOrder96Algebra/R006034/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SimpleBolLoopOrder96Algebra/R006034/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006034"
+   ]
+  },
+  {
+   "id": "r006035",
+   "title": "Simple Bol loop algebra multiplication, rank ≤ 9216",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then multiplication in the loop algebra $R[B_{96}]$ of the simple Bol loop $B_{96}$ of order $96$ has tensor rank at most $9216$.",
+   "statement": "SimpleBolLoopOrder96Algebra.R006035.main",
+   "sources": [
+    {
+     "label": "Lean source results/SimpleBolLoopOrder96Algebra/R006035/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SimpleBolLoopOrder96Algebra/R006035/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006035"
+   ]
+  },
+  {
+   "id": "r006036",
+   "title": "Simple Bol loop algebra left division, rank ≥ 96",
+   "informal": "Let $F$ be a field. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $F[B_{96}]$ of the simple Bol loop $B_{96}$ of order $96$ has tensor rank at least $96$.",
+   "statement": "SimpleBolLoopOrder96Algebra.R006036.main",
+   "sources": [
+    {
+     "label": "Lean source results/SimpleBolLoopOrder96Algebra/R006036/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SimpleBolLoopOrder96Algebra/R006036/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006036"
+   ]
+  },
+  {
+   "id": "r006037",
+   "title": "Simple Bol loop algebra left division, rank ≤ 9216",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $R[B_{96}]$ of the simple Bol loop $B_{96}$ of order $96$ has tensor rank at most $9216$.",
+   "statement": "SimpleBolLoopOrder96Algebra.R006037.main",
+   "sources": [
+    {
+     "label": "Lean source results/SimpleBolLoopOrder96Algebra/R006037/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SimpleBolLoopOrder96Algebra/R006037/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006037"
+   ]
+  },
+  {
+   "id": "r006038",
+   "title": "Simple Bol loop algebra right division, rank ≥ 96",
+   "informal": "Let $F$ be a field. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $F[B_{96}]$ of the simple Bol loop $B_{96}$ of order $96$ has tensor rank at least $96$.",
+   "statement": "SimpleBolLoopOrder96Algebra.R006038.main",
+   "sources": [
+    {
+     "label": "Lean source results/SimpleBolLoopOrder96Algebra/R006038/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SimpleBolLoopOrder96Algebra/R006038/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006038"
+   ]
+  },
+  {
+   "id": "r006039",
+   "title": "Simple Bol loop algebra right division, rank ≤ 9216",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $R[B_{96}]$ of the simple Bol loop $B_{96}$ of order $96$ has tensor rank at most $9216$.",
+   "statement": "SimpleBolLoopOrder96Algebra.R006039.main",
+   "sources": [
+    {
+     "label": "Lean source results/SimpleBolLoopOrder96Algebra/R006039/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SimpleBolLoopOrder96Algebra/R006039/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006039"
+   ]
+  },
+  {
+   "id": "r006040",
+   "title": "Simple Bol loop algebra commutator, rank ≤ 9216",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $R[B_{96}]$ of the simple Bol loop $B_{96}$ of order $96$ has tensor rank at most $9216$.",
+   "statement": "SimpleBolLoopOrder96Algebra.R006040.main",
+   "sources": [
+    {
+     "label": "Lean source results/SimpleBolLoopOrder96Algebra/R006040/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SimpleBolLoopOrder96Algebra/R006040/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006040"
+   ]
+  },
+  {
+   "id": "r006041",
+   "title": "Parker loop algebra multiplication, rank ≥ 8192",
+   "informal": "Let $F$ be a field. Then multiplication in the loop algebra $F[\\mathcal{P}]$ of the Parker loop $\\mathcal{P}$ of order $8192$ has tensor rank at least $8192$.",
+   "statement": "ParkerLoopAlgebra.R006041.main",
+   "sources": [
+    {
+     "label": "Lean source results/ParkerLoopAlgebra/R006041/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ParkerLoopAlgebra/R006041/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006041"
+   ]
+  },
+  {
+   "id": "r006042",
+   "title": "Parker loop algebra multiplication, rank ≤ 67108864",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then multiplication in the loop algebra $R[\\mathcal{P}]$ of the Parker loop $\\mathcal{P}$ of order $8192$ has tensor rank at most $67108864$.",
+   "statement": "ParkerLoopAlgebra.R006042.main",
+   "sources": [
+    {
+     "label": "Lean source results/ParkerLoopAlgebra/R006042/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ParkerLoopAlgebra/R006042/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006042"
+   ]
+  },
+  {
+   "id": "r006043",
+   "title": "Parker loop algebra left division, rank ≥ 8192",
+   "informal": "Let $F$ be a field. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $F[\\mathcal{P}]$ of the Parker loop $\\mathcal{P}$ of order $8192$ has tensor rank at least $8192$.",
+   "statement": "ParkerLoopAlgebra.R006043.main",
+   "sources": [
+    {
+     "label": "Lean source results/ParkerLoopAlgebra/R006043/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ParkerLoopAlgebra/R006043/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006043"
+   ]
+  },
+  {
+   "id": "r006044",
+   "title": "Parker loop algebra left division, rank ≤ 67108864",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $R[\\mathcal{P}]$ of the Parker loop $\\mathcal{P}$ of order $8192$ has tensor rank at most $67108864$.",
+   "statement": "ParkerLoopAlgebra.R006044.main",
+   "sources": [
+    {
+     "label": "Lean source results/ParkerLoopAlgebra/R006044/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ParkerLoopAlgebra/R006044/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006044"
+   ]
+  },
+  {
+   "id": "r006045",
+   "title": "Parker loop algebra right division, rank ≥ 8192",
+   "informal": "Let $F$ be a field. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $F[\\mathcal{P}]$ of the Parker loop $\\mathcal{P}$ of order $8192$ has tensor rank at least $8192$.",
+   "statement": "ParkerLoopAlgebra.R006045.main",
+   "sources": [
+    {
+     "label": "Lean source results/ParkerLoopAlgebra/R006045/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ParkerLoopAlgebra/R006045/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006045"
+   ]
+  },
+  {
+   "id": "r006046",
+   "title": "Parker loop algebra right division, rank ≤ 67108864",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $R[\\mathcal{P}]$ of the Parker loop $\\mathcal{P}$ of order $8192$ has tensor rank at most $67108864$.",
+   "statement": "ParkerLoopAlgebra.R006046.main",
+   "sources": [
+    {
+     "label": "Lean source results/ParkerLoopAlgebra/R006046/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ParkerLoopAlgebra/R006046/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006046"
+   ]
+  },
+  {
+   "id": "r006047",
+   "title": "Parker loop algebra commutator, rank ≤ 67108864",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $R[\\mathcal{P}]$ of the Parker loop $\\mathcal{P}$ of order $8192$ has tensor rank at most $67108864$.",
+   "statement": "ParkerLoopAlgebra.R006047.main",
+   "sources": [
+    {
+     "label": "Lean source results/ParkerLoopAlgebra/R006047/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ParkerLoopAlgebra/R006047/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006047"
+   ]
+  },
+  {
+   "id": "r006048",
+   "title": "Unit octavian loop algebra multiplication, rank ≥ 240",
+   "informal": "Let $F$ be a field. Then multiplication in the loop algebra $F[O_{240}]$ of the loop $O_{240}$ of the $240$ unit octavians has tensor rank at least $240$.",
+   "statement": "OctavianUnitLoopAlgebra.R006048.main",
+   "sources": [
+    {
+     "label": "Lean source results/OctavianUnitLoopAlgebra/R006048/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/OctavianUnitLoopAlgebra/R006048/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006048"
+   ]
+  },
+  {
+   "id": "r006049",
+   "title": "Unit octavian loop algebra multiplication, rank ≤ 57600",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then multiplication in the loop algebra $R[O_{240}]$ of the loop $O_{240}$ of the $240$ unit octavians has tensor rank at most $57600$.",
+   "statement": "OctavianUnitLoopAlgebra.R006049.main",
+   "sources": [
+    {
+     "label": "Lean source results/OctavianUnitLoopAlgebra/R006049/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/OctavianUnitLoopAlgebra/R006049/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006049"
+   ]
+  },
+  {
+   "id": "r006050",
+   "title": "Unit octavian loop algebra left division, rank ≥ 240",
+   "informal": "Let $F$ be a field. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $F[O_{240}]$ of the loop $O_{240}$ of the $240$ unit octavians has tensor rank at least $240$.",
+   "statement": "OctavianUnitLoopAlgebra.R006050.main",
+   "sources": [
+    {
+     "label": "Lean source results/OctavianUnitLoopAlgebra/R006050/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/OctavianUnitLoopAlgebra/R006050/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006050"
+   ]
+  },
+  {
+   "id": "r006051",
+   "title": "Unit octavian loop algebra left division, rank ≤ 57600",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $R[O_{240}]$ of the loop $O_{240}$ of the $240$ unit octavians has tensor rank at most $57600$.",
+   "statement": "OctavianUnitLoopAlgebra.R006051.main",
+   "sources": [
+    {
+     "label": "Lean source results/OctavianUnitLoopAlgebra/R006051/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/OctavianUnitLoopAlgebra/R006051/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006051"
+   ]
+  },
+  {
+   "id": "r006052",
+   "title": "Unit octavian loop algebra right division, rank ≥ 240",
+   "informal": "Let $F$ be a field. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $F[O_{240}]$ of the loop $O_{240}$ of the $240$ unit octavians has tensor rank at least $240$.",
+   "statement": "OctavianUnitLoopAlgebra.R006052.main",
+   "sources": [
+    {
+     "label": "Lean source results/OctavianUnitLoopAlgebra/R006052/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/OctavianUnitLoopAlgebra/R006052/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006052"
+   ]
+  },
+  {
+   "id": "r006053",
+   "title": "Unit octavian loop algebra right division, rank ≤ 57600",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $R[O_{240}]$ of the loop $O_{240}$ of the $240$ unit octavians has tensor rank at most $57600$.",
+   "statement": "OctavianUnitLoopAlgebra.R006053.main",
+   "sources": [
+    {
+     "label": "Lean source results/OctavianUnitLoopAlgebra/R006053/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/OctavianUnitLoopAlgebra/R006053/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006053"
+   ]
+  },
+  {
+   "id": "r006054",
+   "title": "Unit octavian loop algebra commutator, rank ≤ 57600",
+   "informal": "Let $R$ be a commutative ring with the strong rank condition. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $R[O_{240}]$ of the loop $O_{240}$ of the $240$ unit octavians has tensor rank at most $57600$.",
+   "statement": "OctavianUnitLoopAlgebra.R006054.main",
+   "sources": [
+    {
+     "label": "Lean source results/OctavianUnitLoopAlgebra/R006054/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/OctavianUnitLoopAlgebra/R006054/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006054"
+   ]
+  },
+  {
+   "id": "r006055",
+   "title": "Code loop algebra multiplication, rank ≥ 2^{k+1}",
+   "informal": "Let $n, k \\ge 0$, let $C \\subseteq \\mathbb{F}_2^n$ be a doubly even binary linear code with $2^k$ elements, let $f$ be a factor set of $C$, and let $F$ be a field. Then multiplication in the loop algebra $F[L(C)]$ of the code loop $L(C)$ of $C$ and $f$ has tensor rank at least $2^{k+1}$.",
+   "statement": "CodeLoopAlgebras.R006055.main",
+   "sources": [
+    {
+     "label": "Lean source results/CodeLoopAlgebras/R006055/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CodeLoopAlgebras/R006055/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006055"
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsDoublyEven"
+   ]
+  },
+  {
+   "id": "r006056",
+   "title": "Code loop algebra multiplication, rank ≤ 4^{k+1}",
+   "informal": "Let $n, k \\ge 0$, let $C \\subseteq \\mathbb{F}_2^n$ be a doubly even binary linear code with $2^k$ elements, let $f$ be a factor set of $C$, and let $R$ be a commutative ring with the strong rank condition. Then multiplication in the loop algebra $R[L(C)]$ of the code loop $L(C)$ of $C$ and $f$ has tensor rank at most $4^{k+1}$.",
+   "statement": "CodeLoopAlgebras.R006056.main",
+   "sources": [
+    {
+     "label": "Lean source results/CodeLoopAlgebras/R006056/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CodeLoopAlgebras/R006056/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006056"
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsDoublyEven"
+   ]
+  },
+  {
+   "id": "r006057",
+   "title": "Code loop algebra left division, rank ≥ 2^{k+1}",
+   "informal": "Let $n, k \\ge 0$, let $C \\subseteq \\mathbb{F}_2^n$ be a doubly even binary linear code with $2^k$ elements, let $f$ be a factor set of $C$, and let $F$ be a field. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $F[L(C)]$ of the code loop $L(C)$ of $C$ and $f$ has tensor rank at least $2^{k+1}$.",
+   "statement": "CodeLoopAlgebras.R006057.main",
+   "sources": [
+    {
+     "label": "Lean source results/CodeLoopAlgebras/R006057/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CodeLoopAlgebras/R006057/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006057"
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsDoublyEven"
+   ]
+  },
+  {
+   "id": "r006058",
+   "title": "Code loop algebra left division, rank ≤ 4^{k+1}",
+   "informal": "Let $n, k \\ge 0$, let $C \\subseteq \\mathbb{F}_2^n$ be a doubly even binary linear code with $2^k$ elements, let $f$ be a factor set of $C$, and let $R$ be a commutative ring with the strong rank condition. Then the left division $([a], [b]) \\mapsto [a \\backslash b]$ of the loop algebra $R[L(C)]$ of the code loop $L(C)$ of $C$ and $f$ has tensor rank at most $4^{k+1}$.",
+   "statement": "CodeLoopAlgebras.R006058.main",
+   "sources": [
+    {
+     "label": "Lean source results/CodeLoopAlgebras/R006058/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CodeLoopAlgebras/R006058/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006058"
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsDoublyEven"
+   ]
+  },
+  {
+   "id": "r006059",
+   "title": "Code loop algebra right division, rank ≥ 2^{k+1}",
+   "informal": "Let $n, k \\ge 0$, let $C \\subseteq \\mathbb{F}_2^n$ be a doubly even binary linear code with $2^k$ elements, let $f$ be a factor set of $C$, and let $F$ be a field. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $F[L(C)]$ of the code loop $L(C)$ of $C$ and $f$ has tensor rank at least $2^{k+1}$.",
+   "statement": "CodeLoopAlgebras.R006059.main",
+   "sources": [
+    {
+     "label": "Lean source results/CodeLoopAlgebras/R006059/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CodeLoopAlgebras/R006059/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006059"
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsDoublyEven"
+   ]
+  },
+  {
+   "id": "r006060",
+   "title": "Code loop algebra right division, rank ≤ 4^{k+1}",
+   "informal": "Let $n, k \\ge 0$, let $C \\subseteq \\mathbb{F}_2^n$ be a doubly even binary linear code with $2^k$ elements, let $f$ be a factor set of $C$, and let $R$ be a commutative ring with the strong rank condition. Then the right division $([a], [b]) \\mapsto [a / b]$ of the loop algebra $R[L(C)]$ of the code loop $L(C)$ of $C$ and $f$ has tensor rank at most $4^{k+1}$.",
+   "statement": "CodeLoopAlgebras.R006060.main",
+   "sources": [
+    {
+     "label": "Lean source results/CodeLoopAlgebras/R006060/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CodeLoopAlgebras/R006060/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006060"
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsDoublyEven"
+   ]
+  },
+  {
+   "id": "r006061",
+   "title": "Code loop algebra commutator, rank ≤ 4^{k+1}",
+   "informal": "Let $n, k \\ge 0$, let $C \\subseteq \\mathbb{F}_2^n$ be a doubly even binary linear code with $2^k$ elements, let $f$ be a factor set of $C$, and let $R$ be a commutative ring with the strong rank condition. Then the commutator $[x, y] \\coloneqq xy - yx$ of the loop algebra $R[L(C)]$ of the code loop $L(C)$ of $C$ and $f$ has tensor rank at most $4^{k+1}$.",
+   "statement": "CodeLoopAlgebras.R006061.main",
+   "sources": [
+    {
+     "label": "Lean source results/CodeLoopAlgebras/R006061/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CodeLoopAlgebras/R006061/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R006061"
+   ],
+   "hypotheses": [
+    "OpenTanuki.Structures.IsDoublyEven"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "steiner-loop-algebra-multiplication",
+   "title": "Multiplication of R[L(S)]",
+   "declaration": "Catalogue.steinerLoopAlgebraMultiplication",
+   "informal": "For $v \\ge 0$, a Steiner triple system $S$ on $v$ points, given by its table $t$, which is a product $a \\cdot b$ on $\\{0, \\ldots, v - 1\\}$ with $a \\cdot a = a$, $a \\cdot b = b \\cdot a$, and $a \\cdot (a \\cdot b) = b$, and a commutative ring $R$, multiplication in the loop algebra $R[L(S)]$ of the Steiner loop $L(S)$ is the bilinear map $R[L(S)] \\times R[L(S)] \\to R[L(S)]$, $(x, y) \\mapsto xy$. Here $R[L(S)]$ has basis $[a]$ and product $[a][b] \\coloneqq [ab]$ for $a, b \\in L(S) \\coloneqq \\{e, 0, \\ldots, v - 1\\}$, where $e$ is the identity, $aa \\coloneqq e$ for every point $a$, and $ab \\coloneqq a \\cdot b$ for distinct points $a$ and $b$."
+  },
+  {
+   "id": "steiner-quasigroup-algebra-multiplication",
+   "title": "Multiplication of R[Q(S)]",
+   "declaration": "Catalogue.steinerQuasigroupAlgebraMultiplication",
+   "informal": "For $v \\ge 0$, a Steiner triple system $S$ on $v$ points, given by its table $t$, which is a product $a \\cdot b$ on $\\{0, \\ldots, v - 1\\}$ with $a \\cdot a = a$, $a \\cdot b = b \\cdot a$, and $a \\cdot (a \\cdot b) = b$, and a commutative ring $R$, multiplication in the quasigroup algebra $R[Q(S)]$ of the Steiner quasigroup $Q(S)$ is the bilinear map $R[Q(S)] \\times R[Q(S)] \\to R[Q(S)]$, $(x, y) \\mapsto xy$, where $R[Q(S)]$ has basis $[a]$ and product $[a][b] \\coloneqq [a \\cdot b]$ for the points $a, b$ of $Q(S) \\coloneqq \\{0, \\ldots, v - 1\\}$."
+  },
+  {
+   "id": "simple-bol-loop-algebra-multiplication",
+   "title": "Multiplication of R[B_96]",
+   "declaration": "Catalogue.simpleBolLoopAlgebraMultiplication",
+   "informal": "The simple Bol loop $B_{96}$ is a set $K$ of $96$ representatives of the right cosets of the normalizer $H$ of a Sylow $5$-subgroup in a fixed group $G$ of order $3840$ of permutations of $40$ points, with the product $a \\circ b$ of $a, b \\in K$ the element of $K$ in the coset $Hab$. For a commutative ring $R$, multiplication in the loop algebra $R[B_{96}]$ is the bilinear map $R[B_{96}] \\times R[B_{96}] \\to R[B_{96}]$, $(X, Y) \\mapsto XY$, where $R[B_{96}]$ has basis $[a]$ and product $[a][b] \\coloneqq [a \\circ b]$ for $a, b \\in B_{96}$."
+  },
+  {
+   "id": "simple-bol-loop-algebra-left-division",
+   "title": "Left division of R[B_96]",
+   "declaration": "Catalogue.simpleBolLoopAlgebraLeftDivision",
+   "informal": "The simple Bol loop $B_{96}$ is a set $K$ of $96$ representatives of the right cosets of the normalizer $H$ of a Sylow $5$-subgroup in a fixed group $G$ of order $3840$ of permutations of $40$ points, with the product $a \\circ b$ of $a, b \\in K$ the element of $K$ in the coset $Hab$. For a commutative ring $R$, the left division of the loop algebra $R[B_{96}]$, which has basis $[a]$ for $a \\in B_{96}$, is the bilinear map $R[B_{96}] \\times R[B_{96}] \\to R[B_{96}]$ with $([a], [b]) \\mapsto [a \\backslash b]$, where $a \\backslash b$ is the unique $c \\in B_{96}$ with $a \\circ c = b$."
+  },
+  {
+   "id": "simple-bol-loop-algebra-right-division",
+   "title": "Right division of R[B_96]",
+   "declaration": "Catalogue.simpleBolLoopAlgebraRightDivision",
+   "informal": "The simple Bol loop $B_{96}$ is a set $K$ of $96$ representatives of the right cosets of the normalizer $H$ of a Sylow $5$-subgroup in a fixed group $G$ of order $3840$ of permutations of $40$ points, with the product $a \\circ b$ of $a, b \\in K$ the element of $K$ in the coset $Hab$. For a commutative ring $R$, the right division of the loop algebra $R[B_{96}]$, which has basis $[a]$ for $a \\in B_{96}$, is the bilinear map $R[B_{96}] \\times R[B_{96}] \\to R[B_{96}]$ with $([a], [b]) \\mapsto [a / b]$, where $a / b$ is the unique $c \\in B_{96}$ with $c \\circ b = a$."
+  },
+  {
+   "id": "simple-bol-loop-algebra-commutator",
+   "title": "Commutator of R[B_96]",
+   "declaration": "Catalogue.simpleBolLoopAlgebraCommutator",
+   "informal": "The simple Bol loop $B_{96}$ is a set $K$ of $96$ representatives of the right cosets of the normalizer $H$ of a Sylow $5$-subgroup in a fixed group $G$ of order $3840$ of permutations of $40$ points, with the product $a \\circ b$ of $a, b \\in K$ the element of $K$ in the coset $Hab$. For a commutative ring $R$, the commutator of the loop algebra $R[B_{96}]$ is the bilinear map $R[B_{96}] \\times R[B_{96}] \\to R[B_{96}]$, $(X, Y) \\mapsto XY - YX$, where $R[B_{96}]$ has basis $[a]$ and product $[a][b] \\coloneqq [a \\circ b]$ for $a, b \\in B_{96}$."
+  },
+  {
+   "id": "parker-loop-algebra-multiplication",
+   "title": "Multiplication of the Parker loop algebra R[P]",
+   "declaration": "Catalogue.parkerLoopAlgebraMultiplication",
+   "informal": "Let $\\mathcal{G}_{24} \\subseteq \\mathbb{F}_2^{24}$ be the extended binary Golay code, spanned by the rows $b_1, \\ldots, b_{12}$ of a fixed generator matrix $(I_{12} \\mid A)$, write $|u|$ for the number of coordinates of $u \\in \\mathbb{F}_2^{24}$ equal to $1$ and $u \\cap w$ for the coordinatewise product, and for $x = \\sum_i x_i b_i$ and $y = \\sum_i y_i b_i$ let $\\theta(x, y) \\in \\mathbb{F}_2$ be the class of $\\sum_i \\frac{|b_i|}{4} x_i y_i + \\sum_{i < j} \\frac{|b_i \\cap b_j|}{2} x_i y_j + \\sum_{i < j} \\sum_l |b_i \\cap b_j \\cap b_l|\\, x_i x_j y_l$; the Parker loop $\\mathcal{P}$ is $\\mathbb{F}_2 \\times \\mathcal{G}_{24}$, of order $8192$, with the product $(s, x)(t, y) \\coloneqq (s + t + \\theta(x, y), x + y)$. For a commutative ring $R$, multiplication in the loop algebra $R[\\mathcal{P}]$ is the bilinear map $R[\\mathcal{P}] \\times R[\\mathcal{P}] \\to R[\\mathcal{P}]$, $(X, Y) \\mapsto XY$, where $R[\\mathcal{P}]$ has basis $[a]$ and product $[a][b] \\coloneqq [ab]$ for $a, b \\in \\mathcal{P}$."
+  },
+  {
+   "id": "parker-loop-algebra-left-division",
+   "title": "Left division of the Parker loop algebra R[P]",
+   "declaration": "Catalogue.parkerLoopAlgebraLeftDivision",
+   "informal": "Let $\\mathcal{G}_{24} \\subseteq \\mathbb{F}_2^{24}$ be the extended binary Golay code, spanned by the rows $b_1, \\ldots, b_{12}$ of a fixed generator matrix $(I_{12} \\mid A)$, write $|u|$ for the number of coordinates of $u \\in \\mathbb{F}_2^{24}$ equal to $1$ and $u \\cap w$ for the coordinatewise product, and for $x = \\sum_i x_i b_i$ and $y = \\sum_i y_i b_i$ let $\\theta(x, y) \\in \\mathbb{F}_2$ be the class of $\\sum_i \\frac{|b_i|}{4} x_i y_i + \\sum_{i < j} \\frac{|b_i \\cap b_j|}{2} x_i y_j + \\sum_{i < j} \\sum_l |b_i \\cap b_j \\cap b_l|\\, x_i x_j y_l$; the Parker loop $\\mathcal{P}$ is $\\mathbb{F}_2 \\times \\mathcal{G}_{24}$, of order $8192$, with the product $(s, x)(t, y) \\coloneqq (s + t + \\theta(x, y), x + y)$. For a commutative ring $R$, the left division of the loop algebra $R[\\mathcal{P}]$, which has basis $[a]$ for $a \\in \\mathcal{P}$, is the bilinear map $R[\\mathcal{P}] \\times R[\\mathcal{P}] \\to R[\\mathcal{P}]$ with $([a], [b]) \\mapsto [a \\backslash b]$, where $a \\backslash b$ is the unique $c \\in \\mathcal{P}$ with $ac = b$."
+  },
+  {
+   "id": "parker-loop-algebra-right-division",
+   "title": "Right division of the Parker loop algebra R[P]",
+   "declaration": "Catalogue.parkerLoopAlgebraRightDivision",
+   "informal": "Let $\\mathcal{G}_{24} \\subseteq \\mathbb{F}_2^{24}$ be the extended binary Golay code, spanned by the rows $b_1, \\ldots, b_{12}$ of a fixed generator matrix $(I_{12} \\mid A)$, write $|u|$ for the number of coordinates of $u \\in \\mathbb{F}_2^{24}$ equal to $1$ and $u \\cap w$ for the coordinatewise product, and for $x = \\sum_i x_i b_i$ and $y = \\sum_i y_i b_i$ let $\\theta(x, y) \\in \\mathbb{F}_2$ be the class of $\\sum_i \\frac{|b_i|}{4} x_i y_i + \\sum_{i < j} \\frac{|b_i \\cap b_j|}{2} x_i y_j + \\sum_{i < j} \\sum_l |b_i \\cap b_j \\cap b_l|\\, x_i x_j y_l$; the Parker loop $\\mathcal{P}$ is $\\mathbb{F}_2 \\times \\mathcal{G}_{24}$, of order $8192$, with the product $(s, x)(t, y) \\coloneqq (s + t + \\theta(x, y), x + y)$. For a commutative ring $R$, the right division of the loop algebra $R[\\mathcal{P}]$, which has basis $[a]$ for $a \\in \\mathcal{P}$, is the bilinear map $R[\\mathcal{P}] \\times R[\\mathcal{P}] \\to R[\\mathcal{P}]$ with $([a], [b]) \\mapsto [a / b]$, where $a / b$ is the unique $c \\in \\mathcal{P}$ with $cb = a$."
+  },
+  {
+   "id": "parker-loop-algebra-commutator",
+   "title": "Commutator of the Parker loop algebra R[P]",
+   "declaration": "Catalogue.parkerLoopAlgebraCommutator",
+   "informal": "Let $\\mathcal{G}_{24} \\subseteq \\mathbb{F}_2^{24}$ be the extended binary Golay code, spanned by the rows $b_1, \\ldots, b_{12}$ of a fixed generator matrix $(I_{12} \\mid A)$, write $|u|$ for the number of coordinates of $u \\in \\mathbb{F}_2^{24}$ equal to $1$ and $u \\cap w$ for the coordinatewise product, and for $x = \\sum_i x_i b_i$ and $y = \\sum_i y_i b_i$ let $\\theta(x, y) \\in \\mathbb{F}_2$ be the class of $\\sum_i \\frac{|b_i|}{4} x_i y_i + \\sum_{i < j} \\frac{|b_i \\cap b_j|}{2} x_i y_j + \\sum_{i < j} \\sum_l |b_i \\cap b_j \\cap b_l|\\, x_i x_j y_l$; the Parker loop $\\mathcal{P}$ is $\\mathbb{F}_2 \\times \\mathcal{G}_{24}$, of order $8192$, with the product $(s, x)(t, y) \\coloneqq (s + t + \\theta(x, y), x + y)$. For a commutative ring $R$, the commutator of the loop algebra $R[\\mathcal{P}]$ is the bilinear map $R[\\mathcal{P}] \\times R[\\mathcal{P}] \\to R[\\mathcal{P}]$, $(X, Y) \\mapsto XY - YX$, where $R[\\mathcal{P}]$ has basis $[a]$ and product $[a][b] \\coloneqq [ab]$ for $a, b \\in \\mathcal{P}$."
+  },
+  {
+   "id": "unit-octavian-loop-algebra-multiplication",
+   "title": "Multiplication of R[O_240]",
+   "declaration": "Catalogue.unitOctavianLoopAlgebraMultiplication",
+   "informal": "The loop $O_{240}$ consists of the $240$ unit octavians, the octonions $\\pm e_i$ and $\\frac{1}{2}(\\pm e_a \\pm e_b \\pm e_c \\pm e_d)$ for fourteen fixed index sets $\\{a, b, c, d\\}$ in the Cayley-Dickson basis $e_0, \\ldots, e_7$ of the octonions, with octonion multiplication as its product. For a commutative ring $R$, multiplication in the loop algebra $R[O_{240}]$ is the bilinear map $R[O_{240}] \\times R[O_{240}] \\to R[O_{240}]$, $(X, Y) \\mapsto XY$, where $R[O_{240}]$ has basis $[a]$ and product $[a][b] \\coloneqq [ab]$ for $a, b \\in O_{240}$."
+  },
+  {
+   "id": "unit-octavian-loop-algebra-left-division",
+   "title": "Left division of R[O_240]",
+   "declaration": "Catalogue.unitOctavianLoopAlgebraLeftDivision",
+   "informal": "The loop $O_{240}$ consists of the $240$ unit octavians, the octonions $\\pm e_i$ and $\\frac{1}{2}(\\pm e_a \\pm e_b \\pm e_c \\pm e_d)$ for fourteen fixed index sets $\\{a, b, c, d\\}$ in the Cayley-Dickson basis $e_0, \\ldots, e_7$ of the octonions, with octonion multiplication as its product. For a commutative ring $R$, the left division of the loop algebra $R[O_{240}]$, which has basis $[a]$ for $a \\in O_{240}$, is the bilinear map $R[O_{240}] \\times R[O_{240}] \\to R[O_{240}]$ with $([a], [b]) \\mapsto [a \\backslash b]$, where $a \\backslash b$ is the unique $c \\in O_{240}$ with $ac = b$."
+  },
+  {
+   "id": "unit-octavian-loop-algebra-right-division",
+   "title": "Right division of R[O_240]",
+   "declaration": "Catalogue.unitOctavianLoopAlgebraRightDivision",
+   "informal": "The loop $O_{240}$ consists of the $240$ unit octavians, the octonions $\\pm e_i$ and $\\frac{1}{2}(\\pm e_a \\pm e_b \\pm e_c \\pm e_d)$ for fourteen fixed index sets $\\{a, b, c, d\\}$ in the Cayley-Dickson basis $e_0, \\ldots, e_7$ of the octonions, with octonion multiplication as its product. For a commutative ring $R$, the right division of the loop algebra $R[O_{240}]$, which has basis $[a]$ for $a \\in O_{240}$, is the bilinear map $R[O_{240}] \\times R[O_{240}] \\to R[O_{240}]$ with $([a], [b]) \\mapsto [a / b]$, where $a / b$ is the unique $c \\in O_{240}$ with $cb = a$."
+  },
+  {
+   "id": "unit-octavian-loop-algebra-commutator",
+   "title": "Commutator of R[O_240]",
+   "declaration": "Catalogue.unitOctavianLoopAlgebraCommutator",
+   "informal": "The loop $O_{240}$ consists of the $240$ unit octavians, the octonions $\\pm e_i$ and $\\frac{1}{2}(\\pm e_a \\pm e_b \\pm e_c \\pm e_d)$ for fourteen fixed index sets $\\{a, b, c, d\\}$ in the Cayley-Dickson basis $e_0, \\ldots, e_7$ of the octonions, with octonion multiplication as its product. For a commutative ring $R$, the commutator of the loop algebra $R[O_{240}]$ is the bilinear map $R[O_{240}] \\times R[O_{240}] \\to R[O_{240}]$, $(X, Y) \\mapsto XY - YX$, where $R[O_{240}]$ has basis $[a]$ and product $[a][b] \\coloneqq [ab]$ for $a, b \\in O_{240}$."
+  },
+  {
+   "id": "code-loop-algebra-multiplication",
+   "title": "Multiplication of R[L(C)]",
+   "declaration": "Catalogue.codeLoopAlgebraMultiplication",
+   "informal": "For $n \\ge 0$ and a doubly even binary linear code $C \\subseteq \\mathbb{F}_2^n$, write $|x|$ for the number of coordinates of $x \\in \\mathbb{F}_2^n$ equal to $1$ and $x \\cap y$ for the coordinatewise product, and let a factor set of $C$ be a map $f \\colon C \\times C \\to \\mathbb{F}_2$ with $f(0, x) = f(x, 0) = 0$, $f(x, x) = |x|/4$, $f(x, y) + f(y, x) = |x \\cap y|/2$, and $f(x, y) + f(x + y, z) + f(y, z) + f(x, y + z) = |x \\cap y \\cap z|$ modulo $2$; the code loop $L(C)$ of $C$ and a factor set $f$ is $\\mathbb{F}_2 \\times C$ with the product $(s, x)(t, y) \\coloneqq (s + t + f(x, y), x + y)$. For a commutative ring $R$, multiplication in the loop algebra $R[L(C)]$ is the bilinear map $R[L(C)] \\times R[L(C)] \\to R[L(C)]$, $(X, Y) \\mapsto XY$, where $R[L(C)]$ has basis $[a]$ and product $[a][b] \\coloneqq [ab]$ for $a, b \\in L(C)$."
+  },
+  {
+   "id": "code-loop-algebra-left-division",
+   "title": "Left division of R[L(C)]",
+   "declaration": "Catalogue.codeLoopAlgebraLeftDivision",
+   "informal": "For $n \\ge 0$ and a doubly even binary linear code $C \\subseteq \\mathbb{F}_2^n$, write $|x|$ for the number of coordinates of $x \\in \\mathbb{F}_2^n$ equal to $1$ and $x \\cap y$ for the coordinatewise product, and let a factor set of $C$ be a map $f \\colon C \\times C \\to \\mathbb{F}_2$ with $f(0, x) = f(x, 0) = 0$, $f(x, x) = |x|/4$, $f(x, y) + f(y, x) = |x \\cap y|/2$, and $f(x, y) + f(x + y, z) + f(y, z) + f(x, y + z) = |x \\cap y \\cap z|$ modulo $2$; the code loop $L(C)$ of $C$ and a factor set $f$ is $\\mathbb{F}_2 \\times C$ with the product $(s, x)(t, y) \\coloneqq (s + t + f(x, y), x + y)$. For a commutative ring $R$, the left division of the loop algebra $R[L(C)]$, which has basis $[a]$ for $a \\in L(C)$, is the bilinear map $R[L(C)] \\times R[L(C)] \\to R[L(C)]$ with $([a], [b]) \\mapsto [a \\backslash b]$, where $a \\backslash b$ is the unique $c \\in L(C)$ with $ac = b$."
+  },
+  {
+   "id": "code-loop-algebra-right-division",
+   "title": "Right division of R[L(C)]",
+   "declaration": "Catalogue.codeLoopAlgebraRightDivision",
+   "informal": "For $n \\ge 0$ and a doubly even binary linear code $C \\subseteq \\mathbb{F}_2^n$, write $|x|$ for the number of coordinates of $x \\in \\mathbb{F}_2^n$ equal to $1$ and $x \\cap y$ for the coordinatewise product, and let a factor set of $C$ be a map $f \\colon C \\times C \\to \\mathbb{F}_2$ with $f(0, x) = f(x, 0) = 0$, $f(x, x) = |x|/4$, $f(x, y) + f(y, x) = |x \\cap y|/2$, and $f(x, y) + f(x + y, z) + f(y, z) + f(x, y + z) = |x \\cap y \\cap z|$ modulo $2$; the code loop $L(C)$ of $C$ and a factor set $f$ is $\\mathbb{F}_2 \\times C$ with the product $(s, x)(t, y) \\coloneqq (s + t + f(x, y), x + y)$. For a commutative ring $R$, the right division of the loop algebra $R[L(C)]$, which has basis $[a]$ for $a \\in L(C)$, is the bilinear map $R[L(C)] \\times R[L(C)] \\to R[L(C)]$ with $([a], [b]) \\mapsto [a / b]$, where $a / b$ is the unique $c \\in L(C)$ with $cb = a$."
+  },
+  {
+   "id": "code-loop-algebra-commutator",
+   "title": "Commutator of R[L(C)]",
+   "declaration": "Catalogue.codeLoopAlgebraCommutator",
+   "informal": "For $n \\ge 0$ and a doubly even binary linear code $C \\subseteq \\mathbb{F}_2^n$, write $|x|$ for the number of coordinates of $x \\in \\mathbb{F}_2^n$ equal to $1$ and $x \\cap y$ for the coordinatewise product, and let a factor set of $C$ be a map $f \\colon C \\times C \\to \\mathbb{F}_2$ with $f(0, x) = f(x, 0) = 0$, $f(x, x) = |x|/4$, $f(x, y) + f(y, x) = |x \\cap y|/2$, and $f(x, y) + f(x + y, z) + f(y, z) + f(x, y + z) = |x \\cap y \\cap z|$ modulo $2$; the code loop $L(C)$ of $C$ and a factor set $f$ is $\\mathbb{F}_2 \\times C$ with the product $(s, x)(t, y) \\coloneqq (s + t + f(x, y), x + y)$. For a commutative ring $R$, the commutator of the loop algebra $R[L(C)]$ is the bilinear map $R[L(C)] \\times R[L(C)] \\to R[L(C)]$, $(X, Y) \\mapsto XY - YX$, where $R[L(C)]$ has basis $[a]$ and product $[a][b] \\coloneqq [ab]$ for $a, b \\in L(C)$."
+  }
+ ]
+}

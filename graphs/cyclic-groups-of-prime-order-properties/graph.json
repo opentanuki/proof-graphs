@@ -8,17 +8,18 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "6f9a86d89a88446f4c3328c3185af28cfe43dbe785b71ef771196ff1d77effa5"
+      "lakefile.toml": "d037c17356cc363924bf468cec59762ef310803b1929c72829ab5c95ea8ce256"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "00e95ca03b288bca2fc80250162dea81ac4716964bfcfdfb10812b0c156c3612",
+    "manifest_sha256": "49dacf1c0901f9ff28ec074c6811ae59302e38f9776e252b0c9b7b9b93622c73",
     "modules": [
       "Catalogue.Properties.Basic",
       "Catalogue.Properties.Groups",
       "Catalogue.CyclicGroupsOfPrimeOrder",
       "Catalogue.Properties.Support.SimpleGroups",
-      "Catalogue.Properties.CyclicGroupsOfPrimeOrder"
+      "Catalogue.Properties.CyclicGroupsOfPrimeOrder",
+      "Catalogue.Properties.Characters.AbelianGroups"
     ],
     "packages": [
       {
@@ -84,34 +85,67 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3",
+      "rev": "aee85fee8f6a768e843f36c68a078623ba79adfb",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
       "Catalogue.Basic": "ba61b69ae03e129a785fff72c82da5b010c4d2ea5a2bab6f7a4017cf7d980760",
+      "Catalogue.CyclicGroups": "ce3233bd48eee53ce4d81ebcce3a779d2838f6fe89446b122c18c1a8025e16b7",
       "Catalogue.CyclicGroupsOfPrimeOrder": "47d831d2a8704ab2ad2cb96a13d301a19e1fcce6b0bbb75d811b2ffe32e8cb22",
+      "Catalogue.ElementaryAbelianGroups": "9a2b2d5f33ae0b6f201e84005c8f04276b30b184f9132f8c5b1610a51b34a308",
+      "Catalogue.FiniteAbelianGroups": "b9ed78c3b1912e765ae8be487d911c1e9cd7d31eebc0ab5a465efd3c7dd217d3",
       "Catalogue.Properties.Basic": "82b0034e1a67a58a0465fad66709b318a90a4fa380e7c9632636e1cce1e0add9",
+      "Catalogue.Properties.Characters.AbelianGroups": "17d43cfc650ce952da233f27a7c93ddab382523e3f12815ad6cad4ed18292e51",
       "Catalogue.Properties.CyclicGroupsOfPrimeOrder": "f3731d1f0ea76b8d2a9795eaf8101b3393f521698f3e1f451e50724ace8ff801",
       "Catalogue.Properties.Groups": "243de1827d9e765ad502637af910aa6283dd53c64b5437810a43d273f3e7dc67",
       "Catalogue.Properties.Lemmas": "81075f6750e01377295117b367753dcaa9af9ce9f4afd715736bf21e5a5c2bf9",
+      "Catalogue.Properties.Support.Hypercomplex": "72908a9688af3ff7034b9298f03edd0da5bb373e2fa27792be03ccfaa4b5859b",
       "Catalogue.Properties.Support.SimpleGroups": "ae5ae122d8dccd5df703639a4f46cfcaca6b67af96ec6f1a49e7c54552fa91cc",
       "Catalogue.Properties.Transfer": "5ca772abe612901eecfae8b901ba757bb03a15e22f7e6df84d1b504e18248e86",
+      "Catalogue.Support.GroupsTransforms": "5082454e782201b89f09f6c5df7cb3138f4790b8dd48ea74f8006864e9673213",
       "Catalogue.Support.Hypercomplex": "0a82f02f4659f24beb3826f91aaac423b29899cdc2235df8e3b7b2f56906fa98",
+      "OpenTanuki.Algebra.AlderStrassen": "ac190fdad1dd7aaede2a8b042b47190111c16cd181ef45a8cb063564d1344308",
+      "OpenTanuki.Algebra.MaximalIdeals": "986dcd4d8d6210dc763d1f2f22718dab492132dbddda3bb8e396cf11d2a98550",
+      "OpenTanuki.Algebra.Product": "d3ee4ec1c37c768571052f0dd65d41819bce614f73533b7b34c12e447e7818d3",
+      "OpenTanuki.Algebra.RadicalRank": "73974666231df515bfe000f9a0c50ae2849cd9ee22c0cc284ccf352c46542dc6",
+      "OpenTanuki.Algebra.SimpleRank": "dd6485c844a704daf1ce65e877f88159cf5512b1fa30063fcfedf33b2ba42ea6",
       "OpenTanuki.Algebra.Structure": "9ef4a59fb9bfc94881c35072d147aaae3dc43eb97108b44826b3b62fda52d8de",
+      "OpenTanuki.Algebra.Wedderburn": "c390199ff79169a104fd50d019c05e5b8ac970e724961863e0588be48abe4f17",
       "OpenTanuki.Bilinear": "1504ec8b85eed3993d31902e0d1744484e3c36fc130f934f1bf2dbc301caa9b9",
+      "OpenTanuki.Bilinear.Substitution": "b7f71cd6863e971d3d5147ade9acd404a73558d2cbf8a85e9078a7a2a4845f7b",
       "OpenTanuki.Complexity.Division": "1ec3b0d72aa79fe4e8512203f7f479af14235ccf9abf1972dbb531f3a349cb02",
       "OpenTanuki.Complexity.StraightLine": "27d5f36b6ca145bade12f5f8a4a749b813fa36fcde9e674001b8251b8fbe6046",
+      "OpenTanuki.FieldTheory.CyclotomicFast": "ffb914f523298fd5a0a2a238291ce8cb9952525e4884fd4fcb07cdf077299dfa",
+      "OpenTanuki.FieldTheory.CyclotomicModel": "8387ccfc5181ce633cf7ccc5cbe498a53bfda09c6add2c0d062b7082bb3ecbe1",
       "OpenTanuki.GroupTheory.Certificates.Simplicity": "4a1abdcb030ff0dd838042636ec302a848aee2d4354305cb1fcfaed83c9d0d51",
+      "OpenTanuki.GroupTheory.GroupAlgebra": "b9e50ac6bcf101f31fd76890c2a430da062b92b4c95c6dacba0a56fe7d176c3c",
       "OpenTanuki.GroupTheory.PermGroup": "8db2ca5eea449ed5c6c20d358162d0b940d40199b6a0d63422b8650c5a63e39e",
       "OpenTanuki.GroupTheory.Word": "1e6c37ac7fab736099a13a4c6214ac0a9cefdb65425b1708506355693c1b95a3",
+      "OpenTanuki.LinearAlgebra.InverseCertificate": "416c5e00f410b6bb95f0e82c66080636e063eaf47c086f032e8b52153c65cdc7",
+      "OpenTanuki.RepresentationTheory.CharacterBasis": "59f35de8e3cc07d893daf228acdc960bdce067f327f92e604659e30a887316d2",
+      "OpenTanuki.RepresentationTheory.CharacterDegrees": "4ee1ad16e5059c9cd047bf1f8cda088728d425f0957d5111f1c1973a69760160",
+      "OpenTanuki.RepresentationTheory.Characters": "0e207b8efc5dae0d53a3ea6ecc1c024ab988fcef864fff02ec8e128bd3cc5035",
+      "OpenTanuki.RepresentationTheory.CompleteFamily": "9fcd98e0b33df25db2d1de8633c688a09fbfb5d7e59412dbd469988b46cc225f",
+      "OpenTanuki.RepresentationTheory.Decomposition": "44919c13e1296104cd102f3af8c54fcb3d8b4dff4c381931d9b94e86ec87fcdd",
+      "OpenTanuki.RepresentationTheory.Finite": "839956b8cd8b9fdc87c55aac1ddef8c9ddcc9f3a260da445598ffc5287ace91e",
+      "OpenTanuki.RepresentationTheory.Matrix": "c29816e751cac1be8c5041cf5c6e06d5327e11b55a8d8eb7b369a7535fd783ce",
+      "OpenTanuki.Standard.Convolution": "65a3715ec5cabcf1fede143334ca144e6548532135c3c4b4771261f50014fbe0",
+      "OpenTanuki.Standard.GroupAlgebra": "4d6d12d1cb12cd251f86c117f08abb33ec6076aa165263962ecc6a29cf956fe0",
       "OpenTanuki.Standard.MatrixMultiplication": "935002ed835f45697469bd2340d076b12f7e3cd92ebf5f09c9227514e081c9ce",
+      "OpenTanuki.Standard.Quotient": "20bad881a06b911e6ceb9af688efd14cd71b8e8233ec9030747c61aa067693e5",
       "OpenTanuki.Structures.Loop": "153578034a56d512943fc79bf91a1aa3f36493495577e54c98a424d529a6832c",
+      "OpenTanuki.Structures.MagmaAlgebra": "1750f9c148d18c6be36a7b43a5e01dca0115415f6f931f0d1b86db835c091c14",
       "OpenTanuki.Structures.Quasigroup": "a05f89402bc5f498f420ef21e6b00c9b9b447bc2570b6bd0248259e918f6c900",
       "OpenTanuki.Structures.Table": "c86e099ebd6f360bb9e62709ea30046d580b04a033ba0c66c570ffba994d3e34",
       "OpenTanuki.Structures.TableChecks": "907dcbc182187c3a90bbda75fac29ad3cbc5785b3f8aa2cc5271cf5e78f647ff",
       "OpenTanuki.Tensor.Basic": "7c712486745ab90f6c64aaaee3507b75458159e93f97390f8b9dc884a6502c43",
+      "OpenTanuki.Tensor.Flattening": "f96f9539b1ba1c414f9d29acc37694cc401f3007ae1522da2d783d3d537a9d34",
+      "OpenTanuki.Tensor.Kronecker": "eb3d3c0d4ea4799117a6c852631609472bb35dd57a5b5c1f5fa4af98e9be93d9",
+      "OpenTanuki.Tensor.Power": "99b75615642ee26a24cf3fbd9c05ab2ba618a495a4a8b78af5c955ad02c25744",
+      "OpenTanuki.Tensor.PowerIndex": "e64bd6fba1f6252b6b3d6492cda4fc6d584839fb48b5610aceb86921c377b85e",
       "OpenTanuki.Tensor.Rank": "7f8048bb9365ee2d80648ade44624e082067b5cbf0fa93fbfb3e54e01436377e",
       "OpenTanuki.Tensor.SparseDecomposition": "75bdbd7e8d28cd5ee4349ba2513575ed7c1919ae08ae6bcd4d2b97bc14c77a56",
+      "OpenTanuki.Tensor.Substitution": "72a8a60a213312c06c9f83351a45592ff9f29ad292fdb6595e0791d9a0a8fd71",
       "OpenTanuki.Tensor.Sum": "b9857cddf5440ec88a4afbb23fab29b377721fed0a2930f18bde81f18c62d476",
       "OpenTanuki.Tensor.Transform": "fd7e9e9eee695813f33854e78a75030b5515208f3dce5e1c8f968486738171ca"
     },
@@ -143,8 +177,9 @@
       "sha256": "2cadd61fe003a1bc3fac3c3c967a32a95c71caabc239ac0839f7675ea7462685",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder (p : ℕ) : Type",
       "source": "/-- The cyclic group `C_p`: the residues `0, 1, …, p - 1` modulo `p` with addition modulo `p`,\nwritten multiplicatively. The record's parameter `p` is a prime; the type is defined for every\nnatural number `p`. -/\nabbrev CyclicGroupsOfPrimeOrder (p : ℕ) : Type := Multiplicative (ZMod p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/CyclicGroupsOfPrimeOrder.lean#L10",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/CyclicGroupsOfPrimeOrder.lean#L10",
       "used_by": [
+        "Catalogue.CyclicGroupsOfPrimeOrder.characterData",
         "Catalogue.CyclicGroupsOfPrimeOrder.isCommutative",
         "Catalogue.CyclicGroupsOfPrimeOrder.isCyclicGroup",
         "Catalogue.CyclicGroupsOfPrimeOrder.isNilpotentGroup",
@@ -155,6 +190,78 @@
         "Catalogue.CyclicGroupsOfPrimeOrder.not_isPerfectGroup"
       ],
       "uses": []
+    },
+    "Catalogue.CyclicGroupsOfPrimeOrder.characterData": {
+      "display_name": "Catalogue.CyclicGroupsOfPrimeOrder.characterData",
+      "doc": "Let `p` be a prime. Then the cyclic group `C_p` has `p` conjugacy classes, and its `p`\nirreducible complex characters have degree `1`. The statement holds for every `p ≥ 1`. ",
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiplicative.group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 25,
+      "module": "Catalogue.Properties.Characters.AbelianGroups",
+      "name": "Catalogue.CyclicGroupsOfPrimeOrder.characterData",
+      "private": false,
+      "sha256": "c7e596fc8cfd917cef712089bb64bcd3d0e4d3b94f1abf585a4db415ca576428",
+      "signature": "Catalogue.CyclicGroupsOfPrimeOrder.characterData (p : ℕ) [NeZero p] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.CyclicGroupsOfPrimeOrder p) p (Multiset.replicate p 1)",
+      "source": "/-- Let `p` be a prime. Then the cyclic group `C_p` has `p` conjugacy classes, and its `p`\nirreducible complex characters have degree `1`. The statement holds for every `p ≥ 1`. -/\ntheorem CyclicGroupsOfPrimeOrder.characterData (p : ℕ) [NeZero p] :\n    CharacterData (CyclicGroupsOfPrimeOrder p) p (Multiset.replicate p 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean#L25",
+      "used_by": [],
+      "uses": [
+        "Catalogue.CyclicGroupsOfPrimeOrder",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ]
     },
     "Catalogue.CyclicGroupsOfPrimeOrder.isCommutative": {
       "display_name": "Catalogue.CyclicGroupsOfPrimeOrder.isCommutative",
@@ -201,7 +308,7 @@
       "sha256": "686aff8fc61f34bb3ef544949d59fbdea80f6e1e8fb6900b480c5b8728c65280",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isCommutative (p : ℕ) :\n  Catalogue.Properties.IsCommutative (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a natural number. Then `C_p` is abelian. -/\ntheorem isCommutative (p : ℕ) : IsCommutative (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L21",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder",
@@ -257,7 +364,7 @@
       "sha256": "0c241060ffa98e61038adefaab5e064401a9ff45f817d2534388660116691b32",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isCyclicGroup (p : ℕ) [Fact (Nat.Prime p)] :\n  Catalogue.Properties.IsCyclicGroup (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a prime. Then `C_p` is cyclic. -/\ntheorem isCyclicGroup : IsCyclicGroup (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L39",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L39",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder",
@@ -305,7 +412,7 @@
       "sha256": "27c8aa3be181be9b4c27934b8994696f4e08aa5f4335d924d5ae4af214911514",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isNilpotentGroup (p : ℕ) :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a natural number. Then `C_p` is nilpotent. -/\ntheorem isNilpotentGroup (p : ℕ) : IsNilpotentGroup (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L29",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L29",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder",
@@ -357,7 +464,7 @@
       "sha256": "d28bb41fe419150a9610a3dbd954314a7999237cd183f66c31ffa783c78fb530",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isPGroup (p : ℕ) : IsPGroup p (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a natural number. Then `C_p` is a `p`-group. -/\ntheorem isPGroup (p : ℕ) : IsPGroup p (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L33",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L33",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder"
@@ -416,7 +523,7 @@
       "sha256": "922fbedea94e7c4d0b3e734159afbcee031ec24e1e4581ec731b5ee1e18e962a",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isSimpleGroup (p : ℕ) [Fact (Nat.Prime p)] :\n  IsSimpleGroup (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a prime. Then `C_p` is simple. -/\ntheorem isSimpleGroup : IsSimpleGroup (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L43",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder"
@@ -463,7 +570,7 @@
       "sha256": "a3de44b22ba2f366c53b79dae73b7b510a872cf98a39f2a431eea6c6ec297e15",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isSolvableGroup (p : ℕ) :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a natural number. Then `C_p` is solvable. -/\ntheorem isSolvableGroup (p : ℕ) : IsSolvableGroup (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L25",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder",
@@ -495,7 +602,7 @@
       "sha256": "75e475d4eb8b45bc24432719b44ec95b4bd8e1fc908064ae778fec84f6bccdd3",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.natCard (p : ℕ) : Nat.card (Catalogue.CyclicGroupsOfPrimeOrder p) = p",
       "source": "/-- Let `p` be a natural number. Then `C_p \\coloneqq \\mathbb{Z}/p` has order `p`. -/\ntheorem natCard (p : ℕ) : Nat.card (CyclicGroupsOfPrimeOrder p) = p",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L17",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder"
@@ -554,7 +661,7 @@
       "sha256": "6e5dd87846fc7b6fc9ab137a7f6b558ea96924004a6ad52402643b808f3c1b0e",
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.not_isPerfectGroup (p : ℕ) [Fact (Nat.Prime p)] :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a prime. Then `C_p` is not perfect. -/\ntheorem not_isPerfectGroup : ¬ IsPerfectGroup (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L47",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L47",
       "used_by": [],
       "uses": [
         "Catalogue.CyclicGroupsOfPrimeOrder",
@@ -582,7 +689,7 @@
       "sha256": "d9987f001b08752cc8faf5f7f070def34576cadbdce76615acf7dd441c961794",
       "signature": "Catalogue.Properties.IsCommutative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `commutative`: `xy = yx` for all `x, y ∈ A`, which is Mathlib's\n`IsMulCommutative A`. -/\ndef IsCommutative (A : Type*) [Mul A] : Prop :=\n  IsMulCommutative A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L54",
       "used_by": [
         "Catalogue.CyclicGroupsOfPrimeOrder.isCommutative"
       ],
@@ -621,7 +728,7 @@
       "sha256": "3504641b7b4b49998ef07020bb26fb515fec2231aad6eb08489ff19f04274f2a",
       "signature": "Catalogue.Properties.IsCyclicGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is cyclic when it is generated by a single element. -/\ndef IsCyclicGroup (G : Type*) [Group G] : Prop := IsCyclic G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L12",
       "used_by": [
         "Catalogue.CyclicGroupsOfPrimeOrder.isCyclicGroup"
       ],
@@ -648,7 +755,7 @@
       "sha256": "4b38aae713c298ba9b0f7781315883cb2d88e44d435d2e34ecd5c6ded168d360",
       "signature": "Catalogue.Properties.IsNilpotentGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is nilpotent when its upper central series reaches the whole group. -/\ndef IsNilpotentGroup (G : Type*) [Group G] : Prop := Group.IsNilpotent G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L15",
       "used_by": [
         "Catalogue.CyclicGroupsOfPrimeOrder.isNilpotentGroup"
       ],
@@ -675,7 +782,7 @@
       "sha256": "3c19853854311589f0abfd5415a586d328f655fbc7438abee1789da266c70f64",
       "signature": "Catalogue.Properties.IsPerfectGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is perfect when its commutator subgroup is the whole group. -/\ndef IsPerfectGroup (G : Type*) [Group G] : Prop := Group.IsPerfect G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L31",
       "used_by": [
         "Catalogue.CyclicGroupsOfPrimeOrder.not_isPerfectGroup",
         "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup"
@@ -703,7 +810,7 @@
       "sha256": "2012db53de3d8fc8719affe9c850c811c0df7cb705ff793f97913b33de4f76d9",
       "signature": "Catalogue.Properties.IsSolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is solvable when its derived series reaches the trivial subgroup. -/\ndef IsSolvableGroup (G : Type*) [Group G] : Prop := Group.IsSolvable G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L18",
       "used_by": [
         "Catalogue.CyclicGroupsOfPrimeOrder.isSolvableGroup",
         "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup"
@@ -735,12 +842,167 @@
       "sha256": "ce5d0d01db00836751139a5c684f92c49c27a9b4cd973e12054172c8b1038f32",
       "signature": "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup.{u_1} {G : Type u_1} [Group G] [Nontrivial G]\n  (h : Catalogue.Properties.IsPerfectGroup G) : ¬Catalogue.Properties.IsSolvableGroup G",
       "source": "/-- Let `G` be a nontrivial perfect group. Then `G` is not solvable. -/\ntheorem not_isSolvableGroup_of_isPerfectGroup [Nontrivial G] (h : IsPerfectGroup G) :\n    ¬ IsSolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L24",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsPerfectGroup",
         "Catalogue.Properties.IsSolvableGroup"
       ]
+    },
+    "OpenTanuki.RepresentationTheory.CharacterData": {
+      "display_name": "OpenTanuki.RepresentationTheory.CharacterData",
+      "doc": "The complex character data of a group `G`: it has `k` conjugacy classes, and its complex group\nalgebra is a product `ℂ[G] ≃ₐ M_{d_1}(ℂ) × ⋯ × M_{d_k}(ℂ)` of `k` matrix algebras of positive sizes\nwhose multiset `{d_1, …, d_k}` is `D`. The sizes `d_i` are the degrees of the irreducible complex\ncharacters of `G` (`characterData_iff_exists_complete`). ",
+      "external": [
+        {
+          "name": "AlgEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Complex",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ConjClasses",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.val",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Group.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.instAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.algebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.map",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nonempty",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.algebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 30,
+      "module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "name": "OpenTanuki.RepresentationTheory.CharacterData",
+      "private": false,
+      "sha256": "f261a8487f4fdbe1ef64a938c8ad06376f04ad326241a6fd053f52bd8dd73a73",
+      "signature": "OpenTanuki.RepresentationTheory.CharacterData.{u_1} (G : Type u_1) [Group G] (k : ℕ) (D : Multiset ℕ) : Prop",
+      "source": "/-- The complex character data of a group `G`: it has `k` conjugacy classes, and its complex group\nalgebra is a product `ℂ[G] ≃ₐ M_{d_1}(ℂ) × ⋯ × M_{d_k}(ℂ)` of `k` matrix algebras of positive sizes\nwhose multiset `{d_1, …, d_k}` is `D`. The sizes `d_i` are the degrees of the irreducible complex\ncharacters of `G` (`characterData_iff_exists_complete`). -/\nstructure CharacterData (k : ℕ) (D : Multiset ℕ) : Prop where\n  /-- The group has `k` conjugacy classes. -/\n  card_conjClasses : Nat.card (ConjClasses G) = k\n  /-- The group algebra is a product of `k` matrix algebras with the sizes `D`. -/\n  wedderburn : ∃ d : Fin k → ℕ, (∀ i, 0 < d i) ∧ Multiset.map d Finset.univ.val = D ∧\n    Nonempty (MonoidAlgebra ℂ G ≃ₐ[ℂ] ((i : Fin k) → Matrix (Fin (d i)) (Fin (d i)) ℂ))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/RepresentationTheory/CharacterDegrees.lean#L30",
+      "used_by": [
+        "Catalogue.CyclicGroupsOfPrimeOrder.characterData"
+      ],
+      "uses": []
     }
   },
   "edges": [
@@ -791,6 +1053,11 @@
     },
     {
       "kind": "definition",
+      "source": "def-character-data",
+      "target": "cp-characters"
+    },
+    {
+      "kind": "definition",
       "source": "def-commutative",
       "target": "cp-abelian"
     },
@@ -798,6 +1065,11 @@
       "kind": "definition",
       "source": "def-cp",
       "target": "cp-abelian"
+    },
+    {
+      "kind": "definition",
+      "source": "def-cp",
+      "target": "cp-characters"
     },
     {
       "kind": "definition",
@@ -885,7 +1157,7 @@
       "private": false,
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isSimpleGroup (p : ℕ) [Fact (Nat.Prime p)] :\n  IsSimpleGroup (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a prime. Then `C_p` is simple. -/\ntheorem isSimpleGroup : IsSimpleGroup (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L43"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L43"
     },
     "Catalogue.CyclicGroupsOfPrimeOrder.isSolvableGroup": {
       "display_name": "Catalogue.CyclicGroupsOfPrimeOrder.isSolvableGroup",
@@ -897,7 +1169,7 @@
       "private": false,
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.isSolvableGroup (p : ℕ) :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.CyclicGroupsOfPrimeOrder p)",
       "source": "/-- Let `p` be a natural number. Then `C_p` is solvable. -/\ntheorem isSolvableGroup (p : ℕ) : IsSolvableGroup (CyclicGroupsOfPrimeOrder p)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L25"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L25"
     },
     "Catalogue.CyclicGroupsOfPrimeOrder.natCard": {
       "display_name": "Catalogue.CyclicGroupsOfPrimeOrder.natCard",
@@ -909,7 +1181,7 @@
       "private": false,
       "signature": "Catalogue.CyclicGroupsOfPrimeOrder.natCard (p : ℕ) : Nat.card (Catalogue.CyclicGroupsOfPrimeOrder p) = p",
       "source": "/-- Let `p` be a natural number. Then `C_p \\coloneqq \\mathbb{Z}/p` has order `p`. -/\ntheorem natCard (p : ℕ) : Nat.card (CyclicGroupsOfPrimeOrder p) = p",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L17"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/CyclicGroupsOfPrimeOrder.lean#L17"
     },
     "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup": {
       "display_name": "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup",
@@ -921,7 +1193,19 @@
       "private": false,
       "signature": "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup.{u_1} {G : Type u_1} [Group G] [Nontrivial G]\n  (h : Catalogue.Properties.IsPerfectGroup G) : ¬Catalogue.Properties.IsSolvableGroup G",
       "source": "/-- Let `G` be a nontrivial perfect group. Then `G` is not solvable. -/\ntheorem not_isSolvableGroup_of_isPerfectGroup [Nontrivial G] (h : IsPerfectGroup G) :\n    ¬ IsSolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L24"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L24"
+    },
+    "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup": {
+      "display_name": "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup",
+      "doc": "Let `G` be a finite abelian group. Then `G` has `|G|` conjugacy classes and all of its\nirreducible complex characters have degree `1`. ",
+      "kind": "theorem",
+      "line": 484,
+      "module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "name": "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup",
+      "private": false,
+      "signature": "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup.{u_2} {A : Type u_2} [CommGroup A] [Fintype A] :\n  OpenTanuki.RepresentationTheory.CharacterData A (Fintype.card A) (Multiset.replicate (Fintype.card A) 1)",
+      "source": "/-- Let `G` be a finite abelian group. Then `G` has `|G|` conjugacy classes and all of its\nirreducible complex characters have degree `1`. -/\ntheorem CharacterData.of_commGroup {A : Type*} [CommGroup A] [Fintype A] :\n    CharacterData A (Fintype.card A) (Multiset.replicate (Fintype.card A) 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/RepresentationTheory/CharacterDegrees.lean#L484"
     }
   },
   "nodes": [
@@ -1239,6 +1523,48 @@
         "Quot.sound",
         "propext"
       ],
+      "catalogue": [
+        "P000500",
+        "O000500"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "cp-characters",
+      "informal": "Let $p \\geq 1$ and $C_p \\coloneqq \\mathbb{Z}/p\\mathbb{Z}$, written multiplicatively. Then $C_p$ has $p$ conjugacy classes, and $\\mathbb{C}[C_p]$ is isomorphic to a product of $p$ copies of $\\mathbb{C}$.",
+      "lemmas": [
+        "OpenTanuki.RepresentationTheory.CharacterData.of_commGroup"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.CyclicGroupsOfPrimeOrder",
+        "Catalogue.CyclicGroupsOfPrimeOrder.characterData",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/AbelianGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.CyclicGroupsOfPrimeOrder.characterData",
+      "statement_declaration": "Catalogue.CyclicGroupsOfPrimeOrder.characterData",
+      "statement_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "statement_sha256": "c7e596fc8cfd917cef712089bb64bcd3d0e4d3b94f1abf585a4db415ca576428",
+      "statement_type": "∀ (p : ℕ) [NeZero.{0} p],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.CyclicGroupsOfPrimeOrder p) p\n    (Multiset.replicate.{0} p 1)",
+      "status": "proved",
+      "title": "Character data of C_p",
+      "witness": "Catalogue.CyclicGroupsOfPrimeOrder.characterData",
+      "witness_module": "Catalogue.Properties.Characters.AbelianGroups",
+      "witness_type": "∀ (p : ℕ) [NeZero.{0} p],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.CyclicGroupsOfPrimeOrder p) p\n    (Multiset.replicate.{0} p 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "catalogue": [],
       "certificate": null,
       "certificates": [],
@@ -1417,6 +1743,31 @@
       "statement_type": "Catalogue.Properties.IsPerfectGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "status": "definition",
       "title": "Perfect group",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "def-character-data",
+      "informal": "For a group $G$, $k \\in \\mathbb{N}$, and a finite multiset $D$ of natural numbers, $G$ has character data $(k, D)$ when $G$ has exactly $k$ conjugacy classes and there are $d_1, \\ldots, d_k \\geq 1$ forming the multiset $D$ such that the complex group algebra $\\mathbb{C}[G]$ is isomorphic as a $\\mathbb{C}$-algebra to the product $M_{d_1}(\\mathbb{C}) \\times \\cdots \\times M_{d_k}(\\mathbb{C})$ of algebras of complex square matrices; the $d_i$ are then the degrees of the irreducible complex characters of $G$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OpenTanuki.RepresentationTheory.CharacterData",
+      "statement_declaration": "OpenTanuki.RepresentationTheory.CharacterData",
+      "statement_module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "statement_sha256": "f261a8487f4fdbe1ef64a938c8ad06376f04ad326241a6fd053f52bd8dd73a73",
+      "statement_type": "OpenTanuki.RepresentationTheory.CharacterData.{u_1} (G : Type u_1) [Group G] (k : ℕ) (D : Multiset ℕ) : Prop",
+      "status": "definition",
+      "title": "Character data",
       "witness": null,
       "witness_module": null,
       "witness_type": null

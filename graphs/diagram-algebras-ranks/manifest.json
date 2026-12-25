@@ -1,0 +1,115 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of diagram algebras",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "BrauerAlgebras.R008076.Main",
+   "BrauerAlgebras.R008077.Main",
+   "TemperleyLiebAlgebras.R008078.Main",
+   "TemperleyLiebAlgebras.R008079.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r008076",
+   "title": "B_n(delta) multiplication, rank ≤ ((2n-1)!!)^2",
+   "informal": "Let $n \\ge 0$, let $F$ be a field, and let $\\delta \\in F$. Then multiplication in the Brauer algebra $B_n(\\delta)$ over $F$ has tensor rank at most $\\bigl((2n)!/(2^n\\, n!)\\bigr)^2$.",
+   "statement": "BrauerAlgebras.R008076.main",
+   "sources": [
+    {
+     "label": "Lean source results/BrauerAlgebras/R008076/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/BrauerAlgebras/R008076/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008076"
+   ]
+  },
+  {
+   "id": "r008077",
+   "title": "B_n(delta) commutator, rank ≤ ((2n-1)!!)^2",
+   "informal": "Let $n \\ge 0$, let $F$ be a field, and let $\\delta \\in F$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the Brauer algebra $B_n(\\delta)$ over $F$ has tensor rank at most $\\bigl((2n)!/(2^n\\, n!)\\bigr)^2$.",
+   "statement": "BrauerAlgebras.R008077.main",
+   "sources": [
+    {
+     "label": "Lean source results/BrauerAlgebras/R008077/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/BrauerAlgebras/R008077/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008077"
+   ]
+  },
+  {
+   "id": "r008078",
+   "title": "TL_n(delta) multiplication, rank ≤ C_n^2",
+   "informal": "Let $n \\ge 0$, let $F$ be a field, and let $\\delta \\in F$. Then multiplication in the Temperley-Lieb algebra $TL_n(\\delta)$ over $F$ has tensor rank at most $\\bigl((2n)!/(n!\\,(n+1)!)\\bigr)^2$, the square of the $n$th Catalan number.",
+   "statement": "TemperleyLiebAlgebras.R008078.main",
+   "sources": [
+    {
+     "label": "Lean source results/TemperleyLiebAlgebras/R008078/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TemperleyLiebAlgebras/R008078/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008078"
+   ]
+  },
+  {
+   "id": "r008079",
+   "title": "TL_n(delta) commutator, rank ≤ C_n^2",
+   "informal": "Let $n \\ge 0$, let $F$ be a field, and let $\\delta \\in F$. Then the commutator $[x, y] \\coloneqq xy - yx$ of the Temperley-Lieb algebra $TL_n(\\delta)$ over $F$ has tensor rank at most $\\bigl((2n)!/(n!\\,(n+1)!)\\bigr)^2$, the square of the $n$th Catalan number.",
+   "statement": "TemperleyLiebAlgebras.R008079.main",
+   "sources": [
+    {
+     "label": "Lean source results/TemperleyLiebAlgebras/R008079/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/TemperleyLiebAlgebras/R008079/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008079"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "brauer-multiplication",
+   "title": "Multiplication of B_n(delta)",
+   "declaration": "Catalogue.brauerMultiplication",
+   "informal": "For $n \\ge 0$, a field $F$, and $\\delta \\in F$, multiplication in the Brauer algebra $B_n(\\delta)$ is the bilinear map $B_n(\\delta) \\times B_n(\\delta) \\to B_n(\\delta)$, $(x, y) \\mapsto xy$, where $B_n(\\delta)$ has basis the perfect matchings of $n$ top and $n$ bottom points and product $d_1 d_2 \\coloneqq \\delta^{\\kappa} (d_1 \\circ d_2)$, where $d_1 \\circ d_2$ is the matching obtained by placing $d_1$ above $d_2$ and following the strands, and $\\kappa$ is the number of closed loops formed in the middle row."
+  },
+  {
+   "id": "brauer-commutator",
+   "title": "Commutator of B_n(delta)",
+   "declaration": "Catalogue.brauerCommutator",
+   "informal": "For $n \\ge 0$, a field $F$, and $\\delta \\in F$, the commutator of the Brauer algebra $B_n(\\delta)$ is the bilinear map $B_n(\\delta) \\times B_n(\\delta) \\to B_n(\\delta)$, $(x, y) \\mapsto xy - yx$, where $B_n(\\delta)$ has basis the perfect matchings of $n$ top and $n$ bottom points and product $d_1 d_2 \\coloneqq \\delta^{\\kappa} (d_1 \\circ d_2)$, where $d_1 \\circ d_2$ is the matching obtained by placing $d_1$ above $d_2$ and following the strands, and $\\kappa$ is the number of closed loops formed in the middle row."
+  },
+  {
+   "id": "temperley-lieb-multiplication",
+   "title": "Multiplication of TL_n(delta)",
+   "declaration": "Catalogue.temperleyLiebMultiplication",
+   "informal": "For $n \\ge 0$, a field $F$, and $\\delta \\in F$, multiplication in the Temperley-Lieb algebra $TL_n(\\delta)$ is the bilinear map $TL_n(\\delta) \\times TL_n(\\delta) \\to TL_n(\\delta)$, $(x, y) \\mapsto xy$, where $TL_n(\\delta)$ has basis the noncrossing perfect matchings of $n$ top and $n$ bottom points and product $d_1 d_2 \\coloneqq \\delta^{\\kappa} (d_1 \\circ d_2)$, where $d_1 \\circ d_2$ is the matching obtained by placing $d_1$ above $d_2$ and following the strands, and $\\kappa$ is the number of closed loops formed in the middle row."
+  },
+  {
+   "id": "temperley-lieb-commutator",
+   "title": "Commutator of TL_n(delta)",
+   "declaration": "Catalogue.temperleyLiebCommutator",
+   "informal": "For $n \\ge 0$, a field $F$, and $\\delta \\in F$, the commutator of the Temperley-Lieb algebra $TL_n(\\delta)$ is the bilinear map $TL_n(\\delta) \\times TL_n(\\delta) \\to TL_n(\\delta)$, $(x, y) \\mapsto xy - yx$, where $TL_n(\\delta)$ has basis the noncrossing perfect matchings of $n$ top and $n$ bottom points and product $d_1 d_2 \\coloneqq \\delta^{\\kappa} (d_1 \\circ d_2)$, where $d_1 \\circ d_2$ is the matching obtained by placing $d_1$ above $d_2$ and following the strands, and $\\kappa$ is the number of closed loops formed in the middle row."
+  }
+ ]
+}

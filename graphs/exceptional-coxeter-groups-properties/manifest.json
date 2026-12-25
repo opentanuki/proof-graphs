@@ -30,11 +30,16 @@
    "Catalogue.Properties.Support.CoxeterTablesF4",
    "Catalogue.Properties.Support.CoxeterTablesH4",
    "Catalogue.Properties.Support.CoxeterF4Data",
-   "Catalogue.Properties.CoxeterGroupF4Order"
+   "Catalogue.Properties.CoxeterGroupF4Order",
+   "Catalogue.Properties.Characters.CoxeterGroupE6",
+   "Catalogue.Properties.Characters.CoxeterGroupF4",
+   "Catalogue.Properties.Characters.CoxeterGroupG2",
+   "Catalogue.Properties.Characters.CoxeterGroupH3",
+   "Catalogue.Properties.Characters.CoxeterGroupH4"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "aee85fee8f6a768e843f36c68a078623ba79adfb"
   }
  },
  "definitions": [
@@ -145,6 +150,12 @@
    "title": "Frobenius",
    "declaration": "Catalogue.Properties.IsFrobenius",
    "informal": "An algebra $A$ over a field $F$ is Frobenius when it is finite-dimensional and some linear form $\\varphi \\colon A \\to F$ makes $(a, b) \\mapsto \\varphi(ab)$ nondegenerate."
+  },
+  {
+   "id": "def-character-data",
+   "title": "Character data",
+   "declaration": "OpenTanuki.RepresentationTheory.CharacterData",
+   "informal": "For a group $G$, $k \\in \\mathbb{N}$, and a finite multiset $D$ of natural numbers, $G$ has character data $(k, D)$ when $G$ has exactly $k$ conjugacy classes and there are $d_1, \\ldots, d_k \\geq 1$ forming the multiset $D$ such that the complex group algebra $\\mathbb{C}[G]$ is isomorphic as a $\\mathbb{C}$-algebra to the product $M_{d_1}(\\mathbb{C}) \\times \\cdots \\times M_{d_k}(\\mathbb{C})$ of algebras of complex square matrices; the $d_i$ are then the degrees of the irreducible complex characters of $G$."
   }
  ],
  "nodes": [
@@ -241,6 +252,22 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupE6.lean"
     }
+   ]
+  },
+  {
+   "id": "we6-characters",
+   "title": "Character data of W(E_6)",
+   "informal": "Let $W(E_6)$ be the Coxeter group of type $E_6$, and let $A^m$ denote the product of $m$ copies of an algebra $A$. Then $W(E_6)$ has $25$ conjugacy classes, and $\\mathbb{C}[W(E_6)]$ is isomorphic to $\\mathbb{C}^2 \\times M_6(\\mathbb{C})^2 \\times M_{10}(\\mathbb{C}) \\times M_{15}(\\mathbb{C})^4 \\times M_{20}(\\mathbb{C})^3 \\times M_{24}(\\mathbb{C})^2 \\times M_{30}(\\mathbb{C})^2 \\times M_{60}(\\mathbb{C})^3 \\times M_{64}(\\mathbb{C})^2 \\times M_{80}(\\mathbb{C}) \\times M_{81}(\\mathbb{C})^2 \\times M_{90}(\\mathbb{C})$.",
+   "statement": "Catalogue.CoxeterGroupE6.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/CoxeterGroupE6.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/CoxeterGroupE6.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000721"
    ]
   },
   {
@@ -691,6 +718,22 @@
    ]
   },
   {
+   "id": "wh3-characters",
+   "title": "Character data of W(H_3)",
+   "informal": "Let $W(H_3)$ be the Coxeter group of type $H_3$. Then $W(H_3)$ has $10$ conjugacy classes, and $\\mathbb{C}[W(H_3)]$ is isomorphic to a product of $2$ copies of $\\mathbb{C}$, $4$ copies of $M_3(\\mathbb{C})$, $2$ copies of $M_4(\\mathbb{C})$, and $2$ copies of $M_5(\\mathbb{C})$.",
+   "statement": "Catalogue.CoxeterGroupH3.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/CoxeterGroupH3.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/CoxeterGroupH3.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000726"
+   ]
+  },
+  {
    "id": "wh4-reflections-not-commuting",
    "title": "Two simple reflections of W(H_4) do not commute",
    "informal": "Let $s_1$ and $s_2$ be the simple reflections of $W(H_4)$ joined in the Coxeter diagram. Then $s_1 s_2 \\neq s_2 s_1$, since their images under the permutation representation on the $120$ cosets of the parabolic subgroup $W(H_3)$ do not commute.",
@@ -786,6 +829,22 @@
    ]
   },
   {
+   "id": "wh4-characters",
+   "title": "Character data of W(H_4)",
+   "informal": "Let $W(H_4)$ be the Coxeter group of type $H_4$, and let $A^m$ denote the product of $m$ copies of an algebra $A$. Then $W(H_4)$ has $34$ conjugacy classes, and $\\mathbb{C}[W(H_4)]$ is isomorphic to $\\mathbb{C}^2 \\times M_4(\\mathbb{C})^4 \\times M_6(\\mathbb{C})^2 \\times M_8(\\mathbb{C})^2 \\times M_9(\\mathbb{C})^4 \\times M_{10}(\\mathbb{C}) \\times M_{16}(\\mathbb{C})^6 \\times M_{18}(\\mathbb{C}) \\times M_{24}(\\mathbb{C})^4 \\times M_{25}(\\mathbb{C})^2 \\times M_{30}(\\mathbb{C})^2 \\times M_{36}(\\mathbb{C})^2 \\times M_{40}(\\mathbb{C}) \\times M_{48}(\\mathbb{C})$.",
+   "statement": "Catalogue.CoxeterGroupH4.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/CoxeterGroupH4.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/CoxeterGroupH4.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000727"
+   ]
+  },
+  {
    "id": "wg2-dichotomy",
    "title": "Every element of W(G_2) is c^k or c^k s_1",
    "informal": "Let $c \\coloneqq s_1 s_2$ in $W(G_2)$. Then every element of $W(G_2)$ is $c^k$ or $c^k s_1$ for an integer $k$.",
@@ -822,6 +881,22 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupG2.lean"
     }
+   ]
+  },
+  {
+   "id": "wg2-characters",
+   "title": "Character data of W(G_2)",
+   "informal": "Let $W(G_2)$ be the Coxeter group of type $G_2$. Then $W(G_2)$ has $6$ conjugacy classes, and $\\mathbb{C}[W(G_2)]$ is isomorphic to a product of $4$ copies of $\\mathbb{C}$ and $2$ copies of $M_2(\\mathbb{C})$.",
+   "statement": "Catalogue.CoxeterGroupG2.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/CoxeterGroupG2.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/CoxeterGroupG2.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000725"
    ]
   },
   {
@@ -1133,6 +1208,22 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/CoxeterGroupF4Order.lean"
     }
+   ]
+  },
+  {
+   "id": "wf4-characters",
+   "title": "Character data of W(F_4)",
+   "informal": "Let $W(F_4)$ be the Coxeter group of type $F_4$, and let $A^m$ denote the product of $m$ copies of an algebra $A$. Then $W(F_4)$ has $25$ conjugacy classes, and $\\mathbb{C}[W(F_4)]$ is isomorphic to $\\mathbb{C}^4 \\times M_2(\\mathbb{C})^4 \\times M_4(\\mathbb{C})^5 \\times M_6(\\mathbb{C})^2 \\times M_8(\\mathbb{C})^4 \\times M_9(\\mathbb{C})^4 \\times M_{12}(\\mathbb{C}) \\times M_{16}(\\mathbb{C})$.",
+   "statement": "Catalogue.CoxeterGroupF4.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/CoxeterGroupF4.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/CoxeterGroupF4.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000724"
    ]
   },
   {

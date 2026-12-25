@@ -8,11 +8,11 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "6f9a86d89a88446f4c3328c3185af28cfe43dbe785b71ef771196ff1d77effa5"
+      "lakefile.toml": "d037c17356cc363924bf468cec59762ef310803b1929c72829ab5c95ea8ce256"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "34dd6ca0bfcac4c0c16d4cbd2fe0967f3480efc342662fa0daa3810e7f16c2ce",
+    "manifest_sha256": "3a6753641acc13a229a1436bc2c35256efe6c8603b9da562ef745ae35026549d",
     "modules": [
       "Catalogue.Properties.Basic",
       "Catalogue.Properties.Groups",
@@ -29,7 +29,10 @@
       "Catalogue.Properties.SemidihedralGroups",
       "Catalogue.GeneralizedDihedralGroupAlgebras",
       "Catalogue.Properties.GeneralizedDihedralGroupAlgebras",
-      "Catalogue.Properties.Families.DihedralGroups"
+      "Catalogue.Properties.Families.DihedralGroups",
+      "Catalogue.Properties.Characters.DihedralGroups",
+      "Catalogue.Properties.Characters.DicyclicGroups",
+      "Catalogue.Properties.Characters.SemidihedralGroups"
     ],
     "packages": [
       {
@@ -95,7 +98,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3",
+      "rev": "aee85fee8f6a768e843f36c68a078623ba79adfb",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -109,6 +112,10 @@
       "Catalogue.GeneralizedQuaternionGroups": "acc31efa3ca3616991be2ebbc255d63f416a524aaf05ee36204bec11e7e29351",
       "Catalogue.MetacyclicGroups": "85ca905b2fd9313bd52d77a476d557fd5affa2d2551db9f6d488677a7d196a2f",
       "Catalogue.Properties.Basic": "82b0034e1a67a58a0465fad66709b318a90a4fa380e7c9632636e1cce1e0add9",
+      "Catalogue.Properties.Characters.DicyclicGroups": "2d3df63c8a6bc35891ddcdb519e92236815bfaf7604a43f14b961c20960dcc4b",
+      "Catalogue.Properties.Characters.DihedralGroups": "69eb6533743a0e85fcd789c43a847542bbe355ce34b10409a544a3cf8b4c7832",
+      "Catalogue.Properties.Characters.MetacyclicGroups": "dc9b0c8dc6fd0107791cbeea4e948aa7f175e6e2d63b6d04849dfdecccdeaac4",
+      "Catalogue.Properties.Characters.SemidihedralGroups": "952c3966dc36f6b7c6e0aee2639779eaa462aea3e960a1ef2537d90d0b39ca6e",
       "Catalogue.Properties.CyclicGroups": "1dc1be4e07402cc86f2c49b53a77d6b5c1c709dd0c9c05b4b7c32f23cb2449b1",
       "Catalogue.Properties.DicyclicGroups": "8389fdd1412509a2d45ed805c82c816f62fb0a2d0466a501b51d25db36671742",
       "Catalogue.Properties.DihedralGroups": "55281da5a58efb777b5a60de11b2584a532427f3ce0aa02200482cd6099a7e25",
@@ -122,6 +129,7 @@
       "Catalogue.Properties.MetacyclicGroups": "eab5209b527a40bd3789f7c75b95122846f9cff37da491f8debbd3c3e2f3d1b3",
       "Catalogue.Properties.SemidihedralGroups": "760570d954935b747781e5d1729d7244b8bfeeda58c2d2ea347176257750d048",
       "Catalogue.Properties.Support.GroupFamilies": "bf8f2dcefe20df5a45f192ec68dc3f68abe9cab56dd9cccdf9847d97400a1dd0",
+      "Catalogue.Properties.Support.Hypercomplex": "72908a9688af3ff7034b9298f03edd0da5bb373e2fa27792be03ccfaa4b5859b",
       "Catalogue.Properties.Support.SimpleGroups": "ae5ae122d8dccd5df703639a4f46cfcaca6b67af96ec6f1a49e7c54552fa91cc",
       "Catalogue.Properties.Transfer": "5ca772abe612901eecfae8b901ba757bb03a15e22f7e6df84d1b504e18248e86",
       "Catalogue.QuaternionGroupAlgebra": "cf9dc05cd4e315d65ef3668647e170535c8e1675f60807aad51d1eb56582532f",
@@ -129,31 +137,48 @@
       "Catalogue.Support.GroupsTransforms": "5082454e782201b89f09f6c5df7cb3138f4790b8dd48ea74f8006864e9673213",
       "Catalogue.Support.Hypercomplex": "0a82f02f4659f24beb3826f91aaac423b29899cdc2235df8e3b7b2f56906fa98",
       "Catalogue.Support.SimpleGroupAlgebras": "71207f5d55602533b989afee5a5137270109d9f0ba07379e6555810642233ffa",
+      "OpenTanuki.Algebra.AlderStrassen": "ac190fdad1dd7aaede2a8b042b47190111c16cd181ef45a8cb063564d1344308",
+      "OpenTanuki.Algebra.MaximalIdeals": "986dcd4d8d6210dc763d1f2f22718dab492132dbddda3bb8e396cf11d2a98550",
       "OpenTanuki.Algebra.Product": "d3ee4ec1c37c768571052f0dd65d41819bce614f73533b7b34c12e447e7818d3",
+      "OpenTanuki.Algebra.RadicalRank": "73974666231df515bfe000f9a0c50ae2849cd9ee22c0cc284ccf352c46542dc6",
+      "OpenTanuki.Algebra.SimpleRank": "dd6485c844a704daf1ce65e877f88159cf5512b1fa30063fcfedf33b2ba42ea6",
       "OpenTanuki.Algebra.Structure": "9ef4a59fb9bfc94881c35072d147aaae3dc43eb97108b44826b3b62fda52d8de",
       "OpenTanuki.Algebra.Wedderburn": "c390199ff79169a104fd50d019c05e5b8ac970e724961863e0588be48abe4f17",
       "OpenTanuki.Bilinear": "1504ec8b85eed3993d31902e0d1744484e3c36fc130f934f1bf2dbc301caa9b9",
+      "OpenTanuki.Bilinear.Substitution": "b7f71cd6863e971d3d5147ade9acd404a73558d2cbf8a85e9078a7a2a4845f7b",
       "OpenTanuki.Complexity.Division": "1ec3b0d72aa79fe4e8512203f7f479af14235ccf9abf1972dbb531f3a349cb02",
       "OpenTanuki.Complexity.StraightLine": "27d5f36b6ca145bade12f5f8a4a749b813fa36fcde9e674001b8251b8fbe6046",
+      "OpenTanuki.FieldTheory.CyclotomicFast": "ffb914f523298fd5a0a2a238291ce8cb9952525e4884fd4fcb07cdf077299dfa",
+      "OpenTanuki.FieldTheory.CyclotomicModel": "8387ccfc5181ce633cf7ccc5cbe498a53bfda09c6add2c0d062b7082bb3ecbe1",
       "OpenTanuki.GroupTheory.Certificates.Simplicity": "4a1abdcb030ff0dd838042636ec302a848aee2d4354305cb1fcfaed83c9d0d51",
       "OpenTanuki.GroupTheory.GroupAlgebra": "b9e50ac6bcf101f31fd76890c2a430da062b92b4c95c6dacba0a56fe7d176c3c",
       "OpenTanuki.GroupTheory.PermGroup": "8db2ca5eea449ed5c6c20d358162d0b940d40199b6a0d63422b8650c5a63e39e",
       "OpenTanuki.GroupTheory.Word": "1e6c37ac7fab736099a13a4c6214ac0a9cefdb65425b1708506355693c1b95a3",
+      "OpenTanuki.LinearAlgebra.InverseCertificate": "416c5e00f410b6bb95f0e82c66080636e063eaf47c086f032e8b52153c65cdc7",
+      "OpenTanuki.RepresentationTheory.CharacterBasis": "59f35de8e3cc07d893daf228acdc960bdce067f327f92e604659e30a887316d2",
+      "OpenTanuki.RepresentationTheory.CharacterDegrees": "4ee1ad16e5059c9cd047bf1f8cda088728d425f0957d5111f1c1973a69760160",
+      "OpenTanuki.RepresentationTheory.Characters": "0e207b8efc5dae0d53a3ea6ecc1c024ab988fcef864fff02ec8e128bd3cc5035",
+      "OpenTanuki.RepresentationTheory.CompleteFamily": "9fcd98e0b33df25db2d1de8633c688a09fbfb5d7e59412dbd469988b46cc225f",
+      "OpenTanuki.RepresentationTheory.Decomposition": "44919c13e1296104cd102f3af8c54fcb3d8b4dff4c381931d9b94e86ec87fcdd",
+      "OpenTanuki.RepresentationTheory.Finite": "839956b8cd8b9fdc87c55aac1ddef8c9ddcc9f3a260da445598ffc5287ace91e",
       "OpenTanuki.RepresentationTheory.Matrix": "c29816e751cac1be8c5041cf5c6e06d5327e11b55a8d8eb7b369a7535fd783ce",
       "OpenTanuki.Standard.Convolution": "65a3715ec5cabcf1fede143334ca144e6548532135c3c4b4771261f50014fbe0",
       "OpenTanuki.Standard.GroupAlgebra": "4d6d12d1cb12cd251f86c117f08abb33ec6076aa165263962ecc6a29cf956fe0",
       "OpenTanuki.Standard.MatrixMultiplication": "935002ed835f45697469bd2340d076b12f7e3cd92ebf5f09c9227514e081c9ce",
+      "OpenTanuki.Standard.Quotient": "20bad881a06b911e6ceb9af688efd14cd71b8e8233ec9030747c61aa067693e5",
       "OpenTanuki.Structures.Loop": "153578034a56d512943fc79bf91a1aa3f36493495577e54c98a424d529a6832c",
       "OpenTanuki.Structures.MagmaAlgebra": "1750f9c148d18c6be36a7b43a5e01dca0115415f6f931f0d1b86db835c091c14",
       "OpenTanuki.Structures.Quasigroup": "a05f89402bc5f498f420ef21e6b00c9b9b447bc2570b6bd0248259e918f6c900",
       "OpenTanuki.Structures.Table": "c86e099ebd6f360bb9e62709ea30046d580b04a033ba0c66c570ffba994d3e34",
       "OpenTanuki.Structures.TableChecks": "907dcbc182187c3a90bbda75fac29ad3cbc5785b3f8aa2cc5271cf5e78f647ff",
       "OpenTanuki.Tensor.Basic": "7c712486745ab90f6c64aaaee3507b75458159e93f97390f8b9dc884a6502c43",
+      "OpenTanuki.Tensor.Flattening": "f96f9539b1ba1c414f9d29acc37694cc401f3007ae1522da2d783d3d537a9d34",
       "OpenTanuki.Tensor.Kronecker": "eb3d3c0d4ea4799117a6c852631609472bb35dd57a5b5c1f5fa4af98e9be93d9",
       "OpenTanuki.Tensor.Power": "99b75615642ee26a24cf3fbd9c05ab2ba618a495a4a8b78af5c955ad02c25744",
       "OpenTanuki.Tensor.PowerIndex": "e64bd6fba1f6252b6b3d6492cda4fc6d584839fb48b5610aceb86921c377b85e",
       "OpenTanuki.Tensor.Rank": "7f8048bb9365ee2d80648ade44624e082067b5cbf0fa93fbfb3e54e01436377e",
       "OpenTanuki.Tensor.SparseDecomposition": "75bdbd7e8d28cd5ee4349ba2513575ed7c1919ae08ae6bcd4d2b97bc14c77a56",
+      "OpenTanuki.Tensor.Substitution": "72a8a60a213312c06c9f83351a45592ff9f29ad292fdb6595e0791d9a0a8fd71",
       "OpenTanuki.Tensor.Sum": "b9857cddf5440ec88a4afbb23fab29b377721fed0a2930f18bde81f18c62d476",
       "OpenTanuki.Tensor.Transform": "fd7e9e9eee695813f33854e78a75030b5515208f3dce5e1c8f968486738171ca"
     },
@@ -181,8 +206,9 @@
       "sha256": "b8782d69595b9772622997caa51bed19e85b6330f9cb93002a4063a23b844381",
       "signature": "Catalogue.DicyclicGroups (n : ℕ) : Type",
       "source": "/-- The dicyclic group `Dic_n` of order `4n`, as Mathlib's `QuaternionGroup n`, generated by `a 1` of\norder `2n` and `xa 0`, whose square is `a n`. -/\nabbrev DicyclicGroups (n : ℕ) : Type := QuaternionGroup n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/DicyclicGroups.lean#L10",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/DicyclicGroups.lean#L10",
       "used_by": [
+        "Catalogue.DicyclicGroups.characterData",
         "Catalogue.DicyclicGroups.isCommutative_one",
         "Catalogue.DicyclicGroups.isCyclicGroup_one",
         "Catalogue.DicyclicGroups.isNilpotentGroup",
@@ -197,6 +223,90 @@
         "Catalogue.Properties.DihedralGroups.quaternionGroupAlgebra_algebraOf_dicyclic"
       ],
       "uses": []
+    },
+    "Catalogue.DicyclicGroups.characterData": {
+      "display_name": "Catalogue.DicyclicGroups.characterData",
+      "doc": "Let `n ≥ 1`. Then the dicyclic group `Dic_n` of order `4n` has `n + 3` conjugacy classes, and\nits irreducible complex characters are `4` of degree `1` and `n - 1` of degree `2`. ",
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "QuaternionGroup.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 67,
+      "module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "name": "Catalogue.DicyclicGroups.characterData",
+      "private": false,
+      "sha256": "d57a75db847bf17b250d8a3afae5c86f87f9562b687eca8914f940ca3c4f58d2",
+      "signature": "Catalogue.DicyclicGroups.characterData (n : ℕ) [NeZero n] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.DicyclicGroups n) (n + 3)\n    (Multiset.replicate 4 1 + Multiset.replicate (n - 1) 2)",
+      "source": "/-- Let `n ≥ 1`. Then the dicyclic group `Dic_n` of order `4n` has `n + 3` conjugacy classes, and\nits irreducible complex characters are `4` of degree `1` and `n - 1` of degree `2`. -/\ntheorem characterData (n : ℕ) [NeZero n] :\n    CharacterData (DicyclicGroups n) (n + 3)\n      (Multiset.replicate 4 1 + Multiset.replicate (n - 1) 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean#L67",
+      "used_by": [],
+      "uses": [
+        "Catalogue.DicyclicGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ]
     },
     "Catalogue.DicyclicGroups.isCommutative_one": {
       "display_name": "Catalogue.DicyclicGroups.isCommutative_one",
@@ -227,7 +337,7 @@
       "sha256": "a6df30f0729b227ff3313c659735befe594f38b80b34679c16e4f684809a58a8",
       "signature": "Catalogue.DicyclicGroups.isCommutative_one : Catalogue.Properties.IsCommutative (Catalogue.DicyclicGroups 1)",
       "source": "/-- The group `Dic_1` of order four is abelian. -/\ntheorem isCommutative_one : IsCommutative (DicyclicGroups 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L84",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L84",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -266,7 +376,7 @@
       "sha256": "4dc424919ecf1705e1e1fc71cf98c6a4c613db1714c2d1030cf7cb72d4104c13",
       "signature": "Catalogue.DicyclicGroups.isCyclicGroup_one : Catalogue.Properties.IsCyclicGroup (Catalogue.DicyclicGroups 1)",
       "source": "/-- The group `Dic_1` of order four is cyclic. -/\ntheorem isCyclicGroup_one : IsCyclicGroup (DicyclicGroups 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L80",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L80",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -322,7 +432,7 @@
       "sha256": "b4f1382eb8fa6d00327087c039b5af9122bb912b613614082540aa0b59263a9f",
       "signature": "Catalogue.DicyclicGroups.isNilpotentGroup (k : ℕ) :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.DicyclicGroups (2 ^ k))",
       "source": "/-- Let `k ≥ 0`. Then `Dic_{2^k}` is nilpotent, since it is a finite `2`-group. -/\ntheorem isNilpotentGroup (k : ℕ) : IsNilpotentGroup (DicyclicGroups (2 ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L113",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L113",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -382,7 +492,7 @@
       "sha256": "73b6f7206e38b7187222a69df49df695ae6a800f6bb4dc4e5f298f20111bd421",
       "signature": "Catalogue.DicyclicGroups.isPGroup (k : ℕ) : IsPGroup 2 (Catalogue.DicyclicGroups (2 ^ k))",
       "source": "/-- Let `k ≥ 0`. Then `Dic_{2^k}` of order `2^{k+2}` is a `2`-group. -/\ntheorem isPGroup (k : ℕ) : IsPGroup 2 (DicyclicGroups (2 ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L109",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L109",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups"
@@ -421,7 +531,7 @@
       "sha256": "0e99df0c80056c67f8f8e4693c290eb0a03c624da3d6b2959b01054c2be10744",
       "signature": "Catalogue.DicyclicGroups.isSolvableGroup (n : ℕ) [NeZero n] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `Dic_n` is solvable. -/\ntheorem isSolvableGroup [NeZero n] : IsSolvableGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L123",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L123",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -461,7 +571,7 @@
       "sha256": "5dda1eae5a53e5314ff75cbd1c0f0085463baf04ccb9ec034e1c1ae9ddbbd079",
       "signature": "Catalogue.DicyclicGroups.isSupersolvableGroup (n : ℕ) [NeZero n] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `Dic_n` is supersolvable: the cyclic normal subgroup `⟨a⟩` has a cyclic\nquotient. -/\ntheorem isSupersolvableGroup [NeZero n] : IsSupersolvableGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L118",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L118",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -509,7 +619,7 @@
       "sha256": "2b80c1b1efa20b5f09ff13c9157a89a1eeb07d691bdc425be958a65ecbbb51ab",
       "signature": "Catalogue.DicyclicGroups.not_isCommutative (n : ℕ) (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 2`. Then `Dic_n` is not abelian. -/\ntheorem not_isCommutative (hn : 2 ≤ n) : ¬ IsCommutative (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L101",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L101",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -560,7 +670,7 @@
       "sha256": "3dd174fb5e0cf7fd029ae5a65c8ab47f080346a6edfc4f1cf9e5d017e91c377b",
       "signature": "Catalogue.DicyclicGroups.not_isCyclicGroup (n : ℕ) (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 2`. Then `Dic_n` is not cyclic. -/\ntheorem not_isCyclicGroup (hn : 2 ≤ n) : ¬ IsCyclicGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L105",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L105",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -608,7 +718,7 @@
       "sha256": "e2b780098f14be08a834f94e2a7175c9e66074dc2347c0bd5b0627f44db60b1b",
       "signature": "Catalogue.DicyclicGroups.not_isPerfectGroup (n : ℕ) (_hn : 1 ≤ n) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the dicyclic group `Dic_n` is not perfect, since the sign maps it onto `ℤ/2`. -/\ntheorem not_isPerfectGroup (_hn : 1 ≤ n) : ¬ IsPerfectGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L135",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L135",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -656,7 +766,7 @@
       "sha256": "9dd08ec3c96f1a3eaec12fdab77fdc0c1d098b658aee96fbcd23d9c03365048a",
       "signature": "Catalogue.DicyclicGroups.not_isSimpleGroup (n : ℕ) [NeZero n] : ¬IsSimpleGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `Dic_n` is not simple: the kernel of the sign is a normal subgroup of index two,\nand it contains `a ≠ 1`. -/\ntheorem not_isSimpleGroup [NeZero n] : ¬ IsSimpleGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L127",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L127",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups"
@@ -699,7 +809,7 @@
       "sha256": "e1514e5c327c3c08db758f615bf5a5219a35e838891949eb1361887b75fef1e1",
       "signature": "Catalogue.DihedralGroupAlgebras.{u_1} (N : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The group algebra `R[D_N]` of the dihedral group of order `2N` over a commutative ring `R`:\nthe free `R`-module with basis `e_g` for `g ∈ D_N` and product `e_g e_h := e_{gh}`. -/\nabbrev DihedralGroupAlgebras (N : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (DihedralGroup N)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/DihedralGroupAlgebras.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/DihedralGroupAlgebras.lean#L20",
       "used_by": [
         "Catalogue.Properties.DihedralGroups.dihedralGroupAlgebras_algebraOf"
       ],
@@ -726,8 +836,10 @@
       "sha256": "77eeb152d9874c23142876c449195a097b0abf27786e327bfc74dfdaf7e4af0a",
       "signature": "Catalogue.DihedralGroups (n : ℕ) : Type",
       "source": "/-- The dihedral group `D_n` of order `2n`, as Mathlib's `DihedralGroup n`, generated by the rotation\n`r 1` and the reflection `sr 0`. -/\nabbrev DihedralGroups (n : ℕ) : Type := DihedralGroup n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/DihedralGroups.lean#L11",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/DihedralGroups.lean#L11",
       "used_by": [
+        "Catalogue.DihedralGroups.characterData_of_even",
+        "Catalogue.DihedralGroups.characterData_of_odd",
         "Catalogue.DihedralGroups.isCommutative",
         "Catalogue.DihedralGroups.isCyclicGroup_one",
         "Catalogue.DihedralGroups.isNilpotentGroup",
@@ -742,6 +854,198 @@
         "Catalogue.Properties.DihedralGroups.dihedralGroupAlgebras_algebraOf"
       ],
       "uses": []
+    },
+    "Catalogue.DihedralGroups.characterData_of_even": {
+      "display_name": "Catalogue.DihedralGroups.characterData_of_even",
+      "doc": "Let `n ≥ 2` be even. Then the dihedral group `D_n` of order `2n` has `(n + 6)/2` conjugacy\nclasses, and its irreducible complex characters are `4` of degree `1` and `(n - 2)/2` of\ndegree `2`. ",
+      "external": [
+        {
+          "name": "DihedralGroup.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Even",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 85,
+      "module": "Catalogue.Properties.Characters.DihedralGroups",
+      "name": "Catalogue.DihedralGroups.characterData_of_even",
+      "private": false,
+      "sha256": "f47a7a83e9b60b0884648d068a930e3a4115940aeb69ee13ef09a4584749f3e2",
+      "signature": "Catalogue.DihedralGroups.characterData_of_even (n : ℕ) [NeZero n] (hn : Even n) :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.DihedralGroups n) ((n + 6) / 2)\n    (Multiset.replicate 4 1 + Multiset.replicate ((n - 2) / 2) 2)",
+      "source": "/-- Let `n ≥ 2` be even. Then the dihedral group `D_n` of order `2n` has `(n + 6)/2` conjugacy\nclasses, and its irreducible complex characters are `4` of degree `1` and `(n - 2)/2` of\ndegree `2`. -/\ntheorem characterData_of_even (n : ℕ) [NeZero n] (hn : Even n) :\n    CharacterData (DihedralGroups n) ((n + 6) / 2)\n      (Multiset.replicate 4 1 + Multiset.replicate ((n - 2) / 2) 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DihedralGroups.lean#L85",
+      "used_by": [],
+      "uses": [
+        "Catalogue.DihedralGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ]
+    },
+    "Catalogue.DihedralGroups.characterData_of_odd": {
+      "display_name": "Catalogue.DihedralGroups.characterData_of_odd",
+      "doc": "Let `n` be odd. Then the dihedral group `D_n` of order `2n` has `(n + 3)/2` conjugacy classes,\nand its irreducible complex characters are `2` of degree `1` and `(n - 1)/2` of degree `2`. ",
+      "external": [
+        {
+          "name": "DihedralGroup.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Odd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 71,
+      "module": "Catalogue.Properties.Characters.DihedralGroups",
+      "name": "Catalogue.DihedralGroups.characterData_of_odd",
+      "private": false,
+      "sha256": "28efe3023c1edc42dbc8a35f4b8fbd47cff87fad53704bbfe21d25ab439e94ea",
+      "signature": "Catalogue.DihedralGroups.characterData_of_odd (n : ℕ) (hn : Odd n) :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.DihedralGroups n) ((n + 3) / 2)\n    (Multiset.replicate 2 1 + Multiset.replicate ((n - 1) / 2) 2)",
+      "source": "/-- Let `n` be odd. Then the dihedral group `D_n` of order `2n` has `(n + 3)/2` conjugacy classes,\nand its irreducible complex characters are `2` of degree `1` and `(n - 1)/2` of degree `2`. -/\ntheorem characterData_of_odd (n : ℕ) (hn : Odd n) :\n    CharacterData (DihedralGroups n) ((n + 3) / 2)\n      (Multiset.replicate 2 1 + Multiset.replicate ((n - 1) / 2) 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DihedralGroups.lean#L71",
+      "used_by": [],
+      "uses": [
+        "Catalogue.DihedralGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ]
     },
     "Catalogue.DihedralGroups.isCommutative": {
       "display_name": "Catalogue.DihedralGroups.isCommutative",
@@ -780,7 +1084,7 @@
       "sha256": "26440bf8c4c75c3c8718ca91681baf72131af45d857562feadd72b997b5e9f48",
       "signature": "Catalogue.DihedralGroups.isCommutative (n : ℕ) (hn1 : 1 ≤ n) (hn : n ≤ 2) :\n  Catalogue.Properties.IsCommutative (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 1` and `n ≤ 2`. Then `D_n` is abelian. -/\ntheorem isCommutative (hn1 : 1 ≤ n) (hn : n ≤ 2) : IsCommutative (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L62",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L62",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -819,7 +1123,7 @@
       "sha256": "354f528ded0774d7260e752d70cabcea67d6e501a021ab7a7cff0ab0d9d0c432",
       "signature": "Catalogue.DihedralGroups.isCyclicGroup_one : Catalogue.Properties.IsCyclicGroup (Catalogue.DihedralGroups 1)",
       "source": "/-- The group `D_1` of order two is cyclic. -/\ntheorem isCyclicGroup_one : IsCyclicGroup (DihedralGroups 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L70",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L70",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -875,7 +1179,7 @@
       "sha256": "d3f499440b197fcf437f1dc8c82c5ca40cd288f8e7b7518f89867ea80f784f26",
       "signature": "Catalogue.DihedralGroups.isNilpotentGroup (k : ℕ) :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.DihedralGroups (2 ^ k))",
       "source": "/-- Let `k ≥ 0`. Then `D_{2^k}` is nilpotent, since it is a finite `2`-group. -/\ntheorem isNilpotentGroup (k : ℕ) : IsNilpotentGroup (DihedralGroups (2 ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L82",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L82",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -935,7 +1239,7 @@
       "sha256": "1064db5960ea0be53c05eff53be62d75064e05b92d0236b715a3c21f9d55fd01",
       "signature": "Catalogue.DihedralGroups.isPGroup (k : ℕ) : IsPGroup 2 (Catalogue.DihedralGroups (2 ^ k))",
       "source": "/-- Let `k ≥ 0`. Then `D_{2^k}` of order `2^{k+1}` is a `2`-group. -/\ntheorem isPGroup (k : ℕ) : IsPGroup 2 (DihedralGroups (2 ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L78",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups"
@@ -974,7 +1278,7 @@
       "sha256": "af797fca6e5ef2583af942761e2b5953cbec25c1f3662f89689bc5a1a849327a",
       "signature": "Catalogue.DihedralGroups.isSimpleGroup_one : IsSimpleGroup (Catalogue.DihedralGroups 1)",
       "source": "/-- The group `D_1` of order two is simple. -/\ntheorem isSimpleGroup_one : IsSimpleGroup (DihedralGroups 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L96",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L96",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups"
@@ -1017,7 +1321,7 @@
       "sha256": "c9e9afcd429672ee45cfbcaee1c6d62e1c2e30782189ab6de9a03f32ab357efd",
       "signature": "Catalogue.DihedralGroups.isSolvableGroup (n : ℕ) (hn : 1 ≤ n) :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `D_n` is solvable. -/\ntheorem isSolvableGroup (hn : 1 ≤ n) : IsSolvableGroup (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L92",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L92",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -1061,7 +1365,7 @@
       "sha256": "ae8995eb827c22217e8c2e4181504d7f94848d5ef92431eb185ec37a775cb34e",
       "signature": "Catalogue.DihedralGroups.isSupersolvableGroup (n : ℕ) (_hn : 1 ≤ n) :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `D_n` is supersolvable: the cyclic normal subgroup `⟨r⟩` has a cyclic\nquotient. -/\ntheorem isSupersolvableGroup (_hn : 1 ≤ n) : IsSupersolvableGroup (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L87",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L87",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -1109,7 +1413,7 @@
       "sha256": "108105f4319ff09f52b99770a656cb74dbbb5b4c73261b8b52b4dc75cecaac66",
       "signature": "Catalogue.DihedralGroups.not_isCommutative (n : ℕ) (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `D_n` is not abelian. -/\ntheorem not_isCommutative (hn : 3 ≤ n) : ¬ IsCommutative (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L66",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L66",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -1160,7 +1464,7 @@
       "sha256": "cb37be19ea26800a95411fa48ed74e8a7ef117f5c05a4aff2b7fb3cdf15384e1",
       "signature": "Catalogue.DihedralGroups.not_isCyclicGroup (n : ℕ) (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 2`. Then `D_n` is not cyclic. -/\ntheorem not_isCyclicGroup (hn : 2 ≤ n) : ¬ IsCyclicGroup (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L74",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L74",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -1208,7 +1512,7 @@
       "sha256": "d6bca48210d5bced866247cafbb9d1c7d03ed8b9ef064301af7e619d3fccf462",
       "signature": "Catalogue.DihedralGroups.not_isPerfectGroup (n : ℕ) (_hn : 1 ≤ n) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the dihedral group `D_n` is not perfect, since the sign maps it onto `ℤ/2`. -/\ntheorem not_isPerfectGroup (_hn : 1 ≤ n) : ¬ IsPerfectGroup (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L112",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L112",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups",
@@ -1260,7 +1564,7 @@
       "sha256": "a93a1c995939dafa277e2aa02067fcc2905b6a8417915bda9d874c28c0bb453a",
       "signature": "Catalogue.DihedralGroups.not_isSimpleGroup (n : ℕ) (hn : 2 ≤ n) : ¬IsSimpleGroup (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 2`. Then `D_n` is not simple: the rotation subgroup `⟨r⟩` of index two is normal, proper,\nand nontrivial. -/\ntheorem not_isSimpleGroup (hn : 2 ≤ n) : ¬ IsSimpleGroup (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L101",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L101",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroups"
@@ -1299,7 +1603,7 @@
       "sha256": "4448ac1a82d8c232a3e63d57eb113f65fa3ca870b917a3aadcf389ab1d764636",
       "signature": "Catalogue.GeneralizedDihedralGroupAlgebras.{u_1, u_2} (A : Type u_1) [AddCommGroup A] (R : Type u_2) [CommRing R] :\n  Type (max u_1 u_2)",
       "source": "/-- The group algebra `R[G]` of the generalized dihedral group `Dih(A)` over a commutative ring `R`: the free `R`-module with basis `e_g` for the elements `g` of the group and the product `e_g e_h := e_{gh}`. -/\nabbrev GeneralizedDihedralGroupAlgebras (A : Type*) [AddCommGroup A] (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroupAlgebras.lean#L14",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroupAlgebras.lean#L14",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras.algebraOf",
         "Catalogue.GeneralizedDihedralGroupAlgebras.isAssociative",
@@ -1373,7 +1677,7 @@
       "sha256": "27a4c7b18a481263dfe3bafe944b95565c346630d38a5c27ef024babeeecf8ab",
       "signature": "Catalogue.GeneralizedDihedralGroupAlgebras.algebraOf.{u_1, u_2} (A : Type u_1) [AddCommGroup A] (R : Type u_2)\n  [CommRing R] :\n  Nonempty\n    (Catalogue.GeneralizedDihedralGroupAlgebras A R ≃ₐ[R] MonoidAlgebra R (Catalogue.GeneralizedDihedralGroups A))",
       "source": "/-- Let `R` be a commutative ring. Then the algebra `R[\\mathrm{Dih}(A)]` of record O000761 is, as an `R`-algebra,\nthe group algebra of the group `\\mathrm{Dih}(A)` of record O000706. -/\ntheorem algebraOf (R : Type*) [CommRing R] :\n    Nonempty (GeneralizedDihedralGroupAlgebras A R ≃ₐ[R] MonoidAlgebra R (GeneralizedDihedralGroups A))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L18",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroupAlgebras",
@@ -1414,7 +1718,7 @@
       "sha256": "e2557b2d6fba3a101436cbbf7aaaae03bfb73f01e19be8b6c41f5dea9f5c39cf",
       "signature": "Catalogue.GeneralizedDihedralGroupAlgebras.isAssociative.{u_1, u_2} (A : Type u_1) [AddCommGroup A] (R : Type u_2)\n  [CommRing R] : Catalogue.Properties.IsAssociative (Catalogue.GeneralizedDihedralGroupAlgebras A R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{Dih}(A)]` is associative. -/\ntheorem isAssociative (R : Type*) [CommRing R] : IsAssociative (GeneralizedDihedralGroupAlgebras A R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L29",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L29",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroupAlgebras",
@@ -1516,7 +1820,7 @@
       "sha256": "fb28c56f08a81a4a8658fc051a7d959fac1da4ca603a49cafaa592cf4871aeec",
       "signature": "Catalogue.GeneralizedDihedralGroupAlgebras.isCommutative.{u_1, u_2} (A : Type u_1) [AddCommGroup A] [Finite A]\n  (h : ∀ (a : A), a + a = 0) (R : Type u_2) [CommRing R] :\n  Catalogue.Properties.IsCommutative (Catalogue.GeneralizedDihedralGroupAlgebras A R)",
       "source": "/-- Let `A` be a finite abelian group with `2a = 0` for every `a ∈ A`, and let `R` be a commutative\nring. Then the group algebra `R[Dih(A)]` is commutative. -/\ntheorem isCommutative [Finite A] (h : ∀ a : A, a + a = 0) (R : Type*) [CommRing R] :\n    IsCommutative (GeneralizedDihedralGroupAlgebras A R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L45",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L45",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroupAlgebras",
@@ -1594,7 +1898,7 @@
       "sha256": "08cd46df8affa5fe2887b6bc736da0c319fedded962f4ad3b3babe4b1f343716",
       "signature": "Catalogue.GeneralizedDihedralGroupAlgebras.isFrobenius.{u_1, u_2} (A : Type u_1) [AddCommGroup A] [Fintype A]\n  (F : Type u_2) [Field F] : Catalogue.Properties.IsFrobenius F (Catalogue.GeneralizedDihedralGroupAlgebras A F)",
       "source": "/-- Let `A` be a finite abelian group, and let `F` be a field. Then the group algebra `F[\\mathrm{Dih}(A)]` is Frobenius, with the linear\nform taking the coefficient of `e_1`. -/\ntheorem isFrobenius [Fintype A] (F : Type*) [Field F] : IsFrobenius F (GeneralizedDihedralGroupAlgebras A F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L40",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroupAlgebras",
@@ -1704,7 +2008,7 @@
       "sha256": "602b26db46c6934c64e28d8e30bcb06f57db57287b0890ca0eee12abb17c90f0",
       "signature": "Catalogue.GeneralizedDihedralGroupAlgebras.isSemisimple.{u_1, u_2} (A : Type u_1) [AddCommGroup A] [Fintype A]\n  (F : Type u_2) [Field F] (h : ↑(Nat.card (Catalogue.GeneralizedDihedralGroups A)) ≠ 0) :\n  Catalogue.Properties.IsSemisimple (Catalogue.GeneralizedDihedralGroupAlgebras A F)",
       "source": "/-- Let `A` be a finite abelian group, and let `F` be a field in which the order of the group `\\mathrm{Dih}(A)` is not zero. Then the\ngroup algebra `F[\\mathrm{Dih}(A)]` is semisimple, by Maschke's theorem. -/\ntheorem isSemisimple [Fintype A] (F : Type*) [Field F] (h : (Nat.card (GeneralizedDihedralGroups A) : F) ≠ 0) :\n    IsSemisimple (GeneralizedDihedralGroupAlgebras A F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L33",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L33",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroupAlgebras",
@@ -1746,7 +2050,7 @@
       "sha256": "0e34b5dc3a9e3560fb7f154a7fbbbcea9ecabe4bea848f7469f0261c32d3ed77",
       "signature": "Catalogue.GeneralizedDihedralGroupAlgebras.isUnital.{u_1, u_2} (A : Type u_1) [AddCommGroup A] (R : Type u_2)\n  [CommRing R] : Catalogue.Properties.IsUnital (Catalogue.GeneralizedDihedralGroupAlgebras A R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{Dih}(A)]` is unital, with identity\n`e_1`. -/\ntheorem isUnital (R : Type*) [CommRing R] : Properties.IsUnital (GeneralizedDihedralGroupAlgebras A R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroupAlgebras.lean#L24",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroupAlgebras",
@@ -1784,7 +2088,7 @@
       "sha256": "07c48c6579e9d4ff5d6957a7b2e259f81f78e04f516e4aa8bcb891ee3369b5c6",
       "signature": "Catalogue.GeneralizedDihedralGroups.{u_1} (A : Type u_1) : Type u_1",
       "source": "/-- The element `a s^b` of the generalized dihedral group `Dih(A)`, for `a : A` and `b : ZMod 2`. -/\n@[ext]\nstructure GeneralizedDihedralGroups (A : Type*) where\n  /-- The component `a` in `A`. -/\n  a : A\n  /-- The exponent `b` of the involution `s`, modulo `2`. -/\n  b : ZMod 2\n  deriving DecidableEq",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroups.lean#L13",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroups.lean#L13",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras",
         "Catalogue.GeneralizedDihedralGroupAlgebras.algebraOf",
@@ -1898,7 +2202,7 @@
       "sha256": "a13b9a553535b0081cc6bdfd3a582a0873d46231c8d549aa30969a72c607e2ab",
       "signature": "Catalogue.GeneralizedDihedralGroups.act.{u_1} {A : Type u_1} [AddCommGroup A] (b : ZMod 2) (a : A) : A",
       "source": "/-- The action `a ↦ (-1)^b a` of `s^b` on `A`. -/\ndef act (b : ZMod 2) (a : A) : A := if b = 0 then a else -a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroups.lean#L26",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroups.lean#L26",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroups.instInv",
         "Catalogue.GeneralizedDihedralGroups.instMul"
@@ -1954,7 +2258,7 @@
       "sha256": "e962157faf6fe2d6326d2ef375f0a1a9e65f349f926f689c6b0cefcb85192829",
       "signature": "Catalogue.GeneralizedDihedralGroups.instGroup.{u_1} {A : Type u_1} [AddCommGroup A] :\n  Group (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- The generalized dihedral group of `A` is a group. -/\ninstance : Group (GeneralizedDihedralGroups A) :=\n  Group.ofLeftAxioms\n    (fun x y z => by\n      ext\n      · simp only [mul_a, mul_b, act_add, act_act, add_assoc]\n      · simp only [mul_b, add_assoc])\n    (fun x => by\n      ext\n      · show 0 + act 0 x.a = x.a\n        simp [act]\n      · show (0 : ZMod 2) + x.b = x.b\n        simp)\n    (fun x => by\n      ext\n      · show -act x.b x.a + act x.b x.a = 0\n        abel\n      · show x.b + x.b = 0\n        exact (by decide : ∀ b : ZMod 2, b + b = 0) x.b)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroups.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroups.lean#L53",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras.algebraOf",
         "Catalogue.GeneralizedDihedralGroupAlgebras.isSemisimple",
@@ -2019,7 +2323,7 @@
       "sha256": "6e5a7ae608fff59b14bf5fb1a095c1a0d3cc6b70a915a36a7bb893dc2409fc9d",
       "signature": "Catalogue.GeneralizedDihedralGroups.instInv.{u_1} {A : Type u_1} [AddCommGroup A] :\n  Inv (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- The inverse `(a, b)⁻¹ := (-(-1)^b a, b)`. -/\ninstance : Inv (GeneralizedDihedralGroups A) := ⟨fun x => ⟨-act x.b x.a, x.b⟩⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroups.lean#L44",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroups.lean#L44",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroups.instGroup"
       ],
@@ -2113,7 +2417,7 @@
       "sha256": "2a87a519af7f4e6fe9559a7ae08fe528efe9c0526f81ddcfed07bc26b3c7ebf8",
       "signature": "Catalogue.GeneralizedDihedralGroups.instMul.{u_1} {A : Type u_1} [AddCommGroup A] :\n  Mul (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- The product `(a, b)(a', b') := (a + (-1)^b a', b + b')`. -/\ninstance : Mul (GeneralizedDihedralGroups A) := ⟨fun x y => ⟨x.a + act x.b y.a, x.b + y.b⟩⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroups.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroups.lean#L38",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras.isAssociative",
         "Catalogue.GeneralizedDihedralGroupAlgebras.isCommutative",
@@ -2212,7 +2516,7 @@
       "sha256": "374b62467a93878e319c28c11b952c9b23e3133e2604d0166973ef133844e03b",
       "signature": "Catalogue.GeneralizedDihedralGroups.instOne.{u_1} {A : Type u_1} [AddCommGroup A] :\n  One (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- The identity `(0, 0)`. -/\ninstance : One (GeneralizedDihedralGroups A) := ⟨⟨0, 0⟩⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroups.lean#L41",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroups.lean#L41",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroups.instGroup"
       ],
@@ -2297,7 +2601,7 @@
       "sha256": "742ed93501b1e60786d690147255e0d844f381ad1977e493b967f27d2abe460a",
       "signature": "Catalogue.GeneralizedDihedralGroups.isCommutative.{u_1} (A : Type u_1) [AddCommGroup A] [Finite A]\n  (h : ∀ (a : A), a + a = 0) : Catalogue.Properties.IsCommutative (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- Let `A` be finite with `2a = 0` for every `a ∈ A`. Then `Dih(A)` is abelian. -/\ntheorem isCommutative [Finite A] (h : ∀ a : A, a + a = 0) : IsCommutative (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L83",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L83",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroups",
@@ -2366,7 +2670,7 @@
       "sha256": "bba09a866aad4e2df07d62e441702effc02515ce551d7c0e2cef9e31997fd954",
       "signature": "Catalogue.GeneralizedDihedralGroups.isNilpotentGroup.{u_1} (A : Type u_1) [AddCommGroup A] [Fintype A] (m : ℕ)\n  (hA : Nat.card A = 2 ^ m) : Catalogue.Properties.IsNilpotentGroup (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- Let `A` be finite of order `2^m`. Then `Dih(A)` is nilpotent, since it is a finite `2`-group. -/\ntheorem isNilpotentGroup [Fintype A] (m : ℕ) (hA : Nat.card A = 2 ^ m) :\n    IsNilpotentGroup (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L155",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L155",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroups",
@@ -2395,7 +2699,7 @@
       "sha256": "9e8d8d8d1ffcb0d4217def15ab7b3eeebba1b2e0710f7766e79239b101757899",
       "signature": "Catalogue.GeneralizedDihedralGroups.isSolvableGroup.{u_1} (A : Type u_1) [AddCommGroup A] [Finite A] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- Let `A` be finite. Then `Dih(A)` is solvable: the kernel of the sign is the abelian group `A`, and the image\n`ℤ/2` is abelian. -/\ntheorem isSolvableGroup [Finite A] : IsSolvableGroup (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L87",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L87",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroups",
@@ -2424,7 +2728,7 @@
       "sha256": "6b69c457cb6d0bf58a6ff9ea6514f19809f2fc4b3f9bbe07687a7e9fdeb7a512",
       "signature": "Catalogue.GeneralizedDihedralGroups.isSupersolvableGroup.{u_1} (A : Type u_1) [AddCommGroup A] [Fintype A] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- Let `A` be finite. Then `Dih(A)` is supersolvable: every subgroup of `A` is normal in `Dih(A)`,\nsince conjugation acts on `A` by `±1`, so the subgroups generated by the first `j` elements of `A`\nfollowed by `Dih(A)` form a normal series with cyclic factors. -/\ntheorem isSupersolvableGroup [Fintype A] : IsSupersolvableGroup (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L94",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L94",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroups",
@@ -2457,7 +2761,7 @@
       "sha256": "58e470efef185d33746250173258da420e84d561dcf63fa769574a9824ac9a63",
       "signature": "Catalogue.GeneralizedDihedralGroups.not_isPerfectGroup.{u_1} (A : Type u_1) [AddCommGroup A] [Finite A] :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- Let `A` be finite. Then `Dih(A)` is not perfect, since the sign maps it onto `ℤ/2`. -/\ntheorem not_isPerfectGroup [Finite A] : ¬ IsPerfectGroup (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L161",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L161",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedDihedralGroups",
@@ -2522,8 +2826,9 @@
       "sha256": "cd82f98cc631b5ea2c30ffe9246a42be44205ddb53f3a6ff09286d3c74e75621",
       "signature": "Catalogue.GeneralizedQuaternionGroups (n : ℕ) : Type",
       "source": "/-- The generalized quaternion group `Q_{2^n}` of order `2^n` for `n ≥ 3`: the dicyclic group\n`Dic_{2^{n-2}}`. -/\nabbrev GeneralizedQuaternionGroups (n : ℕ) : Type := DicyclicGroups (2 ^ (n - 2))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedQuaternionGroups.lean#L9",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedQuaternionGroups.lean#L9",
       "used_by": [
+        "Catalogue.GeneralizedQuaternionGroups.characterData",
         "Catalogue.GeneralizedQuaternionGroups.isNilpotentGroup",
         "Catalogue.GeneralizedQuaternionGroups.isPGroup",
         "Catalogue.GeneralizedQuaternionGroups.isSolvableGroup",
@@ -2536,6 +2841,98 @@
       ],
       "uses": [
         "Catalogue.DicyclicGroups"
+      ]
+    },
+    "Catalogue.GeneralizedQuaternionGroups.characterData": {
+      "display_name": "Catalogue.GeneralizedQuaternionGroups.characterData",
+      "doc": "Let `n ≥ 3`. Then the generalized quaternion group `Q_{2^n}` of order `2^n` has `2^{n-2} + 3`\nconjugacy classes, and its irreducible complex characters are `4` of degree `1` and `2^{n-2} - 1`\nof degree `2`. The statement holds for the Lean group `Dic_{2^{n-2}}` at every `n`. ",
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "QuaternionGroup.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 87,
+      "module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "name": "Catalogue.GeneralizedQuaternionGroups.characterData",
+      "private": false,
+      "sha256": "f1249e707a06b96f27781b9dd2b6410aea70b785520078a4442a4fb9a3512b10",
+      "signature": "Catalogue.GeneralizedQuaternionGroups.characterData (n : ℕ) :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.GeneralizedQuaternionGroups n) (2 ^ (n - 2) + 3)\n    (Multiset.replicate 4 1 + Multiset.replicate (2 ^ (n - 2) - 1) 2)",
+      "source": "/-- Let `n ≥ 3`. Then the generalized quaternion group `Q_{2^n}` of order `2^n` has `2^{n-2} + 3`\nconjugacy classes, and its irreducible complex characters are `4` of degree `1` and `2^{n-2} - 1`\nof degree `2`. The statement holds for the Lean group `Dic_{2^{n-2}}` at every `n`. -/\ntheorem characterData (n : ℕ) :\n    CharacterData (GeneralizedQuaternionGroups n) (2 ^ (n - 2) + 3)\n      (Multiset.replicate 4 1 + Multiset.replicate (2 ^ (n - 2) - 1) 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean#L87",
+      "used_by": [],
+      "uses": [
+        "Catalogue.GeneralizedQuaternionGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
       ]
     },
     "Catalogue.GeneralizedQuaternionGroups.isNilpotentGroup": {
@@ -2607,7 +3004,7 @@
       "sha256": "e2999e6dfc2d272ee7272ebf622a9d82aec03c3defc53db3c9f080bef3638a76",
       "signature": "Catalogue.GeneralizedQuaternionGroups.isNilpotentGroup (n : ℕ) (_hn : 3 ≤ n) :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is nilpotent, since it is a finite `2`-group. -/\ntheorem isNilpotentGroup (_hn : 3 ≤ n) : IsNilpotentGroup (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L38",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups",
@@ -2687,7 +3084,7 @@
       "sha256": "c83ab23ceb1ed44265a9521658dba28f4c99a7c57f8a71bf27fdddeab26f55ae",
       "signature": "Catalogue.GeneralizedQuaternionGroups.isPGroup (n : ℕ) (hn : 3 ≤ n) :\n  IsPGroup 2 (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is a `2`-group, since its order is `2^n`. -/\ntheorem isPGroup (hn : 3 ≤ n) : IsPGroup 2 (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L34",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups"
@@ -2762,7 +3159,7 @@
       "sha256": "714a7eba4157d57de2ed1c1567d8e32dea85f2106fbb79b5d3aa20ea3ea8756b",
       "signature": "Catalogue.GeneralizedQuaternionGroups.isSolvableGroup (n : ℕ) (_hn : 3 ≤ n) :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is solvable. -/\ntheorem isSolvableGroup (_hn : 3 ≤ n) : IsSolvableGroup (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L46",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups",
@@ -2838,7 +3235,7 @@
       "sha256": "3f721da127576d6da9b765bc1d07615fee6b7301d170b1bb2770230cdc92cf5e",
       "signature": "Catalogue.GeneralizedQuaternionGroups.isSupersolvableGroup (n : ℕ) (_hn : 3 ≤ n) :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is supersolvable. -/\ntheorem isSupersolvableGroup (_hn : 3 ≤ n) : IsSupersolvableGroup (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L42",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L42",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups",
@@ -2918,7 +3315,7 @@
       "sha256": "9876947c0cc05986434f912a2f7fe2080331dbda78aa559c02090222fcc3e27d",
       "signature": "Catalogue.GeneralizedQuaternionGroups.not_isCommutative (n : ℕ) (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is not abelian. -/\ntheorem not_isCommutative (hn : 3 ≤ n) : ¬ IsCommutative (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L26",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L26",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups",
@@ -3001,7 +3398,7 @@
       "sha256": "93cdd8acf27bb437f34d1447623856105313252f8391209b1da1bd13a9d54405",
       "signature": "Catalogue.GeneralizedQuaternionGroups.not_isCyclicGroup (n : ℕ) (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is not cyclic. -/\ntheorem not_isCyclicGroup (hn : 3 ≤ n) : ¬ IsCyclicGroup (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L30",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L30",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups",
@@ -3081,7 +3478,7 @@
       "sha256": "97658d86e55f490eb869423e99c622b57e805a212fc08c939c02542d132f6b58",
       "signature": "Catalogue.GeneralizedQuaternionGroups.not_isPerfectGroup (n : ℕ) (_hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is not perfect. -/\ntheorem not_isPerfectGroup (_hn : 3 ≤ n) : ¬ IsPerfectGroup (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L54",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups",
@@ -3165,7 +3562,7 @@
       "sha256": "be0b2fddbadaa55ae2a282a0ba5d7490bb0dbdc0198348172a0c1320bc3434f3",
       "signature": "Catalogue.GeneralizedQuaternionGroups.not_isSimpleGroup (n : ℕ) (_hn : 3 ≤ n) :\n  ¬IsSimpleGroup (Catalogue.GeneralizedQuaternionGroups n)",
       "source": "/-- Let `n ≥ 3`. Then `Q_{2^n}` is not simple. -/\ntheorem not_isSimpleGroup (_hn : 3 ≤ n) : ¬ IsSimpleGroup (GeneralizedQuaternionGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L50",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L50",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups"
@@ -3196,7 +3593,7 @@
       "sha256": "40081c8487b0eff6f77a6c940cab5bd18fc257a6c9a5e0dc1d2f75988cd1c001",
       "signature": "Catalogue.MetacyclicGroups (m n r t : ℕ) : Type",
       "source": "/-- The element `a^i b^j` of the metacyclic group with the parameters `m, n, r, t`, for `i : ZMod m`\nand `j : Fin n`. -/\n@[ext]\nstructure MetacyclicGroups (m n r t : ℕ) where\n  /-- The exponent `i` of `a`, modulo `m`. -/\n  i : ZMod m\n  /-- The exponent `j` of `b`, with `0 ≤ j < n`. -/\n  j : Fin n\n  deriving DecidableEq",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/MetacyclicGroups.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/MetacyclicGroups.lean#L17",
       "used_by": [
         "Catalogue.MetacyclicGroups.instGroup",
         "Catalogue.MetacyclicGroups.instInvOfNeZeroNat",
@@ -3311,7 +3708,7 @@
       "sha256": "4022bcb3e6b969fe331983250b17db7b43b34eba459fee373a2c7278d04e3ba1",
       "signature": "Catalogue.MetacyclicGroups.carry (m n t : ℕ) (j j' : Fin n) : ZMod m",
       "source": "/-- The carry `ε t` of a product `b^j b^{j'}`: `t` when `j + j' ≥ n` and `0` otherwise. -/\ndef carry (m n t : ℕ) (j j' : Fin n) : ZMod m := if n ≤ (j : ℕ) + j' then (t : ZMod m) else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/MetacyclicGroups.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/MetacyclicGroups.lean#L31",
       "used_by": [
         "Catalogue.MetacyclicGroups.instMulOfNeZeroNat"
       ],
@@ -3450,8 +3847,9 @@
       "sha256": "8c0e83ce6e7140d9852b3bcc811c011b6f2aaee675144057bc9ebf49046a304c",
       "signature": "Catalogue.MetacyclicGroups.instGroup {m n r t : ℕ} [NeZero n] [hr : Fact (↑r ^ n = 1)] [ht : Fact (↑t * ↑r = ↑t)] :\n  Group (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- The metacyclic group is a group when `r^n ≡ 1` and `t r ≡ t (mod m)`. -/\ninstance instGroup [NeZero n] [hr : Fact ((r : ZMod m) ^ n = 1)] [ht : Fact ((t : ZMod m) * r = t)] :\n    Group (MetacyclicGroups m n r t) :=\n  Group.ofLeftAxioms\n    (fun x y z => by\n      ext\n      · have hxy : (r : ZMod m) ^ ((x.j + y.j : Fin n) : ℕ) =\n            (r : ZMod m) ^ (x.j : ℕ) * (r : ZMod m) ^ (y.j : ℕ) := by\n          rw [Fin.val_add, ← pow_eq_pow_mod _ hr.out, pow_add]\n        simp only [mul_i, mul_j]\n        rw [hxy]\n        have key := carry_assoc (m := m) (t := t) x.j y.j z.j\n        have hc := pow_mul_carry ht.out (x.j : ℕ) y.j z.j\n        linear_combination key - hc\n      · simp only [mul_j, add_assoc])\n    (fun x => by\n      have hx := x.j.isLt\n      ext\n      · simp [mul_i, one_def, carry, show ¬ (n ≤ (x.j : ℕ)) by omega]\n      · simp [mul_j, one_def])\n    (fun x => by\n      have hx := x.j.isLt\n      by_cases h : x.j = 0\n      · have hinv : x⁻¹ = ⟨-x.i, 0⟩ := by\n          show (if h : x.j = 0 then _ else _) = _\n          simp [h]\n        rw [hinv]\n        ext\n        · simp [mul_i, carry, one_def]\n        · simp [mul_j, h, one_def]\n      · have hj := Fin.val_ne_iff.mpr h\n        simp only [Fin.val_zero] at hj\n        have hinv : x⁻¹ = ⟨-((r : ZMod m) ^ (n - (x.j : ℕ)) * (x.i + t)),\n            ⟨n - x.j, by omega⟩⟩ := by\n          show (if h : x.j = 0 then _ else _) = _\n          simp [h]\n        rw [hinv]\n        ext\n        · simp only [mul_i, one_def, carry]\n          simp only [show n ≤ n - (x.j : ℕ) + x.j by omega, ite_true]\n          have := t_mul_pow ht.out (n - (x.j : ℕ))\n          linear_combination -this\n        · simp only [mul_j, one_def]\n          simp only [Fin.val_add, Fin.val_zero]\n          rw [Nat.sub_add_cancel (by omega), Nat.mod_self])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/MetacyclicGroups.lean#L83",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/MetacyclicGroups.lean#L83",
       "used_by": [
+        "Catalogue.SemidihedralGroups.characterData",
         "Catalogue.SemidihedralGroups.isNilpotentGroup",
         "Catalogue.SemidihedralGroups.isPGroup",
         "Catalogue.SemidihedralGroups.isSolvableGroup",
@@ -3672,7 +4070,7 @@
       "sha256": "014d3c3c0fd24505ec95690a6ce014d93b1763b34cbceb1e5288b4f78152655d",
       "signature": "Catalogue.MetacyclicGroups.instInvOfNeZeroNat {m n r t : ℕ} [NeZero n] : Inv (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- The inverse: `(a^i)⁻¹ = a^{-i}`, and `(a^i b^j)⁻¹ := a^{-r^{n-j}(i + t)} b^{n-j}` for `j ≠ 0`. -/\ninstance [NeZero n] : Inv (MetacyclicGroups m n r t) :=\n  ⟨fun x => if h : x.j = 0 then ⟨-x.i, 0⟩ else\n    ⟨-((r : ZMod m) ^ (n - (x.j : ℕ)) * (x.i + t)), ⟨n - x.j, by\n      have := x.j.isLt\n      have h' := Fin.val_ne_iff.mpr h\n      simp only [Fin.val_zero] at h'\n      omega⟩⟩⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/MetacyclicGroups.lean#L41",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/MetacyclicGroups.lean#L41",
       "used_by": [
         "Catalogue.MetacyclicGroups.instGroup"
       ],
@@ -3813,7 +4211,7 @@
       "sha256": "9247871be3e2f0830c9551a732c2d2dd66d1d58d9c2cc320833f3f50e1481f8d",
       "signature": "Catalogue.MetacyclicGroups.instMulOfNeZeroNat {m n r t : ℕ} [NeZero n] : Mul (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- The product `a^i b^j · a^{i'} b^{j'} := a^{i + r^j i' + ε t} b^{j + j' - ε n}`. -/\ninstance [NeZero n] : Mul (MetacyclicGroups m n r t) :=\n  ⟨fun x y => ⟨x.i + (r : ZMod m) ^ (x.j : ℕ) * y.i + carry m n t x.j y.j, x.j + y.j⟩⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/MetacyclicGroups.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/MetacyclicGroups.lean#L34",
       "used_by": [
         "Catalogue.MetacyclicGroups.instGroup",
         "Catalogue.SemidihedralGroups.not_isCommutative"
@@ -3896,7 +4294,7 @@
       "sha256": "c68133c8ab5ff37df1081f4df8068ba24eacefcefcef51d269641f2fa1119195",
       "signature": "Catalogue.MetacyclicGroups.instOneOfNeZeroNat {m n r t : ℕ} [NeZero n] : One (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- The identity `a^0 b^0`. -/\ninstance [NeZero n] : One (MetacyclicGroups m n r t) := ⟨⟨0, 0⟩⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/MetacyclicGroups.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/MetacyclicGroups.lean#L38",
       "used_by": [
         "Catalogue.MetacyclicGroups.instGroup"
       ],
@@ -3973,7 +4371,7 @@
       "sha256": "3125324540886f7540993a2aede07b48e3a6feefab52196bb887482eb5d74d92",
       "signature": "Catalogue.Properties.DihedralGroups.dihedralGroupAlgebras_algebraOf.{u_1} (N : ℕ) (R : Type u_1) [CommRing R] :\n  Nonempty (Catalogue.DihedralGroupAlgebras N R ≃ₐ[R] MonoidAlgebra R (Catalogue.DihedralGroups N))",
       "source": "/-- Let `R` be a commutative ring. Then the dihedral group algebra `R[D_N]` of record O000358 is the\ngroup algebra of the dihedral group `D_N` of record O000705. -/\ntheorem dihedralGroupAlgebras_algebraOf (N : ℕ) (R : Type*) [CommRing R] :\n    Nonempty (DihedralGroupAlgebras N R ≃ₐ[R] MonoidAlgebra R (DihedralGroups N))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/DihedralGroups.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/DihedralGroups.lean#L15",
       "used_by": [],
       "uses": [
         "Catalogue.DihedralGroupAlgebras",
@@ -4057,7 +4455,7 @@
       "sha256": "1a262e6ad5f855577c71b14e2359292e0e42c934f05a553efaef2de4d9aecc91",
       "signature": "Catalogue.Properties.DihedralGroups.quaternionGroupAlgebra_algebraOf_dicyclic.{u_1} (R : Type u_1) [CommRing R] :\n  Nonempty (Catalogue.QuaternionGroupAlgebra R ≃ₐ[R] MonoidAlgebra R (Catalogue.DicyclicGroups 2))",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[Q_8]` of record O000359 is the group\nalgebra of the dicyclic group `Dic_2` of record O000707. -/\ntheorem quaternionGroupAlgebra_algebraOf_dicyclic (R : Type*) [CommRing R] :\n    Nonempty (QuaternionGroupAlgebra R ≃ₐ[R] MonoidAlgebra R (DicyclicGroups 2))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/DihedralGroups.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/DihedralGroups.lean#L20",
       "used_by": [],
       "uses": [
         "Catalogue.DicyclicGroups",
@@ -4173,7 +4571,7 @@
       "sha256": "0cbce35a4dde1106d9fd275e67a8097f9729f736265db3e81c89bbc1e8400107",
       "signature": "Catalogue.Properties.DihedralGroups.quaternionGroupAlgebra_algebraOf_generalizedQuaternion.{u_1} (R : Type u_1)\n  [CommRing R] :\n  Nonempty (Catalogue.QuaternionGroupAlgebra R ≃ₐ[R] MonoidAlgebra R (Catalogue.GeneralizedQuaternionGroups 3))",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[Q_8]` of record O000359 is the group\nalgebra of the generalized quaternion group `Q_8 = Q_{2^3}` of record O000708. -/\ntheorem quaternionGroupAlgebra_algebraOf_generalizedQuaternion (R : Type*) [CommRing R] :\n    Nonempty (QuaternionGroupAlgebra R ≃ₐ[R] MonoidAlgebra R (GeneralizedQuaternionGroups 3))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/DihedralGroups.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/DihedralGroups.lean#L25",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralizedQuaternionGroups",
@@ -4209,7 +4607,7 @@
       "sha256": "3a4a9bdbf6560eb4c07060542e9b78865dabdf56aa979137272962e816ff22f6",
       "signature": "Catalogue.Properties.IsAssociative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `associative`: `(xy)z = x(yz)` for all `x, y, z ∈ A`, which is Lean's\n`Std.Associative` for the product of `A`. -/\ndef IsAssociative (A : Type*) [Mul A] : Prop :=\n  Std.Associative (fun x y : A => x * y)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L59",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L59",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras.isAssociative"
       ],
@@ -4236,7 +4634,7 @@
       "sha256": "d9987f001b08752cc8faf5f7f070def34576cadbdce76615acf7dd441c961794",
       "signature": "Catalogue.Properties.IsCommutative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `commutative`: `xy = yx` for all `x, y ∈ A`, which is Mathlib's\n`IsMulCommutative A`. -/\ndef IsCommutative (A : Type*) [Mul A] : Prop :=\n  IsMulCommutative A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L54",
       "used_by": [
         "Catalogue.DicyclicGroups.isCommutative_one",
         "Catalogue.DicyclicGroups.not_isCommutative",
@@ -4282,7 +4680,7 @@
       "sha256": "3504641b7b4b49998ef07020bb26fb515fec2231aad6eb08489ff19f04274f2a",
       "signature": "Catalogue.Properties.IsCyclicGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is cyclic when it is generated by a single element. -/\ndef IsCyclicGroup (G : Type*) [Group G] : Prop := IsCyclic G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L12",
       "used_by": [
         "Catalogue.DicyclicGroups.isCyclicGroup_one",
         "Catalogue.DicyclicGroups.not_isCyclicGroup",
@@ -4426,7 +4824,7 @@
       "sha256": "3da35a563f165f8fe936058cf92c70d49c156fe43fda5c64fabd616057fbf19c",
       "signature": "Catalogue.Properties.IsFrobenius.{u_1, u_2} (F : Type u_1) (A : Type u_2) [Field F] [Mul A] [AddCommGroup A]\n  [_root_.Module F A] : Prop",
       "source": "/-- The property `frobenius` over a field `F`: `A` has finite dimension over `F`, and for some\nlinear form `φ : A → F` the bilinear form `(a, b) ↦ φ(ab)` is nondegenerate, so that `φ(ab) = 0`\nfor every `b` forces `a = 0` and `φ(ab) = 0` for every `a` forces `b = 0`. -/\ndef IsFrobenius (F A : Type*) [Field F] [Mul A] [AddCommGroup A] [Module F A] : Prop :=\n  Module.Finite F A ∧ ∃ φ : A →ₗ[F] F,\n    (∀ a : A, (∀ b : A, φ (a * b) = 0) → a = 0) ∧ ∀ b : A, (∀ a : A, φ (a * b) = 0) → b = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L125",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L125",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras.isFrobenius"
       ],
@@ -4453,7 +4851,7 @@
       "sha256": "4b38aae713c298ba9b0f7781315883cb2d88e44d435d2e34ecd5c6ded168d360",
       "signature": "Catalogue.Properties.IsNilpotentGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is nilpotent when its upper central series reaches the whole group. -/\ndef IsNilpotentGroup (G : Type*) [Group G] : Prop := Group.IsNilpotent G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L15",
       "used_by": [
         "Catalogue.DicyclicGroups.isNilpotentGroup",
         "Catalogue.DihedralGroups.isNilpotentGroup",
@@ -4484,7 +4882,7 @@
       "sha256": "3c19853854311589f0abfd5415a586d328f655fbc7438abee1789da266c70f64",
       "signature": "Catalogue.Properties.IsPerfectGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is perfect when its commutator subgroup is the whole group. -/\ndef IsPerfectGroup (G : Type*) [Group G] : Prop := Group.IsPerfect G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L31",
       "used_by": [
         "Catalogue.DicyclicGroups.not_isPerfectGroup",
         "Catalogue.DihedralGroups.not_isPerfectGroup",
@@ -4515,7 +4913,7 @@
       "sha256": "bdedc0249c52e2b5d570087f922a20212790e7d5f56542bf842e612c08aa45f9",
       "signature": "Catalogue.Properties.IsSemisimple.{u_1} (A : Type u_1) [Ring A] : Prop",
       "source": "/-- The property `semisimple` for associative algebras: as a left module over itself, `A` is a\ndirect sum of simple modules, which is Mathlib's `IsSemisimpleRing A`. For an algebra of finite\ndimension over a field this says that its Jacobson radical is zero, or that it is a finite product\nof matrix algebras over division algebras. -/\ndef IsSemisimple (A : Type*) [Ring A] : Prop :=\n  IsSemisimpleRing A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L146",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L146",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras.isSemisimple"
       ],
@@ -4542,7 +4940,7 @@
       "sha256": "2012db53de3d8fc8719affe9c850c811c0df7cb705ff793f97913b33de4f76d9",
       "signature": "Catalogue.Properties.IsSolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is solvable when its derived series reaches the trivial subgroup. -/\ndef IsSolvableGroup (G : Type*) [Group G] : Prop := Group.IsSolvable G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L18",
       "used_by": [
         "Catalogue.DicyclicGroups.isSolvableGroup",
         "Catalogue.DihedralGroups.isSolvableGroup",
@@ -4725,7 +5123,7 @@
       "sha256": "9a0eebacbcf35a89457b18738de1b9d7bb52d17cfc0a08c950150869cc42e9d5",
       "signature": "Catalogue.Properties.IsSupersolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is supersolvable when it has a finite series of subgroups normal in the whole group,\nfrom the trivial subgroup to the whole group, with cyclic successive quotients. -/\ndef IsSupersolvableGroup (G : Type*) [Group G] : Prop :=\n  ∃ (n : ℕ) (series : Fin (n + 1) → Subgroup G) (normal : ∀ i, (series i).Normal),\n    series 0 = ⊥ ∧ series (Fin.last n) = ⊤ ∧\n      ∀ i : Fin n,\n        letI := (normal i.castSucc).subgroupOf (series i.succ)\n        series i.castSucc ≤ series i.succ ∧\n          IsCyclic (series i.succ ⧸ (series i.castSucc).subgroupOf (series i.succ))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Groups.lean#L21",
       "used_by": [
         "Catalogue.DicyclicGroups.isSupersolvableGroup",
         "Catalogue.DihedralGroups.isSupersolvableGroup",
@@ -4756,7 +5154,7 @@
       "sha256": "3e0be17cb6bdfb8193dce78ca4bf528f06c889f829c9bebfa27fa38f617c4b69",
       "signature": "Catalogue.Properties.IsUnital.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `unital`: some element `e` of `A` is a two-sided identity, that is, `ex = x` and\n`xe = x` for every `x ∈ A`, which is Mathlib's `IsUnital A`. -/\ndef IsUnital (A : Type*) [Mul A] : Prop :=\n  _root_.IsUnital A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L49",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Basic.lean#L49",
       "used_by": [
         "Catalogue.GeneralizedDihedralGroupAlgebras.isUnital"
       ],
@@ -4807,7 +5205,7 @@
       "sha256": "373f903eb4dec7ce02bfeeeb52785f6fb9bc507fe0040a9e744fd8487df0ee13",
       "signature": "Catalogue.QuaternionGroupAlgebra.{u_1} (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The group algebra `R[Q_8]` of the quaternion group over a commutative ring `R`: the free\n`R`-module with basis `e_g` for `g ∈ Q_8` and product `e_g e_h := e_{gh}`. -/\nabbrev QuaternionGroupAlgebra (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (QuaternionGroup 2)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/QuaternionGroupAlgebra.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/QuaternionGroupAlgebra.lean#L20",
       "used_by": [
         "Catalogue.Properties.DihedralGroups.quaternionGroupAlgebra_algebraOf_dicyclic",
         "Catalogue.Properties.DihedralGroups.quaternionGroupAlgebra_algebraOf_generalizedQuaternion"
@@ -4871,8 +5269,9 @@
       "sha256": "c8d320c44f80a788439987e058695f4d7c56107ba1b4207d39e3a9e916fe95f6",
       "signature": "Catalogue.SemidihedralGroups (n : ℕ) : Type",
       "source": "/-- The semidihedral group `SD_{2^n}`: the metacyclic group with `m = 2^{n-1}`, `n = 2`,\n`r = 2^{n-2} - 1`, and `t = 0`. -/\nabbrev SemidihedralGroups (n : ℕ) : Type := MetacyclicGroups (2 ^ (n - 1)) 2 (2 ^ (n - 2) - 1) 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SemidihedralGroups.lean#L10",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/SemidihedralGroups.lean#L10",
       "used_by": [
+        "Catalogue.SemidihedralGroups.characterData",
         "Catalogue.SemidihedralGroups.isNilpotentGroup",
         "Catalogue.SemidihedralGroups.isPGroup",
         "Catalogue.SemidihedralGroups.isSolvableGroup",
@@ -4884,6 +5283,113 @@
       ],
       "uses": [
         "Catalogue.MetacyclicGroups"
+      ]
+    },
+    "Catalogue.SemidihedralGroups.characterData": {
+      "display_name": "Catalogue.SemidihedralGroups.characterData",
+      "doc": "Let `n ≥ 4`. Then the semidihedral group `SD_{2^n}` of order `2^n` has `2^{n-2} + 3` conjugacy\nclasses, and its irreducible complex characters are `4` of degree `1` and `2^{n-2} - 1` of\ndegree `2`. ",
+      "external": [
+        {
+          "name": "Fact",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.replicate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 49,
+      "module": "Catalogue.Properties.Characters.SemidihedralGroups",
+      "name": "Catalogue.SemidihedralGroups.characterData",
+      "private": false,
+      "sha256": "612ce6368c3f84ce8068c971eab158ffb0518642b19beffc99e4797fb3064824",
+      "signature": "Catalogue.SemidihedralGroups.characterData (n : ℕ) [hn : Fact (4 ≤ n)] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.SemidihedralGroups n) (2 ^ (n - 2) + 3)\n    (Multiset.replicate 4 1 + Multiset.replicate (2 ^ (n - 2) - 1) 2)",
+      "source": "/-- Let `n ≥ 4`. Then the semidihedral group `SD_{2^n}` of order `2^n` has `2^{n-2} + 3` conjugacy\nclasses, and its irreducible complex characters are `4` of degree `1` and `2^{n-2} - 1` of\ndegree `2`. -/\ntheorem characterData :\n    CharacterData (SemidihedralGroups n) (2 ^ (n - 2) + 3)\n      (Multiset.replicate 4 1 + Multiset.replicate (2 ^ (n - 2) - 1) 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/SemidihedralGroups.lean#L49",
+      "used_by": [],
+      "uses": [
+        "Catalogue.MetacyclicGroups.instGroup",
+        "Catalogue.SemidihedralGroups",
+        "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast",
+        "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast",
+        "OpenTanuki.RepresentationTheory.CharacterData"
       ]
     },
     "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast": {
@@ -5007,8 +5513,9 @@
       "sha256": "23450103c761c2a2c490bc9f50d3c8eed0c21a17398bbace201ace4eef64a6d9",
       "signature": "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast (n : ℕ) [h : Fact (4 ≤ n)] :\n  Fact (↑(2 ^ (n - 2) - 1) ^ 2 = 1)",
       "source": "instance (n : ℕ) [h : Fact (4 ≤ n)] :\n    Fact (((2 ^ (n - 2) - 1 : ℕ) : ZMod (2 ^ (n - 1))) ^ 2 = 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SemidihedralGroups.lean#L37",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/SemidihedralGroups.lean#L37",
       "used_by": [
+        "Catalogue.SemidihedralGroups.characterData",
         "Catalogue.SemidihedralGroups.isNilpotentGroup",
         "Catalogue.SemidihedralGroups.isPGroup",
         "Catalogue.SemidihedralGroups.isSolvableGroup",
@@ -5136,8 +5643,9 @@
       "sha256": "3c65a469b5f8010456779c4a25720d3fa3f0be22cf97e402a36b29fe9a854d5a",
       "signature": "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast (n : ℕ) : Fact (↑0 * ↑(2 ^ (n - 2) - 1) = ↑0)",
       "source": "instance (n : ℕ) : Fact (((0 : ℕ) : ZMod (2 ^ (n - 1))) * ((2 ^ (n - 2) - 1 : ℕ) : ZMod (2 ^ (n - 1))) =\n    ((0 : ℕ) : ZMod (2 ^ (n - 1))))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SemidihedralGroups.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/SemidihedralGroups.lean#L40",
       "used_by": [
+        "Catalogue.SemidihedralGroups.characterData",
         "Catalogue.SemidihedralGroups.isNilpotentGroup",
         "Catalogue.SemidihedralGroups.isPGroup",
         "Catalogue.SemidihedralGroups.isSolvableGroup",
@@ -5221,7 +5729,7 @@
       "sha256": "5fa46b50326abf753af451af6f313347bcf4802d88840cfa8994fd60ff7dab20",
       "signature": "Catalogue.SemidihedralGroups.isNilpotentGroup (n : ℕ) [Fact (4 ≤ n)] :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is nilpotent, since it is a finite `2`-group. -/\ntheorem isNilpotentGroup : IsNilpotentGroup (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L56",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L56",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instGroup",
@@ -5308,7 +5816,7 @@
       "sha256": "40e0201dc5d6c8b71317bf32422d8e1ed3052b2c4d8e50d7089c3ce5521f8bb1",
       "signature": "Catalogue.SemidihedralGroups.isPGroup (n : ℕ) [Fact (4 ≤ n)] : IsPGroup 2 (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is a `2`-group. -/\ntheorem isPGroup : IsPGroup 2 (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L53",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instGroup",
@@ -5390,7 +5898,7 @@
       "sha256": "a7f1d8a97cc3dcfcd95db11bf52d17562b445f551600bc0351e8cc4a9ea9e7ec",
       "signature": "Catalogue.SemidihedralGroups.isSolvableGroup (n : ℕ) [Fact (4 ≤ n)] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is solvable. -/\ntheorem isSolvableGroup : IsSolvableGroup (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L65",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L65",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instGroup",
@@ -5473,7 +5981,7 @@
       "sha256": "cc1a7a9a8827e1416d8feba5e12dbd5c1e1f5979a9b4bbad10eddb86b0b0bb7c",
       "signature": "Catalogue.SemidihedralGroups.isSupersolvableGroup (n : ℕ) [Fact (4 ≤ n)] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is supersolvable. -/\ntheorem isSupersolvableGroup : IsSupersolvableGroup (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L61",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L61",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instGroup",
@@ -5560,7 +6068,7 @@
       "sha256": "62297ef3d937ef6c6eee51f77b290a3ce0be5c85f415a895d0e0e095f551a508",
       "signature": "Catalogue.SemidihedralGroups.not_isCommutative (n : ℕ) [Fact (4 ≤ n)] :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is not abelian. -/\ntheorem not_isCommutative : ¬ IsCommutative (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L45",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L45",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instMulOfNeZeroNat",
@@ -5645,7 +6153,7 @@
       "sha256": "af1894cae9487382208f03b84c65f607cc6e12572bb06e957b03e4421f5fa3fd",
       "signature": "Catalogue.SemidihedralGroups.not_isCyclicGroup (n : ℕ) [Fact (4 ≤ n)] :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is not cyclic. -/\ntheorem not_isCyclicGroup : ¬ IsCyclicGroup (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L49",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L49",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instGroup",
@@ -5732,7 +6240,7 @@
       "sha256": "098f191f5c4d6942050b836745cf8249862ff248589daa75fbae8d8ff661bb56",
       "signature": "Catalogue.SemidihedralGroups.not_isPerfectGroup (n : ℕ) [Fact (4 ≤ n)] :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is not perfect. -/\ntheorem not_isPerfectGroup : ¬ IsPerfectGroup (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L77",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L77",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instGroup",
@@ -5823,7 +6331,7 @@
       "sha256": "e839e9648f5f0c4ff6dba85b065d5d00039028fba7b4f01e487289c33827ad39",
       "signature": "Catalogue.SemidihedralGroups.not_isSimpleGroup (n : ℕ) [Fact (4 ≤ n)] : ¬IsSimpleGroup (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is not simple: the cyclic subgroup `⟨r⟩` of index two is a proper\nnontrivial normal subgroup. -/\ntheorem not_isSimpleGroup : ¬ IsSimpleGroup (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L69",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L69",
       "used_by": [],
       "uses": [
         "Catalogue.MetacyclicGroups.instGroup",
@@ -5831,6 +6339,165 @@
         "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast",
         "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast"
       ]
+    },
+    "OpenTanuki.RepresentationTheory.CharacterData": {
+      "display_name": "OpenTanuki.RepresentationTheory.CharacterData",
+      "doc": "The complex character data of a group `G`: it has `k` conjugacy classes, and its complex group\nalgebra is a product `ℂ[G] ≃ₐ M_{d_1}(ℂ) × ⋯ × M_{d_k}(ℂ)` of `k` matrix algebras of positive sizes\nwhose multiset `{d_1, …, d_k}` is `D`. The sizes `d_i` are the degrees of the irreducible complex\ncharacters of `G` (`characterData_iff_exists_complete`). ",
+      "external": [
+        {
+          "name": "AlgEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Complex",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Complex.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ConjClasses",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.val",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Group.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.instAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.algebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Multiset.map",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nonempty",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.algebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 30,
+      "module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "name": "OpenTanuki.RepresentationTheory.CharacterData",
+      "private": false,
+      "sha256": "f261a8487f4fdbe1ef64a938c8ad06376f04ad326241a6fd053f52bd8dd73a73",
+      "signature": "OpenTanuki.RepresentationTheory.CharacterData.{u_1} (G : Type u_1) [Group G] (k : ℕ) (D : Multiset ℕ) : Prop",
+      "source": "/-- The complex character data of a group `G`: it has `k` conjugacy classes, and its complex group\nalgebra is a product `ℂ[G] ≃ₐ M_{d_1}(ℂ) × ⋯ × M_{d_k}(ℂ)` of `k` matrix algebras of positive sizes\nwhose multiset `{d_1, …, d_k}` is `D`. The sizes `d_i` are the degrees of the irreducible complex\ncharacters of `G` (`characterData_iff_exists_complete`). -/\nstructure CharacterData (k : ℕ) (D : Multiset ℕ) : Prop where\n  /-- The group has `k` conjugacy classes. -/\n  card_conjClasses : Nat.card (ConjClasses G) = k\n  /-- The group algebra is a product of `k` matrix algebras with the sizes `D`. -/\n  wedderburn : ∃ d : Fin k → ℕ, (∀ i, 0 < d i) ∧ Multiset.map d Finset.univ.val = D ∧\n    Nonempty (MonoidAlgebra ℂ G ≃ₐ[ℂ] ((i : Fin k) → Matrix (Fin (d i)) (Fin (d i)) ℂ))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/RepresentationTheory/CharacterDegrees.lean#L30",
+      "used_by": [
+        "Catalogue.DicyclicGroups.characterData",
+        "Catalogue.DihedralGroups.characterData_of_even",
+        "Catalogue.DihedralGroups.characterData_of_odd",
+        "Catalogue.GeneralizedQuaternionGroups.characterData",
+        "Catalogue.SemidihedralGroups.characterData"
+      ],
+      "uses": []
     },
     "OpenTanuki.Structures.Loop": {
       "display_name": "OpenTanuki.Structures.Loop",
@@ -5869,7 +6536,7 @@
       "sha256": "f1c659e0a5275e9f78d9302debc3efcff7575c213505c1ff508be70fc9fc6296",
       "signature": "OpenTanuki.Structures.Loop.{u_1} (L : Type u_1) : Type u_1",
       "source": "/-- A quasigroup with a two-sided identity. -/\nclass Loop (L : Type*) extends Quasigroup L, MulOneClass L",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Loop.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/Structures/Loop.lean#L18",
       "used_by": [
         "Catalogue.DicyclicGroups.isCommutative_one",
         "Catalogue.DicyclicGroups.not_isCommutative",
@@ -5987,7 +6654,7 @@
       "sha256": "4738533233018888bc046e867d957ab4b8c63f639363e1035785228157ea0177",
       "signature": "OpenTanuki.Structures.Loop.instOfGroup.{u_1} {L : Type u_1} [Group L] : OpenTanuki.Structures.Loop L",
       "source": "/-- Every group is a loop with its existing multiplication and identity. -/\ninstance (priority := 100) [Group L] : Loop L where\n  toMulOneClass := inferInstance\n  ldiv a b := a⁻¹ * b\n  rdiv a b := a * b⁻¹\n  mul_ldiv a b := mul_inv_cancel_left a b\n  ldiv_mul a b := inv_mul_cancel_left a b\n  rdiv_mul a b := inv_mul_cancel_right a b\n  mul_rdiv a b := mul_inv_cancel_right a b",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Loop.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/Structures/Loop.lean#L25",
       "used_by": [
         "Catalogue.DicyclicGroups.isCommutative_one",
         "Catalogue.DicyclicGroups.not_isCommutative",
@@ -6029,7 +6696,7 @@
       "sha256": "a3fd614724a127d7f650b5f285379fd4b52684f0193d0750c169a802bfe4d4f3",
       "signature": "OpenTanuki.Structures.Quasigroup.{u_1} (Q : Type u_1) : Type u_1",
       "source": "/-- A magma in which left and right multiplication have specified inverses. -/\nclass Quasigroup (Q : Type*) extends Mul Q where\n  ldiv : Q → Q → Q\n  rdiv : Q → Q → Q\n  mul_ldiv : ∀ a b, a * ldiv a b = b\n  ldiv_mul : ∀ a b, ldiv a (a * b) = b\n  rdiv_mul : ∀ a b, rdiv a b * b = a\n  mul_rdiv : ∀ a b, rdiv (a * b) b = a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Quasigroup.lean#L10",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/Structures/Quasigroup.lean#L10",
       "used_by": [
         "Catalogue.DicyclicGroups.isCommutative_one",
         "Catalogue.DicyclicGroups.not_isCommutative",
@@ -6047,6 +6714,31 @@
       "kind": "definition",
       "source": "def-associative",
       "target": "dih-alg-associative"
+    },
+    {
+      "kind": "definition",
+      "source": "def-character-data",
+      "target": "dic-characters"
+    },
+    {
+      "kind": "definition",
+      "source": "def-character-data",
+      "target": "dn-characters-even"
+    },
+    {
+      "kind": "definition",
+      "source": "def-character-data",
+      "target": "dn-characters-odd"
+    },
+    {
+      "kind": "definition",
+      "source": "def-character-data",
+      "target": "q2n-characters"
+    },
+    {
+      "kind": "definition",
+      "source": "def-character-data",
+      "target": "sd-characters"
     },
     {
       "kind": "definition",
@@ -6127,6 +6819,11 @@
       "kind": "definition",
       "source": "def-dic",
       "target": "dic-abelian"
+    },
+    {
+      "kind": "definition",
+      "source": "def-dic",
+      "target": "dic-characters"
     },
     {
       "kind": "definition",
@@ -6281,6 +6978,16 @@
     {
       "kind": "definition",
       "source": "def-dn",
+      "target": "dn-characters-even"
+    },
+    {
+      "kind": "definition",
+      "source": "def-dn",
+      "target": "dn-characters-odd"
+    },
+    {
+      "kind": "definition",
+      "source": "def-dn",
       "target": "dn-cyclic"
     },
     {
@@ -6386,6 +7093,11 @@
     {
       "kind": "definition",
       "source": "def-q2n",
+      "target": "q2n-characters"
+    },
+    {
+      "kind": "definition",
+      "source": "def-q2n",
       "target": "q2n-nilpotent"
     },
     {
@@ -6427,6 +7139,11 @@
       "kind": "definition",
       "source": "def-q2n",
       "target": "q8-alg-of-q8"
+    },
+    {
+      "kind": "definition",
+      "source": "def-sd",
+      "target": "sd-characters"
     },
     {
       "kind": "definition",
@@ -6527,6 +7244,15 @@
       "kind": "definition",
       "source": "def-unital",
       "target": "dih-alg-unital"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.GeneralizedQuaternionGroups.characterData",
+        "Catalogue.DicyclicGroups.characterData"
+      ],
+      "source": "dic-characters",
+      "target": "q2n-characters"
     },
     {
       "kind": "proof",
@@ -6674,6 +7400,54 @@
     }
   ],
   "lemmas": {
+    "Catalogue.DicyclicGroups.characterData": {
+      "display_name": "Catalogue.DicyclicGroups.characterData",
+      "doc": "Let `n ≥ 1`. Then the dicyclic group `Dic_n` of order `4n` has `n + 3` conjugacy classes, and\nits irreducible complex characters are `4` of degree `1` and `n - 1` of degree `2`. ",
+      "kind": "theorem",
+      "line": 67,
+      "module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "name": "Catalogue.DicyclicGroups.characterData",
+      "private": false,
+      "signature": "Catalogue.DicyclicGroups.characterData (n : ℕ) [NeZero n] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.DicyclicGroups n) (n + 3)\n    (Multiset.replicate 4 1 + Multiset.replicate (n - 1) 2)",
+      "source": "/-- Let `n ≥ 1`. Then the dicyclic group `Dic_n` of order `4n` has `n + 3` conjugacy classes, and\nits irreducible complex characters are `4` of degree `1` and `n - 1` of degree `2`. -/\ntheorem characterData (n : ℕ) [NeZero n] :\n    CharacterData (DicyclicGroups n) (n + 3)\n      (Multiset.replicate 4 1 + Multiset.replicate (n - 1) 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean#L67"
+    },
+    "Catalogue.DicyclicGroups.factCarry": {
+      "display_name": "Catalogue.DicyclicGroups.factCarry",
+      "doc": "The congruence `n (2n - 1) ≡ n (mod 2n)`. ",
+      "kind": "theorem",
+      "line": 32,
+      "module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "name": "Catalogue.DicyclicGroups.factCarry",
+      "private": false,
+      "signature": "Catalogue.DicyclicGroups.factCarry (n : ℕ) [NeZero n] : Fact (↑n * ↑(2 * n - 1) = ↑n)",
+      "source": "/-- The congruence `n (2n - 1) ≡ n (mod 2n)`. -/\ninstance factCarry : Fact (((n : ℕ) : ZMod (2 * n)) * ((2 * n - 1 : ℕ) : ZMod (2 * n)) =\n    ((n : ℕ) : ZMod (2 * n)))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean#L32"
+    },
+    "Catalogue.DicyclicGroups.factPow": {
+      "display_name": "Catalogue.DicyclicGroups.factPow",
+      "doc": "The congruence `(2n - 1)^2 ≡ 1 (mod 2n)`. ",
+      "kind": "theorem",
+      "line": 29,
+      "module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "name": "Catalogue.DicyclicGroups.factPow",
+      "private": false,
+      "signature": "Catalogue.DicyclicGroups.factPow (n : ℕ) [NeZero n] : Fact (↑(2 * n - 1) ^ 2 = 1)",
+      "source": "/-- The congruence `(2n - 1)^2 ≡ 1 (mod 2n)`. -/\ninstance factPow : Fact (((2 * n - 1 : ℕ) : ZMod (2 * n)) ^ 2 = 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean#L29"
+    },
+    "Catalogue.DicyclicGroups.fixedCount_eq": {
+      "display_name": "Catalogue.DicyclicGroups.fixedCount_eq",
+      "doc": "The element `x` fixes the two characters `ψ_y` of `⟨a⟩` with `2y = 0`. ",
+      "kind": "theorem",
+      "line": 56,
+      "module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "name": "Catalogue.DicyclicGroups.fixedCount_eq",
+      "private": false,
+      "signature": "Catalogue.DicyclicGroups.fixedCount_eq (n : ℕ) [NeZero n] :\n  Catalogue.MetacyclicGroups.fixedCount (2 * n) (2 * n - 1) = 2",
+      "source": "/-- The element `x` fixes the two characters `ψ_y` of `⟨a⟩` with `2y = 0`. -/\ntheorem fixedCount_eq : MetacyclicGroups.fixedCount (2 * n) (2 * n - 1) = 2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean#L56"
+    },
     "Catalogue.DicyclicGroups.isCyclicGroup_one": {
       "display_name": "Catalogue.DicyclicGroups.isCyclicGroup_one",
       "doc": "The group `Dic_1` of order four is cyclic. ",
@@ -6684,7 +7458,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.isCyclicGroup_one : Catalogue.Properties.IsCyclicGroup (Catalogue.DicyclicGroups 1)",
       "source": "/-- The group `Dic_1` of order four is cyclic. -/\ntheorem isCyclicGroup_one : IsCyclicGroup (DicyclicGroups 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L80"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L80"
     },
     "Catalogue.DicyclicGroups.isNilpotentGroup": {
       "display_name": "Catalogue.DicyclicGroups.isNilpotentGroup",
@@ -6696,7 +7470,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.isNilpotentGroup (k : ℕ) :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.DicyclicGroups (2 ^ k))",
       "source": "/-- Let `k ≥ 0`. Then `Dic_{2^k}` is nilpotent, since it is a finite `2`-group. -/\ntheorem isNilpotentGroup (k : ℕ) : IsNilpotentGroup (DicyclicGroups (2 ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L113"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L113"
     },
     "Catalogue.DicyclicGroups.isPGroup": {
       "display_name": "Catalogue.DicyclicGroups.isPGroup",
@@ -6708,7 +7482,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.isPGroup (k : ℕ) : IsPGroup 2 (Catalogue.DicyclicGroups (2 ^ k))",
       "source": "/-- Let `k ≥ 0`. Then `Dic_{2^k}` of order `2^{k+2}` is a `2`-group. -/\ntheorem isPGroup (k : ℕ) : IsPGroup 2 (DicyclicGroups (2 ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L109"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L109"
     },
     "Catalogue.DicyclicGroups.isSolvableGroup": {
       "display_name": "Catalogue.DicyclicGroups.isSolvableGroup",
@@ -6720,7 +7494,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.isSolvableGroup (n : ℕ) [NeZero n] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `Dic_n` is solvable. -/\ntheorem isSolvableGroup [NeZero n] : IsSolvableGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L123"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L123"
     },
     "Catalogue.DicyclicGroups.isSupersolvableGroup": {
       "display_name": "Catalogue.DicyclicGroups.isSupersolvableGroup",
@@ -6732,7 +7506,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.isSupersolvableGroup (n : ℕ) [NeZero n] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `Dic_n` is supersolvable: the cyclic normal subgroup `⟨a⟩` has a cyclic\nquotient. -/\ntheorem isSupersolvableGroup [NeZero n] : IsSupersolvableGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L118"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L118"
     },
     "Catalogue.DicyclicGroups.ker_sign_isCyclic": {
       "display_name": "Catalogue.DicyclicGroups.ker_sign_isCyclic",
@@ -6744,7 +7518,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.ker_sign_isCyclic (n : ℕ) [NeZero n] : IsCyclic ↥(Catalogue.DicyclicGroups.sign n).ker",
       "source": "/-- Let `n ≥ 1`. Then the kernel of the sign is cyclic. -/\ninstance ker_sign_isCyclic [NeZero n] : IsCyclic (sign n).ker",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L66"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L66"
     },
     "Catalogue.DicyclicGroups.ker_sign_quotient_isCyclic": {
       "display_name": "Catalogue.DicyclicGroups.ker_sign_quotient_isCyclic",
@@ -6756,7 +7530,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.ker_sign_quotient_isCyclic (n : ℕ) :\n  IsCyclic (Catalogue.DicyclicGroups n ⧸ (Catalogue.DicyclicGroups.sign n).ker)",
       "source": "/-- The quotient of `Dic_n` by the kernel of the sign is cyclic, generated by the image of\n`x := xa 0`. -/\ninstance ker_sign_quotient_isCyclic : IsCyclic (DicyclicGroups n ⧸ (sign n).ker)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L70"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L70"
     },
     "Catalogue.DicyclicGroups.natCard": {
       "display_name": "Catalogue.DicyclicGroups.natCard",
@@ -6768,7 +7542,19 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.natCard (n : ℕ) [NeZero n] : Nat.card (Catalogue.DicyclicGroups n) = 4 * n",
       "source": "/-- Let `n ≥ 1`. Then `Dic_n` has order `4n`. -/\ntheorem natCard [NeZero n] : Nat.card (DicyclicGroups n) = 4 * n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L18"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L18"
+    },
+    "Catalogue.DicyclicGroups.neZeroTwoMul": {
+      "display_name": "Catalogue.DicyclicGroups.neZeroTwoMul",
+      "doc": "The modulus `2n` is not zero. ",
+      "kind": "theorem",
+      "line": 17,
+      "module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "name": "Catalogue.DicyclicGroups.neZeroTwoMul",
+      "private": false,
+      "signature": "Catalogue.DicyclicGroups.neZeroTwoMul (n : ℕ) [NeZero n] : NeZero (2 * n)",
+      "source": "/-- The modulus `2n` is not zero. -/\ninstance neZeroTwoMul : NeZero (2 * n)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean#L17"
     },
     "Catalogue.DicyclicGroups.not_isCommutative": {
       "display_name": "Catalogue.DicyclicGroups.not_isCommutative",
@@ -6780,7 +7566,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.not_isCommutative (n : ℕ) (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 2`. Then `Dic_n` is not abelian. -/\ntheorem not_isCommutative (hn : 2 ≤ n) : ¬ IsCommutative (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L101"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L101"
     },
     "Catalogue.DicyclicGroups.not_isCyclicGroup": {
       "display_name": "Catalogue.DicyclicGroups.not_isCyclicGroup",
@@ -6792,7 +7578,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.not_isCyclicGroup (n : ℕ) (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 2`. Then `Dic_n` is not cyclic. -/\ntheorem not_isCyclicGroup (hn : 2 ≤ n) : ¬ IsCyclicGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L105"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L105"
     },
     "Catalogue.DicyclicGroups.not_isPerfectGroup": {
       "display_name": "Catalogue.DicyclicGroups.not_isPerfectGroup",
@@ -6804,7 +7590,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.not_isPerfectGroup (n : ℕ) (_hn : 1 ≤ n) :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then the dicyclic group `Dic_n` is not perfect, since the sign maps it onto `ℤ/2`. -/\ntheorem not_isPerfectGroup (_hn : 1 ≤ n) : ¬ IsPerfectGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L135"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L135"
     },
     "Catalogue.DicyclicGroups.not_isSimpleGroup": {
       "display_name": "Catalogue.DicyclicGroups.not_isSimpleGroup",
@@ -6816,7 +7602,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.not_isSimpleGroup (n : ℕ) [NeZero n] : ¬IsSimpleGroup (Catalogue.DicyclicGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `Dic_n` is not simple: the kernel of the sign is a normal subgroup of index two,\nand it contains `a ≠ 1`. -/\ntheorem not_isSimpleGroup [NeZero n] : ¬ IsSimpleGroup (DicyclicGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L127"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L127"
     },
     "Catalogue.DicyclicGroups.sign_xa": {
       "display_name": "Catalogue.DicyclicGroups.sign_xa",
@@ -6828,7 +7614,7 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.sign_xa (n : ℕ) (i : ZMod (2 * n)) :\n  (Catalogue.DicyclicGroups.sign n) (QuaternionGroup.xa i) ≠ 1",
       "source": "/-- The sign of `xa i` is not the identity. -/\ntheorem sign_xa (i : ZMod (2 * n)) : sign n (xa i) ≠ 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L36"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L36"
     },
     "Catalogue.DicyclicGroups.xa_mul_a_ne": {
       "display_name": "Catalogue.DicyclicGroups.xa_mul_a_ne",
@@ -6840,7 +7626,19 @@
       "private": false,
       "signature": "Catalogue.DicyclicGroups.xa_mul_a_ne (n : ℕ) (hn : 2 ≤ n) :\n  QuaternionGroup.xa 0 * QuaternionGroup.a 1 ≠ QuaternionGroup.a 1 * QuaternionGroup.xa 0",
       "source": "/-- Let `n ≥ 2`. Then the elements `a := a 1` and `x := xa 0` of `Dic_n` do not commute, since\n`xa = a^{-1}x ≠ ax`. -/\ntheorem xa_mul_a_ne (hn : 2 ≤ n) : (xa 0 : DicyclicGroups n) * a 1 ≠ a 1 * xa 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DicyclicGroups.lean#L88"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DicyclicGroups.lean#L88"
+    },
+    "Catalogue.DihedralGroups.characterData_gcd": {
+      "display_name": "Catalogue.DihedralGroups.characterData_gcd",
+      "doc": "Let `n ≥ 1`. Then `D_n` has `2g + (n - g)/2` conjugacy classes, with `g := gcd(n, 2)`, and its\ncharacter degrees are `1`, `2g` times, and `2`, `(n - g)/2` times. ",
+      "kind": "theorem",
+      "line": 55,
+      "module": "Catalogue.Properties.Characters.DihedralGroups",
+      "name": "Catalogue.DihedralGroups.characterData_gcd",
+      "private": false,
+      "signature": "Catalogue.DihedralGroups.characterData_gcd (n : ℕ) [NeZero n] :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.DihedralGroups n) (n.gcd 2 * 2 + (n - n.gcd 2) / 2)\n    (Multiset.replicate (n.gcd 2 * 2) 1 + Multiset.replicate ((n - n.gcd 2) / 2) 2)",
+      "source": "/-- Let `n ≥ 1`. Then `D_n` has `2g + (n - g)/2` conjugacy classes, with `g := gcd(n, 2)`, and its\ncharacter degrees are `1`, `2g` times, and `2`, `(n - g)/2` times. -/\ntheorem characterData_gcd :\n    CharacterData (DihedralGroups n) (Nat.gcd n 2 * 2 + (n - Nat.gcd n 2) / 2)\n      (Multiset.replicate (Nat.gcd n 2 * 2) 1 + Multiset.replicate ((n - Nat.gcd n 2) / 2) 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DihedralGroups.lean#L55"
     },
     "Catalogue.DihedralGroups.isPGroup": {
       "display_name": "Catalogue.DihedralGroups.isPGroup",
@@ -6852,7 +7650,7 @@
       "private": false,
       "signature": "Catalogue.DihedralGroups.isPGroup (k : ℕ) : IsPGroup 2 (Catalogue.DihedralGroups (2 ^ k))",
       "source": "/-- Let `k ≥ 0`. Then `D_{2^k}` of order `2^{k+1}` is a `2`-group. -/\ntheorem isPGroup (k : ℕ) : IsPGroup 2 (DihedralGroups (2 ^ k))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L78"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L78"
     },
     "Catalogue.DihedralGroups.isSupersolvableGroup": {
       "display_name": "Catalogue.DihedralGroups.isSupersolvableGroup",
@@ -6864,7 +7662,7 @@
       "private": false,
       "signature": "Catalogue.DihedralGroups.isSupersolvableGroup (n : ℕ) (_hn : 1 ≤ n) :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.DihedralGroups n)",
       "source": "/-- Let `n ≥ 1`. Then `D_n` is supersolvable: the cyclic normal subgroup `⟨r⟩` has a cyclic\nquotient. -/\ntheorem isSupersolvableGroup (_hn : 1 ≤ n) : IsSupersolvableGroup (DihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L87"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L87"
     },
     "Catalogue.DihedralGroups.mem_rotations": {
       "display_name": "Catalogue.DihedralGroups.mem_rotations",
@@ -6876,7 +7674,7 @@
       "private": false,
       "signature": "Catalogue.DihedralGroups.mem_rotations (n : ℕ) (x : Catalogue.DihedralGroups n) :\n  x ∈ Catalogue.DihedralGroups.rotations n ↔ ∃ i, x = DihedralGroup.r i",
       "source": "/-- The rotation subgroup `⟨r⟩` consists of the rotations `r i`. -/\ntheorem mem_rotations (x : DihedralGroups n) : x ∈ rotations n ↔ ∃ i, x = r i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L24"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L24"
     },
     "Catalogue.DihedralGroups.natCard": {
       "display_name": "Catalogue.DihedralGroups.natCard",
@@ -6888,7 +7686,7 @@
       "private": false,
       "signature": "Catalogue.DihedralGroups.natCard (n : ℕ) : Nat.card (Catalogue.DihedralGroups n) = 2 * n",
       "source": "/-- Let `n ≥ 1`. Then `D_n` has order `2n`. -/\ntheorem natCard : Nat.card (DihedralGroups n) = 2 * n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L18"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L18"
     },
     "Catalogue.DihedralGroups.rotations_normal": {
       "display_name": "Catalogue.DihedralGroups.rotations_normal",
@@ -6900,7 +7698,7 @@
       "private": false,
       "signature": "Catalogue.DihedralGroups.rotations_normal (n : ℕ) : (Catalogue.DihedralGroups.rotations n).Normal",
       "source": "/-- The rotation subgroup `⟨r⟩` of `D_n` is normal. -/\ninstance rotations_normal : (rotations n).Normal",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L32"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L32"
     },
     "Catalogue.DihedralGroups.rotations_quotient_isCyclic": {
       "display_name": "Catalogue.DihedralGroups.rotations_quotient_isCyclic",
@@ -6912,7 +7710,7 @@
       "private": false,
       "signature": "Catalogue.DihedralGroups.rotations_quotient_isCyclic (n : ℕ) :\n  IsCyclic (Catalogue.DihedralGroups n ⧸ Catalogue.DihedralGroups.rotations n)",
       "source": "/-- The quotient `D_n/⟨r⟩` is cyclic, generated by the image of the reflection `s := sr 0`. -/\ninstance rotations_quotient_isCyclic : IsCyclic (DihedralGroups n ⧸ rotations n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/DihedralGroups.lean#L41"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/DihedralGroups.lean#L41"
     },
     "Catalogue.GeneralizedDihedralGroups.conj_embed": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.conj_embed",
@@ -6924,7 +7722,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.conj_embed.{u_1} (A : Type u_1) [AddCommGroup A]\n  (g : Catalogue.GeneralizedDihedralGroups A) (a : A) :\n  g * { a := a, b := 0 } * g⁻¹ = { a := Catalogue.GeneralizedDihedralGroups.act g.b a, b := 0 }",
       "source": "/-- Conjugation by `c s^e` maps `a s^0` to `(-1)^e a s^0`. -/\ntheorem conj_embed (g : GeneralizedDihedralGroups A) (a : A) :\n    g * ⟨a, 0⟩ * g⁻¹ = ⟨act g.b a, 0⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L48"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L48"
     },
     "Catalogue.GeneralizedDihedralGroups.ext": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.ext",
@@ -6936,7 +7734,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.ext.{u_1} {A : Type u_1} {x y : Catalogue.GeneralizedDihedralGroups A}\n  (a : x.a = y.a) (b : x.b = y.b) : x = y",
       "source": null,
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralizedDihedralGroups.lean#L14"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/GeneralizedDihedralGroups.lean#L14"
     },
     "Catalogue.GeneralizedDihedralGroups.isCommutative": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.isCommutative",
@@ -6948,7 +7746,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.isCommutative.{u_1} (A : Type u_1) [AddCommGroup A] [Finite A]\n  (h : ∀ (a : A), a + a = 0) : Catalogue.Properties.IsCommutative (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- Let `A` be finite with `2a = 0` for every `a ∈ A`. Then `Dih(A)` is abelian. -/\ntheorem isCommutative [Finite A] (h : ∀ a : A, a + a = 0) : IsCommutative (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L83"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L83"
     },
     "Catalogue.GeneralizedDihedralGroups.isCommutative_iff": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.isCommutative_iff",
@@ -6960,7 +7758,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.isCommutative_iff.{u_1} (A : Type u_1) [AddCommGroup A] :\n  Catalogue.Properties.IsCommutative (Catalogue.GeneralizedDihedralGroups A) ↔ ∀ (a : A), a + a = 0",
       "source": "/-- Let `2a = 0` for every `a ∈ A`. Then `Dih(A)` is abelian; conversely, `2a = 0` for every `a` when\n`Dih(A)` is abelian. -/\ntheorem isCommutative_iff : IsCommutative (GeneralizedDihedralGroups A) ↔ ∀ a : A, a + a = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L62"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L62"
     },
     "Catalogue.GeneralizedDihedralGroups.isPGroup": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.isPGroup",
@@ -6972,7 +7770,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.isPGroup.{u_1} (A : Type u_1) [AddCommGroup A] [Fintype A] (m : ℕ)\n  (hA : Nat.card A = 2 ^ m) : IsPGroup 2 (Catalogue.GeneralizedDihedralGroups A)",
       "source": "/-- Let `A` be finite of order `2^m`. Then `Dih(A)` of order `2^{m+1}` is a `2`-group. -/\ntheorem isPGroup [Fintype A] (m : ℕ) (hA : Nat.card A = 2 ^ m) :\n    IsPGroup 2 (GeneralizedDihedralGroups A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L150"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L150"
     },
     "Catalogue.GeneralizedDihedralGroups.ker_sign_eq_range": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.ker_sign_eq_range",
@@ -6984,7 +7782,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.ker_sign_eq_range.{u_1} (A : Type u_1) [AddCommGroup A] :\n  (Catalogue.GeneralizedDihedralGroups.sign A).ker = (Catalogue.GeneralizedDihedralGroups.embed A).range",
       "source": "/-- The kernel of the sign is the image of the embedding of `A`. -/\ntheorem ker_sign_eq_range : (sign A).ker = (embed A).range",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L40"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L40"
     },
     "Catalogue.GeneralizedDihedralGroups.mem_ker_sign": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.mem_ker_sign",
@@ -6996,7 +7794,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.mem_ker_sign.{u_1} (A : Type u_1) [AddCommGroup A]\n  (x : Catalogue.GeneralizedDihedralGroups A) : x ∈ (Catalogue.GeneralizedDihedralGroups.sign A).ker ↔ x.b = 0",
       "source": "/-- The element `x` lies in the kernel of the sign exactly when its exponent `b` is `0`. -/\ntheorem mem_ker_sign (x : GeneralizedDihedralGroups A) : x ∈ (sign A).ker ↔ x.b = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L36"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L36"
     },
     "Catalogue.GeneralizedDihedralGroups.sign_s": {
       "display_name": "Catalogue.GeneralizedDihedralGroups.sign_s",
@@ -7008,7 +7806,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedDihedralGroups.sign_s.{u_1} (A : Type u_1) [AddCommGroup A] :\n  (Catalogue.GeneralizedDihedralGroups.sign A) (Catalogue.GeneralizedDihedralGroups.s A) ≠ 1",
       "source": "/-- The sign of `s` is not the identity. -/\ntheorem sign_s : sign A (s A) ≠ 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L33"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedDihedralGroups.lean#L33"
     },
     "Catalogue.GeneralizedQuaternionGroups.natCard": {
       "display_name": "Catalogue.GeneralizedQuaternionGroups.natCard",
@@ -7020,7 +7818,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedQuaternionGroups.natCard (n : ℕ) (hn : 2 ≤ n) :\n  Nat.card (Catalogue.GeneralizedQuaternionGroups n) = 2 ^ n",
       "source": "/-- Let `n ≥ 2`. Then `Q_{2^n}` has order `2^n`. -/\ntheorem natCard (hn : 2 ≤ n) : Nat.card (GeneralizedQuaternionGroups n) = 2 ^ n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L20"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L20"
     },
     "Catalogue.GeneralizedQuaternionGroups.two_le_pow": {
       "display_name": "Catalogue.GeneralizedQuaternionGroups.two_le_pow",
@@ -7032,7 +7830,7 @@
       "private": false,
       "signature": "Catalogue.GeneralizedQuaternionGroups.two_le_pow (n : ℕ) (hn : 3 ≤ n) : 2 ≤ 2 ^ (n - 2)",
       "source": "/-- Let `n ≥ 3`. Then `2^{n-2} ≥ 2`. -/\ntheorem two_le_pow (hn : 3 ≤ n) : 2 ≤ 2 ^ (n - 2)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L15"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/GeneralizedQuaternionGroups.lean#L15"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative",
@@ -7044,7 +7842,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative.{u_1, u_2} (R : Type u_1) (M : Type u_2)\n  [Semiring R] [Monoid M] : Catalogue.Properties.IsAssociative (MonoidAlgebra R M)",
       "source": "/-- For every semiring `R` and every monoid `M`, the monoid algebra `R[M]` is associative. -/\ntheorem monoidAlgebra_isAssociative (R M : Type*) [Semiring R] [Monoid M] :\n    IsAssociative (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L33"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L33"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative",
@@ -7056,7 +7854,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative.{u_1, u_2} (R : Type u_1) (M : Type u_2)\n  [CommSemiring R] [Monoid M] (h : ∀ (g h : M), g * h = h * g) : Catalogue.Properties.IsCommutative (MonoidAlgebra R M)",
       "source": "/-- For every commutative semiring `R` and every monoid `M` whose elements commute with each other,\nthe monoid algebra `R[M]` is commutative. -/\ntheorem monoidAlgebra_isCommutative (R M : Type*) [CommSemiring R] [Monoid M]\n    (h : ∀ g h : M, g * h = h * g) : IsCommutative (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L38"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L38"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isFrobenius": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isFrobenius",
@@ -7068,7 +7866,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isFrobenius.{u_1, u_2} (F : Type u_1) (G : Type u_2) [Field F]\n  [Group G] [Finite G] : Catalogue.Properties.IsFrobenius F (MonoidAlgebra F G)",
       "source": "/-- For every field `F` and every finite group `G`, the group algebra `F[G]` is Frobenius: for the\nlinear form `φ(x) := x_1` taking the coefficient of `e_1`, `φ(x e_{g⁻¹}) = x_g`, so `φ(xy) = 0` for\nevery `y` forces `x = 0`. -/\ntheorem monoidAlgebra_isFrobenius (F G : Type*) [Field F] [Group G] [Finite G] :\n    IsFrobenius F (MonoidAlgebra F G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L70"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L70"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isSemisimple": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isSemisimple",
@@ -7080,7 +7878,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isSemisimple.{u_1, u_2} (F : Type u_1) (G : Type u_2) [Field F]\n  [Group G] [Fintype G] (h : ↑(Fintype.card G) ≠ 0) : Catalogue.Properties.IsSemisimple (MonoidAlgebra F G)",
       "source": "/-- Maschke's theorem: for every field `F` and every finite group `G` whose order is not zero in\n`F`, the group algebra `F[G]` is semisimple. -/\ntheorem monoidAlgebra_isSemisimple (F G : Type*) [Field F] [Group G] [Fintype G]\n    (h : (Fintype.card G : F) ≠ 0) : IsSemisimple (MonoidAlgebra F G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L56"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L56"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital",
@@ -7092,7 +7890,31 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R]\n  [Monoid M] : Catalogue.Properties.IsUnital (MonoidAlgebra R M)",
       "source": "/-- For every semiring `R` and every monoid `M`, the monoid algebra `R[M]` is unital, with identity\n`e_1`. -/\ntheorem monoidAlgebra_isUnital (R M : Type*) [Semiring R] [Monoid M] :\n    Properties.IsUnital (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L27"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L27"
+    },
+    "Catalogue.MetacyclicGroups.characterData": {
+      "display_name": "Catalogue.MetacyclicGroups.characterData",
+      "doc": "Let `G` be the metacyclic group `⟨a, b | a^m = 1, b^n = a^t, b a b⁻¹ = a^r⟩`, and suppose that\nevery `x ∈ ℤ/m` with `xr ≠ x` has `n` distinct images `x r^k`. Let `g` be the number of `x ∈ ℤ/m`\nwith `xr = x`. Then `G` has `gn + (m - g)/n` conjugacy classes, `gn` linear characters, and\n`(m - g)/n` irreducible characters of degree `n`. ",
+      "kind": "theorem",
+      "line": 354,
+      "module": "Catalogue.Properties.Characters.MetacyclicGroups",
+      "name": "Catalogue.MetacyclicGroups.characterData",
+      "private": false,
+      "signature": "Catalogue.MetacyclicGroups.characterData {m n r t : ℕ} [NeZero m] [NeZero n] [hr : Fact (↑r ^ n = 1)]\n  [ht : Fact (↑t * ↑r = ↑t)] (hfree : Catalogue.MetacyclicGroups.FreeAction m n r) :\n  OpenTanuki.RepresentationTheory.CharacterData (Catalogue.MetacyclicGroups m n r t)\n    (Catalogue.MetacyclicGroups.fixedCount m r * n + (m - Catalogue.MetacyclicGroups.fixedCount m r) / n)\n    (Multiset.replicate (Catalogue.MetacyclicGroups.fixedCount m r * n) 1 +\n      Multiset.replicate ((m - Catalogue.MetacyclicGroups.fixedCount m r) / n) n)",
+      "source": "/-- Let `G` be the metacyclic group `⟨a, b | a^m = 1, b^n = a^t, b a b⁻¹ = a^r⟩`, and suppose that\nevery `x ∈ ℤ/m` with `xr ≠ x` has `n` distinct images `x r^k`. Let `g` be the number of `x ∈ ℤ/m`\nwith `xr = x`. Then `G` has `gn + (m - g)/n` conjugacy classes, `gn` linear characters, and\n`(m - g)/n` irreducible characters of degree `n`. -/\ntheorem characterData (hfree : FreeAction m n r) :\n    CharacterData (MetacyclicGroups m n r t)\n      (fixedCount m r * n + (m - fixedCount m r) / n)\n      (Multiset.replicate (fixedCount m r * n) 1 +\n        Multiset.replicate ((m - fixedCount m r) / n) n)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/MetacyclicGroups.lean#L354"
+    },
+    "Catalogue.MetacyclicGroups.freeAction_two": {
+      "display_name": "Catalogue.MetacyclicGroups.freeAction_two",
+      "doc": "Every action with `n = 2` is free on the moved points. ",
+      "kind": "theorem",
+      "line": 496,
+      "module": "Catalogue.Properties.Characters.MetacyclicGroups",
+      "name": "Catalogue.MetacyclicGroups.freeAction_two",
+      "private": false,
+      "signature": "Catalogue.MetacyclicGroups.freeAction_two {m r : ℕ} [Fact (↑r ^ 2 = 1)] : Catalogue.MetacyclicGroups.FreeAction m 2 r",
+      "source": "/-- Every action with `n = 2` is free on the moved points. -/\ntheorem freeAction_two [Fact ((r : ZMod m) ^ 2 = 1)] : FreeAction m 2 r",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/MetacyclicGroups.lean#L496"
     },
     "Catalogue.MetacyclicGroups.isSolvableGroup": {
       "display_name": "Catalogue.MetacyclicGroups.isSolvableGroup",
@@ -7104,7 +7926,7 @@
       "private": false,
       "signature": "Catalogue.MetacyclicGroups.isSolvableGroup (m n r t : ℕ) [NeZero n] [Fact (↑r ^ n = 1)] [Fact (↑t * ↑r = ↑t)]\n  [NeZero m] : Catalogue.Properties.IsSolvableGroup (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- Let `m, n ≥ 1`. Then `G` is solvable. -/\ntheorem isSolvableGroup [NeZero m] : IsSolvableGroup (MetacyclicGroups m n r t)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/MetacyclicGroups.lean#L81"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/MetacyclicGroups.lean#L81"
     },
     "Catalogue.MetacyclicGroups.isSupersolvableGroup": {
       "display_name": "Catalogue.MetacyclicGroups.isSupersolvableGroup",
@@ -7116,7 +7938,7 @@
       "private": false,
       "signature": "Catalogue.MetacyclicGroups.isSupersolvableGroup (m n r t : ℕ) [NeZero n] [Fact (↑r ^ n = 1)] [Fact (↑t * ↑r = ↑t)]\n  [NeZero m] : Catalogue.Properties.IsSupersolvableGroup (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- Let `m, n ≥ 1`. Then `G` is supersolvable: the cyclic normal subgroup `⟨a⟩` has a cyclic\nquotient. -/\ntheorem isSupersolvableGroup [NeZero m] : IsSupersolvableGroup (MetacyclicGroups m n r t)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/MetacyclicGroups.lean#L76"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/MetacyclicGroups.lean#L76"
     },
     "Catalogue.MetacyclicGroups.not_isPerfectGroup": {
       "display_name": "Catalogue.MetacyclicGroups.not_isPerfectGroup",
@@ -7128,7 +7950,7 @@
       "private": false,
       "signature": "Catalogue.MetacyclicGroups.not_isPerfectGroup (m n r t : ℕ) [NeZero n] [Fact (↑r ^ n = 1)] [Fact (↑t * ↑r = ↑t)]\n  [NeZero m] (h : 2 ≤ m * n) : ¬Catalogue.Properties.IsPerfectGroup (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- Let `m, n ≥ 1` with `mn ≥ 2`. Then `G` is not perfect, since it is solvable and nontrivial. -/\ntheorem not_isPerfectGroup [NeZero m] (h : 2 ≤ m * n) : ¬ IsPerfectGroup (MetacyclicGroups m n r t)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/MetacyclicGroups.lean#L114"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/MetacyclicGroups.lean#L114"
     },
     "Catalogue.MetacyclicGroups.not_isSimpleGroup": {
       "display_name": "Catalogue.MetacyclicGroups.not_isSimpleGroup",
@@ -7140,7 +7962,7 @@
       "private": false,
       "signature": "Catalogue.MetacyclicGroups.not_isSimpleGroup (m n r t : ℕ) [NeZero n] [Fact (↑r ^ n = 1)] [Fact (↑t * ↑r = ↑t)]\n  (hm : 2 ≤ m) (hn : 2 ≤ n) : ¬IsSimpleGroup (Catalogue.MetacyclicGroups m n r t)",
       "source": "/-- Let `m ≥ 2` and `n ≥ 2`. Then `G` is not simple: the kernel of `proj` is a proper normal subgroup\nthat contains `a ≠ 1`. -/\ntheorem not_isSimpleGroup (hm : 2 ≤ m) (hn : 2 ≤ n) : ¬ IsSimpleGroup (MetacyclicGroups m n r t)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/MetacyclicGroups.lean#L120"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/MetacyclicGroups.lean#L120"
     },
     "Catalogue.MetacyclicGroups.r_eq_one_of_isCommutative": {
       "display_name": "Catalogue.MetacyclicGroups.r_eq_one_of_isCommutative",
@@ -7152,7 +7974,7 @@
       "private": false,
       "signature": "Catalogue.MetacyclicGroups.r_eq_one_of_isCommutative (m n r t : ℕ) [NeZero n] [Fact (↑r ^ n = 1)] [Fact (↑t * ↑r = ↑t)]\n  (hn : 2 ≤ n) (h : Catalogue.Properties.IsCommutative (Catalogue.MetacyclicGroups m n r t)) : ↑r = 1",
       "source": "/-- Let `n ≥ 2` and let `G` be abelian. Then `r ≡ 1 (mod m)`, since `ba = a^r b` and `ab = a b`. -/\ntheorem r_eq_one_of_isCommutative (hn : 2 ≤ n) (h : IsCommutative (MetacyclicGroups m n r t)) :\n    (r : ZMod m) = 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/MetacyclicGroups.lean#L93"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/MetacyclicGroups.lean#L93"
     },
     "Catalogue.Properties.GroupFamilies.IsCommutative.comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.IsCommutative.comm",
@@ -7164,7 +7986,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.IsCommutative.comm.{u_1} {G : Type u_1} [Group G]\n  (h : Catalogue.Properties.IsCommutative G) (a b : G) : a * b = b * a",
       "source": "/-- In an abelian group any two elements commute. -/\ntheorem IsCommutative.comm (h : IsCommutative G) : ∀ a b : G, a * b = b * a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L630"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L630"
     },
     "Catalogue.Properties.GroupFamilies.IsCyclicGroup.comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.IsCyclicGroup.comm",
@@ -7176,7 +7998,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.IsCyclicGroup.comm.{u_1} {G : Type u_1} [Group G]\n  (h : Catalogue.Properties.IsCyclicGroup G) (a b : G) : a * b = b * a",
       "source": "/-- Let `G` be a cyclic group. Then `G` is commutative. -/\ntheorem IsCyclicGroup.comm (h : IsCyclicGroup G) : ∀ a b : G, a * b = b * a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L551"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L551"
     },
     "Catalogue.Properties.GroupFamilies.IsSupersolvableGroup.isSolvableGroup": {
       "display_name": "Catalogue.Properties.GroupFamilies.IsSupersolvableGroup.isSolvableGroup",
@@ -7188,7 +8010,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.IsSupersolvableGroup.isSolvableGroup.{u_1} {G : Type u_1} [Group G]\n  (h : Catalogue.Properties.IsSupersolvableGroup G) : Catalogue.Properties.IsSolvableGroup G",
       "source": "/-- Let `G` be a supersolvable group. Then `G` is solvable. -/\ntheorem IsSupersolvableGroup.isSolvableGroup (h : IsSupersolvableGroup G) : IsSolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L260"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L260"
     },
     "Catalogue.Properties.GroupFamilies.isCommutative_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.isCommutative_of_comm",
@@ -7200,7 +8022,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isCommutative_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsCommutative G",
       "source": "/-- Let `G` be a group whose elements commute. Then `G` is abelian. -/\ntheorem isCommutative_of_comm (hcomm : ∀ a b : G, a * b = b * a) : IsCommutative G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L626"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L626"
     },
     "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_isPGroup": {
       "display_name": "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_isPGroup",
@@ -7212,7 +8034,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_isPGroup.{u_1} {G : Type u_1} [Group G] [Finite G] {p : ℕ}\n  [Fact (Nat.Prime p)] (hG : IsPGroup p G) : Catalogue.Properties.IsNilpotentGroup G",
       "source": "/-- Let `p` be a prime and let `G` be a finite `p`-group. Then `G` is nilpotent. -/\ntheorem isNilpotentGroup_of_isPGroup [Finite G] {p : ℕ} [Fact p.Prime] (hG : IsPGroup p G) :\n    IsNilpotentGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L512"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L512"
     },
     "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_iff_chain": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_iff_chain",
@@ -7224,7 +8046,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_iff_chain.{u_1} {G : Type u_1} [Group G] :\n  Catalogue.Properties.IsSupersolvableGroup G ↔ Catalogue.Properties.GroupFamilies.SupersolvableChain ⊥",
       "source": "/-- A group is supersolvable exactly when a supersolvable chain starts at its trivial subgroup. -/\ntheorem isSupersolvableGroup_iff_chain :\n    IsSupersolvableGroup G ↔ SupersolvableChain (⊥ : Subgroup G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L118"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L118"
     },
     "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_cyclic_normal_cyclic_quotient": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_cyclic_normal_cyclic_quotient",
@@ -7236,7 +8058,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_cyclic_normal_cyclic_quotient.{u_1} {G : Type u_1} [Group G]\n  (N : Subgroup G) [N.Normal] [IsCyclic ↥N] [IsCyclic (G ⧸ N)] : Catalogue.Properties.IsSupersolvableGroup G",
       "source": "/-- Let `N` be a cyclic normal subgroup of `G` with a cyclic quotient `G/N`. Then `G` is\nsupersolvable. -/\ntheorem isSupersolvableGroup_of_cyclic_normal_cyclic_quotient (N : Subgroup G) [N.Normal]\n    [IsCyclic N] [IsCyclic (G ⧸ N)] : IsSupersolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L212"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L212"
     },
     "Catalogue.Properties.GroupFamilies.not_isCommutative_of_mul_ne": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isCommutative_of_mul_ne",
@@ -7248,7 +8070,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isCommutative_of_mul_ne.{u_1} {G : Type u_1} [Group G] {a b : G}\n  (h : a * b ≠ b * a) : ¬Catalogue.Properties.IsCommutative G",
       "source": "/-- Let `G` be a group with two elements that do not commute. Then `G` is not abelian. -/\ntheorem not_isCommutative_of_mul_ne {a b : G} (h : a * b ≠ b * a) : ¬ IsCommutative G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L622"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L622"
     },
     "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_not_isCommutative": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_not_isCommutative",
@@ -7260,7 +8082,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_not_isCommutative.{u_1} {G : Type u_1} [Group G]\n  (h : ¬Catalogue.Properties.IsCommutative G) : ¬Catalogue.Properties.IsCyclicGroup G",
       "source": "/-- Let `G` be a group that is not abelian. Then `G` is not cyclic. -/\ntheorem not_isCyclicGroup_of_not_isCommutative (h : ¬ IsCommutative G) : ¬ IsCyclicGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L618"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L618"
     },
     "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_hom": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_hom",
@@ -7272,7 +8094,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_hom.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2}\n  [Group H] (f : G →* H) (hcomm : ∀ (a b : H), a * b = b * a) {g : G} (hg : f g ≠ 1) :\n  ¬Catalogue.Properties.IsPerfectGroup G",
       "source": "/-- Let `f : G → H` be a homomorphism into a commutative group that maps some element to an element\nother than the identity. Then `G` is not perfect. -/\ntheorem not_isPerfectGroup_of_hom {H : Type*} [Group H] (f : G →* H)\n    (hcomm : ∀ a b : H, a * b = b * a) {g : G} (hg : f g ≠ 1) : ¬ IsPerfectGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L590"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L590"
     },
     "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_hom": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_hom",
@@ -7284,7 +8106,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_hom.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2} [Group H]\n  (f : G →* H) {g g' : G} (hg : g ≠ 1) (hfg : f g = 1) (hg' : f g' ≠ 1) : ¬IsSimpleGroup G",
       "source": "/-- Let `f : G → H` be a homomorphism that maps some `g ≠ 1` to the identity and some element to\nan element other than the identity. Then `G` is not simple. -/\ntheorem not_isSimpleGroup_of_hom {H : Type*} [Group H] (f : G →* H) {g g' : G} (hg : g ≠ 1)\n    (hfg : f g = 1) (hg' : f g' ≠ 1) : ¬ IsSimpleGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L565"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L565"
     },
     "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_normal": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_normal",
@@ -7296,7 +8118,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_normal.{u_1} {G : Type u_1} [Group G] (N : Subgroup G)\n  [hN : N.Normal] (h1 : N ≠ ⊥) (h2 : N ≠ ⊤) : ¬IsSimpleGroup G",
       "source": "/-- Let `N` be a normal subgroup of `G` other than the trivial subgroup and `G`. Then `G` is not\nsimple. -/\ntheorem not_isSimpleGroup_of_normal (N : Subgroup G) [hN : N.Normal] (h1 : N ≠ ⊥) (h2 : N ≠ ⊤) :\n    ¬ IsSimpleGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L559"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L559"
     },
     "Catalogue.Properties.GroupFamilies.supersolvableChain_bot_of_list": {
       "display_name": "Catalogue.Properties.GroupFamilies.supersolvableChain_bot_of_list",
@@ -7308,7 +8130,19 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.supersolvableChain_bot_of_list.{u_1} {G : Type u_1} [Group G] (L : List G)\n  (hcomm : ∀ x ∈ Subgroup.closure {x | x ∈ L}, ∀ y ∈ Subgroup.closure {x | x ∈ L}, x * y = y * x)\n  (hnormal : ∀ K ≤ Subgroup.closure {x | x ∈ L}, K.Normal)\n  (h : Catalogue.Properties.GroupFamilies.SupersolvableChain (Subgroup.closure {x | x ∈ L})) :\n  Catalogue.Properties.GroupFamilies.SupersolvableChain ⊥",
       "source": "/-- Let `L` be a list of elements of `G` whose closure `C` is commutative, such that every subgroup of\n`C` is normal in `G`, and let a supersolvable chain start at `C`. Then a supersolvable chain starts at\nthe trivial subgroup: the subgroups generated by the first `j` elements of `L` rise from the trivial\nsubgroup to `C`, each cyclic over the one before. -/\ntheorem supersolvableChain_bot_of_list (L : List G)\n    (hcomm : ∀ x ∈ Subgroup.closure {x | x ∈ L}, ∀ y ∈ Subgroup.closure {x | x ∈ L}, x * y = y * x)\n    (hnormal : ∀ K : Subgroup G, K ≤ Subgroup.closure {x | x ∈ L} → K.Normal)\n    (h : SupersolvableChain (Subgroup.closure {x | x ∈ L})) : SupersolvableChain (⊥ : Subgroup G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L316"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L316"
+    },
+    "Catalogue.SemidihedralGroups.fixedCount_eq": {
+      "display_name": "Catalogue.SemidihedralGroups.fixedCount_eq",
+      "doc": "The number of `x ∈ ℤ/2^{n-1}` with `xr = x` is `gcd(2^{n-1}, 2^{n-2} - 2) = 2`. ",
+      "kind": "theorem",
+      "line": 29,
+      "module": "Catalogue.Properties.Characters.SemidihedralGroups",
+      "name": "Catalogue.SemidihedralGroups.fixedCount_eq",
+      "private": false,
+      "signature": "Catalogue.SemidihedralGroups.fixedCount_eq (n : ℕ) [hn : Fact (4 ≤ n)] :\n  Catalogue.MetacyclicGroups.fixedCount (2 ^ (n - 1)) (2 ^ (n - 2) - 1) = 2",
+      "source": "/-- The number of `x ∈ ℤ/2^{n-1}` with `xr = x` is `gcd(2^{n-1}, 2^{n-2} - 2) = 2`. -/\ntheorem fixedCount_eq : MetacyclicGroups.fixedCount (2 ^ (n - 1)) (2 ^ (n - 2) - 1) = 2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/SemidihedralGroups.lean#L29"
     },
     "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast": {
       "display_name": "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast",
@@ -7320,7 +8154,7 @@
       "private": false,
       "signature": "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast (n : ℕ) [h : Fact (4 ≤ n)] :\n  Fact (↑(2 ^ (n - 2) - 1) ^ 2 = 1)",
       "source": "instance (n : ℕ) [h : Fact (4 ≤ n)] :\n    Fact (((2 ^ (n - 2) - 1 : ℕ) : ZMod (2 ^ (n - 1))) ^ 2 = 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SemidihedralGroups.lean#L37"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/SemidihedralGroups.lean#L37"
     },
     "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast": {
       "display_name": "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast",
@@ -7332,7 +8166,7 @@
       "private": false,
       "signature": "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast (n : ℕ) : Fact (↑0 * ↑(2 ^ (n - 2) - 1) = ↑0)",
       "source": "instance (n : ℕ) : Fact (((0 : ℕ) : ZMod (2 ^ (n - 1))) * ((2 ^ (n - 2) - 1 : ℕ) : ZMod (2 ^ (n - 1))) =\n    ((0 : ℕ) : ZMod (2 ^ (n - 1))))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SemidihedralGroups.lean#L40"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/SemidihedralGroups.lean#L40"
     },
     "Catalogue.SemidihedralGroups.isPGroup": {
       "display_name": "Catalogue.SemidihedralGroups.isPGroup",
@@ -7344,7 +8178,7 @@
       "private": false,
       "signature": "Catalogue.SemidihedralGroups.isPGroup (n : ℕ) [Fact (4 ≤ n)] : IsPGroup 2 (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is a `2`-group. -/\ntheorem isPGroup : IsPGroup 2 (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L53"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L53"
     },
     "Catalogue.SemidihedralGroups.natCard": {
       "display_name": "Catalogue.SemidihedralGroups.natCard",
@@ -7356,7 +8190,19 @@
       "private": false,
       "signature": "Catalogue.SemidihedralGroups.natCard (n : ℕ) [Fact (4 ≤ n)] : Nat.card (Catalogue.SemidihedralGroups n) = 2 ^ n",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` has order `2^n`. -/\ntheorem natCard : Nat.card (SemidihedralGroups n) = 2 ^ n",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L23"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L23"
+    },
+    "Catalogue.SemidihedralGroups.neZeroPow": {
+      "display_name": "Catalogue.SemidihedralGroups.neZeroPow",
+      "doc": "The modulus `2^{n-1}` is not zero. ",
+      "kind": "theorem",
+      "line": 16,
+      "module": "Catalogue.Properties.Characters.SemidihedralGroups",
+      "name": "Catalogue.SemidihedralGroups.neZeroPow",
+      "private": false,
+      "signature": "Catalogue.SemidihedralGroups.neZeroPow (n : ℕ) : NeZero (2 ^ (n - 1))",
+      "source": "/-- The modulus `2^{n-1}` is not zero. -/\ninstance neZeroPow : NeZero (2 ^ (n - 1))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/SemidihedralGroups.lean#L16"
     },
     "Catalogue.SemidihedralGroups.neZero_modulus": {
       "display_name": "Catalogue.SemidihedralGroups.neZero_modulus",
@@ -7368,7 +8214,7 @@
       "private": false,
       "signature": "Catalogue.SemidihedralGroups.neZero_modulus (n : ℕ) : NeZero (2 ^ (n - 1))",
       "source": "/-- The modulus `2^{n-1}` is not zero. -/\ntheorem neZero_modulus : NeZero (2 ^ (n - 1))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L16"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L16"
     },
     "Catalogue.SemidihedralGroups.not_isCommutative": {
       "display_name": "Catalogue.SemidihedralGroups.not_isCommutative",
@@ -7380,7 +8226,7 @@
       "private": false,
       "signature": "Catalogue.SemidihedralGroups.not_isCommutative (n : ℕ) [Fact (4 ≤ n)] :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.SemidihedralGroups n)",
       "source": "/-- Let `n ≥ 4`. Then `SD_{2^n}` is not abelian. -/\ntheorem not_isCommutative : ¬ IsCommutative (SemidihedralGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L45"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L45"
     },
     "Catalogue.SemidihedralGroups.r_ne_one": {
       "display_name": "Catalogue.SemidihedralGroups.r_ne_one",
@@ -7392,7 +8238,19 @@
       "private": false,
       "signature": "Catalogue.SemidihedralGroups.r_ne_one (n : ℕ) [Fact (4 ≤ n)] : ↑(2 ^ (n - 2) - 1) ≠ 1",
       "source": "/-- Let `n ≥ 4`. Then `2^{n-2} - 1 ≢ 1 (mod 2^{n-1})`. -/\ntheorem r_ne_one : ((2 ^ (n - 2) - 1 : ℕ) : ZMod (2 ^ (n - 1))) ≠ 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SemidihedralGroups.lean#L29"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/SemidihedralGroups.lean#L29"
+    },
+    "OpenTanuki.RepresentationTheory.CharacterData.congr": {
+      "display_name": "OpenTanuki.RepresentationTheory.CharacterData.congr",
+      "doc": "Let `G ≃* H` be an isomorphism of groups. Then `G` and `H` have the same character data. ",
+      "kind": "theorem",
+      "line": 469,
+      "module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "name": "OpenTanuki.RepresentationTheory.CharacterData.congr",
+      "private": false,
+      "signature": "OpenTanuki.RepresentationTheory.CharacterData.congr.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2} [Group H] {k : ℕ}\n  {D : Multiset ℕ} (φ : G ≃* H) (h : OpenTanuki.RepresentationTheory.CharacterData G k D) :\n  OpenTanuki.RepresentationTheory.CharacterData H k D",
+      "source": "/-- Let `G ≃* H` be an isomorphism of groups. Then `G` and `H` have the same character data. -/\ntheorem CharacterData.congr {H : Type*} [Group H] {k : ℕ} {D : Multiset ℕ} (φ : G ≃* H)\n    (h : CharacterData G k D) : CharacterData H k D",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/lean/OpenTanuki/RepresentationTheory/CharacterDegrees.lean#L469"
     }
   },
   "nodes": [
@@ -7836,6 +8694,90 @@
       "witness": "Catalogue.DihedralGroups.not_isPerfectGroup",
       "witness_module": "Catalogue.Properties.DihedralGroups",
       "witness_type": "∀ (n : ℕ), LE.le.{0} 1 n → ¬Catalogue.Properties.IsPerfectGroup.{0} (Catalogue.DihedralGroups n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "O000705"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "dn-characters-odd",
+      "informal": "Let $n \\geq 1$ be odd. Then the dihedral group $D_n$ of order $2n$ has $(n + 3)/2$ conjugacy classes, and $\\mathbb{C}[D_n]$ is isomorphic to a product of $2$ copies of $\\mathbb{C}$ and $(n - 1)/2$ copies of $M_2(\\mathbb{C})$.",
+      "lemmas": [
+        "Catalogue.DihedralGroups.characterData_gcd"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.DihedralGroups",
+        "Catalogue.DihedralGroups.characterData_of_odd",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/DihedralGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DihedralGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.DihedralGroups.characterData_of_odd",
+      "statement_declaration": "Catalogue.DihedralGroups.characterData_of_odd",
+      "statement_module": "Catalogue.Properties.Characters.DihedralGroups",
+      "statement_sha256": "28efe3023c1edc42dbc8a35f4b8fbd47cff87fad53704bbfe21d25ab439e94ea",
+      "statement_type": "∀ (n : ℕ),\n  Odd.{0} n →\n    OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.DihedralGroups n)\n      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} n 3) 2)\n      (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 2 1)\n        (Multiset.replicate.{0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) 2) 2))",
+      "status": "proved",
+      "title": "Character data of D_n for odd n",
+      "witness": "Catalogue.DihedralGroups.characterData_of_odd",
+      "witness_module": "Catalogue.Properties.Characters.DihedralGroups",
+      "witness_type": "∀ (n : ℕ),\n  Odd.{0} n →\n    OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.DihedralGroups n)\n      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} n 3) 2)\n      (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 2 1)\n        (Multiset.replicate.{0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) 2) 2))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "O000705"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "dn-characters-even",
+      "informal": "Let $n \\geq 2$ be even. Then the dihedral group $D_n$ of order $2n$ has $(n + 6)/2$ conjugacy classes, and $\\mathbb{C}[D_n]$ is isomorphic to a product of $4$ copies of $\\mathbb{C}$ and $(n - 2)/2$ copies of $M_2(\\mathbb{C})$.",
+      "lemmas": [
+        "Catalogue.DihedralGroups.characterData_gcd"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.DihedralGroups",
+        "Catalogue.DihedralGroups.characterData_of_even",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/DihedralGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DihedralGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.DihedralGroups.characterData_of_even",
+      "statement_declaration": "Catalogue.DihedralGroups.characterData_of_even",
+      "statement_module": "Catalogue.Properties.Characters.DihedralGroups",
+      "statement_sha256": "f47a7a83e9b60b0884648d068a930e3a4115940aeb69ee13ef09a4584749f3e2",
+      "statement_type": "∀ (n : ℕ) [NeZero.{0} n],\n  Even.{0} n →\n    OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.DihedralGroups n)\n      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} n 6) 2)\n      (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1)\n        (Multiset.replicate.{0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 2) 2) 2))",
+      "status": "proved",
+      "title": "Character data of D_n for even n",
+      "witness": "Catalogue.DihedralGroups.characterData_of_even",
+      "witness_module": "Catalogue.Properties.Characters.DihedralGroups",
+      "witness_type": "∀ (n : ℕ) [NeZero.{0} n],\n  Even.{0} n →\n    OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.DihedralGroups n)\n      (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} n 6) 2)\n      (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1)\n        (Multiset.replicate.{0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 2) 2) 2))"
     },
     {
       "axioms": [
@@ -8485,6 +9427,54 @@
         "propext"
       ],
       "catalogue": [
+        "P000500",
+        "O000707"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "dic-characters",
+      "informal": "Let $n \\geq 1$. Then the dicyclic group $\\mathrm{Dic}_n$ of order $4n$ has $n + 3$ conjugacy classes, and $\\mathbb{C}[\\mathrm{Dic}_n]$ is isomorphic to a product of $4$ copies of $\\mathbb{C}$ and $n - 1$ copies of $M_2(\\mathbb{C})$.",
+      "lemmas": [
+        "Catalogue.DicyclicGroups.factCarry",
+        "Catalogue.DicyclicGroups.factPow",
+        "Catalogue.DicyclicGroups.fixedCount_eq",
+        "Catalogue.DicyclicGroups.neZeroTwoMul",
+        "Catalogue.MetacyclicGroups.characterData",
+        "Catalogue.MetacyclicGroups.freeAction_two",
+        "OpenTanuki.RepresentationTheory.CharacterData.congr"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.DicyclicGroups",
+        "Catalogue.DicyclicGroups.characterData",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/DicyclicGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.DicyclicGroups.characterData",
+      "statement_declaration": "Catalogue.DicyclicGroups.characterData",
+      "statement_module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "statement_sha256": "d57a75db847bf17b250d8a3afae5c86f87f9562b687eca8914f940ca3c4f58d2",
+      "statement_type": "∀ (n : ℕ) [NeZero.{0} n],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.DicyclicGroups n) (HAdd.hAdd.{0, 0, 0} n 3)\n    (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1) (Multiset.replicate.{0} (HSub.hSub.{0, 0, 0} n 1) 2))",
+      "status": "proved",
+      "title": "Character data of Dic_n",
+      "witness": "Catalogue.DicyclicGroups.characterData",
+      "witness_module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "witness_type": "∀ (n : ℕ) [NeZero.{0} n],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.DicyclicGroups n) (HAdd.hAdd.{0, 0, 0} n 3)\n    (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1) (Multiset.replicate.{0} (HSub.hSub.{0, 0, 0} n 1) 2))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
         "O000708"
       ],
       "certificate": null,
@@ -8808,6 +9798,49 @@
       "witness": "Catalogue.GeneralizedQuaternionGroups.not_isPerfectGroup",
       "witness_module": "Catalogue.Properties.GeneralizedQuaternionGroups",
       "witness_type": "∀ (n : ℕ), LE.le.{0} 3 n → ¬Catalogue.Properties.IsPerfectGroup.{0} (Catalogue.GeneralizedQuaternionGroups n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "O000708"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "q2n-characters",
+      "informal": "Let $n \\in \\mathbb{N}$, let $m \\coloneqq 2^{n-2}$ for $n \\geq 2$ and $m \\coloneqq 1$ for $n < 2$, and let $Q_{2^n} \\coloneqq \\mathrm{Dic}_m$, the generalized quaternion group of order $2^n$ when $n \\geq 3$. Then $Q_{2^n}$ has $m + 3$ conjugacy classes, and $\\mathbb{C}[Q_{2^n}]$ is isomorphic to a product of $4$ copies of $\\mathbb{C}$ and $m - 1$ copies of $M_2(\\mathbb{C})$.",
+      "lemmas": [
+        "Catalogue.DicyclicGroups.characterData"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.DicyclicGroups",
+        "Catalogue.GeneralizedQuaternionGroups",
+        "Catalogue.GeneralizedQuaternionGroups.characterData",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/DicyclicGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/DicyclicGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.GeneralizedQuaternionGroups.characterData",
+      "statement_declaration": "Catalogue.GeneralizedQuaternionGroups.characterData",
+      "statement_module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "statement_sha256": "f1249e707a06b96f27781b9dd2b6410aea70b785520078a4442a4fb9a3512b10",
+      "statement_type": "∀ (n : ℕ),\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.GeneralizedQuaternionGroups n)\n    (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 3)\n    (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1)\n      (Multiset.replicate.{0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 1) 2))",
+      "status": "proved",
+      "title": "Character data of Q_{2^n}",
+      "witness": "Catalogue.GeneralizedQuaternionGroups.characterData",
+      "witness_module": "Catalogue.Properties.Characters.DicyclicGroups",
+      "witness_type": "∀ (n : ℕ),\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.GeneralizedQuaternionGroups n)\n    (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 3)\n    (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1)\n      (Multiset.replicate.{0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 1) 2))"
     },
     {
       "axioms": [
@@ -9208,6 +10241,61 @@
       "witness": "Catalogue.SemidihedralGroups.not_isPerfectGroup",
       "witness_module": "Catalogue.Properties.SemidihedralGroups",
       "witness_type": "∀ (n : ℕ) [inst : Fact (LE.le.{0} 4 n)], ¬Catalogue.Properties.IsPerfectGroup.{0} (Catalogue.SemidihedralGroups n)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "O000709"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "sd-characters",
+      "informal": "Let $n \\geq 4$. Then the semidihedral group $SD_{2^n}$ of order $2^n$ has $2^{n-2} + 3$ conjugacy classes, and $\\mathbb{C}[SD_{2^n}]$ is isomorphic to a product of $4$ copies of $\\mathbb{C}$ and $2^{n-2} - 1$ copies of $M_2(\\mathbb{C})$.",
+      "lemmas": [
+        "Catalogue.MetacyclicGroups.characterData",
+        "Catalogue.MetacyclicGroups.freeAction_two",
+        "Catalogue.SemidihedralGroups.fixedCount_eq",
+        "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast",
+        "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast",
+        "Catalogue.SemidihedralGroups.neZeroPow"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.MetacyclicGroups",
+        "Catalogue.MetacyclicGroups.carry",
+        "Catalogue.MetacyclicGroups.instGroup",
+        "Catalogue.MetacyclicGroups.instInvOfNeZeroNat",
+        "Catalogue.MetacyclicGroups.instMulOfNeZeroNat",
+        "Catalogue.MetacyclicGroups.instOneOfNeZeroNat",
+        "Catalogue.SemidihedralGroups",
+        "Catalogue.SemidihedralGroups.characterData",
+        "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubCast",
+        "Catalogue.SemidihedralGroups.instFactEqZModHPowNatOfNatHSubHMulCast",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/Characters/SemidihedralGroups.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/SemidihedralGroups.lean"
+        }
+      ],
+      "statement": "Catalogue.SemidihedralGroups.characterData",
+      "statement_declaration": "Catalogue.SemidihedralGroups.characterData",
+      "statement_module": "Catalogue.Properties.Characters.SemidihedralGroups",
+      "statement_sha256": "612ce6368c3f84ce8068c971eab158ffb0518642b19beffc99e4797fb3064824",
+      "statement_type": "∀ (n : ℕ) [hn : Fact (LE.le.{0} 4 n)],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.SemidihedralGroups n)\n    (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 3)\n    (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1)\n      (Multiset.replicate.{0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 1) 2))",
+      "status": "proved",
+      "title": "Character data of SD_{2^n}",
+      "witness": "Catalogue.SemidihedralGroups.characterData",
+      "witness_module": "Catalogue.Properties.Characters.SemidihedralGroups",
+      "witness_type": "∀ (n : ℕ) [hn : Fact (LE.le.{0} 4 n)],\n  OpenTanuki.RepresentationTheory.CharacterData.{0} (Catalogue.SemidihedralGroups n)\n    (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 3)\n    (HAdd.hAdd.{0, 0, 0} (Multiset.replicate.{0} 4 1)\n      (Multiset.replicate.{0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} n 2)) 1) 2))"
     },
     {
       "axioms": [
@@ -9986,6 +11074,31 @@
       "witness": null,
       "witness_module": null,
       "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "def-character-data",
+      "informal": "For a group $G$, $k \\in \\mathbb{N}$, and a finite multiset $D$ of natural numbers, $G$ has character data $(k, D)$ when $G$ has exactly $k$ conjugacy classes and there are $d_1, \\ldots, d_k \\geq 1$ forming the multiset $D$ such that the complex group algebra $\\mathbb{C}[G]$ is isomorphic as a $\\mathbb{C}$-algebra to the product $M_{d_1}(\\mathbb{C}) \\times \\cdots \\times M_{d_k}(\\mathbb{C})$ of algebras of complex square matrices; the $d_i$ are then the degrees of the irreducible complex characters of $G$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OpenTanuki.RepresentationTheory.CharacterData",
+      "statement_declaration": "OpenTanuki.RepresentationTheory.CharacterData",
+      "statement_module": "OpenTanuki.RepresentationTheory.CharacterDegrees",
+      "statement_sha256": "f261a8487f4fdbe1ef64a938c8ad06376f04ad326241a6fd053f52bd8dd73a73",
+      "statement_type": "OpenTanuki.RepresentationTheory.CharacterData.{u_1} (G : Type u_1) [Group G] (k : ℕ) (D : Multiset ℕ) : Prop",
+      "status": "definition",
+      "title": "Character data",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {
@@ -10072,6 +11185,15 @@
         "Catalogue.GeneralizedDihedralGroups.isCommutative",
         "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative",
         "Catalogue.Properties.GroupFamilies.IsCommutative.comm"
+      ]
+    },
+    "Catalogue.GeneralizedQuaternionGroups.characterData": {
+      "type_references": [
+        "Catalogue.GeneralizedQuaternionGroups",
+        "OpenTanuki.RepresentationTheory.CharacterData"
+      ],
+      "value_references": [
+        "Catalogue.DicyclicGroups.characterData"
       ]
     },
     "Catalogue.GeneralizedQuaternionGroups.isNilpotentGroup": {

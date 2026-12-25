@@ -17,11 +17,12 @@
    "Catalogue.BorelSubgroupAlgebrasOverFiniteFields",
    "Catalogue.Properties.BorelSubgroupAlgebrasOverFiniteFields",
    "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields",
-   "Catalogue.Properties.AffineGeneralLinearGroupAlgebrasOverFiniteFields"
+   "Catalogue.Properties.AffineGeneralLinearGroupAlgebrasOverFiniteFields",
+   "Catalogue.Properties.Characters.AffineGroupsOfTheLine"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "aee85fee8f6a768e843f36c68a078623ba79adfb"
   }
  },
  "definitions": [
@@ -114,6 +115,12 @@
    "title": "Group algebra of AGL_n(K)",
    "declaration": "Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields",
    "informal": "For $n \\geq 1$, a field $K$, and a commutative ring $R$, the group algebra $R[\\mathrm{AGL}_n(K)]$ is the free $R$-module with basis $e_g$ for $g \\in \\mathrm{AGL}_n(K)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-character-data",
+   "title": "Character data",
+   "declaration": "OpenTanuki.RepresentationTheory.CharacterData",
+   "informal": "For a group $G$, $k \\in \\mathbb{N}$, and a finite multiset $D$ of natural numbers, $G$ has character data $(k, D)$ when $G$ has exactly $k$ conjugacy classes and there are $d_1, \\ldots, d_k \\geq 1$ forming the multiset $D$ such that the complex group algebra $\\mathbb{C}[G]$ is isomorphic as a $\\mathbb{C}$-algebra to the product $M_{d_1}(\\mathbb{C}) \\times \\cdots \\times M_{d_k}(\\mathbb{C})$ of algebras of complex square matrices; the $d_i$ are then the degrees of the irreducible complex characters of $G$."
   }
  ],
  "nodes": [
@@ -199,6 +206,22 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/AffineGroupsOfTheLine.lean"
     }
+   ]
+  },
+  {
+   "id": "agl1-characters",
+   "title": "Character data of AGL_1(K)",
+   "informal": "Let $K$ be a finite field with $q$ elements. Then $\\mathrm{AGL}_1(K)$ has $q$ conjugacy classes, and $\\mathbb{C}[\\mathrm{AGL}_1(K)]$ is isomorphic to a product of $q - 1$ copies of $\\mathbb{C}$ and one copy of $M_{q-1}(\\mathbb{C})$.",
+   "statement": "Catalogue.AffineGroupsOfTheLine.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/AffineGroupsOfTheLine.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AffineGroupsOfTheLine.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000715"
    ]
   },
   {

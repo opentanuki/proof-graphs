@@ -1,0 +1,109 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of Lie algebras of prime characteristic",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "JacobsonWittAlgebras.R007039.Main",
+   "SymplecticBlockLieAlgebras.R007055.Main",
+   "ZassenhausAlgebras.R007057.Main",
+   "ZassenhausAlgebras.R007093.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r007039",
+   "title": "W(n; 1) bracket, rank ≤ (n p^n)^2",
+   "informal": "Let $n \\ge 0$, let $p$ be a prime, and let $F$ be a field of characteristic $p$. Then the bracket of the Jacobson-Witt algebra $W(n; 1)$ over $F$ has tensor rank at most $(n p^n)^2$.",
+   "statement": "JacobsonWittAlgebras.R007039.main",
+   "sources": [
+    {
+     "label": "Lean source results/JacobsonWittAlgebras/R007039/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/JacobsonWittAlgebras/R007039/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R007039"
+   ]
+  },
+  {
+   "id": "r007055",
+   "title": "Symplectic Block bracket, rank ≤ (p^(2m) - 1)^2",
+   "informal": "Let $m \\ge 0$, let $p$ be a prime, and let $F$ be a field of characteristic $p$. Then the bracket of the symplectic Block algebra $L(\\mathbb{F}_p^{2m}, \\omega)$ over $F$ has tensor rank at most $(p^{2m} - 1)^2$.",
+   "statement": "SymplecticBlockLieAlgebras.R007055.main",
+   "sources": [
+    {
+     "label": "Lean source results/SymplecticBlockLieAlgebras/R007055/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/SymplecticBlockLieAlgebras/R007055/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R007055"
+   ]
+  },
+  {
+   "id": "r007057",
+   "title": "W(1; r) bracket, rank ≤ (p^r)^2",
+   "informal": "Let $p$ be a prime, let $r \\ge 0$, let $K$ be a field with $p^r$ elements, and let $F$ be a field extension of $K$. Then the bracket of the Zassenhaus algebra $W(1; r)$ over $F$ has tensor rank at most $(p^r)^2$.",
+   "statement": "ZassenhausAlgebras.R007057.main",
+   "sources": [
+    {
+     "label": "Lean source results/ZassenhausAlgebras/R007057/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ZassenhausAlgebras/R007057/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R007057"
+   ]
+  },
+  {
+   "id": "r007093",
+   "title": "W(1; r) bracket, rank ≥ p^r",
+   "informal": "Let $p \\ge 3$ be a prime, let $r \\ge 0$, let $K$ be a field with $p^r$ elements, and let $F$ be a field extension of $K$. Then the bracket of the Zassenhaus algebra $W(1; r)$ over $F$ has tensor rank at least $p^r$.",
+   "statement": "ZassenhausAlgebras.R007093.main",
+   "sources": [
+    {
+     "label": "Lean source results/ZassenhausAlgebras/R007093/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ZassenhausAlgebras/R007093/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R007093"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "jacobson-witt-bracket",
+   "title": "Bracket of W(n; 1)",
+   "declaration": "Catalogue.jacobsonWittBracket",
+   "informal": "For $n \\ge 0$, a prime $p$, and a field $F$ of characteristic $p$, the bracket of the Jacobson-Witt algebra $W(n; 1)$ is the bilinear map $W(n; 1) \\times W(n; 1) \\to W(n; 1)$, $(x, y) \\mapsto [x, y]$, where $W(n; 1)$ has basis $x^\\alpha \\partial_i$ for $1 \\le i \\le n$ and $\\alpha \\in \\{0, \\dots, p - 1\\}^n$ and $[x^\\alpha \\partial_i, x^\\beta \\partial_j] \\coloneqq \\beta_i x^{\\alpha + \\beta - \\varepsilon_i} \\partial_j - \\alpha_j x^{\\alpha + \\beta - \\varepsilon_j} \\partial_i$, with $\\varepsilon_i$ the $i$-th unit vector and every term whose exponent has an entry below $0$ or above $p - 1$ read as $0$."
+  },
+  {
+   "id": "symplectic-block-lie-bracket",
+   "title": "Bracket of the symplectic Block algebra",
+   "declaration": "Catalogue.symplecticBlockLieBracket",
+   "informal": "For $m \\ge 0$, a prime $p$, and a field $F$ of characteristic $p$, the bracket of the symplectic Block algebra $L \\coloneqq L(\\mathbb{F}_p^{2m}, \\omega)$ is the bilinear map $L \\times L \\to L$, $(x, y) \\mapsto [x, y]$, where $L$ has basis $e_\\alpha$ for $\\alpha \\in \\mathbb{F}_p^{2m} \\setminus \\{0\\}$ and $[e_\\alpha, e_\\beta] \\coloneqq \\omega(\\alpha, \\beta)\\, e_{\\alpha + \\beta}$, with $e_0 \\coloneqq 0$ and $\\omega(\\alpha, \\beta) \\coloneqq \\sum_{i=1}^{m} (\\alpha_i \\beta_{m+i} - \\alpha_{m+i} \\beta_i)$."
+  },
+  {
+   "id": "zassenhaus-bracket",
+   "title": "Bracket of W(1; r)",
+   "declaration": "Catalogue.zassenhausBracket",
+   "informal": "For a prime $p$, $r \\ge 0$, a field $K$ with $p^r$ elements, and a field extension $F$ of $K$, the bracket of the Zassenhaus algebra $W(1; r)$ is the bilinear map $W(1; r) \\times W(1; r) \\to W(1; r)$, $(x, y) \\mapsto [x, y]$, where $W(1; r)$ has basis $e_\\alpha$ for $\\alpha \\in K$ and $[e_\\alpha, e_\\beta] \\coloneqq (\\beta - \\alpha)\\, e_{\\alpha + \\beta}$."
+  }
+ ]
+}

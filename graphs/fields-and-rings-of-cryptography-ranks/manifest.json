@@ -1,0 +1,503 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of fields and rings of cryptography",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "AesColumnRing.R009000.Main",
+   "AesColumnRing.R009001.Main",
+   "AesField.R009002.Main",
+   "AesField.R009003.Main",
+   "BinaryExtensionFields.R009006.Main",
+   "BinaryExtensionFields.R009007.Main",
+   "BinaryExtensionFields.R009008.Main",
+   "BinaryExtensionFields.R009009.Main",
+   "PairingDegree12ExtensionFields.R009030.Main",
+   "PairingDegree12ExtensionFields.R009031.Main",
+   "PairingQuadraticExtensionFields.R009032.Main",
+   "PairingQuadraticExtensionFields.R009033.Main",
+   "PairingSexticExtensionFields.R009034.Main",
+   "PairingSexticExtensionFields.R009035.Main",
+   "GhashField.R009036.Main",
+   "GhashField.R009037.Main",
+   "MlDsaPolynomialRing.R009048.Main",
+   "MlDsaPolynomialRing.R009049.Main",
+   "NtruConvolutionRings.R009054.Main",
+   "NtruConvolutionRings.R009055.Main",
+   "MlKemPolynomialRing.R010078.Main",
+   "MlKemPolynomialRing.R010079.Main",
+   "MlKemPolynomialRing.R010080.Main",
+   "MlKemPolynomialRing.R010081.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r009000",
+   "title": "AES column ring multiplication, rank ≥ 63",
+   "informal": "Let $A \\coloneqq \\mathbb{F}_2[y]/(y^8 + y^4 + y^3 + y + 1)$ be the AES field over the field $\\mathbb{F}_2$ with two elements. Then multiplication in the AES column ring $A[x]/(x^4 + 1)$, as a bilinear map over $\\mathbb{F}_2$, has tensor rank at least $63$.",
+   "statement": "AesColumnRing.R009000.main",
+   "sources": [
+    {
+     "label": "Lean source results/AesColumnRing/R009000/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/AesColumnRing/R009000/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009000"
+   ]
+  },
+  {
+   "id": "r009001",
+   "title": "AES column ring multiplication, rank ≤ 1024",
+   "informal": "Let $A \\coloneqq \\mathbb{F}_2[y]/(y^8 + y^4 + y^3 + y + 1)$ be the AES field over the field $\\mathbb{F}_2$ with two elements. Then multiplication in the AES column ring $A[x]/(x^4 + 1)$, as a bilinear map over $\\mathbb{F}_2$, has tensor rank at most $1024$.",
+   "statement": "AesColumnRing.R009001.main",
+   "sources": [
+    {
+     "label": "Lean source results/AesColumnRing/R009001/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/AesColumnRing/R009001/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009001"
+   ]
+  },
+  {
+   "id": "r009002",
+   "title": "AES field multiplication, rank ≥ 15",
+   "informal": "Multiplication in the AES field $\\mathbb{F}_2[y]/(y^8 + y^4 + y^3 + y + 1)$, as a bilinear map over the field $\\mathbb{F}_2$ with two elements, has tensor rank at least $15$.",
+   "statement": "AesField.R009002.main",
+   "sources": [
+    {
+     "label": "Lean source results/AesField/R009002/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/AesField/R009002/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009002"
+   ]
+  },
+  {
+   "id": "r009003",
+   "title": "AES field multiplication, rank ≤ 64",
+   "informal": "Multiplication in the AES field $\\mathbb{F}_2[y]/(y^8 + y^4 + y^3 + y + 1)$, as a bilinear map over the field $\\mathbb{F}_2$ with two elements, has tensor rank at most $64$.",
+   "statement": "AesField.R009003.main",
+   "sources": [
+    {
+     "label": "Lean source results/AesField/R009003/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/AesField/R009003/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009003"
+   ]
+  },
+  {
+   "id": "r009006",
+   "title": "Binary field multiplication, rank ≥ 2n - 1",
+   "informal": "Let $n \\ge 0$ and let $g \\in \\mathbb{F}_2[y]$ be a monic irreducible polynomial of degree $n$ over the field $\\mathbb{F}_2$ with two elements. Then multiplication in the binary field $\\mathbb{F}_2[y]/(g)$, as a bilinear map over $\\mathbb{F}_2$, has tensor rank at least $2n - 1$.",
+   "statement": "BinaryExtensionFields.R009006.main",
+   "sources": [
+    {
+     "label": "Lean source results/BinaryExtensionFields/R009006/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/BinaryExtensionFields/R009006/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009006"
+   ]
+  },
+  {
+   "id": "r009007",
+   "title": "Binary field multiplication, rank ≤ n^2",
+   "informal": "Let $n \\ge 0$ and let $g \\in \\mathbb{F}_2[y]$ be a monic polynomial of degree $n$ over the field $\\mathbb{F}_2$ with two elements. Then multiplication in $\\mathbb{F}_2[y]/(g)$, as a bilinear map over $\\mathbb{F}_2$, has tensor rank at most $n^2$.",
+   "statement": "BinaryExtensionFields.R009007.main",
+   "sources": [
+    {
+     "label": "Lean source results/BinaryExtensionFields/R009007/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/BinaryExtensionFields/R009007/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009007"
+   ]
+  },
+  {
+   "id": "r009008",
+   "title": "Carry-less multiplication, rank ≥ 2w - 1",
+   "informal": "Let $w \\ge 0$. Then carry-less multiplication of two words of $w$ bits, the product of two polynomials of degree less than $w$ over the field $\\mathbb{F}_2$ with two elements, has tensor rank at least $2w - 1$.",
+   "statement": "BinaryExtensionFields.R009008.main",
+   "sources": [
+    {
+     "label": "Lean source results/BinaryExtensionFields/R009008/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/BinaryExtensionFields/R009008/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009008"
+   ]
+  },
+  {
+   "id": "r009009",
+   "title": "Carry-less multiplication, rank ≤ w^2",
+   "informal": "Let $w \\ge 0$. Then carry-less multiplication of two words of $w$ bits, the product of two polynomials of degree less than $w$ over the field $\\mathbb{F}_2$ with two elements, has tensor rank at most $w^2$.",
+   "statement": "BinaryExtensionFields.R009009.main",
+   "sources": [
+    {
+     "label": "Lean source results/BinaryExtensionFields/R009009/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/BinaryExtensionFields/R009009/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009009"
+   ]
+  },
+  {
+   "id": "r009030",
+   "title": "Fp^12 multiplication, rank ≥ 23",
+   "informal": "Let $p$ be a prime, let $\\beta \\in \\mathbb{F}_p$ be a non-square, let $\\xi \\in F \\coloneqq \\mathbb{F}_p[u]/(u^2 - \\beta)$ be neither a square nor a cube in $F$, and let $E \\coloneqq F[v]/(v^3 - \\xi)$. Then multiplication in $E[w]/(w^2 - v)$, as a bilinear map over $\\mathbb{F}_p$, has tensor rank at least $23$.",
+   "statement": "PairingDegree12ExtensionFields.R009030.main",
+   "sources": [
+    {
+     "label": "Lean source results/PairingDegree12ExtensionFields/R009030/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PairingDegree12ExtensionFields/R009030/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009030"
+   ]
+  },
+  {
+   "id": "r009031",
+   "title": "Fp^12 multiplication, rank ≤ 144",
+   "informal": "Let $p$ be a prime, let $\\beta \\in \\mathbb{F}_p$, let $\\xi \\in F \\coloneqq \\mathbb{F}_p[u]/(u^2 - \\beta)$, and let $E \\coloneqq F[v]/(v^3 - \\xi)$. Then multiplication in $E[w]/(w^2 - v)$, as a bilinear map over $\\mathbb{F}_p$, has tensor rank at most $144$.",
+   "statement": "PairingDegree12ExtensionFields.R009031.main",
+   "sources": [
+    {
+     "label": "Lean source results/PairingDegree12ExtensionFields/R009031/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PairingDegree12ExtensionFields/R009031/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009031"
+   ]
+  },
+  {
+   "id": "r009032",
+   "title": "Fp^2 multiplication, rank ≥ 3",
+   "informal": "Let $p$ be a prime and let $\\beta \\in \\mathbb{F}_p$ be a non-square. Then multiplication in the field $\\mathbb{F}_p[u]/(u^2 - \\beta)$, as a bilinear map over $\\mathbb{F}_p$, has tensor rank at least $3$.",
+   "statement": "PairingQuadraticExtensionFields.R009032.main",
+   "sources": [
+    {
+     "label": "Lean source results/PairingQuadraticExtensionFields/R009032/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PairingQuadraticExtensionFields/R009032/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009032"
+   ]
+  },
+  {
+   "id": "r009033",
+   "title": "Fp^2 multiplication, rank ≤ 3",
+   "informal": "Let $p$ be a prime and let $\\beta \\in \\mathbb{F}_p$. Then multiplication in $\\mathbb{F}_p[u]/(u^2 - \\beta)$, as a bilinear map over $\\mathbb{F}_p$, has tensor rank at most $3$.",
+   "statement": "PairingQuadraticExtensionFields.R009033.main",
+   "sources": [
+    {
+     "label": "Lean source results/PairingQuadraticExtensionFields/R009033/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PairingQuadraticExtensionFields/R009033/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009033"
+   ]
+  },
+  {
+   "id": "r009034",
+   "title": "Fp^6 multiplication, rank ≥ 11",
+   "informal": "Let $p$ be a prime, let $\\beta \\in \\mathbb{F}_p$ be a non-square, and let $\\xi \\in F \\coloneqq \\mathbb{F}_p[u]/(u^2 - \\beta)$ be an element that is not a cube in $F$. Then multiplication in $F[v]/(v^3 - \\xi)$, as a bilinear map over $\\mathbb{F}_p$, has tensor rank at least $11$.",
+   "statement": "PairingSexticExtensionFields.R009034.main",
+   "sources": [
+    {
+     "label": "Lean source results/PairingSexticExtensionFields/R009034/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PairingSexticExtensionFields/R009034/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009034"
+   ]
+  },
+  {
+   "id": "r009035",
+   "title": "Fp^6 multiplication, rank ≤ 36",
+   "informal": "Let $p$ be a prime, let $\\beta \\in \\mathbb{F}_p$, and let $\\xi \\in F \\coloneqq \\mathbb{F}_p[u]/(u^2 - \\beta)$. Then multiplication in $F[v]/(v^3 - \\xi)$, as a bilinear map over $\\mathbb{F}_p$, has tensor rank at most $36$.",
+   "statement": "PairingSexticExtensionFields.R009035.main",
+   "sources": [
+    {
+     "label": "Lean source results/PairingSexticExtensionFields/R009035/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/PairingSexticExtensionFields/R009035/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009035"
+   ]
+  },
+  {
+   "id": "r009036",
+   "title": "GHASH field multiplication, rank ≥ 255",
+   "informal": "Multiplication in the GHASH field $\\mathbb{F}_2[y]/(y^{128} + y^7 + y^2 + y + 1)$, as a bilinear map over the field $\\mathbb{F}_2$ with two elements, has tensor rank at least $255$.",
+   "statement": "GhashField.R009036.main",
+   "sources": [
+    {
+     "label": "Lean source results/GhashField/R009036/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/GhashField/R009036/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009036"
+   ]
+  },
+  {
+   "id": "r009037",
+   "title": "GHASH field multiplication, rank ≤ 16384",
+   "informal": "Multiplication in the GHASH field $\\mathbb{F}_2[y]/(y^{128} + y^7 + y^2 + y + 1)$, as a bilinear map over the field $\\mathbb{F}_2$ with two elements, has tensor rank at most $16384$.",
+   "statement": "GhashField.R009037.main",
+   "sources": [
+    {
+     "label": "Lean source results/GhashField/R009037/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/GhashField/R009037/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009037"
+   ]
+  },
+  {
+   "id": "r009048",
+   "title": "ML-DSA ring multiplication, rank ≥ 256",
+   "informal": "Multiplication in the ML-DSA ring $(\\mathbb{Z}/8380417)[X]/(X^{256} + 1)$, as a bilinear map over $\\mathbb{Z}/8380417$, has tensor rank at least $256$.",
+   "statement": "MlDsaPolynomialRing.R009048.main",
+   "sources": [
+    {
+     "label": "Lean source results/MlDsaPolynomialRing/R009048/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MlDsaPolynomialRing/R009048/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009048"
+   ]
+  },
+  {
+   "id": "r009049",
+   "title": "ML-DSA ring multiplication, rank ≤ 65536",
+   "informal": "Multiplication in the ML-DSA ring $(\\mathbb{Z}/8380417)[X]/(X^{256} + 1)$, as a bilinear map over $\\mathbb{Z}/8380417$, has tensor rank at most $65536$.",
+   "statement": "MlDsaPolynomialRing.R009049.main",
+   "sources": [
+    {
+     "label": "Lean source results/MlDsaPolynomialRing/R009049/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MlDsaPolynomialRing/R009049/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009049"
+   ]
+  },
+  {
+   "id": "r009054",
+   "title": "NTRU ring multiplication, rank ≥ n",
+   "informal": "Let $n \\ge 1$ and $q \\ge 2$. Then multiplication in the NTRU ring $(\\mathbb{Z}/q)[x]/(x^n - 1)$, as a bilinear map over $\\mathbb{Z}/q$, has tensor rank at least $n$.",
+   "statement": "NtruConvolutionRings.R009054.main",
+   "sources": [
+    {
+     "label": "Lean source results/NtruConvolutionRings/R009054/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/NtruConvolutionRings/R009054/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009054"
+   ]
+  },
+  {
+   "id": "r009055",
+   "title": "NTRU ring multiplication, rank ≤ n^2",
+   "informal": "Let $n \\ge 1$ and $q \\ge 2$. Then multiplication in the NTRU ring $(\\mathbb{Z}/q)[x]/(x^n - 1)$, as a bilinear map over $\\mathbb{Z}/q$, has tensor rank at most $n^2$.",
+   "statement": "NtruConvolutionRings.R009055.main",
+   "sources": [
+    {
+     "label": "Lean source results/NtruConvolutionRings/R009055/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/NtruConvolutionRings/R009055/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009055"
+   ]
+  },
+  {
+   "id": "r010078",
+   "title": "ML-KEM ring multiplication, rank ≥ 256",
+   "informal": "Multiplication in the ML-KEM ring $(\\mathbb{Z}/3329)[X]/(X^{256} + 1)$, as a bilinear map over $\\mathbb{Z}/3329$, has tensor rank at least $256$.",
+   "statement": "MlKemPolynomialRing.R010078.main",
+   "sources": [
+    {
+     "label": "Lean source results/MlKemPolynomialRing/R010078/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MlKemPolynomialRing/R010078/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010078"
+   ]
+  },
+  {
+   "id": "r010079",
+   "title": "ML-KEM ring multiplication, rank ≤ 65536",
+   "informal": "Multiplication in the ML-KEM ring $(\\mathbb{Z}/3329)[X]/(X^{256} + 1)$, as a bilinear map over $\\mathbb{Z}/3329$, has tensor rank at most $65536$.",
+   "statement": "MlKemPolynomialRing.R010079.main",
+   "sources": [
+    {
+     "label": "Lean source results/MlKemPolynomialRing/R010079/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MlKemPolynomialRing/R010079/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010079"
+   ]
+  },
+  {
+   "id": "r010080",
+   "title": "ML-KEM NTT-domain multiplication, rank ≥ 256",
+   "informal": "Let $\\gamma_i \\coloneqq 17^{2\\,\\mathrm{BitRev}_7(i) + 1} \\in \\mathbb{Z}/3329$ for $0 \\le i < 128$, where $\\mathrm{BitRev}_7(i)$ reverses the seven binary digits of $i$. Then ML-KEM multiplication in the NTT domain, the bilinear map on $(\\mathbb{Z}/3329)^{256}$ that multiplies the coordinate pairs $(\\hat{f}_{2i}, \\hat{f}_{2i+1})$ as residues modulo $X^2 - \\gamma_i$, has tensor rank at least $256$.",
+   "statement": "MlKemPolynomialRing.R010080.main",
+   "sources": [
+    {
+     "label": "Lean source results/MlKemPolynomialRing/R010080/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MlKemPolynomialRing/R010080/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010080"
+   ]
+  },
+  {
+   "id": "r010081",
+   "title": "ML-KEM NTT-domain multiplication, rank ≤ 65536",
+   "informal": "Let $\\gamma_i \\coloneqq 17^{2\\,\\mathrm{BitRev}_7(i) + 1} \\in \\mathbb{Z}/3329$ for $0 \\le i < 128$, where $\\mathrm{BitRev}_7(i)$ reverses the seven binary digits of $i$. Then ML-KEM multiplication in the NTT domain, the bilinear map on $(\\mathbb{Z}/3329)^{256}$ that multiplies the coordinate pairs $(\\hat{f}_{2i}, \\hat{f}_{2i+1})$ as residues modulo $X^2 - \\gamma_i$, has tensor rank at most $65536$.",
+   "statement": "MlKemPolynomialRing.R010081.main",
+   "sources": [
+    {
+     "label": "Lean source results/MlKemPolynomialRing/R010081/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/MlKemPolynomialRing/R010081/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010081"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "aes-column-ring-multiplication",
+   "title": "AES column ring multiplication",
+   "declaration": "Catalogue.aesColumnRingMultiplication",
+   "informal": "Let $A \\coloneqq \\mathbb{F}_2[y]/(y^8 + y^4 + y^3 + y + 1)$ be the AES field over the field $\\mathbb{F}_2$ with two elements. Multiplication in the AES column ring is the bilinear map $(s, t) \\mapsto st$ of $A[x]/(x^4 + 1)$, viewed over $\\mathbb{F}_2$."
+  },
+  {
+   "id": "aes-field-multiplication",
+   "title": "AES field multiplication",
+   "declaration": "Catalogue.aesFieldMultiplication",
+   "informal": "Multiplication in the AES field is the bilinear map $(a, b) \\mapsto ab$ of $\\mathbb{F}_2[y]/(y^8 + y^4 + y^3 + y + 1)$ over the field $\\mathbb{F}_2$ with two elements."
+  },
+  {
+   "id": "binary-field-multiplication",
+   "title": "Binary field multiplication",
+   "declaration": "Catalogue.binaryFieldMultiplication",
+   "informal": "For a polynomial $g \\in \\mathbb{F}_2[y]$ over the field $\\mathbb{F}_2$ with two elements, binary field multiplication is the bilinear map $(a, b) \\mapsto ab$ of the quotient $\\mathbb{F}_2[y]/(g)$ over $\\mathbb{F}_2$."
+  },
+  {
+   "id": "carry-less-multiplication",
+   "title": "Carry-less multiplication",
+   "declaration": "Catalogue.carryLessMultiplication",
+   "informal": "For $w \\ge 0$, carry-less multiplication of two words of $w$ bits is the bilinear map $\\mathbb{F}_2^w \\times \\mathbb{F}_2^w \\to \\mathbb{F}_2^{2w-1}$ over the field $\\mathbb{F}_2$ with two elements that sends $(u, v)$ to $z$ with $z_k \\coloneqq \\sum_{i + j = k} u_i v_j$ for $0 \\le k \\le 2w - 2$, the sum over $0 \\le i, j < w$."
+  },
+  {
+   "id": "fp12-multiplication",
+   "title": "Fp^12 multiplication",
+   "declaration": "Catalogue.fp12Multiplication",
+   "informal": "For $p \\ge 0$, $\\beta \\in \\mathbb{Z}/p$, $\\xi \\in F \\coloneqq (\\mathbb{Z}/p)[u]/(u^2 - \\beta)$, and $E \\coloneqq F[v]/(v^3 - \\xi)$, degree-12 pairing field multiplication is the bilinear map $(a, b) \\mapsto ab$ of $E[w]/(w^2 - v)$, with $v$ the class of the variable in $E$, viewed over $\\mathbb{Z}/p$."
+  },
+  {
+   "id": "fp2-multiplication",
+   "title": "Fp^2 multiplication",
+   "declaration": "Catalogue.fp2Multiplication",
+   "informal": "For $p \\ge 0$ and $\\beta \\in \\mathbb{Z}/p$, quadratic pairing field multiplication is the bilinear map $(a, b) \\mapsto ab$ of $(\\mathbb{Z}/p)[u]/(u^2 - \\beta)$ over $\\mathbb{Z}/p$, which in the basis $1, u$ reads $(a_0 + a_1 u)(b_0 + b_1 u) = (a_0 b_0 + \\beta a_1 b_1) + (a_0 b_1 + a_1 b_0) u$."
+  },
+  {
+   "id": "fp6-multiplication",
+   "title": "Fp^6 multiplication",
+   "declaration": "Catalogue.fp6Multiplication",
+   "informal": "For $p \\ge 0$, $\\beta \\in \\mathbb{Z}/p$, and $\\xi \\in F \\coloneqq (\\mathbb{Z}/p)[u]/(u^2 - \\beta)$, sextic pairing field multiplication is the bilinear map $(a, b) \\mapsto ab$ of $F[v]/(v^3 - \\xi)$, viewed over $\\mathbb{Z}/p$."
+  },
+  {
+   "id": "ghash-field-multiplication",
+   "title": "GHASH field multiplication",
+   "declaration": "Catalogue.ghashFieldMultiplication",
+   "informal": "Multiplication in the GHASH field is the bilinear map $(X, Y) \\mapsto XY$ of $\\mathbb{F}_2[y]/(y^{128} + y^7 + y^2 + y + 1)$ over the field $\\mathbb{F}_2$ with two elements."
+  },
+  {
+   "id": "ml-dsa-ring-multiplication",
+   "title": "ML-DSA ring multiplication",
+   "declaration": "Catalogue.mlDsaRingMultiplication",
+   "informal": "Multiplication in the ML-DSA ring is the bilinear map $(a, b) \\mapsto ab$ of $(\\mathbb{Z}/8380417)[X]/(X^{256} + 1)$ over $\\mathbb{Z}/8380417$."
+  },
+  {
+   "id": "ntru-ring-multiplication",
+   "title": "NTRU ring multiplication",
+   "declaration": "Catalogue.ntruRingMultiplication",
+   "informal": "For $n, q \\ge 0$, NTRU ring multiplication is the bilinear map $(a, b) \\mapsto ab$ of $(\\mathbb{Z}/q)[x]/(x^n - 1)$ over $\\mathbb{Z}/q$."
+  },
+  {
+   "id": "ml-kem-ring-multiplication",
+   "title": "ML-KEM ring multiplication",
+   "declaration": "Catalogue.mlKemRingMultiplication",
+   "informal": "Multiplication in the ML-KEM ring is the bilinear map $(f, g) \\mapsto fg$ of $(\\mathbb{Z}/3329)[X]/(X^{256} + 1)$ over $\\mathbb{Z}/3329$."
+  },
+  {
+   "id": "ml-kem-ntt-domain-multiplication",
+   "title": "ML-KEM NTT-domain multiplication",
+   "declaration": "Catalogue.mlKemNttDomainMultiplication",
+   "informal": "Let $\\gamma_i \\coloneqq 17^{2\\,\\mathrm{BitRev}_7(i) + 1} \\in \\mathbb{Z}/3329$ for $0 \\le i < 128$, where $\\mathrm{BitRev}_7(i)$ reverses the seven binary digits of $i$. ML-KEM NTT-domain multiplication is the bilinear map $(\\hat{f}, \\hat{g}) \\mapsto \\hat{h}$ on $(\\mathbb{Z}/3329)^{256}$ with $\\hat{h}_{2i} \\coloneqq \\hat{f}_{2i} \\hat{g}_{2i} + \\gamma_i \\hat{f}_{2i+1} \\hat{g}_{2i+1}$ and $\\hat{h}_{2i+1} \\coloneqq \\hat{f}_{2i} \\hat{g}_{2i+1} + \\hat{f}_{2i+1} \\hat{g}_{2i}$ for $0 \\le i < 128$."
+  }
+ ]
+}

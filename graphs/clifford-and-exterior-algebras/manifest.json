@@ -1,15 +1,40 @@
 {
  "schema_version": 1,
- "title": "Exterior product",
+ "title": "Clifford and exterior algebras",
  "lean": {
   "project": "../../checkouts/lean-proofs",
   "modules": [
    "ExteriorAlgebras.R003388.Main",
-   "ExteriorAlgebras.R003526.Main"
+   "ExteriorAlgebras.R003526.Main",
+   "EvenCliffordAlgebras.R008015.Main",
+   "EvenCliffordAlgebras.R008016.Main",
+   "EvenExteriorAlgebras.R008017.Main",
+   "EvenExteriorAlgebras.R008018.Main",
+   "ExteriorAlgebras.R008022.Main",
+   "ExteriorAlgebras.R008023.Main",
+   "CliffordAlgebras.R010000.Main",
+   "CliffordAlgebras.R010001.Main",
+   "CliffordAlgebras.R010002.Main",
+   "CliffordAlgebras.R010003.Main",
+   "CliffordAlgebras.R010004.Main",
+   "CliffordAlgebras.R010005.Main",
+   "CliffordAlgebras.R010006.Main",
+   "CliffordAlgebras.R010007.Main",
+   "CliffordAlgebras.R010008.Main",
+   "CliffordAlgebras.R010009.Main",
+   "CliffordAlgebras.R010010.Main",
+   "CliffordAlgebras.R010011.Main",
+   "CliffordAlgebras.R010012.Main",
+   "DegenerateCliffordAlgebras.R010013.Main",
+   "DegenerateCliffordAlgebras.R010014.Main",
+   "DegenerateCliffordAlgebras.R010015.Main",
+   "DegenerateCliffordAlgebras.R010016.Main",
+   "DegenerateCliffordAlgebras.R010017.Main",
+   "DegenerateCliffordAlgebras.R010018.Main"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956"
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
   }
  },
  "nodes": [
@@ -21,7 +46,7 @@
    "sources": [
     {
      "label": "Lean source results/ExteriorAlgebras/R003388/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ExteriorAlgebras/R003388/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ExteriorAlgebras/R003388/Main.lean"
     }
    ],
    "catalogue": [
@@ -37,12 +62,412 @@
    "sources": [
     {
      "label": "Lean source results/ExteriorAlgebras/R003526/Main.lean",
-     "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ExteriorAlgebras/R003526/Main.lean"
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ExteriorAlgebras/R003526/Main.lean"
     }
    ],
    "catalogue": [
     "P000500",
     "R003526"
+   ]
+  },
+  {
+   "id": "r008015",
+   "title": "Cl+_{p,q,r} product, rank ≥ 2^(p+q+r-1)",
+   "informal": "Let $p, q, r \\ge 0$ and let $F$ be a field. Then multiplication in the even Clifford algebra $Cl^+_{p,q,r}(F)$ has tensor rank at least $2^{p+q+r-1}$.",
+   "statement": "EvenCliffordAlgebras.R008015.main",
+   "sources": [
+    {
+     "label": "Lean source results/EvenCliffordAlgebras/R008015/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/EvenCliffordAlgebras/R008015/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008015"
+   ]
+  },
+  {
+   "id": "r008016",
+   "title": "Cl+_{p,q,r} product, rank ≤ (2^(p+q+r-1))^2",
+   "informal": "Let $p, q, r \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication in the even Clifford algebra $Cl^+_{p,q,r}(R)$ has tensor rank at most $\\bigl(2^{p+q+r-1}\\bigr)^2$.",
+   "statement": "EvenCliffordAlgebras.R008016.main",
+   "sources": [
+    {
+     "label": "Lean source results/EvenCliffordAlgebras/R008016/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/EvenCliffordAlgebras/R008016/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008016"
+   ]
+  },
+  {
+   "id": "r008017",
+   "title": "Even exterior product, rank ≥ 2·2^(n-1) - 1",
+   "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the even exterior algebra $\\Lambda^{\\mathrm{even}}(F^n)$ has tensor rank at least $2 \\cdot 2^{n-1} - 1$.",
+   "statement": "EvenExteriorAlgebras.R008017.main",
+   "sources": [
+    {
+     "label": "Lean source results/EvenExteriorAlgebras/R008017/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/EvenExteriorAlgebras/R008017/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008017"
+   ]
+  },
+  {
+   "id": "r008018",
+   "title": "Even exterior product, rank ≤ (2^(n-1))^2",
+   "informal": "Let $n \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication in the even exterior algebra $\\Lambda^{\\mathrm{even}}(R^n)$ has tensor rank at most $\\bigl(2^{n-1}\\bigr)^2$.",
+   "statement": "EvenExteriorAlgebras.R008018.main",
+   "sources": [
+    {
+     "label": "Lean source results/EvenExteriorAlgebras/R008018/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/EvenExteriorAlgebras/R008018/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008018"
+   ]
+  },
+  {
+   "id": "r008022",
+   "title": "Exterior product, rank ≥ 2^(n+1) - 1",
+   "informal": "Let $n \\ge 0$ and let $F$ be a field. Then the exterior product of $\\Lambda(F^n)$ has tensor rank at least $2^{n+1} - 1$.",
+   "statement": "ExteriorAlgebras.R008022.main",
+   "sources": [
+    {
+     "label": "Lean source results/ExteriorAlgebras/R008022/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ExteriorAlgebras/R008022/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008022"
+   ]
+  },
+  {
+   "id": "r008023",
+   "title": "Exterior product, rank ≤ 4^n",
+   "informal": "Let $n \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the exterior product of $\\Lambda(R^n)$ has tensor rank at most $4^n$.",
+   "statement": "ExteriorAlgebras.R008023.main",
+   "sources": [
+    {
+     "label": "Lean source results/ExteriorAlgebras/R008023/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ExteriorAlgebras/R008023/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R008023"
+   ]
+  },
+  {
+   "id": "r010000",
+   "title": "Cl_{p,q} Clifford product, rank ≥ 2^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $F$ be a field. Then the Clifford product of $Cl_{p,q}(F)$ has tensor rank at least $2^{p+q}$.",
+   "statement": "CliffordAlgebras.R010000.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010000/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010000/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010000"
+   ]
+  },
+  {
+   "id": "r010001",
+   "title": "Cl_{p,q} Clifford product, rank ≤ 4^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the Clifford product of $Cl_{p,q}(R)$ has tensor rank at most $4^{p+q}$.",
+   "statement": "CliffordAlgebras.R010001.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010001/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010001/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010001"
+   ]
+  },
+  {
+   "id": "r010002",
+   "title": "Cl_{p,q} outer product, rank ≥ 2^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $F$ be a field. Then the outer product of $Cl_{p,q}(F)$ has tensor rank at least $2^{p+q}$.",
+   "statement": "CliffordAlgebras.R010002.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010002/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010002/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010002"
+   ]
+  },
+  {
+   "id": "r010003",
+   "title": "Cl_{p,q} outer product, rank ≤ 4^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the outer product of $Cl_{p,q}(R)$ has tensor rank at most $4^{p+q}$.",
+   "statement": "CliffordAlgebras.R010003.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010003/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010003/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010003"
+   ]
+  },
+  {
+   "id": "r010004",
+   "title": "Cl_{p,q} left contraction, rank ≥ 2^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $F$ be a field. Then the left contraction of $Cl_{p,q}(F)$ has tensor rank at least $2^{p+q}$.",
+   "statement": "CliffordAlgebras.R010004.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010004/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010004/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010004"
+   ]
+  },
+  {
+   "id": "r010005",
+   "title": "Cl_{p,q} left contraction, rank ≤ 4^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the left contraction of $Cl_{p,q}(R)$ has tensor rank at most $4^{p+q}$.",
+   "statement": "CliffordAlgebras.R010005.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010005/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010005/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010005"
+   ]
+  },
+  {
+   "id": "r010006",
+   "title": "Cl_{p,q} right contraction, rank ≥ 2^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $F$ be a field. Then the right contraction of $Cl_{p,q}(F)$ has tensor rank at least $2^{p+q}$.",
+   "statement": "CliffordAlgebras.R010006.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010006/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010006/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010006"
+   ]
+  },
+  {
+   "id": "r010007",
+   "title": "Cl_{p,q} right contraction, rank ≤ 4^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the right contraction of $Cl_{p,q}(R)$ has tensor rank at most $4^{p+q}$.",
+   "statement": "CliffordAlgebras.R010007.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010007/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010007/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010007"
+   ]
+  },
+  {
+   "id": "r010008",
+   "title": "Cl_{p,q} inner product, rank ≥ 2^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $F$ be a field. Then the inner product of $Cl_{p,q}(F)$ has tensor rank at least $2^{p+q}$.",
+   "statement": "CliffordAlgebras.R010008.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010008/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010008/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010008"
+   ]
+  },
+  {
+   "id": "r010009",
+   "title": "Cl_{p,q} inner product, rank ≤ 4^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the inner product of $Cl_{p,q}(R)$ has tensor rank at most $4^{p+q}$.",
+   "statement": "CliffordAlgebras.R010009.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010009/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010009/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010009"
+   ]
+  },
+  {
+   "id": "r010010",
+   "title": "Cl_{p,q} scalar product, rank ≥ 2^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $F$ be a field. Then the scalar product $\\langle xy \\rangle_0$ of $Cl_{p,q}(F)$ has tensor rank at least $2^{p+q}$.",
+   "statement": "CliffordAlgebras.R010010.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010010/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010010/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010010"
+   ]
+  },
+  {
+   "id": "r010011",
+   "title": "Cl_{p,q} scalar product, rank ≤ 2^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the scalar product $\\langle xy \\rangle_0$ of $Cl_{p,q}(R)$ has tensor rank at most $2^{p+q}$.",
+   "statement": "CliffordAlgebras.R010011.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010011/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010011/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010011"
+   ]
+  },
+  {
+   "id": "r010012",
+   "title": "Cl_{p,q} commutator, rank ≤ 4^(p+q)",
+   "informal": "Let $p, q \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the commutator $[x, y] \\coloneqq xy - yx$ of $Cl_{p,q}(R)$ has tensor rank at most $4^{p+q}$.",
+   "statement": "CliffordAlgebras.R010012.main",
+   "sources": [
+    {
+     "label": "Lean source results/CliffordAlgebras/R010012/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/CliffordAlgebras/R010012/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010012"
+   ]
+  },
+  {
+   "id": "r010013",
+   "title": "Cl_{p,q,r} product, rank ≥ 2^(p+q+r)",
+   "informal": "Let $p, q, r \\ge 0$ and let $F$ be a field. Then multiplication in the degenerate Clifford algebra $Cl_{p,q,r}(F)$ has tensor rank at least $2^{p+q+r}$.",
+   "statement": "DegenerateCliffordAlgebras.R010013.main",
+   "sources": [
+    {
+     "label": "Lean source results/DegenerateCliffordAlgebras/R010013/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DegenerateCliffordAlgebras/R010013/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010013"
+   ]
+  },
+  {
+   "id": "r010014",
+   "title": "Cl_{p,q,r} product, rank ≤ 4^(p+q+r)",
+   "informal": "Let $p, q, r \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then multiplication in the degenerate Clifford algebra $Cl_{p,q,r}(R)$ has tensor rank at most $4^{p+q+r}$.",
+   "statement": "DegenerateCliffordAlgebras.R010014.main",
+   "sources": [
+    {
+     "label": "Lean source results/DegenerateCliffordAlgebras/R010014/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DegenerateCliffordAlgebras/R010014/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010014"
+   ]
+  },
+  {
+   "id": "r010015",
+   "title": "Cl_{p,q,r} outer product, rank ≥ 2^(p+q+r)",
+   "informal": "Let $p, q, r \\ge 0$ and let $F$ be a field. Then the outer product of the degenerate Clifford algebra $Cl_{p,q,r}(F)$ has tensor rank at least $2^{p+q+r}$.",
+   "statement": "DegenerateCliffordAlgebras.R010015.main",
+   "sources": [
+    {
+     "label": "Lean source results/DegenerateCliffordAlgebras/R010015/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DegenerateCliffordAlgebras/R010015/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010015"
+   ]
+  },
+  {
+   "id": "r010016",
+   "title": "Cl_{p,q,r} outer product, rank ≤ 4^(p+q+r)",
+   "informal": "Let $p, q, r \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the outer product of the degenerate Clifford algebra $Cl_{p,q,r}(R)$ has tensor rank at most $4^{p+q+r}$.",
+   "statement": "DegenerateCliffordAlgebras.R010016.main",
+   "sources": [
+    {
+     "label": "Lean source results/DegenerateCliffordAlgebras/R010016/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DegenerateCliffordAlgebras/R010016/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010016"
+   ]
+  },
+  {
+   "id": "r010017",
+   "title": "Cl_{p,q,r} inner product, rank ≥ 2^(p+q+r)",
+   "informal": "Let $p, q, r \\ge 0$ and let $F$ be a field. Then the inner product of the degenerate Clifford algebra $Cl_{p,q,r}(F)$ has tensor rank at least $2^{p+q+r}$.",
+   "statement": "DegenerateCliffordAlgebras.R010017.main",
+   "sources": [
+    {
+     "label": "Lean source results/DegenerateCliffordAlgebras/R010017/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DegenerateCliffordAlgebras/R010017/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010017"
+   ]
+  },
+  {
+   "id": "r010018",
+   "title": "Cl_{p,q,r} inner product, rank ≤ 4^(p+q+r)",
+   "informal": "Let $p, q, r \\ge 0$ and let $R$ be a commutative ring with the strong rank condition. Then the inner product of the degenerate Clifford algebra $Cl_{p,q,r}(R)$ has tensor rank at most $4^{p+q+r}$.",
+   "statement": "DegenerateCliffordAlgebras.R010018.main",
+   "sources": [
+    {
+     "label": "Lean source results/DegenerateCliffordAlgebras/R010018/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DegenerateCliffordAlgebras/R010018/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R010018"
    ]
   }
  ],
@@ -52,6 +477,90 @@
    "title": "Border rank",
    "declaration": "OpenTanuki.borderRank",
    "informal": "The border rank $\\underline{\\operatorname{R}}(T)$ of a tensor $T$ over a field is the least $r$ such that $T$ has border rank at most $r$, that is, the least $r$ whose secant variety contains $T$."
+  },
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "even-clifford-product",
+   "title": "Product of Cl+_{p,q,r}",
+   "declaration": "Catalogue.evenCliffordProduct",
+   "informal": "For $p, q, r \\ge 0$ and a commutative ring $R$, let $\\varepsilon_i \\coloneqq 0$ for $i \\le r$, $\\varepsilon_i \\coloneqq 1$ for $r < i \\le r + p$, and $\\varepsilon_i \\coloneqq -1$ for $i > r + p$, let $\\varepsilon(A) \\coloneqq \\prod_{i \\in A} \\varepsilon_i$, and let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q + r\\}$. The product of the even Clifford algebra $Cl^+_{p,q,r}(R)$ is the bilinear map $(x, y) \\mapsto xy$ of the free module with basis $e_S$ for the subsets $S \\subseteq \\{1, \\ldots, p + q + r\\}$ of even size and product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\varepsilon(S \\cap T)\\, e_{S \\mathbin{\\triangle} T}$."
+  },
+  {
+   "id": "even-exterior-product",
+   "title": "Product of the even exterior algebra",
+   "declaration": "Catalogue.evenExteriorProduct",
+   "informal": "For $n \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ for subsets $S, T$ of $\\{1, \\ldots, n\\}$. The product of the even exterior algebra $\\Lambda^{\\mathrm{even}}(R^n)$ is the bilinear map $(x, y) \\mapsto xy$ of the free module with basis $e_S$ for the subsets $S \\subseteq \\{1, \\ldots, n\\}$ of even size and product $e_S e_T \\coloneqq (-1)^{N(S, T)} e_{S \\cup T}$ when $S \\cap T = \\emptyset$ and $e_S e_T \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "exterior-product",
+   "title": "Exterior product",
+   "declaration": "Catalogue.exteriorProduct",
+   "informal": "For $n \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ for subsets $S, T$ of $\\{1, \\ldots, n\\}$. The exterior product of $\\Lambda(R^n)$ is the bilinear map $(x, y) \\mapsto xy$ of the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, n\\}$, and product $e_S e_T \\coloneqq (-1)^{N(S, T)} e_{S \\cup T}$ when $S \\cap T = \\emptyset$ and $e_S e_T \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "clifford-product",
+   "title": "Clifford product of Cl_{p,q}",
+   "declaration": "Catalogue.cliffordProduct",
+   "informal": "For $p, q \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ and let $\\varepsilon(A) \\coloneqq (-1)^{|\\{s \\in A : s > p\\}|}$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q\\}$. The Clifford product is the bilinear map $(x, y) \\mapsto xy$ of the Clifford algebra $Cl_{p,q}(R)$, the free module with basis $e_S$ for $S \\subseteq \\{1, \\ldots, p + q\\}$ and product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\varepsilon(S \\cap T)\\, e_{S \\mathbin{\\triangle} T}$."
+  },
+  {
+   "id": "clifford-outer-product",
+   "title": "Outer product of Cl_{p,q}",
+   "declaration": "Catalogue.cliffordOuterProduct",
+   "informal": "For $p, q \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ for subsets $S, T$ of $\\{1, \\ldots, p + q\\}$. The outer product of $Cl_{p,q}(R)$ is the bilinear map on the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q\\}$, given by $e_S \\wedge e_T \\coloneqq (-1)^{N(S, T)} e_{S \\cup T}$ when $S \\cap T = \\emptyset$ and $e_S \\wedge e_T \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "clifford-left-contraction",
+   "title": "Left contraction of Cl_{p,q}",
+   "declaration": "Catalogue.cliffordLeftContraction",
+   "informal": "For $p, q \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ and let $\\varepsilon(A) \\coloneqq (-1)^{|\\{s \\in A : s > p\\}|}$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q\\}$. The left contraction of $Cl_{p,q}(R)$ is the bilinear map on the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q\\}$, that sends $(e_S, e_T)$ to $(-1)^{N(S, T)} \\varepsilon(S)\\, e_{T \\setminus S}$ when $S \\subseteq T$ and to $0$ otherwise."
+  },
+  {
+   "id": "clifford-right-contraction",
+   "title": "Right contraction of Cl_{p,q}",
+   "declaration": "Catalogue.cliffordRightContraction",
+   "informal": "For $p, q \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ and let $\\varepsilon(A) \\coloneqq (-1)^{|\\{s \\in A : s > p\\}|}$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q\\}$. The right contraction of $Cl_{p,q}(R)$ is the bilinear map on the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q\\}$, that sends $(e_S, e_T)$ to $(-1)^{N(S, T)} \\varepsilon(T)\\, e_{S \\setminus T}$ when $T \\subseteq S$ and to $0$ otherwise."
+  },
+  {
+   "id": "clifford-inner-product",
+   "title": "Inner product of Cl_{p,q}",
+   "declaration": "Catalogue.cliffordInnerProduct",
+   "informal": "For $p, q \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ and let $\\varepsilon(A) \\coloneqq (-1)^{|\\{s \\in A : s > p\\}|}$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q\\}$. The inner product of $Cl_{p,q}(R)$ is the bilinear map on the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q\\}$, that sends $(e_S, e_T)$ to $(-1)^{N(S, T)} \\varepsilon(S \\cap T)\\, e_{S \\mathbin{\\triangle} T}$ when $S \\subseteq T$ or $T \\subseteq S$, and to $0$ otherwise."
+  },
+  {
+   "id": "clifford-scalar-product",
+   "title": "Scalar product of Cl_{p,q}",
+   "declaration": "Catalogue.cliffordScalarProduct",
+   "informal": "For $p, q \\ge 0$ and a commutative ring $R$, let $\\varepsilon(S) \\coloneqq (-1)^{|\\{s \\in S : s > p\\}|}$ for $S \\subseteq \\{1, \\ldots, p + q\\}$. The scalar product of $Cl_{p,q}(R)$ is the bilinear map from the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q\\}$, to $R$ that sends $(e_S, e_T)$ to $(-1)^{|S|(|S| - 1)/2} \\varepsilon(S)$ when $S = T$ and to $0$ otherwise, the scalar part $\\langle xy \\rangle_0$ of the Clifford product."
+  },
+  {
+   "id": "clifford-commutator",
+   "title": "Commutator of Cl_{p,q}",
+   "declaration": "Catalogue.cliffordCommutator",
+   "informal": "For $p, q \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ and let $\\varepsilon(A) \\coloneqq (-1)^{|\\{s \\in A : s > p\\}|}$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q\\}$. The Clifford commutator is the bilinear map $(x, y) \\mapsto xy - yx$ on the Clifford algebra $Cl_{p,q}(R)$, the free module with basis $e_S$ for $S \\subseteq \\{1, \\ldots, p + q\\}$ and product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\varepsilon(S \\cap T)\\, e_{S \\mathbin{\\triangle} T}$."
+  },
+  {
+   "id": "degenerate-clifford-product",
+   "title": "Product of Cl_{p,q,r}",
+   "declaration": "Catalogue.degenerateCliffordProduct",
+   "informal": "For $p, q, r \\ge 0$ and a commutative ring $R$, let $\\varepsilon_i \\coloneqq 0$ for $i \\le r$, $\\varepsilon_i \\coloneqq 1$ for $r < i \\le r + p$, and $\\varepsilon_i \\coloneqq -1$ for $i > r + p$, let $\\varepsilon(A) \\coloneqq \\prod_{i \\in A} \\varepsilon_i$, and let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q + r\\}$. The product of the degenerate Clifford algebra $Cl_{p,q,r}(R)$ is the bilinear map $(x, y) \\mapsto xy$ of the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q + r\\}$, and product $e_S e_T \\coloneqq (-1)^{N(S, T)} \\varepsilon(S \\cap T)\\, e_{S \\mathbin{\\triangle} T}$."
+  },
+  {
+   "id": "degenerate-clifford-outer-product",
+   "title": "Outer product of Cl_{p,q,r}",
+   "declaration": "Catalogue.degenerateCliffordOuterProduct",
+   "informal": "For $p, q, r \\ge 0$ and a commutative ring $R$, let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ for subsets $S, T$ of $\\{1, \\ldots, p + q + r\\}$. The outer product of the degenerate Clifford algebra $Cl_{p,q,r}(R)$ is the bilinear map on the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q + r\\}$, given by $e_S \\wedge e_T \\coloneqq (-1)^{N(S, T)} e_{S \\cup T}$ when $S \\cap T = \\emptyset$ and $e_S \\wedge e_T \\coloneqq 0$ otherwise."
+  },
+  {
+   "id": "degenerate-clifford-inner-product",
+   "title": "Inner product of Cl_{p,q,r}",
+   "declaration": "Catalogue.degenerateCliffordInnerProduct",
+   "informal": "For $p, q, r \\ge 0$ and a commutative ring $R$, let $\\varepsilon_i \\coloneqq 0$ for $i \\le r$, $\\varepsilon_i \\coloneqq 1$ for $r < i \\le r + p$, and $\\varepsilon_i \\coloneqq -1$ for $i > r + p$, let $\\varepsilon(A) \\coloneqq \\prod_{i \\in A} \\varepsilon_i$, and let $N(S, T)$ be the number of pairs $(s, t) \\in S \\times T$ with $s > t$ for subsets $A, S, T$ of $\\{1, \\ldots, p + q + r\\}$. The inner product of the degenerate Clifford algebra $Cl_{p,q,r}(R)$ is the bilinear map on the free module with basis $e_S$, $S \\subseteq \\{1, \\ldots, p + q + r\\}$, that sends $(e_S, e_T)$ to $(-1)^{N(S, T)} \\varepsilon(S \\cap T)\\, e_{S \\mathbin{\\triangle} T}$ when $S \\subseteq T$ or $T \\subseteq S$, and to $0$ otherwise."
   }
  ]
 }

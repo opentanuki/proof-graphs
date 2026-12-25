@@ -14,11 +14,12 @@
    "Catalogue.MetacyclicGroupAlgebras",
    "Catalogue.Properties.MetacyclicGroupAlgebras",
    "Catalogue.Properties.Families.MetacyclicGroups",
-   "Catalogue.Properties.MetacyclicFrobenius"
+   "Catalogue.Properties.MetacyclicFrobenius",
+   "Catalogue.Properties.Characters.FrobeniusGroupsOfOrderPd"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "aee85fee8f6a768e843f36c68a078623ba79adfb"
   }
  },
  "definitions": [
@@ -99,6 +100,12 @@
    "title": "Metacyclic group algebra",
    "declaration": "Catalogue.MetacyclicGroupAlgebras",
    "informal": "For a commutative ring $R$, the metacyclic group algebra $R[G(m, n, r, t)]$ is the free $R$-module with basis $e_g$ for $g \\in G(m, n, r, t)$ and product $e_g e_h \\coloneqq e_{gh}$."
+  },
+  {
+   "id": "def-character-data",
+   "title": "Character data",
+   "declaration": "OpenTanuki.RepresentationTheory.CharacterData",
+   "informal": "For a group $G$, $k \\in \\mathbb{N}$, and a finite multiset $D$ of natural numbers, $G$ has character data $(k, D)$ when $G$ has exactly $k$ conjugacy classes and there are $d_1, \\ldots, d_k \\geq 1$ forming the multiset $D$ such that the complex group algebra $\\mathbb{C}[G]$ is isomorphic as a $\\mathbb{C}$-algebra to the product $M_{d_1}(\\mathbb{C}) \\times \\cdots \\times M_{d_k}(\\mathbb{C})$ of algebras of complex square matrices; the $d_i$ are then the degrees of the irreducible complex characters of $G$."
   }
  ],
  "nodes": [
@@ -352,6 +359,22 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/FrobeniusGroupsOfOrderPd.lean"
     }
+   ]
+  },
+  {
+   "id": "frob-characters",
+   "title": "Character data of C_p ⋊ C_d",
+   "informal": "Let $p$ be a prime and $d \\geq 1$ a divisor of $p - 1$. Then the group $C_p \\rtimes C_d$ of order $pd$ has $d + (p - 1)/d$ conjugacy classes, and $\\mathbb{C}[C_p \\rtimes C_d]$ is isomorphic to a product of $d$ copies of $\\mathbb{C}$ and $(p - 1)/d$ copies of $M_d(\\mathbb{C})$.",
+   "statement": "Catalogue.FrobeniusGroupsOfOrderPd.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/FrobeniusGroupsOfOrderPd.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/FrobeniusGroupsOfOrderPd.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000716"
    ]
   },
   {

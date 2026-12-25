@@ -8,13 +8,15 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "a70e97216d71dc8670cae6627963a96de3ca8a6f393567bd61f5bf2a1f713fdf"
+      "lakefile.toml": "d037c17356cc363924bf468cec59762ef310803b1929c72829ab5c95ea8ce256"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "88bccaa758602082f6a8e73a3639b15d148e44cce84b69d300a67757a6f7925a",
+    "manifest_sha256": "e02791cc219faf2b51e253a9ddd4404b92ee1ecade38fd9e3aed23537682ff70",
     "modules": [
-      "ConjugationQuandleAlgebras.R004371.Main"
+      "ConjugationQuandleAlgebras.R004371.Main",
+      "DihedralQuandleAlgebras.R007032.Main",
+      "DihedralQuandleAlgebras.R007097.Main"
     ],
     "packages": [
       {
@@ -80,29 +82,428 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+      "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
+      "Catalogue.Basic": "ba61b69ae03e129a785fff72c82da5b010c4d2ea5a2bab6f7a4017cf7d980760",
+      "Catalogue.BrandtSemigroupAlgebras": "cdd351a6a20636a890df0adc9c07b31f4f4da7d21ed3d93dcbbf72cde6b39ed1",
+      "Catalogue.BrandtSemigroups": "66f03adc9a7013e21570b5cf74bcebac6c115a6ca5c6ece98aed3b02eeedaf94",
+      "Catalogue.DihedralQuandleAlgebras": "e89d70bab06155e2ed6a692136d50420a5f04db0caad77855c2e640c63ab1300",
+      "Catalogue.DihedralQuandles": "500eaef1d9f14857c8490e5f103a13c412c18dbe129fc213dde2a38f879efff6",
+      "Catalogue.InverseSemigroupAlgebras": "9944e72348dc0627a8e4735c60bca6d481c1e43d8a8a9de382707e7f9e7f3432",
+      "Catalogue.InverseSemigroups": "d35989d1f95f386fdca986a17286da642dafe474878b924b237678e2a76bf7f1",
+      "Catalogue.Maps.SemigroupAlgebraProducts": "3d10fc30eefa04e6664501a660696168eed8be5892a46717497f65b4c7a4a5a8",
+      "Catalogue.Properties.Basic": "82b0034e1a67a58a0465fad66709b318a90a4fa380e7c9632636e1cce1e0add9",
+      "Catalogue.Properties.Lemmas": "81075f6750e01377295117b367753dcaa9af9ce9f4afd715736bf21e5a5c2bf9",
+      "Catalogue.RankHelpers.NonassociativeBounds": "79715d7a7518716512711192887949c0072b31dd6ba96837b4c295cd8b3fbc1e",
+      "Catalogue.ReesMatrixSemigroupAlgebras": "69ae6ef36289ecad2d3effae1351ea0e98218c10f65bb23922b921849b4ca38b",
+      "Catalogue.ReesMatrixSemigroups": "80a3d653dcad938c5a0127009542c4bd466d760eadd652c374502c851a7a5ab6",
+      "Catalogue.SemilatticeAlgebras": "d03d415b8e482464a0b28e6d46e935fb9108437e1aeecf1e1ff8a68f45a5249d",
+      "Catalogue.Semilattices": "9d17ece6d2132c280c7454aeb91de4fbb155558eef536a1d16686001ebba761f",
+      "Catalogue.Support.Hypercomplex": "0a82f02f4659f24beb3826f91aaac423b29899cdc2235df8e3b7b2f56906fa98",
       "ConjugationQuandleAlgebras.R004371.Main": "bd48464414b5136d6d6b14479c7401ccb13e897b5b1a4bf5c06609ecbcfa5a80",
+      "DihedralQuandleAlgebras.R007032.Main": "3935237208d4d7dc8b590a495b883989e69888271b4580b7de9c4c16e42b75c8",
+      "DihedralQuandleAlgebras.R007097.Main": "70d546c4884d4ed4d4114cd88ee198aa1980e877a47075cc35747fd468664cee",
+      "OpenTanuki.Algebra.Division": "5fb3f2035d531de63c14f00ecf8806329071fbae071f92c0ed18de867dc99d83",
+      "OpenTanuki.Algebra.NaiveBounds": "de8b3fb2bf0d23db57aa3f2d382d05c45262bdba4a1ff4d1f9be9e790fb053f0",
+      "OpenTanuki.Algebra.Structure": "9ef4a59fb9bfc94881c35072d147aaae3dc43eb97108b44826b3b62fda52d8de",
+      "OpenTanuki.Bilinear": "1504ec8b85eed3993d31902e0d1744484e3c36fc130f934f1bf2dbc301caa9b9",
+      "OpenTanuki.Bilinear.NaiveBounds": "9c72efea694e624040f9b26f340685547d777747b81cba8bf0db5b8a6d741b5f",
+      "OpenTanuki.Bilinear.Substitution": "b7f71cd6863e971d3d5147ade9acd404a73558d2cbf8a85e9078a7a2a4845f7b",
       "OpenTanuki.Border.Basic": "200f6182d271f5baebd38d38d5ccbe3b4cc6251ddb2b38747d2dd110ed5ba6f5",
       "OpenTanuki.Border.Flattening": "3921472783000b132f08866df4fec5757734094a73bc11726b00c7b2c2a7f2af",
       "OpenTanuki.Border.KoszulDegree": "2684b54aad67abd4ed32947d256ed7fc24254370f8aaf086c79e285d25f13a9a",
       "OpenTanuki.Border.SliceFlattening": "337c19014e137acdf26a17e298f313f5089f9b2c73afdee184a99a7154df299c",
       "OpenTanuki.Border.Transform": "78be8df868ca1659076b533ca2e8adcd7f32ca6ec4a0892579d67b9921960a99",
       "OpenTanuki.Catalogue.StructuredMatrixProducts": "aa2306bf900f8ef5652352f5dd044ee39e7e9c4fa525ad145c21f6701a23cea7",
+      "OpenTanuki.Complexity.Division": "1ec3b0d72aa79fe4e8512203f7f479af14235ccf9abf1972dbb531f3a349cb02",
+      "OpenTanuki.Complexity.StraightLine": "27d5f36b6ca145bade12f5f8a4a749b813fa36fcde9e674001b8251b8fbe6046",
+      "OpenTanuki.Standard.MatrixMultiplication": "935002ed835f45697469bd2340d076b12f7e3cd92ebf5f09c9227514e081c9ce",
+      "OpenTanuki.Structures.MagmaAlgebra": "1750f9c148d18c6be36a7b43a5e01dca0115415f6f931f0d1b86db835c091c14",
       "OpenTanuki.Tensor.Basic": "7c712486745ab90f6c64aaaee3507b75458159e93f97390f8b9dc884a6502c43",
       "OpenTanuki.Tensor.Flattening": "f96f9539b1ba1c414f9d29acc37694cc401f3007ae1522da2d783d3d537a9d34",
       "OpenTanuki.Tensor.Koszul": "f3427fe6dbc7f7802f49324ccbeb08410f76e35b6c1de44ef3593c6c03873c1a",
       "OpenTanuki.Tensor.Kronecker": "eb3d3c0d4ea4799117a6c852631609472bb35dd57a5b5c1f5fa4af98e9be93d9",
       "OpenTanuki.Tensor.Rank": "7f8048bb9365ee2d80648ade44624e082067b5cbf0fa93fbfb3e54e01436377e",
+      "OpenTanuki.Tensor.SparseDecomposition": "75bdbd7e8d28cd5ee4349ba2513575ed7c1919ae08ae6bcd4d2b97bc14c77a56",
       "OpenTanuki.Tensor.SparsePivot": "05ec169a2c135831e94c566c71c84734afdbd3b314e8ca5daf5adc0b8a9dfe4c",
+      "OpenTanuki.Tensor.Substitution": "72a8a60a213312c06c9f83351a45592ff9f29ad292fdb6595e0791d9a0a8fd71",
       "OpenTanuki.Tensor.Sum": "b9857cddf5440ec88a4afbb23fab29b377721fed0a2930f18bde81f18c62d476",
       "OpenTanuki.Tensor.Transform": "fd7e9e9eee695813f33854e78a75030b5515208f3dce5e1c8f968486738171ca"
     },
     "toolchain": "leanprover/lean4:v4.35.0"
   },
   "declarations": {
+    "Catalogue.DihedralQuandleAlgebras": {
+      "display_name": "Catalogue.DihedralQuandleAlgebras",
+      "doc": "The quandle algebra `F[Dih_n]` of the dihedral quandle over a field `F`. ",
+      "external": [
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 14,
+      "module": "Catalogue.DihedralQuandleAlgebras",
+      "name": "Catalogue.DihedralQuandleAlgebras",
+      "private": false,
+      "sha256": "a592f281d67e9a060a558423133271bfe097c79ce84705f3f74ce26c99cfd873",
+      "signature": "Catalogue.DihedralQuandleAlgebras.{u_1} (n : ℕ) (F : Type u_1) [Field F] : Type u_1",
+      "source": "/-- The quandle algebra `F[Dih_n]` of the dihedral quandle over a field `F`. -/\nabbrev DihedralQuandleAlgebras (n : ℕ) (F : Type*) [Field F] : Type _ :=\n  MagmaAlgebra F (DihedralQuandles n)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/definitions/Catalogue/DihedralQuandleAlgebras.lean#L14",
+      "used_by": [
+        "Catalogue.dihedralQuandleAlgebraMultiplication",
+        "DihedralQuandleAlgebras.R007032.main",
+        "DihedralQuandleAlgebras.R007097.main"
+      ],
+      "uses": [
+        "Catalogue.DihedralQuandles",
+        "Catalogue.DihedralQuandles.instMul",
+        "OpenTanuki.Structures.MagmaAlgebra"
+      ]
+    },
+    "Catalogue.DihedralQuandles": {
+      "display_name": "Catalogue.DihedralQuandles",
+      "doc": "The dihedral quandle `Dih_n`: `ℤ/n` with the product `x ▷ y := 2y - x`. ",
+      "external": [
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Quandle.Dihedral",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 12,
+      "module": "Catalogue.DihedralQuandles",
+      "name": "Catalogue.DihedralQuandles",
+      "private": false,
+      "sha256": "d2bd0bdb32fc5c90ad3a68365b0b0507c39fd282d3136dca895ef8d2b8dddd71",
+      "signature": "Catalogue.DihedralQuandles (n : ℕ) : Type",
+      "source": "/-- The dihedral quandle `Dih_n`: `ℤ/n` with the product `x ▷ y := 2y - x`. -/\ndef DihedralQuandles (n : ℕ) : Type := Quandle.Dihedral n",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/definitions/Catalogue/DihedralQuandles.lean#L12",
+      "used_by": [
+        "Catalogue.DihedralQuandleAlgebras",
+        "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat",
+        "Catalogue.DihedralQuandles.instMul",
+        "Catalogue.dihedralQuandleAlgebraMultiplication",
+        "DihedralQuandleAlgebras.R007032.main",
+        "DihedralQuandleAlgebras.R007097.main"
+      ],
+      "uses": []
+    },
+    "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat": {
+      "display_name": "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "ZMod.fintype",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 33,
+      "module": "Catalogue.DihedralQuandles",
+      "name": "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat",
+      "private": false,
+      "sha256": "0eaf1a40703c49b5ec43e38fc3390cdcef0a1c52247319c2b3ed94e0ee64a401",
+      "signature": "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat {n : ℕ} [NeZero n] : Fintype (Catalogue.DihedralQuandles n)",
+      "source": "instance [NeZero n] : Fintype (DihedralQuandles n) := inferInstanceAs (Fintype (ZMod n))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/definitions/Catalogue/DihedralQuandles.lean#L33",
+      "used_by": [
+        "DihedralQuandleAlgebras.R007032.main",
+        "DihedralQuandleAlgebras.R007097.main"
+      ],
+      "uses": [
+        "Catalogue.DihedralQuandles"
+      ]
+    },
+    "Catalogue.DihedralQuandles.instMul": {
+      "display_name": "Catalogue.DihedralQuandles.instMul",
+      "doc": "The product `x ▷ y := y ◃ x`, which is `2y - x`, in terms of Mathlib's dihedral quandle. ",
+      "external": [
+        {
+          "name": "Mul",
+          "origin": "lean"
+        },
+        {
+          "name": "Mul.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Quandle.Dihedral",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Quandle.instDihedral",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Quandle.toRack",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Rack.toShelf",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Shelf.act",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 25,
+      "module": "Catalogue.DihedralQuandles",
+      "name": "Catalogue.DihedralQuandles.instMul",
+      "private": false,
+      "sha256": "0feb8fe530cfcd52b67bddf74db511e89eff5950a2e6da2a2a48a85b396e4c10",
+      "signature": "Catalogue.DihedralQuandles.instMul {n : ℕ} : Mul (Catalogue.DihedralQuandles n)",
+      "source": "/-- The product `x ▷ y := y ◃ x`, which is `2y - x`, in terms of Mathlib's dihedral quandle. -/\ninstance : Mul (DihedralQuandles n) := ⟨fun x y => Shelf.act (α := Quandle.Dihedral n) y x⟩",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/definitions/Catalogue/DihedralQuandles.lean#L25",
+      "used_by": [
+        "Catalogue.DihedralQuandleAlgebras",
+        "Catalogue.dihedralQuandleAlgebraMultiplication"
+      ],
+      "uses": [
+        "Catalogue.DihedralQuandles"
+      ]
+    },
+    "Catalogue.dihedralQuandleAlgebraMultiplication": {
+      "display_name": "Catalogue.dihedralQuandleAlgebraMultiplication",
+      "doc": "The multiplication of the dihedral quandle algebra `F[Dih_n]`, the bilinear map with\n`e_x e_y = e_{2y - x}`. ",
+      "external": [
+        {
+          "name": "AddCommMonoidWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZero.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZeroClass.toAddZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.to_smulCommClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toNonUnitalCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribMulAction.toDistribSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribSMul.toSMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsScalarTower",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.mul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.nonUnitalNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.smulCommClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.smulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NonAssocSemiring.toAddCommMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocSemiring.toDistribSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SMulCommClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SMulZeroClass.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instSMulOfMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 43,
+      "module": "Catalogue.Maps.SemigroupAlgebraProducts",
+      "name": "Catalogue.dihedralQuandleAlgebraMultiplication",
+      "private": false,
+      "sha256": "45dde2d80e439c6b71299f70daf535dc4815b4c456118b7ed406212e0d8959a7",
+      "signature": "Catalogue.dihedralQuandleAlgebraMultiplication.{u_1} (n : ℕ) (F : Type u_1) [Field F] :\n  Catalogue.DihedralQuandleAlgebras n F →ₗ[F]\n    Catalogue.DihedralQuandleAlgebras n F →ₗ[F] Catalogue.DihedralQuandleAlgebras n F",
+      "source": "/-- The multiplication of the dihedral quandle algebra `F[Dih_n]`, the bilinear map with\n`e_x e_y = e_{2y - x}`. -/\nnoncomputable def dihedralQuandleAlgebraMultiplication (n : ℕ) (F : Type*) [Field F] :\n    DihedralQuandleAlgebras n F →ₗ[F] DihedralQuandleAlgebras n F →ₗ[F] DihedralQuandleAlgebras n F :=\n  LinearMap.mul F (DihedralQuandleAlgebras n F)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/definitions/Catalogue/Maps/SemigroupAlgebraProducts.lean#L43",
+      "used_by": [
+        "DihedralQuandleAlgebras.R007032.main",
+        "DihedralQuandleAlgebras.R007097.main"
+      ],
+      "uses": [
+        "Catalogue.DihedralQuandleAlgebras",
+        "Catalogue.DihedralQuandles",
+        "Catalogue.DihedralQuandles.instMul"
+      ]
+    },
     "ConjugationQuandleAlgebras.R004371.elements": {
       "display_name": "ConjugationQuandleAlgebras.R004371.elements",
       "doc": "The six elements of the symmetric group on three letters. ",
@@ -200,7 +601,7 @@
       "sha256": "7b61a2a32375e127d651253825be085572279fbf48f79fa256d5aca6d65b09f8",
       "signature": "ConjugationQuandleAlgebras.R004371.elements : List (Equiv.Perm (Fin 3))",
       "source": "/-- The six elements of the symmetric group on three letters. -/\ndef elements : List (Equiv.Perm (Fin 3)) :=\n  [1, Equiv.swap 0 1, Equiv.swap 0 2, Equiv.swap 1 2, Equiv.swap 0 1 * Equiv.swap 1 2,\n    Equiv.swap 1 2 * Equiv.swap 0 1]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConjugationQuandleAlgebras/R004371/Main.lean#L12",
       "used_by": [
         "ConjugationQuandleAlgebras.R004371.productTensor"
       ],
@@ -251,7 +652,7 @@
       "sha256": "ce555b9ca67f66cff52c880aa99116151f0d98385ea93541a93b6ab947a79794",
       "signature": "ConjugationQuandleAlgebras.R004371.main : 7 ≤ OpenTanuki.borderRank ConjugationQuandleAlgebras.R004371.productTensor",
       "source": "/-- Over the complex numbers, multiplication in the conjugation quandle algebra of `S_3` has border\nrank at least 7. -/\ntheorem main : 7 ≤ borderRank (productTensor (R := ℂ))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L99",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConjugationQuandleAlgebras/R004371/Main.lean#L99",
       "used_by": [],
       "uses": [
         "ConjugationQuandleAlgebras.R004371.productTensor",
@@ -387,13 +788,423 @@
       "sha256": "5c54100b71fdf5a4b3f1366ae8e23924cc83f24cfbcf1f328a988efe8f78515f",
       "signature": "ConjugationQuandleAlgebras.R004371.productTensor.{u_1} {R : Type u_1} [CommRing R] : OpenTanuki.Tensor 6 6 6 R",
       "source": "/-- The multiplication tensor of the conjugation quandle algebra of `S_3`, with basis `e_g` indexed by\n`elements` and product `e_a e_b = e_{b⁻¹ a b}`. -/\ndef productTensor {R : Type*} [CommRing R] : Tensor 6 6 6 R := fun i j k =>\n  if elements.getD k.val 1 =\n      (elements.getD j.val 1)⁻¹ * elements.getD i.val 1 * elements.getD j.val 1 then 1 else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConjugationQuandleAlgebras/R004371/Main.lean#L22",
       "used_by": [
         "ConjugationQuandleAlgebras.R004371.main"
       ],
       "uses": [
         "ConjugationQuandleAlgebras.R004371.elements",
         "OpenTanuki.Tensor"
+      ]
+    },
+    "DihedralQuandleAlgebras.R007032.main": {
+      "display_name": "DihedralQuandleAlgebras.R007032.main",
+      "doc": "Over every field, multiplication in the quandle algebra `F[Dih_n]` of the dihedral quandle has\ntensor rank at most `n ^ 2`: one product for each pair of basis elements. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionSemiring.toGroupWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.instIsLocalRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finite.of_fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FiniteDimensional.finiteDimensional_self",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "GroupWithZero.toNoZeroSMulDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "IsLocalRing.toNontrivial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Module.free_of_finite_type_torsion_free'",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instFree",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.moduleFinite",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toDivisionSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "commRing_strongRankCondition",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsPrincipalIdealRingOfIsSemisimpleRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsSemisimpleModuleOfIsSimpleModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsSimpleModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsTorsionFreeOfIsDomainOfNoZeroSMulDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 12,
+      "module": "DihedralQuandleAlgebras.R007032.Main",
+      "name": "DihedralQuandleAlgebras.R007032.main",
+      "private": false,
+      "sha256": "26765091b6795e30b836e585daeaf0c563bcd0eed4002bcf6c5307e514e92cb5",
+      "signature": "DihedralQuandleAlgebras.R007032.main.{u_1} (n : ℕ) [NeZero n] (F : Type u_1) [Field F] :\n  OpenTanuki.bilinearRank (Catalogue.dihedralQuandleAlgebraMultiplication n F) ≤ n ^ 2",
+      "source": "/-- Over every field, multiplication in the quandle algebra `F[Dih_n]` of the dihedral quandle has\ntensor rank at most `n ^ 2`: one product for each pair of basis elements. -/\ntheorem main (n : ℕ) [NeZero n] (F : Type*) [Field F] :\n    bilinearRank (dihedralQuandleAlgebraMultiplication n F) ≤ n ^ 2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DihedralQuandleAlgebras/R007032/Main.lean#L12",
+      "used_by": [],
+      "uses": [
+        "Catalogue.DihedralQuandleAlgebras",
+        "Catalogue.DihedralQuandles",
+        "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat",
+        "Catalogue.dihedralQuandleAlgebraMultiplication",
+        "OpenTanuki.bilinearRank"
+      ]
+    },
+    "DihedralQuandleAlgebras.R007097.main": {
+      "display_name": "DihedralQuandleAlgebras.R007097.main",
+      "doc": "Over every field `F`, multiplication in `F[Dih_n]` has tensor rank at least `n`: every basis\nelement `e_x = e_x e_x` is a product, so the products span the algebra. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionSemiring.toGroupWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.instIsLocalRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finite.of_fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FiniteDimensional.finiteDimensional_self",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "GroupWithZero.toNoZeroSMulDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsLocalRing.toNontrivial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Module.free_of_finite_type_torsion_free'",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instFree",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.instModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra.moduleFinite",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toDivisionSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "commRing_strongRankCondition",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsPrincipalIdealRingOfIsSemisimpleRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsSemisimpleModuleOfIsSimpleModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsSimpleModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsTorsionFreeOfIsDomainOfNoZeroSMulDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 12,
+      "module": "DihedralQuandleAlgebras.R007097.Main",
+      "name": "DihedralQuandleAlgebras.R007097.main",
+      "private": false,
+      "sha256": "cb7f1ffc1abd2474621ce063dc204f7869fb9d78f5dd977b847ab1f578924493",
+      "signature": "DihedralQuandleAlgebras.R007097.main.{u_1} (n : ℕ) [NeZero n] (F : Type u_1) [Field F] :\n  n ≤ OpenTanuki.bilinearRank (Catalogue.dihedralQuandleAlgebraMultiplication n F)",
+      "source": "/-- Over every field `F`, multiplication in `F[Dih_n]` has tensor rank at least `n`: every basis\nelement `e_x = e_x e_x` is a product, so the products span the algebra. -/\ntheorem main (n : ℕ) [NeZero n] (F : Type*) [Field F] :\n    n ≤ bilinearRank (dihedralQuandleAlgebraMultiplication n F)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DihedralQuandleAlgebras/R007097/Main.lean#L12",
+      "used_by": [],
+      "uses": [
+        "Catalogue.DihedralQuandleAlgebras",
+        "Catalogue.DihedralQuandles",
+        "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat",
+        "Catalogue.dihedralQuandleAlgebraMultiplication",
+        "OpenTanuki.bilinearRank"
       ]
     },
     "OpenTanuki.BorderRankLE": {
@@ -533,7 +1344,7 @@
       "sha256": "021f6e0694abbeab89ccf35495ab17787c5a45d7dee404f964ea80736a9f744e",
       "signature": "OpenTanuki.BorderRankLE.{u_1} {m n k : ℕ} {F : Type u_1} [Field F] (T : OpenTanuki.Tensor m n k F) (r : ℕ) : Prop",
       "source": "/-- `T` has border rank at most `r`: it satisfies every polynomial equation of the\n`r`-th secant variety. -/\ndef BorderRankLE {F : Type*} [Field F] (T : Tensor m n k F) (r : ℕ) : Prop :=\n  ∀ f : MvPolynomial (TensorCoordinate m n k) F,\n    bind₁ (genericDecomposition F m n k r) f = 0 → MvPolynomial.eval (tensorCoordinates T) f = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Border/Basic.lean#L34",
       "used_by": [
         "OpenTanuki.borderRank"
       ],
@@ -543,6 +1354,84 @@
         "OpenTanuki.TensorCoordinate",
         "OpenTanuki.genericDecomposition",
         "OpenTanuki.tensorCoordinates"
+      ]
+    },
+    "OpenTanuki.Decomposition": {
+      "display_name": "OpenTanuki.Decomposition",
+      "doc": "A decomposition of `T` of length `r`, that is, `T = ∑ t, a t ⊗ b t ⊗ c t`. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "structure",
+      "line": 16,
+      "module": "OpenTanuki.Tensor.Rank",
+      "name": "OpenTanuki.Decomposition",
+      "private": false,
+      "sha256": "92cf07b9226e2a8ac86bb3a2347e9b1feed118df8dc9ffdf177f3e413e7e83ec",
+      "signature": "OpenTanuki.Decomposition.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R) (r : ℕ) :\n  Type u_1",
+      "source": "/-- A decomposition of `T` of length `r`, that is, `T = ∑ t, a t ⊗ b t ⊗ c t`. -/\nstructure Decomposition (T : Tensor m n k R) (r : ℕ) where\n  a : Fin r → Vec m R\n  b : Fin r → Vec n R\n  c : Fin r → Vec k R\n  coefficients : ∀ i j o, T i j o = ∑ t, a t i * b t j * c t o",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Tensor/Rank.lean#L16",
+      "used_by": [
+        "OpenTanuki.HasDecomposition"
+      ],
+      "uses": [
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Vec"
       ]
     },
     "OpenTanuki.DecompositionVariable": {
@@ -574,10 +1463,83 @@
       "sha256": "3018ed0b7c6a9bd8a9e4dbe9a56052461d0f457b3708b73afbb4a4f7b2d9129e",
       "signature": "OpenTanuki.DecompositionVariable (m n k r : ℕ) : Type",
       "source": "/-- The coordinates of the vectors in a decomposition of length `r`. -/\nabbrev DecompositionVariable (m n k r : ℕ) := Fin r × (Fin m ⊕ Fin n ⊕ Fin k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Border/Basic.lean#L22",
       "used_by": [
         "OpenTanuki.BorderRankLE",
         "OpenTanuki.genericDecomposition"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.HasDecomposition": {
+      "display_name": "OpenTanuki.HasDecomposition",
+      "doc": "`T` has a decomposition of length `r`. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nonempty",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 23,
+      "module": "OpenTanuki.Tensor.Rank",
+      "name": "OpenTanuki.HasDecomposition",
+      "private": false,
+      "sha256": "e2994e72e27ab838e2eafc3541e63347c1d63f8cad25ebf0d77470c500b5f3e5",
+      "signature": "OpenTanuki.HasDecomposition.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R) (r : ℕ) : Prop",
+      "source": "/-- `T` has a decomposition of length `r`. -/\ndef HasDecomposition (T : Tensor m n k R) (r : ℕ) : Prop := Nonempty (Decomposition T r)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Tensor/Rank.lean#L23",
+      "used_by": [
+        "OpenTanuki.tensorRank"
+      ],
+      "uses": [
+        "OpenTanuki.Decomposition",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "OpenTanuki.Structures.MagmaAlgebra": {
+      "display_name": "OpenTanuki.Structures.MagmaAlgebra",
+      "doc": "The free `R`-module on a magma, with its product extended bilinearly. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MonoidAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Mul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 13,
+      "module": "OpenTanuki.Structures.MagmaAlgebra",
+      "name": "OpenTanuki.Structures.MagmaAlgebra",
+      "private": false,
+      "sha256": "349b7a5baa732117c48885c97242397f3224859c1dbc317e08237d2b89d2f0b0",
+      "signature": "OpenTanuki.Structures.MagmaAlgebra.{u_1, u_2} (R : Type u_1) (M : Type u_2) [CommRing R] [Mul M] : Type (max u_1 u_2)",
+      "source": "/-- The free `R`-module on a magma, with its product extended bilinearly. -/\nabbrev MagmaAlgebra (R M : Type*) [CommRing R] [Mul M] := MonoidAlgebra R M",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Structures/MagmaAlgebra.lean#L13",
+      "used_by": [
+        "Catalogue.DihedralQuandleAlgebras"
       ],
       "uses": []
     },
@@ -602,12 +1564,16 @@
       "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
       "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Tensor/Basic.lean#L18",
       "used_by": [
         "ConjugationQuandleAlgebras.R004371.productTensor",
         "OpenTanuki.BorderRankLE",
+        "OpenTanuki.Decomposition",
+        "OpenTanuki.HasDecomposition",
+        "OpenTanuki.bilinearTensor",
         "OpenTanuki.borderRank",
-        "OpenTanuki.tensorCoordinates"
+        "OpenTanuki.tensorCoordinates",
+        "OpenTanuki.tensorRank"
       ],
       "uses": []
     },
@@ -636,13 +1602,336 @@
       "sha256": "d7ca80516e5b5cc617a2c9fb2d97ac88cae87d178a68f1a48100b2379f09b8c4",
       "signature": "OpenTanuki.TensorCoordinate (m n k : ℕ) : Type",
       "source": "/-- The coordinates of a tensor, as one index. -/\nabbrev TensorCoordinate (m n k : ℕ) := Fin m × Fin n × Fin k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Border/Basic.lean#L19",
       "used_by": [
         "OpenTanuki.BorderRankLE",
         "OpenTanuki.genericDecomposition",
         "OpenTanuki.tensorCoordinates"
       ],
       "uses": []
+    },
+    "OpenTanuki.Vec": {
+      "display_name": "OpenTanuki.Vec",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 17,
+      "module": "OpenTanuki.Tensor.Basic",
+      "name": "OpenTanuki.Vec",
+      "private": false,
+      "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
+      "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
+      "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "used_by": [
+        "OpenTanuki.Decomposition"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.bilinearRank": {
+      "display_name": "OpenTanuki.bilinearRank",
+      "doc": "The rank of a bilinear map between free modules of finite rank. ",
+      "external": [
+        {
+          "name": "AddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommMonoid.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribMulAction.toMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.Finite",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.Free",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.finBasis",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.finrank",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "StrongRankCondition",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "smulCommClass_self",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 87,
+      "module": "OpenTanuki.Bilinear",
+      "name": "OpenTanuki.bilinearRank",
+      "private": false,
+      "sha256": "62647067b28c0b659b8c00d8a23e3f9a07dc301adb7116c5305d885e9c7ba275",
+      "signature": "OpenTanuki.bilinearRank.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {M : Type u_2} {N : Type u_3} {P : Type u_4}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P] [_root_.Module R P]\n  [StrongRankCondition R] [Module.Free R M] [Module.Finite R M] [Module.Free R N] [Module.Finite R N] [Module.Free R P]\n  [Module.Finite R P] (f : M →ₗ[R] N →ₗ[R] P) : ℕ",
+      "source": "/-- The rank of a bilinear map between free modules of finite rank. -/\nnoncomputable def bilinearRank (f : M →ₗ[R] N →ₗ[R] P) : ℕ :=\n  tensorRank (bilinearTensor (Module.finBasis R M) (Module.finBasis R N) (Module.finBasis R P) f)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Bilinear.lean#L87",
+      "used_by": [
+        "DihedralQuandleAlgebras.R007032.main",
+        "DihedralQuandleAlgebras.R007097.main"
+      ],
+      "uses": [
+        "OpenTanuki.bilinearTensor",
+        "OpenTanuki.tensorRank"
+      ]
+    },
+    "OpenTanuki.bilinearTensor": {
+      "display_name": "OpenTanuki.bilinearTensor",
+      "doc": "The coordinate tensor of a bilinear map in the given bases. ",
+      "external": [
+        {
+          "name": "AddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommMonoid.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFinsupp.instEquivLikeLinearEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribMulAction.toMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "EquivLike.toFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.Basis",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.Basis.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.Basis.repr",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulAction.toSemigroupAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHomInvPair",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SMulCommClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SemigroupAction.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "smulCommClass_self",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 20,
+      "module": "OpenTanuki.Bilinear",
+      "name": "OpenTanuki.bilinearTensor",
+      "private": false,
+      "sha256": "31629b73468b2f5c5fbabc339c0086b148290c082be2e80572064505347f7790",
+      "signature": "OpenTanuki.bilinearTensor.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {m n k : ℕ} {M : Type u_2} {N : Type u_3}\n  {P : Type u_4} [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P]\n  [_root_.Module R P] (bM : Module.Basis (Fin m) R M) (bN : Module.Basis (Fin n) R N) (bP : Module.Basis (Fin k) R P)\n  (f : M →ₗ[R] N →ₗ[R] P) : OpenTanuki.Tensor m n k R",
+      "source": "/-- The coordinate tensor of a bilinear map in the given bases. -/\nnoncomputable def bilinearTensor (bM : Basis (Fin m) R M) (bN : Basis (Fin n) R N)\n    (bP : Basis (Fin k) R P) (f : M →ₗ[R] N →ₗ[R] P) : Tensor m n k R :=\n  fun i j o => bP.repr (f (bM i) (bN j)) o",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Bilinear.lean#L20",
+      "used_by": [
+        "OpenTanuki.bilinearRank"
+      ],
+      "uses": [
+        "OpenTanuki.Tensor"
+      ]
     },
     "OpenTanuki.borderRank": {
       "display_name": "OpenTanuki.borderRank",
@@ -677,7 +1966,7 @@
       "sha256": "2221b61d9a489b67dee1924b4be0bbe37ba87cac206e9bdc3392517bedb35a31",
       "signature": "OpenTanuki.borderRank.{u_1} {m n k : ℕ} {F : Type u_1} [Field F] (T : OpenTanuki.Tensor m n k F) : ℕ",
       "source": "/-- The border rank: the least `r` whose secant variety contains `T`. -/\nnoncomputable def borderRank (T : Tensor m n k F) : ℕ := sInf {t | BorderRankLE T t}",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L87",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Border/Basic.lean#L87",
       "used_by": [
         "ConjugationQuandleAlgebras.R004371.main"
       ],
@@ -807,7 +2096,7 @@
       "sha256": "9c634c35241e85f25934ab60234c89193a9b18d3354c9e604046afd0f96b3a76",
       "signature": "OpenTanuki.genericDecomposition.{u_1} (F : Type u_1) [CommRing F] (m n k r : ℕ)\n  (i : OpenTanuki.TensorCoordinate m n k) : MvPolynomial (OpenTanuki.DecompositionVariable m n k r) F",
       "source": "/-- The generic decomposition of length `r`. -/\nnoncomputable def genericDecomposition (F : Type*) [CommRing F] (m n k r : ℕ)\n    (i : TensorCoordinate m n k) : MvPolynomial (DecompositionVariable m n k r) F :=\n  ∑ t, X (t, .inl i.1) * X (t, .inr (.inl i.2.1)) * X (t, .inr (.inr i.2.2))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L29",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Border/Basic.lean#L29",
       "used_by": [
         "OpenTanuki.BorderRankLE"
       ],
@@ -849,7 +2138,7 @@
       "sha256": "b609e983eac5c8cec6b1bc392e79bda0d98ed174806261d966b4ce6bcbc7e253",
       "signature": "OpenTanuki.tensorCoordinates.{u_1} {m n k : ℕ} {R : Type u_1} (T : OpenTanuki.Tensor m n k R)\n  (i : OpenTanuki.TensorCoordinate m n k) : R",
       "source": "/-- The coordinates of `T`, as a function on one index. -/\ndef tensorCoordinates {R : Type*} (T : Tensor m n k R) (i : TensorCoordinate m n k) : R :=\n  T i.1 i.2.1 i.2.2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/lean/OpenTanuki/Border/Basic.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Border/Basic.lean#L25",
       "used_by": [
         "OpenTanuki.BorderRankLE"
       ],
@@ -857,16 +2146,90 @@
         "OpenTanuki.Tensor",
         "OpenTanuki.TensorCoordinate"
       ]
+    },
+    "OpenTanuki.tensorRank": {
+      "display_name": "OpenTanuki.tensorRank",
+      "doc": "The tensor rank: the least length of a decomposition. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "InfSet.sInf",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instInfSet",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Set.ofPred",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 26,
+      "module": "OpenTanuki.Tensor.Rank",
+      "name": "OpenTanuki.tensorRank",
+      "private": false,
+      "sha256": "d82ea2d07b5f392175f302ff4d84e9c78aa6c87c7e4b8550beace656207e0bd2",
+      "signature": "OpenTanuki.tensorRank.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R) : ℕ",
+      "source": "/-- The tensor rank: the least length of a decomposition. -/\nnoncomputable def tensorRank (T : Tensor m n k R) : ℕ := sInf {r | HasDecomposition T r}",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Tensor/Rank.lean#L26",
+      "used_by": [
+        "OpenTanuki.bilinearRank"
+      ],
+      "uses": [
+        "OpenTanuki.HasDecomposition",
+        "OpenTanuki.Tensor"
+      ]
     }
   },
   "edges": [
     {
       "kind": "definition",
+      "source": "bilinear-rank",
+      "target": "r007032"
+    },
+    {
+      "kind": "definition",
+      "source": "bilinear-rank",
+      "target": "r007097"
+    },
+    {
+      "kind": "definition",
       "source": "border-rank",
       "target": "r004371"
+    },
+    {
+      "kind": "definition",
+      "source": "dihedral-quandle-algebra-multiplication",
+      "target": "r007032"
+    },
+    {
+      "kind": "definition",
+      "source": "dihedral-quandle-algebra-multiplication",
+      "target": "r007097"
     }
   ],
   "lemmas": {
+    "Catalogue.DihedralQuandles.mk_mul_mk": {
+      "display_name": "Catalogue.DihedralQuandles.mk_mul_mk",
+      "doc": "The product of two residues is `x ▷ y = 2y - x`. ",
+      "kind": "theorem",
+      "line": 28,
+      "module": "Catalogue.DihedralQuandles",
+      "name": "Catalogue.DihedralQuandles.mk_mul_mk",
+      "private": false,
+      "signature": "Catalogue.DihedralQuandles.mk_mul_mk {n : ℕ} (x y : ZMod n) :\n  Catalogue.DihedralQuandles.mk x * Catalogue.DihedralQuandles.mk y = Catalogue.DihedralQuandles.mk (2 * y - x)",
+      "source": "/-- The product of two residues is `x ▷ y = 2y - x`. -/\ntheorem mk_mul_mk (x y : ZMod n) : mk x * mk y = mk (2 * y - x)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/definitions/Catalogue/DihedralQuandles.lean#L28"
+    },
     "ConjugationQuandleAlgebras.R004371.borderRank_ge": {
       "display_name": "ConjugationQuandleAlgebras.R004371.borderRank_ge",
       "doc": "Over every field, multiplication in the conjugation quandle algebra of `S_3` has border rank at least 7. ",
@@ -877,7 +2240,55 @@
       "private": false,
       "signature": "ConjugationQuandleAlgebras.R004371.borderRank_ge (F : Type) [Field F] :\n  7 ≤ OpenTanuki.borderRank ConjugationQuandleAlgebras.R004371.productTensor",
       "source": "/-- Over every field, multiplication in the conjugation quandle algebra of `S_3` has border rank at least 7. -/\ntheorem borderRank_ge (F : Type) [Field F] :\n    7 ≤ borderRank (productTensor (R := F))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean#L87"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConjugationQuandleAlgebras/R004371/Main.lean#L87"
+    },
+    "OpenTanuki.Structures.MagmaAlgebra.basis_mul_basis": {
+      "display_name": "OpenTanuki.Structures.MagmaAlgebra.basis_mul_basis",
+      "doc": "The product of two basis elements is the basis element indexed by their product. ",
+      "kind": "theorem",
+      "line": 28,
+      "module": "OpenTanuki.Structures.MagmaAlgebra",
+      "name": "OpenTanuki.Structures.MagmaAlgebra.basis_mul_basis",
+      "private": false,
+      "signature": "OpenTanuki.Structures.MagmaAlgebra.basis_mul_basis.{u_1, u_2} (R : Type u_1) [CommRing R] {M : Type u_2} [Mul M] {n : ℕ}\n  (e : M ≃ Fin n) (i j : Fin n) :\n  (OpenTanuki.Structures.MagmaAlgebra.basis R M e) i * (OpenTanuki.Structures.MagmaAlgebra.basis R M e) j =\n    (OpenTanuki.Structures.MagmaAlgebra.basis R M e) (e (e.symm i * e.symm j))",
+      "source": "/-- The product of two basis elements is the basis element indexed by their product. -/\ntheorem MagmaAlgebra.basis_mul_basis (e : M ≃ Fin n) (i j : Fin n) :\n    basis R M e i * basis R M e j = basis R M e (e (e.symm i * e.symm j))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Structures/MagmaAlgebra.lean#L28"
+    },
+    "OpenTanuki.bilinearRank_le_finrank_mul_finrank": {
+      "display_name": "OpenTanuki.bilinearRank_le_finrank_mul_finrank",
+      "doc": "The rank of a bilinear map `f : M → N → P` is at most `m n`, where `m` and `n` are the ranks\nof the two inputs: one product for each pair of basis vectors of `M` and `N`. ",
+      "kind": "theorem",
+      "line": 34,
+      "module": "OpenTanuki.Bilinear.NaiveBounds",
+      "name": "OpenTanuki.bilinearRank_le_finrank_mul_finrank",
+      "private": false,
+      "signature": "OpenTanuki.bilinearRank_le_finrank_mul_finrank.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] [StrongRankCondition R]\n  {M : Type u_2} {N : Type u_3} {P : Type u_4} [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N]\n  [AddCommGroup P] [_root_.Module R P] [Module.Free R M] [Module.Finite R M] [Module.Free R N] [Module.Finite R N]\n  [Module.Free R P] [Module.Finite R P] (f : M →ₗ[R] N →ₗ[R] P) :\n  OpenTanuki.bilinearRank f ≤ Module.finrank R M * Module.finrank R N",
+      "source": "/-- The rank of a bilinear map `f : M → N → P` is at most `m n`, where `m` and `n` are the ranks\nof the two inputs: one product for each pair of basis vectors of `M` and `N`. -/\ntheorem bilinearRank_le_finrank_mul_finrank (f : M →ₗ[R] N →ₗ[R] P) :\n    bilinearRank f ≤ finrank R M * finrank R N",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Bilinear/NaiveBounds.lean#L34"
+    },
+    "OpenTanuki.card_le_bilinearRank_of_basis_values": {
+      "display_name": "OpenTanuki.card_le_bilinearRank_of_basis_values",
+      "doc": "Let `b` be a basis of `P` indexed by `κ`, and let `K` be a finite set of indices such that\neach basis vector `b k` with `k ∈ K` is a value `f x y` of a bilinear map `f : M → N → P`. Then\nthe rank of `f` is at least the size of `K`. For the bilinear extension of a binary operation on\na basis, this is the number of values of the operation. ",
+      "kind": "theorem",
+      "line": 213,
+      "module": "OpenTanuki.Bilinear.NaiveBounds",
+      "name": "OpenTanuki.card_le_bilinearRank_of_basis_values",
+      "private": false,
+      "signature": "OpenTanuki.card_le_bilinearRank_of_basis_values.{u_1, u_2, u_3, u_4, u_5} {F : Type u_1} [Field F] {M : Type u_2}\n  {N : Type u_3} {P : Type u_4} [AddCommGroup M] [_root_.Module F M] [AddCommGroup N] [_root_.Module F N]\n  [AddCommGroup P] [_root_.Module F P] [Module.Finite F M] [Module.Finite F N] [Module.Finite F P] {κ : Type u_5}\n  (b : Module.Basis κ F P) (f : M →ₗ[F] N →ₗ[F] P) (K : Finset κ) (hK : ∀ k ∈ K, ∃ x y, (f x) y = b k) :\n  K.card ≤ OpenTanuki.bilinearRank f",
+      "source": "/-- Let `b` be a basis of `P` indexed by `κ`, and let `K` be a finite set of indices such that\neach basis vector `b k` with `k ∈ K` is a value `f x y` of a bilinear map `f : M → N → P`. Then\nthe rank of `f` is at least the size of `K`. For the bilinear extension of a binary operation on\na basis, this is the number of values of the operation. -/\ntheorem card_le_bilinearRank_of_basis_values {κ : Type*} (b : Basis κ F P)\n    (f : M →ₗ[F] N →ₗ[F] P) (K : Finset κ) (hK : ∀ k ∈ K, ∃ x y, f x y = b k) :\n    K.card ≤ bilinearRank f",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Bilinear/NaiveBounds.lean#L213"
+    },
+    "OpenTanuki.finrank_eq_of_basis": {
+      "display_name": "OpenTanuki.finrank_eq_of_basis",
+      "doc": "A module with a basis indexed by `Fin n` has rank `n`. This turns the dimension bounds of\nthis file into bounds in `n` for every catalogue object with a declared basis. ",
+      "kind": "theorem",
+      "line": 108,
+      "module": "OpenTanuki.Bilinear.NaiveBounds",
+      "name": "OpenTanuki.finrank_eq_of_basis",
+      "private": false,
+      "signature": "OpenTanuki.finrank_eq_of_basis.{u_1, u_2} {R : Type u_1} [CommRing R] [StrongRankCondition R] {M : Type u_2}\n  [AddCommGroup M] [_root_.Module R M] {n : ℕ} (b : Module.Basis (Fin n) R M) : Module.finrank R M = n",
+      "source": "/-- A module with a basis indexed by `Fin n` has rank `n`. This turns the dimension bounds of\nthis file into bounds in `n` for every catalogue object with a declared basis. -/\ntheorem finrank_eq_of_basis {n : ℕ} (b : Basis (Fin n) R M) : finrank R M = n",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/lean/OpenTanuki/Bilinear/NaiveBounds.lean#L108"
     }
   },
   "nodes": [
@@ -916,7 +2327,7 @@
       "sources": [
         {
           "label": "Lean source results/ConjugationQuandleAlgebras/R004371/Main.lean",
-          "url": "https://github.com/opentanuki/lean-proofs/blob/44802c7af0e5da665f7ac415d6279f0958b3a956/results/ConjugationQuandleAlgebras/R004371/Main.lean"
+          "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/ConjugationQuandleAlgebras/R004371/Main.lean"
         }
       ],
       "statement": "ConjugationQuandleAlgebras.R004371.main",
@@ -929,6 +2340,115 @@
       "witness": "ConjugationQuandleAlgebras.R004371.main",
       "witness_module": "ConjugationQuandleAlgebras.R004371.Main",
       "witness_type": "LE.le.{0} 7 (OpenTanuki.borderRank.{0} ConjugationQuandleAlgebras.R004371.productTensor.{0})"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "R007032"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "r007032",
+      "informal": "Let $n \\ge 1$ and let $F$ be a field. Then multiplication in the dihedral quandle algebra $F[\\mathrm{Dih}_n]$ has tensor rank at most $n^2$.",
+      "lemmas": [
+        "OpenTanuki.bilinearRank_le_finrank_mul_finrank",
+        "OpenTanuki.finrank_eq_of_basis"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.DihedralQuandleAlgebras",
+        "Catalogue.DihedralQuandles",
+        "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat",
+        "Catalogue.DihedralQuandles.instMul",
+        "Catalogue.dihedralQuandleAlgebraMultiplication",
+        "DihedralQuandleAlgebras.R007032.main",
+        "OpenTanuki.Decomposition",
+        "OpenTanuki.HasDecomposition",
+        "OpenTanuki.Structures.MagmaAlgebra",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Vec",
+        "OpenTanuki.bilinearRank",
+        "OpenTanuki.bilinearTensor",
+        "OpenTanuki.tensorRank"
+      ],
+      "sources": [
+        {
+          "label": "Lean source results/DihedralQuandleAlgebras/R007032/Main.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DihedralQuandleAlgebras/R007032/Main.lean"
+        }
+      ],
+      "statement": "DihedralQuandleAlgebras.R007032.main",
+      "statement_declaration": "DihedralQuandleAlgebras.R007032.main",
+      "statement_module": "DihedralQuandleAlgebras.R007032.Main",
+      "statement_sha256": "26765091b6795e30b836e585daeaf0c563bcd0eed4002bcf6c5307e514e92cb5",
+      "statement_type": "∀ (n : ℕ) [inst : NeZero.{0} n] (F : Type u_1) [inst_1 : Field.{u_1} F],\n  LE.le.{0} (OpenTanuki.bilinearRank.{u_1, u_1, u_1, u_1} (Catalogue.dihedralQuandleAlgebraMultiplication.{u_1} n F))\n    (HPow.hPow.{0, 0, 0} n 2)",
+      "status": "proved",
+      "title": "Dihedral quandle algebra multiplication, rank ≤ n^2",
+      "witness": "DihedralQuandleAlgebras.R007032.main",
+      "witness_module": "DihedralQuandleAlgebras.R007032.Main",
+      "witness_type": "∀ (n : ℕ) [inst : NeZero.{0} n] (F : Type u_1) [inst_1 : Field.{u_1} F],\n  LE.le.{0} (OpenTanuki.bilinearRank.{u_1, u_1, u_1, u_1} (Catalogue.dihedralQuandleAlgebraMultiplication.{u_1} n F))\n    (HPow.hPow.{0, 0, 0} n 2)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "P000500",
+        "R007097"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "r007097",
+      "informal": "Let $n \\ge 1$ and let $F$ be a field. Then multiplication in the dihedral quandle algebra $F[\\mathrm{Dih}_n]$ has tensor rank at least $n$.",
+      "lemmas": [
+        "Catalogue.DihedralQuandles.mk_mul_mk",
+        "OpenTanuki.Structures.MagmaAlgebra.basis_mul_basis",
+        "OpenTanuki.card_le_bilinearRank_of_basis_values"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.DihedralQuandleAlgebras",
+        "Catalogue.DihedralQuandles",
+        "Catalogue.DihedralQuandles.instFintypeOfNeZeroNat",
+        "Catalogue.DihedralQuandles.instMul",
+        "Catalogue.dihedralQuandleAlgebraMultiplication",
+        "DihedralQuandleAlgebras.R007097.main",
+        "OpenTanuki.Decomposition",
+        "OpenTanuki.HasDecomposition",
+        "OpenTanuki.Structures.MagmaAlgebra",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Vec",
+        "OpenTanuki.bilinearRank",
+        "OpenTanuki.bilinearTensor",
+        "OpenTanuki.tensorRank"
+      ],
+      "sources": [
+        {
+          "label": "Lean source results/DihedralQuandleAlgebras/R007097/Main.lean",
+          "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/DihedralQuandleAlgebras/R007097/Main.lean"
+        }
+      ],
+      "statement": "DihedralQuandleAlgebras.R007097.main",
+      "statement_declaration": "DihedralQuandleAlgebras.R007097.main",
+      "statement_module": "DihedralQuandleAlgebras.R007097.Main",
+      "statement_sha256": "cb7f1ffc1abd2474621ce063dc204f7869fb9d78f5dd977b847ab1f578924493",
+      "statement_type": "∀ (n : ℕ) [inst : NeZero.{0} n] (F : Type u_1) [inst_1 : Field.{u_1} F],\n  LE.le.{0} n (OpenTanuki.bilinearRank.{u_1, u_1, u_1, u_1} (Catalogue.dihedralQuandleAlgebraMultiplication.{u_1} n F))",
+      "status": "proved",
+      "title": "Dihedral quandle algebra multiplication, rank ≥ n",
+      "witness": "DihedralQuandleAlgebras.R007097.main",
+      "witness_module": "DihedralQuandleAlgebras.R007097.Main",
+      "witness_type": "∀ (n : ℕ) [inst : NeZero.{0} n] (F : Type u_1) [inst_1 : Field.{u_1} F],\n  LE.le.{0} n (OpenTanuki.bilinearRank.{u_1, u_1, u_1, u_1} (Catalogue.dihedralQuandleAlgebraMultiplication.{u_1} n F))"
     },
     {
       "axioms": [],
@@ -954,9 +2474,59 @@
       "witness": null,
       "witness_module": null,
       "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "bilinear-rank",
+      "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "OpenTanuki.bilinearRank",
+      "statement_declaration": "OpenTanuki.bilinearRank",
+      "statement_module": "OpenTanuki.Bilinear",
+      "statement_sha256": "62647067b28c0b659b8c00d8a23e3f9a07dc301adb7116c5305d885e9c7ba275",
+      "statement_type": "OpenTanuki.bilinearRank.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {M : Type u_2} {N : Type u_3} {P : Type u_4}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P] [_root_.Module R P]\n  [StrongRankCondition R] [Module.Free R M] [Module.Finite R M] [Module.Free R N] [Module.Finite R N] [Module.Free R P]\n  [Module.Finite R P] (f : M →ₗ[R] N →ₗ[R] P) : ℕ",
+      "status": "definition",
+      "title": "Rank of a bilinear map",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
+    },
+    {
+      "axioms": [],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "dihedral-quandle-algebra-multiplication",
+      "informal": "For $n \\ge 0$ and a field $F$, multiplication in the dihedral quandle algebra $F[\\mathrm{Dih}_n]$ is the bilinear map $F[\\mathrm{Dih}_n] \\times F[\\mathrm{Dih}_n] \\to F[\\mathrm{Dih}_n]$, $(x, y) \\mapsto xy$, where $F[\\mathrm{Dih}_n]$ has basis $e_a$ for $a \\in \\mathbb{Z}/n$ and product $e_a e_b \\coloneqq e_{2b - a}$.",
+      "kind": "definition",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [],
+      "sources": [],
+      "statement": "Catalogue.dihedralQuandleAlgebraMultiplication",
+      "statement_declaration": "Catalogue.dihedralQuandleAlgebraMultiplication",
+      "statement_module": "Catalogue.Maps.SemigroupAlgebraProducts",
+      "statement_sha256": "45dde2d80e439c6b71299f70daf535dc4815b4c456118b7ed406212e0d8959a7",
+      "statement_type": "Catalogue.dihedralQuandleAlgebraMultiplication.{u_1} (n : ℕ) (F : Type u_1) [Field F] :\n  Catalogue.DihedralQuandleAlgebras n F →ₗ[F]\n    Catalogue.DihedralQuandleAlgebras n F →ₗ[F] Catalogue.DihedralQuandleAlgebras n F",
+      "status": "definition",
+      "title": "Multiplication of F[Dih_n]",
+      "witness": null,
+      "witness_module": null,
+      "witness_type": null
     }
   ],
   "reference_evidence": {},
   "schema_version": 1,
-  "title": "Multiplication of the conjugation quandle algebras"
+  "title": "Quandle algebras"
 }

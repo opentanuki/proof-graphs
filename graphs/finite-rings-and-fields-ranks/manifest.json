@@ -1,0 +1,175 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank of finite rings and semifields",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "FiniteChainRings.R009024.Main",
+   "FiniteChainRings.R009025.Main",
+   "FiniteSemifields.R009027.Main",
+   "FiniteSemifields.R009028.Main",
+   "FiniteSemifields.R009029.Main",
+   "IntegersModuloN.R009050.Main",
+   "IntegersModuloN.R009051.Main"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "8979b166dce7ccb15b31338f02ca182aacd73a6c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r009024",
+   "title": "Finite chain ring multiplication, rank ≥ re",
+   "informal": "Let $p$ be a prime, let $k \\ge 1$ and $r, e \\ge 0$, let $f \\in (\\mathbb{Z}/p^k)[y]$ be a monic polynomial of degree $r$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g \\in S[x]$ be a monic polynomial of degree $e$. Then multiplication in $S[x]/(g)$, as a bilinear map over $\\mathbb{Z}/p^k$, has tensor rank at least $re$.",
+   "statement": "FiniteChainRings.R009024.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteChainRings/R009024/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteChainRings/R009024/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009024"
+   ]
+  },
+  {
+   "id": "r009025",
+   "title": "Finite chain ring multiplication, rank ≤ (re)^2",
+   "informal": "Let $p$ be a prime, let $k \\ge 1$ and $r, e \\ge 0$, let $f \\in (\\mathbb{Z}/p^k)[y]$ be a monic polynomial of degree $r$, let $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and let $g \\in S[x]$ be a monic polynomial of degree $e$. Then multiplication in $S[x]/(g)$, as a bilinear map over $\\mathbb{Z}/p^k$, has tensor rank at most $(re)^2$.",
+   "statement": "FiniteChainRings.R009025.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteChainRings/R009025/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteChainRings/R009025/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009025"
+   ]
+  },
+  {
+   "id": "r009027",
+   "title": "Finite semifield commutator, rank ≤ N^2",
+   "informal": "Let $p$ be a prime, let $N \\ge 0$, and let $T$ be an $N \\times N \\times N$ tensor over $\\mathbb{F}_p$ whose product $(x \\star y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$ on $\\mathbb{F}_p^N$ has a two-sided identity and satisfies $x \\star y = 0$ only when $x = 0$ or $y = 0$. Then the commutator $(x, y) \\mapsto x \\star y - y \\star x$ of this finite semifield has tensor rank at most $N^2$.",
+   "statement": "FiniteSemifields.R009027.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteSemifields/R009027/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteSemifields/R009027/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009027"
+   ],
+   "hypotheses": [
+    "Catalogue.IsSemifieldTensor"
+   ]
+  },
+  {
+   "id": "r009028",
+   "title": "Finite semifield multiplication, rank ≥ 2N - 1",
+   "informal": "Let $p$ be a prime, let $N \\ge 0$, and let $T$ be an $N \\times N \\times N$ tensor over $\\mathbb{F}_p$ whose product $(x \\star y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$ on $\\mathbb{F}_p^N$ has a two-sided identity and satisfies $x \\star y = 0$ only when $x = 0$ or $y = 0$. Then the multiplication $(x, y) \\mapsto x \\star y$ of this finite semifield has tensor rank at least $2N - 1$.",
+   "statement": "FiniteSemifields.R009028.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteSemifields/R009028/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteSemifields/R009028/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009028"
+   ],
+   "hypotheses": [
+    "Catalogue.IsSemifieldTensor"
+   ]
+  },
+  {
+   "id": "r009029",
+   "title": "Finite semifield multiplication, rank ≤ N^2",
+   "informal": "Let $p$ be a prime, let $N \\ge 0$, and let $T$ be an $N \\times N \\times N$ tensor over $\\mathbb{F}_p$ whose product $(x \\star y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$ on $\\mathbb{F}_p^N$ has a two-sided identity and satisfies $x \\star y = 0$ only when $x = 0$ or $y = 0$. Then the multiplication $(x, y) \\mapsto x \\star y$ of this finite semifield has tensor rank at most $N^2$.",
+   "statement": "FiniteSemifields.R009029.main",
+   "sources": [
+    {
+     "label": "Lean source results/FiniteSemifields/R009029/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/FiniteSemifields/R009029/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009029"
+   ],
+   "hypotheses": [
+    "Catalogue.IsSemifieldTensor"
+   ]
+  },
+  {
+   "id": "r009050",
+   "title": "Modular multiplication, rank ≥ 1",
+   "informal": "Let $n \\ge 2$. Then multiplication in $\\mathbb{Z}/n$, as a bilinear map over $\\mathbb{Z}/n$, has tensor rank at least $1$.",
+   "statement": "IntegersModuloN.R009050.main",
+   "sources": [
+    {
+     "label": "Lean source results/IntegersModuloN/R009050/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/IntegersModuloN/R009050/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009050"
+   ]
+  },
+  {
+   "id": "r009051",
+   "title": "Modular multiplication, rank ≤ 1",
+   "informal": "Let $n \\ge 2$. Then multiplication in $\\mathbb{Z}/n$, as a bilinear map over $\\mathbb{Z}/n$, has tensor rank at most $1$.",
+   "statement": "IntegersModuloN.R009051.main",
+   "sources": [
+    {
+     "label": "Lean source results/IntegersModuloN/R009051/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/8979b166dce7ccb15b31338f02ca182aacd73a6c/results/IntegersModuloN/R009051/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R009051"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "bilinear-rank",
+   "title": "Rank of a bilinear map",
+   "declaration": "OpenTanuki.bilinearRank",
+   "informal": "For a bilinear map $f \\colon M \\times N \\to P$ of free modules of finite rank over a commutative ring with the strong rank condition, the bilinear rank $\\operatorname{R}(f)$ is the tensor rank of the coordinate tensor of $f$ in fixed bases of $M$, $N$, and $P$."
+  },
+  {
+   "id": "finite-chain-ring-multiplication",
+   "title": "Finite chain ring multiplication",
+   "declaration": "Catalogue.finiteChainRingMultiplication",
+   "informal": "For $p, k \\ge 0$, a polynomial $f \\in (\\mathbb{Z}/p^k)[y]$, $S \\coloneqq (\\mathbb{Z}/p^k)[y]/(f)$, and a polynomial $g \\in S[x]$, finite chain ring multiplication is the bilinear map $(u, v) \\mapsto uv$ of the quotient $S[x]/(g)$, viewed over $\\mathbb{Z}/p^k$."
+  },
+  {
+   "id": "finite-semifield-commutator",
+   "title": "Finite semifield commutator",
+   "declaration": "Catalogue.finiteSemifieldCommutator",
+   "informal": "For a prime $p$, $N \\ge 0$, and an $N \\times N \\times N$ tensor $T$ over $\\mathbb{F}_p$ whose product $(x \\star y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$ on $\\mathbb{F}_p^N$ has a two-sided identity and satisfies $x \\star y = 0$ only when $x = 0$ or $y = 0$, the finite semifield commutator is the bilinear map $(x, y) \\mapsto x \\star y - y \\star x$ on $\\mathbb{F}_p^N$."
+  },
+  {
+   "id": "finite-semifield-multiplication",
+   "title": "Finite semifield multiplication",
+   "declaration": "Catalogue.finiteSemifieldMultiplication",
+   "informal": "For a prime $p$, $N \\ge 0$, and an $N \\times N \\times N$ tensor $T$ over $\\mathbb{F}_p$ whose product $(x \\star y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$ on $\\mathbb{F}_p^N$ has a two-sided identity and satisfies $x \\star y = 0$ only when $x = 0$ or $y = 0$, multiplication of the finite semifield is the bilinear map $(x, y) \\mapsto x \\star y$ on $\\mathbb{F}_p^N$."
+  },
+  {
+   "id": "modular-multiplication",
+   "title": "Modular multiplication",
+   "declaration": "Catalogue.modularMultiplication",
+   "informal": "For $n \\ge 0$, modular multiplication is the bilinear map $\\mathbb{Z}/n \\times \\mathbb{Z}/n \\to \\mathbb{Z}/n$, $(a, b) \\mapsto ab$, over $\\mathbb{Z}/n$, a free module over itself with basis $1$."
+  }
+ ]
+}

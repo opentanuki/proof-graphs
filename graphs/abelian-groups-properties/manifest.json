@@ -19,11 +19,12 @@
    "Catalogue.Properties.ElementaryAbelianGroups",
    "Catalogue.FinitelyGeneratedAbelianGroupAlgebras",
    "Catalogue.Properties.FinitelyGeneratedAbelianGroupAlgebras",
-   "Catalogue.Properties.Families.AbelianGroups"
+   "Catalogue.Properties.Families.AbelianGroups",
+   "Catalogue.Properties.Characters.AbelianGroups"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "aee85fee8f6a768e843f36c68a078623ba79adfb"
   }
  },
  "definitions": [
@@ -116,6 +117,12 @@
    "title": "Group algebra of a finitely generated abelian group",
    "declaration": "OpenTanuki.GroupTheory.FGAbAlgebra",
    "informal": "For a commutative ring $R$, the group algebra $R[A]$ of $A = \\mathbb{Z}^r \\oplus \\mathbb{Z}/d_1 \\oplus \\cdots \\oplus \\mathbb{Z}/d_k$ is the free $R$-module with basis $e_a$ for $a \\in A$ and product $e_a e_b \\coloneqq e_{a+b}$."
+  },
+  {
+   "id": "def-character-data",
+   "title": "Character data",
+   "declaration": "OpenTanuki.RepresentationTheory.CharacterData",
+   "informal": "For a group $G$, $k \\in \\mathbb{N}$, and a finite multiset $D$ of natural numbers, $G$ has character data $(k, D)$ when $G$ has exactly $k$ conjugacy classes and there are $d_1, \\ldots, d_k \\geq 1$ forming the multiset $D$ such that the complex group algebra $\\mathbb{C}[G]$ is isomorphic as a $\\mathbb{C}$-algebra to the product $M_{d_1}(\\mathbb{C}) \\times \\cdots \\times M_{d_k}(\\mathbb{C})$ of algebras of complex square matrices; the $d_i$ are then the degrees of the irreducible complex characters of $G$."
   }
  ],
  "nodes": [
@@ -268,6 +275,22 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/CyclicGroups.lean"
     }
+   ]
+  },
+  {
+   "id": "cn-characters",
+   "title": "Character data of C_n",
+   "informal": "Let $n \\geq 1$. Then the cyclic group $C_n$ has $n$ conjugacy classes, and $\\mathbb{C}[C_n]$ is isomorphic to a product of $n$ copies of $\\mathbb{C}$.",
+   "statement": "Catalogue.CyclicGroups.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/AbelianGroups.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000700"
    ]
   },
   {
@@ -638,6 +661,22 @@
    ]
   },
   {
+   "id": "finab-characters",
+   "title": "Character data of C_{d_1} × ⋯ × C_{d_k}",
+   "informal": "Let $d_1, \\ldots, d_k \\geq 1$ and $G \\coloneqq C_{d_1} \\times \\cdots \\times C_{d_k}$. Then $G$ has $d_1 \\cdots d_k$ conjugacy classes, and $\\mathbb{C}[G]$ is isomorphic to a product of $d_1 \\cdots d_k$ copies of $\\mathbb{C}$.",
+   "statement": "Catalogue.FiniteAbelianGroups.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/AbelianGroups.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000702"
+   ]
+  },
+  {
    "id": "zr-abelian",
    "title": "Z^r is abelian",
    "informal": "Let $r \\in \\mathbb{N}$. Then $\\mathbb{Z}^r$ is abelian.",
@@ -940,6 +979,22 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/ElementaryAbelianGroups.lean"
     }
+   ]
+  },
+  {
+   "id": "cpn-characters",
+   "title": "Character data of C_p^n",
+   "informal": "Let $p \\geq 1$ and $n \\in \\mathbb{N}$. Then $C_p^n$ has $p^n$ conjugacy classes, and $\\mathbb{C}[C_p^n]$ is isomorphic to a product of $p^n$ copies of $\\mathbb{C}$.",
+   "statement": "Catalogue.ElementaryAbelianGroups.characterData",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Characters/AbelianGroups.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/aee85fee8f6a768e843f36c68a078623ba79adfb/definitions/Catalogue/Properties/Characters/AbelianGroups.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "O000704"
    ]
   },
   {
