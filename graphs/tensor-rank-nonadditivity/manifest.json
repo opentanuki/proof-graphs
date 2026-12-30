@@ -1,0 +1,594 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank nonadditivity of an explicit pair",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "OpenTanuki.Additivity.ExplicitPair.Nonadditivity",
+   "OpenTanuki.Tensor.Additivity",
+   "OpenTanuki.Additivity.ExplicitPair.Identity",
+   "OpenTanuki.Additivity.ExplicitPair.Parameters",
+   "OpenTanuki.Additivity.ExplicitPair.SummandBound",
+   "OpenTanuki.Additivity.ExplicitPair.IntegerPoint",
+   "OpenTanuki.Additivity.ExplicitPair.Reduction",
+   "OpenTanuki.Additivity.ExplicitPair.Assertions",
+   "OpenTanuki.Additivity.ExplicitPair.AgreementSystem",
+   "OpenTanuki.Additivity.ExplicitPair.GenericCore",
+   "OpenTanuki.Additivity.ExplicitPair.Specialize",
+   "OpenTanuki.Additivity.ExplicitPair.Recovery",
+   "OpenTanuki.Additivity.ExplicitPair.RecoveryGeneric",
+   "OpenTanuki.Additivity.ExplicitPair.JacobianCertificates.Box12x12x13",
+   "OpenTanuki.Additivity.ExplicitPair.CoreProjection",
+   "OpenTanuki.Additivity.ExplicitPair.CoreTangent",
+   "OpenTanuki.Additivity.ExplicitPair.CoreStrips",
+   "OpenTanuki.Additivity.ExplicitPair.CoreStripsCombined"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "0d791bd5a199f998926032bcef9e605524f7224c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "explicit-pair-main",
+   "title": "Ranks of the explicit pair and of its direct sum",
+   "informal": "Let $T_0$ and $T_1$ be the two integer tensors of format $831 \\times 738 \\times 938$ of the explicit pair. Then over each of $\\mathbb{Q}$, $\\mathbb{R}$, and $\\mathbb{C}$, $2056 \\le \\operatorname{R}(T_s) \\le 2069$ for $s = 0, 1$, $4085 \\le \\operatorname{R}(T_0 \\oplus T_1) \\le 4111$, and $\\operatorname{R}(T_0 \\oplus T_1) < \\operatorname{R}(T_0) + \\operatorname{R}(T_1)$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_main",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "explicit-pair-not-additive",
+   "title": "Tensor rank is not additive on the explicit pair",
+   "informal": "Let $T_0$ and $T_1$ be the two integer tensors of format $831 \\times 738 \\times 938$ of the explicit pair, viewed over $\\mathbb{C}$. Then $\\operatorname{R}(T_0 \\oplus T_1) < \\operatorname{R}(T_0) + \\operatorname{R}(T_1)$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_not_additive",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "explicit-pair-summand-lower",
+   "title": "Complex rank of each summand is at least 2056",
+   "informal": "Let $s \\in \\{0, 1\\}$, and let $T_s$ be the integer tensor of side $s$ of the explicit pair, viewed over $\\mathbb{C}$. Then $\\operatorname{R}(T_s) \\ge 2056$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_two_thousand_fifty_six_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "padding-unit",
+   "title": "Padding with a unit tensor raises the rank by its size",
+   "informal": "Let $T$ be a tensor over a field, let $a \\in \\mathbb{N}$, and let $\\langle a \\rangle$ be the unit tensor of size $a$. Then $\\operatorname{R}(T \\oplus \\langle a \\rangle) = \\operatorname{R}(T) + a$.",
+   "statement": "OpenTanuki.tensorRank_directSum_unit",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Additivity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Tensor/Additivity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "padding-keeps-failure",
+   "title": "Padding keeps a failure of additivity",
+   "informal": "Let $T$ and $T'$ be tensors over a field with $\\operatorname{R}(T \\oplus T') < \\operatorname{R}(T) + \\operatorname{R}(T')$, let $a, b \\in \\mathbb{N}$, and write $\\langle a \\rangle$ for the unit tensor of size $a$. Then $\\operatorname{R}((T \\oplus \\langle a \\rangle) \\oplus (T' \\oplus \\langle b \\rangle)) < \\operatorname{R}(T \\oplus \\langle a \\rangle) + \\operatorname{R}(T' \\oplus \\langle b \\rangle)$.",
+   "statement": "OpenTanuki.tensorRank_directSum_unit_lt",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Tensor/Additivity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Tensor/Additivity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "joint-decomposition",
+   "title": "Joint decomposition of the direct sum",
+   "informal": "Let $R$ be a commutative ring, and let $T_0$ and $T_1$ be the two tensors of the construction with $q$ core terms and $H$ extra slices on each side, built from arbitrary parameters over $R$ with a placement compatible with the cores, so that each coordinate change sends the image $Qv$ of a base vector $v$ to $\\lambda v$ for the scale $\\lambda$ of the core. Then $\\operatorname{R}(T_0 \\oplus T_1) \\le q + 2H$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Params.tensorRank_directSum_le",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.Placement.Compatible"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Identity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Identity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "direct-sum-upper",
+   "title": "Rank of the direct sum is at most 4111",
+   "informal": "Let $K$ be a commutative ring, and let $T_0$ and $T_1$ be the two integer tensors of format $831 \\times 738 \\times 938$ of the explicit pair, viewed over $K$. Then $\\operatorname{R}(T_0 \\oplus T_1) \\le 4111$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_tensorRank_directSum_le",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Parameters.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Parameters.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "summand-upper-general",
+   "title": "Cancelling core terms in one summand",
+   "informal": "Let $F$ be a field, let $T_s$ be the tensor of side $s$ of the construction with $q$ core terms and $H$ extra slices, built from parameters $x_{s,i,h}$ over $F$ with a placement compatible with the cores, and let $I$ be a set of terms whose factors $x_{1-s,2,h}$ in mode $2$ on the opposite side are linearly independent. Then $\\operatorname{R}(T_s) \\le q - |I| + H$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Params.tensorRank_tensor_le_of_linearIndependent",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.Placement.Compatible"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/SummandBound.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/SummandBound.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "summand-upper",
+   "title": "Rank of each summand is at most 2069",
+   "informal": "Let $K$ be a field of characteristic zero, let $s \\in \\{0, 1\\}$, and let $T_s$ be the integer tensor of side $s$ of the explicit pair, viewed over $K$. Then $\\operatorname{R}(T_s) \\le 2069$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_tensorRank_le_2069",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/IntegerPoint.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/IntegerPoint.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "substitution-summand",
+   "title": "Substitution for one summand",
+   "informal": "Let $K$ be a field, let $T_s$ be the tensor of side $s$ of the construction with $H$ extra slices, built with a placement that avoids the labels and has nonzero scale, suppose that the extra slices of side $s$ are linearly independent in each mode, and suppose that every residual tensor of side $s$ has rank at least $L$. Then $\\operatorname{R}(T_s) \\ge H + L$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Params.add_le_tensorRank_tensor",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.Params.SlicesIndependent",
+    "OpenTanuki.Additivity.ExplicitPair.Placement.AvoidsLabels"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "substitution-direct-sum",
+   "title": "Substitution for the direct sum",
+   "informal": "Let $K$ be a field, let $T_0$ and $T_1$ be the two tensors of the construction with $H$ extra slices on each side, built with a placement that avoids the labels and has nonzero scale, suppose that the extra slices of both sides are linearly independent in each mode, and suppose that every residual tensor of one side $s$ has rank at least $L$. Then $\\operatorname{R}(T_0 \\oplus T_1) \\ge 2H + L$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Params.add_le_tensorRank_directSum",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.Params.SlicesIndependent",
+    "OpenTanuki.Additivity.ExplicitPair.Placement.AvoidsLabels"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "lower-bounds-of-residual",
+   "title": "Lower bounds 2056 and 4085 from the residual tensors",
+   "informal": "Let $K$ be a field of characteristic zero, let $T_0$ and $T_1$ be the two integer tensors of format $831 \\times 738 \\times 938$ of the explicit pair, viewed over $K$, let $s \\in \\{0, 1\\}$, and suppose that every residual tensor of side $s$ over $K$, built with the integral placement, has rank at least $27$. Then $\\operatorname{R}(T_s) \\ge 2056$ and $\\operatorname{R}(T_0 \\oplus T_1) \\ge 4085$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_lower_bounds_of_residual",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "main-of-residual",
+   "title": "Main theorem from the residual bound",
+   "informal": "Let $T_0$ and $T_1$ be the two integer tensors of format $831 \\times 738 \\times 938$ of the explicit pair, and suppose that for both sides every residual tensor over $\\mathbb{C}$, built with the integral placement, has rank at least $27$. Then over each of $\\mathbb{Q}$, $\\mathbb{R}$, and $\\mathbb{C}$, $2056 \\le \\operatorname{R}(T_s) \\le 2069$ for $s = 0, 1$, $4085 \\le \\operatorname{R}(T_0 \\oplus T_1) \\le 4111$, and $\\operatorname{R}(T_0 \\oplus T_1) < \\operatorname{R}(T_0) + \\operatorname{R}(T_1)$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_main_of_residual",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Reduction.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "residual-of-assertions",
+   "title": "The two assertions bound the residual tensors",
+   "informal": "Let every modified core of either side of the explicit pair at its integer parameters have complex rank at least $27$, and let linear maps on the three modes send every residual tensor of either side with complex rank at most $26$, built with the rational placement, to a modified core of the same side. Then every residual tensor of either side over $\\mathbb{C}$, built with the integral placement, has rank at least $27$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.residual_of_assertions",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.Explicit.Assertion₁"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Assertions.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Assertions.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "main-of-generic-assertion",
+   "title": "Main theorem from the generic form of assertion 1",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, suppose that every modified core of either side with these generic core entries and arbitrary maps over $F$ has rank at least $27$ over $F$, and let $T_0$ and $T_1$ be the two integer tensors of format $831 \\times 738 \\times 938$ of the explicit pair. Then over each of $\\mathbb{Q}$, $\\mathbb{R}$, and $\\mathbb{C}$, $2056 \\le \\operatorname{R}(T_s) \\le 2069$ for $s = 0, 1$, $4085 \\le \\operatorname{R}(T_0 \\oplus T_1) \\le 4111$, and $\\operatorname{R}(T_0 \\oplus T_1) < \\operatorname{R}(T_0) + \\operatorname{R}(T_1)$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.explicitTensor_main_of_genericAssertion₁",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/AgreementSystem.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/AgreementSystem.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "generic-assertion-1",
+   "title": "Modified cores with generic entries have rank at least 27",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.GenericAssertion₁",
+   "witness": "OpenTanuki.Additivity.ExplicitPair.Explicit.genericAssertion₁",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/GenericCore.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/GenericCore.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "assertion-1-from-generic",
+   "title": "Assertion 1 at the integer parameters",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and suppose that every modified core of either side with these generic core entries and arbitrary maps over $F$ has rank at least $27$ over $F$. Then at the integer parameters of the explicit pair, every modified core of either side with arbitrary complex maps has complex rank at least $27$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.assertion₁_of_generic",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Specialize.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Specialize.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "assertion-2",
+   "title": "Residual tensors of small rank map to modified cores",
+   "informal": "Let $s \\in \\{0, 1\\}$, and let $T$ be a residual tensor of side $s$ of the explicit pair over $\\mathbb{C}$, built with the rational placement, with $\\operatorname{R}(T) \\le 26$. Then linear maps on the three modes send $T$ to a modified core of side $s$ at the integer parameters.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.Assertion₂",
+   "witness": "OpenTanuki.Additivity.ExplicitPair.Explicit.assertion₂",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Assertions.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Assertions.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "recovery",
+   "title": "Recovery of a modified core from a residual tensor",
+   "informal": "Let $K$ be a field of characteristic zero, let the parameters of the construction be such that at each attachment the signature matrix and the matrix $M$ have the column agreement property for $n$ columns and rank $\\rho$, where $n$ is the width of the base of the right mode of the attachment, and let $s \\in \\{0, 1\\}$. Then linear maps on the three modes send every residual tensor of side $s$ with rank at most $\\rho$, built with the rational placement, to a modified core of side $s$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Params.residualRecovery_of_columnAgreement",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.ColumnAgreement"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Recovery.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Recovery.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "column-agreement-generic",
+   "title": "Column agreement for generic matrices",
+   "informal": "Let $k \\subseteq K$ be fields of characteristic zero, let $i$ be an attachment of the explicit pair with $t_i$ signature rows and local right width $u_i$, and let $M$ be a $t_i \\times u_i$ matrix over $K$ whose entries are algebraically independent over $k$. Then the signature matrix of attachment $i$ and $M$ have the column agreement property for $12$ columns and rank $26$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.columnAgreement_of_algebraicIndependent",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/RecoveryGeneric.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/RecoveryGeneric.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "column-agreement-integer",
+   "title": "Column agreement at the integer parameters",
+   "informal": "Let $i$ be an attachment of the explicit pair, and let $V_i$ and $M_i$ be its integer signature matrix and integer matrix $M$, viewed over $\\mathbb{C}$. Then $V_i$ and $M_i$ have the column agreement property for $12$ columns and rank $26$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.columnAgreement_graphMatrix",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/AgreementSystem.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/AgreementSystem.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "assertion-2-from-agreement",
+   "title": "Assertion 2 from column agreement",
+   "informal": "Let the signature matrix and the integer matrix $M$ of each attachment of the explicit pair, viewed over $\\mathbb{C}$, have the column agreement property for $12$ columns and rank $26$. Then linear maps on the three modes send every residual tensor of either side over $\\mathbb{C}$ with rank at most $26$, built with the rational placement, to a modified core of the same side.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.assertion₂_of_columnAgreement",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.ColumnAgreement"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/RecoveryGeneric.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/RecoveryGeneric.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "jacobian-12-12-13",
+   "title": "Certified Jacobian rank 1851 in format 12 by 12 by 13",
+   "informal": "Let $J$ be the Jacobian matrix, with respect to the factor coordinates, of the entries $\\sum_{t < 53} X_{t,i} X_{t,j} X_{t,o}$ of the generic sum of $53$ pure tensors of format $12 \\times 12 \\times 13$ over $\\mathbb{F}_2$, evaluated at a fixed binary point. Then $\\operatorname{rank} J \\ge 1851$ over $\\mathbb{F}_2$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.le_rank_jacobian_12_12_13",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/JacobianCertificates/Box12x12x13.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/JacobianCertificates/Box12x12x13.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "projection-test",
+   "title": "Maps of total rank at most one",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$ with $\\operatorname{rank} L_0 + \\operatorname{rank} L_1 + \\operatorname{rank} L_2 \\le 1$. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_rank_add_le_one",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/CoreProjection.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/CoreProjection.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "restricted-tangent-test",
+   "title": "Soundness of the restricted tangent test",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$, and suppose that their rank profile $(\\operatorname{rank} L_0, \\operatorname{rank} L_1, \\operatorname{rank} L_2)$ passes the restricted tangent test with a bound $J_0$ at most the generic Jacobian rank $J(12, 12, 13; 53)$ of $53$ pure tensors of format $12 \\times 12 \\times 13$. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_restrictedTest",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.ProfileCheck.RestrictedTest"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/CoreTangent.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/CoreTangent.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "tangent-profiles",
+   "title": "The 251 tangent profiles",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$ whose rank profile $(\\operatorname{rank} L_0, \\operatorname{rank} L_1, \\operatorname{rank} L_2)$, or the profile with its first two entries swapped, is one of the $251$ profiles that pass the restricted tangent test with the bound $1851$. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_mem_tangentProfiles",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/CoreTangent.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/CoreTangent.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "reduction-to-strips",
+   "title": "Reduction to the strip profiles",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and suppose that every modified core of either side with these generic core entries whose maps have a rank profile among the $1020$ strip profiles has rank at least $27$ over $F$. Then every modified core of either side with these generic core entries and arbitrary maps over $F$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.genericAssertion₁_of_sortedStrips",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/CoreTangent.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/CoreTangent.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "frozen-derivative-test",
+   "title": "The frozen-derivative test",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$ with rank profile $p \\coloneqq$ $(\\operatorname{rank} L_0, \\operatorname{rank} L_1, \\operatorname{rank} L_2)$, write $D(p) \\coloneqq \\sum_i p_i (2 n_i - p_i)$ with $(n_0, n_1, n_2) = (12, 12, 13)$, and suppose that the frozen derivative of the modified core of side $s$ with generic core entries and maps $L_i$, in the directions of all factors, has rank greater than $26 \\cdot 35 + D(p)$. Then that modified core has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_frozenFull",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/CoreStrips.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/CoreStrips.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "seeded-image-certificate",
+   "title": "Certificates of the recurrence of restored images",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$, let a pair bound lie below the gains, and let an accepted certificate of the recurrence of restored images with this pair bound and seeds from quotient boxes have the profile $(\\operatorname{rank} L_0, \\operatorname{rank} L_1, \\operatorname{rank} L_2)$. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_checkSeededImage",
+   "hypotheses": [
+    "OpenTanuki.Additivity.ExplicitPair.StripBound.PairBoundBelowGains"
+   ],
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/CoreStripsCombined.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/CoreStripsCombined.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "combined-image-profiles",
+   "title": "The 754 profiles closed with combined pair bounds",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$ whose rank profile $(\\operatorname{rank} L_0, \\operatorname{rank} L_1, \\operatorname{rank} L_2)$ is one of the $754$ strip profiles with certificates for the combined pair bounds. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_mem_combinedImageProfiles",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/CoreStripsCombined.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/CoreStripsCombined.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "combined-uncovered-profiles",
+   "title": "The 266 profiles closed with full pair bounds",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$ whose rank profile $(\\operatorname{rank} L_0, \\operatorname{rank} L_1, \\operatorname{rank} L_2)$ is one of the $266$ strip profiles with certificates for the full pair bounds. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_mem_combinedUncoveredProfiles",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  },
+  {
+   "id": "strip-profiles",
+   "title": "All 1020 strip profiles",
+   "informal": "Let $F$ be the algebraic closure of the field $\\mathbb{Q}(z)$ of rational functions in the core entries of the explicit pair, and let $L_0$, $L_1$, and $L_2$ be $12 \\times 12$, $12 \\times 12$, and $13 \\times 13$ matrices over $F$ whose rank profile $(\\operatorname{rank} L_0, \\operatorname{rank} L_1, \\operatorname{rank} L_2)$ is one of the $1020$ strip profiles. Then the modified core of either side with these generic core entries and maps $L_i$ has rank at least $27$ over $F$.",
+   "statement": "OpenTanuki.Additivity.ExplicitPair.Explicit.le_tensorRank_genericModifiedCore_of_mem_stripProfiles",
+   "sources": [
+    {
+     "label": "Lean source lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/lean/OpenTanuki/Additivity/ExplicitPair/Nonadditivity.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "direct-sum",
+   "title": "Direct sum of two tensors",
+   "declaration": "OpenTanuki.Tensor.directSum",
+   "informal": "For tensors $T$ of format $m \\times n \\times k$ and $T'$ of format $m' \\times n' \\times k'$, the direct sum $T \\oplus T'$ is the block-diagonal tensor of format $(m + m') \\times (n + n') \\times (k + k')$ with $T$ on the first blocks of all three modes, $T'$ on the second blocks, and zeros elsewhere."
+  },
+  {
+   "id": "unit-tensor",
+   "title": "Unit tensor",
+   "declaration": "OpenTanuki.Tensor.unit",
+   "informal": "For a commutative ring $R$ and $N \\in \\mathbb{N}$, the unit tensor $\\langle N \\rangle$ of format $N \\times N \\times N$ has coefficient $1$ at each $(i, i, i)$ and $0$ elsewhere."
+  },
+  {
+   "id": "construction",
+   "title": "Tensor of one side of the construction",
+   "declaration": "OpenTanuki.Additivity.ExplicitPair.Params.tensor",
+   "informal": "For a shape with $q$ core terms, parameters over a commutative ring, and a placement with scale $\\lambda$, the tensor of side $s \\in \\{0, 1\\}$ is $\\lambda C^s$ plus the extra slices of its three attachments, where $C^s \\coloneqq \\sum_{h < q} x_{s,0,h} \\otimes x_{s,1,h} \\otimes x_{s,2,h}$ is the core of side $s$, and attachment $i$ contributes, each with its own label coordinate in mode $i$, the matrices $f_b \\otimes (-M_b)$ and $(W_g Q^{\\top} e_c + \\sum_b V_{bg} M_{bc} f_b) \\otimes e_c$, built from the mixed slices $W_g \\coloneqq \\sum_h (x_{1-s,i,h})_g \\, x_{s,j,h} \\otimes x_{s,k,h}$ of the opposite side, the signature matrix $V$, the matrix $M$, the basis $f_b$ of a first auxiliary space, and the matrix $Q_{cd} \\coloneqq (c + 1)^d$, with right factors placed by the coordinate change of the attachment."
+  },
+  {
+   "id": "explicit-tensors",
+   "title": "The explicit pair of integer tensors",
+   "declaration": "OpenTanuki.Additivity.ExplicitPair.explicitTensor",
+   "informal": "For $s \\in \\{0, 1\\}$, the integer tensor $T_s$ of format $831 \\times 738 \\times 938$ is $(12!)^2 D_*$ times the tensor of side $s$ of the construction with $53$ core terms, base widths $(12, 12, 13)$, first auxiliary widths $(107, 107, 126)$, local right widths $(46, 46, 45)$, the integral placement, and integer parameters whose core entries, signature nodes, and entries of $M$ are iterated powers $B^{E^a}$, where $D_* \\coloneqq \\prod_{j \\le 12} j!$."
+  },
+  {
+   "id": "modified-core",
+   "title": "Modified core",
+   "declaration": "OpenTanuki.Additivity.ExplicitPair.Params.modifiedCore",
+   "informal": "For a side $s$ and $n_i \\times n_i$ matrices $L_0$, $L_1$, and $L_2$, the modified core of side $s$ is the tensor $C^s + \\sum_i \\sum_g L_i e_g \\otimes_i W^s_{ig}$ of format $n_0 \\times n_1 \\times n_2$, where $C^s$ is the core of side $s$, $e_g$ is the $g$-th coordinate vector, and $W^s_{ig}$ are the mixed slices of mode $i$ placed in the other two modes."
+  },
+  {
+   "id": "residual-tensor",
+   "title": "Residual tensor",
+   "declaration": "OpenTanuki.Additivity.ExplicitPair.Params.residual",
+   "informal": "For a side $s$ and vectors $z_{i,\\nu}$ of the space $A_i$ formed by the base and the auxiliary spaces of mode $i$, the residual tensor of side $s$ is the core $C^s$ padded into $A_0 \\otimes A_1 \\otimes A_2$ plus $\\sum_\\nu z_{i,\\nu} \\otimes_i X_\\nu$ over the attachment matrices $X_\\nu$ of every mode $i$."
+  },
+  {
+   "id": "column-agreement",
+   "title": "Column agreement property",
+   "declaration": "OpenTanuki.Additivity.ExplicitPair.ColumnAgreement",
+   "informal": "For a $t \\times p$ matrix $V$ and a $t \\times u$ matrix $M$ over a field, $n, \\rho \\in \\mathbb{N}$, and the $u \\times n$ matrix $Q_{cd} \\coloneqq (c + 1)^d$, the pair $(V, M)$ has the column agreement property when for all vectors $r_c$ and values $l_b$ whose leakage matrix $E_{bc} \\coloneqq M_{bc} ((V r_c)_b - l_b)$ satisfies $\\operatorname{rank} [E; Q^{\\top}] - n \\le \\rho$, some set of at least $n$ columns $c$ has equal vectors $r_c$."
+  }
+ ]
+}

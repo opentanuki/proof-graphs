@@ -1,0 +1,481 @@
+{
+ "schema_version": 1,
+ "title": "Tensor rank at least 22 for 3 × 3 matrix multiplication",
+ "lean": {
+  "project": "../../checkouts/lean-proofs",
+  "modules": [
+   "MatrixAlgebras.R017773.Main",
+   "MatrixAlgebras.R017773.Target",
+   "MatrixAlgebras.R017773.CharZero",
+   "MatrixAlgebras.R003471.Main",
+   "MatrixAlgebras.R017773.TwentyOne",
+   "MatrixAlgebras.R017773.Split",
+   "MatrixAlgebras.R017773.TwoConductors",
+   "MatrixAlgebras.R017773.Physical",
+   "MatrixAlgebras.R017773.Reduction",
+   "MatrixAlgebras.R017773.Narrow",
+   "MatrixAlgebras.R017773.FlagFinish",
+   "MatrixAlgebras.R017773.ThreeFinish",
+   "MatrixAlgebras.R017773.ThreeGrowthFinish",
+   "MatrixAlgebras.R017773.LastCase",
+   "MatrixAlgebras.R017773.ActiveFinish"
+  ],
+  "repository": {
+   "url": "https://github.com/opentanuki/lean-proofs",
+   "rev": "0d791bd5a199f998926032bcef9e605524f7224c"
+  }
+ },
+ "nodes": [
+  {
+   "id": "r017773",
+   "title": "⟨3,3,3⟩ rank ≥ 22 in characteristic 0",
+   "informal": "Let $K$ be a field of characteristic $0$. Then the tensor rank of $\\langle 3, 3, 3 \\rangle$ over $K$ is at least $22$.",
+   "statement": "MatrixAlgebras.R017773.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "lower-bound",
+   "title": "Lower bound 22 over every field of characteristic 0",
+   "informal": "Let $K$ be a field of characteristic $0$. Then the tensor rank of $\\langle 3, 3, 3 \\rangle$ over $K$ is at least $22$, the bound that the complex case gives through specialization.",
+   "statement": "MatrixAlgebras.R017773.TwentyTwo.lower_bound",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "complex-22",
+   "title": "Lower bound 22 over the complex numbers",
+   "informal": "Let $\\langle 3, 3, 3 \\rangle$ be the tensor of $3 \\times 3$ matrix multiplication over $\\mathbb{C}$. Then its tensor rank is at least $22$.",
+   "statement": "MatrixAlgebras.R017773.TwentyTwo.complex",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "bounds",
+   "title": "Rank 22 or 23 in characteristic 0",
+   "informal": "Let $K$ be a field of characteristic $0$. Then the tensor rank of $\\langle 3, 3, 3 \\rangle$ over $K$ is at least $22$ and at most $23$.",
+   "statement": "MatrixAlgebras.R017773.TwentyTwo.bounds",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773",
+    "R003471"
+   ]
+  },
+  {
+   "id": "no-length-21",
+   "title": "No complex decomposition of length 21",
+   "informal": "Let $a_t, b_t, c_t \\in \\mathbb{C}^9$ for $1 \\le t \\le 21$. Then $\\sum_{t=1}^{21} a_t \\otimes b_t \\otimes c_t \\ne \\langle 3, 3, 3 \\rangle$, so that $\\langle 3, 3, 3 \\rangle$ has no decomposition of length $21$ over $\\mathbb{C}$.",
+   "statement": "MatrixAlgebras.R017773.TwentyTwo.impossible",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "length-21-criterion",
+   "title": "Rank 22 means no decomposition of length 21",
+   "informal": "Let $\\operatorname{R}_{\\mathbb{C}}$ be the tensor rank of $\\langle 3, 3, 3 \\rangle$ over $\\mathbb{C}$. Then $\\operatorname{R}_{\\mathbb{C}} \\ge 22$ if and only if $\\langle 3, 3, 3 \\rangle$ has no decomposition of length $21$ over $\\mathbb{C}$.",
+   "statement": "MatrixAlgebras.R017773.complex_lower_bound_iff",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Target.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Target.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "specialization",
+   "title": "Points of finitely generated rational algebras",
+   "informal": "Let $R$ be a nonzero commutative $\\mathbb{Q}$-algebra of finite type, and let $L$ be an algebraically closed field of characteristic $0$. Then there is a ring homomorphism from $R$ to $L$.",
+   "statement": "MatrixAlgebras.R017773.specialization",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/CharZero.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/CharZero.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "specialize-decomposition",
+   "title": "Specializing a decomposition",
+   "informal": "Let $K$ and $L$ be fields of characteristic $0$ with $L$ algebraically closed, and let $m, n, p, r \\in \\mathbb{N}$. Then $\\langle m, n, p \\rangle$ has a decomposition of length $r$ over $L$ whenever it has one over $K$.",
+   "statement": "MatrixAlgebras.R017773.specialize_matMul",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/CharZero.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/CharZero.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "closed-rank-le",
+   "title": "Algebraically closed fields have the least rank",
+   "informal": "Let $K$ and $L$ be fields of characteristic $0$ with $L$ algebraically closed, and let $m, n, p \\in \\mathbb{N}$. Then the tensor rank of $\\langle m, n, p \\rangle$ over $L$ is at most its tensor rank over $K$.",
+   "statement": "MatrixAlgebras.R017773.rank_closed_le",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/CharZero.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/CharZero.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "complex-le-char-zero",
+   "title": "The complex rank is a lower bound",
+   "informal": "Let $K$ be a field of characteristic $0$. Then the tensor rank of $\\langle 3, 3, 3 \\rangle$ over $\\mathbb{C}$ is at most its tensor rank over $K$.",
+   "statement": "MatrixAlgebras.R017773.complex_le_charZero",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/CharZero.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/CharZero.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "r003471",
+   "title": "⟨3,3,3⟩ rank ≤ 23 over every field",
+   "informal": "Let $F$ be a field. Then the tensor rank of $\\langle 3, 3, 3 \\rangle$ over $F$ is at most $23$.",
+   "statement": "MatrixAlgebras.R003471.main",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R003471/Main.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R003471/Main.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R003471"
+   ]
+  },
+  {
+   "id": "lower-bound-21",
+   "title": "Lower bound 21 over complete algebraically closed fields",
+   "informal": "Let $F$ be an algebraically closed field of characteristic $0$ that is complete for a nontrivial absolute value, such as $\\mathbb{C}$. Then the tensor rank of $\\langle 3, 3, 3 \\rangle$ over $F$ is at least $21$.",
+   "statement": "MatrixAlgebras.R017773.TwentyOne.lower_bound",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/TwentyOne.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/TwentyOne.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "pair-independent",
+   "title": "Independent pair products in a shortest decomposition",
+   "informal": "Let $K$ be a field, let $T$ be a tensor of format $m \\times n \\times p$ over $K$ of tensor rank $r$, and let $T = \\sum_{t=1}^{r} a_t \\otimes b_t \\otimes c_t$ be a decomposition of length $r$. Then the $r$ matrices $a_t b_t^{\\top} \\in K^{m \\times n}$ are linearly independent.",
+   "statement": "MatrixAlgebras.R017773.Split.pair_independent",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Split.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Split.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "rank-sum-27",
+   "title": "First factor ranks sum to at least 27",
+   "informal": "Let $K$ be a field, and let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$ with first factor matrices $U_i$. Then $\\sum_{i} \\operatorname{rank} U_i \\ge 27$.",
+   "statement": "MatrixAlgebras.R017773.Split.rank_sum_27",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Split.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Split.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "two-conductor-bound",
+   "title": "Two-conductor inequality",
+   "informal": "Let $K$ be a field, let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$, and let $v \\in K^3$. Then the first conductor $D(v)$ and the second conductor $Z(v)$ of $d$ at $v$ satisfy $2r + \\dim D(v) + \\dim Z(v) \\ge 45$.",
+   "statement": "MatrixAlgebras.R017773.TwoConductors.bound",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/TwoConductors.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/TwoConductors.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "physical-bound",
+   "title": "Physical tests bound the length",
+   "informal": "Let $K$ be a field, let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$, and let $v \\in K^3$ be nonzero. Then the space $E(v)$ of physical tests of $d$ at $v$ satisfies $9 + 2 \\dim E(v) \\le r$.",
+   "statement": "MatrixAlgebras.R017773.Physical.global_bound",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Physical.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Physical.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "no-atoms",
+   "title": "No test of weight three in any factor",
+   "informal": "Let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $21$ over $\\mathbb{C}$ with factor matrices $U_i$, $V_i$, and $W_i$. Then for none of the three families $X = U, V, W$ is there a $3 \\times 3$ matrix $B$ with $\\operatorname{tr}(X_i B) \\ne 0$ for exactly three labels $i$.",
+   "statement": "MatrixAlgebras.R017773.Reduction.no_atoms",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Reduction.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Reduction.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "three-patterns",
+   "title": "Three dimension patterns remain",
+   "informal": "Let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $21$ over $\\mathbb{C}$ with factor matrices $U_i$ and $W_i$, and call $v \\in \\mathbb{C}^3$ ready for $d$ when it satisfies the seven genericity conditions that the proof places on a projection direction, among them $U_i v \\ne 0$ for every label $i$. Then no $3 \\times 3$ matrix $B$ has $\\operatorname{tr}(W_i B) \\ne 0$ for exactly three labels $i$, no three of the matrices $U_i$ have their column spaces in one line, some $v$ is ready for $d$, and at every ready $v$ the dimensions of the first conductor $D(v)$, the physical tests $E(v)$, and the second conductor $Z(v)$ of $d$ at $v$ form one of the triples $(0, e, 3)$ with $e \\le 1$, $(2, 4, 1)$, and $(3, 5, 0)$, while for every nonzero $C = (C_0, C_1, C_2) \\in D(v)$ the points $U_i v$ at the labels $i$ with $\\operatorname{tr}(W_i C_a) \\ne 0$ for some $a$ span $\\mathbb{C}^3$.",
+   "statement": "MatrixAlgebras.R017773.Narrow.every",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/Narrow.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/Narrow.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "second-conductor-below-three",
+   "title": "A projection with a small second conductor",
+   "informal": "Let $F$ be an algebraically closed field of characteristic $0$ that is complete for a nontrivial absolute value, let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $21$ over $F$, and let $G$ be a condition on pairs $(d', v)$ of a decomposition $d'$ of length $21$ over $F$ and a vector $v \\in F^3$ such that, for every $d'$, every nonempty open subset of $F^3$ contains a point near which $G(d', w)$ holds for all $w$, and such that $G(d', v)$ implies that $v$ is ready for $d'$ in the sense of the seven genericity conditions that the proof places on a projection direction. Then some pair $(d', v)$ with $G(d', v)$ has a second conductor $Z(v)$ of $d'$ at $v$ of dimension less than $3$.",
+   "statement": "MatrixAlgebras.R017773.Flags.below_three_in",
+   "hypotheses": [
+    "MatrixAlgebras.R017773.Flags.Plenty",
+    "MatrixAlgebras.R017773.Frontier.Ready"
+   ],
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/FlagFinish.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/FlagFinish.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "fifteen-rank-one",
+   "title": "Pattern (3, 5, 0) forces fifteen matrices of rank one",
+   "informal": "Let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $21$ over $\\mathbb{C}$ with factor matrices $U_i$ and $W_i$, and let $v \\in \\mathbb{C}^3$ be ready for $d$, so that it satisfies the seven genericity conditions that the proof places on a projection direction, among them $U_i v \\ne 0$ for every label $i$, such that the first conductor $D(v)$ of $d$ at $v$ has dimension $3$, the space $E(v)$ of physical tests has dimension $5$, and for every nonzero $C = (C_0, C_1, C_2) \\in D(v)$ the points $U_i v$ at the labels $i$ with $\\operatorname{tr}(W_i C_a) \\ne 0$ for some $a$ span $\\mathbb{C}^3$. Then at least $15$ of the matrices $U_i$ have rank at most $1$.",
+   "statement": "MatrixAlgebras.R017773.ThreeActive.fifteen",
+   "hypotheses": [
+    "MatrixAlgebras.R017773.Frontier.Ready",
+    "MatrixAlgebras.R017773.Narrow.Nonplanar"
+   ],
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/ThreeFinish.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/ThreeFinish.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "no-pattern-three",
+   "title": "Pattern (3, 5, 0) is impossible",
+   "informal": "Let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $21$ over $\\mathbb{C}$ with first factor matrices $U_i$, and let $v \\in \\mathbb{C}^3$ be ready for $d$, so that it satisfies the seven genericity conditions that the proof places on a projection direction, among them $U_i v \\ne 0$ for every label $i$. Then the first conductor $D(v)$ of $d$ at $v$ does not have dimension $3$.",
+   "statement": "MatrixAlgebras.R017773.ThreeGrowth.no_three",
+   "hypotheses": [
+    "MatrixAlgebras.R017773.Frontier.Ready"
+   ],
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/ThreeGrowthFinish.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/ThreeGrowthFinish.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "last-case",
+   "title": "Pattern (2, 4, 1) with four fixed parameters",
+   "informal": "Let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $21$ over $\\mathbb{C}$. Then there are a decomposition $d'$ of length $21$ over $\\mathbb{C}$ with factor matrices $U_i$ and $W_i$ and a vector $v \\in \\mathbb{C}^3$, generic for $d'$ in the sense of the conditions Good and Custom of the proof, such that the first conductor $D(v)$, the physical tests, and the second conductor of $d'$ at $v$ have dimensions $2$, $4$, and $1$, $D(v)$ has a basis $(A, B)$ with $\\operatorname{tr}(W_i A_a) = t_i (U_i v)_a$ and $\\operatorname{tr}(W_i B_a) = \\lambda_i t_i (U_i v)_a$ for scalars $t_i$ and $\\lambda_i$, every label $i$, and every $a$, the moving labels, those $i$ with $t_i \\ne 0$ and $U_i \\mathbb{C}^3 \\not\\subseteq \\mathbb{C} U_i v$, form a nonempty set on which the matrices $U_i$ have a common nonzero kernel vector, a factor of $d'$ at $v$ exists, the remaining conditions of the structure Shared of the proof hold, and $\\lambda_i$ takes exactly four values on the fixed labels, those $i$ with $t_i \\ne 0$ and $U_i \\mathbb{C}^3 \\subseteq \\mathbb{C} U_i v$.",
+   "statement": "MatrixAlgebras.R017773.Moving.last_case",
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/LastCase.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/LastCase.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  },
+  {
+   "id": "no-common-kernel",
+   "title": "No common kernel on the moving labels",
+   "informal": "Let $d$ be a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $21$ over $\\mathbb{C}$ with factor matrices $U_i$ and $W_i$, let $v \\in \\mathbb{C}^3$ satisfy the condition Custom of the proof and be ready for $d$ in the sense of the seven genericity conditions that the proof places on a projection direction, with a first conductor $D(v)$ of dimension $2$ and physical tests of dimension $4$, let $(A, B)$ be a basis of $D(v)$ with $\\operatorname{tr}(W_i A_a) = t_i (U_i v)_a$ and $\\operatorname{tr}(W_i B_a) = \\lambda_i t_i (U_i v)_a$ for scalars $t_i$ and $\\lambda_i$, every label $i$, and every $a$, adapted as in the structure Pair of the proof, and let a factor of $d$ at $v$ be given, such that some label $i$ is moving, that is, $t_i \\ne 0$ and $U_i \\mathbb{C}^3 \\not\\subseteq \\mathbb{C} U_i v$. Then no nonzero $k \\in \\mathbb{C}^3$ satisfies $U_i k = 0$ for every moving label $i$.",
+   "statement": "MatrixAlgebras.R017773.CubicCode.Pair.no_kernel",
+   "hypotheses": [
+    "MatrixAlgebras.R017773.CubicCode.Pair.Custom"
+   ],
+   "sources": [
+    {
+     "label": "Lean source results/MatrixAlgebras/R017773/ActiveFinish.lean",
+     "url": "https://github.com/opentanuki/lean-proofs/blob/0d791bd5a199f998926032bcef9e605524f7224c/results/MatrixAlgebras/R017773/ActiveFinish.lean"
+    }
+   ],
+   "catalogue": [
+    "P000500",
+    "R017773"
+   ]
+  }
+ ],
+ "definitions": [
+  {
+   "id": "matrix-multiplication-tensor",
+   "title": "Matrix multiplication tensor",
+   "declaration": "OpenTanuki.Tensor.matMul",
+   "informal": "For $m, n, p \\in \\mathbb{N}$, the matrix multiplication tensor $\\langle m, n, p \\rangle$ of format $mn \\times np \\times mp$ has coefficient $1$ at $((a, b), (b, c), (a, c))$ for all $a < m$, $b < n$, and $c < p$ and $0$ elsewhere, with index pairs numbered row by row, so that its bilinear map sends $(A, B)$ to $AB$."
+  },
+  {
+   "id": "tensor-rank",
+   "title": "Tensor rank",
+   "declaration": "OpenTanuki.tensorRank",
+   "informal": "The tensor rank $\\operatorname{R}(T)$ of a tensor $T$ over a commutative ring is the least $r$ such that $T$ has a decomposition of length $r$."
+  },
+  {
+   "id": "decomposition",
+   "title": "Decomposition of a tensor",
+   "declaration": "OpenTanuki.Decomposition",
+   "informal": "For a tensor $T$ of format $m \\times n \\times k$ over a commutative ring $R$ and $r \\in \\mathbb{N}$, a decomposition of $T$ of length $r$ consists of vectors $a_t \\in R^m$, $b_t \\in R^n$, and $c_t \\in R^k$ for $t < r$ with $T = \\sum_t a_t \\otimes b_t \\otimes c_t$, that is, $T_{ijo} = \\sum_t a_{t,i}\\, b_{t,j}\\, c_{t,o}$ for all $i$, $j$, and $o$."
+  },
+  {
+   "id": "square-algorithm",
+   "title": "Decomposition of 3 × 3 matrix multiplication",
+   "declaration": "MatrixAlgebras.R017773.Split.SquareAlgorithm",
+   "informal": "For a field $K$ and $r \\in \\mathbb{N}$, a square algorithm of length $r$ over $K$ is a decomposition of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$, whose indices $t < r$ are its labels."
+  },
+  {
+   "id": "first-factor-matrices",
+   "title": "First factor matrices",
+   "declaration": "MatrixAlgebras.R017773.Split.U",
+   "informal": "For a field $K$ and a decomposition of $\\langle m, n, p \\rangle$ over $K$ with terms $a_t \\otimes b_t \\otimes c_t$, the first factor matrix $U_t \\in K^{m \\times n}$ has entries $(U_t)_{ij} \\coloneqq a_{t,(i,j)}$, with the pairs $(i, j)$ numbered row by row."
+  },
+  {
+   "id": "second-factor-matrices",
+   "title": "Second factor matrices",
+   "declaration": "MatrixAlgebras.R017773.Split.V",
+   "informal": "For a field $K$ and a decomposition of $\\langle m, n, p \\rangle$ over $K$ with terms $a_t \\otimes b_t \\otimes c_t$, the second factor matrix $V_t \\in K^{n \\times p}$ has entries $(V_t)_{ij} \\coloneqq b_{t,(i,j)}$, with the pairs $(i, j)$ numbered row by row."
+  },
+  {
+   "id": "output-factor-matrices",
+   "title": "Output factor matrices",
+   "declaration": "MatrixAlgebras.R017773.Split.W",
+   "informal": "For a field $K$ and a decomposition of $\\langle m, n, p \\rangle$ over $K$ with terms $a_t \\otimes b_t \\otimes c_t$, the output factor matrix $W_t \\in K^{p \\times m}$ has entries $(W_t)_{ji} \\coloneqq c_{t,(i,j)}$ for $i < m$ and $j < p$, with the pairs $(i, j)$ numbered row by row, so that $W_t$ is the transpose of the reshaped output vector."
+  },
+  {
+   "id": "first-conductor",
+   "title": "First conductor",
+   "declaration": "MatrixAlgebras.R017773.TwoConductors.D",
+   "informal": "For a field $K$, a decomposition $d$ of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$ with factor matrices $U_i$ and $W_i$, and $v \\in K^3$, let $\\gamma_i(C) \\coloneqq (\\operatorname{tr}(W_i C_0), \\operatorname{tr}(W_i C_1), \\operatorname{tr}(W_i C_2))$ for a triple $C = (C_0, C_1, C_2)$ of $3 \\times 3$ matrices over $K$; the first conductor $D(v)$ is the kernel of the linear map that sends $C$ to the form $w \\mapsto \\sum_i \\det(U_i v, w_i, \\gamma_i(C))$ on $(K^3)^r$, so that $C \\in D(v)$ exactly when $U_i v$ and $\\gamma_i(C)$ are linearly dependent for every label $i$."
+  },
+  {
+   "id": "second-conductor",
+   "title": "Second conductor",
+   "declaration": "MatrixAlgebras.R017773.TwoConductors.Z",
+   "informal": "For a field $K$, a decomposition $d$ of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$ with factor matrices $U_i$ and $V_i$, and $v \\in K^3$, the second conductor $Z(v)$ is the space of pairs $(B, s)$ of a triple $B = (B_0, B_1, B_2)$ of $3 \\times 3$ matrices over $K$ with $B_a v = 0$ for each $a$ and a vector $s \\in K^r$ such that $\\operatorname{tr}(V_i B_a) = s_i (U_i v)_a$ for every label $i$ and every $a$."
+  },
+  {
+   "id": "physical-tests",
+   "title": "Physical tests",
+   "declaration": "MatrixAlgebras.R017773.Physical.E",
+   "informal": "For a field $K$, a decomposition $d$ of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$ with factor matrices $U_i$ and $V_i$, and $v \\in K^3$, the space $E(v)$ of physical tests consists of the $3 \\times 3$ matrices $T$ over $K$ such that for every $w \\in K^3$ some $f \\in K^r$ satisfies $w_b T_{ae} = \\sum_i f_i\\, (U_i v)_a (V_i)_{be}$ for all $a$, $b$, and $e$."
+  },
+  {
+   "id": "weight-three-supports",
+   "title": "Supports of weight three",
+   "declaration": "MatrixAlgebras.R017773.Split.parts",
+   "informal": "For a field $K$, a decomposition $d$ of $\\langle 3, 3, 3 \\rangle$ of length $r$ over $K$ with factor matrices $U_i$, $V_i$, and $W_i$, and $a \\in \\{0, 1, 2\\}$, the supports of weight three of factor $a$ are the sets $S$ of three labels for which some $3 \\times 3$ matrix $B$ over $K$ has $\\operatorname{tr}(X_i B) \\ne 0$ exactly for $i \\in S$, where $X = U$, $V$, or $W$ for $a = 0$, $1$, or $2$."
+  }
+ ]
+}
