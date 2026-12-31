@@ -10,10 +10,11 @@
    "Catalogue.Properties.KaplanskyTypeFourLieAlgebras",
    "Catalogue.Properties.JacobsonWittAlgebras",
    "Catalogue.Properties.ZassenhausAlgebras",
-   "Catalogue.Properties.SymplecticBlockLieAlgebras"
+   "Catalogue.Properties.SymplecticBlockLieAlgebras",
+   "Catalogue.Properties.JacobsonWittDerivations"
   ],
   "repository": {
-   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3",
    "url": "https://github.com/opentanuki/lean-proofs"
   }
  },
@@ -38,7 +39,7 @@
   },
   {
    "id": "def-kap-gamma",
-   "title": "The set Γ",
+   "title": "The set \u0393",
    "declaration": "Catalogue.KaplanskyTypeFourLieAlgebras.gamma",
    "informal": "For $m, a \\in \\mathbb{N}$, the numbers $t < 2^{2m}$ whose base-2 digits $u$ have $Q(u) = 1$, in increasing order."
   },
@@ -261,7 +262,7 @@
   },
   {
    "id": "zas-simple",
-   "title": "Zassenhaus algebras are simple for p ≥ 3",
+   "title": "Zassenhaus algebras are simple for p \u2265 3",
    "informal": "Let $p \\ge 3$ be a prime, $r \\in \\mathbb{N}$, $K$ a field with $p^r$ elements, and $F$ a field containing $K$. Then $W(1; r)$ over $F$ is simple.",
    "statement": "Catalogue.ZassenhausAlgebras.isSimpleLie",
    "sources": [
@@ -310,6 +311,56 @@
    ],
    "catalogue": [
     "O000217"
+   ]
+  },
+  {
+   "id": "jw-representation",
+   "title": "W(n; 1) acts on the truncated polynomial ring",
+   "informal": "Let $n \\in \\mathbb{N}$, let $p$ be a prime, let $F$ be a field of characteristic $p$, and for $x \\in W(n; 1)$ let $M(x)$ be the matrix of $x$ acting on $F[x_1, \\ldots, x_n]/(x_1^p, \\ldots, x_n^p)$ in the basis of monomials. Then $M([x, y]) = M(x) M(y) - M(y) M(x)$ for all $x, y \\in W(n; 1)$.",
+   "statement": "Catalogue.Properties.JacobsonWittDerivations.M_mul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittDerivations.lean"
+    }
+   ]
+  },
+  {
+   "id": "jw-faithful",
+   "title": "The action of W(n; 1) is faithful",
+   "informal": "Let $n \\in \\mathbb{N}$, let $p$ be a prime, let $F$ be a field of characteristic $p$, and let $x \\in W(n; 1)$ act as zero on $F[x_1, \\ldots, x_n]/(x_1^p, \\ldots, x_n^p)$. Then $x = 0$.",
+   "statement": "Catalogue.Properties.JacobsonWittDerivations.M_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittDerivations.lean"
+    }
+   ]
+  },
+  {
+   "id": "jw-lie",
+   "title": "W(n; 1) is a Lie algebra",
+   "informal": "Let $n \\in \\mathbb{N}$, let $p$ be a prime, and let $F$ be a field of characteristic $p$. Then the bracket of the Jacobson-Witt algebra $W(n; 1)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.Properties.JacobsonWittDerivations.isLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittDerivations.lean"
+    }
+   ],
+   "catalogue": [
+    "O000215"
+   ]
+  },
+  {
+   "id": "jw-simple",
+   "title": "W(n; 1) is simple for p at least 3",
+   "informal": "Let $n \\ge 1$, let $p \\ge 3$ be a prime, and let $F$ be a field of characteristic $p$. Then the Jacobson-Witt algebra $W(n; 1)$ over $F$ is simple.",
+   "statement": "Catalogue.Properties.JacobsonWittDerivations.isSimpleLie",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/JacobsonWittDerivations.lean"
+    }
+   ],
+   "catalogue": [
+    "O000215"
    ]
   }
  ]

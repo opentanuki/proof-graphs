@@ -13,10 +13,11 @@
    "Catalogue.Properties.FiliformLieAlgebrasM2",
    "Catalogue.Properties.FiliformLieAlgebrasM1",
    "Catalogue.Properties.TruncatedPositiveWittAlgebras",
-   "Catalogue.Properties.NilpotentLieAlgebrasLieAlgdb"
+   "Catalogue.Properties.NilpotentLieAlgebrasLieAlgdb",
+   "Catalogue.Properties.NilpotentLieParameterFamilies"
   ],
   "repository": {
-   "rev": "44802c7af0e5da665f7ac415d6279f0958b3a956",
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3",
    "url": "https://github.com/opentanuki/lean-proofs"
   }
  },
@@ -588,6 +589,42 @@
    ],
    "catalogue": [
     "O000213"
+   ]
+  },
+  {
+   "id": "ldb-lie-parameter",
+   "title": "The families with a parameter are Lie algebras",
+   "informal": "Let $i \\in \\{19, 21, 22, 24\\}$, let $F$ be a field, and let $\\varepsilon \\in F$. Then the bracket of de Graaf's $L_{6,i}(\\varepsilon)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.Properties.NilpotentLieParameterFamilies.isLie_param",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilpotentLieParameterFamilies.lean"
+    }
+   ],
+   "hypotheses": [
+    "Catalogue.NilpotentLieAlgebrasLieAlgdb.HasParameter"
+   ]
+  },
+  {
+   "id": "ldb-lie-all",
+   "title": "Every classified algebra of dimension at most six is a Lie algebra",
+   "informal": "Let $n, i \\in \\mathbb{N}$, let $F$ be a field, and let $\\varepsilon \\in F$. Then the bracket of de Graaf's $L_{n,i}(\\varepsilon)$ over $F$ is a Lie bracket.",
+   "statement": "Catalogue.Properties.NilpotentLieParameterFamilies.isLie_deGraaf",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilpotentLieParameterFamilies.lean"
+    }
+   ]
+  },
+  {
+   "id": "ldb-nilpotent-all",
+   "title": "Every classified algebra of dimension at most six is nilpotent",
+   "informal": "Let $n, i \\in \\mathbb{N}$, let $F$ be a field, and let $\\varepsilon \\in F$. Then de Graaf's $L_{n,i}(\\varepsilon)$ over $F$ is a nilpotent Lie algebra.",
+   "statement": "Catalogue.Properties.NilpotentLieParameterFamilies.isNilpotentLie_deGraaf",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/NilpotentLieParameterFamilies.lean"
+    }
    ]
   }
  ]

@@ -9,11 +9,13 @@
    "Catalogue.Properties.GeneralLinearGroups",
    "Catalogue.Properties.SpecialLinearGroups",
    "Catalogue.Properties.ProjectiveLinearGroups",
-   "Catalogue.Properties.Support.UnprovedFoundations"
+   "Catalogue.Properties.Support.UnprovedFoundations",
+   "Catalogue.Properties.ProjectiveLinearConnected",
+   "Catalogue.Properties.ProjectiveLinearReductive"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -477,6 +479,81 @@
    ],
    "catalogue": [
     "O000851"
+   ]
+  },
+  {
+   "id": "pgl-intertwining",
+   "title": "The matrices T_k intertwine an automorphism",
+   "informal": "Let $S$ be a commutative ring, let $\\sigma$ be an endomorphism of the $S$-algebra $M_n(S)$, given by its matrix of degree $n^2$, let $j_0, k \\in \\{1, \\ldots, n\\}$, and let $T_k$ be the matrix whose column $j$ is $\\sigma(E_{j j_0}) e_k$. Then $\\sigma(X) T_k = T_k X$ for every $X \\in M_n(S)$.",
+   "statement": "Catalogue.Properties.ProjectiveLinearConnected.matrixAction_mul_tmat",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveLinearConnected.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.PreservesProducts"
+   ]
+  },
+  {
+   "id": "pgl-chart-cover",
+   "title": "The charts det T_k cover PGL_n",
+   "informal": "Let $F$ be a field, let $\\sigma$ be the universal point of $\\mathrm{PGL}_n$ over its coordinate ring $F[\\mathrm{PGL}_n]$, and let $T_k$ be the matrix whose column $j$ is $\\sigma(E_{j j_0}) e_k$. Then $\\det T_1, \\ldots, \\det T_n$ generate the unit ideal of $F[\\mathrm{PGL}_n]$.",
+   "statement": "Catalogue.Properties.ProjectiveLinearConnected.span_det_tmat_eq_top",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveLinearConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-comorphism-injective",
+   "title": "The comorphism of GL_n to PGL_n is injective",
+   "informal": "Let $F$ be a field and $n \\geq 1$. Then the comorphism $F[\\mathrm{PGL}_n] \\to F[\\mathrm{GL}_n]$ of conjugation $\\mathrm{GL}_n \\to \\mathrm{PGL}_n$ is injective.",
+   "statement": "Catalogue.Properties.ProjectiveLinearConnected.conjComorphism_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveLinearConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-connected",
+   "title": "PGL_n over a field is connected",
+   "informal": "Let $F$ be a field. Then the projective linear group $\\mathrm{PGL}_n$ over $F$ is connected.",
+   "statement": "Catalogue.Properties.ProjectiveLinearConnected.isConnectedAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveLinearConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000852"
+   ]
+  },
+  {
+   "id": "pgl-commutator-traces",
+   "title": "Unipotent commutators force a scalar",
+   "informal": "Let $K$ be an infinite field, and let $a \\in \\mathrm{GL}_n(K)$ be such that every commutator $g = x a x^{-1} a^{-1}$ with $x \\in \\mathrm{GL}_n(K)$ satisfies $\\operatorname{tr}(g) \\operatorname{tr}(g^{-1}) = n^2$. Then $a$ is a scalar matrix.",
+   "statement": "Catalogue.Properties.ProjectiveLinearReductive.exists_eq_smul_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveLinearReductive.lean"
+    }
+   ]
+  },
+  {
+   "id": "pgl-reductive",
+   "title": "PGL_n over a field is reductive",
+   "informal": "Let $F$ be a field. Then the projective linear group $\\mathrm{PGL}_n$ over $F$ is reductive.",
+   "statement": "Catalogue.Properties.ProjectiveLinearReductive.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/ProjectiveLinearReductive.lean"
+    }
+   ],
+   "catalogue": [
+    "O000852"
    ]
   }
  ]

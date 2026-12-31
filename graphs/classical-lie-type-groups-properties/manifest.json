@@ -13,11 +13,13 @@
    "Catalogue.Properties.PlusTypeOrthogonalGroups",
    "Catalogue.Properties.MinusTypeOrthogonalGroups",
    "Catalogue.Properties.ProjectiveSymplecticGroups",
-   "Catalogue.Properties.ProjectiveSpecialUnitaryGroups"
+   "Catalogue.Properties.ProjectiveSpecialUnitaryGroups",
+   "Catalogue.Properties.UnitaryGroupsNonnilpotent",
+   "Catalogue.Properties.OddDimensionalOrthogonalNonsolvable"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -700,6 +702,70 @@
    ],
    "hypotheses": [
     "Catalogue.Properties.IsSolvableGroup"
+   ]
+  },
+  {
+   "id": "psu-not-nilpotent",
+   "title": "PSU_{n+1}(q) is not nilpotent",
+   "catalogue": [
+    "O000511"
+   ],
+   "informal": "Let $n \\geq 2$, $p$ a prime, and $q \\coloneqq p^f$. Then ${}^2A_n(q^2) = \\mathrm{PSU}_{n+1}(q)$ is not nilpotent: the images $x$ of the cycle $e_0 \\mapsto e_1 \\mapsto e_2 \\mapsto e_0$ and $y$ of $-P_{(01)}$ satisfy $[x, y] = x^2$ and $[x^2, y] = x$, and $x \\neq 1$.",
+   "statement": "Catalogue.Properties.UnitaryGroupsNonnilpotent.not_isNilpotentGroup_PSU",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsNonnilpotent.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-three-pairs",
+   "title": "Three hyperbolic pairs of B_n",
+   "informal": "Let $n \\geq 3$ and let $K$ be a field. Then $(x_1, y_1)$, $(x_2, y_2)$, $(x_3, y_3)$ are three hyperbolic pairs of coordinates of $x_0^2 + x_1 y_1 + \\dots + x_n y_n$.",
+   "statement": "Catalogue.Properties.OddDimensionalOrthogonalNonsolvable.threePairs",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalNonsolvable.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-sl2",
+   "title": "SL_2(K) inside B_2(K)",
+   "informal": "Let $K$ be a field. Then $A \\mapsto \\operatorname{diag}(1, A, (A^{-1})^{\\mathsf T})$ embeds $\\mathrm{SL}_2(K)$ into $B_2(K)$, since the transvection $1 + c e_{ij}$ goes to the Siegel transformation $\\rho_{e_{y_j}, c e_{x_i}}$.",
+   "statement": "Catalogue.Properties.OddDimensionalOrthogonalNonsolvable.slEmb_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalNonsolvable.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-solvable",
+   "title": "B_n(q) is not solvable",
+   "catalogue": [
+    "O000503"
+   ],
+   "informal": "Let $n \\geq 2$ and let $K$ be a field. Then $B_n(K)$ is not solvable: for $n \\geq 3$ by three hyperbolic pairs, for $n = 2$ and $2, 3 \\neq 0$ in $K$ since it contains the perfect group $\\mathrm{SL}_2(K)$, and in characteristic $2$ or $3$ since two products $A$, $B$ of Siegel transformations satisfy $A^2 = B^3 = (AB)^5 = 1$ and $A \\neq 1$.",
+   "statement": "Catalogue.Properties.OddDimensionalOrthogonalNonsolvable.not_isSolvableGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalNonsolvable.lean"
+    }
+   ]
+  },
+  {
+   "id": "bn-not-nilpotent",
+   "title": "B_n(q) is not nilpotent",
+   "catalogue": [
+    "O000503"
+   ],
+   "informal": "Let $n \\geq 2$ and let $K$ be a field. Then $B_n(K)$ is not nilpotent, since it is not solvable.",
+   "statement": "Catalogue.Properties.OddDimensionalOrthogonalNonsolvable.not_isNilpotentGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/OddDimensionalOrthogonalNonsolvable.lean"
+    }
    ]
   }
  ]

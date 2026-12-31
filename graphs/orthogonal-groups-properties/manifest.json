@@ -13,11 +13,13 @@
    "Catalogue.Properties.IndefiniteSpecialOrthogonalGroups",
    "Catalogue.Properties.LorentzGroup",
    "Catalogue.Properties.ConformalOrthogonalGroups",
-   "Catalogue.Properties.Support.UnprovedFoundations"
+   "Catalogue.Properties.Support.UnprovedFoundations",
+   "Catalogue.Properties.DomainOfCharts",
+   "Catalogue.Properties.SpecialOrthogonalGroupsConnected"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -818,6 +820,100 @@
    ],
    "catalogue": [
     "O000867"
+   ]
+  },
+  {
+   "id": "so-charts-domain",
+   "title": "Integral charts linked by overlaps give a domain",
+   "informal": "Let $A$ be a commutative ring, let elements $f_k$, $k \\in I$, generate the unit ideal of $A$, and for each $k$ let $\\varphi_k : A \\to B_k$ be a homomorphism to an integral domain such that every element of its kernel is killed by a power of $f_k$. Suppose that every set of indices that contains a fixed index $k_0$, and contains $l$ whenever it contains an index $k$ with $f_l^N f_k \\neq 0$ for every $N$, is all of $I$. Then $A$ is an integral domain.",
+   "statement": "Catalogue.Properties.DomainOfCharts.isDomain_of_charts",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DomainOfCharts.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-local-retraction",
+   "title": "Kernel of a chart from a local retraction",
+   "informal": "Let $G$ be an affine matrix group over $R$, let $f \\in R[G]$, let $g \\in G(B)$ for an $R$-algebra $B$, and let $\\psi : B \\to R[G]_f$ be a homomorphism of $R$-algebras that sends the entries of $g$ to the images of the entries of the universal point. Then every element of $R[G]$ that vanishes at $g$ is killed by a power of $f$.",
+   "statement": "Catalogue.Properties.DomainOfCharts.exists_pow_mul_eq_zero_of_localRetraction",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DomainOfCharts.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-sign-sum",
+   "title": "Sum of det(1 + M D) over sign matrices",
+   "informal": "Let $M$ be an $n \\times n$ matrix over a commutative ring and, for $d \\in \\{\\pm 1\\}^n$, let $D_d \\coloneqq \\operatorname{diag}(d)$. Then $\\sum_{d \\in \\{\\pm 1\\}^n} \\det(1 + M D_d) = 2^n$.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.sum_det_one_add_mul_signMatrix",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-chart-ker",
+   "title": "Cayley charts of SO_n",
+   "informal": "Let $R$ be a commutative ring in which $2$ is invertible, let $U$ be the universal point of $\\mathrm{SO}_n$ over $R$, let $d \\in \\{\\pm 1\\}^n$ have an even number of entries $-1$, let $f_d \\coloneqq \\det(1 + U D_d)$, and let $\\operatorname{cay}(X) \\coloneqq (1 - X)(1 + X)^{-1}$. Then every element of the coordinate ring of $\\mathrm{SO}_n$ that vanishes at the point $\\operatorname{cay}(Y - Y^{\\mathsf T}) D_d$, over the localization of the polynomial ring in the entries of a matrix $Y$ at $\\det(1 + Y - Y^{\\mathsf T})$, is killed by a power of $f_d$.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.chart_ker",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-chart-overlap",
+   "title": "Overlapping Cayley charts of SO_n",
+   "informal": "Let $R$ be an integral domain in which $2$ is invertible, let $d \\in \\{\\pm 1\\}^n$ have an even number of entries $-1$, among them $d_i = d_j = -1$ with $i \\neq j$, and let $d'$ be $d$ with these two entries changed to $1$. Then $f_d^N f_{d'} \\neq 0$ for every $N \\geq 0$.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.chartFun_pow_mul_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-domain",
+   "title": "SO_n has an integral coordinate ring",
+   "informal": "Let $R$ be an integral domain in which $2$ is invertible and let $n \\geq 0$. Then the coordinate ring of the special orthogonal group $\\mathrm{SO}_n$ over $R$ is an integral domain.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.isDomain_specialOrthogonal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "so-connected",
+   "title": "SO_n is connected",
+   "informal": "Let $n \\geq 0$ and let $F$ be a field of characteristic other than $2$. Then the special orthogonal group $\\mathrm{SO}_n$ over $F$ is connected.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.isConnectedAlgGroup_specialOrthogonal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000854"
+   ]
+  },
+  {
+   "id": "so3-connected",
+   "title": "SO(3) is connected",
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the rotation group $\\mathrm{SO}(3)$ over $F$ is connected.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.isConnectedAlgGroup_rotation",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000855"
    ]
   }
  ]

@@ -7,11 +7,13 @@
    "Catalogue.Properties.Support.LieGroups",
    "Catalogue.Properties.Families.ExceptionalLieGroups",
    "Catalogue.Properties.CompactG2",
-   "Catalogue.Properties.SplitG2"
+   "Catalogue.Properties.SplitG2",
+   "Catalogue.Properties.CompactG2Reductive",
+   "Catalogue.Properties.SplitG2Reductive"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -80,6 +82,30 @@
    "title": "Split simple Lie algebras",
    "declaration": "Catalogue.SplitSimpleLieAlgebras",
    "informal": "For a root system $\\Phi$ and a field $F$ of characteristic zero, the split simple Lie algebra of type $\\Phi$ over $F$ is the Lie algebra over $F$ with a Chevalley basis of type $\\Phi$ and its integral structure constants."
+  },
+  {
+   "id": "def-base-change",
+   "title": "Base change",
+   "declaration": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.baseChange",
+   "informal": "For an affine matrix group $G$ over a commutative ring $R$ and a commutative $R$-algebra $K$, the base change $G_K$ is the affine matrix group over $K$ cut out by the equations of $G$ with their coefficients mapped to $K$."
+  },
+  {
+   "id": "def-normal-alg-subgroup",
+   "title": "Normal closed subgroup",
+   "declaration": "Catalogue.Properties.IsNormalAlgSubgroup",
+   "informal": "An affine matrix group $H$ is a normal closed subgroup of an affine matrix group $G$ of the same degree over $R$ when for every commutative $R$-algebra $S$ the points $H(S)$ lie in $G(S)$ and $ghg^{-1} \\in H(S)$ for all $g \\in G(S)$ and $h \\in H(S)$."
+  },
+  {
+   "id": "def-unipotent-alg-group",
+   "title": "Unipotent group",
+   "declaration": "Catalogue.Properties.IsUnipotentAlgGroup",
+   "informal": "An affine matrix group $G$ over $R$ is unipotent when $g - 1$ is nilpotent for every point $g$ of $G$ over every commutative $R$-algebra."
+  },
+  {
+   "id": "def-reductive-alg-group",
+   "title": "Reductive group",
+   "declaration": "Catalogue.Properties.IsReductiveAlgGroup",
+   "informal": "An affine matrix group $G$ over a field $F$ is reductive when for every algebraically closed field $K$ containing $F$, every normal closed subgroup $H$ of $G_K$ that has a reduced coordinate ring and is connected and unipotent has $H(K) = \\{1\\}$."
   }
  ],
  "nodes": [
@@ -180,7 +206,7 @@
    "id": "split-transvection-automorphism-12",
    "title": "The transvection I + tE_12 acts by automorphisms of the split octonions",
    "informal": "Let $S$ be a commutative ring and $t \\in S$, and let $A \\coloneqq I + tE_{12}$. Then the map $(a, u; v, b) \\mapsto (a, Au; A^{-\\mathsf T}v, b)$, with $A^{-\\mathsf T} = I - tE_{21}$, preserves Zorn's product of vector matrices over $S$.",
-   "statement": "Catalogue.ExceptionalLieGroups.splitMatrix₁_zorn",
+   "statement": "Catalogue.ExceptionalLieGroups.splitMatrix\u2081_zorn",
    "sources": [
     {
      "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
@@ -191,7 +217,7 @@
    "id": "split-transvection-automorphism-21",
    "title": "The transvection I + tE_21 acts by automorphisms of the split octonions",
    "informal": "Let $S$ be a commutative ring and $t \\in S$, and let $A \\coloneqq I + tE_{21}$. Then the map $(a, u; v, b) \\mapsto (a, Au; A^{-\\mathsf T}v, b)$, with $A^{-\\mathsf T} = I - tE_{12}$, preserves Zorn's product of vector matrices over $S$.",
-   "statement": "Catalogue.ExceptionalLieGroups.splitMatrix₂_zorn",
+   "statement": "Catalogue.ExceptionalLieGroups.splitMatrix\u2082_zorn",
    "sources": [
     {
      "label": "Lean source definitions/Catalogue/Properties/Families/ExceptionalLieGroups.lean"
@@ -279,6 +305,92 @@
     {
      "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
     }
+   ]
+  },
+  {
+   "id": "oct-sign-change-automorphism",
+   "title": "Sign changes are automorphisms of the octonions",
+   "informal": "Let $F$ be a field, let $K$ be a commutative $F$-algebra, and for $a \\in \\{0, \\ldots, 7\\}$ let $\\chi_a(i) \\coloneqq (-1)^{m}$, where $m$ is the number of binary digits $1$ shared by $a$ and $i$. Then the sign change $e_i \\mapsto \\chi_a(i) e_i$ of the octonions over $K$ is a point of the compact form of $G_2$.",
+   "statement": "Catalogue.Properties.CompactG2Reductive.signUnit_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactG2Reductive.lean"
+    }
+   ]
+  },
+  {
+   "id": "oct-pure-preserved",
+   "title": "Automorphisms preserve the pure octonions",
+   "informal": "Let $K$ be a field with $2 \\neq 0$, and let $g$ be an invertible automorphism of the octonions over $K$. Then $g$ maps every octonion $x$ with $x_0 = 0$ to an octonion with zeroth coordinate $0$.",
+   "statement": "Catalogue.Properties.CompactG2Reductive.mulVec_zero_eq_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactG2Reductive.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.AlgebraicGroups.IsTensorHom"
+   ]
+  },
+  {
+   "id": "g2c-reductive",
+   "title": "The compact form of G2 is reductive",
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the compact form of $G_2$ over $F$, the automorphism group of the octonions, is reductive.",
+   "statement": "Catalogue.Properties.CompactG2Reductive.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactG2Reductive.lean"
+    }
+   ],
+   "catalogue": [
+    "O000876"
+   ]
+  },
+  {
+   "id": "split-root-automorphism",
+   "title": "A short root automorphism of the split octonions",
+   "informal": "Let $S$ be a field and $t \\in S$. Then the linear map of the split octonions that sends $e_1 \\mapsto e_1 + t u_1$, $u_2 \\mapsto u_2 + t v_3$, $u_3 \\mapsto u_3 - t v_2$, $v_1 \\mapsto v_1 - t e_1 + t e_2 - t^2 u_1$ and $e_2 \\mapsto e_2 - t u_1$ and fixes $u_1$, $v_2$ and $v_3$ preserves Zorn's product.",
+   "statement": "Catalogue.Properties.SplitG2Reductive.rootMatrix_zorn",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitG2Reductive.lean"
+    }
+   ]
+  },
+  {
+   "id": "split-basis-vector",
+   "title": "An invariant subspace reaches a basis vector",
+   "informal": "Let $K$ be an infinite field, and let $W \\subseteq K^8$ be a subspace of the split octonions that contains $1 = e_1 + e_2$, is invariant under the torus elements $(a, u; v, b) \\mapsto (a, Au; A^{-1}v, b)$ for diagonal $A$ of determinant $1$ and under the short root element $e_1 \\mapsto e_1 + u_1$, and contains a vector outside $K \\cdot 1$. Then $W$ contains one of $u_1, u_2, u_3, v_1, v_2, v_3$.",
+   "statement": "Catalogue.Properties.SplitG2Reductive.exists_single_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitG2Reductive.lean"
+    }
+   ]
+  },
+  {
+   "id": "split-fix",
+   "title": "An automorphism moving u and v only by scalars is trivial",
+   "informal": "Let $K$ be a field, and let $h$ be a linear map of the split octonions that preserves Zorn's product and satisfies $h(x) - x \\in K \\cdot 1$ for $x = u_1, u_2, u_3, v_1, v_2, v_3$. Then $h = 1$.",
+   "statement": "Catalogue.Properties.SplitG2Reductive.eq_one_of_fix",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitG2Reductive.lean"
+    }
+   ]
+  },
+  {
+   "id": "g2s-reductive",
+   "title": "The split form of G2 is reductive",
+   "informal": "Let $F$ be a field. Then the split form of $G_2$ over $F$, the automorphism group of the split octonions, is reductive.",
+   "statement": "Catalogue.Properties.SplitG2Reductive.isReductiveAlgGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SplitG2Reductive.lean"
+    }
+   ],
+   "catalogue": [
+    "O000877"
    ]
   }
  ]

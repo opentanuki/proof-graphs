@@ -7,11 +7,12 @@
    "Catalogue.Properties.Support.LieGroups",
    "Catalogue.Properties.Families.SpinAndPinGroups",
    "Catalogue.Properties.SpinGroups",
-   "Catalogue.Properties.PinGroups"
+   "Catalogue.Properties.PinGroups",
+   "Catalogue.Properties.SpinPinCompact"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -86,6 +87,30 @@
    "title": "Orthogonal Lie algebras",
    "declaration": "Catalogue.OrthogonalLieAlgebras",
    "informal": "For a natural number $n$ and a field $F$, the orthogonal Lie algebra $\\mathfrak{so}_n(F)$ is the Lie algebra of the skew-symmetric $n \\times n$ matrices over $F$, with basis $A_{ij} \\coloneqq E_{ij} - E_{ji}$ for $i < j$ and the commutator bracket."
+  },
+  {
+   "id": "def-real-points",
+   "title": "Real points",
+   "declaration": "Catalogue.Properties.realPoints",
+   "informal": "The real points of an affine matrix group $G$ of degree $n$ over $\\mathbb{R}$ form the set $G(\\mathbb{R})$ of real $n \\times n$ matrices."
+  },
+  {
+   "id": "def-compact-alg-group",
+   "title": "Compact affine matrix group",
+   "declaration": "Catalogue.Properties.IsCompactAlgGroup",
+   "informal": "An affine matrix group $G$ of degree $n$ over $\\mathbb{R}$ is compact when its real points $G(\\mathbb{R})$ form a compact subset of the space of real $n \\times n$ matrices."
+  },
+  {
+   "id": "def-clifford-reversion",
+   "title": "Reversion",
+   "declaration": "OpenTanuki.AlgebraicGroups.Clifford.reversion",
+   "informal": "The reversion $x \\mapsto \\tilde{x}$ of $\\mathrm{Cl}(\\varepsilon)$ is the linear map that multiplies the blade $e_S$ by $(-1)^{|S|(|S|-1)/2}$; it reverses the order of products."
+  },
+  {
+   "id": "def-clifford-grade-involution",
+   "title": "Grade involution",
+   "declaration": "OpenTanuki.AlgebraicGroups.Clifford.gradeInvolution",
+   "informal": "The grade involution $\\alpha$ of $\\mathrm{Cl}(\\varepsilon)$ is the linear map that multiplies the blade $e_S$ by $(-1)^{|S|}$; it is multiplicative."
   }
  ],
  "nodes": [
@@ -239,6 +264,106 @@
    "title": "A non-trivial idempotent of the coordinate ring",
    "informal": "Let $G$ be an affine matrix group over a commutative ring $R$, and let $e$ be an idempotent of its coordinate ring $R[G]$ that ring homomorphisms to two nonzero rings send to $1$ and to $0$. Then $G$ is not connected.",
    "statement": "Catalogue.Properties.not_isConnectedAlgGroup_of_isIdempotentElem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"
+    }
+   ]
+  },
+  {
+   "id": "spin-compact",
+   "title": "Spin(p, 0) is compact",
+   "informal": "Let $p$ be a natural number. Then the real points of the spin group $\\mathrm{Spin}(p, 0)$ over $\\mathbb{R}$ form a compact set of real $2^p \\times 2^p$ matrices.",
+   "statement": "Catalogue.Properties.SpinPinCompact.isCompactAlgGroup_spinGroups",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpinPinCompact.lean"
+    }
+   ],
+   "catalogue": [
+    "O000865"
+   ]
+  },
+  {
+   "id": "pin-compact",
+   "title": "Pin(p, 0) is compact",
+   "informal": "Let $p$ be a natural number. Then the real points of the pin group $\\mathrm{Pin}(p, 0)$ over $\\mathbb{R}$ form a compact set of real $2^p \\times 2^p$ matrices.",
+   "statement": "Catalogue.Properties.SpinPinCompact.isCompactAlgGroup_pinGroups",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpinPinCompact.lean"
+    }
+   ],
+   "catalogue": [
+    "O000866"
+   ]
+  },
+  {
+   "id": "pin-definite-real-points-orthogonal",
+   "title": "Real pin matrices of a definite form are orthogonal",
+   "informal": "Let $\\varepsilon \\in \\mathbb{R}^m$ with $\\varepsilon_i = 1$ for every $i$, and let $g$ be a real point of the pin group of $Q(v) \\coloneqq \\sum_i v_i^2$. Then $g^{\\mathsf{T}} g = 1$.",
+   "statement": "Catalogue.Properties.SpinPinCompact.transpose_mul_self_of_mem",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpinPinCompact.lean"
+    }
+   ]
+  },
+  {
+   "id": "cl-pin-definite-reversion-norm",
+   "title": "A real pin element of a definite form has reversion norm one",
+   "informal": "Let $\\varepsilon \\in \\mathbb{R}^m$ with $\\varepsilon_i = 1$ for every $i$, and let $x \\in \\mathrm{Cl}(\\varepsilon)$ satisfy $x\\bar{x} = c$ for a real number $c$ with $c^2 = 1$, with $\\alpha(x) e_i \\bar{x}$ a vector for every generator $e_i$. Then $\\tilde{x} x = 1$ for the reversion $\\tilde{x}$ of $x$.",
+   "statement": "Catalogue.Properties.SpinPinCompact.reversion_mul_self_eq_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpinPinCompact.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.AlgebraicGroups.Clifford.IsPin"
+   ]
+  },
+  {
+   "id": "cl-pin-homogeneous",
+   "title": "Pin elements are even or odd",
+   "informal": "Let $K$ be a field in which $2$ is invertible, let $\\varepsilon \\in K^m$ have invertible entries, and let $x \\in \\mathrm{Cl}(\\varepsilon)$ satisfy $x\\bar{x} = c$ for some $c \\in K$ with $c^2 = 1$, with $\\alpha(x) e_i \\bar{x}$ a vector for every generator $e_i$. Then $\\alpha(x) = \\mu x$ for some $\\mu \\in K$ with $\\mu^2 = 1$.",
+   "statement": "Catalogue.Properties.SpinPinCompact.exists_gradeInvolution_eq_smul",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpinPinCompact.lean"
+    }
+   ],
+   "hypotheses": [
+    "OpenTanuki.AlgebraicGroups.Clifford.IsPin"
+   ]
+  },
+  {
+   "id": "cl-definite-reversion-transpose",
+   "title": "Left multiplication by the reversion is the transpose",
+   "informal": "Let $R$ be a commutative ring, let $\\varepsilon \\in R^m$ with $\\varepsilon_i = 1$ for every $i$, and let $x \\in \\mathrm{Cl}(\\varepsilon)$. Then the matrix $L_{\\tilde{x}}$ of left multiplication by the reversion $\\tilde{x}$ in the basis of blades is the transpose $L_x^{\\mathsf{T}}$.",
+   "statement": "Catalogue.Properties.SpinPinCompact.leftMatrix_reversion",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpinPinCompact.lean"
+    }
+   ]
+  },
+  {
+   "id": "cl-definite-reversion-inner-product",
+   "title": "The scalar part of the reversion product is the inner product",
+   "informal": "Let $R$ be a commutative ring, let $\\varepsilon \\in R^m$ with $\\varepsilon_i = 1$ for every $i$, and let $x, y \\in \\mathrm{Cl}(\\varepsilon)$ have coordinates $x_A$ and $y_A$ in the basis of blades. Then the scalar part of $\\tilde{x} y$ is $\\sum_A x_A y_A$.",
+   "statement": "Catalogue.Properties.SpinPinCompact.reversion_mul_apply_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpinPinCompact.lean"
+    }
+   ]
+  },
+  {
+   "id": "mag-compact-of-orthogonal",
+   "title": "Orthogonal real points give a compact group",
+   "informal": "Let $G$ be an affine matrix group of degree $n$ over $\\mathbb{R}$ whose real points $g$ all satisfy $g^{\\mathsf{T}} g = 1$. Then $G$ is compact.",
+   "statement": "Catalogue.Properties.isCompactAlgGroup_of_orthogonal",
    "sources": [
     {
      "label": "Lean source definitions/Catalogue/Properties/Support/LieGroups.lean"

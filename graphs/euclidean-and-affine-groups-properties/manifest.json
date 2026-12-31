@@ -11,11 +11,13 @@
    "Catalogue.Properties.SpecialEuclideanGroups",
    "Catalogue.Properties.RigidMotionGroup",
    "Catalogue.Properties.SimilarityGroups",
-   "Catalogue.Properties.Support.UnprovedFoundations"
+   "Catalogue.Properties.Support.UnprovedFoundations",
+   "Catalogue.Properties.DomainOfCharts",
+   "Catalogue.Properties.SpecialOrthogonalGroupsConnected"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -523,6 +525,56 @@
    ],
    "catalogue": [
     "O000871"
+   ]
+  },
+  {
+   "id": "aff-domain-affine",
+   "title": "Affine extensions of integral groups are integral",
+   "informal": "Let $G$ be an affine matrix group of degree $n$ over $R$ whose coordinate ring is an integral domain. Then the coordinate ring of its affine extension $G \\ltimes R^n$ is an integral domain, a polynomial ring over $R[G]$.",
+   "statement": "Catalogue.Properties.DomainOfCharts.isDomain_affine",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DomainOfCharts.lean"
+    }
+   ]
+  },
+  {
+   "id": "se-so-domain",
+   "title": "SO_n has an integral coordinate ring",
+   "informal": "Let $R$ be an integral domain in which $2$ is invertible and let $n \\geq 0$. Then the coordinate ring of the special orthogonal group $\\mathrm{SO}_n$ over $R$ is an integral domain.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.isDomain_specialOrthogonal",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "se-connected",
+   "title": "SE(n) is connected",
+   "informal": "Let $n \\geq 0$ and let $F$ be a field of characteristic other than $2$. Then the special Euclidean group $\\mathrm{SE}(n)$ over $F$ is connected.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.isConnectedAlgGroup_specialEuclidean",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000869"
+   ]
+  },
+  {
+   "id": "se3-connected",
+   "title": "SE(3) is connected",
+   "informal": "Let $F$ be a field of characteristic other than $2$. Then the rigid motion group $\\mathrm{SE}(3)$ over $F$ is connected.",
+   "statement": "Catalogue.Properties.SpecialOrthogonalGroupsConnected.isConnectedAlgGroup_rigidMotion",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SpecialOrthogonalGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000870"
    ]
   }
  ]

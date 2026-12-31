@@ -8,11 +8,11 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "6f9a86d89a88446f4c3328c3185af28cfe43dbe785b71ef771196ff1d77effa5"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "8e0fd026058ed9735817b3c7b2da1070333728c7b04f8b299b2dc2b9559a6c15",
+    "manifest_sha256": "44d1278c563ca1213f1c41413fbbcfeb8017e77db9c98dbcd65aaa228880b8b1",
     "modules": [
       "Catalogue.Properties.Basic",
       "Catalogue.Properties.Groups",
@@ -29,7 +29,8 @@
       "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields",
       "Catalogue.Properties.SpecialLinearGroupAlgebrasOverFiniteFields",
       "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
-      "Catalogue.Properties.ProjectiveGeneralLinearGroupAlgebras"
+      "Catalogue.Properties.ProjectiveGeneralLinearGroupAlgebras",
+      "Catalogue.Properties.ProjectiveSpecialLinearSimplicity"
     ],
     "packages": [
       {
@@ -95,7 +96,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3",
+      "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -113,6 +114,7 @@
       "Catalogue.Properties.Lemmas": "81075f6750e01377295117b367753dcaa9af9ce9f4afd715736bf21e5a5c2bf9",
       "Catalogue.Properties.ProjectiveGeneralLinearGroupAlgebras": "a48d1f4876781b9db6e1f361b606aaea7a703438a1545ac69196859513476f10",
       "Catalogue.Properties.ProjectiveGeneralLinearGroups": "85a4e4fa31497750207644da79d4684cfb16aa01478d2e4ab9e09bca3391b5dc",
+      "Catalogue.Properties.ProjectiveSpecialLinearSimplicity": "b1bdc1b44a430d2f6190303613ba59fd2e8c9ac0a7abdf3de16c9e9856c3f83b",
       "Catalogue.Properties.SpecialLinearGroupAlgebrasOverFiniteFields": "370db481e14deb3fa7cea637ff277190a5ba44b488f5bf30597ebd05ea2c1d47",
       "Catalogue.Properties.SpecialLinearGroupsOverFiniteFields": "6db064e2e75cae06faf4330566f35b3866f15ab936e4ce108b192f6aaa08da81",
       "Catalogue.Properties.Support.GroupFamilies": "bf8f2dcefe20df5a45f192ec68dc3f68abe9cab56dd9cccdf9847d97400a1dd0",
@@ -207,7 +209,7 @@
       "sha256": "cc16842bcc2cac34bb6eedae7389f8d8622cf63119f9dad8811b18ece2f056b2",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1) [CommRing R] :\n  Type u_1",
       "source": "/-- The group algebra `R[G]` of the general linear group `GL_n(K)` over a commutative ring `R`: the free `R`-module with basis `e_g` for the elements `g` of the group and the product `e_g e_h := e_{gh}`. -/\nabbrev GeneralLinearGroupAlgebrasOverFiniteFields (n : ℕ) (K : Type) [Field K] (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L14",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L14",
       "used_by": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.algebraOf",
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isAssociative",
@@ -314,7 +316,7 @@
       "sha256": "4e0f34d5c064516a9e82535901fa74b9d0a583b9547378dccf681f6d104bdf8a",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.algebraOf.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] :\n  Nonempty\n    (Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields n K R ≃ₐ[R]\n      MonoidAlgebra R (Catalogue.GeneralLinearGroupsOverFiniteFields n K))",
       "source": "/-- Let `R` be a commutative ring. Then the algebra `R[\\mathrm{GL}_n(K)]` of record O000768 is, as an `R`-algebra,\nthe group algebra of the group `\\mathrm{GL}_n(K)` of record O000729. -/\ntheorem algebraOf (R : Type*) [CommRing R] :\n    Nonempty (GeneralLinearGroupAlgebrasOverFiniteFields n K R ≃ₐ[R] MonoidAlgebra R (GeneralLinearGroupsOverFiniteFields n K))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L19",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
@@ -394,7 +396,7 @@
       "sha256": "80fc1792f53ee6089a84a015481cca91b0295131ac47a66a5cca1b3c797de5bf",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isAssociative.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsAssociative (Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields n K R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{GL}_n(K)]` is associative. -/\ntheorem isAssociative (R : Type*) [CommRing R] : IsAssociative (GeneralLinearGroupAlgebrasOverFiniteFields n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L30",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L30",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
@@ -483,7 +485,7 @@
       "sha256": "8902a8fda4775fadeccd8f8f7be350998ca3445886efc5499e7adb8d7b6d224f",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isCommutative_one.{u_1} (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsCommutative (Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields 1 K R)",
       "source": "/-- Let `K` be a field and `R` a commutative ring. Then the group algebra `R[GL_1(K)]` is\ncommutative. -/\ntheorem isCommutative_one (R : Type*) [CommRing R] :\n    IsCommutative (GeneralLinearGroupAlgebrasOverFiniteFields 1 K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L46",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
@@ -588,7 +590,7 @@
       "sha256": "05238dc7061e7a1b5eeea0251b536787142e85473ea4f936a7cab8a403662984",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isFrobenius.{u_1} (n : ℕ) (K : Type) [Field K] [Finite K]\n  (F : Type u_1) [Field F] :\n  Catalogue.Properties.IsFrobenius F (Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields n K F)",
       "source": "/-- Let `K` be a finite field, and let `F` be a field. Then the group algebra `F[\\mathrm{GL}_n(K)]` is Frobenius, with the linear\nform taking the coefficient of `e_1`. -/\ntheorem isFrobenius [Finite K] (F : Type*) [Field F] : IsFrobenius F (GeneralLinearGroupAlgebrasOverFiniteFields n K F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L41",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L41",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
@@ -717,7 +719,7 @@
       "sha256": "817e3289ee24fb7a7ba5fb22a5d46f8e84cf99a4ea8c24d8a4d7b05ff481f333",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isSemisimple.{u_1} (n : ℕ) (K : Type) [Field K] [Finite K]\n  (F : Type u_1) [Field F] (h : ↑(Nat.card (Catalogue.GeneralLinearGroupsOverFiniteFields n K)) ≠ 0) :\n  Catalogue.Properties.IsSemisimple (Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields n K F)",
       "source": "/-- Let `K` be a finite field, and let `F` be a field in which the order of the group `\\mathrm{GL}_n(K)` is not zero. Then the\ngroup algebra `F[\\mathrm{GL}_n(K)]` is semisimple, by Maschke's theorem. -/\ntheorem isSemisimple [Finite K] (F : Type*) [Field F] (h : (Nat.card (GeneralLinearGroupsOverFiniteFields n K) : F) ≠ 0) :\n    IsSemisimple (GeneralLinearGroupAlgebrasOverFiniteFields n K F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L34",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
@@ -798,7 +800,7 @@
       "sha256": "eae9303aeac98d8322c7ff5afb33972241f7db62973c61e473ec0242aa56ca76",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isUnital.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsUnital (Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields n K R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{GL}_n(K)]` is unital, with identity\n`e_1`. -/\ntheorem isUnital (R : Type*) [CommRing R] : Properties.IsUnital (GeneralLinearGroupAlgebrasOverFiniteFields n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L25",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
@@ -903,7 +905,7 @@
       "sha256": "8faabf6725f61f1bc0b442c55e53ea83d70952f8e8275c31ef080f42abd55e08",
       "signature": "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.not_isCommutative.{u_1} (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n)\n  (R : Type u_1) [CommRing R] [Nontrivial R] :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields n K R)",
       "source": "/-- Let `n ≥ 2`, let `K` be a field, and let `R` be a nonzero commutative ring. Then the group algebra\n`R[GL_n(K)]` is not commutative, since the transvections `1 + e_{12}` and `1 + e_{21}` do not\ncommute. -/\ntheorem not_isCommutative (hn : 2 ≤ n) (R : Type*) [CommRing R] [Nontrivial R] :\n    ¬ IsCommutative (GeneralLinearGroupAlgebrasOverFiniteFields n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L52",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupAlgebrasOverFiniteFields.lean#L52",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
@@ -960,7 +962,7 @@
       "sha256": "ea7a481dd2ffaaa17c8511cd6018d9d3ee6e01a9bf1ae14e43b8992325f11eee",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields (n : ℕ) (K : Type) [Field K] : Type",
       "source": "/-- The general linear group `GL_n(K)` of the invertible `n × n` matrices over the field `K`. -/\nabbrev GeneralLinearGroupsOverFiniteFields (n : ℕ) (K : Type) [Field K] : Type := GL (Fin n) K",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/GeneralLinearGroupsOverFiniteFields.lean#L9",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/GeneralLinearGroupsOverFiniteFields.lean#L9",
       "used_by": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields",
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.algebraOf",
@@ -983,7 +985,8 @@
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isPerfectGroup_two",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSimpleGroup_two",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSolvableGroup",
-        "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSupersolvableGroup"
+        "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSupersolvableGroup",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two"
       ],
       "uses": []
     },
@@ -1056,7 +1059,7 @@
       "sha256": "be27890db5500f787537b8b8441df04a8b37c487c685263029519cf282e44c87",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isCommutative_one (K : Type) [Field K] :\n  Catalogue.Properties.IsCommutative (Catalogue.GeneralLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `GL_1(K)` is abelian. -/\ntheorem isCommutative_one : IsCommutative (GeneralLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L20",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1136,7 +1139,7 @@
       "sha256": "098d57d2f60a6870d9ca0ef3467ef28d93c9ba202b138f259b7e95d8b5d64e5c",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isCyclicGroup_one (K : Type) [Field K] [Finite K] :\n  Catalogue.Properties.IsCyclicGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- Let `K` be a finite field. Then `GL_1(K) ≅ K^×` is cyclic. -/\ntheorem isCyclicGroup_one [Finite K] : IsCyclicGroup (GeneralLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L30",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L30",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1212,7 +1215,7 @@
       "sha256": "61303e9834374bd308552deb0d9da3b62172a8de8d839785ce3cd1767bcd05da",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isNilpotentGroup_one (K : Type) [Field K] :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `GL_1(K)` is nilpotent. -/\ntheorem isNilpotentGroup_one : IsNilpotentGroup (GeneralLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L38",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1312,7 +1315,7 @@
       "sha256": "ee99d39b2e4981c45a76c76e56286ef9a21cf83802f149e0f775cf6004473260",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isPerfectGroup_of_card_two (n : ℕ) (K : Type) [Field K] [Fintype K]\n  [DecidableEq K] (hn : 3 ≤ n) (hK : Fintype.card K = 2) :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 3` and let `K` be a field with two elements. Then `GL_n(K) = SL_n(K)` is perfect, since\nevery invertible matrix over `K` has determinant `1`. -/\ntheorem isPerfectGroup_of_card_two [Fintype K] [DecidableEq K] (hn : 3 ≤ n) (hK : Fintype.card K = 2) :\n    IsPerfectGroup (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L116",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L116",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1388,7 +1391,7 @@
       "sha256": "d16ee0015840992db8b3b798f169ec90a97f99daf2c66bd1c32dd38c38f0cb9f",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_one (K : Type) [Field K] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `GL_1(K)` is solvable. -/\ntheorem isSolvableGroup_one : IsSolvableGroup (GeneralLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L49",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L49",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1480,7 +1483,7 @@
       "sha256": "e7167f7019d4b75dbf8192fc326d6a26810c578ddcaea532c0386239548d6e44",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_two (K : Type) [Field K] [Fintype K]\n  (hK : Fintype.card K ≤ 3) : Catalogue.Properties.IsSolvableGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 2 K)",
       "source": "/-- Let `K` be a finite field with at most three elements. Then `GL_2(K)` is solvable: `SL_2(K)` is\nsolvable, by computation in `SL_2(𝔽_2)` and `SL_2(𝔽_3)`, and the quotient `K^×` is abelian. -/\ntheorem isSolvableGroup_two [Fintype K] (hK : Fintype.card K ≤ 3) :\n    IsSolvableGroup (GeneralLinearGroupsOverFiniteFields 2 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L53",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1560,7 +1563,7 @@
       "sha256": "b0677f7cc68c2a8247e1aad2c096bfc6908e197af13582efa9a02bf9cd45c8da",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSupersolvableGroup_one (K : Type) [Field K] [Finite K] :\n  Catalogue.Properties.IsSupersolvableGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- Let `K` be a finite field. Then `GL_1(K)` is supersolvable, since it is cyclic. -/\ntheorem isSupersolvableGroup_one [Finite K] :\n    IsSupersolvableGroup (GeneralLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L64",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L64",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1648,7 +1651,7 @@
       "sha256": "c81d55fd10af67c135fdc3f2eb2185234a645c914acfc027cc36a1975f91cd64",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 2`. Then `GL_n(K)` is not abelian: the transvections `1 + e_{12}` and `1 + e_{21}` do not\ncommute. -/\ntheorem not_isCommutative (hn : 2 ≤ n) : ¬ IsCommutative (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L24",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1736,7 +1739,7 @@
       "sha256": "266fd872ca34dbab75f95762b18eefd579515adb5c39d67662de49c40d64587d",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCyclicGroup (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCyclicGroup (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 2`. Then `GL_n(K)` is not cyclic. -/\ntheorem not_isCyclicGroup (hn : 2 ≤ n) : ¬ IsCyclicGroup (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L34",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1832,7 +1835,7 @@
       "sha256": "ef9eb6823f9ec2e163bf013881c3ceb43169b9df12c01fe9981972f9fc8c206e",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isNilpotentGroup (n : ℕ) (K : Type) [Field K] [Fintype K]\n  [DecidableEq K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsNilpotentGroup (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 2` and let `K` be a finite field. Then `GL_n(K)` is not nilpotent, since it contains\n`SL_n(K)`, which is not nilpotent. -/\ntheorem not_isNilpotentGroup [Fintype K] [DecidableEq K] (hn : 2 ≤ n) :\n    ¬ IsNilpotentGroup (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L42",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L42",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -1920,7 +1923,7 @@
       "sha256": "110897120a426c5be95714907e8a09420e41ad63457fb5dadbca43da2e8efcff",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isPerfectGroup_two (K : Type) [Field K] [Fintype K] [DecidableEq K] :\n  ¬Catalogue.Properties.IsPerfectGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 2 K)",
       "source": "/-- Let `K` be a finite field. Then `GL_2(K)` is not perfect: for `|K| ≤ 3` it is solvable and\nnontrivial, and for `|K| ≥ 4` the determinant maps it onto the nontrivial abelian group `K^×`. -/\ntheorem not_isPerfectGroup_two [Fintype K] [DecidableEq K] :\n    ¬ IsPerfectGroup (GeneralLinearGroupsOverFiniteFields 2 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L105",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L105",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -2012,7 +2015,7 @@
       "sha256": "fc377f8af5b18b2b62a9a36a5fb2fa8109403e7d4caad7c08fece9c39e39c1e2",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSimpleGroup_two (K : Type) [Field K] [Fintype K] [DecidableEq K] :\n  ¬IsSimpleGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 2 K)",
       "source": "/-- Let `K` be a finite field. Then `GL_2(K)` is not simple: for `|K| ≤ 3` it is solvable and not\nabelian, and for `|K| ≥ 4` the kernel `SL_2(K)` of the determinant is a proper nontrivial normal\nsubgroup. -/\ntheorem not_isSimpleGroup_two [Fintype K] [DecidableEq K] :\n    ¬ IsSimpleGroup (GeneralLinearGroupsOverFiniteFields 2 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L87",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L87",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields"
@@ -2099,7 +2102,7 @@
       "sha256": "3972ffe3584fedf04a49384bab1a7d6a24facc5a68f7bab83d13c5ec43045154",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSolvableGroup (n : ℕ) (K : Type) [Field K] (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 3`. Then `GL_n(K)` is not solvable, since it contains the perfect group `SL_n(K)`. -/\ntheorem not_isSolvableGroup (hn : 3 ≤ n) : ¬ IsSolvableGroup (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L59",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L59",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -2187,7 +2190,7 @@
       "sha256": "bc4908ee7a088533d377e23c1d51c75c24ebcdca7cc7859290bfec01a32ec614",
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSupersolvableGroup (n : ℕ) (K : Type) [Field K] (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsSupersolvableGroup (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 3`. Then `GL_n(K)` is not supersolvable, since it is not solvable. -/\ntheorem not_isSupersolvableGroup (hn : 3 ≤ n) :\n    ¬ IsSupersolvableGroup (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L70",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L70",
       "used_by": [],
       "uses": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields",
@@ -2231,7 +2234,7 @@
       "sha256": "9899f53b3017513cf78d3eff11664991832bd1fbbadf30d82b706d6a1cab66a2",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The group algebra `R[G]` of the projective general linear group `PGL_n(K)` over a commutative ring `R`: the free `R`-module with basis `e_g` for the elements `g` of the group and the product `e_g e_h := e_{gh}`. -/\nabbrev ProjectiveGeneralLinearGroupAlgebras (n : ℕ) (K : Type) [Field K] (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (ProjectiveGeneralLinearGroups n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/ProjectiveGeneralLinearGroupAlgebras.lean#L14",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/ProjectiveGeneralLinearGroupAlgebras.lean#L14",
       "used_by": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.algebraOf",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isAssociative",
@@ -2362,7 +2365,7 @@
       "sha256": "98e3d68b5d610a57bcd0ea555d387edad06a806e159ffb6450f13625c3cf624f",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.algebraOf.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] :\n  Nonempty\n    (Catalogue.ProjectiveGeneralLinearGroupAlgebras n K R ≃ₐ[R]\n      MonoidAlgebra R (Catalogue.ProjectiveGeneralLinearGroups n K))",
       "source": "/-- Let `R` be a commutative ring. Then the algebra `R[\\mathrm{PGL}_n(K)]` of record O000771 is, as an `R`-algebra,\nthe group algebra of the group `\\mathrm{PGL}_n(K)` of record O000732. -/\ntheorem algebraOf (R : Type*) [CommRing R] :\n    Nonempty (ProjectiveGeneralLinearGroupAlgebras n K R ≃ₐ[R] MonoidAlgebra R (ProjectiveGeneralLinearGroups n K))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L19",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
@@ -2458,7 +2461,7 @@
       "sha256": "c18af21fe2839fd70ed968796ec15bb807da1412a21af97f78b1fb5954a23d4e",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isAssociative.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsAssociative (Catalogue.ProjectiveGeneralLinearGroupAlgebras n K R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{PGL}_n(K)]` is associative. -/\ntheorem isAssociative (R : Type*) [CommRing R] : IsAssociative (ProjectiveGeneralLinearGroupAlgebras n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L30",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L30",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
@@ -2566,7 +2569,7 @@
       "sha256": "a51392cfb0d8535734b2c6d1be778476ada64eaa2d20aee94bfabc0e5c91df65",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isCommutative_one.{u_1} (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsCommutative (Catalogue.ProjectiveGeneralLinearGroupAlgebras 1 K R)",
       "source": "/-- Let `K` be a field and `R` a commutative ring. Then the group algebra `R[PGL_1(K)]` is\ncommutative, since `PGL_1(K)` is a quotient of the abelian group `GL_1(K)`. -/\ntheorem isCommutative_one (R : Type*) [CommRing R] :\n    IsCommutative (ProjectiveGeneralLinearGroupAlgebras 1 K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L46",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
@@ -2690,7 +2693,7 @@
       "sha256": "b0519ff868c1885f41d06c4b53ee8503d1f7a239b863fc3bed0bb4d8a2abcc3d",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isFrobenius.{u_1} (n : ℕ) (K : Type) [Field K] [Finite K] (F : Type u_1)\n  [Field F] : Catalogue.Properties.IsFrobenius F (Catalogue.ProjectiveGeneralLinearGroupAlgebras n K F)",
       "source": "/-- Let `K` be a finite field, and let `F` be a field. Then the group algebra `F[\\mathrm{PGL}_n(K)]` is Frobenius, with the linear\nform taking the coefficient of `e_1`. -/\ntheorem isFrobenius [Finite K] (F : Type*) [Field F] : IsFrobenius F (ProjectiveGeneralLinearGroupAlgebras n K F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L41",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L41",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
@@ -2846,7 +2849,7 @@
       "sha256": "fd849292e7bd965cc242bd1017694e894233f8168160a2aec0d0d0d11e0d7055",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isSemisimple.{u_1} (n : ℕ) (K : Type) [Field K] [Finite K] (F : Type u_1)\n  [Field F] (h : ↑(Nat.card (Catalogue.ProjectiveGeneralLinearGroups n K)) ≠ 0) :\n  Catalogue.Properties.IsSemisimple (Catalogue.ProjectiveGeneralLinearGroupAlgebras n K F)",
       "source": "/-- Let `K` be a finite field, and let `F` be a field in which the order of the group `\\mathrm{PGL}_n(K)` is not zero. Then the\ngroup algebra `F[\\mathrm{PGL}_n(K)]` is semisimple, by Maschke's theorem. -/\ntheorem isSemisimple [Finite K] (F : Type*) [Field F] (h : (Nat.card (ProjectiveGeneralLinearGroups n K) : F) ≠ 0) :\n    IsSemisimple (ProjectiveGeneralLinearGroupAlgebras n K F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L34",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
@@ -2943,7 +2946,7 @@
       "sha256": "d48c56364dc94b19fed006607b0f655cce379ba01a680aa7a610d0fed924fef2",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isUnital.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1) [CommRing R] :\n  Catalogue.Properties.IsUnital (Catalogue.ProjectiveGeneralLinearGroupAlgebras n K R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{PGL}_n(K)]` is unital, with identity\n`e_1`. -/\ntheorem isUnital (R : Type*) [CommRing R] : Properties.IsUnital (ProjectiveGeneralLinearGroupAlgebras n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L25",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
@@ -3067,7 +3070,7 @@
       "sha256": "2ee1057d93ff369cd04b8edd103954a53b4ea12fc7e28c344afd32122bec6a88",
       "signature": "Catalogue.ProjectiveGeneralLinearGroupAlgebras.not_isCommutative.{u_1} (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n)\n  (R : Type u_1) [CommRing R] [Nontrivial R] :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.ProjectiveGeneralLinearGroupAlgebras n K R)",
       "source": "/-- Let `n ≥ 2`, let `K` be a field, and let `R` be a nonzero commutative ring. Then the group algebra\n`R[PGL_n(K)]` is not commutative. -/\ntheorem not_isCommutative (hn : 2 ≤ n) (R : Type*) [CommRing R] [Nontrivial R] :\n    ¬ IsCommutative (ProjectiveGeneralLinearGroupAlgebras n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L56",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroupAlgebras.lean#L56",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
@@ -3159,7 +3162,7 @@
       "sha256": "408f414a31447766498e6b3f025fd51f5c15815b5ded280d328bb54b8526dbf0",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups (n : ℕ) (K : Type) [Field K] : Type",
       "source": "/-- The projective general linear group `PGL_n(K) := GL_n(K)/Z(GL_n(K))` over the field `K`. -/\nabbrev ProjectiveGeneralLinearGroups (n : ℕ) (K : Type) [Field K] : Type :=\n  GL (Fin n) K ⧸ Subgroup.center (GL (Fin n) K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/ProjectiveGeneralLinearGroups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/ProjectiveGeneralLinearGroups.lean#L12",
       "used_by": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.algebraOf",
@@ -3176,7 +3179,8 @@
         "Catalogue.ProjectiveGeneralLinearGroups.isSolvableGroup_two",
         "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative",
         "Catalogue.ProjectiveGeneralLinearGroups.not_isSimpleGroup_one",
-        "Catalogue.ProjectiveGeneralLinearGroups.not_isSolvableGroup"
+        "Catalogue.ProjectiveGeneralLinearGroups.not_isSolvableGroup",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL"
       ],
       "uses": []
     },
@@ -3265,7 +3269,7 @@
       "sha256": "1be719833df94fa6e8753b0c2cd87e1754678a52625809413d1277890091e82f",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.isCommutative_one (K : Type) [Field K] :\n  Catalogue.Properties.IsCommutative (Catalogue.ProjectiveGeneralLinearGroups 1 K)",
       "source": "/-- The group `PGL_1(K)` is abelian. -/\ntheorem isCommutative_one : IsCommutative (ProjectiveGeneralLinearGroups 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L34",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups",
@@ -3408,7 +3412,7 @@
       "sha256": "3ca38b95303edaa5d2004c52d4588e2cef5a1082c2f9badfdd22fa91609cf088",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.isPerfectGroup (n : ℕ) (K : Type) [Field K] [Fintype K] [DecidableEq K]\n  (hn : 2 ≤ n) (hgcd : (Fintype.card K - 1).Coprime n) (hnq : ¬(n = 2 ∧ Fintype.card K = 2)) :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.ProjectiveGeneralLinearGroups n K)",
       "source": "/-- Let `K` be a finite field, `n ≥ 2`, `gcd(n, |K| - 1) = 1`, and `(n, |K|) ≠ (2, 2)`. Then `PGL_n(K)`\nis perfect: every determinant is an `n`-th power `λ^n`, so every class contains the matrix\n`λ^{-1} g` of determinant `1`, and `SL_n(K)` is perfect. -/\ntheorem isPerfectGroup [Fintype K] [DecidableEq K] (hn : 2 ≤ n)\n    (hgcd : Nat.Coprime (Fintype.card K - 1) n) (hnq : ¬ (n = 2 ∧ Fintype.card K = 2)) :\n    IsPerfectGroup (ProjectiveGeneralLinearGroups n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L116",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L116",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups",
@@ -3500,7 +3504,7 @@
       "sha256": "29f36324ddee3f1231300006caeb95c000a4e5fff5fe86ede543e62f0da313dc",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.isPerfectGroup_one (K : Type) [Field K] :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.ProjectiveGeneralLinearGroups 1 K)",
       "source": "/-- The trivial group `PGL_1(K)` is perfect. -/\ntheorem isPerfectGroup_one : IsPerfectGroup (ProjectiveGeneralLinearGroups 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L46",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups",
@@ -3592,7 +3596,7 @@
       "sha256": "4750f7ec408053cecbf7af60d6721293209c35a456059ec93d7134aeb098919f",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.isSolvableGroup_one (K : Type) [Field K] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.ProjectiveGeneralLinearGroups 1 K)",
       "source": "/-- The group `PGL_1(K)` is solvable. -/\ntheorem isSolvableGroup_one : IsSolvableGroup (ProjectiveGeneralLinearGroups 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L38",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups",
@@ -3700,7 +3704,7 @@
       "sha256": "b252eff081338d50ebd9cde00c04e9d39ca50d736619385eccc484fe8f3b75de",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.isSolvableGroup_two (K : Type) [Field K] [Fintype K] (hK : Fintype.card K ≤ 3) :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.ProjectiveGeneralLinearGroups 2 K)",
       "source": "/-- Let `K` be a finite field with at most three elements. Then `PGL_2(K)` is solvable, as a quotient\nof the solvable group `GL_2(K)`. -/\ntheorem isSolvableGroup_two [Fintype K] (hK : Fintype.card K ≤ 3) :\n    IsSolvableGroup (ProjectiveGeneralLinearGroups 2 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L84",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L84",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups",
@@ -3804,7 +3808,7 @@
       "sha256": "27ea6a7bebadd5314e1fa46512e557ad9e37c35de7001753e48396428b703981",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.ProjectiveGeneralLinearGroups n K)",
       "source": "/-- Let `n ≥ 2`. Then `PGL_n(K)` is not abelian. -/\ntheorem not_isCommutative (hn : 2 ≤ n) : ¬ IsCommutative (ProjectiveGeneralLinearGroups n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L80",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L80",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups",
@@ -3907,7 +3911,7 @@
       "sha256": "c433844fa87873dfe2c870b9cebffe4b262a5286774dc3e41933a847b3b80194",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.not_isSimpleGroup_one (K : Type) [Field K] :\n  ¬IsSimpleGroup (Catalogue.ProjectiveGeneralLinearGroups 1 K)",
       "source": "/-- The trivial group `PGL_1(K)` is not simple. -/\ntheorem not_isSimpleGroup_one : ¬ IsSimpleGroup (ProjectiveGeneralLinearGroups 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L42",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L42",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups"
@@ -4010,7 +4014,7 @@
       "sha256": "c512f4519fd59b8c60933afb13c961409bd795b2e333fa18a73bbdc2d07cd7bc",
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.not_isSolvableGroup (n : ℕ) (K : Type) [Field K] (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.ProjectiveGeneralLinearGroups n K)",
       "source": "/-- Let `n ≥ 3`. Then `PGL_n(K)` is not solvable: the image of the perfect group `SL_n(K)` is perfect\nand nontrivial. -/\ntheorem not_isSolvableGroup (hn : 3 ≤ n) : ¬ IsSolvableGroup (ProjectiveGeneralLinearGroups n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L95",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L95",
       "used_by": [],
       "uses": [
         "Catalogue.ProjectiveGeneralLinearGroups",
@@ -4046,7 +4050,7 @@
       "sha256": "3a4a9bdbf6560eb4c07060542e9b78865dabdf56aa979137272962e816ff22f6",
       "signature": "Catalogue.Properties.IsAssociative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `associative`: `(xy)z = x(yz)` for all `x, y, z ∈ A`, which is Lean's\n`Std.Associative` for the product of `A`. -/\ndef IsAssociative (A : Type*) [Mul A] : Prop :=\n  Std.Associative (fun x y : A => x * y)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L59",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Basic.lean#L59",
       "used_by": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isAssociative",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isAssociative",
@@ -4075,7 +4079,7 @@
       "sha256": "d9987f001b08752cc8faf5f7f070def34576cadbdce76615acf7dd441c961794",
       "signature": "Catalogue.Properties.IsCommutative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `commutative`: `xy = yx` for all `x, y ∈ A`, which is Mathlib's\n`IsMulCommutative A`. -/\ndef IsCommutative (A : Type*) [Mul A] : Prop :=\n  IsMulCommutative A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Basic.lean#L54",
       "used_by": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isCommutative_one",
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.not_isCommutative",
@@ -4125,7 +4129,7 @@
       "sha256": "3504641b7b4b49998ef07020bb26fb515fec2231aad6eb08489ff19f04274f2a",
       "signature": "Catalogue.Properties.IsCyclicGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is cyclic when it is generated by a single element. -/\ndef IsCyclicGroup (G : Type*) [Group G] : Prop := IsCyclic G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L12",
       "used_by": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields.isCyclicGroup_one",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCyclicGroup"
@@ -4265,7 +4269,7 @@
       "sha256": "3da35a563f165f8fe936058cf92c70d49c156fe43fda5c64fabd616057fbf19c",
       "signature": "Catalogue.Properties.IsFrobenius.{u_1, u_2} (F : Type u_1) (A : Type u_2) [Field F] [Mul A] [AddCommGroup A]\n  [_root_.Module F A] : Prop",
       "source": "/-- The property `frobenius` over a field `F`: `A` has finite dimension over `F`, and for some\nlinear form `φ : A → F` the bilinear form `(a, b) ↦ φ(ab)` is nondegenerate, so that `φ(ab) = 0`\nfor every `b` forces `a = 0` and `φ(ab) = 0` for every `a` forces `b = 0`. -/\ndef IsFrobenius (F A : Type*) [Field F] [Mul A] [AddCommGroup A] [Module F A] : Prop :=\n  Module.Finite F A ∧ ∃ φ : A →ₗ[F] F,\n    (∀ a : A, (∀ b : A, φ (a * b) = 0) → a = 0) ∧ ∀ b : A, (∀ a : A, φ (a * b) = 0) → b = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L125",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Basic.lean#L125",
       "used_by": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isFrobenius",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isFrobenius",
@@ -4294,7 +4298,7 @@
       "sha256": "4b38aae713c298ba9b0f7781315883cb2d88e44d435d2e34ecd5c6ded168d360",
       "signature": "Catalogue.Properties.IsNilpotentGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is nilpotent when its upper central series reaches the whole group. -/\ndef IsNilpotentGroup (G : Type*) [Group G] : Prop := Group.IsNilpotent G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L15",
       "used_by": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields.isNilpotentGroup_one",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isNilpotentGroup",
@@ -4324,7 +4328,7 @@
       "sha256": "3c19853854311589f0abfd5415a586d328f655fbc7438abee1789da266c70f64",
       "signature": "Catalogue.Properties.IsPerfectGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is perfect when its commutator subgroup is the whole group. -/\ndef IsPerfectGroup (G : Type*) [Group G] : Prop := Group.IsPerfect G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L31",
       "used_by": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields.isPerfectGroup_of_card_two",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isPerfectGroup_two",
@@ -4357,7 +4361,7 @@
       "sha256": "bdedc0249c52e2b5d570087f922a20212790e7d5f56542bf842e612c08aa45f9",
       "signature": "Catalogue.Properties.IsSemisimple.{u_1} (A : Type u_1) [Ring A] : Prop",
       "source": "/-- The property `semisimple` for associative algebras: as a left module over itself, `A` is a\ndirect sum of simple modules, which is Mathlib's `IsSemisimpleRing A`. For an algebra of finite\ndimension over a field this says that its Jacobson radical is zero, or that it is a finite product\nof matrix algebras over division algebras. -/\ndef IsSemisimple (A : Type*) [Ring A] : Prop :=\n  IsSemisimpleRing A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L146",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Basic.lean#L146",
       "used_by": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isSemisimple",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isSemisimple",
@@ -4386,7 +4390,7 @@
       "sha256": "2012db53de3d8fc8719affe9c850c811c0df7cb705ff793f97913b33de4f76d9",
       "signature": "Catalogue.Properties.IsSolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is solvable when its derived series reaches the trivial subgroup. -/\ndef IsSolvableGroup (G : Type*) [Group G] : Prop := Group.IsSolvable G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L18",
       "used_by": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_one",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_two",
@@ -4573,7 +4577,7 @@
       "sha256": "9a0eebacbcf35a89457b18738de1b9d7bb52d17cfc0a08c950150869cc42e9d5",
       "signature": "Catalogue.Properties.IsSupersolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is supersolvable when it has a finite series of subgroups normal in the whole group,\nfrom the trivial subgroup to the whole group, with cyclic successive quotients. -/\ndef IsSupersolvableGroup (G : Type*) [Group G] : Prop :=\n  ∃ (n : ℕ) (series : Fin (n + 1) → Subgroup G) (normal : ∀ i, (series i).Normal),\n    series 0 = ⊥ ∧ series (Fin.last n) = ⊤ ∧\n      ∀ i : Fin n,\n        letI := (normal i.castSucc).subgroupOf (series i.succ)\n        series i.castSucc ≤ series i.succ ∧\n          IsCyclic (series i.succ ⧸ (series i.castSucc).subgroupOf (series i.succ))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L21",
       "used_by": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields.isSupersolvableGroup_one",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSupersolvableGroup"
@@ -4601,13 +4605,548 @@
       "sha256": "3e0be17cb6bdfb8193dce78ca4bf528f06c889f829c9bebfa27fa38f617c4b69",
       "signature": "Catalogue.Properties.IsUnital.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `unital`: some element `e` of `A` is a two-sided identity, that is, `ex = x` and\n`xe = x` for every `x ∈ A`, which is Mathlib's `IsUnital A`. -/\ndef IsUnital (A : Type*) [Mul A] : Prop :=\n  _root_.IsUnital A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L49",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Basic.lean#L49",
       "used_by": [
         "Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.isUnital",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isUnital",
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isUnital"
       ],
       "uses": []
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+      "doc": "Let `K` be a finite field and `gcd(n, |K| - 1) = 1`. Then the center of `SL_n(K)` is trivial. ",
+      "external": [
+        {
+          "name": "Bot.bot",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.SpecialLinearGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.SpecialLinearGroup.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.Coprime",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Subgroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Subgroup.center",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Subgroup.instBot",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 112,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+      "private": false,
+      "sha256": "673d1f6ebe1c8ff12a55d8ebeca9a74916cbddafa8fefdb3dfbe940bd200f138",
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot {K : Type} [Field K] [Fintype K] {n : ℕ}\n  (hn : 0 < n) (hgcd : (Fintype.card K - 1).Coprime n) : Subgroup.center (Matrix.SpecialLinearGroup (Fin n) K) = ⊥",
+      "source": "/-- Let `K` be a finite field and `gcd(n, |K| - 1) = 1`. Then the center of `SL_n(K)` is trivial. -/\ntheorem center_SL_eq_bot {n : ℕ} (hn : 0 < n) (hgcd : Nat.Coprime (Fintype.card K - 1) n) :\n    Subgroup.center (SpecialLinearGroup (Fin n) K) = ⊥",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L112",
+      "used_by": [],
+      "uses": []
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+      "doc": "Let `n ≥ 3` and let `K` be a field with two elements. Then `GL_n(K)` is simple: every invertible\nmatrix over `K` has determinant `1` and the only scalar of `SL_n(K)` is `1`, so `GL_n(K) = SL_n(K)`\nis isomorphic to `PSL_n(K)`, which is simple. ",
+      "external": [
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsSimpleGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Units.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 200,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+      "private": false,
+      "sha256": "2c411f1c7105b85cdcba72d14d02c465eec22d88afc077d15c4be30abd4454be",
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two (n : ℕ) (K : Type) [Field K]\n  [Fintype K] (hn : 3 ≤ n) (hK : Fintype.card K = 2) : IsSimpleGroup (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
+      "source": "/-- Let `n ≥ 3` and let `K` be a field with two elements. Then `GL_n(K)` is simple: every invertible\nmatrix over `K` has determinant `1` and the only scalar of `SL_n(K)` is `1`, so `GL_n(K) = SL_n(K)`\nis isomorphic to `PSL_n(K)`, which is simple. -/\ntheorem isSimpleGroup_GL_of_card_two (hn : 3 ≤ n) (hK : Fintype.card K = 2) :\n    IsSimpleGroup (GeneralLinearGroupsOverFiniteFields n K)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L200",
+      "used_by": [],
+      "uses": [
+        "Catalogue.GeneralLinearGroupsOverFiniteFields"
+      ]
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+      "doc": "Let `K` be a finite field, `n ≥ 2`, `gcd(n, |K| - 1) = 1`, and `(n, |K|) ≠ (2, 2)`. Then\n`PGL_n(K)` is simple: it is the image of `SL_n(K)`, whose center is trivial, so it is a nontrivial\nimage of the simple group `PSL_n(K)`. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "IsSimpleGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.GeneralLinearGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.Coprime",
+          "origin": "lean"
+        },
+        {
+          "name": "Not",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "QuotientGroup.Quotient.group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Subgroup.center",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Subgroup.instNormalCenter",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Units.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 188,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+      "private": false,
+      "sha256": "8774421d3c90608175cfecbda543bb1823674d95089245a42166d35d62e4276a",
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL (n : ℕ) (K : Type) [Field K] [Fintype K]\n  (hn : 2 ≤ n) (hgcd : (Fintype.card K - 1).Coprime n) (hnq : ¬(n = 2 ∧ Fintype.card K = 2)) :\n  IsSimpleGroup (Catalogue.ProjectiveGeneralLinearGroups n K)",
+      "source": "/-- Let `K` be a finite field, `n ≥ 2`, `gcd(n, |K| - 1) = 1`, and `(n, |K|) ≠ (2, 2)`. Then\n`PGL_n(K)` is simple: it is the image of `SL_n(K)`, whose center is trivial, so it is a nontrivial\nimage of the simple group `PSL_n(K)`. -/\ntheorem isSimpleGroup_PGL (hn : 2 ≤ n) (hgcd : Nat.Coprime (Fintype.card K - 1) n)\n    (hnq : ¬ (n = 2 ∧ Fintype.card K = 2)) :\n    IsSimpleGroup (ProjectiveGeneralLinearGroups n K)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L188",
+      "used_by": [],
+      "uses": [
+        "Catalogue.ProjectiveGeneralLinearGroups"
+      ]
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL",
+      "doc": "Let `ι` have at least three elements and let `F` be a field. Then `PSL_ι(F)` is simple, by\nIwasawa's criterion. ",
+      "external": [
+        {
+          "name": "DecidableEq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsSimpleGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.ProjectiveSpecialLinearGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.SpecialLinearGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.SpecialLinearGroup.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "QuotientGroup.Quotient.group",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Subgroup.center",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Subgroup.instNormalCenter",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 73,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL",
+      "private": false,
+      "sha256": "619581ff7be054bc627ed4ac4671b9f920e054529c3235adae579660c765f3d1",
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL.{u_1, u_2} {ι : Type u_1} {F : Type u_2}\n  [Fintype ι] [DecidableEq ι] [Field F] (h3 : 3 ≤ Fintype.card ι) :\n  IsSimpleGroup (Matrix.ProjectiveSpecialLinearGroup ι F)",
+      "source": "/-- Let `ι` have at least three elements and let `F` be a field. Then `PSL_ι(F)` is simple, by\nIwasawa's criterion. -/\ntheorem isSimpleGroup_PSL (h3 : 3 ≤ Fintype.card ι) :\n    IsSimpleGroup (ProjectiveSpecialLinearGroup ι F)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L73",
+      "used_by": [],
+      "uses": []
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+      "doc": "Let `K` be a finite field, `n ≥ 2`, `gcd(n, |K| - 1) = 1`, and `(n, |K|) ≠ (2, 2)`. Then\n`SL_n(K)` is simple: its center is trivial, so it is isomorphic to `PSL_n(K)`, which is simple. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fintype.card",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "IsSimpleGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.SpecialLinearGroup.instGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.Coprime",
+          "origin": "lean"
+        },
+        {
+          "name": "Not",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 178,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+      "private": false,
+      "sha256": "552075aa865a8bd42c2ebbf66c0a816e692090f80d112e602be63d1de9e06f41",
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL (n : ℕ) (K : Type) [Field K] [Fintype K]\n  (hn : 2 ≤ n) (hgcd : (Fintype.card K - 1).Coprime n) (hnq : ¬(n = 2 ∧ Fintype.card K = 2)) :\n  IsSimpleGroup (Catalogue.SpecialLinearGroupsOverFiniteFields n K)",
+      "source": "/-- Let `K` be a finite field, `n ≥ 2`, `gcd(n, |K| - 1) = 1`, and `(n, |K|) ≠ (2, 2)`. Then\n`SL_n(K)` is simple: its center is trivial, so it is isomorphic to `PSL_n(K)`, which is simple. -/\ntheorem isSimpleGroup_SL (hn : 2 ≤ n) (hgcd : Nat.Coprime (Fintype.card K - 1) n)\n    (hnq : ¬ (n = 2 ∧ Fintype.card K = 2)) :\n    IsSimpleGroup (SpecialLinearGroupsOverFiniteFields n K)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L178",
+      "used_by": [],
+      "uses": [
+        "Catalogue.SpecialLinearGroupsOverFiniteFields"
+      ]
     },
     "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields": {
       "display_name": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields",
@@ -4646,7 +5185,7 @@
       "sha256": "eb44c2176b54ff6445d5f4ba7f4cab5993ebc78c5b7ae710d40db80cdb541b5c",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1) [CommRing R] :\n  Type u_1",
       "source": "/-- The group algebra `R[G]` of the special linear group `SL_n(K)` over a commutative ring `R`: the free `R`-module with basis `e_g` for the elements `g` of the group and the product `e_g e_h := e_{gh}`. -/\nabbrev SpecialLinearGroupAlgebrasOverFiniteFields (n : ℕ) (K : Type) [Field K] (R : Type*) [CommRing R] : Type _ :=\n  MonoidAlgebra R (SpecialLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L14",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L14",
       "used_by": [
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.algebraOf",
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isAssociative",
@@ -4737,7 +5276,7 @@
       "sha256": "7cad23f9eeaffe770830db7851149f6194351911d6582defa24331aebead9f1d",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.algebraOf.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] :\n  Nonempty\n    (Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields n K R ≃ₐ[R]\n      MonoidAlgebra R (Catalogue.SpecialLinearGroupsOverFiniteFields n K))",
       "source": "/-- Let `R` be a commutative ring. Then the algebra `R[\\mathrm{SL}_n(K)]` of record O000769 is, as an `R`-algebra,\nthe group algebra of the group `\\mathrm{SL}_n(K)` of record O000730. -/\ntheorem algebraOf (R : Type*) [CommRing R] :\n    Nonempty (SpecialLinearGroupAlgebrasOverFiniteFields n K R ≃ₐ[R] MonoidAlgebra R (SpecialLinearGroupsOverFiniteFields n K))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L18",
       "used_by": [],
       "uses": [
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields",
@@ -4801,7 +5340,7 @@
       "sha256": "e69e570aed46772359beecf9476ba59fbd10e464e446a9bee22919f6b609f5bb",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isAssociative.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsAssociative (Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields n K R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{SL}_n(K)]` is associative. -/\ntheorem isAssociative (R : Type*) [CommRing R] : IsAssociative (SpecialLinearGroupAlgebrasOverFiniteFields n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L29",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L29",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsAssociative",
@@ -4874,7 +5413,7 @@
       "sha256": "afcc1e54813e1c81dec44449995f869ad22090af7529ac0c1d2f97ebb7c67da6",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isCommutative_one.{u_1} (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsCommutative (Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields 1 K R)",
       "source": "/-- Let `K` be a field and `R` a commutative ring. Then the group algebra `R[SL_1(K)]` of the trivial\ngroup is commutative. -/\ntheorem isCommutative_one (R : Type*) [CommRing R] :\n    IsCommutative (SpecialLinearGroupAlgebrasOverFiniteFields 1 K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L45",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L45",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsCommutative",
@@ -4967,7 +5506,7 @@
       "sha256": "79f83d14866647f7019852139c42aa2f90b5be13f1905b466e3c72a8d59d6fe9",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isFrobenius.{u_1} (n : ℕ) (K : Type) [Field K] [Finite K]\n  (F : Type u_1) [Field F] :\n  Catalogue.Properties.IsFrobenius F (Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields n K F)",
       "source": "/-- Let `K` be a finite field, and let `F` be a field. Then the group algebra `F[\\mathrm{SL}_n(K)]` is Frobenius, with the linear\nform taking the coefficient of `e_1`. -/\ntheorem isFrobenius [Finite K] (F : Type*) [Field F] : IsFrobenius F (SpecialLinearGroupAlgebrasOverFiniteFields n K F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L40",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsFrobenius",
@@ -5084,7 +5623,7 @@
       "sha256": "04b8f958f07c65c6af31ceaf5d259a7962015ab809d147a1c6e5cb2022b4f82f",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isSemisimple.{u_1} (n : ℕ) (K : Type) [Field K] [Finite K]\n  (F : Type u_1) [Field F] (h : ↑(Nat.card (Catalogue.SpecialLinearGroupsOverFiniteFields n K)) ≠ 0) :\n  Catalogue.Properties.IsSemisimple (Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields n K F)",
       "source": "/-- Let `K` be a finite field, and let `F` be a field in which the order of the group `\\mathrm{SL}_n(K)` is not zero. Then the\ngroup algebra `F[\\mathrm{SL}_n(K)]` is semisimple, by Maschke's theorem. -/\ntheorem isSemisimple [Finite K] (F : Type*) [Field F] (h : (Nat.card (SpecialLinearGroupsOverFiniteFields n K) : F) ≠ 0) :\n    IsSemisimple (SpecialLinearGroupAlgebrasOverFiniteFields n K F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L33",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L33",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsSemisimple",
@@ -5149,7 +5688,7 @@
       "sha256": "3c39b5be513442e3a1df5f59a7c44b212be8a3d7c994c247b8bce555352c07f2",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isUnital.{u_1} (n : ℕ) (K : Type) [Field K] (R : Type u_1)\n  [CommRing R] : Catalogue.Properties.IsUnital (Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields n K R)",
       "source": "/-- Let `R` be a commutative ring. Then the group algebra `R[\\mathrm{SL}_n(K)]` is unital, with identity\n`e_1`. -/\ntheorem isUnital (R : Type*) [CommRing R] : Properties.IsUnital (SpecialLinearGroupAlgebrasOverFiniteFields n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L24",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsUnital",
@@ -5238,7 +5777,7 @@
       "sha256": "2c82e813ac5d1e7d7b6c4baa6b04a75086a32d7b085ab9d1e1eb48d853dff50b",
       "signature": "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.not_isCommutative.{u_1} (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n)\n  (R : Type u_1) [CommRing R] [Nontrivial R] :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields n K R)",
       "source": "/-- Let `n ≥ 2`, let `K` be a field, and let `R` be a nonzero commutative ring. Then the group algebra\n`R[SL_n(K)]` is not commutative. -/\ntheorem not_isCommutative (hn : 2 ≤ n) (R : Type*) [CommRing R] [Nontrivial R] :\n    ¬ IsCommutative (SpecialLinearGroupAlgebrasOverFiniteFields n K R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupAlgebrasOverFiniteFields.lean#L51",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsCommutative",
@@ -5287,8 +5826,9 @@
       "sha256": "aff9a2df8d7c3eaaa32252d1d61644ce1aabbaf305c7115c7babcf5257404a74",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields (n : ℕ) (K : Type) [Field K] : Type",
       "source": "/-- The special linear group `SL_n(K)` of the `n × n` matrices of determinant `1` over the field\n`K`. -/\nabbrev SpecialLinearGroupsOverFiniteFields (n : ℕ) (K : Type) [Field K] : Type :=\n  Matrix.SpecialLinearGroup (Fin n) K",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SpecialLinearGroupsOverFiniteFields.lean#L10",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/SpecialLinearGroupsOverFiniteFields.lean#L10",
       "used_by": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields",
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.algebraOf",
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isAssociative",
@@ -5360,7 +5900,7 @@
       "sha256": "be3d56f2e81195ae5c695fedb1f60131a8f1e55b528eebe1bd342a11caf43b5b",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isCommutative_one (K : Type) [Field K] :\n  Catalogue.Properties.IsCommutative (Catalogue.SpecialLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `SL_1(K)` is abelian. -/\ntheorem isCommutative_one : IsCommutative (SpecialLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L32",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsCommutative",
@@ -5416,7 +5956,7 @@
       "sha256": "9646fa4245a8ea5554741e732f9b5241f7782b225262ca6b841ef3c433bf7aca",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isNilpotentGroup_one (K : Type) [Field K] :\n  Catalogue.Properties.IsNilpotentGroup (Catalogue.SpecialLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `SL_1(K)` is nilpotent. -/\ntheorem isNilpotentGroup_one : IsNilpotentGroup (SpecialLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L36",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L36",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsNilpotentGroup",
@@ -5480,7 +6020,7 @@
       "sha256": "612b05c86619100a3cb9d0c0a73a9ec1241ff48ebb1506ac3da9f9dcd81775d6",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isPerfectGroup (n : ℕ) (K : Type) [Field K] (hn : 3 ≤ n) :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.SpecialLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 3`. Then `SL_n(K)` is perfect: every transvection `1 + c e_{ij}` is the commutator of\n`1 + c e_{ik}` and `1 + e_{kj}`, and the transvections generate `SL_n(K)`. -/\ntheorem isPerfectGroup (hn : 3 ≤ n) : IsPerfectGroup (SpecialLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L106",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsPerfectGroup",
@@ -5536,7 +6076,7 @@
       "sha256": "c03fb65ceb8d7710056c176bc0db3a70d27d03a1d95b84f57ede835ae6f06e2d",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isPerfectGroup_one (K : Type) [Field K] :\n  Catalogue.Properties.IsPerfectGroup (Catalogue.SpecialLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `SL_1(K)` is perfect. -/\ntheorem isPerfectGroup_one : IsPerfectGroup (SpecialLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L44",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L44",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsPerfectGroup",
@@ -5612,7 +6152,7 @@
       "sha256": "b63ffdc8ddb88d56f2e52ffb37c2bdbb495006ea69c782492491e882249fbe46",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isPerfectGroup_two (K : Type) [Field K] [Fintype K] [DecidableEq K]\n  (hK : 4 ≤ Fintype.card K) : Catalogue.Properties.IsPerfectGroup (Catalogue.SpecialLinearGroupsOverFiniteFields 2 K)",
       "source": "/-- Let `K` be a finite field with at least four elements. Then `SL_2(K)` is perfect: for `a ≠ 0`\nwith `a^2 ≠ 1`, every transvection is a commutator of a diagonal matrix and a transvection, and the\ntransvections generate `SL_2(K)`. -/\ntheorem isPerfectGroup_two [Fintype K] [DecidableEq K] (hK : 4 ≤ Fintype.card K) :\n    IsPerfectGroup (SpecialLinearGroupsOverFiniteFields 2 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L87",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L87",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsPerfectGroup",
@@ -5668,7 +6208,7 @@
       "sha256": "c0b538b5d76dd50861c031efe6e0d8e9269ab13be341e93c35383882d5e814d2",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isSolvableGroup_one (K : Type) [Field K] :\n  Catalogue.Properties.IsSolvableGroup (Catalogue.SpecialLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `SL_1(K)` is solvable. -/\ntheorem isSolvableGroup_one : IsSolvableGroup (SpecialLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L40",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsSolvableGroup",
@@ -5740,7 +6280,7 @@
       "sha256": "60ec21da859560eaf27372f2b02792b86ffcd2037c51f8bcf0346312b63238ba",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isSolvableGroup_two (K : Type) [Field K] [Fintype K]\n  (hK : Fintype.card K ≤ 3) : Catalogue.Properties.IsSolvableGroup (Catalogue.SpecialLinearGroupsOverFiniteFields 2 K)",
       "source": "/-- Let `K` be a finite field with at most three elements. Then `SL_2(K)` is solvable, by\ncomputation in `SL_2(𝔽_2)` and `SL_2(𝔽_3)`. -/\ntheorem isSolvableGroup_two [Fintype K] (hK : Fintype.card K ≤ 3) :\n    IsSolvableGroup (SpecialLinearGroupsOverFiniteFields 2 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L100",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L100",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsSolvableGroup",
@@ -5808,7 +6348,7 @@
       "sha256": "c8576d595a60eae9f30a27dc35401bc554b12ddab4ec39520ff2fd0ef534394d",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isCommutative (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.SpecialLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 2`. Then `SL_n(K)` is not abelian. -/\ntheorem not_isCommutative (hn : 2 ≤ n) : ¬ IsCommutative (SpecialLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L65",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L65",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsCommutative",
@@ -5884,7 +6424,7 @@
       "sha256": "c43e8fbccf6876e9478f99802fee963b874212674897819fabf55a0b9d3a65d4",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isNilpotentGroup (n : ℕ) (K : Type) [Field K] [Fintype K]\n  [DecidableEq K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsNilpotentGroup (Catalogue.SpecialLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 2` and let `K` be a finite field. Then `SL_n(K)` is not nilpotent. -/\ntheorem not_isNilpotentGroup [Fintype K] [DecidableEq K] (hn : 2 ≤ n) :\n    ¬ IsNilpotentGroup (SpecialLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L95",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L95",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsNilpotentGroup",
@@ -5948,7 +6488,7 @@
       "sha256": "be82855b8422ae8d23905d07051483b6a702633aab6f012be850380285406aad",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isSimpleGroup_one (K : Type) [Field K] :\n  ¬IsSimpleGroup (Catalogue.SpecialLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The trivial group `SL_1(K)` is not simple. -/\ntheorem not_isSimpleGroup_one : ¬ IsSimpleGroup (SpecialLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L48",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L48",
       "used_by": [],
       "uses": [
         "Catalogue.SpecialLinearGroupsOverFiniteFields"
@@ -6015,7 +6555,7 @@
       "sha256": "4a5cb357e02558d3a5a13f4ecda2b1c576f68a58506839bd2491968d40e98348",
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.not_isSolvableGroup (n : ℕ) (K : Type) [Field K] (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.SpecialLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 3`. Then `SL_n(K)` is not solvable, since it is perfect and nontrivial. -/\ntheorem not_isSolvableGroup (hn : 3 ≤ n) : ¬ IsSolvableGroup (SpecialLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L111",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L111",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsSolvableGroup",
@@ -6059,7 +6599,7 @@
       "sha256": "f1c659e0a5275e9f78d9302debc3efcff7575c213505c1ff508be70fc9fc6296",
       "signature": "OpenTanuki.Structures.Loop.{u_1} (L : Type u_1) : Type u_1",
       "source": "/-- A quasigroup with a two-sided identity. -/\nclass Loop (L : Type*) extends Quasigroup L, MulOneClass L",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Loop.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/Structures/Loop.lean#L18",
       "used_by": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isAssociative",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isCommutative_one",
@@ -6179,7 +6719,7 @@
       "sha256": "4738533233018888bc046e867d957ab4b8c63f639363e1035785228157ea0177",
       "signature": "OpenTanuki.Structures.Loop.instOfGroup.{u_1} {L : Type u_1} [Group L] : OpenTanuki.Structures.Loop L",
       "source": "/-- Every group is a loop with its existing multiplication and identity. -/\ninstance (priority := 100) [Group L] : Loop L where\n  toMulOneClass := inferInstance\n  ldiv a b := a⁻¹ * b\n  rdiv a b := a * b⁻¹\n  mul_ldiv a b := mul_inv_cancel_left a b\n  ldiv_mul a b := inv_mul_cancel_left a b\n  rdiv_mul a b := inv_mul_cancel_right a b\n  mul_rdiv a b := mul_inv_cancel_right a b",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Loop.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/Structures/Loop.lean#L25",
       "used_by": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isAssociative",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isCommutative_one",
@@ -6223,7 +6763,7 @@
       "sha256": "a3fd614724a127d7f650b5f285379fd4b52684f0193d0750c169a802bfe4d4f3",
       "signature": "OpenTanuki.Structures.Quasigroup.{u_1} (Q : Type u_1) : Type u_1",
       "source": "/-- A magma in which left and right multiplication have specified inverses. -/\nclass Quasigroup (Q : Type*) extends Mul Q where\n  ldiv : Q → Q → Q\n  rdiv : Q → Q → Q\n  mul_ldiv : ∀ a b, a * ldiv a b = b\n  ldiv_mul : ∀ a b, ldiv a (a * b) = b\n  rdiv_mul : ∀ a b, rdiv a b * b = a\n  mul_rdiv : ∀ a b, rdiv (a * b) b = a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Structures/Quasigroup.lean#L10",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/Structures/Quasigroup.lean#L10",
       "used_by": [
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isAssociative",
         "Catalogue.ProjectiveGeneralLinearGroupAlgebras.isCommutative_one",
@@ -6437,6 +6977,11 @@
     {
       "kind": "definition",
       "source": "def-gl",
+      "target": "gl-simple-f2"
+    },
+    {
+      "kind": "definition",
+      "source": "def-gl",
       "target": "gl-solvable-one"
     },
     {
@@ -6612,6 +7157,11 @@
     {
       "kind": "definition",
       "source": "def-pgl",
+      "target": "pgl-simple"
+    },
+    {
+      "kind": "definition",
+      "source": "def-pgl",
       "target": "pgl-solvable-one"
     },
     {
@@ -6753,6 +7303,11 @@
       "kind": "definition",
       "source": "def-sl",
       "target": "sl-perfect-two"
+    },
+    {
+      "kind": "definition",
+      "source": "def-sl",
+      "target": "sl-simple"
     },
     {
       "kind": "definition",
@@ -6899,6 +7454,15 @@
     {
       "kind": "proof",
       "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+        "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative"
+      ],
+      "source": "gl-not-abelian",
+      "target": "gl-simple-f2"
+    },
+    {
+      "kind": "proof",
+      "path": [
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSupersolvableGroup",
         "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSolvableGroup"
       ],
@@ -6935,11 +7499,77 @@
     {
       "kind": "proof",
       "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+        "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative"
+      ],
+      "source": "pgl-not-abelian",
+      "target": "pgl-simple"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL"
+      ],
+      "source": "psl-simple",
+      "target": "gl-simple-f2"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL"
+      ],
+      "source": "psl-simple",
+      "target": "pgl-simple"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL"
+      ],
+      "source": "psl-simple",
+      "target": "sl-simple"
+    },
+    {
+      "kind": "proof",
+      "path": [
         "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isCommutative_one",
         "Catalogue.SpecialLinearGroupsOverFiniteFields.isCommutative_one"
       ],
       "source": "sl-abelian",
       "target": "sl-alg-commutative"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot"
+      ],
+      "source": "sl-center-trivial",
+      "target": "gl-simple-f2"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot"
+      ],
+      "source": "sl-center-trivial",
+      "target": "pgl-simple"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot"
+      ],
+      "source": "sl-center-trivial",
+      "target": "sl-simple"
     }
   ],
   "lemmas": {
@@ -6953,7 +7583,7 @@
       "private": false,
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.exists_det_ne_one (n : ℕ) (K : Type) [Field K] [Fintype K] [DecidableEq K]\n  (hn : 1 ≤ n) (hK : 3 ≤ Fintype.card K) : ∃ g, Matrix.GeneralLinearGroup.det g ≠ 1",
       "source": "/-- Let `K` be a finite field with at least three elements. Then `GL_n(K)` contains the diagonal\nmatrix `diag(α, 1, …, 1)` of determinant `α ≠ 1`. -/\ntheorem exists_det_ne_one [Fintype K] [DecidableEq K] (hn : 1 ≤ n) (hK : 3 ≤ Fintype.card K) :\n    ∃ g : GL (Fin n) K, GeneralLinearGroup.det g ≠ 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L75"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L75"
     },
     "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_two": {
       "display_name": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_two",
@@ -6965,7 +7595,7 @@
       "private": false,
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.isSolvableGroup_two (K : Type) [Field K] [Fintype K]\n  (hK : Fintype.card K ≤ 3) : Catalogue.Properties.IsSolvableGroup (Catalogue.GeneralLinearGroupsOverFiniteFields 2 K)",
       "source": "/-- Let `K` be a finite field with at most three elements. Then `GL_2(K)` is solvable: `SL_2(K)` is\nsolvable, by computation in `SL_2(𝔽_2)` and `SL_2(𝔽_3)`, and the quotient `K^×` is abelian. -/\ntheorem isSolvableGroup_two [Fintype K] (hK : Fintype.card K ≤ 3) :\n    IsSolvableGroup (GeneralLinearGroupsOverFiniteFields 2 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L53"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L53"
     },
     "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative": {
       "display_name": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative",
@@ -6977,7 +7607,7 @@
       "private": false,
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 2`. Then `GL_n(K)` is not abelian: the transvections `1 + e_{12}` and `1 + e_{21}` do not\ncommute. -/\ntheorem not_isCommutative (hn : 2 ≤ n) : ¬ IsCommutative (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L24"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L24"
     },
     "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSolvableGroup": {
       "display_name": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSolvableGroup",
@@ -6989,7 +7619,7 @@
       "private": false,
       "signature": "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isSolvableGroup (n : ℕ) (K : Type) [Field K] (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
       "source": "/-- Let `n ≥ 3`. Then `GL_n(K)` is not solvable, since it contains the perfect group `SL_n(K)`. -/\ntheorem not_isSolvableGroup (hn : 3 ≤ n) : ¬ IsSolvableGroup (GeneralLinearGroupsOverFiniteFields n K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L59"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/GeneralLinearGroupsOverFiniteFields.lean#L59"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative",
@@ -7001,7 +7631,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isAssociative.{u_1, u_2} (R : Type u_1) (M : Type u_2)\n  [Semiring R] [Monoid M] : Catalogue.Properties.IsAssociative (MonoidAlgebra R M)",
       "source": "/-- For every semiring `R` and every monoid `M`, the monoid algebra `R[M]` is associative. -/\ntheorem monoidAlgebra_isAssociative (R M : Type*) [Semiring R] [Monoid M] :\n    IsAssociative (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L33"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L33"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative",
@@ -7013,7 +7643,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isCommutative.{u_1, u_2} (R : Type u_1) (M : Type u_2)\n  [CommSemiring R] [Monoid M] (h : ∀ (g h : M), g * h = h * g) : Catalogue.Properties.IsCommutative (MonoidAlgebra R M)",
       "source": "/-- For every commutative semiring `R` and every monoid `M` whose elements commute with each other,\nthe monoid algebra `R[M]` is commutative. -/\ntheorem monoidAlgebra_isCommutative (R M : Type*) [CommSemiring R] [Monoid M]\n    (h : ∀ g h : M, g * h = h * g) : IsCommutative (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L38"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L38"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isFrobenius": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isFrobenius",
@@ -7025,7 +7655,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isFrobenius.{u_1, u_2} (F : Type u_1) (G : Type u_2) [Field F]\n  [Group G] [Finite G] : Catalogue.Properties.IsFrobenius F (MonoidAlgebra F G)",
       "source": "/-- For every field `F` and every finite group `G`, the group algebra `F[G]` is Frobenius: for the\nlinear form `φ(x) := x_1` taking the coefficient of `e_1`, `φ(x e_{g⁻¹}) = x_g`, so `φ(xy) = 0` for\nevery `y` forces `x = 0`. -/\ntheorem monoidAlgebra_isFrobenius (F G : Type*) [Field F] [Group G] [Finite G] :\n    IsFrobenius F (MonoidAlgebra F G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L70"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L70"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isSemisimple": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isSemisimple",
@@ -7037,7 +7667,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isSemisimple.{u_1, u_2} (F : Type u_1) (G : Type u_2) [Field F]\n  [Group G] [Fintype G] (h : ↑(Fintype.card G) ≠ 0) : Catalogue.Properties.IsSemisimple (MonoidAlgebra F G)",
       "source": "/-- Maschke's theorem: for every field `F` and every finite group `G` whose order is not zero in\n`F`, the group algebra `F[G]` is semisimple. -/\ntheorem monoidAlgebra_isSemisimple (F G : Type*) [Field F] [Group G] [Fintype G]\n    (h : (Fintype.card G : F) ≠ 0) : IsSemisimple (MonoidAlgebra F G)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L56"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L56"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital",
@@ -7049,7 +7679,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_isUnital.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R]\n  [Monoid M] : Catalogue.Properties.IsUnital (MonoidAlgebra R M)",
       "source": "/-- For every semiring `R` and every monoid `M`, the monoid algebra `R[M]` is unital, with identity\n`e_1`. -/\ntheorem monoidAlgebra_isUnital (R M : Type*) [Semiring R] [Monoid M] :\n    Properties.IsUnital (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L27"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L27"
     },
     "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_not_isCommutative": {
       "display_name": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_not_isCommutative",
@@ -7061,7 +7691,7 @@
       "private": false,
       "signature": "Catalogue.GroupAndRepresentationAlgebras.monoidAlgebra_not_isCommutative.{u_1, u_2} (R : Type u_1) (M : Type u_2)\n  [Semiring R] [Nontrivial R] [Monoid M] {g h : M} (hgh : g * h ≠ h * g) :\n  ¬Catalogue.Properties.IsCommutative (MonoidAlgebra R M)",
       "source": "/-- For every nonzero semiring `R` and every monoid `M` with elements `g` and `h` such that\n`gh ≠ hg`, the monoid algebra `R[M]` is not commutative, since `e_g e_h = e_{gh}` and\n`e_h e_g = e_{hg}` are different basis elements. -/\ntheorem monoidAlgebra_not_isCommutative (R M : Type*) [Semiring R] [Nontrivial R] [Monoid M]\n    {g h : M} (hgh : g * h ≠ h * g) : ¬IsCommutative (MonoidAlgebra R M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L45"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/GroupAndRepresentationAlgebras.lean#L45"
     },
     "Catalogue.ProjectiveGeneralLinearGroups.mk_mul_ne": {
       "display_name": "Catalogue.ProjectiveGeneralLinearGroups.mk_mul_ne",
@@ -7073,7 +7703,19 @@
       "private": false,
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.mk_mul_ne (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  (Catalogue.ProjectiveGeneralLinearGroups.mk n K)\n        (Catalogue.Properties.GroupFamiliesMatrices.transvectionGL ⟨0, ⋯⟩ ⟨1, ⋯⟩ ⋯ 1) *\n      (Catalogue.ProjectiveGeneralLinearGroups.mk n K)\n        (Catalogue.Properties.GroupFamiliesMatrices.transvectionGL ⟨1, ⋯⟩ ⟨0, ⋯⟩ ⋯ 1) ≠\n    (Catalogue.ProjectiveGeneralLinearGroups.mk n K)\n        (Catalogue.Properties.GroupFamiliesMatrices.transvectionGL ⟨1, ⋯⟩ ⟨0, ⋯⟩ ⋯ 1) *\n      (Catalogue.ProjectiveGeneralLinearGroups.mk n K)\n        (Catalogue.Properties.GroupFamiliesMatrices.transvectionGL ⟨0, ⋯⟩ ⟨1, ⋯⟩ ⋯ 1)",
       "source": "/-- Let `n ≥ 2`. Then the images in `PGL_n(K)` of the transvections `E ≔ 1 + e_{12}` and\n`F ≔ 1 + e_{21}` do not commute: otherwise `FE = c EF` for a scalar `c`, and the entries `(1, 2)` and\n`(1, 1)` would give `1 = c` and `1 = 2c`. -/\ntheorem mk_mul_ne (hn : 2 ≤ n) :\n    mk n K (transvectionGL (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ (by simp [Fin.ext_iff]) 1) *\n        mk n K (transvectionGL (⟨1, by omega⟩ : Fin n) ⟨0, by omega⟩ (by simp [Fin.ext_iff]) 1) ≠\n      mk n K (transvectionGL (⟨1, by omega⟩ : Fin n) ⟨0, by omega⟩ (by simp [Fin.ext_iff]) 1) *\n        mk n K (transvectionGL (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩ (by simp [Fin.ext_iff]) 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L50"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L50"
+    },
+    "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative": {
+      "display_name": "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative",
+      "doc": "Let `n ≥ 2`. Then `PGL_n(K)` is not abelian. ",
+      "kind": "theorem",
+      "line": 80,
+      "module": "Catalogue.Properties.ProjectiveGeneralLinearGroups",
+      "name": "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative",
+      "private": false,
+      "signature": "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.ProjectiveGeneralLinearGroups n K)",
+      "source": "/-- Let `n ≥ 2`. Then `PGL_n(K)` is not abelian. -/\ntheorem not_isCommutative (hn : 2 ≤ n) : ¬ IsCommutative (ProjectiveGeneralLinearGroups n K)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L80"
     },
     "Catalogue.ProjectiveGeneralLinearGroups.subsingleton_one": {
       "display_name": "Catalogue.ProjectiveGeneralLinearGroups.subsingleton_one",
@@ -7085,7 +7727,7 @@
       "private": false,
       "signature": "Catalogue.ProjectiveGeneralLinearGroups.subsingleton_one (K : Type) [Field K] :\n  Subsingleton (Catalogue.ProjectiveGeneralLinearGroups 1 K)",
       "source": "/-- The group `PGL_1(K)` is trivial, since `GL_1(K)` is abelian and equals its center. -/\ninstance subsingleton_one : Subsingleton (ProjectiveGeneralLinearGroups 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L24"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveGeneralLinearGroups.lean#L24"
     },
     "Catalogue.Properties.GroupFamilies.IsCommutative.comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.IsCommutative.comm",
@@ -7097,7 +7739,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.IsCommutative.comm.{u_1} {G : Type u_1} [Group G]\n  (h : Catalogue.Properties.IsCommutative G) (a b : G) : a * b = b * a",
       "source": "/-- In an abelian group any two elements commute. -/\ntheorem IsCommutative.comm (h : IsCommutative G) : ∀ a b : G, a * b = b * a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L630"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L630"
     },
     "Catalogue.Properties.GroupFamilies.IsNilpotentGroup.of_injective": {
       "display_name": "Catalogue.Properties.GroupFamilies.IsNilpotentGroup.of_injective",
@@ -7109,7 +7751,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.IsNilpotentGroup.of_injective.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2}\n  [Group H] (f : H →* G) (hf : Function.Injective ⇑f) (h : Catalogue.Properties.IsNilpotentGroup G) :\n  Catalogue.Properties.IsNilpotentGroup H",
       "source": "/-- Let `f : H → G` be an injective homomorphism into a nilpotent group. Then `H` is nilpotent. -/\ntheorem IsNilpotentGroup.of_injective {H : Type*} [Group H] (f : H →* G)\n    (hf : Function.Injective f) (h : IsNilpotentGroup G) : IsNilpotentGroup H",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L494"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L494"
     },
     "Catalogue.Properties.GroupFamilies.IsSolvableGroup.of_injective": {
       "display_name": "Catalogue.Properties.GroupFamilies.IsSolvableGroup.of_injective",
@@ -7121,7 +7763,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.IsSolvableGroup.of_injective.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2}\n  [Group H] (f : H →* G) (hf : Function.Injective ⇑f) (h : Catalogue.Properties.IsSolvableGroup G) :\n  Catalogue.Properties.IsSolvableGroup H",
       "source": "/-- Let `f : H → G` be an injective homomorphism into a solvable group. Then `H` is solvable. -/\ntheorem IsSolvableGroup.of_injective {H : Type*} [Group H] (f : H →* G)\n    (hf : Function.Injective f) (h : IsSolvableGroup G) : IsSolvableGroup H",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L528"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L528"
     },
     "Catalogue.Properties.GroupFamilies.IsSolvableGroup.of_surjective": {
       "display_name": "Catalogue.Properties.GroupFamilies.IsSolvableGroup.of_surjective",
@@ -7133,7 +7775,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.IsSolvableGroup.of_surjective.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2}\n  [Group H] (f : G →* H) (hf : Function.Surjective ⇑f) (h : Catalogue.Properties.IsSolvableGroup G) :\n  Catalogue.Properties.IsSolvableGroup H",
       "source": "/-- Let `f : G → H` be a surjective homomorphism from a solvable group. Then `H` is solvable. -/\ntheorem IsSolvableGroup.of_surjective {H : Type*} [Group H] (f : G →* H)\n    (hf : Function.Surjective f) (h : IsSolvableGroup G) : IsSolvableGroup H",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L534"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L534"
     },
     "Catalogue.Properties.GroupFamilies.isCommutative_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.isCommutative_of_comm",
@@ -7145,7 +7787,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isCommutative_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsCommutative G",
       "source": "/-- Let `G` be a group whose elements commute. Then `G` is abelian. -/\ntheorem isCommutative_of_comm (hcomm : ∀ a b : G, a * b = b * a) : IsCommutative G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L626"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L626"
     },
     "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_comm",
@@ -7157,7 +7799,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isNilpotentGroup_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsNilpotentGroup G",
       "source": "/-- Let `G` be a commutative group. Then `G` is nilpotent. -/\ntheorem isNilpotentGroup_of_comm (hcomm : ∀ a b : G, a * b = b * a) : IsNilpotentGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L507"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L507"
     },
     "Catalogue.Properties.GroupFamilies.isPerfectGroup_of_subsingleton": {
       "display_name": "Catalogue.Properties.GroupFamilies.isPerfectGroup_of_subsingleton",
@@ -7169,7 +7811,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isPerfectGroup_of_subsingleton.{u_1} {G : Type u_1} [Group G] [Subsingleton G] :\n  Catalogue.Properties.IsPerfectGroup G",
       "source": "/-- Let `G` be a group with at most one element. Then `G` is perfect. -/\ntheorem isPerfectGroup_of_subsingleton [Subsingleton G] : IsPerfectGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L586"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L586"
     },
     "Catalogue.Properties.GroupFamilies.isSolvableGroup_of_comm": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSolvableGroup_of_comm",
@@ -7181,7 +7823,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSolvableGroup_of_comm.{u_1} {G : Type u_1} [Group G]\n  (hcomm : ∀ (a b : G), a * b = b * a) : Catalogue.Properties.IsSolvableGroup G",
       "source": "/-- Let `G` be a commutative group. Then `G` is solvable. -/\ntheorem isSolvableGroup_of_comm (hcomm : ∀ a b : G, a * b = b * a) : IsSolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L519"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L519"
     },
     "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_isCyclic": {
       "display_name": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_isCyclic",
@@ -7193,7 +7835,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.isSupersolvableGroup_of_isCyclic.{u_1} {G : Type u_1} [Group G] [IsCyclic G] :\n  Catalogue.Properties.IsSupersolvableGroup G",
       "source": "/-- Let `G` be a cyclic group. Then `G` is supersolvable. -/\ntheorem isSupersolvableGroup_of_isCyclic [IsCyclic G] : IsSupersolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L203"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L203"
     },
     "Catalogue.Properties.GroupFamilies.not_isCommutative_of_mul_ne": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isCommutative_of_mul_ne",
@@ -7205,7 +7847,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isCommutative_of_mul_ne.{u_1} {G : Type u_1} [Group G] {a b : G}\n  (h : a * b ≠ b * a) : ¬Catalogue.Properties.IsCommutative G",
       "source": "/-- Let `G` be a group with two elements that do not commute. Then `G` is not abelian. -/\ntheorem not_isCommutative_of_mul_ne {a b : G} (h : a * b ≠ b * a) : ¬ IsCommutative G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L622"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L622"
     },
     "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_not_isCommutative": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_not_isCommutative",
@@ -7217,7 +7859,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isCyclicGroup_of_not_isCommutative.{u_1} {G : Type u_1} [Group G]\n  (h : ¬Catalogue.Properties.IsCommutative G) : ¬Catalogue.Properties.IsCyclicGroup G",
       "source": "/-- Let `G` be a group that is not abelian. Then `G` is not cyclic. -/\ntheorem not_isCyclicGroup_of_not_isCommutative (h : ¬ IsCommutative G) : ¬ IsCyclicGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L618"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L618"
     },
     "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_hom": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_hom",
@@ -7229,7 +7871,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_hom.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2}\n  [Group H] (f : G →* H) (hcomm : ∀ (a b : H), a * b = b * a) {g : G} (hg : f g ≠ 1) :\n  ¬Catalogue.Properties.IsPerfectGroup G",
       "source": "/-- Let `f : G → H` be a homomorphism into a commutative group that maps some element to an element\nother than the identity. Then `G` is not perfect. -/\ntheorem not_isPerfectGroup_of_hom {H : Type*} [Group H] (f : G →* H)\n    (hcomm : ∀ a b : H, a * b = b * a) {g : G} (hg : f g ≠ 1) : ¬ IsPerfectGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L590"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L590"
     },
     "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_isSolvableGroup": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_isSolvableGroup",
@@ -7241,7 +7883,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isPerfectGroup_of_isSolvableGroup.{u_1} {G : Type u_1} [Group G] [Nontrivial G]\n  (h : Catalogue.Properties.IsSolvableGroup G) : ¬Catalogue.Properties.IsPerfectGroup G",
       "source": "/-- Let `G` be a nontrivial solvable group. Then `G` is not perfect. -/\ntheorem not_isPerfectGroup_of_isSolvableGroup [Nontrivial G] (h : IsSolvableGroup G) :\n    ¬ IsPerfectGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L609"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L609"
     },
     "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_hom": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_hom",
@@ -7253,7 +7895,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_hom.{u_1, u_2} {G : Type u_1} [Group G] {H : Type u_2} [Group H]\n  (f : G →* H) {g g' : G} (hg : g ≠ 1) (hfg : f g = 1) (hg' : f g' ≠ 1) : ¬IsSimpleGroup G",
       "source": "/-- Let `f : G → H` be a homomorphism that maps some `g ≠ 1` to the identity and some element to\nan element other than the identity. Then `G` is not simple. -/\ntheorem not_isSimpleGroup_of_hom {H : Type*} [Group H] (f : G →* H) {g g' : G} (hg : g ≠ 1)\n    (hfg : f g = 1) (hg' : f g' ≠ 1) : ¬ IsSimpleGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L565"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L565"
     },
     "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_isSolvableGroup": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_isSolvableGroup",
@@ -7265,7 +7907,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_isSolvableGroup.{u_1} {G : Type u_1} [Group G]\n  (h : Catalogue.Properties.IsSolvableGroup G) (hnc : ¬Catalogue.Properties.IsCommutative G) : ¬IsSimpleGroup G",
       "source": "/-- Let `G` be a solvable group that is not abelian. Then `G` is not simple, since a simple solvable\ngroup is abelian. -/\ntheorem not_isSimpleGroup_of_isSolvableGroup (h : IsSolvableGroup G) (hnc : ¬ IsCommutative G) :\n    ¬ IsSimpleGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L742"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L742"
     },
     "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_subsingleton": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_subsingleton",
@@ -7277,7 +7919,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSimpleGroup_of_subsingleton.{u_1} {G : Type u_1} [Group G] [Subsingleton G] :\n  ¬IsSimpleGroup G",
       "source": "/-- Let `G` be a group with at most one element. Then `G` is not simple. -/\ntheorem not_isSimpleGroup_of_subsingleton [Subsingleton G] : ¬ IsSimpleGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L555"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L555"
     },
     "Catalogue.Properties.GroupFamilies.not_isSupersolvableGroup_of_not_isSolvableGroup": {
       "display_name": "Catalogue.Properties.GroupFamilies.not_isSupersolvableGroup_of_not_isSolvableGroup",
@@ -7289,7 +7931,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamilies.not_isSupersolvableGroup_of_not_isSolvableGroup.{u_1} {G : Type u_1} [Group G]\n  (h : ¬Catalogue.Properties.IsSolvableGroup G) : ¬Catalogue.Properties.IsSupersolvableGroup G",
       "source": "/-- Let `G` be a group that is not solvable. Then `G` is not supersolvable. -/\ntheorem not_isSupersolvableGroup_of_not_isSolvableGroup (h : ¬ IsSolvableGroup G) :\n    ¬ IsSupersolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L614"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamilies.lean#L614"
     },
     "Catalogue.Properties.GroupFamiliesAffine.gl_one_comm": {
       "display_name": "Catalogue.Properties.GroupFamiliesAffine.gl_one_comm",
@@ -7301,7 +7943,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesAffine.gl_one_comm.{u_2} {K : Type u_2} [Field K] (a b : GL (Fin 1) K) : a * b = b * a",
       "source": "/-- Any two elements of `GL_1(K)` commute. -/\ntheorem gl_one_comm (a b : GL (Fin 1) K) : a * b = b * a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesAffine.lean#L182"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesAffine.lean#L182"
     },
     "Catalogue.Properties.GroupFamiliesAffine.isCyclic_gl_one": {
       "display_name": "Catalogue.Properties.GroupFamiliesAffine.isCyclic_gl_one",
@@ -7313,7 +7955,19 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesAffine.isCyclic_gl_one.{u_2} {K : Type u_2} [Field K] [Finite K] :\n  IsCyclic (GL (Fin 1) K)",
       "source": "/-- The group `GL_1(K)` of a finite field `K` is cyclic, since the determinant embeds it into the\ncyclic group `K^×`. -/\ntheorem isCyclic_gl_one [Finite K] : IsCyclic (GL (Fin 1) K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesAffine.lean#L189"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesAffine.lean#L189"
+    },
+    "Catalogue.Properties.GroupFamiliesLinear.commutator_SL_eq_top": {
+      "display_name": "Catalogue.Properties.GroupFamiliesLinear.commutator_SL_eq_top",
+      "doc": "Let `ι` have at least three elements and let `F` be a field. Then `SL_ι(F)` is perfect. ",
+      "kind": "theorem",
+      "line": 75,
+      "module": "Catalogue.Properties.Support.GroupFamiliesLinear",
+      "name": "Catalogue.Properties.GroupFamiliesLinear.commutator_SL_eq_top",
+      "private": false,
+      "signature": "Catalogue.Properties.GroupFamiliesLinear.commutator_SL_eq_top.{u_1, u_2} {ι : Type u_1} {F : Type u_2} [Fintype ι]\n  [DecidableEq ι] [Field F] (h3 : 3 ≤ Fintype.card ι) : commutator (Matrix.SpecialLinearGroup ι F) = ⊤",
+      "source": "/-- Let `ι` have at least three elements and let `F` be a field. Then `SL_ι(F)` is perfect. -/\ntheorem commutator_SL_eq_top (h3 : 3 ≤ Fintype.card ι) :\n    commutator (SpecialLinearGroup ι F) = ⊤",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L75"
     },
     "Catalogue.Properties.GroupFamiliesLinear.isPerfectGroup_SL": {
       "display_name": "Catalogue.Properties.GroupFamiliesLinear.isPerfectGroup_SL",
@@ -7325,7 +7979,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesLinear.isPerfectGroup_SL.{u_3} {K : Type u_3} [Field K] {n : ℕ} (hn : 3 ≤ n) :\n  Catalogue.Properties.IsPerfectGroup (Matrix.SpecialLinearGroup (Fin n) K)",
       "source": "/-- Let `n ≥ 3`. Then `SL_n(K)` is perfect. -/\ntheorem isPerfectGroup_SL {n : ℕ} (hn : 3 ≤ n) : IsPerfectGroup (SpecialLinearGroup (Fin n) K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L243"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L243"
     },
     "Catalogue.Properties.GroupFamiliesLinear.isSolvableGroup_GL_of_SL": {
       "display_name": "Catalogue.Properties.GroupFamiliesLinear.isSolvableGroup_GL_of_SL",
@@ -7337,7 +7991,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesLinear.isSolvableGroup_GL_of_SL.{u_3} {K : Type u_3} [Field K] {n : ℕ}\n  (h : Catalogue.Properties.IsSolvableGroup (Matrix.SpecialLinearGroup (Fin n) K)) :\n  Catalogue.Properties.IsSolvableGroup (GL (Fin n) K)",
       "source": "/-- Let `SL_n(K)` be solvable. Then `GL_n(K)` is solvable: the kernel of the determinant is\n`SL_n(K)`, and the image `K^×` is abelian. -/\ntheorem isSolvableGroup_GL_of_SL {n : ℕ} (h : IsSolvableGroup (SpecialLinearGroup (Fin n) K)) :\n    IsSolvableGroup (GL (Fin n) K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L284"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L284"
     },
     "Catalogue.Properties.GroupFamiliesLinear.isSolvableGroup_SL2_of_card_le_three": {
       "display_name": "Catalogue.Properties.GroupFamiliesLinear.isSolvableGroup_SL2_of_card_le_three",
@@ -7349,7 +8003,19 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesLinear.isSolvableGroup_SL2_of_card_le_three.{u_3} {K : Type u_3} [Field K] [Fintype K]\n  (h : Fintype.card K ≤ 3) : Catalogue.Properties.IsSolvableGroup (Matrix.SpecialLinearGroup (Fin 2) K)",
       "source": "/-- Let `K` be a finite field with at most three elements. Then `SL_2(K)` is solvable. -/\ntheorem isSolvableGroup_SL2_of_card_le_three [Fintype K] (h : Fintype.card K ≤ 3) :\n    IsSolvableGroup (SpecialLinearGroup (Fin 2) K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L217"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L217"
+    },
+    "Catalogue.Properties.GroupFamiliesLinear.nontrivial_SL": {
+      "display_name": "Catalogue.Properties.GroupFamiliesLinear.nontrivial_SL",
+      "doc": "Let `n ≥ 2`. Then `SL_n(K)` is nontrivial. ",
+      "kind": "theorem",
+      "line": 235,
+      "module": "Catalogue.Properties.Support.GroupFamiliesLinear",
+      "name": "Catalogue.Properties.GroupFamiliesLinear.nontrivial_SL",
+      "private": false,
+      "signature": "Catalogue.Properties.GroupFamiliesLinear.nontrivial_SL.{u_3} {K : Type u_3} [Field K] {n : ℕ} (hn : 2 ≤ n) :\n  Nontrivial (Matrix.SpecialLinearGroup (Fin n) K)",
+      "source": "/-- Let `n ≥ 2`. Then `SL_n(K)` is nontrivial. -/\ntheorem nontrivial_SL {n : ℕ} (hn : 2 ≤ n) : Nontrivial (SpecialLinearGroup (Fin n) K)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L235"
     },
     "Catalogue.Properties.GroupFamiliesLinear.not_isNilpotentGroup_SL": {
       "display_name": "Catalogue.Properties.GroupFamiliesLinear.not_isNilpotentGroup_SL",
@@ -7361,7 +8027,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesLinear.not_isNilpotentGroup_SL.{u_3} {K : Type u_3} [Field K] [Fintype K]\n  [DecidableEq K] {n : ℕ} (hn : 2 ≤ n) : ¬Catalogue.Properties.IsNilpotentGroup (Matrix.SpecialLinearGroup (Fin n) K)",
       "source": "/-- Let `n ≥ 2` and let `K` be a finite field. Then `SL_n(K)` is not nilpotent. -/\ntheorem not_isNilpotentGroup_SL [Fintype K] [DecidableEq K] {n : ℕ} (hn : 2 ≤ n) :\n    ¬ IsNilpotentGroup (SpecialLinearGroup (Fin n) K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L274"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L274"
     },
     "Catalogue.Properties.GroupFamiliesLinear.not_isSolvableGroup_SL": {
       "display_name": "Catalogue.Properties.GroupFamiliesLinear.not_isSolvableGroup_SL",
@@ -7373,7 +8039,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesLinear.not_isSolvableGroup_SL.{u_3} {K : Type u_3} [Field K] {n : ℕ} (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsSolvableGroup (Matrix.SpecialLinearGroup (Fin n) K)",
       "source": "/-- Let `n ≥ 3`. Then `SL_n(K)` is not solvable. -/\ntheorem not_isSolvableGroup_SL {n : ℕ} (hn : 3 ≤ n) :\n    ¬ IsSolvableGroup (SpecialLinearGroup (Fin n) K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L247"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesLinear.lean#L247"
     },
     "Catalogue.Properties.GroupFamiliesMatrices.transvectionGL_mul_ne": {
       "display_name": "Catalogue.Properties.GroupFamiliesMatrices.transvectionGL_mul_ne",
@@ -7385,7 +8051,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesMatrices.transvectionGL_mul_ne.{u_1, u_2} {n : Type u_1} [Fintype n] [DecidableEq n]\n  {K : Type u_2} [CommRing K] [Nontrivial K] (i j : n) (h : i ≠ j) :\n  Catalogue.Properties.GroupFamiliesMatrices.transvectionGL i j h 1 *\n      Catalogue.Properties.GroupFamiliesMatrices.transvectionGL j i ⋯ 1 ≠\n    Catalogue.Properties.GroupFamiliesMatrices.transvectionGL j i ⋯ 1 *\n      Catalogue.Properties.GroupFamiliesMatrices.transvectionGL i j h 1",
       "source": "/-- Let `i ≠ j` and let `K` be a nontrivial commutative ring. Then the elements `1 + e_{ij}` and\n`1 + e_{ji}` of `GL_n(K)` do not commute. -/\ntheorem transvectionGL_mul_ne [Nontrivial K] (i j : n) (h : i ≠ j) :\n    transvectionGL i j h (1 : K) * transvectionGL j i h.symm 1 ≠\n      transvectionGL j i h.symm 1 * transvectionGL i j h 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesMatrices.lean#L42"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesMatrices.lean#L42"
     },
     "Catalogue.Properties.GroupFamiliesMatrices.transvectionGL_val": {
       "display_name": "Catalogue.Properties.GroupFamiliesMatrices.transvectionGL_val",
@@ -7397,7 +8063,7 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesMatrices.transvectionGL_val.{u_1, u_2} {n : Type u_1} [Fintype n] [DecidableEq n]\n  {K : Type u_2} [CommRing K] (i j : n) (h : i ≠ j) (c : K) :\n  ↑(Catalogue.Properties.GroupFamiliesMatrices.transvectionGL i j h c) = Matrix.transvection i j c",
       "source": "/-- The matrix of the transvection `1 + c e_{ij}`. -/\n@[simp] theorem transvectionGL_val (i j : n) (h : i ≠ j) (c : K) :\n    (transvectionGL i j h c).val = transvection i j c",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesMatrices.lean#L22"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesMatrices.lean#L22"
     },
     "Catalogue.Properties.GroupFamiliesMatrices.transvection_apply": {
       "display_name": "Catalogue.Properties.GroupFamiliesMatrices.transvection_apply",
@@ -7409,7 +8075,79 @@
       "private": false,
       "signature": "Catalogue.Properties.GroupFamiliesMatrices.transvection_apply.{u_1, u_2} {n : Type u_1} [DecidableEq n] {K : Type u_2}\n  [CommRing K] (i j : n) (c : K) (k l : n) :\n  Matrix.transvection i j c k l = (if k = l then 1 else 0) + if i = k ∧ j = l then c else 0",
       "source": "/-- The entries of a transvection: `(1 + c e_{ij})_{kl} = δ_{kl} + c δ_{ki} δ_{lj}`. -/\ntheorem transvection_apply (i j : n) (c : K) (k l : n) :\n    transvection i j c k l = (if k = l then 1 else 0) + (if i = k ∧ j = l then c else 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/GroupFamiliesMatrices.lean#L27"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/GroupFamiliesMatrices.lean#L27"
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.SL_to_PGL_surjective": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.SL_to_PGL_surjective",
+      "doc": "The surjection `SL_n(K) → PGL_n(K)` when `gcd(n, |K| - 1) = 1`: every determinant is an `n`-th\npower `λ^n`, so every class of `PGL_n(K)` contains the matrix `λ^{-1} g` of determinant `1`. ",
+      "kind": "theorem",
+      "line": 142,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.SL_to_PGL_surjective",
+      "private": false,
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.SL_to_PGL_surjective {K : Type} [Field K] [Fintype K] {n : ℕ}\n  (hgcd : (Fintype.card K - 1).Coprime n) :\n  Function.Surjective ⇑((Catalogue.ProjectiveGeneralLinearGroups.mk n K).comp Matrix.SpecialLinearGroup.toGL)",
+      "source": "/-- The surjection `SL_n(K) → PGL_n(K)` when `gcd(n, |K| - 1) = 1`: every determinant is an `n`-th\npower `λ^n`, so every class of `PGL_n(K)` contains the matrix `λ^{-1} g` of determinant `1`. -/\ntheorem SL_to_PGL_surjective {n : ℕ} (hgcd : Nat.Coprime (Fintype.card K - 1) n) :\n    Function.Surjective ((ProjectiveGeneralLinearGroups.mk n K).comp\n      (SpecialLinearGroup.toGL : SpecialLinearGroup (Fin n) K →* GL (Fin n) K))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L142"
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four",
+      "doc": "The condition `n = 2 → |K| ≥ 4` from `gcd(n, |K| - 1) = 1` and `(n, |K|) ≠ (2, 2)`. ",
+      "kind": "theorem",
+      "line": 133,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four",
+      "private": false,
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four {K : Type} [Field K] [Fintype K] {n : ℕ}\n  (hgcd : (Fintype.card K - 1).Coprime n) (hnq : ¬(n = 2 ∧ Fintype.card K = 2)) : n = 2 → 4 ≤ Fintype.card K",
+      "source": "/-- The condition `n = 2 → |K| ≥ 4` from `gcd(n, |K| - 1) = 1` and `(n, |K|) ≠ (2, 2)`. -/\ntheorem card_ge_four {n : ℕ} (hgcd : Nat.Coprime (Fintype.card K - 1) n)\n    (hnq : ¬ (n = 2 ∧ Fintype.card K = 2)) : n = 2 → 4 ≤ Fintype.card K",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L133"
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+      "doc": "Let `K` be a finite field and `gcd(n, |K| - 1) = 1`. Then the center of `SL_n(K)` is trivial. ",
+      "kind": "theorem",
+      "line": 112,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+      "private": false,
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot {K : Type} [Field K] [Fintype K] {n : ℕ}\n  (hn : 0 < n) (hgcd : (Fintype.card K - 1).Coprime n) : Subgroup.center (Matrix.SpecialLinearGroup (Fin n) K) = ⊥",
+      "source": "/-- Let `K` be a finite field and `gcd(n, |K| - 1) = 1`. Then the center of `SL_n(K)` is trivial. -/\ntheorem center_SL_eq_bot {n : ℕ} (hn : 0 < n) (hgcd : Nat.Coprime (Fintype.card K - 1) n) :\n    Subgroup.center (SpecialLinearGroup (Fin n) K) = ⊥",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L112"
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.eq_one_of_pow_eq_one": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.eq_one_of_pow_eq_one",
+      "doc": "Let `K` be a finite field and `gcd(n, |K| - 1) = 1`. Then `r^n = 1` forces `r = 1` in `K`. ",
+      "kind": "theorem",
+      "line": 98,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.eq_one_of_pow_eq_one",
+      "private": false,
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.eq_one_of_pow_eq_one {K : Type} [Field K] [Fintype K] {n : ℕ}\n  (hn : 0 < n) (hgcd : (Fintype.card K - 1).Coprime n) {r : K} (hr : r ^ n = 1) : r = 1",
+      "source": "/-- Let `K` be a finite field and `gcd(n, |K| - 1) = 1`. Then `r^n = 1` forces `r = 1` in `K`. -/\ntheorem eq_one_of_pow_eq_one {n : ℕ} (hn : 0 < n) (hgcd : Nat.Coprime (Fintype.card K - 1) n)\n    {r : K} (hr : r ^ n = 1) : r = 1",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L98"
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+      "doc": "Let `n ≥ 2` and let `K` be a field with at least four elements if `n = 2`. Then `PSL_n(K)` is\nsimple. ",
+      "kind": "theorem",
+      "line": 83,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+      "private": false,
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin.{u_3} {K' : Type u_3} [Field K']\n  [Fintype K'] {n : ℕ} (hn : 2 ≤ n) (hK : n = 2 → 4 ≤ Fintype.card K') :\n  IsSimpleGroup (Matrix.ProjectiveSpecialLinearGroup (Fin n) K')",
+      "source": "/-- Let `n ≥ 2` and let `K` be a field with at least four elements if `n = 2`. Then `PSL_n(K)` is\nsimple. -/\ntheorem isSimpleGroup_PSL_fin {K' : Type*} [Field K'] [Fintype K'] {n : ℕ} (hn : 2 ≤ n)\n    (hK : n = 2 → 4 ≤ Fintype.card K') :\n    IsSimpleGroup (ProjectiveSpecialLinearGroup (Fin n) K')",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L83"
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective": {
+      "display_name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective",
+      "doc": "Let `G` be a group and `f : SL_n(K) → G` a surjective homomorphism onto a nontrivial group that\nkills the center. If `PSL_n(K)` is simple, then so is `G`. ",
+      "kind": "theorem",
+      "line": 122,
+      "module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "name": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective",
+      "private": false,
+      "signature": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective.{u_3} {K : Type} [Field K] {n : ℕ}\n  {G : Type u_3} [Group G] [Nontrivial G] [IsSimpleGroup (Matrix.ProjectiveSpecialLinearGroup (Fin n) K)]\n  (f : Matrix.SpecialLinearGroup (Fin n) K →* G) (hf : Function.Surjective ⇑f)\n  (hZ : Subgroup.center (Matrix.SpecialLinearGroup (Fin n) K) ≤ f.ker) : IsSimpleGroup G",
+      "source": "/-- Let `G` be a group and `f : SL_n(K) → G` a surjective homomorphism onto a nontrivial group that\nkills the center. If `PSL_n(K)` is simple, then so is `G`. -/\ntheorem isSimpleGroup_of_SL_surjective {n : ℕ} {G : Type*} [Group G] [Nontrivial G]\n    [IsSimpleGroup (ProjectiveSpecialLinearGroup (Fin n) K)] (f : SpecialLinearGroup (Fin n) K →* G)\n    (hf : Function.Surjective f) (hZ : Subgroup.center (SpecialLinearGroup (Fin n) K) ≤ f.ker) :\n    IsSimpleGroup G",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean#L122"
     },
     "Catalogue.Properties.SimpleGroups.nontrivial_of_not_isCommutative": {
       "display_name": "Catalogue.Properties.SimpleGroups.nontrivial_of_not_isCommutative",
@@ -7421,7 +8159,7 @@
       "private": false,
       "signature": "Catalogue.Properties.SimpleGroups.nontrivial_of_not_isCommutative.{u_1} {G : Type u_1} [Group G]\n  (h : ¬Catalogue.Properties.IsCommutative G) : Nontrivial G",
       "source": "/-- Let `G` be a group that is not abelian. Then `G` is nontrivial. -/\ntheorem nontrivial_of_not_isCommutative (h : ¬ IsCommutative G) : Nontrivial G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L136"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L136"
     },
     "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup": {
       "display_name": "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup",
@@ -7433,7 +8171,7 @@
       "private": false,
       "signature": "Catalogue.Properties.SimpleGroups.not_isSolvableGroup_of_isPerfectGroup.{u_1} {G : Type u_1} [Group G] [Nontrivial G]\n  (h : Catalogue.Properties.IsPerfectGroup G) : ¬Catalogue.Properties.IsSolvableGroup G",
       "source": "/-- Let `G` be a nontrivial perfect group. Then `G` is not solvable. -/\ntheorem not_isSolvableGroup_of_isPerfectGroup [Nontrivial G] (h : IsPerfectGroup G) :\n    ¬ IsSolvableGroup G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L24"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Support/SimpleGroups.lean#L24"
     },
     "Catalogue.SpecialLinearGroupsOverFiniteFields.exists_sq_ne_one": {
       "display_name": "Catalogue.SpecialLinearGroupsOverFiniteFields.exists_sq_ne_one",
@@ -7445,7 +8183,7 @@
       "private": false,
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.exists_sq_ne_one (K : Type) [Field K] [Fintype K] [DecidableEq K]\n  (hK : 4 ≤ Fintype.card K) : ∃ a, a ≠ 0 ∧ a ^ 2 ≠ 1",
       "source": "/-- A finite field with at least four elements has an element `a ≠ 0` with `a^2 ≠ 1`. -/\ntheorem exists_sq_ne_one [Fintype K] [DecidableEq K] (hK : 4 ≤ Fintype.card K) :\n    ∃ a : K, a ≠ 0 ∧ a ^ 2 ≠ 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L69"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L69"
     },
     "Catalogue.SpecialLinearGroupsOverFiniteFields.isCommutative_one": {
       "display_name": "Catalogue.SpecialLinearGroupsOverFiniteFields.isCommutative_one",
@@ -7457,7 +8195,7 @@
       "private": false,
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.isCommutative_one (K : Type) [Field K] :\n  Catalogue.Properties.IsCommutative (Catalogue.SpecialLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `SL_1(K)` is abelian. -/\ntheorem isCommutative_one : IsCommutative (SpecialLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L32"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L32"
     },
     "Catalogue.SpecialLinearGroupsOverFiniteFields.mul_ne": {
       "display_name": "Catalogue.SpecialLinearGroupsOverFiniteFields.mul_ne",
@@ -7469,7 +8207,7 @@
       "private": false,
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.mul_ne (n : ℕ) (K : Type) [Field K] (hn : 2 ≤ n) :\n  Matrix.SpecialLinearGroup.transvection ⋯ 1 * Matrix.SpecialLinearGroup.transvection ⋯ 1 ≠\n    Matrix.SpecialLinearGroup.transvection ⋯ 1 * Matrix.SpecialLinearGroup.transvection ⋯ 1",
       "source": "/-- Let `n ≥ 2`. Then the transvections `1 + e_{12}` and `1 + e_{21}` of `SL_n(K)` do not commute. -/\ntheorem mul_ne (hn : 2 ≤ n) :\n    SpecialLinearGroup.transvection (F := K) (i := (⟨0, by omega⟩ : Fin n)) (j := ⟨1, by omega⟩)\n        (by simp [Fin.ext_iff]) 1 *\n      SpecialLinearGroup.transvection (i := ⟨1, by omega⟩) (j := ⟨0, by omega⟩)\n        (by simp [Fin.ext_iff]) 1 ≠\n    SpecialLinearGroup.transvection (F := K) (i := (⟨1, by omega⟩ : Fin n)) (j := ⟨0, by omega⟩)\n        (by simp [Fin.ext_iff]) 1 *\n      SpecialLinearGroup.transvection (i := ⟨0, by omega⟩) (j := ⟨1, by omega⟩)\n        (by simp [Fin.ext_iff]) 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L52"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L52"
     },
     "Catalogue.SpecialLinearGroupsOverFiniteFields.subsingleton_one": {
       "display_name": "Catalogue.SpecialLinearGroupsOverFiniteFields.subsingleton_one",
@@ -7481,7 +8219,7 @@
       "private": false,
       "signature": "Catalogue.SpecialLinearGroupsOverFiniteFields.subsingleton_one (K : Type) [Field K] :\n  Subsingleton (Catalogue.SpecialLinearGroupsOverFiniteFields 1 K)",
       "source": "/-- The group `SL_1(K)` is trivial: a `1 × 1` matrix of determinant `1` is the identity. -/\ninstance subsingleton_one : Subsingleton (SpecialLinearGroupsOverFiniteFields 1 K)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L22"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverFiniteFields.lean#L22"
     }
   },
   "nodes": [
@@ -9720,6 +10458,209 @@
       "witness_type": "∀ (n : ℕ) (K : Type) [inst : Field.{0} K],\n  LE.le.{0} 2 n →\n    ∀ (R : Type u_1) [inst_1 : CommRing.{u_1} R] [Nontrivial.{u_1} R],\n      ¬Catalogue.Properties.IsCommutative.{u_1} (Catalogue.ProjectiveGeneralLinearGroupAlgebras.{u_1} n K R)"
     },
     {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "psl-simple",
+      "informal": "Let $\\iota$ be a finite set with at least three elements and let $K$ be a field. Then $\\mathrm{PSL}_\\iota(K)$ is simple, by Iwasawa's criterion for its action on the projective space of $K^\\iota$: the subgroups $\\{A : (A - 1)K^\\iota \\subseteq \\langle v \\rangle\\}$ are abelian, permuted by conjugation as the points are, and generate, and $\\mathrm{SL}_\\iota(K)$ is perfect.",
+      "lemmas": [
+        "Catalogue.Properties.GroupFamiliesLinear.commutator_SL_eq_top"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL",
+      "statement_declaration": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL",
+      "statement_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "statement_sha256": "619581ff7be054bc627ed4ac4671b9f920e054529c3235adae579660c765f3d1",
+      "statement_type": "∀ {ι : Type u_1} {F : Type u_2} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] [inst_2 : Field.{u_2} F],\n  LE.le.{0} 3 (Fintype.card.{u_1} ι) → IsSimpleGroup.{max u_2 u_1} (Matrix.ProjectiveSpecialLinearGroup.{u_1, u_2} ι F)",
+      "status": "proved",
+      "title": "PSL is simple in dimension at least three",
+      "witness": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL",
+      "witness_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "witness_type": "∀ {ι : Type u_1} {F : Type u_2} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] [inst_2 : Field.{u_2} F],\n  LE.le.{0} 3 (Fintype.card.{u_1} ι) → IsSimpleGroup.{max u_2 u_1} (Matrix.ProjectiveSpecialLinearGroup.{u_1, u_2} ι F)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "sl-center-trivial",
+      "informal": "Let $K$ be a finite field, $n \\geq 1$, and $\\gcd(n, |K| - 1) = 1$. Then the center of $\\mathrm{SL}_n(K)$ is trivial, since $1$ is the only $n$-th root of unity in $K$.",
+      "lemmas": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.eq_one_of_pow_eq_one"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+      "statement_declaration": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+      "statement_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "statement_sha256": "673d1f6ebe1c8ff12a55d8ebeca9a74916cbddafa8fefdb3dfbe940bd200f138",
+      "statement_type": "∀ {K : Type} [inst : Field.{0} K] [inst_1 : Fintype.{0} K] {n : ℕ},\n  LT.lt.{0} 0 n →\n    (HSub.hSub.{0, 0, 0} (Fintype.card.{0} K) 1).Coprime n →\n      Eq.{1} (Subgroup.center.{0} (Matrix.SpecialLinearGroup.{0, 0} (Fin n) K)) Bot.bot.{0}",
+      "status": "proved",
+      "title": "Trivial center of SL when gcd(n, q - 1) = 1",
+      "witness": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+      "witness_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "witness_type": "∀ {K : Type} [inst : Field.{0} K] [inst_1 : Fintype.{0} K] {n : ℕ},\n  LT.lt.{0} 0 n →\n    (HSub.hSub.{0, 0, 0} (Fintype.card.{0} K) 1).Coprime n →\n      Eq.{1} (Subgroup.center.{0} (Matrix.SpecialLinearGroup.{0, 0} (Fin n) K)) Bot.bot.{0}"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "O000730"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "sl-simple",
+      "informal": "Let $K$ be a finite field, $n \\geq 2$, $\\gcd(n, |K| - 1) = 1$, and $(n, |K|) \\neq (2, 2)$. Then $\\mathrm{SL}_n(K)$ is simple, since its center is trivial and $\\mathrm{PSL}_n(K)$ is simple.",
+      "lemmas": [
+        "Catalogue.Properties.GroupFamiliesLinear.nontrivial_SL",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+        "Catalogue.SpecialLinearGroupsOverFiniteFields"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+      "statement_declaration": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+      "statement_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "statement_sha256": "552075aa865a8bd42c2ebbf66c0a816e692090f80d112e602be63d1de9e06f41",
+      "statement_type": "∀ (n : ℕ) (K : Type) [inst : Field.{0} K] [inst_1 : Fintype.{0} K],\n  LE.le.{0} 2 n →\n    (HSub.hSub.{0, 0, 0} (Fintype.card.{0} K) 1).Coprime n →\n      ¬(Eq.{1} n 2 ∧ Eq.{1} (Fintype.card.{0} K) 2) →\n        IsSimpleGroup.{0} (Catalogue.SpecialLinearGroupsOverFiniteFields n K)",
+      "status": "proved",
+      "title": "SL_n(q) is simple when gcd(n, q - 1) = 1",
+      "witness": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL",
+      "witness_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "witness_type": "∀ (n : ℕ) (K : Type) [inst : Field.{0} K] [inst_1 : Fintype.{0} K],\n  LE.le.{0} 2 n →\n    (HSub.hSub.{0, 0, 0} (Fintype.card.{0} K) 1).Coprime n →\n      ¬(Eq.{1} n 2 ∧ Eq.{1} (Fintype.card.{0} K) 2) →\n        IsSimpleGroup.{0} (Catalogue.SpecialLinearGroupsOverFiniteFields n K)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "O000732"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "pgl-simple",
+      "informal": "Let $K$ be a finite field, $n \\geq 2$, $\\gcd(n, |K| - 1) = 1$, and $(n, |K|) \\neq (2, 2)$. Then $\\mathrm{PGL}_n(K)$ is simple: every determinant is an $n$-th power, so $\\mathrm{PGL}_n(K)$ is the image of $\\mathrm{SL}_n(K) \\cong \\mathrm{PSL}_n(K)$.",
+      "lemmas": [
+        "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.SL_to_PGL_surjective",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective",
+        "Catalogue.Properties.SimpleGroups.nontrivial_of_not_isCommutative"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.ProjectiveGeneralLinearGroups",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+      "statement_declaration": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+      "statement_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "statement_sha256": "8774421d3c90608175cfecbda543bb1823674d95089245a42166d35d62e4276a",
+      "statement_type": "∀ (n : ℕ) (K : Type) [inst : Field.{0} K] [inst_1 : Fintype.{0} K],\n  LE.le.{0} 2 n →\n    (HSub.hSub.{0, 0, 0} (Fintype.card.{0} K) 1).Coprime n →\n      ¬(Eq.{1} n 2 ∧ Eq.{1} (Fintype.card.{0} K) 2) → IsSimpleGroup.{0} (Catalogue.ProjectiveGeneralLinearGroups n K)",
+      "status": "proved",
+      "title": "PGL_n(q) is simple when gcd(n, q - 1) = 1",
+      "witness": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL",
+      "witness_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "witness_type": "∀ (n : ℕ) (K : Type) [inst : Field.{0} K] [inst_1 : Fintype.{0} K],\n  LE.le.{0} 2 n →\n    (HSub.hSub.{0, 0, 0} (Fintype.card.{0} K) 1).Coprime n →\n      ¬(Eq.{1} n 2 ∧ Eq.{1} (Fintype.card.{0} K) 2) → IsSimpleGroup.{0} (Catalogue.ProjectiveGeneralLinearGroups n K)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "O000729"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "gl-simple-f2",
+      "informal": "Let $n \\geq 3$ and let $K$ be a field with two elements. Then $\\mathrm{GL}_n(K)$ is simple, since it equals $\\mathrm{SL}_n(K)$, whose center is trivial.",
+      "lemmas": [
+        "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective",
+        "Catalogue.Properties.SimpleGroups.nontrivial_of_not_isCommutative"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.GeneralLinearGroupsOverFiniteFields",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/ProjectiveSpecialLinearSimplicity.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+      "statement_declaration": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+      "statement_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "statement_sha256": "2c411f1c7105b85cdcba72d14d02c465eec22d88afc077d15c4be30abd4454be",
+      "statement_type": "∀ (n : ℕ) (K : Type) [inst : Field.{0} K] [inst_1 : Fintype.{0} K],\n  LE.le.{0} 3 n → Eq.{1} (Fintype.card.{0} K) 2 → IsSimpleGroup.{0} (Catalogue.GeneralLinearGroupsOverFiniteFields n K)",
+      "status": "proved",
+      "title": "GL_n(2) is simple for n at least three",
+      "witness": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two",
+      "witness_module": "Catalogue.Properties.ProjectiveSpecialLinearSimplicity",
+      "witness_type": "∀ (n : ℕ) (K : Type) [inst : Field.{0} K] [inst_1 : Fintype.{0} K],\n  LE.le.{0} 3 n → Eq.{1} (Fintype.card.{0} K) 2 → IsSimpleGroup.{0} (Catalogue.GeneralLinearGroupsOverFiniteFields n K)"
+    },
+    {
       "axioms": [],
       "catalogue": [],
       "certificate": null,
@@ -10192,6 +11133,66 @@
         "Catalogue.ProjectiveGeneralLinearGroups.mk",
         "Catalogue.ProjectiveGeneralLinearGroups.mk._proof_1",
         "Catalogue.Properties.GroupFamilies.IsSolvableGroup.of_surjective"
+      ]
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two": {
+      "type_references": [
+        "Catalogue.GeneralLinearGroupsOverFiniteFields"
+      ],
+      "value_references": [
+        "Catalogue.GeneralLinearGroupsOverFiniteFields",
+        "Catalogue.GeneralLinearGroupsOverFiniteFields.not_isCommutative",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two._proof_1",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two._proof_2",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_GL_of_card_two._proof_3",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective",
+        "Catalogue.Properties.SimpleGroups.nontrivial_of_not_isCommutative",
+        "OpenTanuki.Structures.Loop.instOfGroup",
+        "OpenTanuki.Structures.Loop.toMulOneClass"
+      ]
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PGL": {
+      "type_references": [
+        "Catalogue.ProjectiveGeneralLinearGroups"
+      ],
+      "value_references": [
+        "Catalogue.ProjectiveGeneralLinearGroups",
+        "Catalogue.ProjectiveGeneralLinearGroups.mk",
+        "Catalogue.ProjectiveGeneralLinearGroups.not_isCommutative",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.SL_to_PGL_surjective",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL._proof_1",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective",
+        "Catalogue.Properties.SimpleGroups.nontrivial_of_not_isCommutative",
+        "OpenTanuki.Structures.Loop.instOfGroup",
+        "OpenTanuki.Structures.Loop.toMulOneClass"
+      ]
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin": {
+      "type_references": [],
+      "value_references": [
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin._proof_1"
+      ]
+    },
+    "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL": {
+      "type_references": [
+        "Catalogue.SpecialLinearGroupsOverFiniteFields"
+      ],
+      "value_references": [
+        "Catalogue.Properties.GroupFamiliesLinear.nontrivial_SL",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.card_ge_four",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.center_SL_eq_bot",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_PSL_fin",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_SL._proof_1",
+        "Catalogue.Properties.ProjectiveSpecialLinearSimplicity.isSimpleGroup_of_SL_surjective",
+        "Catalogue.SpecialLinearGroupsOverFiniteFields",
+        "OpenTanuki.Structures.Loop.instOfGroup",
+        "OpenTanuki.Structures.Loop.toMulOneClass"
       ]
     },
     "Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.isCommutative_one": {

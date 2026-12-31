@@ -29,11 +29,15 @@
    "Catalogue.Properties.GeneralLinearGroupsOverFiniteFields",
    "Catalogue.Properties.SpecialLinearGroupsOverFiniteFields",
    "Catalogue.MinusTypeOrthogonalGroupsOverFiniteFields",
-   "Catalogue.Properties.MinusTypeOrthogonalGroupsOverFiniteFields"
+   "Catalogue.Properties.MinusTypeOrthogonalGroupsOverFiniteFields",
+   "Catalogue.Properties.UnitaryGroupsNonnilpotent",
+   "Catalogue.Properties.MinusTypeOrthogonalPlane",
+   "Catalogue.Properties.MinusTypeOrthogonalNonsolvable",
+   "Catalogue.Properties.SymplecticGroupSp4F2Sign"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -183,7 +187,7 @@
   },
   {
    "id": "sp-solvable-one",
-   "title": "Sp_2(K) is solvable for |K| ≤ 3",
+   "title": "Sp_2(K) is solvable for |K| \u2264 3",
    "informal": "Let $K$ be a finite field with at most three elements. Then $\\mathrm{Sp}_2(K)$ is solvable, as a subgroup of $\\mathrm{GL}_2(K)$.",
    "statement": "Catalogue.SymplecticGroupsOverFiniteFields.isSolvableGroup_one",
    "catalogue": [
@@ -197,7 +201,7 @@
   },
   {
    "id": "sp-not-solvable",
-   "title": "Sp_{2n}(K) is not solvable for n ≥ 2",
+   "title": "Sp_{2n}(K) is not solvable for n \u2265 2",
    "informal": "Let $K$ be a finite field and $n \\geq 2$. Then $\\mathrm{Sp}_{2n}(K)$ is not solvable.",
    "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup",
    "catalogue": [
@@ -211,7 +215,7 @@
   },
   {
    "id": "sp-not-solvable-gl",
-   "title": "Sp_{2n}(K) is not solvable for n ≥ 3",
+   "title": "Sp_{2n}(K) is not solvable for n \u2265 3",
    "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{Sp}_{2n}(K)$ is not solvable, since it contains $\\mathrm{GL}_n(K)$.",
    "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup_of_three_le",
    "sources": [
@@ -222,7 +226,7 @@
   },
   {
    "id": "sp-not-solvable-two",
-   "title": "Sp_4(K) is not solvable for |K| ≥ 4",
+   "title": "Sp_4(K) is not solvable for |K| \u2265 4",
    "informal": "Let $K$ be a finite field with at least four elements. Then $\\mathrm{Sp}_4(K)$ is not solvable, since it contains $\\mathrm{SL}_2(K)$ through $\\mathrm{GL}_2(K)$.",
    "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup_two",
    "sources": [
@@ -233,7 +237,7 @@
   },
   {
    "id": "sp-not-solvable-small",
-   "title": "Sp_4(K) is not solvable for |K| ≤ 3",
+   "title": "Sp_4(K) is not solvable for |K| \u2264 3",
    "informal": "Let $K$ be a finite field with two or three elements. Then $\\mathrm{Sp}_4(K)$ is not solvable, since it contains a perfect subgroup certified by commutator words.",
    "statement": "Catalogue.SymplecticGroupsOverFiniteFields.not_isSolvableGroup_two_small",
    "sources": [
@@ -272,7 +276,7 @@
   },
   {
    "id": "oplus-not-abelian",
-   "title": "O^+_{2n}(K) is not abelian for n ≥ 2",
+   "title": "O^+_{2n}(K) is not abelian for n \u2265 2",
    "informal": "Let $K$ be a field and $n \\geq 2$. Then $\\mathrm{O}^+_{2n}(K)$ is not abelian, since it contains $\\mathrm{GL}_n(K)$.",
    "statement": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields.not_isCommutative",
    "catalogue": [
@@ -286,7 +290,7 @@
   },
   {
    "id": "oplus-not-solvable",
-   "title": "O^+_{2n}(K) is not solvable for n ≥ 3",
+   "title": "O^+_{2n}(K) is not solvable for n \u2265 3",
    "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{O}^+_{2n}(K)$ is not solvable, since it contains $\\mathrm{GL}_n(K)$.",
    "statement": "Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields.not_isSolvableGroup",
    "catalogue": [
@@ -314,7 +318,7 @@
   },
   {
    "id": "u-not-abelian",
-   "title": "U_n(q) is not abelian for n ≥ 2",
+   "title": "U_n(q) is not abelian for n \u2265 2",
    "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, and let $n \\geq 2$. Then $\\mathrm{U}_n(q)$ is not abelian, since $\\mathrm{diag}(\\lambda, 1, \\ldots, 1)$ for an element $\\lambda \\neq 1$ with $\\lambda^{q+1} = 1$ does not commute with the permutation matrix of $(1\\,2)$.",
    "statement": "Catalogue.UnitaryGroupsOverFiniteFields.not_isCommutative",
    "catalogue": [
@@ -342,7 +346,7 @@
   },
   {
    "id": "u-not-cyclic",
-   "title": "U_n(q) is not cyclic for n ≥ 2",
+   "title": "U_n(q) is not cyclic for n \u2265 2",
    "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, and let $n \\geq 2$. Then $\\mathrm{U}_n(q)$ is not cyclic.",
    "statement": "Catalogue.UnitaryGroupsOverFiniteFields.not_isCyclicGroup",
    "catalogue": [
@@ -384,7 +388,7 @@
   },
   {
    "id": "u-not-simple",
-   "title": "U_n(q) is not simple for n ≥ 2",
+   "title": "U_n(q) is not simple for n \u2265 2",
    "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, and let $n \\geq 2$. Then $\\mathrm{U}_n(q)$ is not simple, since the kernel of the determinant is a proper nontrivial normal subgroup.",
    "statement": "Catalogue.UnitaryGroupsOverFiniteFields.not_isSimpleGroup",
    "catalogue": [
@@ -412,7 +416,7 @@
   },
   {
    "id": "u-norm-one",
-   "title": "F_{q^2} has an element λ ≠ 1 of norm one",
+   "title": "F_{q^2} has an element \u03bb \u2260 1 of norm one",
    "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$. Then some $\\lambda \\neq 1$ in $\\mathbb{F}_{q^2}^\\times$ satisfies $\\lambda^{q+1} = 1$.",
    "statement": "Catalogue.UnitaryGroupsOverFiniteFields.exists_norm_one",
    "sources": [
@@ -787,7 +791,7 @@
   },
   {
    "id": "oplus-alg-not-commutative",
-   "title": "Not commutative for n ≥ 2",
+   "title": "Not commutative for n \u2265 2",
    "informal": "Let $K$ be a field, $n \\geq 2$, and $R$ a nonzero commutative ring. Then the group algebra $R[\\mathrm{O}^+_{2n}(K)]$ is not commutative.",
    "statement": "Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.not_isCommutative",
    "catalogue": [
@@ -815,7 +819,7 @@
   },
   {
    "id": "u-alg-not-commutative",
-   "title": "Not commutative for n ≥ 2",
+   "title": "Not commutative for n \u2265 2",
    "informal": "Let $q \\coloneqq p^f$ for a prime $p$ and $f \\geq 1$, let $n \\geq 2$, and let $R$ be a nonzero commutative ring. Then the group algebra $R[\\mathrm{U}_n(q)]$ is not commutative.",
    "statement": "Catalogue.UnitaryGroupAlgebrasOverFiniteFields.not_isCommutative",
    "catalogue": [
@@ -901,7 +905,7 @@
   },
   {
    "id": "oodd-not-solvable-gl",
-   "title": "O_{2n+1}(K) is not solvable for n ≥ 3",
+   "title": "O_{2n+1}(K) is not solvable for n \u2265 3",
    "informal": "Let $K$ be a field and $n \\geq 3$. Then $\\mathrm{O}_{2n+1}(K)$ is not solvable, since it contains $\\mathrm{GL}_n(K)$.",
    "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isSolvableGroup_of_three_le",
    "sources": [
@@ -923,7 +927,7 @@
   },
   {
    "id": "oodd-not-solvable",
-   "title": "O_{2n+1}(K) is not solvable for n ≥ 2",
+   "title": "O_{2n+1}(K) is not solvable for n \u2265 2",
    "informal": "Let $K$ be a finite field of characteristic other than two and $n \\geq 2$. Then $\\mathrm{O}_{2n+1}(K)$ is not solvable: for $n \\geq 3$ it contains $\\mathrm{GL}_n(K)$, for $n = 2$ and $|K| \\geq 5$ it contains the perfect group $\\mathrm{SL}_2(K)$, and for $|K| = 3$ it contains a copy of $\\mathrm{O}_5(\\mathbb{F}_3)$.",
    "statement": "Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields.not_isSolvableGroup",
    "catalogue": [
@@ -1021,6 +1025,106 @@
    "sources": [
     {
      "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-not-nilpotent-criterion",
+   "title": "A test for non-nilpotent groups",
+   "informal": "Let $G$ be a group and $S \\subseteq G$ a set with an element other than $1$ such that every $s \\in S$ is a commutator $[t, g]$ with $t \\in S$ and $g \\in G$. Then $S$ lies in every term of the lower central series, so $G$ is not nilpotent.",
+   "statement": "Catalogue.Properties.UnitaryGroupsNonnilpotent.not_isNilpotentGroup_of_commutator_closed",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsNonnilpotent.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-not-nilpotent",
+   "title": "U_n(q) is not nilpotent for n at least two",
+   "catalogue": [
+    "O000737"
+   ],
+   "informal": "Let $n \\geq 2$, $p$ a prime, $f \\geq 1$, and $q \\coloneqq p^f$. Then $\\mathrm{U}_n(q)$ is not nilpotent: if an odd prime $r$ divides $q + 1$, the matrices $\\operatorname{diag}(v, v^{-1})$ with $v^r = 1$ and a transposition $s$ satisfy $[\\operatorname{diag}(v, v^{-1}), s] = \\operatorname{diag}(v^2, v^{-2})$, and otherwise $q \\equiv 3 \\pmod 4$ and $X \\coloneqq \\tfrac12 \\begin{pmatrix} -1 + i & -1 + i \\\\ 1 + i & -1 - i \\end{pmatrix}$, $Y \\coloneqq \\begin{pmatrix} 0 & 1 \\\\ i & 0 \\end{pmatrix}$ with $i^2 = -1$ satisfy $[X, Y] = X^2$ and $[X^2, Y] = X$.",
+   "statement": "Catalogue.Properties.UnitaryGroupsNonnilpotent.not_isNilpotentGroup_unitary",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsNonnilpotent.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-plane-dichotomy",
+   "title": "Isometries of the anisotropic plane",
+   "informal": "Let $K$ be a field, $a \\in K$ such that $X^2 + X + a$ has no root in $K$, and $g = \\begin{pmatrix} p & q \\\\ r & s \\end{pmatrix}$ an isometry of $z_1^2 + z_1 z_2 + a z_2^2$. Then $q = -ar$ and $s = p + r$, or $q = p + ar$ and $s = -p$.",
+   "statement": "Catalogue.Properties.MinusTypeOrthogonalPlane.isRot_or_isRefl",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalPlane.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-solvable-one",
+   "title": "O^-_2(q) is solvable",
+   "catalogue": [
+    "O000736"
+   ],
+   "informal": "Let $K$ be a field and $a \\in K$ such that $X^2 + X + a$ has no root in $K$. Then $\\mathrm{O}^-_2(K)$ is solvable: products of two rotations or of two reflections are rotations, so every commutator is a rotation, and rotations commute.",
+   "statement": "Catalogue.Properties.MinusTypeOrthogonalPlane.isSolvableGroup_one",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalPlane.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-gram-criterion",
+   "title": "The Gram criterion for isometries",
+   "informal": "Let $R$ be a commutative ring and $C, g, U$ square matrices over $R$ with $g^{\\mathsf T} C g = C + U - U^{\\mathsf T}$. Then $(gv)^{\\mathsf T} C (gv) = v^{\\mathsf T} C v$ for every vector $v$.",
+   "statement": "Catalogue.Properties.MinusTypeOrthogonalNonsolvable.quadratic_mulVec_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalNonsolvable.lean"
+    }
+   ]
+  },
+  {
+   "id": "ominus-not-solvable",
+   "title": "O^-_{2n}(q) is not solvable for n at least three",
+   "catalogue": [
+    "O000736"
+   ],
+   "informal": "Let $n \\geq 3$, $K$ a finite field, and $a \\in K$ such that $X^2 + X + a$ has no root in $K$. Then $\\mathrm{O}^-_{2n}(K)$ is not solvable: it contains $\\mathrm{GL}_{n-1}(K)$, which is not solvable for $n \\geq 4$ or $|K| \\geq 4$, and for $n = 3$ and $|K| \\in \\{2, 3\\}$ two explicit isometries $A$, $B$ satisfy $A^2 = B^3 = (AB)^k = 1$ with $k \\in \\{5, 7\\}$ and $A \\neq 1$.",
+   "statement": "Catalogue.Properties.MinusTypeOrthogonalNonsolvable.not_isSolvableGroup",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/MinusTypeOrthogonalNonsolvable.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp4f2-sign-tv",
+   "title": "A transvection of Sp_4(2) is odd",
+   "informal": "Let $\\operatorname{sgn} : \\mathrm{Sp}_4(\\mathbb F_2) \\to \\{\\pm 1\\}$ be the sign of the permutation of the six quadratic forms $Q_c(x) \\coloneqq \\sum_i c_i x_i + x_1 y_1 + x_2 y_2$ of minus type. Then the transvection $x \\mapsto x + y_1 e_{x_1}$ exchanges two of them and fixes the others, so its sign is $-1$.",
+   "statement": "Catalogue.Properties.SymplecticGroupSp4F2Sign.sgn_tv",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupSp4F2Sign.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp-not-perfect-f2",
+   "title": "Sp_4(2) is not perfect",
+   "catalogue": [
+    "O000733"
+   ],
+   "informal": "Let $K$ be a field with two elements. Then $\\mathrm{Sp}_4(K)$ is not perfect, since the sign of its action on the six quadratic forms of minus type is a homomorphism onto $\\{\\pm 1\\}$.",
+   "statement": "Catalogue.Properties.SymplecticGroupSp4F2Sign.not_isPerfectGroup_sp4_of_card_two",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupSp4F2Sign.lean"
     }
    ]
   }

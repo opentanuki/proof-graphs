@@ -11,11 +11,12 @@
    "Catalogue.Properties.AffineWeylGroups",
    "Catalogue.Properties.FreeGroups",
    "Catalogue.Properties.SpecialLinearGroupsOverTheIntegers",
-   "Catalogue.Properties.IntegralHeisenbergGroup"
+   "Catalogue.Properties.IntegralHeisenbergGroup",
+   "Catalogue.Properties.AffineWeylGroupsInfinite"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -576,6 +577,42 @@
    ],
    "catalogue": [
     "O000884"
+   ]
+  },
+  {
+   "id": "awg-infinite-of-radical",
+   "title": "A radical vector makes a Coxeter group infinite",
+   "informal": "Let $M$ be a Coxeter matrix on a set $S$, let $V$ be the real vector space with basis $e_s$ for $s \\in S$ and $B$ the bilinear form with $B(e_s, e_t) \\coloneqq -c_{st}$, and let $\\delta \\in V$ be nonzero with $B(e_s, \\delta) = 0$ for every $s \\in S$. Then the Coxeter group $W_M$ is infinite.",
+   "statement": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean"
+    }
+   ]
+  },
+  {
+   "id": "awg-null-vector",
+   "title": "The null vector of an extended Dynkin diagram",
+   "informal": "Let $\\Phi$ be an irreducible reduced root system with extended Dynkin diagram on the nodes $0, \\ldots, l$, let $B$ be the bilinear form of the geometric representation of its Coxeter matrix, and let $\\delta$ have the coordinates $\\delta_i \\coloneqq a_i \\lvert \\alpha_i \\rvert / \\lvert \\alpha_0 \\rvert$, where $a_i$ are the marks of the diagram and $\\lvert \\alpha_i \\rvert$ the lengths of the roots. Then $B(e_i, \\delta) = 0$ for every node $i$.",
+   "statement": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean"
+    }
+   ]
+  },
+  {
+   "id": "awg-infinite",
+   "title": "Affine Weyl groups are infinite",
+   "informal": "Let $\\Phi$ be an irreducible reduced root system. Then the affine Weyl group of $\\Phi$, the Coxeter group of its extended Dynkin diagram, is infinite.",
+   "statement": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean"
+    }
+   ],
+   "catalogue": [
+    "O000881"
    ]
   }
  ]

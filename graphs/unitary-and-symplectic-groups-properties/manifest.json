@@ -13,11 +13,17 @@
    "Catalogue.Properties.SymplecticGroups",
    "Catalogue.Properties.CompactSymplecticGroups",
    "Catalogue.Properties.Support.UnprovedFoundations",
-   "Catalogue.Properties.Support.UnprovedFoundationsUnitary"
+   "Catalogue.Properties.Support.UnprovedFoundationsUnitary",
+   "Catalogue.Properties.DomainOfCharts",
+   "Catalogue.Properties.SymplecticGroupsConnected",
+   "Catalogue.Properties.BaseChangeDescent",
+   "Catalogue.Properties.UnitaryGroupsConnected",
+   "Catalogue.Properties.CompactSymplecticGroupsReductive",
+   "Catalogue.Properties.CompactSymplecticGroupsConnected"
   ],
   "repository": {
    "url": "https://github.com/opentanuki/lean-proofs",
-   "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3"
+   "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3"
   }
  },
  "definitions": [
@@ -122,6 +128,12 @@
    "title": "Unipotent group",
    "declaration": "Catalogue.Properties.IsUnipotentAlgGroup",
    "informal": "An affine matrix group $G$ over $R$ is unipotent when $g - 1$ is nilpotent for every point $g$ of $G$ over every commutative $R$-algebra."
+  },
+  {
+   "id": "def-connected-alg-group",
+   "title": "Connected affine matrix group",
+   "declaration": "Catalogue.Properties.IsConnectedAlgGroup",
+   "informal": "An affine matrix group $G$ over a commutative ring $R$ is connected when the prime spectrum of its coordinate ring $R[G]$ is a connected topological space."
   }
  ],
  "nodes": [
@@ -650,6 +662,269 @@
    ],
    "catalogue": [
     "O000863"
+   ]
+  },
+  {
+   "id": "sp2n-charts-domain",
+   "title": "Integral charts linked by overlaps give a domain",
+   "informal": "Let $A$ be a commutative ring, let elements $f_k$, $k \\in I$, generate the unit ideal of $A$, and for each $k$ let $\\varphi_k : A \\to B_k$ be a homomorphism to an integral domain such that every element of its kernel is killed by a power of $f_k$. Suppose that every set of indices that contains a fixed index $k_0$, and contains $l$ whenever it contains an index $k$ with $f_l^N f_k \\neq 0$ for every $N$, is all of $I$. Then $A$ is an integral domain.",
+   "statement": "Catalogue.Properties.DomainOfCharts.isDomain_of_charts",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DomainOfCharts.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-local-retraction",
+   "title": "Kernel of a chart from a local retraction",
+   "informal": "Let $G$ be an affine matrix group over $R$, let $f \\in R[G]$, let $g \\in G(B)$ for an $R$-algebra $B$, and let $\\psi : B \\to R[G]_f$ be a homomorphism of $R$-algebras that sends the entries of $g$ to the images of the entries of the universal point. Then every element of $R[G]$ that vanishes at $g$ is killed by a power of $f$.",
+   "statement": "Catalogue.Properties.DomainOfCharts.exists_pow_mul_eq_zero_of_localRetraction",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/DomainOfCharts.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-transversal",
+   "title": "Transversal coordinate rows over a field",
+   "informal": "Let $A$ and $C$ be $n \\times n$ matrices over a field with $A^{\\mathsf T} C = C^{\\mathsf T} A$ such that $0$ is the only vector $v$ with $Av = Cv = 0$. Then for some $T \\subseteq \\{1, \\ldots, n\\}$ the matrix whose rows are the rows of $A$ outside $T$ and the rows of $C$ in $T$ is invertible.",
+   "statement": "Catalogue.Properties.SymplecticGroupsConnected.exists_det_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-big-cell",
+   "title": "Big cell factorization of a symplectic matrix",
+   "informal": "Let $\\begin{pmatrix} A & B \\\\ C & D \\end{pmatrix}$ be a symplectic matrix over a commutative ring with $A$ invertible, and let $P \\coloneqq A^{-1}B$ and $Q \\coloneqq CA^{-1}$. Then $P$ and $Q$ are symmetric and $\\begin{pmatrix} A & B \\\\ C & D \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ Q & 1 \\end{pmatrix} \\begin{pmatrix} A & 0 \\\\ 0 & A^{-\\mathsf T} \\end{pmatrix} \\begin{pmatrix} 1 & P \\\\ 0 & 1 \\end{pmatrix}$.",
+   "statement": "Catalogue.Properties.SymplecticGroupsConnected.factorization",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-cover",
+   "title": "The charts of Sp_2n cover it",
+   "informal": "Let $R$ be a commutative ring, let $A$ and $C$ be the left blocks of the universal point of $\\mathrm{Sp}_{2n}$ over $R$, and for $T \\subseteq \\{1, \\ldots, n\\}$ let $f_T \\coloneqq \\det(E_T A + F_T C)$, where $E_T$ and $F_T$ are the diagonal matrices of the indicator functions of the complement of $T$ and of $T$. Then the $f_T$ generate the unit ideal of the coordinate ring of $\\mathrm{Sp}_{2n}$.",
+   "statement": "Catalogue.Properties.SymplecticGroupsConnected.span_chartFun",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-chart-ker",
+   "title": "Big cell charts of Sp_2n",
+   "informal": "Let $R$ be a commutative ring, let $T \\subseteq \\{1, \\ldots, n\\}$, and let $W_T \\coloneqq \\begin{pmatrix} E_T & F_T \\\\ -F_T & E_T \\end{pmatrix}$. Then every element of the coordinate ring of $\\mathrm{Sp}_{2n}$ that vanishes at the point $W_T^{\\mathsf T} \\begin{pmatrix} 1 & 0 \\\\ Q & 1 \\end{pmatrix} \\begin{pmatrix} A & 0 \\\\ 0 & A^{-\\mathsf T} \\end{pmatrix} \\begin{pmatrix} 1 & P \\\\ 0 & 1 \\end{pmatrix}$, with $P$ and $Q$ symmetric matrices of variables and $A$ a matrix of variables over the localization of the polynomial ring at $\\det A$, is killed by a power of $f_T$.",
+   "statement": "Catalogue.Properties.SymplecticGroupsConnected.chart_ker",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-overlap",
+   "title": "Overlapping big cell charts of Sp_2n",
+   "informal": "Let $R$ be a nonzero commutative ring, let $T \\subseteq \\{1, \\ldots, n\\}$, and let $i \\notin T$. Then $f_{T \\cup \\{i\\}}^N f_T \\neq 0$ for every $N \\geq 0$, since both take the value $1$ at the point $W_T^{\\mathsf T} \\begin{pmatrix} 1 & 0 \\\\ E_{ii} & 1 \\end{pmatrix}$.",
+   "statement": "Catalogue.Properties.SymplecticGroupsConnected.chartFun_pow_mul_ne_zero",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-domain",
+   "title": "Sp_2n has an integral coordinate ring",
+   "informal": "Let $R$ be an integral domain and let $n \\geq 0$. Then the coordinate ring of the symplectic group $\\mathrm{Sp}_{2n}$ over $R$ is an integral domain.",
+   "statement": "Catalogue.Properties.SymplecticGroupsConnected.isDomain_symplectic",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "sp2n-connected",
+   "title": "Sp_2n is connected",
+   "informal": "Let $n \\geq 0$ and let $F$ be a field. Then the symplectic group $\\mathrm{Sp}_{2n}$ over $F$ is connected.",
+   "statement": "Catalogue.Properties.SymplecticGroupsConnected.isConnectedAlgGroup_symplectic",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/SymplecticGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000863"
+   ]
+  },
+  {
+   "id": "base-change-descent-injective",
+   "title": "Coordinate rings embed into base changes",
+   "informal": "Let $G$ be an affine matrix group over a commutative ring $F$, and let $K$ be a commutative $F$-algebra with an $F$-linear map $\\lambda \\colon K \\to F$ such that $\\lambda(1) = 1$. Then the homomorphism $F[G] \\to K[G_K]$ of coordinate rings that maps the coefficients of polynomials to $K$ is injective.",
+   "statement": "Catalogue.Properties.BaseChangeDescent.injective_baseChangeMap",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BaseChangeDescent.lean"
+    }
+   ]
+  },
+  {
+   "id": "base-change-descent-connected",
+   "title": "Connected when the base change is integral",
+   "informal": "Let $G$ be an affine matrix group over a commutative ring $F$, and let $K$ be a commutative $F$-algebra with an $F$-linear map $\\lambda \\colon K \\to F$ such that $\\lambda(1) = 1$, for which the coordinate ring of the base change $G_K$ is an integral domain. Then $G$ is connected.",
+   "statement": "Catalogue.Properties.BaseChangeDescent.isConnectedAlgGroup_of_isDomain_baseChange",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/BaseChangeDescent.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-complex-domain",
+   "title": "The coordinate ring of U(n) over C is integral",
+   "informal": "Let $n \\geq 0$. Then the coordinate ring of the base change $\\mathrm{U}(n)_{\\mathbb{C}}$ of the unitary group to $\\mathbb{C}$ is an integral domain.",
+   "statement": "Catalogue.Properties.UnitaryGroupsConnected.isDomain_coordinateRing_unitaryC",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "su-complex-domain",
+   "title": "The coordinate ring of SU(n) over C is integral",
+   "informal": "Let $n \\geq 1$. Then the coordinate ring of the base change $\\mathrm{SU}(n)_{\\mathbb{C}}$ of the special unitary group to $\\mathbb{C}$ is an integral domain.",
+   "statement": "Catalogue.Properties.UnitaryGroupsConnected.isDomain_coordinateRing_specialUnitaryC",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "u-connected",
+   "title": "U(n) is connected",
+   "informal": "Let $n \\geq 0$. Then the unitary group $\\mathrm{U}(n)$, a real algebraic group, is connected.",
+   "statement": "Catalogue.Properties.UnitaryGroupsConnected.isConnectedAlgGroup_unitaryGroups",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000859"
+   ]
+  },
+  {
+   "id": "su-connected",
+   "title": "SU(n) is connected",
+   "informal": "Let $n \\geq 1$. Then the special unitary group $\\mathrm{SU}(n)$, a real algebraic group, is connected.",
+   "statement": "Catalogue.Properties.UnitaryGroupsConnected.isConnectedAlgGroup_specialUnitaryGroups",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000860"
+   ]
+  },
+  {
+   "id": "su2-connected",
+   "title": "SU(2) is connected",
+   "informal": "The special unitary group $\\mathrm{SU}(2)$, a real algebraic group, is connected.",
+   "statement": "Catalogue.Properties.UnitaryGroupsConnected.isConnectedAlgGroup_specialUnitaryGroupSu2",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000861"
+   ]
+  },
+  {
+   "id": "su3-connected",
+   "title": "SU(3) is connected",
+   "informal": "The special unitary group $\\mathrm{SU}(3)$, a real algebraic group, is connected.",
+   "statement": "Catalogue.Properties.UnitaryGroupsConnected.isConnectedAlgGroup_specialUnitaryGroupSu3",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/UnitaryGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000862"
+   ]
+  },
+  {
+   "id": "csp-rho-injective",
+   "title": "Sp(n) over K embeds into GL_2n",
+   "informal": "Let $K$ be a field containing $\\mathbb{R}$, and let $\\iota \\in K$ satisfy $\\iota^2 = -1$. Then the homomorphism $\\rho$ that sends a point of $\\mathrm{Sp}(n)$ over $K$, the real form of a quaternionic $n \\times n$ matrix $Q$, to the matrix of degree $2n$ obtained by replacing each entry $a + bi + cj + dk$ of $Q$ by the block $\\begin{pmatrix} a + \\iota b & c + \\iota d \\\\ -c + \\iota d & a - \\iota b \\end{pmatrix}$ is an injective homomorphism into $\\mathrm{GL}_{2n}(K)$.",
+   "statement": "Catalogue.Properties.CompactSymplecticGroupsReductive.rho_injective",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroupsReductive.lean"
+    }
+   ]
+  },
+  {
+   "id": "csp-rho-symplectic",
+   "title": "The image of Sp(n) contains the symplectic group",
+   "informal": "Let $K$ be a field containing $\\mathbb{R}$, let $\\iota \\in K$ satisfy $\\iota^2 = -1$, let $\\mathbb{J}$ be the block diagonal matrix of degree $2n$ with diagonal blocks $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$, and let $T \\in \\mathrm{GL}_{2n}(K)$ satisfy $T^{\\mathsf{T}} \\mathbb{J} T = \\mathbb{J}$. Then $T = \\rho(g)$ for some point $g$ of $\\mathrm{Sp}(n)$ over $K$, where $\\rho$ replaces each quaternion $a + bi + cj + dk$ by the block $\\begin{pmatrix} a + \\iota b & c + \\iota d \\\\ -c + \\iota d & a - \\iota b \\end{pmatrix}$.",
+   "statement": "Catalogue.Properties.CompactSymplecticGroupsReductive.exists_rho_eq",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroupsReductive.lean"
+    }
+   ]
+  },
+  {
+   "id": "csp-reductive",
+   "title": "Sp(n) is reductive",
+   "informal": "Let $n \\geq 0$. Then the compact symplectic group $\\mathrm{Sp}(n)$, a real algebraic group, is reductive.",
+   "statement": "Catalogue.Properties.CompactSymplecticGroupsReductive.isReductiveAlgGroup_compactSymplecticGroups",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroupsReductive.lean"
+    }
+   ],
+   "catalogue": [
+    "O000864"
+   ]
+  },
+  {
+   "id": "csp-complex-domain",
+   "title": "The coordinate ring of Sp(n) over C is integral",
+   "informal": "Let $n \\geq 0$. Then the coordinate ring of the base change $\\mathrm{Sp}(n)_{\\mathbb{C}}$ of the compact symplectic group to $\\mathbb{C}$ is an integral domain.",
+   "statement": "Catalogue.Properties.CompactSymplecticGroupsConnected.isDomain_coordinateRing_compactSymplecticC",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroupsConnected.lean"
+    }
+   ]
+  },
+  {
+   "id": "csp-connected",
+   "title": "Sp(n) is connected",
+   "informal": "Let $n \\geq 0$. Then the compact symplectic group $\\mathrm{Sp}(n)$, a real algebraic group, is connected.",
+   "statement": "Catalogue.Properties.CompactSymplecticGroupsConnected.isConnectedAlgGroup_compactSymplecticGroups",
+   "sources": [
+    {
+     "label": "Lean source definitions/Catalogue/Properties/CompactSymplecticGroupsConnected.lean"
+    }
+   ],
+   "catalogue": [
+    "O000864"
    ]
   }
  ]

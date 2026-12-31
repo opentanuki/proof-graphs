@@ -8,11 +8,11 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "6f9a86d89a88446f4c3328c3185af28cfe43dbe785b71ef771196ff1d77effa5"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "17fdfc0d908a32f52085204b2d86bc34067ae0f12c4e4d9e39dee40b21392502",
+    "manifest_sha256": "905b7862b0e8f3b7cc8a59d3a36784dbc15f503195ea33760dba152da1a54d4a",
     "modules": [
       "Catalogue.Properties.Families.InfiniteFinitelyGeneratedGroups",
       "Catalogue.Properties.BraidGroups",
@@ -21,7 +21,8 @@
       "Catalogue.Properties.AffineWeylGroups",
       "Catalogue.Properties.FreeGroups",
       "Catalogue.Properties.SpecialLinearGroupsOverTheIntegers",
-      "Catalogue.Properties.IntegralHeisenbergGroup"
+      "Catalogue.Properties.IntegralHeisenbergGroup",
+      "Catalogue.Properties.AffineWeylGroupsInfinite"
     ],
     "packages": [
       {
@@ -87,7 +88,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "76f1c64fd1380482de575ddb6da1e2a2fa3acae3",
+      "rev": "20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -100,6 +101,7 @@
       "Catalogue.FreeGroups": "dfce9e70acd72247fcec577a68ed5204433515c8b868c4e353d118e6a4eb8a7e",
       "Catalogue.IntegralHeisenbergGroup": "e8de9d059b1eebdeddedc37604161dbae54b1c3bec0accbc2ca930f29cda3e15",
       "Catalogue.Properties.AffineWeylGroups": "e7d526cb083b47e71729815bb10c5b472a3e713ba5a637909819ee834587c2dc",
+      "Catalogue.Properties.AffineWeylGroupsInfinite": "762cdae05e8467c1901bc286d74661f95e8566fe0918d4aea3f61d110b2c0b2f",
       "Catalogue.Properties.ArtinGroups": "20fe860edc9907e39fa9164714b5261cccdf45c7c89a0880007ec555a5c18cd6",
       "Catalogue.Properties.Basic": "82b0034e1a67a58a0465fad66709b318a90a4fa380e7c9632636e1cce1e0add9",
       "Catalogue.Properties.BraidGroups": "2dc4b68815fb34ca64ce14a67f378b2893232b9c3ac719c984d36d2339102cef",
@@ -180,9 +182,10 @@
       "sha256": "9511ee679a1662724d0169de5d113b9205b8696cc184315b3b26124e79bfd783",
       "signature": "Catalogue.AffineWeylGroups (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) : Type",
       "source": "/-- The affine Weyl group of `Φ`, the Coxeter group of its extended Dynkin diagram. -/\nabbrev AffineWeylGroups (Φ : CartanType) : Type :=\n  CoxeterGroups (LieGroups.affineCoxeterMatrix Φ)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/AffineWeylGroups.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/AffineWeylGroups.lean#L51",
       "used_by": [
-        "Catalogue.AffineWeylGroups.not_isCommutative"
+        "Catalogue.AffineWeylGroups.not_isCommutative",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite"
       ],
       "uses": [
         "Catalogue.CoxeterGroups",
@@ -260,7 +263,7 @@
       "sha256": "ee88a4d95889678e3f116ba181bacd8f0efc85b8815922a1eb5e93de76108b47",
       "signature": "Catalogue.AffineWeylGroups.exists_affineCoxeterMatrix_ne_two (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) :\n  ∃ t, 0 ≠ t ∧ (Catalogue.LieGroups.affineCoxeterMatrix Φ).M 0 t ≠ 2",
       "source": "/-- Let `Φ` be an irreducible reduced root system. Then the affine node `0` of the extended Dynkin\ndiagram of `Φ` is joined to another node `t`: the entry `M_{0t}` of the affine Coxeter matrix is\nnot `2`. -/\ntheorem exists_affineCoxeterMatrix_ne_two (Φ : CartanType) :\n    ∃ t : Fin (Φ.rank + 1), (0 : Fin _) ≠ t ∧ LieGroups.affineCoxeterMatrix Φ 0 t ≠ 2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L21",
       "used_by": [],
       "uses": [
         "Catalogue.LieGroups.affineCoxeterMatrix",
@@ -337,7 +340,7 @@
       "sha256": "12a7e3ba0a6905deb4d065e760e8b3544bb975ec40b04e2236aebaf2d9016d1b",
       "signature": "Catalogue.AffineWeylGroups.not_isCommutative (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.AffineWeylGroups Φ)",
       "source": "/-- Let `Φ` be an irreducible reduced root system. Then the affine Weyl group of `Φ` is not\nabelian, since the affine node `0` of the extended Dynkin diagram is joined to another node `t`,\nso that `s_0 s_t` has order `M_{0t} ≥ 3` or infinite order and `s_0 s_t ≠ s_t s_0`. -/\ntheorem not_isCommutative (Φ : CartanType) : ¬ IsCommutative (AffineWeylGroups Φ)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L63",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L63",
       "used_by": [],
       "uses": [
         "Catalogue.AffineWeylGroups",
@@ -368,7 +371,7 @@
       "sha256": "f48a527f1a0233914a22dc62643800acaa731d8c1bbfa034bbe4c8902fc53562",
       "signature": "Catalogue.ArtinGroups.{u_1} {B : Type u_1} (M : CoxeterMatrix B) : Type u_1",
       "source": "/-- The Artin group of a Coxeter matrix `M`, the group with generators `σ_i` for the indices `i` and\nthe braid relations of `M`. -/\nabbrev ArtinGroups {B : Type*} (M : CoxeterMatrix B) : Type _ :=\n  PresentedGroup (ArtinGroups.relations M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/ArtinGroups.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/ArtinGroups.lean#L24",
       "used_by": [
         "Catalogue.ArtinGroups.infinite",
         "Catalogue.BraidGroups",
@@ -407,7 +410,7 @@
       "sha256": "4b3f6e5f7f12a96340c0ae147447591f934af0e79c867796cc83a15d1d7fae31",
       "signature": "Catalogue.ArtinGroups.infinite.{u_1} {S : Type u_1} (M : CoxeterMatrix S) [Nonempty S] :\n  Infinite (Catalogue.ArtinGroups M)",
       "source": "/-- Let `M` be a Coxeter matrix on a nonempty set `S`. Then the Artin group `A_M` is infinite,\nsince the homomorphism to the integers that sends every generator `σ_s` to `1` is well defined,\nboth sides of each braid relation having `M_{st}` factors, and onto. -/\ntheorem infinite {S : Type*} (M : CoxeterMatrix S) [Nonempty S] : Infinite (ArtinGroups M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/ArtinGroups.lean#L13",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/ArtinGroups.lean#L13",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups"
@@ -510,7 +513,7 @@
       "sha256": "87fcf5de390075504142bb7ab1926e74ddc9f91097103e231507b23bb9eac7f8",
       "signature": "Catalogue.ArtinGroups.relations.{u_1} {B : Type u_1} (M : CoxeterMatrix B) : Set (FreeGroup B)",
       "source": "/-- The braid relations of a Coxeter matrix `M`, as elements of the free group on the index type:\n`prod(σ_i, σ_j; M i j) prod(σ_j, σ_i; M i j)⁻¹` for `i ≠ j` with `M i j ≠ 0`. -/\ndef ArtinGroups.relations {B : Type*} (M : CoxeterMatrix B) : Set (FreeGroup B) :=\n  {r | ∃ i j, i ≠ j ∧ M.M i j ≠ 0 ∧ r = LieGroups.alternatingProduct (FreeGroup.of i)\n    (FreeGroup.of j) (M.M i j) * (LieGroups.alternatingProduct (FreeGroup.of j) (FreeGroup.of i)\n      (M.M i j))⁻¹}",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/ArtinGroups.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/ArtinGroups.lean#L17",
       "used_by": [
         "Catalogue.ArtinGroups",
         "Catalogue.BraidGroups.isCommutative",
@@ -571,7 +574,7 @@
       "sha256": "7037590f31d5929fae931e3d5237c1e51ea1ce11a2f603ba8f5ec66ef17951c9",
       "signature": "Catalogue.BraidGroups (n : ℕ) : Type",
       "source": "/-- The braid group `B_n` on `n` strands, the Artin group of the Coxeter matrix of type `A_{n-1}`. -/\nabbrev BraidGroups (n : ℕ) : Type :=\n  ArtinGroups (CoxeterMatrix.A (n - 1))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/BraidGroups.lean#L11",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/BraidGroups.lean#L11",
       "used_by": [
         "Catalogue.BraidGroups.infinite",
         "Catalogue.BraidGroups.isCommutative",
@@ -620,7 +623,7 @@
       "sha256": "38397acb1a1f2b0e9fe20e72dff8d087bfda490aad7c1112235649834dfa61f8",
       "signature": "Catalogue.BraidGroups.infinite {n : ℕ} (hn : 2 ≤ n) : Infinite (Catalogue.BraidGroups n)",
       "source": "/-- Let `n ≥ 2`. Then the braid group `B_n` is infinite. -/\ntheorem infinite {n : ℕ} (hn : 2 ≤ n) : Infinite (BraidGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L113",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L113",
       "used_by": [],
       "uses": [
         "Catalogue.BraidGroups"
@@ -703,7 +706,7 @@
       "sha256": "c168d885da91a9d8f165d43552a2eee86c1c1efb8e42ed90da88ca857cc7b566",
       "signature": "Catalogue.BraidGroups.isCommutative {n : ℕ} (hn : n ≤ 2) : Catalogue.Properties.IsCommutative (Catalogue.BraidGroups n)",
       "source": "/-- Let `n ≤ 2`. Then the braid group `B_n` is abelian. -/\ntheorem isCommutative {n : ℕ} (hn : n ≤ 2) : IsCommutative (BraidGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L125",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L125",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups.relations",
@@ -768,7 +771,7 @@
       "sha256": "807b3bab7a2db0e515ba6cd9542e53614d270f37a7609f84e1892e83517ea360",
       "signature": "Catalogue.BraidGroups.isCyclicGroup {n : ℕ} (hn : n ≤ 2) : Catalogue.Properties.IsCyclicGroup (Catalogue.BraidGroups n)",
       "source": "/-- Let `n ≤ 2`. Then the braid group `B_n` is cyclic: it is generated by `σ_1` for `n = 2` and is\ntrivial for `n ≤ 1`. -/\ntheorem isCyclicGroup {n : ℕ} (hn : n ≤ 2) : IsCyclicGroup (BraidGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L118",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L118",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups.relations",
@@ -857,7 +860,7 @@
       "sha256": "ab8fb5ed146c266c2886ef43d4c756d908bb5d57f32a80b48461f92575dc0e4b",
       "signature": "Catalogue.BraidGroups.not_isCommutative {n : ℕ} (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.BraidGroups n)",
       "source": "/-- Let `n ≥ 3`. Then the braid group `B_n` is not abelian, since the images of `σ_1` and `σ_2`\nin the symmetric group `S_n` are the transpositions `(1 2)` and `(2 3)`, which do not commute. -/\ntheorem not_isCommutative {n : ℕ} (hn : 3 ≤ n) : ¬ IsCommutative (BraidGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L130",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L130",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups.relations",
@@ -926,7 +929,7 @@
       "sha256": "9f6a7a643f254f33879e8700d8f4a9a588f77311c43e6e99a92644224d235cde",
       "signature": "Catalogue.BraidGroups.not_isSolvableGroup {n : ℕ} (hn : 3 ≤ n) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.BraidGroups n)",
       "source": "/-- Let `n ≥ 3`. Then the braid group `B_n` is not solvable. -/\ntheorem not_isSolvableGroup {n : ℕ} (hn : 3 ≤ n) : ¬ IsSolvableGroup (BraidGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L139",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L139",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups.relations",
@@ -983,7 +986,7 @@
       "sha256": "c68448ae23d2e800c89e1f94e2de9b71f17516e742b394c6ad97d7874b9ccb1d",
       "signature": "Catalogue.BraidGroups.not_isSolvableGroup_small {m : ℕ} (hm2 : 2 ≤ m) (hm : m ≤ 3) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.ArtinGroups (CoxeterMatrix.A m))",
       "source": "/-- Let `2 ≤ m ≤ 3`. Then the Artin group of type `A_m` is not solvable, since `σ_1^2` and\n`σ_2^{-2}` generate a free subgroup of rank `2`. -/\ntheorem not_isSolvableGroup_small {m : ℕ} (hm2 : 2 ≤ m) (hm : m ≤ 3) :\n    ¬ IsSolvableGroup (ArtinGroups (CoxeterMatrix.A m))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L91",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L91",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups",
@@ -1012,10 +1015,11 @@
       "sha256": "6299894cb91b272ee76bb4f357dae9de9665e92b16e55cc0d3f12229a304d6ac",
       "signature": "Catalogue.CoxeterGroups.{u_1} {B : Type u_1} (M : CoxeterMatrix B) : Type u_1",
       "source": "/-- The Coxeter group of a Coxeter matrix `M`, the group with generators `s_i` and the relations\n`(s_i s_j)^(M i j) = 1`. -/\nabbrev CoxeterGroups {B : Type*} (M : CoxeterMatrix B) : Type _ :=\n  M.Group",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/CoxeterGroups.lean#L11",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/CoxeterGroups.lean#L11",
       "used_by": [
         "Catalogue.AffineWeylGroups",
-        "Catalogue.CoxeterGroups.not_isCommutative"
+        "Catalogue.CoxeterGroups.not_isCommutative",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical"
       ],
       "uses": []
     },
@@ -1108,7 +1112,7 @@
       "sha256": "d9ae6520a261ce8733e6f4def2c5526c9406dc59f30fef6a3003dfa7b9fcf928",
       "signature": "Catalogue.CoxeterGroups.coxeterCos.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i j : B) : ℝ",
       "source": "/-- The cosine `c_{ij} ≔ cos(π / M_{ij})` of a Coxeter matrix `M`, with `c_{ij} ≔ 1` for an\ninfinite entry `M_{ij} = 0`. -/\nnoncomputable def coxeterCos (i j : B) : ℝ :=\n  if M i j = 0 then 1 else Real.cos (π / M i j)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L32",
       "used_by": [
         "Catalogue.CoxeterGroups.coxeterForm",
         "Catalogue.CoxeterGroups.reflection_mul_ne"
@@ -1188,9 +1192,11 @@
       "sha256": "b272bdf2112dc61ba77f11ae5b8bb036e07441781d73d2cb031a98f38ddc0308",
       "signature": "Catalogue.CoxeterGroups.coxeterForm.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) : (B →₀ ℝ) →ₗ[ℝ] ℝ",
       "source": "/-- The linear form `v ↦ B(e_i, v)`, with `B(e_i, e_j) ≔ -c_{ij}`. -/\nnoncomputable def coxeterForm (i : B) : (B →₀ ℝ) →ₗ[ℝ] ℝ :=\n  Finsupp.linearCombination ℝ fun j => -coxeterCos M i j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L43",
       "used_by": [
-        "Catalogue.CoxeterGroups.coxeterReflection"
+        "Catalogue.CoxeterGroups.coxeterReflection",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical"
       ],
       "uses": [
         "Catalogue.CoxeterGroups.coxeterCos"
@@ -1421,7 +1427,7 @@
       "sha256": "5e7d5d329df48070263c32bfbcb8a8769465732a10f7fa668f5a663cfab5ffa1",
       "signature": "Catalogue.CoxeterGroups.coxeterReflection.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) : Module.End ℝ (B →₀ ℝ)",
       "source": "/-- The reflection `σ_i(v) ≔ v - 2 B(e_i, v) e_i`. -/\nnoncomputable def coxeterReflection (i : B) : Module.End ℝ (B →₀ ℝ) :=\n  LinearMap.id - (2 • coxeterForm M i).smulRight (Finsupp.single i 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L51",
       "used_by": [
         "Catalogue.CoxeterGroups.coxeterReflection_mul_self",
         "Catalogue.CoxeterGroups.reflectionUnit",
@@ -1512,7 +1518,7 @@
       "sha256": "8bc2ebb5e89b65fac22689dde0d6a5fe9c09b54d1fe38965966454d828168fe7",
       "signature": "Catalogue.CoxeterGroups.coxeterReflection_mul_self.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) :\n  Catalogue.CoxeterGroups.coxeterReflection M i * Catalogue.CoxeterGroups.coxeterReflection M i = 1",
       "source": "/-- Each reflection `σ_i` is an involution. -/\ntheorem coxeterReflection_mul_self (i : B) :\n    coxeterReflection M i * coxeterReflection M i = 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L65",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L65",
       "used_by": [
         "Catalogue.CoxeterGroups.reflectionUnit"
       ],
@@ -1589,7 +1595,7 @@
       "sha256": "162209129b60eac060a11b4c6d64bc458d0d9875032af5717162b8cd57608cb6",
       "signature": "Catalogue.CoxeterGroups.isLiftable_reflectionUnit.{u_1} {B : Type u_1} (M : CoxeterMatrix B) :\n  M.IsLiftable (Catalogue.CoxeterGroups.reflectionUnit M)",
       "source": "/-- The reflections `σ_i` satisfy the Coxeter relations `(σ_i σ_j)^{M_{ij}} = 1`. -/\ntheorem isLiftable_reflectionUnit : M.IsLiftable (reflectionUnit M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L240",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L240",
       "used_by": [],
       "uses": [
         "Catalogue.CoxeterGroups.reflectionUnit"
@@ -1660,7 +1666,7 @@
       "sha256": "36e28bd6b7c3042195622e9d30e84f4421aaa79a3dfc582d3ca487a26cea8921",
       "signature": "Catalogue.CoxeterGroups.not_isCommutative.{u_1} {B : Type u_1} (M : CoxeterMatrix B) {s t : B} (hst : s ≠ t)\n  (hm : M.M s t ≠ 2) : ¬Catalogue.Properties.IsCommutative (Catalogue.CoxeterGroups M)",
       "source": "/-- Let `M` be a Coxeter matrix on a set `S` with an off-diagonal entry `M_{st} ≠ 2`, `s ≠ t`.\nThen the Coxeter group `W_M` is not abelian: the generators `s` and `t` act on the geometric\nrepresentation by reflections that do not commute. -/\ntheorem not_isCommutative {s t : B} (hst : s ≠ t) (hm : M s t ≠ 2) :\n    ¬ IsCommutative (CoxeterGroups M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L284",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L284",
       "used_by": [],
       "uses": [
         "Catalogue.CoxeterGroups",
@@ -1732,7 +1738,7 @@
       "sha256": "ec14d930851a5de2470add40601c03f634a46ba0dbcf68ed6737b0753a5dcde1",
       "signature": "Catalogue.CoxeterGroups.reflectionUnit.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) : (Module.End ℝ (B →₀ ℝ))ˣ",
       "source": "/-- The reflection `σ_i` as a unit of the ring of endomorphisms of `V`. -/\nnoncomputable def reflectionUnit (i : B) : (Module.End ℝ (B →₀ ℝ))ˣ :=\n  ⟨coxeterReflection M i, coxeterReflection M i, coxeterReflection_mul_self M i,\n    coxeterReflection_mul_self M i⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L73",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L73",
       "used_by": [
         "Catalogue.CoxeterGroups.isLiftable_reflectionUnit"
       ],
@@ -1818,7 +1824,7 @@
       "sha256": "babd86c5f03b89ed2749ca34d0caf40c3f55541212ce5478556d34b6d1f4d7f4",
       "signature": "Catalogue.CoxeterGroups.reflection_mul_ne.{u_1} {B : Type u_1} (M : CoxeterMatrix B) {s t : B} (hst : s ≠ t)\n  (hc : Catalogue.CoxeterGroups.coxeterCos M s t ≠ 0) :\n  Catalogue.CoxeterGroups.coxeterReflection M s * Catalogue.CoxeterGroups.coxeterReflection M t ≠\n    Catalogue.CoxeterGroups.coxeterReflection M t * Catalogue.CoxeterGroups.coxeterReflection M s",
       "source": "/-- Let `s ≠ t` with `c_{st} ≠ 0`. Then the reflections `σ_s` and `σ_t` do not commute, since the\ncoordinate at `e_t` of `σ_s σ_t e_s` is `2c_{st}` and that of `σ_t σ_s e_s` is `-2c_{st}`. -/\ntheorem reflection_mul_ne {s t : B} (hst : s ≠ t) (hc : coxeterCos M s t ≠ 0) :\n    coxeterReflection M s * coxeterReflection M t ≠\n      coxeterReflection M t * coxeterReflection M s",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L253",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L253",
       "used_by": [],
       "uses": [
         "Catalogue.CoxeterGroups.coxeterCos",
@@ -1850,7 +1856,7 @@
       "sha256": "9a60faff735c882b32b5241a53a1431f4c24ee8384ed5fd340ef75fc9a98ae05",
       "signature": "Catalogue.FreeGroups (r : ℕ) : Type",
       "source": "/-- The free group `F_r` on `r` generators. -/\nabbrev FreeGroups (r : ℕ) : Type :=\n  FreeGroup (Fin r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/FreeGroups.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/FreeGroups.lean#L18",
       "used_by": [
         "Catalogue.FreeGroups.finite_zero",
         "Catalogue.FreeGroups.infinite",
@@ -1891,7 +1897,7 @@
       "sha256": "d15f35a438df5f069b10c5729e97b0b53370e07061675d1f7bb24458dc796844",
       "signature": "Catalogue.FreeGroups.finite_zero : Finite (Catalogue.FreeGroups 0)",
       "source": "/-- The free group `F_0` on no generators is finite. -/\ntheorem finite_zero : Finite (FreeGroups 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L16",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L16",
       "used_by": [],
       "uses": [
         "Catalogue.FreeGroups"
@@ -1934,7 +1940,7 @@
       "sha256": "b256bf6909e9b5f07be4ed28c48a7fbb9d607395381da8d76707dabed0d06b4c",
       "signature": "Catalogue.FreeGroups.infinite {r : ℕ} (hr : 1 ≤ r) : Infinite (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≥ 1`. Then the free group `F_r` is infinite, since the homomorphism to the integers that\nsends every generator to `1` is onto. -/\ntheorem infinite {r : ℕ} (hr : 1 ≤ r) : Infinite (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L20",
       "used_by": [],
       "uses": [
         "Catalogue.FreeGroups"
@@ -1981,7 +1987,7 @@
       "sha256": "ae6db283af1d7380fe83f5826ee42430db7b75183b3d49a37617d88b5e2007ec",
       "signature": "Catalogue.FreeGroups.isCommutative {r : ℕ} (hr : r ≤ 1) : Catalogue.Properties.IsCommutative (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≤ 1`. Then the free group `F_r` is abelian. -/\ntheorem isCommutative {r : ℕ} (hr : r ≤ 1) : IsCommutative (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L34",
       "used_by": [],
       "uses": [
         "Catalogue.FreeGroups",
@@ -2029,7 +2035,7 @@
       "sha256": "6d28f8c30ef33a78256b47e665cbdcbeb46eb9d238ad0266c31a5c6cb41bfea3",
       "signature": "Catalogue.FreeGroups.isCyclicGroup {r : ℕ} (hr : r ≤ 1) : Catalogue.Properties.IsCyclicGroup (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≤ 1`. Then the free group `F_r` is cyclic: it is generated by `x_1` for `r = 1` and is\ntrivial for `r = 0`. -/\ntheorem isCyclicGroup {r : ℕ} (hr : r ≤ 1) : IsCyclicGroup (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L28",
       "used_by": [],
       "uses": [
         "Catalogue.FreeGroups",
@@ -2081,7 +2087,7 @@
       "sha256": "e336fb86b206b41b94b71a59faeb78e3034f36e6cb228ed028b451640a4f12b6",
       "signature": "Catalogue.FreeGroups.not_isCommutative {r : ℕ} (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≥ 2`. Then the free group `F_r` is not abelian, since the generators `x_1` and `x_2` map\nto the five-cycle `(0 1 2 3 4)` and the transposition `(0 1)` of `S_5`, which do not commute. -/\ntheorem not_isCommutative {r : ℕ} (hr : 2 ≤ r) : ¬ IsCommutative (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L39",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L39",
       "used_by": [],
       "uses": [
         "Catalogue.FreeGroups",
@@ -2133,7 +2139,7 @@
       "sha256": "f0d2de65dc7d1cac1cd200e7fac9f2a03bb5bfa149e19ae345ff6b2f0ded4293",
       "signature": "Catalogue.FreeGroups.not_isNilpotentGroup {r : ℕ} (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsNilpotentGroup (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≥ 2`. Then the free group `F_r` is not nilpotent, since it is not solvable. -/\ntheorem not_isNilpotentGroup {r : ℕ} (hr : 2 ≤ r) : ¬ IsNilpotentGroup (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L57",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L57",
       "used_by": [],
       "uses": [
         "Catalogue.FreeGroups",
@@ -2185,7 +2191,7 @@
       "sha256": "33e64227722c0eff9adabd475780e121fdf6cf80d01f51d9ceb8b212afef88e9",
       "signature": "Catalogue.FreeGroups.not_isSolvableGroup {r : ℕ} (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≥ 2`. Then the free group `F_r` is not solvable, since it maps onto the symmetric group\n`S_5`. -/\ntheorem not_isSolvableGroup {r : ℕ} (hr : 2 ≤ r) : ¬ IsSolvableGroup (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L52",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L52",
       "used_by": [],
       "uses": [
         "Catalogue.FreeGroups",
@@ -2301,7 +2307,7 @@
       "sha256": "875ec14b62a0d86475e64bb43f775a16a5f8f4e318ba85336f953e06025c2024",
       "signature": "Catalogue.IntegralHeisenbergGroup : Type",
       "source": "/-- The integral Heisenberg group `H_3(ℤ)`, the points over the integers of the Heisenberg group of\ndegree `3`, the integer unitriangular `3 × 3` matrices. -/\nabbrev IntegralHeisenbergGroup : Type :=\n  (MatrixAlgGroup.heisenberg.{0, 0} ℤ 1).points ℤ",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/IntegralHeisenbergGroup.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/IntegralHeisenbergGroup.lean#L18",
       "used_by": [
         "Catalogue.IntegralHeisenbergGroup.commutator_mem_center",
         "Catalogue.IntegralHeisenbergGroup.infinite",
@@ -2435,7 +2441,7 @@
       "sha256": "c13b0891ba7c113b47ff2fa65a0a64660a5e1e1731220d3afeb77396dd5a8002",
       "signature": "Catalogue.IntegralHeisenbergGroup.commutator_mem_center (x y : Catalogue.IntegralHeisenbergGroup) :\n  ⁅x, y⁆ ∈ Subgroup.center Catalogue.IntegralHeisenbergGroup",
       "source": "/-- Let `x` and `y` be points of `H_3(ℤ)`. Then their commutator `x y x⁻¹ y⁻¹` is central. -/\ntheorem commutator_mem_center (x y : IntegralHeisenbergGroup) :\n    ⁅x, y⁆ ∈ Subgroup.center IntegralHeisenbergGroup",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L99",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L99",
       "used_by": [],
       "uses": [
         "Catalogue.IntegralHeisenbergGroup",
@@ -2460,7 +2466,7 @@
       "sha256": "9ca2b08df9d78d099ee3710d5851211fe9a38c3168a435213c377121d9a00dbf",
       "signature": "Catalogue.IntegralHeisenbergGroup.infinite : Infinite Catalogue.IntegralHeisenbergGroup",
       "source": "/-- The integral Heisenberg group `H_3(ℤ)` is infinite, since the points `(k, 0, 0)` for `k ∈ ℤ`\nare pairwise distinct. -/\ntheorem infinite : Infinite IntegralHeisenbergGroup",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L115",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L115",
       "used_by": [],
       "uses": [
         "Catalogue.IntegralHeisenbergGroup"
@@ -2559,7 +2565,7 @@
       "sha256": "7ac126f661d7f0870fb9bc45bcffdbd8ec783ef0ee61d9eb035f4f194b1c4c6e",
       "signature": "Catalogue.IntegralHeisenbergGroup.isNilpotentGroup :\n  Catalogue.Properties.IsNilpotentGroup Catalogue.IntegralHeisenbergGroup",
       "source": "/-- The integral Heisenberg group `H_3(ℤ)` is nilpotent, of class at most `2`, since every\ncommutator is central. -/\ntheorem isNilpotentGroup : IsNilpotentGroup IntegralHeisenbergGroup",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L130",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L130",
       "used_by": [],
       "uses": [
         "Catalogue.IntegralHeisenbergGroup",
@@ -2661,7 +2667,7 @@
       "sha256": "e192c6109cb84439d23c0d0e5cfc82ed357d8e68a1bf3817ec1584c4c3ee08c5",
       "signature": "Catalogue.IntegralHeisenbergGroup.isSolvableGroup :\n  Catalogue.Properties.IsSolvableGroup Catalogue.IntegralHeisenbergGroup",
       "source": "/-- The integral Heisenberg group `H_3(ℤ)` is solvable, since it is nilpotent. -/\ntheorem isSolvableGroup : IsSolvableGroup IntegralHeisenbergGroup",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L139",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L139",
       "used_by": [],
       "uses": [
         "Catalogue.IntegralHeisenbergGroup",
@@ -2767,7 +2773,7 @@
       "sha256": "39b30d4a9817e7bfbf67dcb683ab4289cfb6cbf24ffda2b44d9424597234d549",
       "signature": "Catalogue.IntegralHeisenbergGroup.not_isCommutative :\n  ¬Catalogue.Properties.IsCommutative Catalogue.IntegralHeisenbergGroup",
       "source": "/-- The integral Heisenberg group `H_3(ℤ)` is not abelian, since the points `(1, 0, 0)` and\n`(0, 1, 0)` do not commute: their products in the two orders have the entries `1` and `0` in the\nposition `(0, 2)`. -/\ntheorem not_isCommutative : ¬ IsCommutative IntegralHeisenbergGroup",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L121",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L121",
       "used_by": [],
       "uses": [
         "Catalogue.IntegralHeisenbergGroup",
@@ -2889,11 +2895,12 @@
       "sha256": "0e45297dbef56d438bfb8327c425f5c18f10e094b199fcefbe298ccccd8f426d",
       "signature": "Catalogue.LieGroups.affineCoxeterMatrix (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) :\n  CoxeterMatrix (Fin (Φ.rank + 1))",
       "source": "/-- The Coxeter matrix of the extended Dynkin diagram of `Φ`, on the nodes `0, …, l`. -/\ndef LieGroups.affineCoxeterMatrix (Φ : CartanType) : CoxeterMatrix (Fin (Φ.rank + 1)) where\n  M := Matrix.of fun i j => if i = j then 1 else LieGroups.affineEdge Φ (min i j) (max i j)\n  isSymm := by\n    ext i j\n    simp only [Matrix.transpose_apply, Matrix.of_apply, eq_comm, min_comm, max_comm]\n  diagonal i := by simp\n  off_diagonal i j h := by\n    simp only [Matrix.of_apply, h, ite_false]\n    exact LieGroups.affineEdge_ne_one Φ _ _",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/AffineWeylGroups.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/AffineWeylGroups.lean#L40",
       "used_by": [
         "Catalogue.AffineWeylGroups",
         "Catalogue.AffineWeylGroups.exists_affineCoxeterMatrix_ne_two",
-        "Catalogue.AffineWeylGroups.not_isCommutative"
+        "Catalogue.AffineWeylGroups.not_isCommutative",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector"
       ],
       "uses": [
         "Catalogue.LieGroups.affineEdge",
@@ -3038,7 +3045,7 @@
       "sha256": "79cf32800f3550364388aec2798d346482017c5e749314a4ec0840c9b212c9fb",
       "signature": "Catalogue.LieGroups.affineEdge : Catalogue.SplitSimpleLieAlgebras.CartanType → ℕ → ℕ → ℕ",
       "source": "/-- The order of `s_a s_b`, `a < b`, in the extended Dynkin diagram of `Φ`, with `0` for infinite\norder. -/\ndef LieGroups.affineEdge : CartanType → ℕ → ℕ → ℕ\n  | .A l _, a, b =>\n    if l = 1 then 0 else if b = a + 1 ∨ (a = 0 ∧ b = l) then 3 else 2\n  | .B l _, a, b =>\n    if l = 2 then (if b = a + 1 then 4 else 2)\n    else if (a = 0 ∧ b = 2) ∨ (1 ≤ a ∧ b = a + 1 ∧ b < l) then 3\n    else if a + 1 = l ∧ b = l then 4 else 2\n  | .C l _, a, b =>\n    if b = a + 1 then (if a = 0 ∨ b = l then 4 else 3) else 2\n  | .D l _, a, b =>\n    if (a = 0 ∧ b = 2) ∨ (1 ≤ a ∧ b = a + 1 ∧ b + 2 ≤ l) ∨ (a + 2 = l ∧ (b + 1 = l ∨ b = l)) then 3\n    else 2\n  | .E6, a, b => if (a, b) ∈ [(1, 3), (3, 4), (4, 5), (5, 6), (2, 4), (0, 2)] then 3 else 2\n  | .E7, a, b => if (a, b) ∈ [(1, 3), (3, 4), (4, 5), (5, 6), (6, 7), (2, 4), (0, 1)] then 3 else 2\n  | .E8, a, b =>\n    if (a, b) ∈ [(1, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (2, 4), (0, 8)] then 3 else 2\n  | .F4, a, b => if (a, b) = (2, 3) then 4 else if (a, b) ∈ [(0, 1), (1, 2), (3, 4)] then 3 else 2\n  | .G2, a, b => if (a, b) = (1, 2) then 6 else if (a, b) = (0, 1) then 3 else 2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/AffineWeylGroups.lean#L16",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/AffineWeylGroups.lean#L16",
       "used_by": [
         "Catalogue.LieGroups.affineCoxeterMatrix"
       ],
@@ -3131,12 +3138,1063 @@
       "sha256": "ba7bdeb04686b434ef930f3c60470e394c980ea902b9ad0121e6fb76c06ace5e",
       "signature": "Catalogue.LieGroups.alternatingProduct.{u_1} {G : Type u_1} [Monoid G] (a b : G) : ℕ → G",
       "source": "/-- The alternating product `a b a ⋯` with `k` factors. -/\ndef LieGroups.alternatingProduct {G : Type*} [Monoid G] (a b : G) : ℕ → G\n  | 0 => 1\n  | k + 1 => a * LieGroups.alternatingProduct b a k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/ArtinGroups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/ArtinGroups.lean#L12",
       "used_by": [
         "Catalogue.ArtinGroups.relations",
         "Catalogue.Properties.InfiniteGroups.BraidRelations"
       ],
       "uses": []
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+      "doc": "Let `Φ` be an irreducible reduced root system, and let `δ` be the vector of the geometric\nrepresentation of the affine Weyl group of `Φ` whose coordinates are the marks of the extended\nDynkin diagram times the root lengths. Then `B(e_i, δ) = 0` for every node `i`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Equiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.instEquivLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.symm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "EquivLike.toFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "Finite.of_fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.equivFunOnFinite",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 541,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+      "private": false,
+      "sha256": "16153f3f2e35af18c7b5d8b295bc63d13a9e0edeb2d3aa69ad0db57feb5cd0ff",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType)\n  (i : Fin (Φ.rank + 1)) :\n  (Catalogue.CoxeterGroups.coxeterForm (Catalogue.LieGroups.affineCoxeterMatrix Φ) i)\n      (Finsupp.equivFunOnFinite.symm fun j => Catalogue.Properties.AffineWeylGroupsInfinite.nullVector Φ ↑j) =\n    0",
+      "source": "/-- Let `Φ` be an irreducible reduced root system, and let `δ` be the vector of the geometric\nrepresentation of the affine Weyl group of `Φ` whose coordinates are the marks of the extended\nDynkin diagram times the root lengths. Then `B(e_i, δ) = 0` for every node `i`. -/\ntheorem coxeterForm_nullVector (Φ : CartanType) (i : Fin (Φ.rank + 1)) :\n    coxeterForm (LieGroups.affineCoxeterMatrix Φ) i\n      (Finsupp.equivFunOnFinite.symm fun j => nullVector Φ j) = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L541",
+      "used_by": [],
+      "uses": [
+        "Catalogue.CoxeterGroups.coxeterForm",
+        "Catalogue.LieGroups.affineCoxeterMatrix",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType.rank"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gB": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+      "doc": "The coordinates of the null vector for `B̃_l`: `1, √2, 1` for `l = 2`, and\n`1, 1, 2, …, 2, √2` for `l ≥ 3`. ",
+      "external": [
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.decLe",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.decLt",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 214,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+      "private": false,
+      "sha256": "8bfface3b828780929340386a149ffcdd7fa43b2cd6a6fe43584be43f099593b",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gB (l b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `B̃_l`: `1, √2, 1` for `l = 2`, and\n`1, 1, 2, …, 2, √2` for `l ≥ 3`. -/\nnoncomputable def gB (l b : ℕ) : ℝ :=\n  if l = 2 then (if b = 1 then √2 else 1) else if b ≤ 1 then 1 else if b < l then 2 else √2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L214",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gC",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gD",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE6",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE7",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE8",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gF4",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gG2",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": []
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gC": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gC",
+      "doc": "The coordinates of the null vector for `C̃_l`: `1, √2, …, √2, 1`. ",
+      "external": [
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Or",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableOr",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 313,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gC",
+      "private": false,
+      "sha256": "de8745edb6430fb909ccdfbc6e11d336f4a84cade6a0348767ab53ff7689f517",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gC (l b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `C̃_l`: `1, √2, …, √2, 1`. -/\nnoncomputable def gC (l b : ℕ) : ℝ := if b = 0 ∨ b = l then 1 else √2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L313",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gD": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gD",
+      "doc": "The coordinates of the null vector for `D̃_l`: `1` at the four end nodes `0, 1, l - 1, l`\nand `2` at the others. ",
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.decLe",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Or",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableOr",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 366,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gD",
+      "private": false,
+      "sha256": "083731d827f1118322aaecc7576978ecbd77fc8bd394cd36eb075fe1fbae9fc0",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gD (l b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `D̃_l`: `1` at the four end nodes `0, 1, l - 1, l`\nand `2` at the others. -/\nnoncomputable def gD (l b : ℕ) : ℝ := if b ≤ 1 ∨ l ≤ b + 1 then 1 else 2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L366",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gE6": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gE6",
+      "doc": "The coordinates of the null vector for `Ẽ_6`. ",
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.getD",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 445,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gE6",
+      "private": false,
+      "sha256": "4eacaa2ea9cc5f13edf7e6a08bfb5b4bf059fa3f03fb01f53b10bac7c97daf88",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gE6 (b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `Ẽ_6`. -/\nnoncomputable def gE6 (b : ℕ) : ℝ := ([1, 1, 2, 2, 3, 2, 1] : List ℝ).getD b 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L445",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE7",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE8",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gF4",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gG2",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gE7": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gE7",
+      "doc": "The coordinates of the null vector for `Ẽ_7`. ",
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.getD",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 448,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gE7",
+      "private": false,
+      "sha256": "74c5aff295455669be9ac4d956c4c8ee97e1df1e53fea80a1e4698c71db17b26",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gE7 (b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `Ẽ_7`. -/\nnoncomputable def gE7 (b : ℕ) : ℝ := ([1, 2, 2, 3, 4, 3, 2, 1] : List ℝ).getD b 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L448",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE8",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE6"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gE8": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gE8",
+      "doc": "The coordinates of the null vector for `Ẽ_8`. ",
+      "external": [
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.getD",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 451,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gE8",
+      "private": false,
+      "sha256": "a103d62ce5ccc7f7e78488bc167d37e96936bbbf3292c8d4498b0608f37c8fda",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gE8 (b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `Ẽ_8`. -/\nnoncomputable def gE8 (b : ℕ) : ℝ := ([1, 2, 3, 4, 6, 5, 4, 3, 2] : List ℝ).getD b 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L451",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE6",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE7"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gF4": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gF4",
+      "doc": "The coordinates of the null vector for `F̃_4`. ",
+      "external": [
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.getD",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 454,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gF4",
+      "private": false,
+      "sha256": "b41789e91041aeee6c2f9151fbebb339beb819f31f2fdc808bcba20ca1da1c47",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gF4 (b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `F̃_4`. -/\nnoncomputable def gF4 (b : ℕ) : ℝ := ([1, 2, 3, 2 * √2, √2] : List ℝ).getD b 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L454",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE6"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.gG2": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.gG2",
+      "doc": "The coordinates of the null vector for `G̃_2`. ",
+      "external": [
+        {
+          "name": "List.cons",
+          "origin": "lean"
+        },
+        {
+          "name": "List.getD",
+          "origin": "lean"
+        },
+        {
+          "name": "List.nil",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 457,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.gG2",
+      "private": false,
+      "sha256": "6d343058ac7a8957de2d0d15c6cb053e52ab36c5115cd321af7f0809be4415af",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.gG2 (b : ℕ) : ℝ",
+      "source": "/-- The coordinates of the null vector for `G̃_2`. -/\nnoncomputable def gG2 (b : ℕ) : ℝ := ([1, 2, √3] : List ℝ).getD b 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L457",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE6"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.infinite": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+      "doc": "Let `Φ` be an irreducible reduced root system. Then the affine Weyl group of `Φ` is infinite:\nthe null vector `δ ≠ 0` of the extended Dynkin diagram satisfies `B(e_i, δ) = 0` for every node\n`i`, so it is fixed by the group in the geometric representation while every `e_i` is reversed by\n`σ_i`, which no finite group allows. ",
+      "external": [
+        {
+          "name": "Infinite",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "theorem",
+      "line": 549,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+      "private": false,
+      "sha256": "96b019524e9947e72f1083b7280921e9eb1574afdf92ba153a37d6fa21b8371d",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) :\n  Infinite (Catalogue.AffineWeylGroups Φ)",
+      "source": "/-- Let `Φ` be an irreducible reduced root system. Then the affine Weyl group of `Φ` is infinite:\nthe null vector `δ ≠ 0` of the extended Dynkin diagram satisfies `B(e_i, δ) = 0` for every node\n`i`, so it is fixed by the group in the geometric representation while every `e_i` is reversed by\n`σ_i`, which no finite group allows. -/\ntheorem infinite (Φ : CartanType) : Infinite (AffineWeylGroups Φ)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L549",
+      "used_by": [],
+      "uses": [
+        "Catalogue.AffineWeylGroups",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+      "doc": "Let `M` be a Coxeter matrix on a set `S`, and let `δ ≠ 0` be a vector of the geometric\nrepresentation with `B(e_s, δ) = 0` for every `s ∈ S`. Then the Coxeter group `W_M` is infinite. ",
+      "external": [
+        {
+          "name": "CoxeterMatrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Infinite",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ne",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 48,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+      "private": false,
+      "sha256": "ebe1d886626096e66650d760ca451de4a52e49a0595850954d3b737b82c00e1d",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical.{u_1} {B : Type u_1} (M : CoxeterMatrix B)\n  (δ : B →₀ ℝ) (hδ0 : δ ≠ 0) (hδ : ∀ (i : B), (Catalogue.CoxeterGroups.coxeterForm M i) δ = 0) :\n  Infinite (Catalogue.CoxeterGroups M)",
+      "source": "/-- Let `M` be a Coxeter matrix on a set `S`, and let `δ ≠ 0` be a vector of the geometric\nrepresentation with `B(e_s, δ) = 0` for every `s ∈ S`. Then the Coxeter group `W_M` is infinite. -/\ntheorem infinite_of_radical (δ : B →₀ ℝ) (hδ0 : δ ≠ 0) (hδ : ∀ i, coxeterForm M i δ = 0) :\n    Infinite (CoxeterGroups M)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L48",
+      "used_by": [],
+      "uses": [
+        "Catalogue.CoxeterGroups",
+        "Catalogue.CoxeterGroups.coxeterForm"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector",
+      "doc": "The coordinates `δ_b` of the null vector of the extended Dynkin diagram of `Φ` in the basis\n`e_0, …, e_l` of the geometric representation: the marks of the diagram times the root lengths,\nwith the long roots of length `√2` and the short roots of length `1`, scaled so that `δ_0 = 1`. ",
+      "external": [
+        {
+          "name": "LE.le",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "instLENat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 509,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector",
+      "private": false,
+      "sha256": "02bebd9891772aaa64cad5faefe72c7f7e7826539fc3ecad9df145aaa4c4d075",
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector : Catalogue.SplitSimpleLieAlgebras.CartanType → ℕ → ℝ",
+      "source": "/-- The coordinates `δ_b` of the null vector of the extended Dynkin diagram of `Φ` in the basis\n`e_0, …, e_l` of the geometric representation: the marks of the diagram times the root lengths,\nwith the long roots of length `√2` and the short roots of length `1`, scaled so that `δ_0 = 1`. -/\nnoncomputable def nullVector : CartanType → ℕ → ℝ\n  | .A _ _ => fun _ => 1\n  | .B l _ => gB l\n  | .C l _ => gC l\n  | .D l _ => gD l\n  | .E6 => gE6\n  | .E7 => gE7\n  | .E8 => gE8\n  | .F4 => gF4\n  | .G2 => gG2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L509",
+      "used_by": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector"
+      ],
+      "uses": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gC",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gD",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE6",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE7",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE8",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gF4",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gG2",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType"
+      ]
     },
     "Catalogue.Properties.InfiniteGroups.BraidRelations": {
       "display_name": "Catalogue.Properties.InfiniteGroups.BraidRelations",
@@ -3191,7 +4249,7 @@
       "sha256": "fdd60e9416ea2abf17a6d791cf5c987757708e8ccf05321bbafd53bb604c025c",
       "signature": "Catalogue.Properties.InfiniteGroups.BraidRelations.{u_1, u_2} {B : Type u_1} {G : Type u_2} [Group G]\n  (M : CoxeterMatrix B) (f : B → G) : Prop",
       "source": "/-- The braid relations of a Coxeter matrix `M` hold for images `f(i)` in a group `G`: for\n`i ≠ j` with `M_{ij} ≠ 0`, the alternating products of `f(i)` and `f(j)` and of `f(j)` and `f(i)`\nwith `M_{ij}` factors agree. -/\ndef BraidRelations {B G : Type*} [Group G] (M : CoxeterMatrix B) (f : B → G) : Prop :=\n  ∀ i j, i ≠ j → M.M i j ≠ 0 →\n    LieGroups.alternatingProduct (f i) (f j) (M.M i j) =\n      LieGroups.alternatingProduct (f j) (f i) (M.M i j)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L68",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L68",
       "used_by": [
         "Catalogue.Properties.InfiniteGroups.artinLift",
         "Catalogue.Properties.InfiniteGroups.braidRelations_swap"
@@ -3225,7 +4283,7 @@
       "sha256": "2590cfc12e35014007e9b5b661c0edeb7b606f64622abcef853d35918ee87b56",
       "signature": "Catalogue.Properties.InfiniteGroups.artinGroups_infinite.{u_1} {B : Type u_1} (M : CoxeterMatrix B) [Nonempty B] :\n  Infinite (Catalogue.ArtinGroups M)",
       "source": "/-- Let `M` be a Coxeter matrix on a nonempty set `B`. Then the Artin group of `M` is infinite,\nsince the homomorphism to the integers that sends every generator to `1` is onto. -/\ntheorem artinGroups_infinite {B : Type*} (M : CoxeterMatrix B) [Nonempty B] :\n    Infinite (ArtinGroups M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L89",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L89",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups"
@@ -3352,7 +4410,7 @@
       "sha256": "ac51bf50cac80f0f165c60ff0836d092b55bd5b73c0a04c6108047592a8fea9d",
       "signature": "Catalogue.Properties.InfiniteGroups.artinLift.{u_1, u_2} {B : Type u_1} {G : Type u_2} [Group G] (M : CoxeterMatrix B)\n  (f : B → G) (hf : Catalogue.Properties.InfiniteGroups.BraidRelations M f) : Catalogue.ArtinGroups M →* G",
       "source": "/-- The homomorphism from the Artin group of a Coxeter matrix `M` to a group `G` that sends each\ngenerator `σ_i` to `f(i)`, for images `f(i)` that satisfy the braid relations of `M`. -/\ndef artinLift {B G : Type*} [Group G] (M : CoxeterMatrix B) (f : B → G)\n    (hf : BraidRelations M f) : ArtinGroups M →* G :=\n  PresentedGroup.toGroup (rels := ArtinGroups.relations M) (f := f) (by\n    rintro r ⟨i, j, hij, hm, rfl⟩\n    rw [map_mul, map_inv, map_alternatingProduct, map_alternatingProduct, FreeGroup.lift_apply_of,\n      FreeGroup.lift_apply_of, hf i j hij hm, mul_inv_cancel])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L76",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L76",
       "used_by": [
         "Catalogue.Properties.InfiniteGroups.braidPerm"
       ],
@@ -3567,7 +4625,7 @@
       "sha256": "5767905621417997b099c05090a1c6bfb1728720bf971426ba5a56ea5724ee70",
       "signature": "Catalogue.Properties.InfiniteGroups.blockSL (k : ℕ) :\n  Matrix.SpecialLinearGroup (Fin 2) ℤ →* Matrix.SpecialLinearGroup (Fin (2 + k)) ℤ",
       "source": "/-- The embedding of `SL_2(ℤ)` into `SL_{2+k}(ℤ)` that places a matrix in the upper left corner\nand the identity matrix of size `k` in the lower right corner. -/\nnoncomputable def blockSL (k : ℕ) :\n    Matrix.SpecialLinearGroup (Fin 2) ℤ →* Matrix.SpecialLinearGroup (Fin (2 + k)) ℤ where\n  toFun A := ⟨Matrix.reindex finSumFinEquiv finSumFinEquiv\n      (Matrix.fromBlocks (A : Matrix (Fin 2) (Fin 2) ℤ) 0 0 1), by\n    rw [Matrix.det_reindex_self, Matrix.det_fromBlocks_zero₂₁, A.prop, Matrix.det_one, one_mul]⟩\n  map_one' := Subtype.ext (by\n    change Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks 1 0 0 1) = 1\n    rw [Matrix.fromBlocks_one, Matrix.reindex_apply, Matrix.submatrix_one_equiv])\n  map_mul' A B := Subtype.ext (by\n    change Matrix.reindex finSumFinEquiv finSumFinEquiv\n        (Matrix.fromBlocks ((A : Matrix (Fin 2) (Fin 2) ℤ) * (B : Matrix (Fin 2) (Fin 2) ℤ)) 0 0 1) =\n      Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks (A : Matrix (Fin 2) (Fin 2) ℤ) 0 0 1) *\n        Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks (B : Matrix (Fin 2) (Fin 2) ℤ) 0 0 1)\n    rw [Matrix.reindex_apply, Matrix.reindex_apply, Matrix.reindex_apply, Matrix.submatrix_mul_equiv,\n      Matrix.fromBlocks_multiply]\n    simp)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L354",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L354",
       "used_by": [
         "Catalogue.Properties.InfiniteGroups.blockSL_injective"
       ],
@@ -3662,7 +4720,7 @@
       "sha256": "7f6c46965ea410b328ea4651fe0b7d650c85eb1c2da337ffe041afa0c733ad6b",
       "signature": "Catalogue.Properties.InfiniteGroups.blockSL_injective (k : ℕ) :\n  Function.Injective ⇑(Catalogue.Properties.InfiniteGroups.blockSL k)",
       "source": "/-- The embedding of `SL_2(ℤ)` into `SL_{2+k}(ℤ)` by blocks is injective. -/\ntheorem blockSL_injective (k : ℕ) : Function.Injective (blockSL k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L381",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L381",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.InfiniteGroups.blockSL"
@@ -3761,7 +4819,7 @@
       "sha256": "c756a6f0e548791fbbd3b299bf19ada1d620524cb93c8f547ed65a7ba35f5c47",
       "signature": "Catalogue.Properties.InfiniteGroups.braidPerm (m : ℕ) :\n  Catalogue.ArtinGroups (CoxeterMatrix.A m) →* Equiv.Perm (Fin (m + 1))",
       "source": "/-- The permutation representation of the braid group of type `A_m`, the homomorphism to the\nsymmetric group of `{0, …, m}` that sends `σ_i` to the transposition `(i, i + 1)`. -/\ndef braidPerm (m : ℕ) : ArtinGroups (CoxeterMatrix.A m) →* Perm (Fin (m + 1)) :=\n  artinLift _ _ (braidRelations_swap m)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L143",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L143",
       "used_by": [
         "Catalogue.Properties.InfiniteGroups.braidPerm_surjective"
       ],
@@ -3861,7 +4919,7 @@
       "sha256": "5090cfb57032c7f0f0baea5ca6c11bdf70731f7e9701546f85b6b359a4ddc7a5",
       "signature": "Catalogue.Properties.InfiniteGroups.braidPerm_surjective (m : ℕ) :\n  Function.Surjective ⇑(Catalogue.Properties.InfiniteGroups.braidPerm m)",
       "source": "/-- The permutation representation of the braid group of type `A_m` is onto, since the adjacent\ntranspositions generate the symmetric group. -/\ntheorem braidPerm_surjective (m : ℕ) : Function.Surjective (braidPerm m)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L148",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L148",
       "used_by": [],
       "uses": [
         "Catalogue.ArtinGroups",
@@ -3938,7 +4996,7 @@
       "sha256": "f09a90077491647d47182fd7350c4fe4180f723c656d98d18e53167a7fb88a5e",
       "signature": "Catalogue.Properties.InfiniteGroups.braidRelations_swap (m : ℕ) :\n  Catalogue.Properties.InfiniteGroups.BraidRelations (CoxeterMatrix.A m) fun i => Equiv.swap i.castSucc i.succ",
       "source": "/-- The adjacent transpositions `σ_i ↦ (i, i + 1)` of `{0, …, m}` satisfy the braid relations of\nthe Coxeter matrix of type `A_m`. -/\ntheorem braidRelations_swap (m : ℕ) :\n    BraidRelations (CoxeterMatrix.A m) fun i : Fin m => swap i.castSucc i.succ",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L122",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L122",
       "used_by": [
         "Catalogue.Properties.InfiniteGroups.braidPerm"
       ],
@@ -4039,7 +5097,7 @@
       "sha256": "52b4a10a0c43ecb827a0d0a126c16741c44b9f1f630da14b6b7b8f20fd4d3ff9",
       "signature": "Catalogue.Properties.InfiniteGroups.freeGroupS5Images {r : ℕ} (i : Fin r) : Equiv.Perm (Fin 5)",
       "source": "/-- The images in `S_5` of the generators of the free group of rank `r ≥ 2`: the five-cycle\n`(0 1 2 3 4)` for the first generator, the transposition `(0 1)` for the second, and the identity\nfor the others. -/\ndef freeGroupS5Images {r : ℕ} (i : Fin r) : Perm (Fin 5) :=\n  if (i : ℕ) = 0 then finRotate 5 else if (i : ℕ) = 1 then swap 0 1 else 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L158",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L158",
       "used_by": [
         "Catalogue.Properties.InfiniteGroups.freeGroupS5_surjective"
       ],
@@ -4146,7 +5204,7 @@
       "sha256": "c5203c708cae567160ace6a8e3d2d65da37fca1267779b28bbbdc10ec91dd617",
       "signature": "Catalogue.Properties.InfiniteGroups.freeGroupS5_surjective {r : ℕ} (hr : 2 ≤ r) :\n  Function.Surjective ⇑(FreeGroup.lift Catalogue.Properties.InfiniteGroups.freeGroupS5Images)",
       "source": "/-- Let `r ≥ 2`. Then the homomorphism from the free group of rank `r` to `S_5` with the images\n`freeGroupS5Images` is onto, since the five-cycle `(0 1 2 3 4)` and the transposition `(0 1)`\ngenerate `S_5`. -/\ntheorem freeGroupS5_surjective {r : ℕ} (hr : 2 ≤ r) :\n    Function.Surjective (FreeGroup.lift (freeGroupS5Images (r := r)))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L164",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L164",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.InfiniteGroups.freeGroupS5Images"
@@ -4201,7 +5259,7 @@
       "sha256": "8c47cda82f89c2de5cb3fa7c9a64ff141868156a3708bb2a785157a48c0a893a",
       "signature": "Catalogue.Properties.InfiniteGroups.freeGroup_not_isSolvable {r : ℕ} (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsSolvableGroup (FreeGroup (Fin r))",
       "source": "/-- Let `r ≥ 2`. Then the free group of rank `r` is not solvable, since it maps onto the symmetric\ngroup `S_5`, which is not solvable. -/\ntheorem freeGroup_not_isSolvable {r : ℕ} (hr : 2 ≤ r) : ¬ IsSolvableGroup (FreeGroup (Fin r))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L180",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L180",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsSolvableGroup"
@@ -4324,7 +5382,7 @@
       "sha256": "72fe84656124ddafc9e11b42d4cea72e25641bb2b53bf850a67fdd54f6eb4b13",
       "signature": "Catalogue.Properties.InfiniteGroups.pingPongMatrix : Fin 2 → Matrix.SpecialLinearGroup (Fin 2) ℤ",
       "source": "/-- The matrices `A ≔ [[1, 2], [0, 1]]` and `B ≔ [[1, 0], [2, 1]]` of `SL_2(ℤ)`. -/\ndef pingPongMatrix : Fin 2 → Matrix.SpecialLinearGroup (Fin 2) ℤ :=\n  ![⟨!![1, 2; 0, 1], by simp [Matrix.det_fin_two]⟩, ⟨!![1, 0; 2, 1], by simp [Matrix.det_fin_two]⟩]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L212",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L212",
       "used_by": [
         "Catalogue.Properties.InfiniteGroups.pingPong_injective"
       ],
@@ -4439,7 +5497,7 @@
       "sha256": "c8a2e3a2484db77606eabeedbdd020a1559de95aa587a4ba1d7aeca721cd0cef",
       "signature": "Catalogue.Properties.InfiniteGroups.pingPong_injective :\n  Function.Injective ⇑(FreeGroup.lift Catalogue.Properties.InfiniteGroups.pingPongMatrix)",
       "source": "/-- The ping-pong lemma for `A ≔ [[1, 2], [0, 1]]` and `B ≔ [[1, 0], [2, 1]]`: the homomorphism\nfrom the free group on two generators to `SL_2(ℤ)` that sends them to `A` and `B` is injective. -/\ntheorem pingPong_injective : Function.Injective (FreeGroup.lift pingPongMatrix)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L305",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L305",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.InfiniteGroups.pingPongMatrix"
@@ -4466,7 +5524,7 @@
       "sha256": "d9987f001b08752cc8faf5f7f070def34576cadbdce76615acf7dd441c961794",
       "signature": "Catalogue.Properties.IsCommutative.{u_1} (A : Type u_1) [Mul A] : Prop",
       "source": "/-- The property `commutative`: `xy = yx` for all `x, y ∈ A`, which is Mathlib's\n`IsMulCommutative A`. -/\ndef IsCommutative (A : Type*) [Mul A] : Prop :=\n  IsMulCommutative A",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Basic.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Basic.lean#L54",
       "used_by": [
         "Catalogue.AffineWeylGroups.not_isCommutative",
         "Catalogue.BraidGroups.isCommutative",
@@ -4512,7 +5570,7 @@
       "sha256": "3504641b7b4b49998ef07020bb26fb515fec2231aad6eb08489ff19f04274f2a",
       "signature": "Catalogue.Properties.IsCyclicGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is cyclic when it is generated by a single element. -/\ndef IsCyclicGroup (G : Type*) [Group G] : Prop := IsCyclic G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L12",
       "used_by": [
         "Catalogue.BraidGroups.isCyclicGroup",
         "Catalogue.FreeGroups.isCyclicGroup"
@@ -4540,7 +5598,7 @@
       "sha256": "4b38aae713c298ba9b0f7781315883cb2d88e44d435d2e34ecd5c6ded168d360",
       "signature": "Catalogue.Properties.IsNilpotentGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is nilpotent when its upper central series reaches the whole group. -/\ndef IsNilpotentGroup (G : Type*) [Group G] : Prop := Group.IsNilpotent G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L15",
       "used_by": [
         "Catalogue.FreeGroups.not_isNilpotentGroup",
         "Catalogue.IntegralHeisenbergGroup.isNilpotentGroup"
@@ -4568,7 +5626,7 @@
       "sha256": "2012db53de3d8fc8719affe9c850c811c0df7cb705ff793f97913b33de4f76d9",
       "signature": "Catalogue.Properties.IsSolvableGroup.{u_1} (G : Type u_1) [Group G] : Prop",
       "source": "/-- A group is solvable when its derived series reaches the trivial subgroup. -/\ndef IsSolvableGroup (G : Type*) [Group G] : Prop := Group.IsSolvable G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Groups.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Groups.lean#L18",
       "used_by": [
         "Catalogue.BraidGroups.not_isSolvableGroup",
         "Catalogue.BraidGroups.not_isSolvableGroup_small",
@@ -4620,7 +5678,7 @@
       "sha256": "38380fa8b6978262ac8693a3e9d51f6e1c571369cbce2705df5710cf4101919b",
       "signature": "Catalogue.SpecialLinearGroupsOverTheIntegers (n : ℕ) : Type",
       "source": "/-- The special linear group `SL_n(ℤ)` of the `n × n` integer matrices of determinant `1`. -/\nabbrev SpecialLinearGroupsOverTheIntegers (n : ℕ) : Type :=\n  Matrix.SpecialLinearGroup (Fin n) ℤ",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SpecialLinearGroupsOverTheIntegers.lean#L9",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/SpecialLinearGroupsOverTheIntegers.lean#L9",
       "used_by": [
         "Catalogue.SpecialLinearGroupsOverTheIntegers.finite_one",
         "Catalogue.SpecialLinearGroupsOverTheIntegers.infinite",
@@ -4658,7 +5716,7 @@
       "sha256": "bb840e672bb40d9f537c30d3ed2f9bb2ca69ca7766682a95e7b62b5fd0727b0a",
       "signature": "Catalogue.SpecialLinearGroupsOverTheIntegers.finite_one : Finite (Catalogue.SpecialLinearGroupsOverTheIntegers 1)",
       "source": "/-- The special linear group `SL_1(ℤ)` is finite, since it consists of the identity alone. -/\ntheorem finite_one : Finite (SpecialLinearGroupsOverTheIntegers 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L18",
       "used_by": [],
       "uses": [
         "Catalogue.SpecialLinearGroupsOverTheIntegers"
@@ -4701,7 +5759,7 @@
       "sha256": "a1ad67a5a87a0239ef9f30843c4b76bb132b9188fa0b0133f48c043871a9f46c",
       "signature": "Catalogue.SpecialLinearGroupsOverTheIntegers.infinite {n : ℕ} (hn : 2 ≤ n) :\n  Infinite (Catalogue.SpecialLinearGroupsOverTheIntegers n)",
       "source": "/-- Let `n ≥ 2`. Then `SL_n(ℤ)` is infinite, since the matrices `I + mE_12` for `m ∈ ℤ` are\npairwise distinct. -/\ntheorem infinite {n : ℕ} (hn : 2 ≤ n) : Infinite (SpecialLinearGroupsOverTheIntegers n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L40",
       "used_by": [],
       "uses": [
         "Catalogue.SpecialLinearGroupsOverTheIntegers"
@@ -4768,7 +5826,7 @@
       "sha256": "78ea953a00b248b047445918971d37c14b2e16fe9043eebcb9554ed68f4ee434",
       "signature": "Catalogue.SpecialLinearGroupsOverTheIntegers.not_isCommutative {n : ℕ} (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsCommutative (Catalogue.SpecialLinearGroupsOverTheIntegers n)",
       "source": "/-- Let `n ≥ 2`. Then `SL_n(ℤ)` is not abelian, since the elementary matrices `I + E_12` and\n`I + E_21` do not commute. -/\ntheorem not_isCommutative {n : ℕ} (hn : 2 ≤ n) :\n    ¬ IsCommutative (SpecialLinearGroupsOverTheIntegers n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L46",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsCommutative",
@@ -4836,7 +5894,7 @@
       "sha256": "437528dd045d3a69ce335171b1f0546262119f2648d6b0b39863db8f229de8c5",
       "signature": "Catalogue.SpecialLinearGroupsOverTheIntegers.not_isSolvableGroup {n : ℕ} (hn : 2 ≤ n) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.SpecialLinearGroupsOverTheIntegers n)",
       "source": "/-- Let `n ≥ 2`. Then `SL_n(ℤ)` is not solvable, since the matrices `I + 2E_12` and `I + 2E_21`\ngenerate a free subgroup of rank `2`, which is not solvable. -/\ntheorem not_isSolvableGroup {n : ℕ} (hn : 2 ≤ n) :\n    ¬ IsSolvableGroup (SpecialLinearGroupsOverTheIntegers n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L63",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L63",
       "used_by": [],
       "uses": [
         "Catalogue.Properties.IsSolvableGroup",
@@ -4912,13 +5970,16 @@
       "sha256": "1e178ecb2f33c51a16256e96f694ea1fecca7ebfc562ec8cefa55d6b9ef8b89e",
       "signature": "Catalogue.SplitSimpleLieAlgebras.CartanType : Type",
       "source": "/-- The Cartan type of an irreducible reduced root system, with the record's conditions on the rank:\n`A_l` (`l ≥ 1`), `B_l` (`l ≥ 2`), `C_l` (`l ≥ 3`), `D_l` (`l ≥ 4`), `E_6`, `E_7`, `E_8`, `F_4`,\nor `G_2`. For a numeral rank the condition is proved by `decide`, so that `A 2` is the type\n`A_2`. -/\ninductive CartanType where\n  /-- The type `A_l`, `l ≥ 1`. -/\n  | A (l : ℕ) (hl : 1 ≤ l := by try decide)\n  /-- The type `B_l`, `l ≥ 2`. -/\n  | B (l : ℕ) (hl : 2 ≤ l := by try decide)\n  /-- The type `C_l`, `l ≥ 3`. -/\n  | C (l : ℕ) (hl : 3 ≤ l := by try decide)\n  /-- The type `D_l`, `l ≥ 4`. -/\n  | D (l : ℕ) (hl : 4 ≤ l := by try decide)\n  /-- The type `E_6`. -/\n  | E6\n  /-- The type `E_7`. -/\n  | E7\n  /-- The type `E_8`. -/\n  | E8\n  /-- The type `F_4`. -/\n  | F4\n  /-- The type `G_2`. -/\n  | G2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SplitSimpleLieAlgebras.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/SplitSimpleLieAlgebras.lean#L54",
       "used_by": [
         "Catalogue.AffineWeylGroups",
         "Catalogue.AffineWeylGroups.exists_affineCoxeterMatrix_ne_two",
         "Catalogue.AffineWeylGroups.not_isCommutative",
         "Catalogue.LieGroups.affineCoxeterMatrix",
         "Catalogue.LieGroups.affineEdge",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector",
         "Catalogue.SplitSimpleLieAlgebras.CartanType.rank"
       ],
       "uses": []
@@ -4964,12 +6025,13 @@
       "sha256": "deffeddacc3128a9ae14a23224c253d963b21bdac779abb3783bb71cd782a4c2",
       "signature": "Catalogue.SplitSimpleLieAlgebras.CartanType.rank : Catalogue.SplitSimpleLieAlgebras.CartanType → ℕ",
       "source": "/-- The rank `l` of a Cartan type, the number of its simple roots. -/\ndef CartanType.rank : CartanType → ℕ\n  | .A l _ => l\n  | .B l _ => l\n  | .C l _ => l\n  | .D l _ => l\n  | .E6 => 6\n  | .E7 => 7\n  | .E8 => 8\n  | .F4 => 4\n  | .G2 => 2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/SplitSimpleLieAlgebras.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/SplitSimpleLieAlgebras.lean#L78",
       "used_by": [
         "Catalogue.AffineWeylGroups",
         "Catalogue.AffineWeylGroups.exists_affineCoxeterMatrix_ne_two",
         "Catalogue.AffineWeylGroups.not_isCommutative",
-        "Catalogue.LieGroups.affineCoxeterMatrix"
+        "Catalogue.LieGroups.affineCoxeterMatrix",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector"
       ],
       "uses": [
         "Catalogue.SplitSimpleLieAlgebras.CartanType"
@@ -5092,7 +6154,7 @@
       "sha256": "8b51271f8de808594c27ee95c80484e76ff9c79455c18db2580303ed661d77f3",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.{u, v} (R : Type u) (n : ℕ) [CommRing R] : Type u",
       "source": "/-- A matrix group with finitely many polynomial equations and subgroup points in every\ncommutative coefficient algebra. -/\nstructure MatrixAlgGroup (R : Type u) (n : ℕ) [CommRing R] where\n  /-- The number of equations in the matrix entries and the inverse determinant. -/\n  equationCount : ℕ\n  /-- The defining equations in the chosen coordinates. -/\n  equations : Fin equationCount → MvPolynomial (Fin (n * n + 1)) R\n  /-- Identity matrices satisfy the equations. -/\n  one_mem {S : Type v} [CommRing S] [Algebra R S] :\n    MatrixAlgGroup.Satisfies equations (1 : GL (Fin n) S)\n  /-- Solutions are closed under multiplication. -/\n  mul_mem {S : Type v} [CommRing S] [Algebra R S] {g h : GL (Fin n) S} :\n    MatrixAlgGroup.Satisfies equations g → MatrixAlgGroup.Satisfies equations h →\n      MatrixAlgGroup.Satisfies equations (g * h)\n  /-- Solutions are closed under inversion. -/\n  inv_mem {S : Type v} [CommRing S] [Algebra R S] {g : GL (Fin n) S} :\n    MatrixAlgGroup.Satisfies equations g → MatrixAlgGroup.Satisfies equations g⁻¹",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L70",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L70",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg",
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.ofSubgroups",
@@ -5184,7 +6246,7 @@
       "sha256": "fc67d0445d72f03ffceb6b15877229fddbd22310e98261d5e0dbfd06c4ef2340",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne.{u_1} {n : ℕ} (P : Fin n → Fin n → Prop) {S : Type u_1}\n  [CommRing S] (A : Matrix (Fin n) (Fin n) S) : Prop",
       "source": "/-- The property of agreeing with the identity at the positions where `P` holds. -/\ndef AgreesWithOne {S : Type*} [CommRing S] (A : Matrix (Fin n) (Fin n) S) : Prop :=\n  ∀ i j, P i j → A i j = (1 : Matrix (Fin n) (Fin n) S) i j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L35",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L35",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternGroup",
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternSubgroup",
@@ -5258,7 +6320,7 @@
       "sha256": "64d7fccd7fe38efeaead9856a86df927520eaff0d2af96499ff2c6cf047d2dac",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.HeisenbergFree {m : ℕ} (i j : Fin (m + 2)) : Prop",
       "source": "/-- The positions above the diagonal in the first row or the last column of a matrix of degree\n`m + 2`, where the entries of a Heisenberg matrix are free. -/\ndef HeisenbergFree (i j : Fin (m + 2)) : Prop :=\n  (i : ℕ) < j ∧ ((i : ℕ) = 0 ∨ (j : ℕ) = m + 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L307",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L307",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg",
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.instDecidableRelFinHAddNatOfNatHeisenbergFree",
@@ -5412,7 +6474,7 @@
       "sha256": "0cc28e6206745105a261211c57fe440ca7ef286113eb702e28546de09d4ce24d",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.Satisfies.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S]\n  [Algebra R S] {n m : ℕ} (equations : Fin m → MvPolynomial (Fin (n * n + 1)) R) (g : GL (Fin n) S) : Prop",
       "source": "/-- The defining equations of a matrix group evaluated on an invertible matrix. -/\ndef Satisfies {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {n m : ℕ}\n    (equations : Fin m → MvPolynomial (Fin (n * n + 1)) R) (g : GL (Fin n) S) : Prop :=\n  ∀ i, aeval (coordinates g) (equations i) = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L63",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L63",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup",
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.ofSubgroups",
@@ -5556,7 +6618,7 @@
       "sha256": "eef231089024db091ec7f771e812e91756c43de6081485937ef9e22423886a75",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.coordinates.{u_1} {n : ℕ} {S : Type u_1} [CommRing S] (g : GL (Fin n) S) :\n  Fin (n * n + 1) → S",
       "source": "/-- Row-major matrix entries followed by the inverse determinant. -/\ndef coordinates {n : ℕ} {S : Type*} [CommRing S] (g : GL (Fin n) S) : Fin (n * n + 1) → S :=\n  Fin.lastCases (↑(g.det⁻¹) : S) (vecOfMatrix g.val)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L18",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.Satisfies"
       ],
@@ -5617,7 +6679,7 @@
       "sha256": "a9912eba236d8468c6339ddf8f9d2cb34212396328732f590d9d6a2879386808",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg.{u, v} (R : Type u) [CommRing R] (m : ℕ) :\n  OpenTanuki.AlgebraicGroups.MatrixAlgGroup R (m + 2)",
       "source": "/-- The Heisenberg group of degree `m + 2`: the invertible matrices that agree with the identity\nexcept at the positions above the diagonal in the first row or the last column,\n`[[1, x, z], [0, I, y], [0, 0, 1]]`. -/\nnoncomputable def heisenberg (m : ℕ) : MatrixAlgGroup.{u, v} R (m + 2) :=\n  patternGroup (fun i j => ¬HeisenbergFree i j) (fun S _ => heisenberg_mul S)\n    (fun S _ => heisenberg_inv S)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L384",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L384",
       "used_by": [
         "Catalogue.IntegralHeisenbergGroup",
         "Catalogue.IntegralHeisenbergGroup.commutator_mem_center",
@@ -5731,7 +6793,7 @@
       "sha256": "1d2925a48709be6d8daebf796e0a0d967093f9dbab9d11ef498a999bae081f4e",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.instDecidableRelFinHAddNatOfNatHeisenbergFree {m : ℕ} :\n  DecidableRel OpenTanuki.AlgebraicGroups.MatrixAlgGroup.HeisenbergFree",
       "source": "instance : DecidableRel (HeisenbergFree (m := m)) := fun _ _ => by\n  unfold HeisenbergFree\n  infer_instance",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L312",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L312",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg"
       ],
@@ -5880,7 +6942,7 @@
       "sha256": "eb96ed59e3c17984ab9fa1341eb218b63394a442054964a9382825c6ccda9000",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.ofSubgroups.{u, v} {R : Type u} [CommRing R] {n c : ℕ}\n  (equations : Fin c → MvPolynomial (Fin (n * n + 1)) R)\n  (H : (S : Type v) → [inst : CommRing S] → [Algebra R S] → Subgroup (GL (Fin n) S))\n  (h :\n    ∀ (S : Type v) [inst : CommRing S] [inst_1 : Algebra R S] (g : GL (Fin n) S),\n      OpenTanuki.AlgebraicGroups.MatrixAlgGroup.Satisfies equations g ↔ g ∈ H S) :\n  OpenTanuki.AlgebraicGroups.MatrixAlgGroup R n",
       "source": "/-- Equations defining a given subgroup over every coefficient algebra define a matrix group. -/\ndef ofSubgroups {c : ℕ} (equations : Fin c → MvPolynomial (Fin (n * n + 1)) R)\n    (H : ∀ (S : Type v) [CommRing S] [Algebra R S], Subgroup (GL (Fin n) S))\n    (h : ∀ (S : Type v) [CommRing S] [Algebra R S] (g : GL (Fin n) S),\n      Satisfies equations g ↔ g ∈ H S) : MatrixAlgGroup.{u, v} R n where\n  equationCount := c\n  equations := equations\n  one_mem := by\n    intro S _ _\n    exact (h S 1).mpr (H S).one_mem\n  mul_mem := by\n    intro S _ _ g h' hg hh\n    exact (h S (g * h')).mpr ((H S).mul_mem ((h S g).mp hg) ((h S h').mp hh))\n  inv_mem := by\n    intro S _ _ g hg\n    exact (h S g⁻¹).mpr ((H S).inv_mem ((h S g).mp hg))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L102",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L102",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternGroup"
       ],
@@ -6106,7 +7168,7 @@
       "sha256": "bc263e59b1f853c032efa1783b7610839af527c0b069c7bca617a9ad9f872f91",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternEquations.{u} {R : Type u} [CommRing R] {n : ℕ}\n  (P : Fin n → Fin n → Prop) [DecidableRel P] : Fin (n * n) → MvPolynomial (Fin (n * n + 1)) R",
       "source": "/-- The equations prescribing the entries of the identity matrix at the positions where `P`\nholds. -/\nnoncomputable def patternEquations : Fin (n * n) → MvPolynomial (Fin (n * n + 1)) R :=\n  vecOfMatrix (Matrix.of fun i j =>\n    if P i j then matrixVariables R Fin.castSucc i j - C ((1 : Matrix (Fin n) (Fin n) R) i j)\n    else 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L28",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternGroup"
       ],
@@ -6244,7 +7306,7 @@
       "sha256": "218da933712218297803fec12eb6f1eb6b082e9222376631e7ab6ed3acecf96c",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternGroup.{u, v} {R : Type u} [CommRing R] {n : ℕ}\n  (P : Fin n → Fin n → Prop) [DecidableRel P]\n  (hmul :\n    ∀ (S : Type v) [inst : CommRing S] (A B : Matrix (Fin n) (Fin n) S),\n      OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P A →\n        OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P B →\n          OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P (A * B))\n  (hinv :\n    ∀ (S : Type v) [inst : CommRing S] (g : GL (Fin n) S),\n      OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P ↑g →\n        OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P ↑g⁻¹) :\n  OpenTanuki.AlgebraicGroups.MatrixAlgGroup R n",
       "source": "/-- The matrix group of invertible matrices agreeing with the identity at the positions where `P`\nholds, given closure under products and inverses over every coefficient algebra. -/\nnoncomputable def patternGroup\n    (hmul : ∀ (S : Type v) [CommRing S] (A B : Matrix (Fin n) (Fin n) S), AgreesWithOne P A →\n      AgreesWithOne P B → AgreesWithOne P (A * B))\n    (hinv : ∀ (S : Type v) [CommRing S] (g : GL (Fin n) S), AgreesWithOne P g.val →\n      AgreesWithOne P (g⁻¹).val) : MatrixAlgGroup.{u, v} R n :=\n  ofSubgroups (patternEquations (R := R) P)\n    (fun S _ _ => patternSubgroup P S (hmul S) (hinv S))\n    (fun S _ _ g => by rw [satisfies_patternEquations_iff]; rfl)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L92",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L92",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg"
       ],
@@ -6418,7 +7480,7 @@
       "sha256": "6310efd0060430748ed6e1567b5ebe15b438b0c62733c817b063970574a423a2",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternSubgroup.{u_1} {n : ℕ} (P : Fin n → Fin n → Prop) (S : Type u_1)\n  [CommRing S]\n  (hmul :\n    ∀ (A B : Matrix (Fin n) (Fin n) S),\n      OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P A →\n        OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P B →\n          OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P (A * B))\n  (hinv :\n    ∀ (g : GL (Fin n) S),\n      OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P ↑g →\n        OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne P ↑g⁻¹) :\n  Subgroup (GL (Fin n) S)",
       "source": "/-- The subgroup of invertible matrices agreeing with the identity at the positions where `P`\nholds, given closure under products and inverses. -/\ndef patternSubgroup (S : Type*) [CommRing S]\n    (hmul : ∀ A B : Matrix (Fin n) (Fin n) S, AgreesWithOne P A → AgreesWithOne P B →\n      AgreesWithOne P (A * B))\n    (hinv : ∀ g : GL (Fin n) S, AgreesWithOne P g.val → AgreesWithOne P (g⁻¹).val) :\n    Subgroup (GL (Fin n) S) where\n  carrier := {g | AgreesWithOne P g.val}\n  one_mem' := fun _ _ _ => rfl\n  mul_mem' := fun hg hh => hmul _ _ hg hh\n  inv_mem' := fun hg => hinv _ hg",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L80",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L80",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternGroup"
       ],
@@ -6531,7 +7593,7 @@
       "sha256": "572100b81518a3fa9bd0a2fb1f2fdff5f87746e72cd2aed13d9d9a0eb484b06c",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.points.{u, v} {R : Type u} [CommRing R] {n : ℕ}\n  (G : OpenTanuki.AlgebraicGroups.MatrixAlgGroup R n) (S : Type v) [CommRing S] [Algebra R S] : Subgroup (GL (Fin n) S)",
       "source": "/-- The subgroup of invertible matrices solving the equations over a coefficient algebra. -/\ndef points (S : Type v) [CommRing S] [Algebra R S] : Subgroup (GL (Fin n) S) where\n  carrier := {g | Satisfies G.equations g}\n  one_mem' := G.one_mem\n  mul_mem' := G.mul_mem\n  inv_mem' := G.inv_mem",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L92",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Basic.lean#L92",
       "used_by": [
         "Catalogue.IntegralHeisenbergGroup",
         "Catalogue.IntegralHeisenbergGroup.commutator_mem_center",
@@ -6673,7 +7735,7 @@
       "sha256": "624b17402719a5e533e9ec642b4dac601a2cea9a9311468c062e9858e49b8c76",
       "signature": "OpenTanuki.GroupTheory.Coordinates.matrixVariables.{u_1} (R : Type u_1) [CommSemiring R] {n N : ℕ}\n  (label : Fin (n * n) → Fin N) : Matrix (Fin n) (Fin n) (MvPolynomial (Fin N) R)",
       "source": "/-- The square matrix of variables with row-major coordinates selected by `label`. -/\nnoncomputable def matrixVariables (R : Type*) [CommSemiring R] {n N : ℕ}\n    (label : Fin (n * n) → Fin N) : Matrix (Fin n) (Fin n) (MvPolynomial (Fin N) R) :=\n  (Matrix.mvPolynomialX (Fin n) (Fin n) R).map (rename (label ∘ finProdFinEquiv))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/GroupTheory/Coordinates/Linear.lean#L16",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/GroupTheory/Coordinates/Linear.lean#L16",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternEquations"
       ],
@@ -6700,7 +7762,7 @@
       "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
       "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/Tensor/Basic.lean#L17",
       "used_by": [
         "OpenTanuki.vecOfMatrix"
       ],
@@ -6779,7 +7841,7 @@
       "sha256": "d9f680c2f62da33454cc982a328d6748e2aa6d029ce1ce22dbbbb3a1ad546210",
       "signature": "OpenTanuki.vecOfMatrix.{u_1} {R : Type u_1} {m n : ℕ} (A : Matrix (Fin m) (Fin n) R) : OpenTanuki.Vec (m * n) R",
       "source": "/-- A matrix flattened to a vector, row by row. -/\ndef vecOfMatrix (A : Matrix (Fin m) (Fin n) R) : Vec (m * n) R :=\n  fun x => A (finProdFinEquiv.symm x).1 (finProdFinEquiv.symm x).2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/Standard/MatrixMultiplication.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/Standard/MatrixMultiplication.lean#L18",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.coordinates",
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.patternEquations"
@@ -6881,7 +7943,7 @@
       "sha256": "38a2ce8b6ee437bfc5094ed06fad32c16d5d76c47079d4679ef37f381bd65ca4",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg_inv✝.{u_1} {m : ℕ} (S : Type u_1) [CommRing S]\n  (g : GL (Fin (m + 2)) S)\n  (hg :\n    OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne\n      (fun i j => ¬OpenTanuki.AlgebraicGroups.MatrixAlgGroup.HeisenbergFree i j) ↑g) :\n  OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne\n    (fun i j => ¬OpenTanuki.AlgebraicGroups.MatrixAlgGroup.HeisenbergFree i j) ↑g⁻¹",
       "source": "private theorem heisenberg_inv (S : Type*) [CommRing S] (g : GL (Fin (m + 2)) S)\n    (hg : AgreesWithOne (fun i j => ¬HeisenbergFree i j) g.val) :\n    AgreesWithOne (fun i j => ¬HeisenbergFree i j) (g⁻¹).val",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L343",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L343",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg"
       ],
@@ -6975,7 +8037,7 @@
       "sha256": "06c91c48bf8107f0083d89566765ffbcf8383ed7cd863fffba78a73e00f01d24",
       "signature": "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg_mul✝.{u_1} {m : ℕ} (S : Type u_1) [CommRing S]\n  (A B : Matrix (Fin (m + 2)) (Fin (m + 2)) S)\n  (hA :\n    OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne\n      (fun i j => ¬OpenTanuki.AlgebraicGroups.MatrixAlgGroup.HeisenbergFree i j) A)\n  (hB :\n    OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne\n      (fun i j => ¬OpenTanuki.AlgebraicGroups.MatrixAlgGroup.HeisenbergFree i j) B) :\n  OpenTanuki.AlgebraicGroups.MatrixAlgGroup.AgreesWithOne\n    (fun i j => ¬OpenTanuki.AlgebraicGroups.MatrixAlgGroup.HeisenbergFree i j) (A * B)",
       "source": "private theorem heisenberg_mul (S : Type*) [CommRing S] (A B : Matrix (Fin (m + 2)) (Fin (m + 2)) S)\n    (hA : AgreesWithOne (fun i j => ¬HeisenbergFree i j) A)\n    (hB : AgreesWithOne (fun i j => ¬HeisenbergFree i j) B) :\n    AgreesWithOne (fun i j => ¬HeisenbergFree i j) (A * B)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L322",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/lean/OpenTanuki/AlgebraicGroups/Triangular.lean#L322",
       "used_by": [
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg"
       ],
@@ -7012,6 +8074,24 @@
       ],
       "source": "awg-affine-edge",
       "target": "awg-not-abelian"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical"
+      ],
+      "source": "awg-infinite-of-radical",
+      "target": "awg-infinite"
+    },
+    {
+      "kind": "proof",
+      "path": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector"
+      ],
+      "source": "awg-null-vector",
+      "target": "awg-infinite"
     },
     {
       "kind": "proof",
@@ -7088,6 +8168,16 @@
     {
       "kind": "proof",
       "path": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep",
+        "Catalogue.CoxeterGroups.isLiftable_reflectionUnit"
+      ],
+      "source": "coxeter-relations",
+      "target": "awg-infinite-of-radical"
+    },
+    {
+      "kind": "proof",
+      "path": [
         "Catalogue.CoxeterGroups.not_isCommutative",
         "Catalogue.CoxeterGroups.isLiftable_reflectionUnit"
       ],
@@ -7107,7 +8197,17 @@
     {
       "kind": "definition",
       "source": "def-affine-coxeter-matrix",
+      "target": "awg-null-vector"
+    },
+    {
+      "kind": "definition",
+      "source": "def-affine-coxeter-matrix",
       "target": "def-affine-weyl-group"
+    },
+    {
+      "kind": "definition",
+      "source": "def-affine-weyl-group",
+      "target": "awg-infinite"
     },
     {
       "kind": "definition",
@@ -7222,12 +8322,27 @@
     {
       "kind": "definition",
       "source": "def-coxeter-cos",
+      "target": "awg-infinite-of-radical"
+    },
+    {
+      "kind": "definition",
+      "source": "def-coxeter-cos",
+      "target": "awg-null-vector"
+    },
+    {
+      "kind": "definition",
+      "source": "def-coxeter-cos",
       "target": "coxeter-reflections-noncommuting"
     },
     {
       "kind": "definition",
       "source": "def-coxeter-cos",
       "target": "def-coxeter-reflection"
+    },
+    {
+      "kind": "definition",
+      "source": "def-coxeter-group",
+      "target": "awg-infinite-of-radical"
     },
     {
       "kind": "definition",
@@ -7496,7 +8611,7 @@
       "private": false,
       "signature": "Catalogue.AffineWeylGroups.affineCoxeterMatrix_zero (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType)\n  (t : Fin (Φ.rank + 1)) (ht : 0 ≠ t) :\n  (Catalogue.LieGroups.affineCoxeterMatrix Φ).M 0 t = Catalogue.LieGroups.affineEdge Φ 0 ↑t",
       "source": "theorem affineCoxeterMatrix_zero (Φ : CartanType) (t : Fin (Φ.rank + 1)) (ht : (0 : Fin _) ≠ t) :\n    LieGroups.affineCoxeterMatrix Φ 0 t = LieGroups.affineEdge Φ 0 t",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L17"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L17"
     },
     "Catalogue.AffineWeylGroups.exists_affineCoxeterMatrix_ne_two": {
       "display_name": "Catalogue.AffineWeylGroups.exists_affineCoxeterMatrix_ne_two",
@@ -7508,7 +8623,7 @@
       "private": false,
       "signature": "Catalogue.AffineWeylGroups.exists_affineCoxeterMatrix_ne_two (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) :\n  ∃ t, 0 ≠ t ∧ (Catalogue.LieGroups.affineCoxeterMatrix Φ).M 0 t ≠ 2",
       "source": "/-- Let `Φ` be an irreducible reduced root system. Then the affine node `0` of the extended Dynkin\ndiagram of `Φ` is joined to another node `t`: the entry `M_{0t}` of the affine Coxeter matrix is\nnot `2`. -/\ntheorem exists_affineCoxeterMatrix_ne_two (Φ : CartanType) :\n    ∃ t : Fin (Φ.rank + 1), (0 : Fin _) ≠ t ∧ LieGroups.affineCoxeterMatrix Φ 0 t ≠ 2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L21"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroups.lean#L21"
     },
     "Catalogue.BraidGroups.braidL_inv_sq": {
       "display_name": "Catalogue.BraidGroups.braidL_inv_sq",
@@ -7520,7 +8635,7 @@
       "private": false,
       "signature": "Catalogue.BraidGroups.braidL_inv_sq :\n  Catalogue.BraidGroups.braidL⁻¹ ^ 2 = Catalogue.Properties.InfiniteGroups.pingPongMatrix 1",
       "source": "theorem braidL_inv_sq : braidL⁻¹ ^ 2 = pingPongMatrix 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L45"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L45"
     },
     "Catalogue.BraidGroups.braidRelations_parity": {
       "display_name": "Catalogue.BraidGroups.braidRelations_parity",
@@ -7532,7 +8647,7 @@
       "private": false,
       "signature": "Catalogue.BraidGroups.braidRelations_parity {m : ℕ} (hm : m ≤ 3) :\n  Catalogue.Properties.InfiniteGroups.BraidRelations (CoxeterMatrix.A m) (Catalogue.BraidGroups.parityImage m)",
       "source": "/-- Let `m ≤ 3`. Then the images `parityImage m` satisfy the braid relations of the Coxeter matrix\nof type `A_m`: adjacent generators go to `T` and `L`, and generators that are not adjacent have\nindices of the same parity. -/\ntheorem braidRelations_parity {m : ℕ} (hm : m ≤ 3) :\n    BraidRelations (CoxeterMatrix.A m) (parityImage m)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L62"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L62"
     },
     "Catalogue.BraidGroups.braidT_sq": {
       "display_name": "Catalogue.BraidGroups.braidT_sq",
@@ -7544,7 +8659,7 @@
       "private": false,
       "signature": "Catalogue.BraidGroups.braidT_sq :\n  Catalogue.BraidGroups.braidT ^ 2 = Catalogue.Properties.InfiniteGroups.pingPongMatrix 0",
       "source": "theorem braidT_sq : braidT ^ 2 = pingPongMatrix 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L35"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L35"
     },
     "Catalogue.BraidGroups.isCyclicGroup": {
       "display_name": "Catalogue.BraidGroups.isCyclicGroup",
@@ -7556,7 +8671,7 @@
       "private": false,
       "signature": "Catalogue.BraidGroups.isCyclicGroup {n : ℕ} (hn : n ≤ 2) : Catalogue.Properties.IsCyclicGroup (Catalogue.BraidGroups n)",
       "source": "/-- Let `n ≤ 2`. Then the braid group `B_n` is cyclic: it is generated by `σ_1` for `n = 2` and is\ntrivial for `n ≤ 1`. -/\ntheorem isCyclicGroup {n : ℕ} (hn : n ≤ 2) : IsCyclicGroup (BraidGroups n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L118"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L118"
     },
     "Catalogue.BraidGroups.not_isSolvableGroup_small": {
       "display_name": "Catalogue.BraidGroups.not_isSolvableGroup_small",
@@ -7568,7 +8683,7 @@
       "private": false,
       "signature": "Catalogue.BraidGroups.not_isSolvableGroup_small {m : ℕ} (hm2 : 2 ≤ m) (hm : m ≤ 3) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.ArtinGroups (CoxeterMatrix.A m))",
       "source": "/-- Let `2 ≤ m ≤ 3`. Then the Artin group of type `A_m` is not solvable, since `σ_1^2` and\n`σ_2^{-2}` generate a free subgroup of rank `2`. -/\ntheorem not_isSolvableGroup_small {m : ℕ} (hm2 : 2 ≤ m) (hm : m ≤ 3) :\n    ¬ IsSolvableGroup (ArtinGroups (CoxeterMatrix.A m))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/BraidGroups.lean#L91"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/BraidGroups.lean#L91"
     },
     "Catalogue.CoxeterGroups.coxeterCos_ne_zero": {
       "display_name": "Catalogue.CoxeterGroups.coxeterCos_ne_zero",
@@ -7580,7 +8695,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.coxeterCos_ne_zero.{u_1} {B : Type u_1} (M : CoxeterMatrix B) {s t : B} (hst : s ≠ t)\n  (hm : M.M s t ≠ 2) : Catalogue.CoxeterGroups.coxeterCos M s t ≠ 0",
       "source": "/-- Let `M` be a Coxeter matrix with an off-diagonal entry `M_{st} ≠ 2`. Then `c_{st} ≠ 0`. -/\ntheorem coxeterCos_ne_zero {s t : B} (hst : s ≠ t) (hm : M s t ≠ 2) : coxeterCos M s t ≠ 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L269"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L269"
     },
     "Catalogue.CoxeterGroups.coxeterCos_self": {
       "display_name": "Catalogue.CoxeterGroups.coxeterCos_self",
@@ -7592,7 +8707,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.coxeterCos_self.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) :\n  Catalogue.CoxeterGroups.coxeterCos M i i = -1",
       "source": "theorem coxeterCos_self (i : B) : coxeterCos M i i = -1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L40"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L40"
     },
     "Catalogue.CoxeterGroups.coxeterCos_symm": {
       "display_name": "Catalogue.CoxeterGroups.coxeterCos_symm",
@@ -7604,7 +8719,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.coxeterCos_symm.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i j : B) :\n  Catalogue.CoxeterGroups.coxeterCos M i j = Catalogue.CoxeterGroups.coxeterCos M j i",
       "source": "theorem coxeterCos_symm (i j : B) : coxeterCos M i j = coxeterCos M j i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L37"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L37"
     },
     "Catalogue.CoxeterGroups.coxeterForm_single": {
       "display_name": "Catalogue.CoxeterGroups.coxeterForm_single",
@@ -7616,7 +8731,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.coxeterForm_single.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i j : B) (a : ℝ) :\n  (Catalogue.CoxeterGroups.coxeterForm M i) (Finsupp.single j a) = -(a * Catalogue.CoxeterGroups.coxeterCos M i j)",
       "source": "theorem coxeterForm_single (i j : B) (a : ℝ) :\n    coxeterForm M i (Finsupp.single j a) = -(a * coxeterCos M i j)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L47"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L47"
     },
     "Catalogue.CoxeterGroups.coxeterReflection_apply": {
       "display_name": "Catalogue.CoxeterGroups.coxeterReflection_apply",
@@ -7628,7 +8743,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.coxeterReflection_apply.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) (v : B →₀ ℝ) :\n  (Catalogue.CoxeterGroups.coxeterReflection M i) v =\n    v - (2 * (Catalogue.CoxeterGroups.coxeterForm M i) v) • Finsupp.single i 1",
       "source": "theorem coxeterReflection_apply (i : B) (v : B →₀ ℝ) :\n    coxeterReflection M i v = v - (2 * coxeterForm M i v) • Finsupp.single i 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L55"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L55"
     },
     "Catalogue.CoxeterGroups.coxeterReflection_mul_self": {
       "display_name": "Catalogue.CoxeterGroups.coxeterReflection_mul_self",
@@ -7640,7 +8755,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.coxeterReflection_mul_self.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) :\n  Catalogue.CoxeterGroups.coxeterReflection M i * Catalogue.CoxeterGroups.coxeterReflection M i = 1",
       "source": "/-- Each reflection `σ_i` is an involution. -/\ntheorem coxeterReflection_mul_self (i : B) :\n    coxeterReflection M i * coxeterReflection M i = 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L65"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L65"
     },
     "Catalogue.CoxeterGroups.isLiftable_reflectionUnit": {
       "display_name": "Catalogue.CoxeterGroups.isLiftable_reflectionUnit",
@@ -7652,7 +8767,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.isLiftable_reflectionUnit.{u_1} {B : Type u_1} (M : CoxeterMatrix B) :\n  M.IsLiftable (Catalogue.CoxeterGroups.reflectionUnit M)",
       "source": "/-- The reflections `σ_i` satisfy the Coxeter relations `(σ_i σ_j)^{M_{ij}} = 1`. -/\ntheorem isLiftable_reflectionUnit : M.IsLiftable (reflectionUnit M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L240"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L240"
     },
     "Catalogue.CoxeterGroups.not_isCommutative": {
       "display_name": "Catalogue.CoxeterGroups.not_isCommutative",
@@ -7664,7 +8779,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.not_isCommutative.{u_1} {B : Type u_1} (M : CoxeterMatrix B) {s t : B} (hst : s ≠ t)\n  (hm : M.M s t ≠ 2) : ¬Catalogue.Properties.IsCommutative (Catalogue.CoxeterGroups M)",
       "source": "/-- Let `M` be a Coxeter matrix on a set `S` with an off-diagonal entry `M_{st} ≠ 2`, `s ≠ t`.\nThen the Coxeter group `W_M` is not abelian: the generators `s` and `t` act on the geometric\nrepresentation by reflections that do not commute. -/\ntheorem not_isCommutative {s t : B} (hst : s ≠ t) (hm : M s t ≠ 2) :\n    ¬ IsCommutative (CoxeterGroups M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L284"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L284"
     },
     "Catalogue.CoxeterGroups.reflection_mul_ne": {
       "display_name": "Catalogue.CoxeterGroups.reflection_mul_ne",
@@ -7676,7 +8791,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.reflection_mul_ne.{u_1} {B : Type u_1} (M : CoxeterMatrix B) {s t : B} (hst : s ≠ t)\n  (hc : Catalogue.CoxeterGroups.coxeterCos M s t ≠ 0) :\n  Catalogue.CoxeterGroups.coxeterReflection M s * Catalogue.CoxeterGroups.coxeterReflection M t ≠\n    Catalogue.CoxeterGroups.coxeterReflection M t * Catalogue.CoxeterGroups.coxeterReflection M s",
       "source": "/-- Let `s ≠ t` with `c_{st} ≠ 0`. Then the reflections `σ_s` and `σ_t` do not commute, since the\ncoordinate at `e_t` of `σ_s σ_t e_s` is `2c_{st}` and that of `σ_t σ_s e_s` is `-2c_{st}`. -/\ntheorem reflection_mul_ne {s t : B} (hst : s ≠ t) (hc : coxeterCos M s t ≠ 0) :\n    coxeterReflection M s * coxeterReflection M t ≠\n      coxeterReflection M t * coxeterReflection M s",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L253"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L253"
     },
     "Catalogue.CoxeterGroups.reflection_mul_pow_eq_one": {
       "display_name": "Catalogue.CoxeterGroups.reflection_mul_pow_eq_one",
@@ -7688,7 +8803,7 @@
       "private": false,
       "signature": "Catalogue.CoxeterGroups.reflection_mul_pow_eq_one.{u_1} {B : Type u_1} (M : CoxeterMatrix B) {i j : B} (hij : i ≠ j)\n  (hm : M.M i j ≠ 0) :\n  (Catalogue.CoxeterGroups.coxeterReflection M i * Catalogue.CoxeterGroups.coxeterReflection M j) ^ M.M i j = 1",
       "source": "/-- Let `i ≠ j` with `M_{ij} ≠ 0`. Then `(σ_i σ_j)^{M_{ij}} = 1`. -/\ntheorem reflection_mul_pow_eq_one {i j : B} (hij : i ≠ j) (hm : M i j ≠ 0) :\n    (coxeterReflection M i * coxeterReflection M j) ^ M i j = 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/CoxeterGroups.lean#L215"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/CoxeterGroups.lean#L215"
     },
     "Catalogue.FreeGroups.isCyclicGroup": {
       "display_name": "Catalogue.FreeGroups.isCyclicGroup",
@@ -7700,7 +8815,7 @@
       "private": false,
       "signature": "Catalogue.FreeGroups.isCyclicGroup {r : ℕ} (hr : r ≤ 1) : Catalogue.Properties.IsCyclicGroup (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≤ 1`. Then the free group `F_r` is cyclic: it is generated by `x_1` for `r = 1` and is\ntrivial for `r = 0`. -/\ntheorem isCyclicGroup {r : ℕ} (hr : r ≤ 1) : IsCyclicGroup (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L28"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L28"
     },
     "Catalogue.FreeGroups.not_isSolvableGroup": {
       "display_name": "Catalogue.FreeGroups.not_isSolvableGroup",
@@ -7712,7 +8827,7 @@
       "private": false,
       "signature": "Catalogue.FreeGroups.not_isSolvableGroup {r : ℕ} (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsSolvableGroup (Catalogue.FreeGroups r)",
       "source": "/-- Let `r ≥ 2`. Then the free group `F_r` is not solvable, since it maps onto the symmetric group\n`S_5`. -/\ntheorem not_isSolvableGroup {r : ℕ} (hr : 2 ≤ r) : ¬ IsSolvableGroup (FreeGroups r)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/FreeGroups.lean#L52"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/FreeGroups.lean#L52"
     },
     "Catalogue.IntegralHeisenbergGroup.commutator_mem_center": {
       "display_name": "Catalogue.IntegralHeisenbergGroup.commutator_mem_center",
@@ -7724,7 +8839,7 @@
       "private": false,
       "signature": "Catalogue.IntegralHeisenbergGroup.commutator_mem_center (x y : Catalogue.IntegralHeisenbergGroup) :\n  ⁅x, y⁆ ∈ Subgroup.center Catalogue.IntegralHeisenbergGroup",
       "source": "/-- Let `x` and `y` be points of `H_3(ℤ)`. Then their commutator `x y x⁻¹ y⁻¹` is central. -/\ntheorem commutator_mem_center (x y : IntegralHeisenbergGroup) :\n    ⁅x, y⁆ ∈ Subgroup.center IntegralHeisenbergGroup",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L99"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L99"
     },
     "Catalogue.IntegralHeisenbergGroup.entry_heis": {
       "display_name": "Catalogue.IntegralHeisenbergGroup.entry_heis",
@@ -7736,7 +8851,7 @@
       "private": false,
       "signature": "Catalogue.IntegralHeisenbergGroup.entry_heis (a b c : ℤ) :\n  (Catalogue.IntegralHeisenbergGroup.heis a b c).entry 0 1 = a ∧\n    (Catalogue.IntegralHeisenbergGroup.heis a b c).entry 1 2 = b ∧\n      (Catalogue.IntegralHeisenbergGroup.heis a b c).entry 0 2 = c",
       "source": "theorem entry_heis (a b c : ℤ) :\n    entry (heis a b c) 0 1 = a ∧ entry (heis a b c) 1 2 = b ∧ entry (heis a b c) 0 2 = c",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L87"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L87"
     },
     "Catalogue.IntegralHeisenbergGroup.entry_mul": {
       "display_name": "Catalogue.IntegralHeisenbergGroup.entry_mul",
@@ -7748,7 +8863,7 @@
       "private": false,
       "signature": "Catalogue.IntegralHeisenbergGroup.entry_mul (g h : Catalogue.IntegralHeisenbergGroup) :\n  (g * h).entry 0 1 = g.entry 0 1 + h.entry 0 1 ∧\n    (g * h).entry 1 2 = g.entry 1 2 + h.entry 1 2 ∧\n      (g * h).entry 0 2 = g.entry 0 2 + h.entry 0 2 + g.entry 0 1 * h.entry 1 2",
       "source": "theorem entry_mul (g h : IntegralHeisenbergGroup) :\n    entry (g * h) 0 1 = entry g 0 1 + entry h 0 1 ∧ entry (g * h) 1 2 = entry g 1 2 + entry h 1 2 ∧\n      entry (g * h) 0 2 = entry g 0 2 + entry h 0 2 + entry g 0 1 * entry h 1 2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L74"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L74"
     },
     "Catalogue.IntegralHeisenbergGroup.ext_entry": {
       "display_name": "Catalogue.IntegralHeisenbergGroup.ext_entry",
@@ -7760,7 +8875,7 @@
       "private": false,
       "signature": "Catalogue.IntegralHeisenbergGroup.ext_entry {g h : Catalogue.IntegralHeisenbergGroup} (h01 : g.entry 0 1 = h.entry 0 1)\n  (h12 : g.entry 1 2 = h.entry 1 2) (h02 : g.entry 0 2 = h.entry 0 2) : g = h",
       "source": "theorem ext_entry {g h : IntegralHeisenbergGroup} (h01 : entry g 0 1 = entry h 0 1)\n    (h12 : entry g 1 2 = entry h 1 2) (h02 : entry g 0 2 = entry h 0 2) : g = h",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L83"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L83"
     },
     "Catalogue.IntegralHeisenbergGroup.isNilpotentGroup": {
       "display_name": "Catalogue.IntegralHeisenbergGroup.isNilpotentGroup",
@@ -7772,7 +8887,103 @@
       "private": false,
       "signature": "Catalogue.IntegralHeisenbergGroup.isNilpotentGroup :\n  Catalogue.Properties.IsNilpotentGroup Catalogue.IntegralHeisenbergGroup",
       "source": "/-- The integral Heisenberg group `H_3(ℤ)` is nilpotent, of class at most `2`, since every\ncommutator is central. -/\ntheorem isNilpotentGroup : IsNilpotentGroup IntegralHeisenbergGroup",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L130"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/IntegralHeisenbergGroup.lean#L130"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_affine": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_affine",
+      "doc": "Let `g` be a function on the nodes. Then `-B(e_i, δ)` for the vector `δ` with coordinates `g`\nis the sum of `g(b) c(m_{ib})` over the nodes `b`. ",
+      "kind": "theorem",
+      "line": 128,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_affine",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_affine (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType)\n  (g : ℕ → ℝ) (i : Fin (Φ.rank + 1)) :\n  (Catalogue.CoxeterGroups.coxeterForm (Catalogue.LieGroups.affineCoxeterMatrix Φ) i)\n      (Finsupp.equivFunOnFinite.symm fun j => g ↑j) =\n    -∑ b ∈ Finset.range (Φ.rank + 1),\n        g b *\n          Catalogue.Properties.AffineWeylGroupsInfinite.edgeCos\n            (Catalogue.Properties.AffineWeylGroupsInfinite.entry Φ (↑i) b)",
+      "source": "/-- Let `g` be a function on the nodes. Then `-B(e_i, δ)` for the vector `δ` with coordinates `g`\nis the sum of `g(b) c(m_{ib})` over the nodes `b`. -/\ntheorem coxeterForm_affine (Φ : CartanType) (g : ℕ → ℝ) (i : Fin (Φ.rank + 1)) :\n    coxeterForm (LieGroups.affineCoxeterMatrix Φ) i\n        (Finsupp.equivFunOnFinite.symm fun j => g j) =\n      -∑ b ∈ range (Φ.rank + 1), g b * edgeCos (entry Φ i b)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L128"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+      "doc": "Let `Φ` be an irreducible reduced root system, and let `δ` be the vector of the geometric\nrepresentation of the affine Weyl group of `Φ` whose coordinates are the marks of the extended\nDynkin diagram times the root lengths. Then `B(e_i, δ) = 0` for every node `i`. ",
+      "kind": "theorem",
+      "line": 541,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType)\n  (i : Fin (Φ.rank + 1)) :\n  (Catalogue.CoxeterGroups.coxeterForm (Catalogue.LieGroups.affineCoxeterMatrix Φ) i)\n      (Finsupp.equivFunOnFinite.symm fun j => Catalogue.Properties.AffineWeylGroupsInfinite.nullVector Φ ↑j) =\n    0",
+      "source": "/-- Let `Φ` be an irreducible reduced root system, and let `δ` be the vector of the geometric\nrepresentation of the affine Weyl group of `Φ` whose coordinates are the marks of the extended\nDynkin diagram times the root lengths. Then `B(e_i, δ) = 0` for every node `i`. -/\ntheorem coxeterForm_nullVector (Φ : CartanType) (i : Fin (Φ.rank + 1)) :\n    coxeterForm (LieGroups.affineCoxeterMatrix Φ) i\n      (Finsupp.equivFunOnFinite.symm fun j => nullVector Φ j) = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L541"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterReflection_single_self": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterReflection_single_self",
+      "doc": "The reflection `σ_i` sends `e_i` to `-e_i`. ",
+      "kind": "theorem",
+      "line": 42,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterReflection_single_self",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterReflection_single_self.{u_1} {B : Type u_1} (M : CoxeterMatrix B)\n  (i : B) : (Catalogue.CoxeterGroups.coxeterReflection M i) (Finsupp.single i 1) = -Finsupp.single i 1",
+      "source": "/-- The reflection `σ_i` sends `e_i` to `-e_i`. -/\ntheorem coxeterReflection_single_self (i : B) :\n    coxeterReflection M i (Finsupp.single i 1) = -Finsupp.single i 1",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L42"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_apply_of_radical": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_apply_of_radical",
+      "doc": "Let `δ` be a vector with `B(e_i, δ) = 0` for every `i`. Then every element of `W_M` fixes `δ`\nin the geometric representation. ",
+      "kind": "theorem",
+      "line": 33,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_apply_of_radical",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_apply_of_radical.{u_1} {B : Type u_1} (M : CoxeterMatrix B)\n  (δ : B →₀ ℝ) (hδ : ∀ (i : B), (Catalogue.CoxeterGroups.coxeterForm M i) δ = 0) (w : M.Group) :\n  ↑((Catalogue.Properties.AffineWeylGroupsInfinite.geomRep M) w) δ = δ",
+      "source": "/-- Let `δ` be a vector with `B(e_i, δ) = 0` for every `i`. Then every element of `W_M` fixes `δ`\nin the geometric representation. -/\ntheorem geomRep_apply_of_radical (δ : B →₀ ℝ) (hδ : ∀ i, coxeterForm M i δ = 0) (w : M.Group) :\n    ((geomRep M w : (Module.End ℝ (B →₀ ℝ))ˣ) : Module.End ℝ (B →₀ ℝ)) δ = δ",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L33"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_simple": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_simple",
+      "doc": "The geometric representation sends the generator `s_i` to the reflection `σ_i`. ",
+      "kind": "theorem",
+      "line": 27,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_simple",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_simple.{u_1} {B : Type u_1} (M : CoxeterMatrix B) (i : B) :\n  ↑((Catalogue.Properties.AffineWeylGroupsInfinite.geomRep M) (M.toCoxeterSystem.simple i)) =\n    Catalogue.CoxeterGroups.coxeterReflection M i",
+      "source": "/-- The geometric representation sends the generator `s_i` to the reflection `σ_i`. -/\ntheorem geomRep_simple (i : B) :\n    ((geomRep M (M.toCoxeterSystem.simple i) : (Module.End ℝ (B →₀ ℝ))ˣ) :\n      Module.End ℝ (B →₀ ℝ)) = coxeterReflection M i",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L27"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+      "doc": "Let `M` be a Coxeter matrix on a set `S`, and let `δ ≠ 0` be a vector of the geometric\nrepresentation with `B(e_s, δ) = 0` for every `s ∈ S`. Then the Coxeter group `W_M` is infinite. ",
+      "kind": "theorem",
+      "line": 48,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical.{u_1} {B : Type u_1} (M : CoxeterMatrix B)\n  (δ : B →₀ ℝ) (hδ0 : δ ≠ 0) (hδ : ∀ (i : B), (Catalogue.CoxeterGroups.coxeterForm M i) δ = 0) :\n  Infinite (Catalogue.CoxeterGroups M)",
+      "source": "/-- Let `M` be a Coxeter matrix on a set `S`, and let `δ ≠ 0` be a vector of the geometric\nrepresentation with `B(e_s, δ) = 0` for every `s ∈ S`. Then the Coxeter group `W_M` is infinite. -/\ntheorem infinite_of_radical (δ : B →₀ ℝ) (hδ0 : δ ≠ 0) (hδ : ∀ i, coxeterForm M i δ = 0) :\n    Infinite (CoxeterGroups M)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L48"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector_zero": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector_zero",
+      "doc": "The coordinate `δ_0` of the null vector is `1`. ",
+      "kind": "theorem",
+      "line": 523,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector_zero",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector_zero (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) :\n  Catalogue.Properties.AffineWeylGroupsInfinite.nullVector Φ 0 = 1",
+      "source": "/-- The coordinate `δ_0` of the null vector is `1`. -/\ntheorem nullVector_zero (Φ : CartanType) : nullVector Φ 0 = 1",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L523"
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.rowSum": {
+      "display_name": "Catalogue.Properties.AffineWeylGroupsInfinite.rowSum",
+      "doc": "The null vector of the extended Dynkin diagram of `Φ` is in the radical of `B`. ",
+      "kind": "theorem",
+      "line": 527,
+      "module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "name": "Catalogue.Properties.AffineWeylGroupsInfinite.rowSum",
+      "private": false,
+      "signature": "Catalogue.Properties.AffineWeylGroupsInfinite.rowSum (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) (a : ℕ)\n  (ha : a < Φ.rank + 1) :\n  ∑ b ∈ Finset.range (Φ.rank + 1),\n      Catalogue.Properties.AffineWeylGroupsInfinite.nullVector Φ b *\n        Catalogue.Properties.AffineWeylGroupsInfinite.edgeCos\n          (Catalogue.Properties.AffineWeylGroupsInfinite.entry Φ a b) =\n    0",
+      "source": "/-- The null vector of the extended Dynkin diagram of `Φ` is in the radical of `B`. -/\ntheorem rowSum (Φ : CartanType) (a : ℕ) (ha : a < Φ.rank + 1) :\n    ∑ b ∈ range (Φ.rank + 1), nullVector Φ b * edgeCos (entry Φ a b) = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean#L527"
     },
     "Catalogue.Properties.InfiniteGroups.artinGroups_infinite": {
       "display_name": "Catalogue.Properties.InfiniteGroups.artinGroups_infinite",
@@ -7784,7 +8995,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.artinGroups_infinite.{u_1} {B : Type u_1} (M : CoxeterMatrix B) [Nonempty B] :\n  Infinite (Catalogue.ArtinGroups M)",
       "source": "/-- Let `M` be a Coxeter matrix on a nonempty set `B`. Then the Artin group of `M` is infinite,\nsince the homomorphism to the integers that sends every generator to `1` is onto. -/\ntheorem artinGroups_infinite {B : Type*} (M : CoxeterMatrix B) [Nonempty B] :\n    Infinite (ArtinGroups M)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L89"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L89"
     },
     "Catalogue.Properties.InfiniteGroups.artinLift_of": {
       "display_name": "Catalogue.Properties.InfiniteGroups.artinLift_of",
@@ -7796,7 +9007,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.artinLift_of.{u_1, u_2} {B : Type u_1} {G : Type u_2} [Group G]\n  (M : CoxeterMatrix B) (f : B → G) (hf : Catalogue.Properties.InfiniteGroups.BraidRelations M f) (i : B) :\n  (Catalogue.Properties.InfiniteGroups.artinLift M f hf) (PresentedGroup.of i) = f i",
       "source": "@[simp] theorem artinLift_of {B G : Type*} [Group G] (M : CoxeterMatrix B) (f : B → G)\n    (hf : BraidRelations M f) (i : B) : artinLift M f hf (PresentedGroup.of i) = f i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L85"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L85"
     },
     "Catalogue.Properties.InfiniteGroups.blockSL_apply_inl": {
       "display_name": "Catalogue.Properties.InfiniteGroups.blockSL_apply_inl",
@@ -7808,7 +9019,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.blockSL_apply_inl (k : ℕ) (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (i j : Fin 2) :\n  ↑((Catalogue.Properties.InfiniteGroups.blockSL k) A) (finSumFinEquiv (Sum.inl i)) (finSumFinEquiv (Sum.inl j)) =\n    ↑A i j",
       "source": "theorem blockSL_apply_inl (k : ℕ) (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (i j : Fin 2) :\n    (blockSL k A : Matrix (Fin (2 + k)) (Fin (2 + k)) ℤ) (finSumFinEquiv (Sum.inl i))\n      (finSumFinEquiv (Sum.inl j)) = (A : Matrix (Fin 2) (Fin 2) ℤ) i j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L373"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L373"
     },
     "Catalogue.Properties.InfiniteGroups.blockSL_injective": {
       "display_name": "Catalogue.Properties.InfiniteGroups.blockSL_injective",
@@ -7820,7 +9031,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.blockSL_injective (k : ℕ) :\n  Function.Injective ⇑(Catalogue.Properties.InfiniteGroups.blockSL k)",
       "source": "/-- The embedding of `SL_2(ℤ)` into `SL_{2+k}(ℤ)` by blocks is injective. -/\ntheorem blockSL_injective (k : ℕ) : Function.Injective (blockSL k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L381"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L381"
     },
     "Catalogue.Properties.InfiniteGroups.braidPerm_surjective": {
       "display_name": "Catalogue.Properties.InfiniteGroups.braidPerm_surjective",
@@ -7832,7 +9043,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.braidPerm_surjective (m : ℕ) :\n  Function.Surjective ⇑(Catalogue.Properties.InfiniteGroups.braidPerm m)",
       "source": "/-- The permutation representation of the braid group of type `A_m` is onto, since the adjacent\ntranspositions generate the symmetric group. -/\ntheorem braidPerm_surjective (m : ℕ) : Function.Surjective (braidPerm m)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L148"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L148"
     },
     "Catalogue.Properties.InfiniteGroups.braidRelations_swap": {
       "display_name": "Catalogue.Properties.InfiniteGroups.braidRelations_swap",
@@ -7844,7 +9055,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.braidRelations_swap (m : ℕ) :\n  Catalogue.Properties.InfiniteGroups.BraidRelations (CoxeterMatrix.A m) fun i => Equiv.swap i.castSucc i.succ",
       "source": "/-- The adjacent transpositions `σ_i ↦ (i, i + 1)` of `{0, …, m}` satisfy the braid relations of\nthe Coxeter matrix of type `A_m`. -/\ntheorem braidRelations_swap (m : ℕ) :\n    BraidRelations (CoxeterMatrix.A m) fun i : Fin m => swap i.castSucc i.succ",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L122"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L122"
     },
     "Catalogue.Properties.InfiniteGroups.disjoint_pingX": {
       "display_name": "Catalogue.Properties.InfiniteGroups.disjoint_pingX",
@@ -7856,7 +9067,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.disjoint_pingX :\n  Disjoint (Catalogue.Properties.InfiniteGroups.pingX 0) (Catalogue.Properties.InfiniteGroups.pingX 1)",
       "source": "theorem disjoint_pingX : Disjoint (pingX 0) (pingX 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L282"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L282"
     },
     "Catalogue.Properties.InfiniteGroups.disjoint_pingX_pingY": {
       "display_name": "Catalogue.Properties.InfiniteGroups.disjoint_pingX_pingY",
@@ -7868,7 +9079,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.disjoint_pingX_pingY (i j : Fin 2) :\n  Disjoint (Catalogue.Properties.InfiniteGroups.pingX i) (Catalogue.Properties.InfiniteGroups.pingY j)",
       "source": "theorem disjoint_pingX_pingY : ∀ i j : Fin 2, Disjoint (pingX i) (pingY j)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L296"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L296"
     },
     "Catalogue.Properties.InfiniteGroups.disjoint_pingY": {
       "display_name": "Catalogue.Properties.InfiniteGroups.disjoint_pingY",
@@ -7880,7 +9091,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.disjoint_pingY :\n  Disjoint (Catalogue.Properties.InfiniteGroups.pingY 0) (Catalogue.Properties.InfiniteGroups.pingY 1)",
       "source": "theorem disjoint_pingY : Disjoint (pingY 0) (pingY 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L289"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L289"
     },
     "Catalogue.Properties.InfiniteGroups.finite_of_closure_range": {
       "display_name": "Catalogue.Properties.InfiniteGroups.finite_of_closure_range",
@@ -7892,7 +9103,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.finite_of_closure_range.{u_1, u_2} {G : Type u_1} {ι : Type u_2} [Group G]\n  [IsEmpty ι] (f : ι → G) (h : Subgroup.closure (Set.range f) = ⊤) : Finite G",
       "source": "/-- Let `G` be a group generated by the image of a map from an empty set. Then `G` is finite, since\nit is trivial. -/\ntheorem finite_of_closure_range {G ι : Type*} [Group G] [IsEmpty ι] (f : ι → G)\n    (h : Subgroup.closure (Set.range f) = ⊤) : Finite G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L44"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L44"
     },
     "Catalogue.Properties.InfiniteGroups.freeGroupS5_surjective": {
       "display_name": "Catalogue.Properties.InfiniteGroups.freeGroupS5_surjective",
@@ -7904,7 +9115,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.freeGroupS5_surjective {r : ℕ} (hr : 2 ≤ r) :\n  Function.Surjective ⇑(FreeGroup.lift Catalogue.Properties.InfiniteGroups.freeGroupS5Images)",
       "source": "/-- Let `r ≥ 2`. Then the homomorphism from the free group of rank `r` to `S_5` with the images\n`freeGroupS5Images` is onto, since the five-cycle `(0 1 2 3 4)` and the transposition `(0 1)`\ngenerate `S_5`. -/\ntheorem freeGroupS5_surjective {r : ℕ} (hr : 2 ≤ r) :\n    Function.Surjective (FreeGroup.lift (freeGroupS5Images (r := r)))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L164"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L164"
     },
     "Catalogue.Properties.InfiniteGroups.freeGroup_not_isSolvable": {
       "display_name": "Catalogue.Properties.InfiniteGroups.freeGroup_not_isSolvable",
@@ -7916,7 +9127,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.freeGroup_not_isSolvable {r : ℕ} (hr : 2 ≤ r) :\n  ¬Catalogue.Properties.IsSolvableGroup (FreeGroup (Fin r))",
       "source": "/-- Let `r ≥ 2`. Then the free group of rank `r` is not solvable, since it maps onto the symmetric\ngroup `S_5`, which is not solvable. -/\ntheorem freeGroup_not_isSolvable {r : ℕ} (hr : 2 ≤ r) : ¬ IsSolvableGroup (FreeGroup (Fin r))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L180"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L180"
     },
     "Catalogue.Properties.InfiniteGroups.isCyclic_of_closure_range": {
       "display_name": "Catalogue.Properties.InfiniteGroups.isCyclic_of_closure_range",
@@ -7928,7 +9139,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.isCyclic_of_closure_range.{u_1, u_2} {G : Type u_1} {ι : Type u_2} [Group G]\n  [Subsingleton ι] (f : ι → G) (h : Subgroup.closure (Set.range f) = ⊤) : IsCyclic G",
       "source": "/-- Let `G` be a group generated by the image of a map `f : ι → G` from a set `ι` with at most one\nelement. Then `G` is cyclic. -/\ntheorem isCyclic_of_closure_range {G ι : Type*} [Group G] [Subsingleton ι] (f : ι → G)\n    (h : Subgroup.closure (Set.range f) = ⊤) : IsCyclic G",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L29"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L29"
     },
     "Catalogue.Properties.InfiniteGroups.mem_pingX_one": {
       "display_name": "Catalogue.Properties.InfiniteGroups.mem_pingX_one",
@@ -7940,7 +9151,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.mem_pingX_one (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  v ∈ Catalogue.Properties.InfiniteGroups.pingX 1 ↔\n    0 < ↑v 1 ∧ 0 ≤ ↑v 0 ∧ ↑v 0 ≤ ↑v 1 ∨ ↑v 1 < 0 ∧ ↑v 1 ≤ ↑v 0 ∧ ↑v 0 ≤ 0",
       "source": "theorem mem_pingX_one (v : NonzeroVec) : v ∈ pingX 1 ↔\n    (0 < v.1 1 ∧ 0 ≤ v.1 0 ∧ v.1 0 ≤ v.1 1) ∨ (v.1 1 < 0 ∧ v.1 1 ≤ v.1 0 ∧ v.1 0 ≤ 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L236"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L236"
     },
     "Catalogue.Properties.InfiniteGroups.mem_pingX_zero": {
       "display_name": "Catalogue.Properties.InfiniteGroups.mem_pingX_zero",
@@ -7952,7 +9163,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.mem_pingX_zero (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  v ∈ Catalogue.Properties.InfiniteGroups.pingX 0 ↔\n    ↑v 1 = 0 ∧ ↑v 0 ≠ 0 ∨ 0 < ↑v 1 ∧ ↑v 1 < ↑v 0 ∨ ↑v 1 < 0 ∧ ↑v 0 < ↑v 1",
       "source": "theorem mem_pingX_zero (v : NonzeroVec) : v ∈ pingX 0 ↔\n    (v.1 1 = 0 ∧ v.1 0 ≠ 0) ∨ (0 < v.1 1 ∧ v.1 1 < v.1 0) ∨ (v.1 1 < 0 ∧ v.1 0 < v.1 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L233"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L233"
     },
     "Catalogue.Properties.InfiniteGroups.mem_pingY_one": {
       "display_name": "Catalogue.Properties.InfiniteGroups.mem_pingY_one",
@@ -7964,7 +9175,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.mem_pingY_one (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  v ∈ Catalogue.Properties.InfiniteGroups.pingY 1 ↔\n    0 < ↑v 1 ∧ -↑v 1 < ↑v 0 ∧ ↑v 0 < 0 ∨ ↑v 1 < 0 ∧ 0 < ↑v 0 ∧ ↑v 0 < -↑v 1",
       "source": "theorem mem_pingY_one (v : NonzeroVec) : v ∈ pingY 1 ↔\n    (0 < v.1 1 ∧ -v.1 1 < v.1 0 ∧ v.1 0 < 0) ∨ (v.1 1 < 0 ∧ 0 < v.1 0 ∧ v.1 0 < -v.1 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L242"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L242"
     },
     "Catalogue.Properties.InfiniteGroups.mem_pingY_zero": {
       "display_name": "Catalogue.Properties.InfiniteGroups.mem_pingY_zero",
@@ -7976,7 +9187,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.mem_pingY_zero (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  v ∈ Catalogue.Properties.InfiniteGroups.pingY 0 ↔ 0 < ↑v 1 ∧ ↑v 0 ≤ -↑v 1 ∨ ↑v 1 < 0 ∧ -↑v 1 ≤ ↑v 0",
       "source": "theorem mem_pingY_zero (v : NonzeroVec) : v ∈ pingY 0 ↔\n    (0 < v.1 1 ∧ v.1 0 ≤ -v.1 1) ∨ (v.1 1 < 0 ∧ -v.1 1 ≤ v.1 0)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L239"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L239"
     },
     "Catalogue.Properties.InfiniteGroups.nonzeroVec_ne": {
       "display_name": "Catalogue.Properties.InfiniteGroups.nonzeroVec_ne",
@@ -7988,7 +9199,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.nonzeroVec_ne (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  ↑v 0 ≠ 0 ∨ ↑v 1 ≠ 0",
       "source": "theorem nonzeroVec_ne (v : NonzeroVec) : v.1 0 ≠ 0 ∨ v.1 1 ≠ 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L228"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L228"
     },
     "Catalogue.Properties.InfiniteGroups.pingPong_injective": {
       "display_name": "Catalogue.Properties.InfiniteGroups.pingPong_injective",
@@ -8000,7 +9211,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.pingPong_injective :\n  Function.Injective ⇑(FreeGroup.lift Catalogue.Properties.InfiniteGroups.pingPongMatrix)",
       "source": "/-- The ping-pong lemma for `A ≔ [[1, 2], [0, 1]]` and `B ≔ [[1, 0], [2, 1]]`: the homomorphism\nfrom the free group on two generators to `SL_2(ℤ)` that sends them to `A` and `B` is injective. -/\ntheorem pingPong_injective : Function.Injective (FreeGroup.lift pingPongMatrix)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L305"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L305"
     },
     "Catalogue.Properties.InfiniteGroups.smul_pingPong_one": {
       "display_name": "Catalogue.Properties.InfiniteGroups.smul_pingPong_one",
@@ -8012,7 +9223,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.smul_pingPong_one (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  ↑(Catalogue.Properties.InfiniteGroups.pingPongMatrix 1 • v) 0 = ↑v 0 ∧\n    ↑(Catalogue.Properties.InfiniteGroups.pingPongMatrix 1 • v) 1 = 2 * ↑v 0 + ↑v 1",
       "source": "theorem smul_pingPong_one (v : NonzeroVec) :\n    (pingPongMatrix 1 • v).1 0 = v.1 0 ∧ (pingPongMatrix 1 • v).1 1 = 2 * v.1 0 + v.1 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L251"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L251"
     },
     "Catalogue.Properties.InfiniteGroups.smul_pingPong_one_inv": {
       "display_name": "Catalogue.Properties.InfiniteGroups.smul_pingPong_one_inv",
@@ -8024,7 +9235,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.smul_pingPong_one_inv (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  ↑((Catalogue.Properties.InfiniteGroups.pingPongMatrix 1)⁻¹ • v) 0 = ↑v 0 ∧\n    ↑((Catalogue.Properties.InfiniteGroups.pingPongMatrix 1)⁻¹ • v) 1 = ↑v 1 - 2 * ↑v 0",
       "source": "theorem smul_pingPong_one_inv (v : NonzeroVec) :\n    ((pingPongMatrix 1)⁻¹ • v).1 0 = v.1 0 ∧\n      ((pingPongMatrix 1)⁻¹ • v).1 1 = v.1 1 - 2 * v.1 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L275"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L275"
     },
     "Catalogue.Properties.InfiniteGroups.smul_pingPong_zero": {
       "display_name": "Catalogue.Properties.InfiniteGroups.smul_pingPong_zero",
@@ -8036,7 +9247,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.smul_pingPong_zero (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  ↑(Catalogue.Properties.InfiniteGroups.pingPongMatrix 0 • v) 0 = ↑v 0 + 2 * ↑v 1 ∧\n    ↑(Catalogue.Properties.InfiniteGroups.pingPongMatrix 0 • v) 1 = ↑v 1",
       "source": "theorem smul_pingPong_zero (v : NonzeroVec) :\n    (pingPongMatrix 0 • v).1 0 = v.1 0 + 2 * v.1 1 ∧ (pingPongMatrix 0 • v).1 1 = v.1 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L246"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L246"
     },
     "Catalogue.Properties.InfiniteGroups.smul_pingPong_zero_inv": {
       "display_name": "Catalogue.Properties.InfiniteGroups.smul_pingPong_zero_inv",
@@ -8048,7 +9259,7 @@
       "private": false,
       "signature": "Catalogue.Properties.InfiniteGroups.smul_pingPong_zero_inv (v : Catalogue.Properties.InfiniteGroups.NonzeroVec) :\n  ↑((Catalogue.Properties.InfiniteGroups.pingPongMatrix 0)⁻¹ • v) 0 = ↑v 0 - 2 * ↑v 1 ∧\n    ↑((Catalogue.Properties.InfiniteGroups.pingPongMatrix 0)⁻¹ • v) 1 = ↑v 1",
       "source": "theorem smul_pingPong_zero_inv (v : NonzeroVec) :\n    ((pingPongMatrix 0)⁻¹ • v).1 0 = v.1 0 - 2 * v.1 1 ∧\n      ((pingPongMatrix 0)⁻¹ • v).1 1 = v.1 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L268"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/Families/InfiniteFinitelyGeneratedGroups.lean#L268"
     },
     "Catalogue.SpecialLinearGroupsOverTheIntegers.upperTriangular_injective": {
       "display_name": "Catalogue.SpecialLinearGroupsOverTheIntegers.upperTriangular_injective",
@@ -8060,7 +9271,7 @@
       "private": false,
       "signature": "Catalogue.SpecialLinearGroupsOverTheIntegers.upperTriangular_injective :\n  Function.Injective Catalogue.SpecialLinearGroupsOverTheIntegers.upperTriangular",
       "source": "theorem upperTriangular_injective : Function.Injective upperTriangular",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/76f1c64fd1380482de575ddb6da1e2a2fa3acae3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L34"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/20fcd6b415edd32b5ea40c7c90aa14cc7d5938e3/definitions/Catalogue/Properties/SpecialLinearGroupsOverTheIntegers.lean#L34"
     }
   },
   "nodes": [
@@ -9535,6 +10746,145 @@
       "witness_type": "Catalogue.Properties.IsSolvableGroup.{0} Catalogue.IntegralHeisenbergGroup"
     },
     {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "awg-infinite-of-radical",
+      "informal": "Let $M$ be a Coxeter matrix on a set $S$, let $V$ be the real vector space with basis $e_s$ for $s \\in S$ and $B$ the bilinear form with $B(e_s, e_t) \\coloneqq -c_{st}$, and let $\\delta \\in V$ be nonzero with $B(e_s, \\delta) = 0$ for every $s \\in S$. Then the Coxeter group $W_M$ is infinite.",
+      "lemmas": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterReflection_single_self",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_apply_of_radical",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_simple"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.CoxeterGroups",
+        "Catalogue.CoxeterGroups.coxeterCos",
+        "Catalogue.CoxeterGroups.coxeterForm",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+      "statement_declaration": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+      "statement_module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "statement_sha256": "ebe1d886626096e66650d760ca451de4a52e49a0595850954d3b737b82c00e1d",
+      "statement_type": "∀ {B : Type u_1} (M : CoxeterMatrix.{u_1} B) (δ : Finsupp.{u_1, 0} B ℝ),\n  Ne.{u_1 + 1} δ 0 →\n    (∀ (i : B), Eq.{1} ((Catalogue.CoxeterGroups.coxeterForm.{u_1} M i) δ) 0) →\n      Infinite.{u_1 + 1} (Catalogue.CoxeterGroups.{u_1} M)",
+      "status": "proved",
+      "title": "A radical vector makes a Coxeter group infinite",
+      "witness": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+      "witness_module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "witness_type": "∀ {B : Type u_1} (M : CoxeterMatrix.{u_1} B) (δ : Finsupp.{u_1, 0} B ℝ),\n  Ne.{u_1 + 1} δ 0 →\n    (∀ (i : B), Eq.{1} ((Catalogue.CoxeterGroups.coxeterForm.{u_1} M i) δ) 0) →\n      Infinite.{u_1 + 1} (Catalogue.CoxeterGroups.{u_1} M)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "awg-null-vector",
+      "informal": "Let $\\Phi$ be an irreducible reduced root system with extended Dynkin diagram on the nodes $0, \\ldots, l$, let $B$ be the bilinear form of the geometric representation of its Coxeter matrix, and let $\\delta$ have the coordinates $\\delta_i \\coloneqq a_i \\lvert \\alpha_i \\rvert / \\lvert \\alpha_0 \\rvert$, where $a_i$ are the marks of the diagram and $\\lvert \\alpha_i \\rvert$ the lengths of the roots. Then $B(e_i, \\delta) = 0$ for every node $i$.",
+      "lemmas": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_affine",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.rowSum"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.CoxeterGroups.coxeterCos",
+        "Catalogue.CoxeterGroups.coxeterForm",
+        "Catalogue.LieGroups.affineCoxeterMatrix",
+        "Catalogue.LieGroups.affineEdge",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gB",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gC",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gD",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE6",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE7",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gE8",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gF4",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.gG2",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType.rank"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+      "statement_declaration": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+      "statement_module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "statement_sha256": "16153f3f2e35af18c7b5d8b295bc63d13a9e0edeb2d3aa69ad0db57feb5cd0ff",
+      "statement_type": "∀ (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) (i : Fin (HAdd.hAdd.{0, 0, 0} Φ.rank 1)),\n  Eq.{1}\n    ((Catalogue.CoxeterGroups.coxeterForm.{0} (Catalogue.LieGroups.affineCoxeterMatrix Φ) i)\n      ((Equiv.symm.{1, 1} Finsupp.equivFunOnFinite.{0, 0}) fun j =>\n        Catalogue.Properties.AffineWeylGroupsInfinite.nullVector Φ ↑j))\n    0",
+      "status": "proved",
+      "title": "The null vector of an extended Dynkin diagram",
+      "witness": "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+      "witness_module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "witness_type": "∀ (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType) (i : Fin (HAdd.hAdd.{0, 0, 0} Φ.rank 1)),\n  Eq.{1}\n    ((Catalogue.CoxeterGroups.coxeterForm.{0} (Catalogue.LieGroups.affineCoxeterMatrix Φ) i)\n      ((Equiv.symm.{1, 1} Finsupp.equivFunOnFinite.{0, 0}) fun j =>\n        Catalogue.Properties.AffineWeylGroupsInfinite.nullVector Φ ↑j))\n    0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "O000881"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "awg-infinite",
+      "informal": "Let $\\Phi$ be an irreducible reduced root system. Then the affine Weyl group of $\\Phi$, the Coxeter group of its extended Dynkin diagram, is infinite.",
+      "lemmas": [
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector_zero"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.AffineWeylGroups",
+        "Catalogue.CoxeterGroups",
+        "Catalogue.LieGroups.affineCoxeterMatrix",
+        "Catalogue.LieGroups.affineEdge",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType.rank"
+      ],
+      "sources": [
+        {
+          "label": "Lean source definitions/Catalogue/Properties/AffineWeylGroupsInfinite.lean"
+        }
+      ],
+      "statement": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+      "statement_declaration": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+      "statement_module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "statement_sha256": "96b019524e9947e72f1083b7280921e9eb1574afdf92ba153a37d6fa21b8371d",
+      "statement_type": "∀ (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType), Infinite.{1} (Catalogue.AffineWeylGroups Φ)",
+      "status": "proved",
+      "title": "Affine Weyl groups are infinite",
+      "witness": "Catalogue.Properties.AffineWeylGroupsInfinite.infinite",
+      "witness_module": "Catalogue.Properties.AffineWeylGroupsInfinite",
+      "witness_type": "∀ (Φ : Catalogue.SplitSimpleLieAlgebras.CartanType), Infinite.{1} (Catalogue.AffineWeylGroups Φ)"
+    },
+    {
       "axioms": [],
       "catalogue": [],
       "certificate": null,
@@ -10179,6 +11529,43 @@
         "Catalogue.IntegralHeisenbergGroup.isNilpotentGroup",
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.heisenberg",
         "OpenTanuki.AlgebraicGroups.MatrixAlgGroup.points"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep": {
+      "type_references": [],
+      "value_references": [
+        "Catalogue.CoxeterGroups.isLiftable_reflectionUnit",
+        "Catalogue.CoxeterGroups.reflectionUnit"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.infinite": {
+      "type_references": [
+        "Catalogue.AffineWeylGroups",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType"
+      ],
+      "value_references": [
+        "Catalogue.LieGroups.affineCoxeterMatrix",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterForm_nullVector",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.nullVector_zero",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType",
+        "Catalogue.SplitSimpleLieAlgebras.CartanType.rank"
+      ]
+    },
+    "Catalogue.Properties.AffineWeylGroupsInfinite.infinite_of_radical": {
+      "type_references": [
+        "Catalogue.CoxeterGroups",
+        "Catalogue.CoxeterGroups.coxeterForm"
+      ],
+      "value_references": [
+        "Catalogue.CoxeterGroups",
+        "Catalogue.CoxeterGroups.coxeterForm",
+        "Catalogue.CoxeterGroups.coxeterReflection",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.coxeterReflection_single_self",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_apply_of_radical",
+        "Catalogue.Properties.AffineWeylGroupsInfinite.geomRep_simple"
       ]
     },
     "Catalogue.Properties.InfiniteGroups.freeGroup_not_isSolvable": {
