@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for ghash field",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012394",
+      "Circuits.C012456"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012394",
+      "title": "GHASH field multiplication with 16384 products",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 128 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{GhashField}$ in the basis $\\texttt{GhashField.basis}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is coordinate $k$ of the value of $\\texttt{ghashFieldMultiplication}$ at these inputs, in the basis $\\texttt{GhashField.basis}$.",
+      "statement": "Circuits.C012394.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012394.lean"
+        }
+      ],
+      "catalogue": [
+        "C012394",
+        "R021161",
+        "R021162",
+        "R021163"
+      ]
+    },
+    {
+      "id": "c012456",
+      "title": "GHASH field squaring with 8256 products",
+      "informal": "Let $x$ in $\\texttt{Fin 128 }\\to \\texttt{ ZMod 2}$ be the coordinates of an element of $\\texttt{GhashField}$ in the basis $\\texttt{GhashField.basis R}$. Then output $k$ of $\\texttt{program (ZMod 2) x}$ is the polynomial $\\texttt{ghashFieldSquaring k}$ evaluated at $x$.",
+      "statement": "Circuits.C012456.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012456.lean"
+        }
+      ],
+      "catalogue": [
+        "C012456",
+        "R021324",
+        "R021325",
+        "R021326"
+      ]
+    }
+  ]
+}

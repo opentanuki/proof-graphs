@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for additions polynomial crypto",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000244",
+      "Circuits.C000882",
+      "Circuits.C000892",
+      "Circuits.C002672",
+      "Circuits.C002778",
+      "Circuits.C012364",
+      "Circuits.C012369",
+      "Circuits.C012376",
+      "Circuits.C012429",
+      "Circuits.C012499",
+      "Circuits.C012553",
+      "Circuits.C012563",
+      "Circuits.C012620",
+      "Circuits.C012632"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000244",
+      "title": "Direct truncated polynomial addition for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{truncatedPolynomialAddition 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000244.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000244.lean"
+        }
+      ],
+      "catalogue": [
+        "C000244",
+        "R010417",
+        "R010418",
+        "R010419"
+      ]
+    },
+    {
+      "id": "c000882",
+      "title": "Direct truncated polynomial addition for n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{truncatedPolynomialAddition 5 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000882.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000882.lean"
+        }
+      ],
+      "catalogue": [
+        "C000882",
+        "R011618",
+        "R011619",
+        "R011620"
+      ]
+    },
+    {
+      "id": "c000892",
+      "title": "Direct truncated polynomial addition for n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{truncatedPolynomialAddition 6 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000892.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000892.lean"
+        }
+      ],
+      "catalogue": [
+        "C000892",
+        "R011647",
+        "R011648",
+        "R011649"
+      ]
+    },
+    {
+      "id": "c002672",
+      "title": "Constacyclic convolution addition with zero products for c = -1, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ConstacyclicConvolutionAlgebras 4 R (-1 : R}^{\\times}\\texttt{)}$ in the basis $\\texttt{ConstacyclicConvolutionAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{constacyclicConvolutionAddition 4 R (-1 : R}^{\\times}\\texttt{) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C002672.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002672.lean"
+        }
+      ],
+      "catalogue": [
+        "C002672",
+        "R014071",
+        "R014072",
+        "R014073"
+      ]
+    },
+    {
+      "id": "c002778",
+      "title": "AES column ring addition with zero products",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 32 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{AesColumnRing}$ in the basis $\\texttt{AesColumnRing.basis R}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is the polynomial $\\texttt{aesColumnRingAddition k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C002778.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002778.lean"
+        }
+      ],
+      "catalogue": [
+        "C002778",
+        "R014176",
+        "R014177",
+        "R014178"
+      ]
+    },
+    {
+      "id": "c012364",
+      "title": "ML-KEM ring addition with zero products",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 256 }\\to \\texttt{ ZMod 3329}$ be the coordinates of two elements of $\\texttt{MlKemPolynomialRing}$ in the basis $\\texttt{MlKemPolynomialRing.basis R}$. Then output $k$ of $\\texttt{program (ZMod 3329) x y}$ is the polynomial $\\texttt{mlKemRingAddition k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012364.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012364.lean"
+        }
+      ],
+      "catalogue": [
+        "C012364",
+        "R021067",
+        "R021068",
+        "R021069"
+      ]
+    },
+    {
+      "id": "c012369",
+      "title": "Binary field addition with zero products for g = x^4+x+1, n = 4",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{BinaryExtensionFields (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2))}$ in the basis $\\texttt{BinaryExtensionFields.basis R}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is the polynomial $\\texttt{binaryFieldAddition 4 (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2)) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012369.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012369.lean"
+        }
+      ],
+      "catalogue": [
+        "C012369",
+        "R021092",
+        "R021093",
+        "R021094"
+      ]
+    },
+    {
+      "id": "c012376",
+      "title": "Finite field addition with zero products for g = x^6+x+1, n = 6",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{finiteFieldAddition 6 R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012376.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012376.lean"
+        }
+      ],
+      "catalogue": [
+        "C012376",
+        "R021113",
+        "R021114",
+        "R021115"
+      ]
+    },
+    {
+      "id": "c012429",
+      "title": "Binary field addition with zero products for g = x^5+x^2+1, n = 5",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 5 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{BinaryExtensionFields (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial (ZMod 2))}$ in the basis $\\texttt{BinaryExtensionFields.basis R}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is the polynomial $\\texttt{binaryFieldAddition 5 (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial (ZMod 2)) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012429.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012429.lean"
+        }
+      ],
+      "catalogue": [
+        "C012429",
+        "R021251",
+        "R021252",
+        "R021253"
+      ]
+    },
+    {
+      "id": "c012499",
+      "title": "Binary field addition with zero products for g = x^6+x+1, n = 6",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{BinaryExtensionFields (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial (ZMod 2))}$ in the basis $\\texttt{BinaryExtensionFields.basis R}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is the polynomial $\\texttt{binaryFieldAddition 6 (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial (ZMod 2)) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012499.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012499.lean"
+        }
+      ],
+      "catalogue": [
+        "C012499",
+        "R021430",
+        "R021431",
+        "R021432"
+      ]
+    },
+    {
+      "id": "c012553",
+      "title": "Finite field addition with zero products for g = x^4+x+1, n = 4",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{finiteFieldAddition 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012553.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012553.lean"
+        }
+      ],
+      "catalogue": [
+        "C012553",
+        "R021554",
+        "R021555",
+        "R021556"
+      ]
+    },
+    {
+      "id": "c012563",
+      "title": "Finite field addition with zero products for g = x^5+x^2+1, n = 5",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $x$ and $y$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{finiteFieldAddition 5 R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012563.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012563.lean"
+        }
+      ],
+      "catalogue": [
+        "C012563",
+        "R021584",
+        "R021585",
+        "R021586"
+      ]
+    },
+    {
+      "id": "c012620",
+      "title": "GHASH field addition with zero products",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 128 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{GhashField}$ in the basis $\\texttt{GhashField.basis R}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is the polynomial $\\texttt{ghashFieldAddition k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012620.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012620.lean"
+        }
+      ],
+      "catalogue": [
+        "C012620",
+        "R021701",
+        "R021702",
+        "R021703"
+      ]
+    },
+    {
+      "id": "c012632",
+      "title": "ML-DSA ring addition with zero products",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 256 }\\to \\texttt{ ZMod 8380417}$ be the coordinates of two elements of $\\texttt{MlDsaPolynomialRing}$ in the basis $\\texttt{MlDsaPolynomialRing.basis R}$. Then output $k$ of $\\texttt{program (ZMod 8380417) x y}$ is the polynomial $\\texttt{mlDsaRingAddition k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012632.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012632.lean"
+        }
+      ],
+      "catalogue": [
+        "C012632",
+        "R021735",
+        "R021736",
+        "R021737"
+      ]
+    }
+  ]
+}

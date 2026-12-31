@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for jordan algebras symmetric matrices",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012335",
+      "Circuits.C012338",
+      "Circuits.C012362",
+      "Circuits.C012406",
+      "Circuits.C012411",
+      "Circuits.C012535",
+      "Circuits.C012658"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012335",
+      "title": "Direct triple product for symmetric matrices of order three",
+      "informal": "Let $R$ be a field in which $2$ is invertible with $\\texttt{Invertible (2 : R)}$, and let $x$, $y$, and $z$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of three elements of $\\texttt{JordanAlgebrasSymmetricMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis 3 R}$. Then output $k$ of $\\texttt{program R x y z}$ is coordinate $k$ of the value of $\\texttt{symmetricMatrixJordanTripleProduct 3 R}$ at these inputs, in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis 3 R}$.",
+      "statement": "Circuits.C012335.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012335.lean"
+        }
+      ],
+      "catalogue": [
+        "C012335",
+        "R020999",
+        "R021000",
+        "R021001"
+      ]
+    },
+    {
+      "id": "c012338",
+      "title": "Direct determinant for symmetric matrices of order three",
+      "informal": "Let $R$ be a field with $\\texttt{Invertible (2 : R)}$, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{JordanAlgebrasSymmetricMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{symmetricMatrixJordanDeterminant 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012338.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012338.lean"
+        }
+      ],
+      "catalogue": [
+        "C012338",
+        "R021009",
+        "R021010",
+        "R021011"
+      ]
+    },
+    {
+      "id": "c012362",
+      "title": "Direct associator for symmetric matrices of order three",
+      "informal": "Let $R$ be a field in which $2$ is invertible with $\\texttt{Invertible (2 : R)}$, and let $x$, $y$, and $z$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of three elements of $\\texttt{JordanAlgebrasSymmetricMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis 3 R}$. Then output $k$ of $\\texttt{program R x y z}$ is coordinate $k$ of the value of $\\texttt{symmetricMatrixJordanAssociator 3 R}$ at these inputs, in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis 3 R}$.",
+      "statement": "Circuits.C012362.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012362.lean"
+        }
+      ],
+      "catalogue": [
+        "C012362",
+        "R021080",
+        "R021081",
+        "R021082"
+      ]
+    },
+    {
+      "id": "c012406",
+      "title": "Direct Jordan product of symmetric matrices of order three",
+      "informal": "Let $R$ be a field in which $2$ is invertible with $\\texttt{Invertible (2 : R)}$, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{JordanAlgebrasSymmetricMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{symmetricMatrixJordanProduct 3 R}$ at these inputs, in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis 3 R}$.",
+      "statement": "Circuits.C012406.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012406.lean"
+        }
+      ],
+      "catalogue": [
+        "C012406",
+        "R021188",
+        "R021189",
+        "R021190",
+        "R021191"
+      ]
+    },
+    {
+      "id": "c012411",
+      "title": "Direct quadratic representation for symmetric matrices of order three",
+      "informal": "Let $R$ be a field with $\\texttt{Invertible (2 : R)}$, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{JordanAlgebrasSymmetricMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{symmetricMatrixJordanQuadraticRepresentation 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012411.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012411.lean"
+        }
+      ],
+      "catalogue": [
+        "C012411",
+        "R021204",
+        "R021205",
+        "R021206"
+      ]
+    },
+    {
+      "id": "c012535",
+      "title": "Direct trace for symmetric matrices of order three",
+      "informal": "Let $R$ be a field with $\\texttt{Invertible (2 : R)}$, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{JordanAlgebrasSymmetricMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis 3 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{symmetricMatrixJordanTrace 3 R}$ at this input.",
+      "statement": "Circuits.C012535.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012535.lean"
+        }
+      ],
+      "catalogue": [
+        "C012535",
+        "R021510",
+        "R021511",
+        "R021512"
+      ]
+    },
+    {
+      "id": "c012658",
+      "title": "Direct square for symmetric matrices of order three",
+      "informal": "Let $R$ be a field with $\\texttt{Invertible (2 : R)}$, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{JordanAlgebrasSymmetricMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasSymmetricMatrices.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{symmetricMatrixJordanSquaring 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012658.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012658.lean"
+        }
+      ],
+      "catalogue": [
+        "C012658",
+        "R021814",
+        "R021815",
+        "R021816"
+      ]
+    }
+  ]
+}

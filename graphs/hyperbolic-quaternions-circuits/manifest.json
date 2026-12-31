@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for hyperbolic quaternions",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C001156",
+      "Circuits.C001162",
+      "Circuits.C001170",
+      "Circuits.C001179",
+      "Circuits.C001191",
+      "Circuits.C001969",
+      "Circuits.C001977",
+      "Circuits.C001986",
+      "Circuits.C001996",
+      "Circuits.C002006",
+      "Circuits.C002012",
+      "Circuits.C002020",
+      "Circuits.C002026",
+      "Circuits.C002034",
+      "Circuits.C002044",
+      "Circuits.C002051",
+      "Circuits.C002059",
+      "Circuits.C002898",
+      "Circuits.C004004",
+      "Circuits.C004350",
+      "Circuits.C005310",
+      "Circuits.C005606"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c001156",
+      "title": "Direct hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C001156.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001156.lean"
+        }
+      ],
+      "catalogue": [
+        "C001156",
+        "R012017",
+        "R012018",
+        "R012019"
+      ]
+    },
+    {
+      "id": "c001162",
+      "title": "Direct hyperbolic quaternion squaring",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{hyperbolicQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001162.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001162.lean"
+        }
+      ],
+      "catalogue": [
+        "C001162",
+        "R012025",
+        "R012026",
+        "R012027"
+      ]
+    },
+    {
+      "id": "c001170",
+      "title": "Direct hyperbolic quaternion norm",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{hyperbolicQuaternionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001170.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001170.lean"
+        }
+      ],
+      "catalogue": [
+        "C001170",
+        "R012046",
+        "R012047",
+        "R012048"
+      ]
+    },
+    {
+      "id": "c001179",
+      "title": "Direct hyperbolic quaternion inverse",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{hyperbolicQuaternionInverse R k}$.",
+      "statement": "Circuits.C001179.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001179.lean"
+        }
+      ],
+      "catalogue": [
+        "C001179",
+        "R012064"
+      ]
+    },
+    {
+      "id": "c001191",
+      "title": "Direct hyperbolic quaternion conjugation",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionConjugation R}$ at this input, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C001191.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001191.lean"
+        }
+      ],
+      "catalogue": [
+        "C001191",
+        "R012097",
+        "R012098",
+        "R012099"
+      ]
+    },
+    {
+      "id": "c001969",
+      "title": "Hyperbolic quaternion multiplication with seven products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C001969.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001969.lean"
+        }
+      ],
+      "catalogue": [
+        "C001969",
+        "R013310",
+        "R013311"
+      ]
+    },
+    {
+      "id": "c001977",
+      "title": "Nine integral products for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C001977.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001977.lean"
+        }
+      ],
+      "catalogue": [
+        "C001977",
+        "R013319",
+        "R013320"
+      ]
+    },
+    {
+      "id": "c001986",
+      "title": "Six products for a hyperbolic quaternion square",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{hyperbolicQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001986.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001986.lean"
+        }
+      ],
+      "catalogue": [
+        "C001986",
+        "R013323",
+        "R013324",
+        "R013325"
+      ]
+    },
+    {
+      "id": "c001996",
+      "title": "Three products for a hyperbolic quaternion square on the Euclidean unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{hyperbolicQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001996.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001996.lean"
+        }
+      ],
+      "catalogue": [
+        "C001996",
+        "R013336",
+        "R013337",
+        "R013338"
+      ]
+    },
+    {
+      "id": "c002006",
+      "title": "Eleven products and sixteen gates for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C002006.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002006.lean"
+        }
+      ],
+      "catalogue": [
+        "C002006",
+        "R013344"
+      ]
+    },
+    {
+      "id": "c002012",
+      "title": "Nine products and twenty-two gates for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C002012.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002012.lean"
+        }
+      ],
+      "catalogue": [
+        "C002012"
+      ]
+    },
+    {
+      "id": "c002020",
+      "title": "Hyperbolic quaternion multiplication with seven products and twenty-four gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C002020.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002020.lean"
+        }
+      ],
+      "catalogue": [
+        "C002020"
+      ]
+    },
+    {
+      "id": "c002026",
+      "title": "Eight products and twenty-two gates for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C002026.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002026.lean"
+        }
+      ],
+      "catalogue": [
+        "C002026"
+      ]
+    },
+    {
+      "id": "c002034",
+      "title": "Four gates for hyperbolic quaternion squaring",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{hyperbolicQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C002034.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002034.lean"
+        }
+      ],
+      "catalogue": [
+        "C002034"
+      ]
+    },
+    {
+      "id": "c002044",
+      "title": "Three products for the hyperbolic quaternion norm",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{hyperbolicQuaternionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C002044.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002044.lean"
+        }
+      ],
+      "catalogue": [
+        "C002044",
+        "R013363"
+      ]
+    },
+    {
+      "id": "c002051",
+      "title": "One product for the hyperbolic quaternion norm on the Euclidean unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{hyperbolicQuaternionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C002051.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002051.lean"
+        }
+      ],
+      "catalogue": [
+        "C002051",
+        "R013365",
+        "R013366",
+        "R013367"
+      ]
+    },
+    {
+      "id": "c002059",
+      "title": "Hyperbolic quaternion inversion with a factored norm",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{hyperbolicQuaternionInverse R k}$.",
+      "statement": "Circuits.C002059.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002059.lean"
+        }
+      ],
+      "catalogue": [
+        "C002059"
+      ]
+    },
+    {
+      "id": "c002898",
+      "title": "Twelve integral products for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C002898.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002898.lean"
+        }
+      ],
+      "catalogue": [
+        "C002898"
+      ]
+    },
+    {
+      "id": "c004004",
+      "title": "Ten products with a shared cyclic sum for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C004004.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004004.lean"
+        }
+      ],
+      "catalogue": [
+        "C004004"
+      ]
+    },
+    {
+      "id": "c004350",
+      "title": "Hyperbolic quaternion multiplication with ten products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C004350.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004350.lean"
+        }
+      ],
+      "catalogue": [
+        "C004350"
+      ]
+    },
+    {
+      "id": "c005310",
+      "title": "Eleven integral products for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C005310.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005310.lean"
+        }
+      ],
+      "catalogue": [
+        "C005310"
+      ]
+    },
+    {
+      "id": "c005606",
+      "title": "Fifteen products with a shared diagonal sum for hyperbolic quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{hyperbolicQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{HyperbolicQuaternions.basis R}$.",
+      "statement": "Circuits.C005606.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005606.lean"
+        }
+      ],
+      "catalogue": [
+        "C005606"
+      ]
+    }
+  ]
+}

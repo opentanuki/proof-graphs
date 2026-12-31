@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for similarity groups",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012104",
+      "Circuits.C012494"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012104",
+      "title": "Direct inversion of a planar similarity",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 6 R}$ of the field $\\texttt{RatFun 6 R}$ of rational functions is the rational function $\\texttt{similarityGroupInverse 2 R k}$.",
+      "statement": "Circuits.C012104.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012104.lean"
+        }
+      ],
+      "catalogue": [
+        "C012104",
+        "R020394"
+      ]
+    },
+    {
+      "id": "c012494",
+      "title": "Direct composition of planar similarities",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SimilarityGroups 2 R}$. Then output $k$ of $\\texttt{program R z w}$ is the polynomial $\\texttt{similarityGroupMultiplication 2 R k}$ evaluated at the coordinates of $z$ followed by those of $w$.",
+      "statement": "Circuits.C012494.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012494.lean"
+        }
+      ],
+      "catalogue": [
+        "C012494",
+        "R021418",
+        "R021419",
+        "R021420"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for dual numbers",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000254",
+      "Circuits.C000256",
+      "Circuits.C000257",
+      "Circuits.C000258",
+      "Circuits.C000562"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000254",
+      "title": "Direct dual number multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DualNumbers R}$ in the basis $\\texttt{DualNumbers.basis R}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{dualNumberMultiplication R}$ at these inputs, in the basis $\\texttt{DualNumbers.basis R}$.",
+      "statement": "Circuits.C000254.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000254.lean"
+        }
+      ],
+      "catalogue": [
+        "C000254",
+        "R010450",
+        "R010451",
+        "R010452"
+      ]
+    },
+    {
+      "id": "c000256",
+      "title": "Direct dual number squaring",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DualNumbers R}$ in the basis $\\texttt{DualNumbers.basis R}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{dualNumberSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000256.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000256.lean"
+        }
+      ],
+      "catalogue": [
+        "C000256",
+        "R010456",
+        "R010457",
+        "R010458"
+      ]
+    },
+    {
+      "id": "c000257",
+      "title": "Direct dual number conjugation",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DualNumbers R}$ in the basis $\\texttt{DualNumbers.basis R}$. Then output $k$ of $\\texttt{program R z}$ is coordinate $k$ of the value of $\\texttt{dualNumberConjugation R}$ at this input, in the basis $\\texttt{DualNumbers.basis R}$.",
+      "statement": "Circuits.C000257.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000257.lean"
+        }
+      ],
+      "catalogue": [
+        "C000257",
+        "R010459",
+        "R010460",
+        "R010461"
+      ]
+    },
+    {
+      "id": "c000258",
+      "title": "Direct dual number norm",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DualNumbers R}$ in the basis $\\texttt{DualNumbers.basis R}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{dualNumberNorm R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000258.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000258.lean"
+        }
+      ],
+      "catalogue": [
+        "C000258",
+        "R010462",
+        "R010463",
+        "R010464"
+      ]
+    },
+    {
+      "id": "c000562",
+      "title": "Direct dual number inverse",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 2 R}$ of the field $\\texttt{RatFun 2 R}$ of rational functions is the rational function $\\texttt{dualNumberInverse R k}$.",
+      "statement": "Circuits.C000562.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000562.lean"
+        }
+      ],
+      "catalogue": [
+        "C000562",
+        "R011056"
+      ]
+    }
+  ]
+}

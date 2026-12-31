@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for quasiassociative matrix mutations",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C003151",
+      "Circuits.C003171",
+      "Circuits.C004628",
+      "Circuits.C004651",
+      "Circuits.C012504",
+      "Circuits.C012565"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c003151",
+      "title": "Direct squaring for the mutation of two-by-two matrices at minus one",
+      "informal": "Let $R$ be a field, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{QuasiassociativeMatrixMutations 2 R (-1 : R)}$ in the basis $\\texttt{QuasiassociativeMatrixMutations.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{mutatedMatrixSquaring 2 R (-1 : R) k}$ evaluated at $x$.",
+      "statement": "Circuits.C003151.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003151.lean"
+        }
+      ],
+      "catalogue": [
+        "C003151",
+        "R014912",
+        "R014913",
+        "R014914"
+      ]
+    },
+    {
+      "id": "c003171",
+      "title": "Direct product for the mutation of two-by-two matrices at minus one",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{QuasiassociativeMatrixMutations 2 R (-1 : R)}$ in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{mutatedMatrixProduct 2 R (-1 : R)}$ at these inputs, in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$.",
+      "statement": "Circuits.C003171.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003171.lean"
+        }
+      ],
+      "catalogue": [
+        "C003171",
+        "R014950",
+        "R014951",
+        "R014952",
+        "R014953"
+      ]
+    },
+    {
+      "id": "c004628",
+      "title": "Matrix mutation of order two with shared differences",
+      "informal": "Let $R$ be a field, and let $z$ and $\\texttt{arg1}$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{QuasiassociativeMatrixMutations 2 R (-1 : R)}$ in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$. Then output $k$ of $\\texttt{program R z arg1}$ is coordinate $k$ of the value of $\\texttt{mutatedMatrixProduct 2 R (-1 : R)}$ at these inputs, in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$.",
+      "statement": "Circuits.C004628.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004628.lean"
+        }
+      ],
+      "catalogue": [
+        "C004628",
+        "R016208",
+        "R016209",
+        "R016210",
+        "R016211"
+      ]
+    },
+    {
+      "id": "c004651",
+      "title": "Squaring by the trace in the order-two matrix mutation",
+      "informal": "Let $R$ be a field, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{QuasiassociativeMatrixMutations 2 R (-1 : R)}$ in the basis $\\texttt{QuasiassociativeMatrixMutations.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{mutatedMatrixSquaring 2 R (-1 : R) k}$ evaluated at $x$.",
+      "statement": "Circuits.C004651.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004651.lean"
+        }
+      ],
+      "catalogue": [
+        "C004651",
+        "R016231",
+        "R016232",
+        "R016233"
+      ]
+    },
+    {
+      "id": "c012504",
+      "title": "Direct associator for the mutation of two-by-two matrices at minus one",
+      "informal": "Let $R$ be a field, and let $x$, $y$, and $\\texttt{arg1}$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of three elements of $\\texttt{QuasiassociativeMatrixMutations 2 R (-1 : R)}$ in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$. Then output $k$ of $\\texttt{program R x y arg1}$ is coordinate $k$ of the value of $\\texttt{mutatedMatrixAssociator 2 R (-1 : R)}$ at these inputs, in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$.",
+      "statement": "Circuits.C012504.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012504.lean"
+        }
+      ],
+      "catalogue": [
+        "C012504",
+        "R021444",
+        "R021445",
+        "R021446"
+      ]
+    },
+    {
+      "id": "c012565",
+      "title": "Direct commutator for the mutation of two-by-two matrices at minus one",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{QuasiassociativeMatrixMutations 2 R (-1 : R)}$ in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{mutatedMatrixCommutator 2 R (-1 : R)}$ at these inputs, in the basis $\\texttt{QuasiassociativeMatrixMutations.basis 2 R (-1 : R)}$.",
+      "statement": "Circuits.C012565.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012565.lean"
+        }
+      ],
+      "catalogue": [
+        "C012565",
+        "R021590",
+        "R021591",
+        "R021592",
+        "R021593"
+      ]
+    }
+  ]
+}

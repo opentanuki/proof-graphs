@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for borel subgroups",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012121",
+      "Circuits.C012224"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012121",
+      "title": "Direct multiplication in the Borel subgroup $B_2$",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{BorelSubgroups 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{borelSubgroupMultiplication 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012121.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012121.lean"
+        }
+      ],
+      "catalogue": [
+        "C012121",
+        "R020435",
+        "R020436",
+        "R020437"
+      ]
+    },
+    {
+      "id": "c012224",
+      "title": "Direct inverse in the Borel subgroup $B_2$",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{BorelSubgroups 2 R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{borelSubgroupInverse 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012224.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012224.lean"
+        }
+      ],
+      "catalogue": [
+        "C012224",
+        "R020729",
+        "R020730",
+        "R020731"
+      ]
+    }
+  ]
+}

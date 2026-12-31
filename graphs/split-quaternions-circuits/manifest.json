@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for split quaternions",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000304",
+      "Circuits.C000548",
+      "Circuits.C000550",
+      "Circuits.C000552",
+      "Circuits.C000761",
+      "Circuits.C000769",
+      "Circuits.C000786",
+      "Circuits.C000804",
+      "Circuits.C000816",
+      "Circuits.C000822",
+      "Circuits.C000834",
+      "Circuits.C000847",
+      "Circuits.C000855",
+      "Circuits.C000865",
+      "Circuits.C000870",
+      "Circuits.C000881",
+      "Circuits.C000889",
+      "Circuits.C004526",
+      "Circuits.C006318"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000304",
+      "title": "Direct split-quaternion norm",
+      "informal": "Let $R$ be a commutative ring, and let $q$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R q}$ is the polynomial $\\texttt{splitQuaternionNorm R k}$ evaluated at $q$.",
+      "statement": "Circuits.C000304.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000304.lean"
+        }
+      ],
+      "catalogue": [
+        "C000304",
+        "R010618",
+        "R010619",
+        "R010620"
+      ]
+    },
+    {
+      "id": "c000548",
+      "title": "Direct split-quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000548.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000548.lean"
+        }
+      ],
+      "catalogue": [
+        "C000548",
+        "R011032",
+        "R011033",
+        "R011034"
+      ]
+    },
+    {
+      "id": "c000550",
+      "title": "Direct split-quaternion squaring",
+      "informal": "Let $R$ be a commutative ring, and let $q$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R q}$ is the polynomial $\\texttt{splitQuaternionSquaring R k}$ evaluated at $q$.",
+      "statement": "Circuits.C000550.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000550.lean"
+        }
+      ],
+      "catalogue": [
+        "C000550",
+        "R011036",
+        "R011037",
+        "R011038"
+      ]
+    },
+    {
+      "id": "c000552",
+      "title": "Direct split-quaternion conjugation",
+      "informal": "Let $R$ be a commutative ring, and let $q$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R q}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionConjugation R}$ at this input, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000552.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000552.lean"
+        }
+      ],
+      "catalogue": [
+        "C000552",
+        "R011040",
+        "R011041",
+        "R011042"
+      ]
+    },
+    {
+      "id": "c000761",
+      "title": "Split-quaternion squaring on the unit sphere with four products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000761.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000761.lean"
+        }
+      ],
+      "catalogue": [
+        "C000761",
+        "R011323",
+        "R011324",
+        "R011325",
+        "R013506",
+        "R013507",
+        "R013508"
+      ]
+    },
+    {
+      "id": "c000769",
+      "title": "Split-quaternion norm on the unit sphere with two products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitQuaternionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000769.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000769.lean"
+        }
+      ],
+      "catalogue": [
+        "C000769",
+        "R011346",
+        "R011347",
+        "R011348"
+      ]
+    },
+    {
+      "id": "c000786",
+      "title": "Split-quaternion multiplication in a shifted matrix basis with seven products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000786.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000786.lean"
+        }
+      ],
+      "catalogue": [
+        "C000786",
+        "R011392",
+        "R011393",
+        "R013499",
+        "R013500"
+      ]
+    },
+    {
+      "id": "c000804",
+      "title": "Split-quaternion multiplication with eight matrix entry products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $y$ and $\\texttt{arg1}$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R y arg1}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000804.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000804.lean"
+        }
+      ],
+      "catalogue": [
+        "C000804",
+        "R011446",
+        "R013501"
+      ]
+    },
+    {
+      "id": "c000816",
+      "title": "Integral split-quaternion multiplication with eight products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000816.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000816.lean"
+        }
+      ],
+      "catalogue": [
+        "C000816",
+        "R011476",
+        "R011477",
+        "R013502",
+        "R013503"
+      ]
+    },
+    {
+      "id": "c000822",
+      "title": "Integral split-quaternion multiplication with twelve products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000822.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000822.lean"
+        }
+      ],
+      "catalogue": [
+        "C000822",
+        "R011493",
+        "R011494",
+        "R013504",
+        "R013505"
+      ]
+    },
+    {
+      "id": "c000834",
+      "title": "Split-quaternion squaring with five products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000834.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000834.lean"
+        }
+      ],
+      "catalogue": [
+        "C000834",
+        "R011525",
+        "R011526",
+        "R011527",
+        "R013509",
+        "R013510",
+        "R013511"
+      ]
+    },
+    {
+      "id": "c000847",
+      "title": "Split-quaternion norm with two products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitQuaternionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000847.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000847.lean"
+        }
+      ],
+      "catalogue": [
+        "C000847",
+        "R011552",
+        "R013492"
+      ]
+    },
+    {
+      "id": "c000855",
+      "title": "Integral split-quaternion multiplication with ten products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000855.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000855.lean"
+        }
+      ],
+      "catalogue": [
+        "C000855"
+      ]
+    },
+    {
+      "id": "c000865",
+      "title": "Integral split-quaternion multiplication with nine products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C000865.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000865.lean"
+        }
+      ],
+      "catalogue": [
+        "C000865"
+      ]
+    },
+    {
+      "id": "c000870",
+      "title": "Split-quaternion squaring with one shared doubling",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000870.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000870.lean"
+        }
+      ],
+      "catalogue": [
+        "C000870"
+      ]
+    },
+    {
+      "id": "c000881",
+      "title": "Split-quaternion squaring with six products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitQuaternionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000881.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000881.lean"
+        }
+      ],
+      "catalogue": [
+        "C000881"
+      ]
+    },
+    {
+      "id": "c000889",
+      "title": "Split-quaternion norm with three products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitQuaternionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000889.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000889.lean"
+        }
+      ],
+      "catalogue": [
+        "C000889"
+      ]
+    },
+    {
+      "id": "c004526",
+      "title": "Direct split-quaternion inverse",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{splitQuaternionInverse R k}$.",
+      "statement": "Circuits.C004526.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004526.lean"
+        }
+      ],
+      "catalogue": [
+        "C004526",
+        "R016155"
+      ]
+    },
+    {
+      "id": "c006318",
+      "title": "Split-quaternion multiplication in 4 stages with two parallel corrections",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitQuaternionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitQuaternions.basis R}$.",
+      "statement": "Circuits.C006318.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006318.lean"
+        }
+      ],
+      "catalogue": [
+        "C006318"
+      ]
+    }
+  ]
+}

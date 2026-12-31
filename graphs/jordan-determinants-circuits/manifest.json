@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for jordan determinants",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C001250",
+      "Circuits.C001410",
+      "Circuits.C003145"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c001250",
+      "title": "Full matrix Jordan algebra determinant of order two",
+      "informal": "Let $R$ be a field with $\\texttt{Invertible (2 : R)}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{JordanAlgebrasFullMatrices 2 R}$ in the basis $\\texttt{JordanAlgebrasFullMatrices.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixJordanDeterminant 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001250.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001250.lean"
+        }
+      ],
+      "catalogue": [
+        "C001250",
+        "R012228",
+        "R012229",
+        "R012230"
+      ]
+    },
+    {
+      "id": "c001410",
+      "title": "Upper triangular matrix Jordan algebra determinant with two products for n = 3",
+      "informal": "Let $R$ be a field with $\\texttt{Invertible (2 : R)}$, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{JordanAlgebrasUpperTriangularMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasUpperTriangularMatrices.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{triangularJordanDeterminant 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001410.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001410.lean"
+        }
+      ],
+      "catalogue": [
+        "C001410",
+        "R012514",
+        "R012515",
+        "R012516"
+      ]
+    },
+    {
+      "id": "c003145",
+      "title": "Triangular Jordan determinant of order three from the first and last diagonal entries",
+      "informal": "Let $R$ be a field with $\\texttt{Invertible (2 : R)}$, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{JordanAlgebrasUpperTriangularMatrices 3 R}$ in the basis $\\texttt{JordanAlgebrasUpperTriangularMatrices.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{triangularJordanDeterminant 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003145.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003145.lean"
+        }
+      ],
+      "catalogue": [
+        "C003145"
+      ]
+    }
+  ]
+}

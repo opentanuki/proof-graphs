@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for matrix multiplication one layer boundary",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C003008",
+      "Circuits.C006130"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c003008",
+      "title": "Direct one-layer boundary of matrix multiplication for a = 1, b = 1, c = 1, lambda = 0",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplicationOneLayerBoundary R 1 1 1 (0 : R)}$ at these inputs.",
+      "statement": "Circuits.C003008.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003008.lean"
+        }
+      ],
+      "catalogue": [
+        "C003008",
+        "R014628",
+        "R014629",
+        "R014630",
+        "R014631"
+      ]
+    },
+    {
+      "id": "c006130",
+      "title": "One-layer boundary with row sums and column differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplicationOneLayerBoundary R 1 1 1 (0 : R)}$ at these inputs.",
+      "statement": "Circuits.C006130.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006130.lean"
+        }
+      ],
+      "catalogue": [
+        "C006130"
+      ]
+    }
+  ]
+}

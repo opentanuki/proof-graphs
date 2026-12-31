@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for compact symplectic groups",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012130",
+      "Circuits.C012289"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012130",
+      "title": "Compact symplectic group inverse with zero products for n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{compactSymplecticGroupInverse 1 R}$ at this input.",
+      "statement": "Circuits.C012130.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012130.lean"
+        }
+      ],
+      "catalogue": [
+        "C012130",
+        "R020461",
+        "R020462",
+        "R020463"
+      ]
+    },
+    {
+      "id": "c012289",
+      "title": "Compact symplectic group multiplication with sixteen products for n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CompactSymplecticGroups 1}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{compactSymplecticGroupMultiplication 1 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012289.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012289.lean"
+        }
+      ],
+      "catalogue": [
+        "C012289",
+        "R020908",
+        "R020909",
+        "R020910"
+      ]
+    }
+  ]
+}

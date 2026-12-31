@@ -1,0 +1,910 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for projective geometric algebra",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000182",
+      "Circuits.C000263",
+      "Circuits.C000264",
+      "Circuits.C000840",
+      "Circuits.C000846",
+      "Circuits.C000853",
+      "Circuits.C000858",
+      "Circuits.C000864",
+      "Circuits.C000874",
+      "Circuits.C000880",
+      "Circuits.C000887",
+      "Circuits.C000895",
+      "Circuits.C000903",
+      "Circuits.C000934",
+      "Circuits.C000941",
+      "Circuits.C000947",
+      "Circuits.C000955",
+      "Circuits.C000960",
+      "Circuits.C000966",
+      "Circuits.C000973",
+      "Circuits.C000978",
+      "Circuits.C000985",
+      "Circuits.C000992",
+      "Circuits.C000998",
+      "Circuits.C001004",
+      "Circuits.C001010",
+      "Circuits.C001016",
+      "Circuits.C001024",
+      "Circuits.C001031",
+      "Circuits.C001047",
+      "Circuits.C001052",
+      "Circuits.C001060",
+      "Circuits.C001065",
+      "Circuits.C001073",
+      "Circuits.C001079",
+      "Circuits.C001087",
+      "Circuits.C001092",
+      "Circuits.C001100",
+      "Circuits.C001106",
+      "Circuits.C003234",
+      "Circuits.C003235",
+      "Circuits.C003236",
+      "Circuits.C003242",
+      "Circuits.C003244",
+      "Circuits.C003546",
+      "Circuits.C003580",
+      "Circuits.C003597",
+      "Circuits.C003613",
+      "Circuits.C003633",
+      "Circuits.C003652",
+      "Circuits.C004760",
+      "Circuits.C004787",
+      "Circuits.C010100",
+      "Circuits.C010125",
+      "Circuits.C012631"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000182",
+      "title": "Direct projective geometric algebra squared bulk norm",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaredBulkNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000182.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000182.lean"
+        }
+      ],
+      "catalogue": [
+        "C000182",
+        "R010219",
+        "R010220",
+        "R010221"
+      ]
+    },
+    {
+      "id": "c000263",
+      "title": "Direct projective geometric algebra product",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000263.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000263.lean"
+        }
+      ],
+      "catalogue": [
+        "C000263",
+        "R010497",
+        "R010498",
+        "R010499",
+        "R010500"
+      ]
+    },
+    {
+      "id": "c000264",
+      "title": "Direct projective geometric algebra squaring",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000264.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000264.lean"
+        }
+      ],
+      "catalogue": [
+        "C000264",
+        "R010501",
+        "R010502",
+        "R010503"
+      ]
+    },
+    {
+      "id": "c000840",
+      "title": "Projective geometric algebra product by shared complex matrix sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000840.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000840.lean"
+        }
+      ],
+      "catalogue": [
+        "C000840",
+        "R011534",
+        "R011535",
+        "R011536",
+        "R011537"
+      ]
+    },
+    {
+      "id": "c000846",
+      "title": "Projective geometric algebra squaring by paired differences of squares",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000846.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000846.lean"
+        }
+      ],
+      "catalogue": [
+        "C000846",
+        "R011549",
+        "R011550",
+        "R011551"
+      ]
+    },
+    {
+      "id": "c000853",
+      "title": "Projective geometric algebra product with 56 scalar products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000853.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000853.lean"
+        }
+      ],
+      "catalogue": [
+        "C000853",
+        "R011566",
+        "R011567"
+      ]
+    },
+    {
+      "id": "c000858",
+      "title": "Projective geometric algebra squaring with six complex squares",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000858.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000858.lean"
+        }
+      ],
+      "catalogue": [
+        "C000858",
+        "R011579"
+      ]
+    },
+    {
+      "id": "c000864",
+      "title": "Projective geometric algebra product by nine quaternion products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000864.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000864.lean"
+        }
+      ],
+      "catalogue": [
+        "C000864",
+        "R011592",
+        "R011593",
+        "R011594",
+        "R011595"
+      ]
+    },
+    {
+      "id": "c000874",
+      "title": "Projective geometric algebra squaring with seven doubled inputs",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000874.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000874.lean"
+        }
+      ],
+      "catalogue": [
+        "C000874",
+        "R011608"
+      ]
+    },
+    {
+      "id": "c000880",
+      "title": "Projective geometric algebra product with shared matrix averages",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000880.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000880.lean"
+        }
+      ],
+      "catalogue": [
+        "C000880",
+        "R011617"
+      ]
+    },
+    {
+      "id": "c000887",
+      "title": "Projective geometric algebra squaring by commuting blade pairs",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000887.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000887.lean"
+        }
+      ],
+      "catalogue": [
+        "C000887",
+        "R011638"
+      ]
+    },
+    {
+      "id": "c000895",
+      "title": "Projective geometric algebra product by real matrix blocks",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000895.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000895.lean"
+        }
+      ],
+      "catalogue": [
+        "C000895"
+      ]
+    },
+    {
+      "id": "c000903",
+      "title": "Projective geometric algebra product with 63 scalar products and shared output sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000903.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000903.lean"
+        }
+      ],
+      "catalogue": [
+        "C000903"
+      ]
+    },
+    {
+      "id": "c000934",
+      "title": "Projective geometric algebra product with nine split-quaternion products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000934.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000934.lean"
+        }
+      ],
+      "catalogue": [
+        "C000934",
+        "R011723",
+        "R011724"
+      ]
+    },
+    {
+      "id": "c000941",
+      "title": "Projective geometric algebra product with signed sums of split-quaternion coordinates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000941.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000941.lean"
+        }
+      ],
+      "catalogue": [
+        "C000941",
+        "R011732",
+        "R011733"
+      ]
+    },
+    {
+      "id": "c000947",
+      "title": "Projective geometric algebra product with ninety scalar products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000947.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000947.lean"
+        }
+      ],
+      "catalogue": [
+        "C000947"
+      ]
+    },
+    {
+      "id": "c000955",
+      "title": "Projective geometric algebra product with sixty-four scalar products and integer coefficients",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000955.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000955.lean"
+        }
+      ],
+      "catalogue": [
+        "C000955",
+        "R011753",
+        "R011754"
+      ]
+    },
+    {
+      "id": "c000960",
+      "title": "Projective geometric algebra product with 56 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000960.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000960.lean"
+        }
+      ],
+      "catalogue": [
+        "C000960"
+      ]
+    },
+    {
+      "id": "c000966",
+      "title": "Projective geometric algebra product with 64 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000966.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000966.lean"
+        }
+      ],
+      "catalogue": [
+        "C000966"
+      ]
+    },
+    {
+      "id": "c000973",
+      "title": "Projective geometric algebra product with 63 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000973.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000973.lean"
+        }
+      ],
+      "catalogue": [
+        "C000973"
+      ]
+    },
+    {
+      "id": "c000978",
+      "title": "Projective geometric algebra product with 57 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000978.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000978.lean"
+        }
+      ],
+      "catalogue": [
+        "C000978"
+      ]
+    },
+    {
+      "id": "c000985",
+      "title": "Projective geometric algebra product with 58 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000985.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000985.lean"
+        }
+      ],
+      "catalogue": [
+        "C000985"
+      ]
+    },
+    {
+      "id": "c000992",
+      "title": "Projective geometric algebra product with 59 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000992.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000992.lean"
+        }
+      ],
+      "catalogue": [
+        "C000992"
+      ]
+    },
+    {
+      "id": "c000998",
+      "title": "Projective geometric algebra product with 60 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C000998.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000998.lean"
+        }
+      ],
+      "catalogue": [
+        "C000998"
+      ]
+    },
+    {
+      "id": "c001004",
+      "title": "Projective geometric algebra product with 61 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001004.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001004.lean"
+        }
+      ],
+      "catalogue": [
+        "C001004"
+      ]
+    },
+    {
+      "id": "c001010",
+      "title": "Projective geometric algebra product with 62 scalar products via eight real matrix products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001010.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001010.lean"
+        }
+      ],
+      "catalogue": [
+        "C001010"
+      ]
+    },
+    {
+      "id": "c001016",
+      "title": "Projective geometric algebra squaring with thirty-three products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001016.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001016.lean"
+        }
+      ],
+      "catalogue": [
+        "C001016",
+        "R011846"
+      ]
+    },
+    {
+      "id": "c001024",
+      "title": "Projective geometric algebra squaring by polarization of seven complex squares",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{projectiveGeometricAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001024.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001024.lean"
+        }
+      ],
+      "catalogue": [
+        "C001024"
+      ]
+    },
+    {
+      "id": "c001031",
+      "title": "Projective geometric algebra product with opposite column formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001031.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001031.lean"
+        }
+      ],
+      "catalogue": [
+        "C001031",
+        "R011867"
+      ]
+    },
+    {
+      "id": "c001047",
+      "title": "Projective geometric algebra product with eight final averages",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001047.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001047.lean"
+        }
+      ],
+      "catalogue": [
+        "C001047",
+        "R011890"
+      ]
+    },
+    {
+      "id": "c001052",
+      "title": "Projective geometric algebra product with split-quaternion products and signs absorbed into the output formulas",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001052.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001052.lean"
+        }
+      ],
+      "catalogue": [
+        "C001052"
+      ]
+    },
+    {
+      "id": "c001060",
+      "title": "Projective geometric algebra product with 68 scalar products via selected matrix entries",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001060.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001060.lean"
+        }
+      ],
+      "catalogue": [
+        "C001060"
+      ]
+    },
+    {
+      "id": "c001065",
+      "title": "Projective geometric algebra product with opposite column formulas and 69 scalar products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001065.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001065.lean"
+        }
+      ],
+      "catalogue": [
+        "C001065"
+      ]
+    },
+    {
+      "id": "c001073",
+      "title": "Projective geometric algebra product with opposite column formulas and 70 scalar products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001073.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001073.lean"
+        }
+      ],
+      "catalogue": [
+        "C001073"
+      ]
+    },
+    {
+      "id": "c001079",
+      "title": "Projective geometric algebra product with opposite column formulas and 71 scalar products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001079.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001079.lean"
+        }
+      ],
+      "catalogue": [
+        "C001079"
+      ]
+    },
+    {
+      "id": "c001087",
+      "title": "Projective geometric algebra product with 64 scalar products and shared output sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001087.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001087.lean"
+        }
+      ],
+      "catalogue": [
+        "C001087"
+      ]
+    },
+    {
+      "id": "c001092",
+      "title": "Projective geometric algebra product with 70 scalar products via selected matrix entries",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001092.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001092.lean"
+        }
+      ],
+      "catalogue": [
+        "C001092"
+      ]
+    },
+    {
+      "id": "c001100",
+      "title": "Projective geometric algebra product with 69 scalar products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001100.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001100.lean"
+        }
+      ],
+      "catalogue": [
+        "C001100"
+      ]
+    },
+    {
+      "id": "c001106",
+      "title": "Projective geometric algebra product with 71 scalar products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C001106.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001106.lean"
+        }
+      ],
+      "catalogue": [
+        "C001106"
+      ]
+    },
+    {
+      "id": "c003234",
+      "title": "Motor sandwich product on planes with 62 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, e\\_\\{01\\}, ..., e\\_\\{0123\\}}$, and let $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_0, e\\_1, e\\_2, e\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{motorSandwichProductOnPlanes R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003234.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003234.lean"
+        }
+      ],
+      "catalogue": [
+        "C003234",
+        "R015046",
+        "R015047",
+        "R015048"
+      ]
+    },
+    {
+      "id": "c003235",
+      "title": "Motor sandwich product on points with 62 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, e\\_\\{01\\}, ..., e\\_\\{0123\\}}$, and let $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_\\{012\\}, e\\_\\{013\\}, e\\_\\{023\\}, e\\_\\{123\\}}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{motorSandwichProductOnPoints R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003235.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003235.lean"
+        }
+      ],
+      "catalogue": [
+        "C003235",
+        "R015049",
+        "R015050",
+        "R015051"
+      ]
+    },
+    {
+      "id": "c003236",
+      "title": "Projective geometric algebra inner product with 100 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C003236.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003236.lean"
+        }
+      ],
+      "catalogue": [
+        "C003236",
+        "R015052",
+        "R015053",
+        "R015054",
+        "R015055"
+      ]
+    },
+    {
+      "id": "c003242",
+      "title": "Projective geometric algebra outer product with 81 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C003242.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003242.lean"
+        }
+      ],
+      "catalogue": [
+        "C003242",
+        "R015060",
+        "R015061",
+        "R015062",
+        "R015063"
+      ]
+    },
+    {
+      "id": "c003244",
+      "title": "Projective geometric algebra reversion with zero products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraReversion R}$ at this input, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C003244.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003244.lean"
+        }
+      ],
+      "catalogue": [
+        "C003244",
+        "R015068",
+        "R015069",
+        "R015070"
+      ]
+    },
+    {
+      "id": "c003546",
+      "title": "Projective geometric algebra outer product with 56 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C003546.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003546.lean"
+        }
+      ],
+      "catalogue": [
+        "C003546",
+        "R015341",
+        "R015342"
+      ]
+    },
+    {
+      "id": "c003580",
+      "title": "Motor sandwich product on planes with 30 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, e\\_\\{01\\}, ..., e\\_\\{0123\\}}$, and let $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_0, e\\_1, e\\_2, e\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{motorSandwichProductOnPlanes R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003580.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003580.lean"
+        }
+      ],
+      "catalogue": [
+        "C003580",
+        "R015377",
+        "R015378",
+        "R015379"
+      ]
+    },
+    {
+      "id": "c003597",
+      "title": "Motor sandwich product on points with 30 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, e\\_\\{01\\}, ..., e\\_\\{0123\\}}$, and let $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_\\{012\\}, e\\_\\{013\\}, e\\_\\{023\\}, e\\_\\{123\\}}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{motorSandwichProductOnPoints R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003597.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003597.lean"
+        }
+      ],
+      "catalogue": [
+        "C003597",
+        "R015389",
+        "R015390",
+        "R015391"
+      ]
+    },
+    {
+      "id": "c003613",
+      "title": "Projective geometric algebra inner product with 59 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C003613.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003613.lean"
+        }
+      ],
+      "catalogue": [
+        "C003613",
+        "R015402",
+        "R015403"
+      ]
+    },
+    {
+      "id": "c003633",
+      "title": "Motor sandwich product on planes with 23 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, e\\_\\{01\\}, ..., e\\_\\{0123\\}}$, and let $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_0, e\\_1, e\\_2, e\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{motorSandwichProductOnPlanes R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003633.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003633.lean"
+        }
+      ],
+      "catalogue": [
+        "C003633",
+        "R015419"
+      ]
+    },
+    {
+      "id": "c003652",
+      "title": "Motor sandwich product on points with 23 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, e\\_\\{01\\}, ..., e\\_\\{0123\\}}$, and let $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_\\{012\\}, e\\_\\{013\\}, e\\_\\{023\\}, e\\_\\{123\\}}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{motorSandwichProductOnPoints R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003652.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003652.lean"
+        }
+      ],
+      "catalogue": [
+        "C003652",
+        "R015439"
+      ]
+    },
+    {
+      "id": "c004760",
+      "title": "Projective geometric algebra outer product with 79 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C004760.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004760.lean"
+        }
+      ],
+      "catalogue": [
+        "C004760"
+      ]
+    },
+    {
+      "id": "c004787",
+      "title": "Projective geometric algebra inner product with 88 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C004787.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004787.lean"
+        }
+      ],
+      "catalogue": [
+        "C004787"
+      ]
+    },
+    {
+      "id": "c010100",
+      "title": "Projective geometric algebra outer product with 56 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C010100.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010100.lean"
+        }
+      ],
+      "catalogue": [
+        "C010100"
+      ]
+    },
+    {
+      "id": "c010125",
+      "title": "Projective geometric algebra outer product with 53 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C010125.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010125.lean"
+        }
+      ],
+      "catalogue": [
+        "C010125",
+        "R017959"
+      ]
+    },
+    {
+      "id": "c012631",
+      "title": "Projective geometric algebra regressive product with 81 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{projectiveGeometricAlgebraRegressiveProduct R}$ at these inputs, in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$.",
+      "statement": "Circuits.C012631.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012631.lean"
+        }
+      ],
+      "catalogue": [
+        "C012631",
+        "R021744",
+        "R021745",
+        "R021746",
+        "R021747"
+      ]
+    }
+  ]
+}

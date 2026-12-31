@@ -1,0 +1,1919 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for matrix algebras: matrix multiplication, part 1",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C001064",
+      "Circuits.C001066",
+      "Circuits.C001119",
+      "Circuits.C001128",
+      "Circuits.C001132",
+      "Circuits.C001137",
+      "Circuits.C001138",
+      "Circuits.C001151",
+      "Circuits.C001154",
+      "Circuits.C001606",
+      "Circuits.C001609",
+      "Circuits.C001768",
+      "Circuits.C001775",
+      "Circuits.C001782",
+      "Circuits.C001788",
+      "Circuits.C001800",
+      "Circuits.C001806",
+      "Circuits.C001812",
+      "Circuits.C001820",
+      "Circuits.C001835",
+      "Circuits.C001841",
+      "Circuits.C001844",
+      "Circuits.C001845",
+      "Circuits.C001850",
+      "Circuits.C001852",
+      "Circuits.C001856",
+      "Circuits.C001862",
+      "Circuits.C001869",
+      "Circuits.C001870",
+      "Circuits.C001874",
+      "Circuits.C001876",
+      "Circuits.C001879",
+      "Circuits.C001881",
+      "Circuits.C001883",
+      "Circuits.C001889",
+      "Circuits.C001895",
+      "Circuits.C001896",
+      "Circuits.C001901",
+      "Circuits.C001909",
+      "Circuits.C001911",
+      "Circuits.C001915",
+      "Circuits.C001916",
+      "Circuits.C001917",
+      "Circuits.C001921",
+      "Circuits.C001927",
+      "Circuits.C001928",
+      "Circuits.C001933",
+      "Circuits.C001938",
+      "Circuits.C001940",
+      "Circuits.C001944",
+      "Circuits.C001948",
+      "Circuits.C001958",
+      "Circuits.C001961",
+      "Circuits.C001965",
+      "Circuits.C001966",
+      "Circuits.C001973",
+      "Circuits.C001974",
+      "Circuits.C001979",
+      "Circuits.C001981",
+      "Circuits.C001988",
+      "Circuits.C001998",
+      "Circuits.C002001",
+      "Circuits.C002005",
+      "Circuits.C002009",
+      "Circuits.C002011",
+      "Circuits.C002018",
+      "Circuits.C002019",
+      "Circuits.C002024",
+      "Circuits.C002028",
+      "Circuits.C002036",
+      "Circuits.C002045",
+      "Circuits.C002049",
+      "Circuits.C002053",
+      "Circuits.C002056",
+      "Circuits.C002063",
+      "Circuits.C002064",
+      "Circuits.C003037",
+      "Circuits.C003109",
+      "Circuits.C003126",
+      "Circuits.C003161",
+      "Circuits.C003164",
+      "Circuits.C003172",
+      "Circuits.C003175",
+      "Circuits.C003185",
+      "Circuits.C003227",
+      "Circuits.C003291",
+      "Circuits.C003298",
+      "Circuits.C003300",
+      "Circuits.C003307",
+      "Circuits.C003321",
+      "Circuits.C003337",
+      "Circuits.C003341",
+      "Circuits.C003353",
+      "Circuits.C003371",
+      "Circuits.C003390",
+      "Circuits.C003409",
+      "Circuits.C003426",
+      "Circuits.C003438",
+      "Circuits.C003450",
+      "Circuits.C003466",
+      "Circuits.C003576",
+      "Circuits.C003638",
+      "Circuits.C003643",
+      "Circuits.C003653",
+      "Circuits.C003658",
+      "Circuits.C003668",
+      "Circuits.C003680",
+      "Circuits.C003688",
+      "Circuits.C003701",
+      "Circuits.C003709",
+      "Circuits.C003714",
+      "Circuits.C003723",
+      "Circuits.C003724",
+      "Circuits.C003740",
+      "Circuits.C003747",
+      "Circuits.C003759",
+      "Circuits.C003762",
+      "Circuits.C003770",
+      "Circuits.C003771",
+      "Circuits.C003779"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c001064",
+      "title": "Direct matrix multiplication for m = 2, n = 2, p = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 2 3}$ at these inputs.",
+      "statement": "Circuits.C001064.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001064.lean"
+        }
+      ],
+      "catalogue": [
+        "C001064",
+        "R011912",
+        "R011913",
+        "R011914"
+      ]
+    },
+    {
+      "id": "c001066",
+      "title": "Direct matrix multiplication for m = 2, n = 2, p = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 2 4}$ at these inputs.",
+      "statement": "Circuits.C001066.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001066.lean"
+        }
+      ],
+      "catalogue": [
+        "C001066",
+        "R011917",
+        "R011918",
+        "R011919"
+      ]
+    },
+    {
+      "id": "c001119",
+      "title": "Direct multiplication of two three-by-three matrices",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C001119.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001119.lean"
+        }
+      ],
+      "catalogue": [
+        "C001119",
+        "R011968",
+        "R011969",
+        "R011970"
+      ]
+    },
+    {
+      "id": "c001128",
+      "title": "Matrix multiplication with 36 products for m = 3, n = 3, p = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C001128.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001128.lean"
+        }
+      ],
+      "catalogue": [
+        "C001128",
+        "R011973",
+        "R011974",
+        "R011975"
+      ]
+    },
+    {
+      "id": "c001132",
+      "title": "Direct multiplication of a 2-by-3 matrix and a 3-by-3 matrix",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 3}$ at these inputs.",
+      "statement": "Circuits.C001132.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001132.lean"
+        }
+      ],
+      "catalogue": [
+        "C001132",
+        "R011980",
+        "R011981",
+        "R011982"
+      ]
+    },
+    {
+      "id": "c001137",
+      "title": "Matrix multiplication with 24 products for m = 2, n = 3, p = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 4}$ at these inputs.",
+      "statement": "Circuits.C001137.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001137.lean"
+        }
+      ],
+      "catalogue": [
+        "C001137",
+        "R011988",
+        "R011989",
+        "R011990"
+      ]
+    },
+    {
+      "id": "c001138",
+      "title": "Matrix multiplication with 30 products for m = 2, n = 3, p = 5",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C001138.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001138.lean"
+        }
+      ],
+      "catalogue": [
+        "C001138",
+        "R011991",
+        "R011992",
+        "R011993"
+      ]
+    },
+    {
+      "id": "c001151",
+      "title": "Matrix multiplication with 36 products for m = 2, n = 3, p = 6",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001151.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001151.lean"
+        }
+      ],
+      "catalogue": [
+        "C001151",
+        "R012006",
+        "R012007",
+        "R012008"
+      ]
+    },
+    {
+      "id": "c001154",
+      "title": "Direct multiplication of a 2-by-4 matrix and a 4-by-4 matrix",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 4 4}$ at these inputs.",
+      "statement": "Circuits.C001154.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001154.lean"
+        }
+      ],
+      "catalogue": [
+        "C001154",
+        "R012012",
+        "R012013",
+        "R012014"
+      ]
+    },
+    {
+      "id": "c001606",
+      "title": "Direct matrix multiplication for m = 3, n = 4, p = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001606.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001606.lean"
+        }
+      ],
+      "catalogue": [
+        "C001606",
+        "R012923",
+        "R012924",
+        "R012925"
+      ]
+    },
+    {
+      "id": "c001609",
+      "title": "Direct matrix multiplication for m = 4, n = 4, p = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001609.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001609.lean"
+        }
+      ],
+      "catalogue": [
+        "C001609",
+        "R012926",
+        "R012927",
+        "R012928"
+      ]
+    },
+    {
+      "id": "c001768",
+      "title": "Three-by-four by four-by-four matrix multiplication with 36 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001768.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001768.lean"
+        }
+      ],
+      "catalogue": [
+        "C001768",
+        "R013138",
+        "R013139"
+      ]
+    },
+    {
+      "id": "c001775",
+      "title": "Three-by-four by four-by-four matrix multiplication with 38 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001775.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001775.lean"
+        }
+      ],
+      "catalogue": [
+        "C001775",
+        "R013145",
+        "R013146"
+      ]
+    },
+    {
+      "id": "c001782",
+      "title": "Three-by-four by four-by-four matrix multiplication with 44 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001782.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001782.lean"
+        }
+      ],
+      "catalogue": [
+        "C001782",
+        "R013154",
+        "R013155"
+      ]
+    },
+    {
+      "id": "c001788",
+      "title": "Three-by-four by four-by-four matrix multiplication with 46 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001788.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001788.lean"
+        }
+      ],
+      "catalogue": [
+        "C001788"
+      ]
+    },
+    {
+      "id": "c001800",
+      "title": "Three-by-four by four-by-four matrix multiplication with 37 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001800.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001800.lean"
+        }
+      ],
+      "catalogue": [
+        "C001800"
+      ]
+    },
+    {
+      "id": "c001806",
+      "title": "Three-by-four by four-by-four matrix multiplication with 47 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001806.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001806.lean"
+        }
+      ],
+      "catalogue": [
+        "C001806"
+      ]
+    },
+    {
+      "id": "c001812",
+      "title": "Three-by-four by four-by-four matrix multiplication with 45 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001812.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001812.lean"
+        }
+      ],
+      "catalogue": [
+        "C001812"
+      ]
+    },
+    {
+      "id": "c001820",
+      "title": "Three-by-four by four-by-four matrix multiplication with 43 products and partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001820.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001820.lean"
+        }
+      ],
+      "catalogue": [
+        "C001820",
+        "R013182"
+      ]
+    },
+    {
+      "id": "c001835",
+      "title": "Three-by-four by four-by-four matrix multiplication with 38 separated products and shared forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001835.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001835.lean"
+        }
+      ],
+      "catalogue": [
+        "C001835",
+        "R013195",
+        "R013196"
+      ]
+    },
+    {
+      "id": "c001841",
+      "title": "Three-by-four by four-by-four matrix multiplication with 39 separated products and shared forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001841.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001841.lean"
+        }
+      ],
+      "catalogue": [
+        "C001841"
+      ]
+    },
+    {
+      "id": "c001844",
+      "title": "Four-by-four matrix multiplication with 48 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001844.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001844.lean"
+        }
+      ],
+      "catalogue": [
+        "C001844",
+        "R013205",
+        "R013206"
+      ]
+    },
+    {
+      "id": "c001845",
+      "title": "Three-by-four by four-by-four matrix multiplication with 40 separated products and paired inner indices",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001845.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001845.lean"
+        }
+      ],
+      "catalogue": [
+        "C001845"
+      ]
+    },
+    {
+      "id": "c001850",
+      "title": "Four-by-four matrix multiplication with 46 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001850.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001850.lean"
+        }
+      ],
+      "catalogue": [
+        "C001850",
+        "R013213"
+      ]
+    },
+    {
+      "id": "c001852",
+      "title": "Three-by-four by four-by-four matrix multiplication with 41 separated products and paired inner indices",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001852.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001852.lean"
+        }
+      ],
+      "catalogue": [
+        "C001852"
+      ]
+    },
+    {
+      "id": "c001856",
+      "title": "Four-by-four matrix multiplication with 56 separated products by recursion",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001856.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001856.lean"
+        }
+      ],
+      "catalogue": [
+        "C001856",
+        "R013214",
+        "R013215"
+      ]
+    },
+    {
+      "id": "c001862",
+      "title": "Four-by-four matrix multiplication with 47 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001862.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001862.lean"
+        }
+      ],
+      "catalogue": [
+        "C001862"
+      ]
+    },
+    {
+      "id": "c001869",
+      "title": "Three-by-four by four-by-four matrix multiplication with 42 separated products and paired inner indices",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001869.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001869.lean"
+        }
+      ],
+      "catalogue": [
+        "C001869"
+      ]
+    },
+    {
+      "id": "c001870",
+      "title": "Four-by-four matrix multiplication with 49 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001870.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001870.lean"
+        }
+      ],
+      "catalogue": [
+        "C001870",
+        "R013228",
+        "R013229"
+      ]
+    },
+    {
+      "id": "c001874",
+      "title": "Three-by-four by four-by-four matrix multiplication with 43 separated products and paired inner indices",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001874.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001874.lean"
+        }
+      ],
+      "catalogue": [
+        "C001874"
+      ]
+    },
+    {
+      "id": "c001876",
+      "title": "Four-by-four matrix multiplication with 55 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001876.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001876.lean"
+        }
+      ],
+      "catalogue": [
+        "C001876"
+      ]
+    },
+    {
+      "id": "c001879",
+      "title": "Three-by-four by four-by-four matrix multiplication with 39 products and partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001879.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001879.lean"
+        }
+      ],
+      "catalogue": [
+        "C001879"
+      ]
+    },
+    {
+      "id": "c001881",
+      "title": "Four-by-four matrix multiplication with 48 separated products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001881.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001881.lean"
+        }
+      ],
+      "catalogue": [
+        "C001881",
+        "R013236",
+        "R013237"
+      ]
+    },
+    {
+      "id": "c001883",
+      "title": "Three-by-four by four-by-four matrix multiplication with 40 products and partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001883.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001883.lean"
+        }
+      ],
+      "catalogue": [
+        "C001883"
+      ]
+    },
+    {
+      "id": "c001889",
+      "title": "Three-by-four by four-by-four matrix multiplication with 41 products and partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001889.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001889.lean"
+        }
+      ],
+      "catalogue": [
+        "C001889"
+      ]
+    },
+    {
+      "id": "c001895",
+      "title": "Three-by-four by four-by-four matrix multiplication with 42 products and partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001895.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001895.lean"
+        }
+      ],
+      "catalogue": [
+        "C001895"
+      ]
+    },
+    {
+      "id": "c001896",
+      "title": "Four-by-four matrix multiplication with 46 products on shifted rows",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001896.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001896.lean"
+        }
+      ],
+      "catalogue": [
+        "C001896"
+      ]
+    },
+    {
+      "id": "c001901",
+      "title": "Four-by-four matrix multiplication with 47 products on shifted rows",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001901.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001901.lean"
+        }
+      ],
+      "catalogue": [
+        "C001901"
+      ]
+    },
+    {
+      "id": "c001909",
+      "title": "Four-by-four matrix multiplication with 63 separated products by blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001909.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001909.lean"
+        }
+      ],
+      "catalogue": [
+        "C001909"
+      ]
+    },
+    {
+      "id": "c001911",
+      "title": "Three-by-four by four-by-four matrix multiplication with shifted rows and 36 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001911.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001911.lean"
+        }
+      ],
+      "catalogue": [
+        "C001911"
+      ]
+    },
+    {
+      "id": "c001915",
+      "title": "Three-by-four by four-by-four matrix multiplication with a half-row shift and 37 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 4 4}$ at these inputs.",
+      "statement": "Circuits.C001915.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001915.lean"
+        }
+      ],
+      "catalogue": [
+        "C001915"
+      ]
+    },
+    {
+      "id": "c001916",
+      "title": "Four-by-four matrix multiplication with 60 separated products by blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001916.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001916.lean"
+        }
+      ],
+      "catalogue": [
+        "C001916"
+      ]
+    },
+    {
+      "id": "c001917",
+      "title": "Two-by-three times three-by-six matrix multiplication with two blocks of 15 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001917.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001917.lean"
+        }
+      ],
+      "catalogue": [
+        "C001917",
+        "R013269",
+        "R013270"
+      ]
+    },
+    {
+      "id": "c001921",
+      "title": "Four-by-four matrix multiplication with 58 separated products by blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001921.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001921.lean"
+        }
+      ],
+      "catalogue": [
+        "C001921"
+      ]
+    },
+    {
+      "id": "c001927",
+      "title": "Two-by-three times three-by-six matrix multiplication with 31 products from column shifts",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001927.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001927.lean"
+        }
+      ],
+      "catalogue": [
+        "C001927",
+        "R013273",
+        "R013274"
+      ]
+    },
+    {
+      "id": "c001928",
+      "title": "Four-by-four matrix multiplication with 62 separated products by blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001928.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001928.lean"
+        }
+      ],
+      "catalogue": [
+        "C001928"
+      ]
+    },
+    {
+      "id": "c001933",
+      "title": "Two-by-three times three-by-six matrix multiplication with 29 quadratic products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001933.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001933.lean"
+        }
+      ],
+      "catalogue": [
+        "C001933",
+        "R013280"
+      ]
+    },
+    {
+      "id": "c001938",
+      "title": "Four-by-four matrix multiplication with 54 products by partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001938.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001938.lean"
+        }
+      ],
+      "catalogue": [
+        "C001938",
+        "R013289"
+      ]
+    },
+    {
+      "id": "c001940",
+      "title": "Two-by-three times three-by-six matrix multiplication with 35 products from column shifts",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001940.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001940.lean"
+        }
+      ],
+      "catalogue": [
+        "C001940",
+        "R013290"
+      ]
+    },
+    {
+      "id": "c001944",
+      "title": "Four-by-four matrix multiplication with 49 products by partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001944.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001944.lean"
+        }
+      ],
+      "catalogue": [
+        "C001944"
+      ]
+    },
+    {
+      "id": "c001948",
+      "title": "Two-by-three times three-by-six matrix multiplication with 29 products and shared output sums",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001948.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001948.lean"
+        }
+      ],
+      "catalogue": [
+        "C001948"
+      ]
+    },
+    {
+      "id": "c001958",
+      "title": "Two-by-three times three-by-six matrix multiplication with one shifted pair per extra column",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001958.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001958.lean"
+        }
+      ],
+      "catalogue": [
+        "C001958"
+      ]
+    },
+    {
+      "id": "c001961",
+      "title": "Four-by-four matrix multiplication with 48 separated products and shared linear forms",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001961.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001961.lean"
+        }
+      ],
+      "catalogue": [
+        "C001961"
+      ]
+    },
+    {
+      "id": "c001965",
+      "title": "Two-by-three times three-by-six matrix multiplication with 30 separated products and two weighted differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001965.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001965.lean"
+        }
+      ],
+      "catalogue": [
+        "C001965"
+      ]
+    },
+    {
+      "id": "c001966",
+      "title": "Four-by-four matrix multiplication with 50 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001966.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001966.lean"
+        }
+      ],
+      "catalogue": [
+        "C001966"
+      ]
+    },
+    {
+      "id": "c001973",
+      "title": "Four-by-four matrix multiplication with 54 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001973.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001973.lean"
+        }
+      ],
+      "catalogue": [
+        "C001973"
+      ]
+    },
+    {
+      "id": "c001974",
+      "title": "Two-by-three times three-by-six matrix multiplication with 34 products from column shifts",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001974.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001974.lean"
+        }
+      ],
+      "catalogue": [
+        "C001974"
+      ]
+    },
+    {
+      "id": "c001979",
+      "title": "Four-by-four matrix multiplication with 61 separated products by blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001979.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001979.lean"
+        }
+      ],
+      "catalogue": [
+        "C001979"
+      ]
+    },
+    {
+      "id": "c001981",
+      "title": "Two-by-three times three-by-six matrix multiplication with 33 products from column shifts",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001981.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001981.lean"
+        }
+      ],
+      "catalogue": [
+        "C001981"
+      ]
+    },
+    {
+      "id": "c001988",
+      "title": "Two-by-three times three-by-six matrix multiplication with 35 products from paired columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C001988.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001988.lean"
+        }
+      ],
+      "catalogue": [
+        "C001988"
+      ]
+    },
+    {
+      "id": "c001998",
+      "title": "Four-by-four matrix multiplication with 59 separated products by blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C001998.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001998.lean"
+        }
+      ],
+      "catalogue": [
+        "C001998"
+      ]
+    },
+    {
+      "id": "c002001",
+      "title": "Two-by-three times three-by-six matrix multiplication with 31 products and one weighted difference",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002001.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002001.lean"
+        }
+      ],
+      "catalogue": [
+        "C002001"
+      ]
+    },
+    {
+      "id": "c002005",
+      "title": "Four-by-four matrix multiplication with 50 products by partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C002005.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002005.lean"
+        }
+      ],
+      "catalogue": [
+        "C002005"
+      ]
+    },
+    {
+      "id": "c002009",
+      "title": "Two-by-three times three-by-six matrix multiplication with 32 products from column shifts",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002009.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002009.lean"
+        }
+      ],
+      "catalogue": [
+        "C002009"
+      ]
+    },
+    {
+      "id": "c002011",
+      "title": "Four-by-four matrix multiplication with 51 products by partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C002011.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002011.lean"
+        }
+      ],
+      "catalogue": [
+        "C002011"
+      ]
+    },
+    {
+      "id": "c002018",
+      "title": "Four-by-four matrix multiplication with 52 products by partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C002018.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002018.lean"
+        }
+      ],
+      "catalogue": [
+        "C002018"
+      ]
+    },
+    {
+      "id": "c002019",
+      "title": "Two-by-three times three-by-six matrix multiplication with 32 separated products and 59 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002019.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002019.lean"
+        }
+      ],
+      "catalogue": [
+        "C002019"
+      ]
+    },
+    {
+      "id": "c002024",
+      "title": "Four-by-four matrix multiplication with 53 products by partial pairing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C002024.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002024.lean"
+        }
+      ],
+      "catalogue": [
+        "C002024"
+      ]
+    },
+    {
+      "id": "c002028",
+      "title": "Two-by-three times three-by-six matrix multiplication with 34 products from paired columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002028.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002028.lean"
+        }
+      ],
+      "catalogue": [
+        "C002028"
+      ]
+    },
+    {
+      "id": "c002036",
+      "title": "Two-by-three times three-by-six matrix multiplication with 33 products from paired columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002036.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002036.lean"
+        }
+      ],
+      "catalogue": [
+        "C002036"
+      ]
+    },
+    {
+      "id": "c002045",
+      "title": "Two-by-three times three-by-six matrix multiplication with 32 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002045.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002045.lean"
+        }
+      ],
+      "catalogue": [
+        "C002045"
+      ]
+    },
+    {
+      "id": "c002049",
+      "title": "Four-by-four matrix multiplication with 51 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C002049.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002049.lean"
+        }
+      ],
+      "catalogue": [
+        "C002049"
+      ]
+    },
+    {
+      "id": "c002053",
+      "title": "Two-by-three times three-by-six matrix multiplication with 31 products and aligned left factors",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002053.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002053.lean"
+        }
+      ],
+      "catalogue": [
+        "C002053"
+      ]
+    },
+    {
+      "id": "c002056",
+      "title": "Four-by-four matrix multiplication with 52 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C002056.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002056.lean"
+        }
+      ],
+      "catalogue": [
+        "C002056"
+      ]
+    },
+    {
+      "id": "c002063",
+      "title": "Two-by-three times three-by-six matrix multiplication with 31 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 6}$ at these inputs.",
+      "statement": "Circuits.C002063.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002063.lean"
+        }
+      ],
+      "catalogue": [
+        "C002063"
+      ]
+    },
+    {
+      "id": "c002064",
+      "title": "Four-by-four matrix multiplication with 53 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 4 4 4}$ at these inputs.",
+      "statement": "Circuits.C002064.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002064.lean"
+        }
+      ],
+      "catalogue": [
+        "C002064"
+      ]
+    },
+    {
+      "id": "c003037",
+      "title": "Direct matrix multiplication for m = 2, n = 2, p = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 2 2}$ at these inputs.",
+      "statement": "Circuits.C003037.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003037.lean"
+        }
+      ],
+      "catalogue": [
+        "C003037",
+        "R014696",
+        "R014697",
+        "R014698"
+      ]
+    },
+    {
+      "id": "c003109",
+      "title": "Direct matrix multiplication for m = 2, n = 2, p = 5",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 2 5}$ at these inputs.",
+      "statement": "Circuits.C003109.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003109.lean"
+        }
+      ],
+      "catalogue": [
+        "C003109",
+        "R014860",
+        "R014861",
+        "R014862"
+      ]
+    },
+    {
+      "id": "c003126",
+      "title": "Two-by-three by three-by-four matrix multiplication with 20 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 4}$ at these inputs.",
+      "statement": "Circuits.C003126.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003126.lean"
+        }
+      ],
+      "catalogue": [
+        "C003126",
+        "R014877",
+        "R014878"
+      ]
+    },
+    {
+      "id": "c003161",
+      "title": "Three-by-three times three-by-four matrix multiplication with 27 quadratic products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C003161.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003161.lean"
+        }
+      ],
+      "catalogue": [
+        "C003161",
+        "R014933",
+        "R014934"
+      ]
+    },
+    {
+      "id": "c003164",
+      "title": "Two-by-three times three-by-five matrix multiplication with 25 products by integral changes of basis",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003164.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003164.lean"
+        }
+      ],
+      "catalogue": [
+        "C003164",
+        "R014938",
+        "R014939"
+      ]
+    },
+    {
+      "id": "c003172",
+      "title": "Two-by-three by three-by-three matrix multiplication with 15 products and 43 linear gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 3}$ at these inputs.",
+      "statement": "Circuits.C003172.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003172.lean"
+        }
+      ],
+      "catalogue": [
+        "C003172",
+        "R014957",
+        "R014958"
+      ]
+    },
+    {
+      "id": "c003175",
+      "title": "Three-by-three times three-by-four matrix multiplication with 29 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C003175.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003175.lean"
+        }
+      ],
+      "catalogue": [
+        "C003175",
+        "R014959",
+        "R014960"
+      ]
+    },
+    {
+      "id": "c003185",
+      "title": "Two-by-three times three-by-five matrix multiplication with 24 products by shifted pairs",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003185.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003185.lean"
+        }
+      ],
+      "catalogue": [
+        "C003185",
+        "R014969",
+        "R014970"
+      ]
+    },
+    {
+      "id": "c003227",
+      "title": "Two-by-three by three-by-four matrix multiplication on a four-cycle with 54 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 4}$ at these inputs.",
+      "statement": "Circuits.C003227.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003227.lean"
+        }
+      ],
+      "catalogue": [
+        "C003227"
+      ]
+    },
+    {
+      "id": "c003291",
+      "title": "Two-by-four by four-by-four matrix multiplication with an early subtraction and 26 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 4 4}$ at these inputs.",
+      "statement": "Circuits.C003291.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003291.lean"
+        }
+      ],
+      "catalogue": [
+        "C003291",
+        "R015138",
+        "R015139"
+      ]
+    },
+    {
+      "id": "c003298",
+      "title": "Two-by-three times three-by-five matrix multiplication with 24 products by two column additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003298.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003298.lean"
+        }
+      ],
+      "catalogue": [
+        "C003298",
+        "R015146"
+      ]
+    },
+    {
+      "id": "c003300",
+      "title": "Two-by-four by four-by-four matrix multiplication with 26 products and a reversed trace sum",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 4 4}$ at these inputs.",
+      "statement": "Circuits.C003300.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003300.lean"
+        }
+      ],
+      "catalogue": [
+        "C003300",
+        "R015147",
+        "R015148"
+      ]
+    },
+    {
+      "id": "c003307",
+      "title": "Two-by-three by three-by-three matrix product with mixed factors in 3 columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 3}$ at these inputs.",
+      "statement": "Circuits.C003307.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003307.lean"
+        }
+      ],
+      "catalogue": [
+        "C003307",
+        "R015157",
+        "R015158"
+      ]
+    },
+    {
+      "id": "c003321",
+      "title": "Three-by-three matrix multiplication with 21 products by shifted differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003321.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003321.lean"
+        }
+      ],
+      "catalogue": [
+        "C003321",
+        "R015170",
+        "R015171"
+      ]
+    },
+    {
+      "id": "c003337",
+      "title": "Two-by-three times three-by-five matrix multiplication with 26 products by shifting columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003337.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003337.lean"
+        }
+      ],
+      "catalogue": [
+        "C003337",
+        "R015195"
+      ]
+    },
+    {
+      "id": "c003341",
+      "title": "Three-by-three matrix multiplication by cyclic rotation of a 23-product decomposition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003341.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003341.lean"
+        }
+      ],
+      "catalogue": [
+        "C003341",
+        "R015201",
+        "R015202"
+      ]
+    },
+    {
+      "id": "c003353",
+      "title": "Two-by-three times three-by-five matrix multiplication with 27 products by shifting columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003353.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003353.lean"
+        }
+      ],
+      "catalogue": [
+        "C003353",
+        "R015214"
+      ]
+    },
+    {
+      "id": "c003371",
+      "title": "Two-by-three times three-by-five matrix multiplication with 28 products by shifting columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003371.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003371.lean"
+        }
+      ],
+      "catalogue": [
+        "C003371",
+        "R015233"
+      ]
+    },
+    {
+      "id": "c003390",
+      "title": "Two-by-three times three-by-five matrix multiplication with 29 products by shifting columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003390.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003390.lean"
+        }
+      ],
+      "catalogue": [
+        "C003390",
+        "R015245"
+      ]
+    },
+    {
+      "id": "c003409",
+      "title": "Two-by-three times three-by-five matrix multiplication with 29 products by pairing columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003409.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003409.lean"
+        }
+      ],
+      "catalogue": [
+        "C003409"
+      ]
+    },
+    {
+      "id": "c003426",
+      "title": "Two-by-three times three-by-five matrix multiplication with 28 products by pairing columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003426.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003426.lean"
+        }
+      ],
+      "catalogue": [
+        "C003426"
+      ]
+    },
+    {
+      "id": "c003438",
+      "title": "Two-by-three by three-by-four matrix product with mixed factors in 4 columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 4}$ at these inputs.",
+      "statement": "Circuits.C003438.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003438.lean"
+        }
+      ],
+      "catalogue": [
+        "C003438",
+        "R015272",
+        "R015273"
+      ]
+    },
+    {
+      "id": "c003450",
+      "title": "Three-by-three times three-by-four matrix multiplication with 30 products from row differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C003450.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003450.lean"
+        }
+      ],
+      "catalogue": [
+        "C003450",
+        "R015282"
+      ]
+    },
+    {
+      "id": "c003466",
+      "title": "Three-by-three times three-by-four matrix multiplication with 30 products and 72 additions or subtractions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C003466.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003466.lean"
+        }
+      ],
+      "catalogue": [
+        "C003466"
+      ]
+    },
+    {
+      "id": "c003576",
+      "title": "Three-by-three times three-by-four matrix multiplication with 34 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C003576.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003576.lean"
+        }
+      ],
+      "catalogue": [
+        "C003576"
+      ]
+    },
+    {
+      "id": "c003638",
+      "title": "Two-by-three by three-by-three matrix multiplication with paired differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 3}$ at these inputs.",
+      "statement": "Circuits.C003638.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003638.lean"
+        }
+      ],
+      "catalogue": [
+        "C003638",
+        "R015423"
+      ]
+    },
+    {
+      "id": "c003643",
+      "title": "Three-by-three matrix multiplication with a triangle on the first two inner indices",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003643.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003643.lean"
+        }
+      ],
+      "catalogue": [
+        "C003643"
+      ]
+    },
+    {
+      "id": "c003653",
+      "title": "Two-by-three by three-by-four matrix multiplication with a triangle and one column",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 4}$ at these inputs.",
+      "statement": "Circuits.C003653.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003653.lean"
+        }
+      ],
+      "catalogue": [
+        "C003653"
+      ]
+    },
+    {
+      "id": "c003658",
+      "title": "Three-by-three matrix multiplication by splitting the inner dimension",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003658.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003658.lean"
+        }
+      ],
+      "catalogue": [
+        "C003658"
+      ]
+    },
+    {
+      "id": "c003668",
+      "title": "Three-by-three matrix multiplication with a seven-product leading block",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003668.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003668.lean"
+        }
+      ],
+      "catalogue": [
+        "C003668"
+      ]
+    },
+    {
+      "id": "c003680",
+      "title": "Three-by-three times three-by-four matrix multiplication with 32 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C003680.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003680.lean"
+        }
+      ],
+      "catalogue": [
+        "C003680"
+      ]
+    },
+    {
+      "id": "c003688",
+      "title": "Three-by-three matrix multiplication with 22 products by shifted differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003688.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003688.lean"
+        }
+      ],
+      "catalogue": [
+        "C003688",
+        "R015478"
+      ]
+    },
+    {
+      "id": "c003701",
+      "title": "Two-by-three by three-by-three matrix product with mixed factors in 2 columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 3}$ at these inputs.",
+      "statement": "Circuits.C003701.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003701.lean"
+        }
+      ],
+      "catalogue": [
+        "C003701",
+        "R015491"
+      ]
+    },
+    {
+      "id": "c003709",
+      "title": "Three-by-three matrix multiplication with 23 products by shifted differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003709.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003709.lean"
+        }
+      ],
+      "catalogue": [
+        "C003709",
+        "R015502"
+      ]
+    },
+    {
+      "id": "c003714",
+      "title": "Three-by-three times three-by-four matrix multiplication with 32 products from row differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 4}$ at these inputs.",
+      "statement": "Circuits.C003714.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003714.lean"
+        }
+      ],
+      "catalogue": [
+        "C003714",
+        "R015509"
+      ]
+    },
+    {
+      "id": "c003723",
+      "title": "Two-by-three by three-by-three matrix product with one fast square",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 3}$ at these inputs.",
+      "statement": "Circuits.C003723.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003723.lean"
+        }
+      ],
+      "catalogue": [
+        "C003723"
+      ]
+    },
+    {
+      "id": "c003724",
+      "title": "Three-by-three matrix multiplication with 24 products by shifted differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003724.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003724.lean"
+        }
+      ],
+      "catalogue": [
+        "C003724",
+        "R015518"
+      ]
+    },
+    {
+      "id": "c003740",
+      "title": "Two-by-three by three-by-three matrix product with 16 separated products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 3}$ at these inputs.",
+      "statement": "Circuits.C003740.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003740.lean"
+        }
+      ],
+      "catalogue": [
+        "C003740"
+      ]
+    },
+    {
+      "id": "c003747",
+      "title": "Three-by-three matrix multiplication with 25 products by shifted differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003747.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003747.lean"
+        }
+      ],
+      "catalogue": [
+        "C003747",
+        "R015543"
+      ]
+    },
+    {
+      "id": "c003759",
+      "title": "Two-by-three by three-by-four matrix product with mixed factors in 3 columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 4}$ at these inputs.",
+      "statement": "Circuits.C003759.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003759.lean"
+        }
+      ],
+      "catalogue": [
+        "C003759",
+        "R015551"
+      ]
+    },
+    {
+      "id": "c003762",
+      "title": "Three-by-three matrix multiplication with 26 products by shifted differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 3 3 3}$ at these inputs.",
+      "statement": "Circuits.C003762.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003762.lean"
+        }
+      ],
+      "catalogue": [
+        "C003762",
+        "R015556"
+      ]
+    },
+    {
+      "id": "c003770",
+      "title": "Two-by-three by three-by-four matrix product with mixed factors in 2 columns",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 4}$ at these inputs.",
+      "statement": "Circuits.C003770.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003770.lean"
+        }
+      ],
+      "catalogue": [
+        "C003770",
+        "R015559"
+      ]
+    },
+    {
+      "id": "c003771",
+      "title": "Two-by-three times three-by-five matrix multiplication with 27 products and seven left additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 3 5}$ at these inputs.",
+      "statement": "Circuits.C003771.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003771.lean"
+        }
+      ],
+      "catalogue": [
+        "C003771"
+      ]
+    },
+    {
+      "id": "c003779",
+      "title": "Two-by-four by four-by-four matrix multiplication by three row bases and an inner difference",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplication R 2 4 4}$ at these inputs.",
+      "statement": "Circuits.C003779.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003779.lean"
+        }
+      ],
+      "catalogue": [
+        "C003779"
+      ]
+    }
+  ]
+}

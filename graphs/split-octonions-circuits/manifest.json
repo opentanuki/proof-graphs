@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for split octonions",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000174",
+      "Circuits.C000176",
+      "Circuits.C000177",
+      "Circuits.C000352",
+      "Circuits.C000356",
+      "Circuits.C000395",
+      "Circuits.C000406",
+      "Circuits.C000414",
+      "Circuits.C000419",
+      "Circuits.C000447",
+      "Circuits.C000453",
+      "Circuits.C000483",
+      "Circuits.C000493",
+      "Circuits.C000500",
+      "Circuits.C000507",
+      "Circuits.C000515",
+      "Circuits.C000607",
+      "Circuits.C001576",
+      "Circuits.C001599",
+      "Circuits.C001641",
+      "Circuits.C001706",
+      "Circuits.C001714",
+      "Circuits.C001726",
+      "Circuits.C002627",
+      "Circuits.C004180",
+      "Circuits.C005936",
+      "Circuits.C006139",
+      "Circuits.C011680",
+      "Circuits.C011712",
+      "Circuits.C011714"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000174",
+      "title": "Direct split octonion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000174.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000174.lean"
+        }
+      ],
+      "catalogue": [
+        "C000174",
+        "R010194",
+        "R010195",
+        "R010196",
+        "R010197"
+      ]
+    },
+    {
+      "id": "c000176",
+      "title": "Direct split octonion squaring",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitOctonionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000176.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000176.lean"
+        }
+      ],
+      "catalogue": [
+        "C000176",
+        "R010201",
+        "R010202",
+        "R010203"
+      ]
+    },
+    {
+      "id": "c000177",
+      "title": "Direct split octonion norm",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{splitOctonionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000177.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000177.lean"
+        }
+      ],
+      "catalogue": [
+        "C000177",
+        "R010204",
+        "R010205",
+        "R010206"
+      ]
+    },
+    {
+      "id": "c000352",
+      "title": "Direct split octonion conjugation",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{splitOctonionConjugation R}$ at this input, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000352.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000352.lean"
+        }
+      ],
+      "catalogue": [
+        "C000352",
+        "R010704",
+        "R010705",
+        "R010706"
+      ]
+    },
+    {
+      "id": "c000356",
+      "title": "Split octonion squaring with a shared trace and dot product",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{splitOctonionSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000356.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000356.lean"
+        }
+      ],
+      "catalogue": [
+        "C000356",
+        "R010713",
+        "R010714",
+        "R010715"
+      ]
+    },
+    {
+      "id": "c000395",
+      "title": "Split octonion multiplication with twenty-two integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000395.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000395.lean"
+        }
+      ],
+      "catalogue": [
+        "C000395",
+        "R010773",
+        "R010774"
+      ]
+    },
+    {
+      "id": "c000406",
+      "title": "Split octonion multiplication with twenty-one products and three half weights",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000406.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000406.lean"
+        }
+      ],
+      "catalogue": [
+        "C000406",
+        "R010801",
+        "R010802"
+      ]
+    },
+    {
+      "id": "c000414",
+      "title": "One determinant for split octonion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000414.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000414.lean"
+        }
+      ],
+      "catalogue": [
+        "C000414"
+      ]
+    },
+    {
+      "id": "c000419",
+      "title": "Split octonion multiplication with shared integral factors",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000419.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000419.lean"
+        }
+      ],
+      "catalogue": [
+        "C000419"
+      ]
+    },
+    {
+      "id": "c000447",
+      "title": "Two determinants for split octonion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000447.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000447.lean"
+        }
+      ],
+      "catalogue": [
+        "C000447"
+      ]
+    },
+    {
+      "id": "c000453",
+      "title": "Four determinants for split octonion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000453.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000453.lean"
+        }
+      ],
+      "catalogue": [
+        "C000453"
+      ]
+    },
+    {
+      "id": "c000483",
+      "title": "Three determinants for split octonion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000483.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000483.lean"
+        }
+      ],
+      "catalogue": [
+        "C000483"
+      ]
+    },
+    {
+      "id": "c000493",
+      "title": "Split octonion multiplication with twenty-four products by factor sharing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000493.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000493.lean"
+        }
+      ],
+      "catalogue": [
+        "C000493"
+      ]
+    },
+    {
+      "id": "c000500",
+      "title": "Split octonion multiplication with twenty-five products by factor sharing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000500.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000500.lean"
+        }
+      ],
+      "catalogue": [
+        "C000500"
+      ]
+    },
+    {
+      "id": "c000507",
+      "title": "Split octonion multiplication with twenty-six products by factor sharing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000507.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000507.lean"
+        }
+      ],
+      "catalogue": [
+        "C000507"
+      ]
+    },
+    {
+      "id": "c000515",
+      "title": "Split octonion multiplication with twenty-seven products by factor sharing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C000515.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000515.lean"
+        }
+      ],
+      "catalogue": [
+        "C000515"
+      ]
+    },
+    {
+      "id": "c000607",
+      "title": "Split octonion squaring on the unit sphere with ten products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$, such that $\\texttt{u 0 \\^{} 2 + u 1 \\^{} 2 + u 2 \\^{} 2 + u 3 \\^{} 2 + u 4 \\^{} 2 + u 5 \\^{} 2 + u 6 \\^{} 2 + u 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R u}$ is the polynomial $\\texttt{splitOctonionSquaring R k}$ evaluated at $u$.",
+      "statement": "Circuits.C000607.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000607.lean"
+        }
+      ],
+      "catalogue": [
+        "C000607",
+        "R011094",
+        "R011095",
+        "R011096"
+      ]
+    },
+    {
+      "id": "c001576",
+      "title": "Split octonion multiplication with twenty-one products and three half weights",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C001576.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001576.lean"
+        }
+      ],
+      "catalogue": [
+        "C001576"
+      ]
+    },
+    {
+      "id": "c001599",
+      "title": "Split octonion multiplication with twenty-two integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C001599.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001599.lean"
+        }
+      ],
+      "catalogue": [
+        "C001599"
+      ]
+    },
+    {
+      "id": "c001641",
+      "title": "Split octonion multiplication with twenty-six products by factor sharing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C001641.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001641.lean"
+        }
+      ],
+      "catalogue": [
+        "C001641"
+      ]
+    },
+    {
+      "id": "c001706",
+      "title": "Split octonion multiplication with twenty-five products by factor sharing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C001706.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001706.lean"
+        }
+      ],
+      "catalogue": [
+        "C001706"
+      ]
+    },
+    {
+      "id": "c001714",
+      "title": "Split octonion multiplication with twenty-three products by factor sharing",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C001714.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001714.lean"
+        }
+      ],
+      "catalogue": [
+        "C001714"
+      ]
+    },
+    {
+      "id": "c001726",
+      "title": "Four determinants and a matrix product for split octonion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C001726.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001726.lean"
+        }
+      ],
+      "catalogue": [
+        "C001726"
+      ]
+    },
+    {
+      "id": "c002627",
+      "title": "Split octonion multiplication by pairing trilinear terms in 23 products and 57 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C002627.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002627.lean"
+        }
+      ],
+      "catalogue": [
+        "C002627"
+      ]
+    },
+    {
+      "id": "c004180",
+      "title": "Split octonion multiplication by pairing trilinear terms in 24 products and 55 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C004180.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004180.lean"
+        }
+      ],
+      "catalogue": [
+        "C004180"
+      ]
+    },
+    {
+      "id": "c005936",
+      "title": "Split octonion multiplication by pairing trilinear terms in 26 products and 49 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C005936.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005936.lean"
+        }
+      ],
+      "catalogue": [
+        "C005936"
+      ]
+    },
+    {
+      "id": "c006139",
+      "title": "Split octonion multiplication by pairing trilinear terms in 25 products and 52 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C006139.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006139.lean"
+        }
+      ],
+      "catalogue": [
+        "C006139"
+      ]
+    },
+    {
+      "id": "c011680",
+      "title": "Split octonion multiplication with 28 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C011680.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011680.lean"
+        }
+      ],
+      "catalogue": [
+        "C011680"
+      ]
+    },
+    {
+      "id": "c011712",
+      "title": "Split octonion multiplication with 44 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C011712.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011712.lean"
+        }
+      ],
+      "catalogue": [
+        "C011712"
+      ]
+    },
+    {
+      "id": "c011714",
+      "title": "Split octonion multiplication with 36 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{splitOctonionMultiplication R}$ at these inputs, in the basis $\\texttt{SplitOctonions.basis R}$.",
+      "statement": "Circuits.C011714.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011714.lean"
+        }
+      ],
+      "catalogue": [
+        "C011714"
+      ]
+    }
+  ]
+}

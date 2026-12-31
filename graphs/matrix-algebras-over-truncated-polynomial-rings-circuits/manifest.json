@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for matrix algebras over truncated polynomial rings",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C001224",
+      "Circuits.C012254",
+      "Circuits.C012269",
+      "Circuits.C012304",
+      "Circuits.C012325",
+      "Circuits.C012375",
+      "Circuits.C012377",
+      "Circuits.C012436",
+      "Circuits.C012462",
+      "Circuits.C012489",
+      "Circuits.C012496",
+      "Circuits.C012525",
+      "Circuits.C012673"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c001224",
+      "title": "Direct two-by-two matrix transpose with truncation length one",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 2 1 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 2 1 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{matrixTransposeOverTruncatedPolynomials 2 1 R}$ at this input, in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 2 1 R}$.",
+      "statement": "Circuits.C001224.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001224.lean"
+        }
+      ],
+      "catalogue": [
+        "C001224",
+        "R012176",
+        "R012177",
+        "R012178"
+      ]
+    },
+    {
+      "id": "c012254",
+      "title": "Direct two-by-two matrix multiplication with truncation length one",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 2 1 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 2 1 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplicationOverTruncatedPolynomials 2 1 R}$ at these inputs, in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 2 1 R}$.",
+      "statement": "Circuits.C012254.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012254.lean"
+        }
+      ],
+      "catalogue": [
+        "C012254",
+        "R020835",
+        "R020836",
+        "R020837",
+        "R020838"
+      ]
+    },
+    {
+      "id": "c012269",
+      "title": "Direct two-by-two matrix squaring with truncation length one",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 2 1 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixSquaringOverTruncatedPolynomials 2 1 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012269.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012269.lean"
+        }
+      ],
+      "catalogue": [
+        "C012269",
+        "R020877",
+        "R020878",
+        "R020879"
+      ]
+    },
+    {
+      "id": "c012304",
+      "title": "Direct two-by-two matrix inverse with truncation length one",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{matrixInverseOverTruncatedPolynomials 2 1 R k}$.",
+      "statement": "Circuits.C012304.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012304.lean"
+        }
+      ],
+      "catalogue": [
+        "C012304",
+        "R020946"
+      ]
+    },
+    {
+      "id": "c012325",
+      "title": "Direct two-by-two matrix commutator with truncation length one",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 2 1 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 2 1 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixCommutatorOverTruncatedPolynomials 2 1 R}$ at these inputs, in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 2 1 R}$.",
+      "statement": "Circuits.C012325.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012325.lean"
+        }
+      ],
+      "catalogue": [
+        "C012325",
+        "R020978",
+        "R020979",
+        "R020980",
+        "R020981"
+      ]
+    },
+    {
+      "id": "c012375",
+      "title": "Matrix determinant over truncated polynomial rings with zero products for d = 6, n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 1 6 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixDeterminantOverTruncatedPolynomials 1 6 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012375.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012375.lean"
+        }
+      ],
+      "catalogue": [
+        "C012375",
+        "R021110",
+        "R021111",
+        "R021112"
+      ]
+    },
+    {
+      "id": "c012377",
+      "title": "Matrix trace over truncated polynomial rings with zero products for d = 6, n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 1 6 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 1 6 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{matrixTraceOverTruncatedPolynomials 1 6 R}$ at this input, in the basis $\\texttt{TruncatedCoefficients.basis 6 R}$.",
+      "statement": "Circuits.C012377.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012377.lean"
+        }
+      ],
+      "catalogue": [
+        "C012377",
+        "R021116",
+        "R021117",
+        "R021118"
+      ]
+    },
+    {
+      "id": "c012436",
+      "title": "Matrix trace over truncated polynomial rings with zero products for d = 4, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 2 4 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 2 4 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{matrixTraceOverTruncatedPolynomials 2 4 R}$ at this input, in the basis $\\texttt{TruncatedCoefficients.basis 4 R}$.",
+      "statement": "Circuits.C012436.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012436.lean"
+        }
+      ],
+      "catalogue": [
+        "C012436",
+        "R021267",
+        "R021268",
+        "R021269"
+      ]
+    },
+    {
+      "id": "c012462",
+      "title": "Matrix determinant over truncated polynomial rings with twenty products for d = 4, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 2 4 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixDeterminantOverTruncatedPolynomials 2 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012462.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012462.lean"
+        }
+      ],
+      "catalogue": [
+        "C012462",
+        "R021341",
+        "R021342",
+        "R021343"
+      ]
+    },
+    {
+      "id": "c012489",
+      "title": "Matrix trace over truncated polynomial rings with zero products for d = 5, n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 1 5 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 1 5 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{matrixTraceOverTruncatedPolynomials 1 5 R}$ at this input, in the basis $\\texttt{TruncatedCoefficients.basis 5 R}$.",
+      "statement": "Circuits.C012489.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012489.lean"
+        }
+      ],
+      "catalogue": [
+        "C012489",
+        "R021398",
+        "R021399",
+        "R021400"
+      ]
+    },
+    {
+      "id": "c012496",
+      "title": "Matrix determinant over truncated polynomial rings with zero products for d = 5, n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 1 5 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixDeterminantOverTruncatedPolynomials 1 5 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012496.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012496.lean"
+        }
+      ],
+      "catalogue": [
+        "C012496",
+        "R021424",
+        "R021425",
+        "R021426"
+      ]
+    },
+    {
+      "id": "c012525",
+      "title": "Matrix determinant over truncated polynomial rings with zero products for d = 4, n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 1 4 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixDeterminantOverTruncatedPolynomials 1 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012525.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012525.lean"
+        }
+      ],
+      "catalogue": [
+        "C012525",
+        "R021486",
+        "R021487",
+        "R021488"
+      ]
+    },
+    {
+      "id": "c012673",
+      "title": "Matrix trace over truncated polynomial rings with zero products for d = 4, n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 1 4 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis 1 4 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{matrixTraceOverTruncatedPolynomials 1 4 R}$ at this input, in the basis $\\texttt{TruncatedCoefficients.basis 4 R}$.",
+      "statement": "Circuits.C012673.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012673.lean"
+        }
+      ],
+      "catalogue": [
+        "C012673",
+        "R021844",
+        "R021845",
+        "R021846"
+      ]
+    }
+  ]
+}

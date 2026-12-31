@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for affine groups",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012538",
+      "Circuits.C012619"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012538",
+      "title": "Affine group multiplication with twelve products for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{AffineGroups 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{affineGroupMultiplication 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012538.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012538.lean"
+        }
+      ],
+      "catalogue": [
+        "C012538",
+        "R021514",
+        "R021515",
+        "R021516"
+      ]
+    },
+    {
+      "id": "c012619",
+      "title": "Affine group inverse with six products for n = 2",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 6 R}$ of the field $\\texttt{RatFun 6 R}$ of rational functions is the rational function $\\texttt{affineGroupInverse 2 R k}$.",
+      "statement": "Circuits.C012619.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012619.lean"
+        }
+      ],
+      "catalogue": [
+        "C012619",
+        "R021704"
+      ]
+    }
+  ]
+}

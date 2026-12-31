@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for so3 irreducible representations",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012336",
+      "Circuits.C012339",
+      "Circuits.C012382",
+      "Circuits.C012511",
+      "Circuits.C012623",
+      "Circuits.C012625",
+      "Circuits.C012681"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012336",
+      "title": "Clebsch-Gordan coupling from degrees 1 and 2 to degree 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharZero R}$, and let $x$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{So3IrreducibleRepresentations R 1}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 1}$, and let $y$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{So3IrreducibleRepresentations R 2}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{so3ClebschGordanTensor R 1 2 2}$ at these inputs, in the basis $\\texttt{So3IrreducibleRepresentations.basis R 2}$.",
+      "statement": "Circuits.C012336.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012336.lean"
+        }
+      ],
+      "catalogue": [
+        "C012336",
+        "R021005",
+        "R021006",
+        "R021007",
+        "R021008"
+      ]
+    },
+    {
+      "id": "c012339",
+      "title": "Clebsch-Gordan coupling from degrees 1 and 1 to degree 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharZero R}$, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{So3IrreducibleRepresentations R 1}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 1}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{so3ClebschGordanTensor R 1 1 2}$ at these inputs, in the basis $\\texttt{So3IrreducibleRepresentations.basis R 2}$.",
+      "statement": "Circuits.C012339.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012339.lean"
+        }
+      ],
+      "catalogue": [
+        "C012339",
+        "R021012",
+        "R021013",
+        "R021014"
+      ]
+    },
+    {
+      "id": "c012382",
+      "title": "Gaunt projection from degrees 1 and 2 to degree 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharZero R}$, and let $x$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{So3IrreducibleRepresentations R 1}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 1}$, and let $y$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{So3IrreducibleRepresentations R 2}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{gauntProduct R 1 2 2}$ at these inputs, in the basis $\\texttt{So3IrreducibleRepresentations.basis R 2}$.",
+      "statement": "Circuits.C012382.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012382.lean"
+        }
+      ],
+      "catalogue": [
+        "C012382",
+        "R021125",
+        "R021126",
+        "R021127"
+      ]
+    },
+    {
+      "id": "c012511",
+      "title": "Condon-Shortley coupling from degrees one and two to degree zero",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ }\\mathbb{C}$ be coordinates. Then output $k$ of $\\texttt{program }\\mathbb{C}\\texttt{ x y}$ is coordinate $k$ of the value of $\\texttt{so3CondonShortleyClebschGordanTensor 1 2 0}$ at these inputs.",
+      "statement": "Circuits.C012511.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012511.lean"
+        }
+      ],
+      "catalogue": [
+        "C012511",
+        "R021458",
+        "R021459",
+        "R021460"
+      ]
+    },
+    {
+      "id": "c012623",
+      "title": "Real solid harmonics of degree two",
+      "informal": "Let $R$ be a field in which $2$ is invertible with $\\texttt{CharZero R}$, and let $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{x, y, z}$. Then output $k$ of $\\texttt{program R v}$ is the polynomial $\\texttt{realSphericalHarmonics R 2 k}$ evaluated at $v$.",
+      "statement": "Circuits.C012623.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012623.lean"
+        }
+      ],
+      "catalogue": [
+        "C012623",
+        "R021716",
+        "R021717",
+        "R021718"
+      ]
+    },
+    {
+      "id": "c012625",
+      "title": "Clebsch-Gordan decomposition for degrees two and one",
+      "informal": "Let $R$ be a field with $\\texttt{CharZero R}$, and let $x$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{So3IrreducibleRepresentations R 2}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 2}$, and let $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{So3IrreducibleRepresentations R 1}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 1}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{so3TensorProductDecomposition R 2 1}$ at these inputs, with summands in increasing index order and basis coordinates within each summand.",
+      "statement": "Circuits.C012625.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012625.lean"
+        }
+      ],
+      "catalogue": [
+        "C012625",
+        "R021722",
+        "R021723",
+        "R021724",
+        "R021725"
+      ]
+    },
+    {
+      "id": "c012681",
+      "title": "Gaunt projection from degrees 1 and 1 to degree 2",
+      "informal": "Let $R$ be a field in which $2$ and $3$ are invertible with $\\texttt{CharZero R}$, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{So3IrreducibleRepresentations R 1}$ in the basis $\\texttt{So3IrreducibleRepresentations.basis R 1}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{gauntProduct R 1 1 2}$ at these inputs, in the basis $\\texttt{So3IrreducibleRepresentations.basis R 2}$.",
+      "statement": "Circuits.C012681.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012681.lean"
+        }
+      ],
+      "catalogue": [
+        "C012681",
+        "R021867"
+      ]
+    }
+  ]
+}

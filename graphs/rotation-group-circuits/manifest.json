@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for rotation group",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012276",
+      "Circuits.C012495"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012276",
+      "title": "Direct adjoint action of the rotation group",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{RotationGroup R}$, and let $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{So3LieAlgebra R}$ in the basis $\\texttt{L\\_1, L\\_2, L\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{rotationGroupAdjointAction R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012276.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012276.lean"
+        }
+      ],
+      "catalogue": [
+        "C012276",
+        "R020897",
+        "R020898",
+        "R020899"
+      ]
+    },
+    {
+      "id": "c012495",
+      "title": "Rotation group multiplication with 27 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{RotationGroup R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{rotationGroupMultiplication R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012495.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012495.lean"
+        }
+      ],
+      "catalogue": [
+        "C012495",
+        "R021415",
+        "R021416",
+        "R021417"
+      ]
+    }
+  ]
+}

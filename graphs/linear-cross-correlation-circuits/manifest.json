@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for linear cross correlation",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000259",
+      "Circuits.C000421",
+      "Circuits.C000422",
+      "Circuits.C000487",
+      "Circuits.C000517",
+      "Circuits.C000518",
+      "Circuits.C000526",
+      "Circuits.C000528",
+      "Circuits.C000543",
+      "Circuits.C000545",
+      "Circuits.C000557",
+      "Circuits.C000560",
+      "Circuits.C000570",
+      "Circuits.C000572",
+      "Circuits.C000577",
+      "Circuits.C000580",
+      "Circuits.C000585",
+      "Circuits.C000588",
+      "Circuits.C000595",
+      "Circuits.C000596",
+      "Circuits.C000606",
+      "Circuits.C000608",
+      "Circuits.C000616",
+      "Circuits.C004104",
+      "Circuits.C004114",
+      "Circuits.C004129",
+      "Circuits.C004279",
+      "Circuits.C004293",
+      "Circuits.C004294",
+      "Circuits.C004303"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000259",
+      "title": "Direct linear cross-correlation for m = 2, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C000259.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000259.lean"
+        }
+      ],
+      "catalogue": [
+        "C000259",
+        "R010465",
+        "R010466",
+        "R010467"
+      ]
+    },
+    {
+      "id": "c000421",
+      "title": "Direct linear cross-correlation for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000421.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000421.lean"
+        }
+      ],
+      "catalogue": [
+        "C000421",
+        "R010827",
+        "R010828",
+        "R010829"
+      ]
+    },
+    {
+      "id": "c000422",
+      "title": "Direct linear cross-correlation for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000422.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000422.lean"
+        }
+      ],
+      "catalogue": [
+        "C000422",
+        "R010830",
+        "R010831",
+        "R010832"
+      ]
+    },
+    {
+      "id": "c000487",
+      "title": "Two-point linear cross-correlation with three products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C000487.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000487.lean"
+        }
+      ],
+      "catalogue": [
+        "C000487",
+        "R010937",
+        "R010938"
+      ]
+    },
+    {
+      "id": "c000517",
+      "title": "Length-three cross-correlation with 6 products and 12 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000517.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000517.lean"
+        }
+      ],
+      "catalogue": [
+        "C000517",
+        "R010976",
+        "R010977"
+      ]
+    },
+    {
+      "id": "c000518",
+      "title": "Length-four cross-correlation by interpolation at seven points",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000518.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000518.lean"
+        }
+      ],
+      "catalogue": [
+        "C000518",
+        "R010979"
+      ]
+    },
+    {
+      "id": "c000526",
+      "title": "Length-three cross-correlation by five evaluations",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000526.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000526.lean"
+        }
+      ],
+      "catalogue": [
+        "C000526",
+        "R010989"
+      ]
+    },
+    {
+      "id": "c000528",
+      "title": "Length-four cross-correlation with 9 products and 22 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000528.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000528.lean"
+        }
+      ],
+      "catalogue": [
+        "C000528",
+        "R010992",
+        "R010993"
+      ]
+    },
+    {
+      "id": "c000543",
+      "title": "Length-four cross-correlation with 12 products and 14 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000543.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000543.lean"
+        }
+      ],
+      "catalogue": [
+        "C000543"
+      ]
+    },
+    {
+      "id": "c000545",
+      "title": "Length-three cross-correlation with 7 products and 9 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000545.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000545.lean"
+        }
+      ],
+      "catalogue": [
+        "C000545"
+      ]
+    },
+    {
+      "id": "c000557",
+      "title": "Length-four cross-correlation with eight products when six is invertible",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000557.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000557.lean"
+        }
+      ],
+      "catalogue": [
+        "C000557",
+        "R011052"
+      ]
+    },
+    {
+      "id": "c000560",
+      "title": "Length-three cross-correlation with 8 products and 7 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000560.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000560.lean"
+        }
+      ],
+      "catalogue": [
+        "C000560"
+      ]
+    },
+    {
+      "id": "c000570",
+      "title": "Length-four cross-correlation with 10 products and 19 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000570.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000570.lean"
+        }
+      ],
+      "catalogue": [
+        "C000570"
+      ]
+    },
+    {
+      "id": "c000572",
+      "title": "Length-three cross-correlation with alternating sums on intervals",
+      "informal": "Let $R$ be a commutative ring, and let $\\texttt{arg1}$ and $\\texttt{arg2}$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R arg1 arg2}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000572.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000572.lean"
+        }
+      ],
+      "catalogue": [
+        "C000572"
+      ]
+    },
+    {
+      "id": "c000577",
+      "title": "Length-four cross-correlation with 11 products and 17 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000577.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000577.lean"
+        }
+      ],
+      "catalogue": [
+        "C000577"
+      ]
+    },
+    {
+      "id": "c000580",
+      "title": "Length-three cross-correlation by sharing a product between adjacent lags",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000580.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000580.lean"
+        }
+      ],
+      "catalogue": [
+        "C000580"
+      ]
+    },
+    {
+      "id": "c000585",
+      "title": "Length-four cross-correlation with 14 products and 13 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000585.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000585.lean"
+        }
+      ],
+      "catalogue": [
+        "C000585"
+      ]
+    },
+    {
+      "id": "c000588",
+      "title": "Length-three cross-correlation using reciprocal evaluation points",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000588.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000588.lean"
+        }
+      ],
+      "catalogue": [
+        "C000588"
+      ]
+    },
+    {
+      "id": "c000595",
+      "title": "Length-four cross-correlation with 15 products and 12 additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000595.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000595.lean"
+        }
+      ],
+      "catalogue": [
+        "C000595"
+      ]
+    },
+    {
+      "id": "c000596",
+      "title": "Length-three cross-correlation by separating even and odd lags",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $\\texttt{arg1}$ and $\\texttt{arg2}$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R arg1 arg2}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000596.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000596.lean"
+        }
+      ],
+      "catalogue": [
+        "C000596"
+      ]
+    },
+    {
+      "id": "c000606",
+      "title": "Length-four cross-correlation with eight products when six is invertible",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000606.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000606.lean"
+        }
+      ],
+      "catalogue": [
+        "C000606"
+      ]
+    },
+    {
+      "id": "c000608",
+      "title": "Length-three cross-correlation by a product of adjacent sums",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000608.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000608.lean"
+        }
+      ],
+      "catalogue": [
+        "C000608"
+      ]
+    },
+    {
+      "id": "c000616",
+      "title": "Length-four cross-correlation with thirteen products and fourteen additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000616.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000616.lean"
+        }
+      ],
+      "catalogue": [
+        "C000616"
+      ]
+    },
+    {
+      "id": "c004104",
+      "title": "Length-four correlation by a derivative and two opposite pairs",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C004104.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004104.lean"
+        }
+      ],
+      "catalogue": [
+        "C004104"
+      ]
+    },
+    {
+      "id": "c004114",
+      "title": "Length-four correlation by asymmetric scaling of two opposite evaluations",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C004114.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004114.lean"
+        }
+      ],
+      "catalogue": [
+        "C004114"
+      ]
+    },
+    {
+      "id": "c004129",
+      "title": "Length-four correlation by adjacent sums and block differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C004129.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004129.lean"
+        }
+      ],
+      "catalogue": [
+        "C004129"
+      ]
+    },
+    {
+      "id": "c004279",
+      "title": "Three-term cross-correlation by adjacent sums and endpoint differences",
+      "informal": "Let $R$ be a commutative ring, and let $\\texttt{arg1}$ and $\\texttt{arg2}$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R arg1 arg2}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C004279.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004279.lean"
+        }
+      ],
+      "catalogue": [
+        "C004279"
+      ]
+    },
+    {
+      "id": "c004293",
+      "title": "Two-point linear cross-correlation using both first differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C004293.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004293.lean"
+        }
+      ],
+      "catalogue": [
+        "C004293"
+      ]
+    },
+    {
+      "id": "c004294",
+      "title": "Three-term cross-correlation using half the values at one and minus one",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $z$ and $u$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R z u}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C004294.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004294.lean"
+        }
+      ],
+      "catalogue": [
+        "C004294"
+      ]
+    },
+    {
+      "id": "c004303",
+      "title": "Three-term cross-correlation with one shared adjacent sum",
+      "informal": "Let $R$ be a commutative ring, and let $v$ and $\\texttt{arg1}$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R v arg1}$ is coordinate $k$ of the value of $\\texttt{linearCrossCorrelation 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C004303.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004303.lean"
+        }
+      ],
+      "catalogue": [
+        "C004303"
+      ]
+    }
+  ]
+}

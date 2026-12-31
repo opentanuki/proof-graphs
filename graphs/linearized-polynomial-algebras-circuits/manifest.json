@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for linearized polynomial algebras",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012396",
+      "Circuits.C012628"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012396",
+      "title": "Linearized polynomial composition with sixteen products for g = x^2+x+1, m = 2",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{LinearizedPolynomialAlgebras 2 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 2 : Polynomial (ZMod 2))}$ in the basis $\\texttt{LinearizedPolynomialAlgebras.basis 2 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 2 : Polynomial (ZMod 2))}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is coordinate $k$ of the value of $\\texttt{linearizedPolynomialComposition 2 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 2 : Polynomial (ZMod 2))}$ at these inputs, in the basis $\\texttt{LinearizedPolynomialAlgebras.basis 2 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 2 : Polynomial (ZMod 2))}$.",
+      "statement": "Circuits.C012396.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012396.lean"
+        }
+      ],
+      "catalogue": [
+        "C012396",
+        "R021157",
+        "R021158",
+        "R021159"
+      ]
+    },
+    {
+      "id": "c012628",
+      "title": "Linearized polynomial evaluation with 64 products for g = x^4+x+1, m = 4",
+      "informal": "Let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ ZMod 2}$ be the coordinates of an element of $\\texttt{LinearizedPolynomialAlgebras 4 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2))}$ in the basis $\\texttt{LinearizedPolynomialAlgebras.basis 4 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2))}$, and let $y$ in $\\texttt{Fin 4 }\\to \\texttt{ ZMod 2}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2))}$ in the basis $\\texttt{FiniteFieldExtensions.basis 4 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2)) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is coordinate $k$ of the value of $\\texttt{linearizedPolynomialEvaluation 4 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2))}$ at these inputs, in the basis $\\texttt{FiniteFieldExtensions.basis 4 (ZMod 2) (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2)) (by quotient\\_side) (by quotient\\_side)}$.",
+      "statement": "Circuits.C012628.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012628.lean"
+        }
+      ],
+      "catalogue": [
+        "C012628",
+        "R021732",
+        "R021733",
+        "R021734"
+      ]
+    }
+  ]
+}

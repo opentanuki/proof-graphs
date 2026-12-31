@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for matrix algebras over field extensions",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012405",
+      "Circuits.C012414",
+      "Circuits.C012432",
+      "Circuits.C012466",
+      "Circuits.C012548",
+      "Circuits.C012559",
+      "Circuits.C012688"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012405",
+      "title": "Matrix squaring over field extensions with seven products for d = 1, g = x, n = 2",
+      "informal": "Let $R$ be a field, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixSquaringOverFieldExtensions 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $x$.",
+      "statement": "Circuits.C012405.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012405.lean"
+        }
+      ],
+      "catalogue": [
+        "C012405",
+        "R021185",
+        "R021186",
+        "R021187"
+      ]
+    },
+    {
+      "id": "c012414",
+      "title": "Matrix trace over field extensions with zero products for d = 1, g = x, n = 2",
+      "informal": "Let $R$ be a field, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{matrixTraceOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ at this input, in the basis $\\texttt{monicQuotientBasis (Polynomial.X : Polynomial R) 1 (by quotient\\_side) (by quotient\\_side)}$.",
+      "statement": "Circuits.C012414.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012414.lean"
+        }
+      ],
+      "catalogue": [
+        "C012414",
+        "R021211",
+        "R021212",
+        "R021213"
+      ]
+    },
+    {
+      "id": "c012432",
+      "title": "Matrix transpose over field extensions with zero products for d = 1, g = x, n = 2",
+      "informal": "Let $R$ be a field, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{matrixTransposeOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ at this input, in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$.",
+      "statement": "Circuits.C012432.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012432.lean"
+        }
+      ],
+      "catalogue": [
+        "C012432",
+        "R021260",
+        "R021261",
+        "R021262"
+      ]
+    },
+    {
+      "id": "c012466",
+      "title": "Matrix determinant over field extensions with two products for d = 1, g = x, n = 2",
+      "informal": "Let $R$ be a field, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{MatrixAlgebrasOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{matrixDeterminantOverFieldExtensions 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $x$.",
+      "statement": "Circuits.C012466.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012466.lean"
+        }
+      ],
+      "catalogue": [
+        "C012466",
+        "R021354",
+        "R021355",
+        "R021356"
+      ]
+    },
+    {
+      "id": "c012548",
+      "title": "Matrix commutator over field extensions with ten products for d = 1, g = x, n = 2",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebrasOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixCommutatorOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ at these inputs, in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$.",
+      "statement": "Circuits.C012548.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012548.lean"
+        }
+      ],
+      "catalogue": [
+        "C012548",
+        "R021539",
+        "R021540",
+        "R021541",
+        "R021542"
+      ]
+    },
+    {
+      "id": "c012559",
+      "title": "Matrix inverse over field extensions with six products for d = 1, g = x, n = 2",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{matrixInverseOverFieldExtensions 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$.",
+      "statement": "Circuits.C012559.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012559.lean"
+        }
+      ],
+      "catalogue": [
+        "C012559",
+        "R021567"
+      ]
+    },
+    {
+      "id": "c012688",
+      "title": "Matrix multiplication over field extensions with eight products for d = 1, n = 2",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebrasOverFieldExtensions 2 R g}$ in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis 2 1 R g hDegree hLead}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{matrixMultiplicationOverFieldExtensions 2 R g}$ at these inputs, in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis 2 1 R g hDegree hLead}$.",
+      "statement": "Circuits.C012688.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012688.lean"
+        }
+      ],
+      "catalogue": [
+        "C012688",
+        "R021882",
+        "R021883",
+        "R021884",
+        "R021885"
+      ]
+    }
+  ]
+}

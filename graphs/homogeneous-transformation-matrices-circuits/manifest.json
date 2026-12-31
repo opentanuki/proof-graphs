@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for homogeneous transformation matrices",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C003551",
+      "Circuits.C012485",
+      "Circuits.C012498",
+      "Circuits.C012659"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c003551",
+      "title": "Homogeneous transformation of a point with nine products",
+      "informal": "Let $R$ be a commutative ring, and let $p$ and $x$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R p x}$ is the polynomial $\\texttt{homogeneousTransformationPointAction R k}$ evaluated at the coordinates of $p$ followed by those of $x$.",
+      "statement": "Circuits.C003551.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003551.lean"
+        }
+      ],
+      "catalogue": [
+        "C003551",
+        "R015344",
+        "R015345",
+        "R015346"
+      ]
+    },
+    {
+      "id": "c012485",
+      "title": "Homogeneous transformation matrix multiplication with 40 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 13 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HomogeneousTransformationMatrices R}$ in the basis $\\texttt{E\\_11, E\\_12, ..., E\\_44}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{homogeneousTransformationMultiplication R}$ at these inputs, in the basis $\\texttt{HomogeneousTransformationMatrices.basis R}$.",
+      "statement": "Circuits.C012485.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012485.lean"
+        }
+      ],
+      "catalogue": [
+        "C012485",
+        "R021390",
+        "R021391",
+        "R021392",
+        "R021393"
+      ]
+    },
+    {
+      "id": "c012498",
+      "title": "Composition of homogeneous transformations with 36 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{homogeneousTransformationComposition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012498.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012498.lean"
+        }
+      ],
+      "catalogue": [
+        "C012498",
+        "R021427",
+        "R021428",
+        "R021429"
+      ]
+    },
+    {
+      "id": "c012659",
+      "title": "Inverse of a homogeneous transformation with 30 products",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 12 R}$ of the field $\\texttt{RatFun 12 R}$ of rational functions is the rational function $\\texttt{homogeneousTransformationInverse R k}$.",
+      "statement": "Circuits.C012659.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012659.lean"
+        }
+      ],
+      "catalogue": [
+        "C012659",
+        "R021807"
+      ]
+    }
+  ]
+}

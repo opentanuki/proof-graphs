@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for ml dsa polynomial ring",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012389",
+      "Circuits.C012446"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012389",
+      "title": "ML-DSA ring multiplication with 65536 products",
+      "informal": "Let $a$ and $b$ in $\\texttt{Fin 256 }\\to \\texttt{ ZMod 8380417}$ be the coordinates of two elements of $\\texttt{MlDsaPolynomialRing}$ in the basis $\\texttt{MlDsaPolynomialRing.basis}$. Then output $k$ of $\\texttt{program (ZMod 8380417) a b}$ is coordinate $k$ of the value of $\\texttt{mlDsaRingMultiplication}$ at these inputs, in the basis $\\texttt{MlDsaPolynomialRing.basis}$.",
+      "statement": "Circuits.C012389.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012389.lean"
+        }
+      ],
+      "catalogue": [
+        "C012389",
+        "R021164",
+        "R021165",
+        "R021166"
+      ]
+    },
+    {
+      "id": "c012446",
+      "title": "ML-DSA number-theoretic transform with zero products",
+      "informal": "Let $w$ in $\\texttt{Fin 256 }\\to \\texttt{ ZMod 8380417}$ be the coordinates of an element of $\\texttt{MlDsaPolynomialRing}$ in the basis $\\texttt{MlDsaPolynomialRing.basis}$. Then output $k$ of $\\texttt{program (ZMod 8380417) w}$ is coordinate $k$ of the value of $\\texttt{mlDsaNtt}$ at this input.",
+      "statement": "Circuits.C012446.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012446.lean"
+        }
+      ],
+      "catalogue": [
+        "C012446",
+        "R021317"
+      ]
+    }
+  ]
+}

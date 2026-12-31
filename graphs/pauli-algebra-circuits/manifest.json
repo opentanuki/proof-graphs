@@ -1,0 +1,1003 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for pauli algebra",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000316",
+      "Circuits.C000318",
+      "Circuits.C000319",
+      "Circuits.C000872",
+      "Circuits.C000883",
+      "Circuits.C000893",
+      "Circuits.C000900",
+      "Circuits.C000908",
+      "Circuits.C000914",
+      "Circuits.C000931",
+      "Circuits.C000939",
+      "Circuits.C000945",
+      "Circuits.C000954",
+      "Circuits.C000962",
+      "Circuits.C000970",
+      "Circuits.C000977",
+      "Circuits.C001006",
+      "Circuits.C001014",
+      "Circuits.C001627",
+      "Circuits.C001822",
+      "Circuits.C001855",
+      "Circuits.C003296",
+      "Circuits.C003316",
+      "Circuits.C003361",
+      "Circuits.C003395",
+      "Circuits.C003511",
+      "Circuits.C003614",
+      "Circuits.C003651",
+      "Circuits.C003663",
+      "Circuits.C003697",
+      "Circuits.C003767",
+      "Circuits.C003801",
+      "Circuits.C003812",
+      "Circuits.C003944",
+      "Circuits.C004029",
+      "Circuits.C004042",
+      "Circuits.C004055",
+      "Circuits.C004120",
+      "Circuits.C004134",
+      "Circuits.C004202",
+      "Circuits.C004213",
+      "Circuits.C004374",
+      "Circuits.C004505",
+      "Circuits.C004509",
+      "Circuits.C004518",
+      "Circuits.C004521",
+      "Circuits.C004577",
+      "Circuits.C004819",
+      "Circuits.C005101",
+      "Circuits.C005167",
+      "Circuits.C005332",
+      "Circuits.C005366",
+      "Circuits.C005413",
+      "Circuits.C005453",
+      "Circuits.C005525",
+      "Circuits.C005552",
+      "Circuits.C005586",
+      "Circuits.C005607",
+      "Circuits.C005628",
+      "Circuits.C005757",
+      "Circuits.C005787",
+      "Circuits.C005961"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000316",
+      "title": "Direct Pauli algebra product",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000316.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000316.lean"
+        }
+      ],
+      "catalogue": [
+        "C000316",
+        "R010648",
+        "R010649",
+        "R010650"
+      ]
+    },
+    {
+      "id": "c000318",
+      "title": "Direct Pauli algebra squaring",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000318.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000318.lean"
+        }
+      ],
+      "catalogue": [
+        "C000318",
+        "R010654",
+        "R010655",
+        "R010656"
+      ]
+    },
+    {
+      "id": "c000319",
+      "title": "Direct Pauli algebra squared norm",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000319.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000319.lean"
+        }
+      ],
+      "catalogue": [
+        "C000319",
+        "R010657",
+        "R010658",
+        "R010659"
+      ]
+    },
+    {
+      "id": "c000872",
+      "title": "Pauli algebra multiplication with 32 products in bicomplex blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000872.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000872.lean"
+        }
+      ],
+      "catalogue": [
+        "C000872",
+        "R011604",
+        "R011605",
+        "R011606",
+        "R011607"
+      ]
+    },
+    {
+      "id": "c000883",
+      "title": "Pauli algebra multiplication with three matrix products over the base ring",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000883.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000883.lean"
+        }
+      ],
+      "catalogue": [
+        "C000883",
+        "R011621",
+        "R011622",
+        "R011623",
+        "R011624"
+      ]
+    },
+    {
+      "id": "c000893",
+      "title": "Pauli algebra multiplication with seven complex matrix terms",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000893.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000893.lean"
+        }
+      ],
+      "catalogue": [
+        "C000893",
+        "R011645",
+        "R011646"
+      ]
+    },
+    {
+      "id": "c000900",
+      "title": "Pauli algebra squaring in 18 products with one bicomplex block",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000900.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000900.lean"
+        }
+      ],
+      "catalogue": [
+        "C000900",
+        "R011668",
+        "R011669",
+        "R011670"
+      ]
+    },
+    {
+      "id": "c000908",
+      "title": "Pauli algebra multiplication with 24 integral products and 82 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000908.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000908.lean"
+        }
+      ],
+      "catalogue": [
+        "C000908",
+        "R011686",
+        "R011687"
+      ]
+    },
+    {
+      "id": "c000914",
+      "title": "Pauli algebra squaring with six complex squares",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000914.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000914.lean"
+        }
+      ],
+      "catalogue": [
+        "C000914",
+        "R011696"
+      ]
+    },
+    {
+      "id": "c000931",
+      "title": "Pauli algebra squaring with 15 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000931.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000931.lean"
+        }
+      ],
+      "catalogue": [
+        "C000931",
+        "R011718"
+      ]
+    },
+    {
+      "id": "c000939",
+      "title": "Pauli algebra multiplication with 32 products and 58 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000939.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000939.lean"
+        }
+      ],
+      "catalogue": [
+        "C000939",
+        "R011727",
+        "R011728"
+      ]
+    },
+    {
+      "id": "c000945",
+      "title": "Pauli algebra squaring on the unit sphere with four coordinate squares",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000945.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000945.lean"
+        }
+      ],
+      "catalogue": [
+        "C000945",
+        "R011739",
+        "R011740",
+        "R011741"
+      ]
+    },
+    {
+      "id": "c000954",
+      "title": "Pauli algebra multiplication with 24 integral products and 74 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000954.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000954.lean"
+        }
+      ],
+      "catalogue": [
+        "C000954"
+      ]
+    },
+    {
+      "id": "c000962",
+      "title": "Pauli algebra squaring with 14 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000962.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000962.lean"
+        }
+      ],
+      "catalogue": [
+        "C000962",
+        "R011763"
+      ]
+    },
+    {
+      "id": "c000970",
+      "title": "Pauli algebra squaring using paired coordinate sums and differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000970.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000970.lean"
+        }
+      ],
+      "catalogue": [
+        "C000970",
+        "R011767"
+      ]
+    },
+    {
+      "id": "c000977",
+      "title": "Pauli algebra multiplication with 48 integral products and 52 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C000977.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000977.lean"
+        }
+      ],
+      "catalogue": [
+        "C000977"
+      ]
+    },
+    {
+      "id": "c001006",
+      "title": "Pauli algebra multiplication with 32 products and 48 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C001006.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001006.lean"
+        }
+      ],
+      "catalogue": [
+        "C001006"
+      ]
+    },
+    {
+      "id": "c001014",
+      "title": "Pauli algebra multiplication with three matrix products and four halvings",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C001014.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001014.lean"
+        }
+      ],
+      "catalogue": [
+        "C001014",
+        "R011842"
+      ]
+    },
+    {
+      "id": "c001627",
+      "title": "Pauli algebra multiplication with eight complex products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C001627.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001627.lean"
+        }
+      ],
+      "catalogue": [
+        "C001627"
+      ]
+    },
+    {
+      "id": "c001822",
+      "title": "Pauli algebra multiplication with 26 integral products and 78 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C001822.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001822.lean"
+        }
+      ],
+      "catalogue": [
+        "C001822"
+      ]
+    },
+    {
+      "id": "c001855",
+      "title": "Pauli algebra multiplication with 25 integral products and 81 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C001855.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001855.lean"
+        }
+      ],
+      "catalogue": [
+        "C001855"
+      ]
+    },
+    {
+      "id": "c003296",
+      "title": "Pauli algebra squaring with 13 products and 36 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003296.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003296.lean"
+        }
+      ],
+      "catalogue": [
+        "C003296",
+        "R015145"
+      ]
+    },
+    {
+      "id": "c003316",
+      "title": "Pauli algebra multiplication with 24 products and 54 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C003316.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003316.lean"
+        }
+      ],
+      "catalogue": [
+        "C003316",
+        "R015163"
+      ]
+    },
+    {
+      "id": "c003361",
+      "title": "Pauli squaring with 16 products and 21 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003361.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003361.lean"
+        }
+      ],
+      "catalogue": [
+        "C003361",
+        "R015223"
+      ]
+    },
+    {
+      "id": "c003395",
+      "title": "Pauli algebra squaring with 17 products and 20 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003395.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003395.lean"
+        }
+      ],
+      "catalogue": [
+        "C003395"
+      ]
+    },
+    {
+      "id": "c003511",
+      "title": "Pauli squaring with 14 products and 25 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003511.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003511.lean"
+        }
+      ],
+      "catalogue": [
+        "C003511"
+      ]
+    },
+    {
+      "id": "c003614",
+      "title": "Pauli multiplication with four shared halvings",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C003614.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003614.lean"
+        }
+      ],
+      "catalogue": [
+        "C003614",
+        "R015405"
+      ]
+    },
+    {
+      "id": "c003651",
+      "title": "Pauli algebra multiplication with 40 products and 54 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C003651.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003651.lean"
+        }
+      ],
+      "catalogue": [
+        "C003651"
+      ]
+    },
+    {
+      "id": "c003663",
+      "title": "Pauli multiplication with 29 integral products and 64 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C003663.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003663.lean"
+        }
+      ],
+      "catalogue": [
+        "C003663"
+      ]
+    },
+    {
+      "id": "c003697",
+      "title": "Pauli algebra multiplication with 21 products and 76 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C003697.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003697.lean"
+        }
+      ],
+      "catalogue": [
+        "C003697"
+      ]
+    },
+    {
+      "id": "c003767",
+      "title": "Pauli algebra multiplication with 23 products and 65 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C003767.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003767.lean"
+        }
+      ],
+      "catalogue": [
+        "C003767"
+      ]
+    },
+    {
+      "id": "c003801",
+      "title": "Pauli algebra multiplication with 27 integral products and 69 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C003801.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003801.lean"
+        }
+      ],
+      "catalogue": [
+        "C003801"
+      ]
+    },
+    {
+      "id": "c003812",
+      "title": "Pauli squaring with 18 products on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003812.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003812.lean"
+        }
+      ],
+      "catalogue": [
+        "C003812",
+        "R015595"
+      ]
+    },
+    {
+      "id": "c003944",
+      "title": "Pauli algebra squaring with 13 products and 30 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003944.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003944.lean"
+        }
+      ],
+      "catalogue": [
+        "C003944"
+      ]
+    },
+    {
+      "id": "c004029",
+      "title": "Pauli multiplication with 25 integral products and 72 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004029.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004029.lean"
+        }
+      ],
+      "catalogue": [
+        "C004029"
+      ]
+    },
+    {
+      "id": "c004042",
+      "title": "Pauli algebra multiplication with 30 integral products and 62 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004042.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004042.lean"
+        }
+      ],
+      "catalogue": [
+        "C004042"
+      ]
+    },
+    {
+      "id": "c004055",
+      "title": "Pauli squaring with 15 products on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C004055.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004055.lean"
+        }
+      ],
+      "catalogue": [
+        "C004055",
+        "R015846"
+      ]
+    },
+    {
+      "id": "c004120",
+      "title": "Pauli algebra squaring with 14 products and 27 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C004120.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004120.lean"
+        }
+      ],
+      "catalogue": [
+        "C004120"
+      ]
+    },
+    {
+      "id": "c004134",
+      "title": "Pauli squaring with 17 products on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C004134.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004134.lean"
+        }
+      ],
+      "catalogue": [
+        "C004134"
+      ]
+    },
+    {
+      "id": "c004202",
+      "title": "Pauli algebra multiplication with 28 integral products and 67 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004202.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004202.lean"
+        }
+      ],
+      "catalogue": [
+        "C004202"
+      ]
+    },
+    {
+      "id": "c004213",
+      "title": "Pauli algebra squaring with 15 products and 23 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C004213.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004213.lean"
+        }
+      ],
+      "catalogue": [
+        "C004213"
+      ]
+    },
+    {
+      "id": "c004374",
+      "title": "Pauli algebra multiplication with 22 products and 75 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004374.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004374.lean"
+        }
+      ],
+      "catalogue": [
+        "C004374"
+      ]
+    },
+    {
+      "id": "c004505",
+      "title": "Direct inner product in the Pauli algebra",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004505.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004505.lean"
+        }
+      ],
+      "catalogue": [
+        "C004505",
+        "R016120",
+        "R016121",
+        "R016122",
+        "R016123"
+      ]
+    },
+    {
+      "id": "c004509",
+      "title": "Direct outer product in the Pauli algebra",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004509.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004509.lean"
+        }
+      ],
+      "catalogue": [
+        "C004509",
+        "R016126",
+        "R016127",
+        "R016128",
+        "R016129"
+      ]
+    },
+    {
+      "id": "c004518",
+      "title": "Direct reversion in the Pauli algebra",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraReversion R}$ at this input, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004518.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004518.lean"
+        }
+      ],
+      "catalogue": [
+        "C004518",
+        "R016133",
+        "R016134",
+        "R016135"
+      ]
+    },
+    {
+      "id": "c004521",
+      "title": "Direct rotor sandwich product in the Pauli algebra",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, e\\_\\{12\\}, e\\_\\{13\\}, e\\_\\{23\\}}$, and let $x$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_1, e\\_2, e\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{pauliAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C004521.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004521.lean"
+        }
+      ],
+      "catalogue": [
+        "C004521",
+        "R016136",
+        "R016137",
+        "R016138"
+      ]
+    },
+    {
+      "id": "c004577",
+      "title": "Pauli algebra multiplication with 31 integral products and 61 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004577.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004577.lean"
+        }
+      ],
+      "catalogue": [
+        "C004577"
+      ]
+    },
+    {
+      "id": "c004819",
+      "title": "Pauli algebra outer product with twenty products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C004819.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004819.lean"
+        }
+      ],
+      "catalogue": [
+        "C004819",
+        "R016375",
+        "R016376"
+      ]
+    },
+    {
+      "id": "c005101",
+      "title": "Pauli algebra inner product with 27 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005101.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005101.lean"
+        }
+      ],
+      "catalogue": [
+        "C005101",
+        "R016649",
+        "R016650"
+      ]
+    },
+    {
+      "id": "c005167",
+      "title": "Pauli algebra multiplication with 39 products and 57 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005167.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005167.lean"
+        }
+      ],
+      "catalogue": [
+        "C005167"
+      ]
+    },
+    {
+      "id": "c005332",
+      "title": "Pauli algebra inner product with 28 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005332.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005332.lean"
+        }
+      ],
+      "catalogue": [
+        "C005332"
+      ]
+    },
+    {
+      "id": "c005366",
+      "title": "Pauli algebra squaring with 12 products and 39 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C005366.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005366.lean"
+        }
+      ],
+      "catalogue": [
+        "C005366"
+      ]
+    },
+    {
+      "id": "c005413",
+      "title": "Pauli squaring with 19 products on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C005413.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005413.lean"
+        }
+      ],
+      "catalogue": [
+        "C005413"
+      ]
+    },
+    {
+      "id": "c005453",
+      "title": "Pauli algebra inner product with 42 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005453.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005453.lean"
+        }
+      ],
+      "catalogue": [
+        "C005453"
+      ]
+    },
+    {
+      "id": "c005525",
+      "title": "Pauli squaring with 16 products on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C005525.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005525.lean"
+        }
+      ],
+      "catalogue": [
+        "C005525"
+      ]
+    },
+    {
+      "id": "c005552",
+      "title": "Pauli algebra inner product with 30 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005552.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005552.lean"
+        }
+      ],
+      "catalogue": [
+        "C005552"
+      ]
+    },
+    {
+      "id": "c005586",
+      "title": "Pauli algebra inner product with 32 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005586.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005586.lean"
+        }
+      ],
+      "catalogue": [
+        "C005586"
+      ]
+    },
+    {
+      "id": "c005607",
+      "title": "Pauli algebra inner product with 34 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005607.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005607.lean"
+        }
+      ],
+      "catalogue": [
+        "C005607"
+      ]
+    },
+    {
+      "id": "c005628",
+      "title": "Pauli algebra inner product with 38 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005628.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005628.lean"
+        }
+      ],
+      "catalogue": [
+        "C005628"
+      ]
+    },
+    {
+      "id": "c005757",
+      "title": "Pauli algebra squaring with 14 products and 26 gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C005757.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005757.lean"
+        }
+      ],
+      "catalogue": [
+        "C005757"
+      ]
+    },
+    {
+      "id": "c005787",
+      "title": "Pauli algebra squaring with 16 products and 22 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{pauliAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C005787.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005787.lean"
+        }
+      ],
+      "catalogue": [
+        "C005787"
+      ]
+    },
+    {
+      "id": "c005961",
+      "title": "Pauli algebra inner product with 27 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{pauliAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{PauliAlgebra.basis R}$.",
+      "statement": "Circuits.C005961.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005961.lean"
+        }
+      ],
+      "catalogue": [
+        "C005961"
+      ]
+    }
+  ]
+}

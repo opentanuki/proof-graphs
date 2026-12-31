@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for additions hypercomplex",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000051",
+      "Circuits.C000079",
+      "Circuits.C000108",
+      "Circuits.C000115",
+      "Circuits.C000169",
+      "Circuits.C000175",
+      "Circuits.C000178",
+      "Circuits.C000185",
+      "Circuits.C000188",
+      "Circuits.C000197",
+      "Circuits.C000213",
+      "Circuits.C000255",
+      "Circuits.C000770",
+      "Circuits.C001196",
+      "Circuits.C001299",
+      "Circuits.C001337",
+      "Circuits.C001682",
+      "Circuits.C001709",
+      "Circuits.C002861",
+      "Circuits.C002962"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000051",
+      "title": "Pentarnion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Pentarnions R}$ in the basis $\\texttt{1, I, J, K, L}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{pentarnionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000051.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000051.lean"
+        }
+      ],
+      "catalogue": [
+        "C000051"
+      ]
+    },
+    {
+      "id": "c000079",
+      "title": "Biquaternion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Biquaternions R}$ in the basis $\\texttt{1, i, ..., hk}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{biquaternionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000079.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000079.lean"
+        }
+      ],
+      "catalogue": [
+        "C000079"
+      ]
+    },
+    {
+      "id": "c000108",
+      "title": "Bicomplex addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{BicomplexNumbers R}$ in the basis $\\texttt{1, i\\_1, i\\_2, j}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{bicomplexAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000108.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000108.lean"
+        }
+      ],
+      "catalogue": [
+        "C000108"
+      ]
+    },
+    {
+      "id": "c000115",
+      "title": "Octonion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Octonions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_7}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{octonionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000115.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000115.lean"
+        }
+      ],
+      "catalogue": [
+        "C000115"
+      ]
+    },
+    {
+      "id": "c000169",
+      "title": "Dual quaternion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DualQuaternions R}$ in the basis $\\texttt{DualQuaternions.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{dualQuaternionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000169.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000169.lean"
+        }
+      ],
+      "catalogue": [
+        "C000169"
+      ]
+    },
+    {
+      "id": "c000175",
+      "title": "Direct split octonion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitOctonions R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{splitOctonionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000175.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000175.lean"
+        }
+      ],
+      "catalogue": [
+        "C000175",
+        "R010198",
+        "R010199",
+        "R010200"
+      ]
+    },
+    {
+      "id": "c000178",
+      "title": "Direct sedenion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{sedenionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000178.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000178.lean"
+        }
+      ],
+      "catalogue": [
+        "C000178",
+        "R010207",
+        "R010208",
+        "R010209"
+      ]
+    },
+    {
+      "id": "c000185",
+      "title": "Direct split-complex addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{splitComplexAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000185.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000185.lean"
+        }
+      ],
+      "catalogue": [
+        "C000185",
+        "R010228",
+        "R010229",
+        "R010230"
+      ]
+    },
+    {
+      "id": "c000188",
+      "title": "Direct hyper-dual addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperDualNumbers R}$ in the basis $\\texttt{HyperDualNumbers.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{hyperDualAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000188.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000188.lean"
+        }
+      ],
+      "catalogue": [
+        "C000188",
+        "R010239",
+        "R010240",
+        "R010241"
+      ]
+    },
+    {
+      "id": "c000197",
+      "title": "Direct Cayley-Dickson addition for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cayleyDicksonAddition 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000197.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000197.lean"
+        }
+      ],
+      "catalogue": [
+        "C000197",
+        "R010268",
+        "R010269",
+        "R010270"
+      ]
+    },
+    {
+      "id": "c000213",
+      "title": "Direct split-quaternion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{splitQuaternionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000213.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000213.lean"
+        }
+      ],
+      "catalogue": [
+        "C000213",
+        "R010315",
+        "R010316",
+        "R010317"
+      ]
+    },
+    {
+      "id": "c000255",
+      "title": "Direct dual number addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DualNumbers R}$ in the basis $\\texttt{DualNumbers.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{dualNumberAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000255.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000255.lean"
+        }
+      ],
+      "catalogue": [
+        "C000255",
+        "R010453",
+        "R010454",
+        "R010455"
+      ]
+    },
+    {
+      "id": "c000770",
+      "title": "Direct Cayley-Dickson addition for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cayleyDicksonAddition 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000770.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000770.lean"
+        }
+      ],
+      "catalogue": [
+        "C000770",
+        "R011349",
+        "R011350",
+        "R011351"
+      ]
+    },
+    {
+      "id": "c001196",
+      "title": "Direct hyperbolic quaternion addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HyperbolicQuaternions R}$ in the basis $\\texttt{1, i, j, k}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{hyperbolicQuaternionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001196.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001196.lean"
+        }
+      ],
+      "catalogue": [
+        "C001196",
+        "R012114",
+        "R012115",
+        "R012116"
+      ]
+    },
+    {
+      "id": "c001299",
+      "title": "Direct multicomplex addition with two imaginary units",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MulticomplexNumbers 2 R}$ in the basis $\\texttt{MulticomplexNumbers.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{multicomplexAddition 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001299.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001299.lean"
+        }
+      ],
+      "catalogue": [
+        "C001299",
+        "R012315",
+        "R012316",
+        "R012317"
+      ]
+    },
+    {
+      "id": "c001337",
+      "title": "Direct Cayley-Dickson addition for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cayleyDicksonAddition 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001337.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001337.lean"
+        }
+      ],
+      "catalogue": [
+        "C001337",
+        "R012396",
+        "R012397",
+        "R012398"
+      ]
+    },
+    {
+      "id": "c001682",
+      "title": "Cayley-Dickson loop algebra addition with zero products for n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonLoopAlgebras 1 R}$ in the basis $\\texttt{CayleyDicksonLoopAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cayleyDicksonLoopAlgebraAddition 1 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001682.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001682.lean"
+        }
+      ],
+      "catalogue": [
+        "C001682",
+        "R013024",
+        "R013025",
+        "R013026"
+      ]
+    },
+    {
+      "id": "c001709",
+      "title": "Trionion addition with zero products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Trionions R}$ in the basis $\\texttt{1, U, V}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{trionionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001709.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001709.lean"
+        }
+      ],
+      "catalogue": [
+        "C001709",
+        "R013065",
+        "R013066",
+        "R013067"
+      ]
+    },
+    {
+      "id": "c002861",
+      "title": "Trigintaduonion addition with zero products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 32 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Trigintaduonions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_31}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{trigintaduonionAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C002861.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002861.lean"
+        }
+      ],
+      "catalogue": [
+        "C002861",
+        "R014306",
+        "R014307",
+        "R014308"
+      ]
+    },
+    {
+      "id": "c002962",
+      "title": "Octonion addition in characteristic 2 with zero products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{octonionAdditionInCharacteristic2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C002962.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002962.lean"
+        }
+      ],
+      "catalogue": [
+        "C002962",
+        "R014527",
+        "R014528",
+        "R014529"
+      ]
+    }
+  ]
+}

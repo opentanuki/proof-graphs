@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for aes column ring",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012407",
+      "Circuits.C012465",
+      "Circuits.C012481"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012407",
+      "title": "AES column ring multiplication with 1024 products",
+      "informal": "Let $s$ and $t$ in $\\texttt{Fin 32 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{AesColumnRing}$ in the basis $\\texttt{AesColumnRing.basis}$. Then output $k$ of $\\texttt{program (ZMod 2) s t}$ is coordinate $k$ of the value of $\\texttt{aesColumnRingMultiplication}$ at these inputs, in the basis $\\texttt{AesColumnRing.basis}$.",
+      "statement": "Circuits.C012407.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012407.lean"
+        }
+      ],
+      "catalogue": [
+        "C012407",
+        "R021192",
+        "R021193",
+        "R021194"
+      ]
+    },
+    {
+      "id": "c012465",
+      "title": "AES InvMixColumns with zero products",
+      "informal": "Let $s$ in $\\texttt{Fin 32 }\\to \\texttt{ ZMod 2}$ be the coordinates of an element of $\\texttt{AesColumnRing}$ in the basis $\\texttt{AesColumnRing.basis}$. Then output $k$ of $\\texttt{program (ZMod 2) s}$ is coordinate $k$ of the value of $\\texttt{aesInverseMixColumns}$ at this input, in the basis $\\texttt{AesColumnRing.basis}$.",
+      "statement": "Circuits.C012465.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012465.lean"
+        }
+      ],
+      "catalogue": [
+        "C012465",
+        "R021347",
+        "R021348",
+        "R021349"
+      ]
+    },
+    {
+      "id": "c012481",
+      "title": "AES MixColumns with zero products",
+      "informal": "Let $s$ in $\\texttt{Fin 32 }\\to \\texttt{ ZMod 2}$ be the coordinates of an element of $\\texttt{AesColumnRing}$ in the basis $\\texttt{AesColumnRing.basis}$. Then output $k$ of $\\texttt{program (ZMod 2) s}$ is coordinate $k$ of the value of $\\texttt{aesMixColumns}$ at this input, in the basis $\\texttt{AesColumnRing.basis}$.",
+      "statement": "Circuits.C012481.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012481.lean"
+        }
+      ],
+      "catalogue": [
+        "C012481",
+        "R021382",
+        "R021383",
+        "R021384"
+      ]
+    }
+  ]
+}

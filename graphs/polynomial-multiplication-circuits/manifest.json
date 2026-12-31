@@ -1,0 +1,1550 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for polynomial multiplication",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000415",
+      "Circuits.C000416",
+      "Circuits.C000501",
+      "Circuits.C000506",
+      "Circuits.C000513",
+      "Circuits.C000514",
+      "Circuits.C000522",
+      "Circuits.C000523",
+      "Circuits.C000533",
+      "Circuits.C000549",
+      "Circuits.C000565",
+      "Circuits.C000574",
+      "Circuits.C000581",
+      "Circuits.C000590",
+      "Circuits.C000600",
+      "Circuits.C000610",
+      "Circuits.C000613",
+      "Circuits.C000625",
+      "Circuits.C000633",
+      "Circuits.C000644",
+      "Circuits.C003932",
+      "Circuits.C003953",
+      "Circuits.C003969",
+      "Circuits.C003982",
+      "Circuits.C004188",
+      "Circuits.C004199",
+      "Circuits.C004220",
+      "Circuits.C009707",
+      "Circuits.C009712",
+      "Circuits.C009715",
+      "Circuits.C009734",
+      "Circuits.C009737",
+      "Circuits.C009742",
+      "Circuits.C009746",
+      "Circuits.C009753",
+      "Circuits.C009810",
+      "Circuits.C010846",
+      "Circuits.C010853",
+      "Circuits.C010856",
+      "Circuits.C010861",
+      "Circuits.C010865",
+      "Circuits.C010866",
+      "Circuits.C010867",
+      "Circuits.C010868",
+      "Circuits.C010869",
+      "Circuits.C010870",
+      "Circuits.C010876",
+      "Circuits.C010877",
+      "Circuits.C010878",
+      "Circuits.C010879",
+      "Circuits.C010880",
+      "Circuits.C010881",
+      "Circuits.C010882",
+      "Circuits.C010883",
+      "Circuits.C010884",
+      "Circuits.C010885",
+      "Circuits.C010886",
+      "Circuits.C010887",
+      "Circuits.C010898",
+      "Circuits.C010899",
+      "Circuits.C010900",
+      "Circuits.C010901",
+      "Circuits.C010905",
+      "Circuits.C010906",
+      "Circuits.C010907",
+      "Circuits.C010908",
+      "Circuits.C010911",
+      "Circuits.C010912",
+      "Circuits.C010913",
+      "Circuits.C010914",
+      "Circuits.C010916",
+      "Circuits.C010918",
+      "Circuits.C010921",
+      "Circuits.C010923",
+      "Circuits.C010924",
+      "Circuits.C011499",
+      "Circuits.C011502",
+      "Circuits.C011509",
+      "Circuits.C011510",
+      "Circuits.C011513",
+      "Circuits.C011842",
+      "Circuits.C011852",
+      "Circuits.C011882",
+      "Circuits.C011901",
+      "Circuits.C011963",
+      "Circuits.C011967",
+      "Circuits.C011970",
+      "Circuits.C011971",
+      "Circuits.C011972",
+      "Circuits.C011973",
+      "Circuits.C011974",
+      "Circuits.C011985"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000415",
+      "title": "Direct polynomial multiplication for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000415.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000415.lean"
+        }
+      ],
+      "catalogue": [
+        "C000415",
+        "R010815",
+        "R010816",
+        "R010817"
+      ]
+    },
+    {
+      "id": "c000416",
+      "title": "Direct polynomial multiplication for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000416.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000416.lean"
+        }
+      ],
+      "catalogue": [
+        "C000416",
+        "R010818",
+        "R010819",
+        "R010820"
+      ]
+    },
+    {
+      "id": "c000501",
+      "title": "Quadratic polynomial multiplication with six products and twelve additions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000501.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000501.lean"
+        }
+      ],
+      "catalogue": [
+        "C000501",
+        "R010959",
+        "R010960"
+      ]
+    },
+    {
+      "id": "c000506",
+      "title": "Quadratic polynomial multiplication by five evaluations",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000506.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000506.lean"
+        }
+      ],
+      "catalogue": [
+        "C000506",
+        "R010967"
+      ]
+    },
+    {
+      "id": "c000513",
+      "title": "Multiplication of two cubics at seven evaluation points",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000513.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000513.lean"
+        }
+      ],
+      "catalogue": [
+        "C000513",
+        "R010975"
+      ]
+    },
+    {
+      "id": "c000514",
+      "title": "Quadratic polynomial multiplication with seven products and nine additions",
+      "informal": "Let $R$ be a commutative ring, and let $v$ and $x$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R v x}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000514.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000514.lean"
+        }
+      ],
+      "catalogue": [
+        "C000514"
+      ]
+    },
+    {
+      "id": "c000522",
+      "title": "Recursive multiplication of cubics by differences of linear blocks",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000522.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000522.lean"
+        }
+      ],
+      "catalogue": [
+        "C000522",
+        "R010983",
+        "R010984"
+      ]
+    },
+    {
+      "id": "c000523",
+      "title": "Quadratic polynomial multiplication with eight products and seven additions",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C000523.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000523.lean"
+        }
+      ],
+      "catalogue": [
+        "C000523"
+      ]
+    },
+    {
+      "id": "c000533",
+      "title": "Multiplication of cubics with three direct linear blocks",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000533.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000533.lean"
+        }
+      ],
+      "catalogue": [
+        "C000533"
+      ]
+    },
+    {
+      "id": "c000549",
+      "title": "Multiplication of cubics by paired evaluations and the linear coefficient",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000549.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000549.lean"
+        }
+      ],
+      "catalogue": [
+        "C000549",
+        "R011035"
+      ]
+    },
+    {
+      "id": "c000565",
+      "title": "Multiplication of cubics with two three-product blocks",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000565.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000565.lean"
+        }
+      ],
+      "catalogue": [
+        "C000565"
+      ]
+    },
+    {
+      "id": "c000574",
+      "title": "Multiplication of cubics with one three-product block",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000574.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000574.lean"
+        }
+      ],
+      "catalogue": [
+        "C000574"
+      ]
+    },
+    {
+      "id": "c000581",
+      "title": "Multiplication of cubics by two adjacent block sums",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000581.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000581.lean"
+        }
+      ],
+      "catalogue": [
+        "C000581"
+      ]
+    },
+    {
+      "id": "c000590",
+      "title": "Multiplication of cubics with a difference of leading coefficients",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000590.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000590.lean"
+        }
+      ],
+      "catalogue": [
+        "C000590"
+      ]
+    },
+    {
+      "id": "c000600",
+      "title": "Multiplication of cubics by five evaluations and a quadratic residue",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000600.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000600.lean"
+        }
+      ],
+      "catalogue": [
+        "C000600"
+      ]
+    },
+    {
+      "id": "c000610",
+      "title": "Multiplication of cubics by three products of block differences",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C000610.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000610.lean"
+        }
+      ],
+      "catalogue": [
+        "C000610"
+      ]
+    },
+    {
+      "id": "c000613",
+      "title": "Direct polynomial multiplication for m = 2, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C000613.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000613.lean"
+        }
+      ],
+      "catalogue": [
+        "C000613",
+        "R011102",
+        "R011103",
+        "R011104"
+      ]
+    },
+    {
+      "id": "c000625",
+      "title": "Multiplication of linear polynomials by differencing coefficients",
+      "informal": "Let $R$ be a commutative ring, and let $v$ and $x$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R v x}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C000625.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000625.lean"
+        }
+      ],
+      "catalogue": [
+        "C000625",
+        "R011123",
+        "R011124"
+      ]
+    },
+    {
+      "id": "c000633",
+      "title": "Multiplication of linear polynomials by adding coefficients",
+      "informal": "Let $R$ be a commutative ring, and let $v$ and $x$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R v x}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C000633.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000633.lean"
+        }
+      ],
+      "catalogue": [
+        "C000633"
+      ]
+    },
+    {
+      "id": "c000644",
+      "title": "Multiplication of linear polynomials at zero and opposite points",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $z$ and $\\texttt{arg1}$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R z arg1}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C000644.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000644.lean"
+        }
+      ],
+      "catalogue": [
+        "C000644"
+      ]
+    },
+    {
+      "id": "c003932",
+      "title": "Multiplication of two cubics at six consecutive integers and infinity",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C003932.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003932.lean"
+        }
+      ],
+      "catalogue": [
+        "C003932"
+      ]
+    },
+    {
+      "id": "c003953",
+      "title": "Multiplication of cubics by adjacent sums and differences between halves",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C003953.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003953.lean"
+        }
+      ],
+      "catalogue": [
+        "C003953"
+      ]
+    },
+    {
+      "id": "c003969",
+      "title": "Multiplication of cubics by opposite pairs after coefficient reversal",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C003969.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003969.lean"
+        }
+      ],
+      "catalogue": [
+        "C003969"
+      ]
+    },
+    {
+      "id": "c003982",
+      "title": "Multiplication of two cubics by a reversed derivative and two opposite pairs",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C003982.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003982.lean"
+        }
+      ],
+      "catalogue": [
+        "C003982"
+      ]
+    },
+    {
+      "id": "c004188",
+      "title": "Quadratic polynomial product from two reciprocal points and one shared correction",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $z$ and $\\texttt{arg1}$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R z arg1}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C004188.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004188.lean"
+        }
+      ],
+      "catalogue": [
+        "C004188"
+      ]
+    },
+    {
+      "id": "c004199",
+      "title": "Quadratic polynomial product with a shared correction for adjacent coefficients",
+      "informal": "Let $R$ be a commutative ring, and let $v$ and $z$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R v z}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C004199.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004199.lean"
+        }
+      ],
+      "catalogue": [
+        "C004199"
+      ]
+    },
+    {
+      "id": "c004220",
+      "title": "Linear polynomial product by comparison with a reflected factor",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C004220.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004220.lean"
+        }
+      ],
+      "catalogue": [
+        "C004220",
+        "R015941",
+        "R015942"
+      ]
+    },
+    {
+      "id": "c009707",
+      "title": "Polynomial multiplication with five products for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C009707.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009707.lean"
+        }
+      ],
+      "catalogue": [
+        "C009707"
+      ]
+    },
+    {
+      "id": "c009712",
+      "title": "Polynomial multiplication with five products for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C009712.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009712.lean"
+        }
+      ],
+      "catalogue": [
+        "C009712"
+      ]
+    },
+    {
+      "id": "c009715",
+      "title": "Polynomial multiplication with nine products for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C009715.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009715.lean"
+        }
+      ],
+      "catalogue": [
+        "C009715"
+      ]
+    },
+    {
+      "id": "c009734",
+      "title": "Polynomial multiplication with six products for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C009734.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009734.lean"
+        }
+      ],
+      "catalogue": [
+        "C009734"
+      ]
+    },
+    {
+      "id": "c009737",
+      "title": "Polynomial multiplication with seven products for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C009737.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009737.lean"
+        }
+      ],
+      "catalogue": [
+        "C009737"
+      ]
+    },
+    {
+      "id": "c009742",
+      "title": "Polynomial multiplication with nine products for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C009742.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009742.lean"
+        }
+      ],
+      "catalogue": [
+        "C009742"
+      ]
+    },
+    {
+      "id": "c009746",
+      "title": "Polynomial multiplication with six products for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C009746.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009746.lean"
+        }
+      ],
+      "catalogue": [
+        "C009746"
+      ]
+    },
+    {
+      "id": "c009753",
+      "title": "Polynomial multiplication with nine products for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C009753.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009753.lean"
+        }
+      ],
+      "catalogue": [
+        "C009753"
+      ]
+    },
+    {
+      "id": "c009810",
+      "title": "Polynomial multiplication with seven products for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C009810.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009810.lean"
+        }
+      ],
+      "catalogue": [
+        "C009810"
+      ]
+    },
+    {
+      "id": "c010846",
+      "title": "Polynomial multiplication with nine products for m = 5, n = 5",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, $5$, and $7$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 5 5 R}$ at these inputs.",
+      "statement": "Circuits.C010846.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010846.lean"
+        }
+      ],
+      "catalogue": [
+        "C010846",
+        "R019184",
+        "R019185"
+      ]
+    },
+    {
+      "id": "c010853",
+      "title": "Polynomial multiplication with six products for m = 2, n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 3 R}$ at these inputs.",
+      "statement": "Circuits.C010853.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010853.lean"
+        }
+      ],
+      "catalogue": [
+        "C010853",
+        "R019190",
+        "R019191",
+        "R019192"
+      ]
+    },
+    {
+      "id": "c010856",
+      "title": "Polynomial multiplication with eighteen products for m = 3, n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 6 R}$ at these inputs.",
+      "statement": "Circuits.C010856.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010856.lean"
+        }
+      ],
+      "catalogue": [
+        "C010856",
+        "R019193",
+        "R019194",
+        "R019195"
+      ]
+    },
+    {
+      "id": "c010861",
+      "title": "Polynomial multiplication with ten products for m = 5, n = 5",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 5 5 R}$ at these inputs.",
+      "statement": "Circuits.C010861.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010861.lean"
+        }
+      ],
+      "catalogue": [
+        "C010861",
+        "R019196",
+        "R019197"
+      ]
+    },
+    {
+      "id": "c010865",
+      "title": "Polynomial multiplication with ten products for m = 6, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 6 2 R}$ at these inputs.",
+      "statement": "Circuits.C010865.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010865.lean"
+        }
+      ],
+      "catalogue": [
+        "C010865",
+        "R019200",
+        "R019201",
+        "R019202",
+        "R019203"
+      ]
+    },
+    {
+      "id": "c010866",
+      "title": "Polynomial multiplication with sixteen products for m = 5, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 5 4 R}$ at these inputs.",
+      "statement": "Circuits.C010866.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010866.lean"
+        }
+      ],
+      "catalogue": [
+        "C010866",
+        "R019204",
+        "R019205",
+        "R019206",
+        "R019207"
+      ]
+    },
+    {
+      "id": "c010867",
+      "title": "Polynomial multiplication with ten products for m = 2, n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 6 R}$ at these inputs.",
+      "statement": "Circuits.C010867.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010867.lean"
+        }
+      ],
+      "catalogue": [
+        "C010867",
+        "R019208",
+        "R019209",
+        "R019210",
+        "R019211"
+      ]
+    },
+    {
+      "id": "c010868",
+      "title": "Polynomial multiplication with ten products for m = 6, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 6 2 R}$ at these inputs.",
+      "statement": "Circuits.C010868.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010868.lean"
+        }
+      ],
+      "catalogue": [
+        "C010868",
+        "R019212",
+        "R019213",
+        "R019214",
+        "R019215"
+      ]
+    },
+    {
+      "id": "c010869",
+      "title": "Polynomial multiplication with sixteen products for m = 5, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 5 4 R}$ at these inputs.",
+      "statement": "Circuits.C010869.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010869.lean"
+        }
+      ],
+      "catalogue": [
+        "C010869",
+        "R019216",
+        "R019217",
+        "R019218",
+        "R019219"
+      ]
+    },
+    {
+      "id": "c010870",
+      "title": "Polynomial multiplication with ten products for m = 2, n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 6 R}$ at these inputs.",
+      "statement": "Circuits.C010870.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010870.lean"
+        }
+      ],
+      "catalogue": [
+        "C010870",
+        "R019220",
+        "R019221",
+        "R019222",
+        "R019223"
+      ]
+    },
+    {
+      "id": "c010876",
+      "title": "Polynomial multiplication with ten products for m = 2, n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 5 R}$ at these inputs.",
+      "statement": "Circuits.C010876.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010876.lean"
+        }
+      ],
+      "catalogue": [
+        "C010876",
+        "R019224",
+        "R019225",
+        "R019226"
+      ]
+    },
+    {
+      "id": "c010877",
+      "title": "Polynomial multiplication with sixteen products for m = 2, n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 8 R}$ at these inputs.",
+      "statement": "Circuits.C010877.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010877.lean"
+        }
+      ],
+      "catalogue": [
+        "C010877",
+        "R019227",
+        "R019228",
+        "R019229"
+      ]
+    },
+    {
+      "id": "c010878",
+      "title": "Polynomial multiplication with 30 products for m = 2, n = 15",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 15 R}$ at these inputs.",
+      "statement": "Circuits.C010878.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010878.lean"
+        }
+      ],
+      "catalogue": [
+        "C010878",
+        "R019230",
+        "R019231",
+        "R019232"
+      ]
+    },
+    {
+      "id": "c010879",
+      "title": "Polynomial multiplication with eight products for m = 2, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 4 R}$ at these inputs.",
+      "statement": "Circuits.C010879.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010879.lean"
+        }
+      ],
+      "catalogue": [
+        "C010879",
+        "R019233",
+        "R019234",
+        "R019235"
+      ]
+    },
+    {
+      "id": "c010880",
+      "title": "Polynomial multiplication with ten products for m = 5, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 5 2 R}$ at these inputs.",
+      "statement": "Circuits.C010880.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010880.lean"
+        }
+      ],
+      "catalogue": [
+        "C010880",
+        "R019236",
+        "R019237",
+        "R019238"
+      ]
+    },
+    {
+      "id": "c010881",
+      "title": "Polynomial multiplication with six products for m = 3, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 2 R}$ at these inputs.",
+      "statement": "Circuits.C010881.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010881.lean"
+        }
+      ],
+      "catalogue": [
+        "C010881",
+        "R019239",
+        "R019240",
+        "R019241"
+      ]
+    },
+    {
+      "id": "c010882",
+      "title": "Polynomial multiplication with 64 products for m = 2, n = 32",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 32 R}$ at these inputs.",
+      "statement": "Circuits.C010882.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010882.lean"
+        }
+      ],
+      "catalogue": [
+        "C010882",
+        "R019242",
+        "R019243",
+        "R019244"
+      ]
+    },
+    {
+      "id": "c010883",
+      "title": "Polynomial multiplication with eight products for m = 4, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 2 R}$ at these inputs.",
+      "statement": "Circuits.C010883.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010883.lean"
+        }
+      ],
+      "catalogue": [
+        "C010883",
+        "R019245",
+        "R019246",
+        "R019247"
+      ]
+    },
+    {
+      "id": "c010884",
+      "title": "Polynomial multiplication with sixteen products for m = 8, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 8 2 R}$ at these inputs.",
+      "statement": "Circuits.C010884.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010884.lean"
+        }
+      ],
+      "catalogue": [
+        "C010884",
+        "R019248",
+        "R019249",
+        "R019250"
+      ]
+    },
+    {
+      "id": "c010885",
+      "title": "Polynomial multiplication with eight products for m = 4, n = 5",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 5 R}$ at these inputs.",
+      "statement": "Circuits.C010885.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010885.lean"
+        }
+      ],
+      "catalogue": [
+        "C010885",
+        "R019251",
+        "R019252"
+      ]
+    },
+    {
+      "id": "c010886",
+      "title": "Polynomial multiplication with 64 products for m = 32, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 32 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 32 2 R}$ at these inputs.",
+      "statement": "Circuits.C010886.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010886.lean"
+        }
+      ],
+      "catalogue": [
+        "C010886",
+        "R019253",
+        "R019254",
+        "R019255"
+      ]
+    },
+    {
+      "id": "c010887",
+      "title": "Polynomial multiplication with 30 products for m = 15, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 15 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 15 2 R}$ at these inputs.",
+      "statement": "Circuits.C010887.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010887.lean"
+        }
+      ],
+      "catalogue": [
+        "C010887",
+        "R019256",
+        "R019257",
+        "R019258"
+      ]
+    },
+    {
+      "id": "c010898",
+      "title": "Polynomial multiplication with nineteen products for m = 3, n = 11",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 11 R}$ at these inputs.",
+      "statement": "Circuits.C010898.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010898.lean"
+        }
+      ],
+      "catalogue": [
+        "C010898",
+        "R019267",
+        "R019268"
+      ]
+    },
+    {
+      "id": "c010899",
+      "title": "Polynomial multiplication with 28 products for m = 4, n = 16",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 16 R}$ at these inputs.",
+      "statement": "Circuits.C010899.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010899.lean"
+        }
+      ],
+      "catalogue": [
+        "C010899",
+        "R019269",
+        "R019270"
+      ]
+    },
+    {
+      "id": "c010900",
+      "title": "Polynomial multiplication with 34 products for m = 4, n = 17",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 17 R}$ at these inputs.",
+      "statement": "Circuits.C010900.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010900.lean"
+        }
+      ],
+      "catalogue": [
+        "C010900",
+        "R019271",
+        "R019272"
+      ]
+    },
+    {
+      "id": "c010901",
+      "title": "Polynomial multiplication with fifteen products for m = 3, n = 9",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 9 R}$ at these inputs.",
+      "statement": "Circuits.C010901.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010901.lean"
+        }
+      ],
+      "catalogue": [
+        "C010901",
+        "R019273",
+        "R019274"
+      ]
+    },
+    {
+      "id": "c010905",
+      "title": "Polynomial multiplication with 23 products for m = 5, n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 5 5 R}$ at these inputs.",
+      "statement": "Circuits.C010905.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010905.lean"
+        }
+      ],
+      "catalogue": [
+        "C010905",
+        "R019275",
+        "R019276",
+        "R019277",
+        "R019278"
+      ]
+    },
+    {
+      "id": "c010906",
+      "title": "Polynomial multiplication with twelve products for m = 2, n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 8 R}$ at these inputs.",
+      "statement": "Circuits.C010906.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010906.lean"
+        }
+      ],
+      "catalogue": [
+        "C010906",
+        "R019279",
+        "R019280"
+      ]
+    },
+    {
+      "id": "c010907",
+      "title": "Polynomial multiplication with fifteen products for m = 6, n = 6",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 6 6 R}$ at these inputs.",
+      "statement": "Circuits.C010907.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010907.lean"
+        }
+      ],
+      "catalogue": [
+        "C010907",
+        "R019281",
+        "R019282"
+      ]
+    },
+    {
+      "id": "c010908",
+      "title": "Polynomial multiplication with 21 products for m = 8, n = 8",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 8 8 R}$ at these inputs.",
+      "statement": "Circuits.C010908.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010908.lean"
+        }
+      ],
+      "catalogue": [
+        "C010908",
+        "R019283",
+        "R019284"
+      ]
+    },
+    {
+      "id": "c010911",
+      "title": "Polynomial multiplication with 25 products for m = 9, n = 9",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 9 9 R}$ at these inputs.",
+      "statement": "Circuits.C010911.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010911.lean"
+        }
+      ],
+      "catalogue": [
+        "C010911",
+        "R019287",
+        "R019288"
+      ]
+    },
+    {
+      "id": "c010912",
+      "title": "Polynomial multiplication with 25 products for m = 9, n = 9",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 9 9 R}$ at these inputs.",
+      "statement": "Circuits.C010912.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010912.lean"
+        }
+      ],
+      "catalogue": [
+        "C010912",
+        "R019289",
+        "R019290"
+      ]
+    },
+    {
+      "id": "c010913",
+      "title": "Polynomial multiplication with 21 products for m = 8, n = 8",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 8 8 R}$ at these inputs.",
+      "statement": "Circuits.C010913.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010913.lean"
+        }
+      ],
+      "catalogue": [
+        "C010913",
+        "R019291",
+        "R019292"
+      ]
+    },
+    {
+      "id": "c010914",
+      "title": "Polynomial multiplication with fifteen products for m = 6, n = 6",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 6 6 R}$ at these inputs.",
+      "statement": "Circuits.C010914.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010914.lean"
+        }
+      ],
+      "catalogue": [
+        "C010914"
+      ]
+    },
+    {
+      "id": "c010916",
+      "title": "Polynomial multiplication with fifteen products for m = 6, n = 6",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 6 6 R}$ at these inputs.",
+      "statement": "Circuits.C010916.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010916.lean"
+        }
+      ],
+      "catalogue": [
+        "C010916",
+        "R019294"
+      ]
+    },
+    {
+      "id": "c010918",
+      "title": "Polynomial multiplication with 25 products for m = 9, n = 9",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 9 9 R}$ at these inputs.",
+      "statement": "Circuits.C010918.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010918.lean"
+        }
+      ],
+      "catalogue": [
+        "C010918",
+        "R019297"
+      ]
+    },
+    {
+      "id": "c010921",
+      "title": "Polynomial multiplication with 27 products for m = 8, n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 8 8 R}$ at these inputs.",
+      "statement": "Circuits.C010921.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010921.lean"
+        }
+      ],
+      "catalogue": [
+        "C010921",
+        "R019304",
+        "R019305",
+        "R019306",
+        "R019307"
+      ]
+    },
+    {
+      "id": "c010923",
+      "title": "Polynomial multiplication with 27 products for m = 8, n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 8 8 R}$ at these inputs.",
+      "statement": "Circuits.C010923.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010923.lean"
+        }
+      ],
+      "catalogue": [
+        "C010923"
+      ]
+    },
+    {
+      "id": "c010924",
+      "title": "Polynomial multiplication with 27 products for m = 8, n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 8 8 R}$ at these inputs.",
+      "statement": "Circuits.C010924.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010924.lean"
+        }
+      ],
+      "catalogue": [
+        "C010924"
+      ]
+    },
+    {
+      "id": "c011499",
+      "title": "Polynomial multiplication with eight products for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C011499.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011499.lean"
+        }
+      ],
+      "catalogue": [
+        "C011499"
+      ]
+    },
+    {
+      "id": "c011502",
+      "title": "Polynomial multiplication with four products for m = 2, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C011502.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011502.lean"
+        }
+      ],
+      "catalogue": [
+        "C011502"
+      ]
+    },
+    {
+      "id": "c011509",
+      "title": "Polynomial multiplication with four products for m = 2, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 2 2 R}$ at these inputs.",
+      "statement": "Circuits.C011509.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011509.lean"
+        }
+      ],
+      "catalogue": [
+        "C011509"
+      ]
+    },
+    {
+      "id": "c011510",
+      "title": "Polynomial multiplication with nine products for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C011510.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011510.lean"
+        }
+      ],
+      "catalogue": [
+        "C011510"
+      ]
+    },
+    {
+      "id": "c011513",
+      "title": "Polynomial multiplication with fourteen products for m = 4, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 4 4 R}$ at these inputs.",
+      "statement": "Circuits.C011513.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011513.lean"
+        }
+      ],
+      "catalogue": [
+        "C011513"
+      ]
+    },
+    {
+      "id": "c011842",
+      "title": "Polynomial multiplication with 96 products for m = 11, n = 11",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 11 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 11 11 R}$ at these inputs.",
+      "statement": "Circuits.C011842.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011842.lean"
+        }
+      ],
+      "catalogue": [
+        "C011842",
+        "R019981",
+        "R019982",
+        "R019983",
+        "R019984"
+      ]
+    },
+    {
+      "id": "c011852",
+      "title": "Polynomial multiplication with six products for m = 3, n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C011852.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011852.lean"
+        }
+      ],
+      "catalogue": [
+        "C011852"
+      ]
+    },
+    {
+      "id": "c011882",
+      "title": "Polynomial multiplication with five products for m = 3, n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 2 R}$ at these inputs.",
+      "statement": "Circuits.C011882.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011882.lean"
+        }
+      ],
+      "catalogue": [
+        "C011882",
+        "R019994",
+        "R019995"
+      ]
+    },
+    {
+      "id": "c011901",
+      "title": "Toom-Cook 3-way multiplication with a two-step interpolation",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $v$ and $x$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R v x}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 3 3 R}$ at these inputs.",
+      "statement": "Circuits.C011901.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011901.lean"
+        }
+      ],
+      "catalogue": [
+        "C011901"
+      ]
+    },
+    {
+      "id": "c011963",
+      "title": "Polynomial multiplication with 24 products for m = 7, n = 7",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 7 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 7 7 R}$ at these inputs.",
+      "statement": "Circuits.C011963.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011963.lean"
+        }
+      ],
+      "catalogue": [
+        "C011963",
+        "R020111",
+        "R020112",
+        "R020113",
+        "R020114"
+      ]
+    },
+    {
+      "id": "c011967",
+      "title": "Polynomial multiplication with eighteen products for m = 6, n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 6 6 R}$ at these inputs.",
+      "statement": "Circuits.C011967.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011967.lean"
+        }
+      ],
+      "catalogue": [
+        "C011967",
+        "R020117",
+        "R020118",
+        "R020119",
+        "R020120"
+      ]
+    },
+    {
+      "id": "c011970",
+      "title": "Polynomial multiplication with 45 products for m = 10, n = 10",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 10 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 10 10 R}$ at these inputs.",
+      "statement": "Circuits.C011970.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011970.lean"
+        }
+      ],
+      "catalogue": [
+        "C011970",
+        "R020129",
+        "R020130",
+        "R020131",
+        "R020132"
+      ]
+    },
+    {
+      "id": "c011971",
+      "title": "Polynomial multiplication with 36 products for m = 9, n = 9",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 9 9 R}$ at these inputs.",
+      "statement": "Circuits.C011971.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011971.lean"
+        }
+      ],
+      "catalogue": [
+        "C011971",
+        "R020133",
+        "R020134",
+        "R020135",
+        "R020136"
+      ]
+    },
+    {
+      "id": "c011972",
+      "title": "Polynomial multiplication with 78 products for m = 15, n = 15",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 15 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 15 15 R}$ at these inputs.",
+      "statement": "Circuits.C011972.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011972.lean"
+        }
+      ],
+      "catalogue": [
+        "C011972",
+        "R020137",
+        "R020138",
+        "R020139",
+        "R020140"
+      ]
+    },
+    {
+      "id": "c011973",
+      "title": "Polynomial multiplication with 72 products for m = 14, n = 14",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 14 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 14 14 R}$ at these inputs.",
+      "statement": "Circuits.C011973.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011973.lean"
+        }
+      ],
+      "catalogue": [
+        "C011973",
+        "R020141",
+        "R020142",
+        "R020143",
+        "R020144"
+      ]
+    },
+    {
+      "id": "c011974",
+      "title": "Polynomial multiplication with 51 products for m = 11, n = 11",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 11 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 11 11 R}$ at these inputs.",
+      "statement": "Circuits.C011974.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011974.lean"
+        }
+      ],
+      "catalogue": [
+        "C011974",
+        "R020145",
+        "R020146"
+      ]
+    },
+    {
+      "id": "c011985",
+      "title": "Polynomial multiplication with 186 products for m = 25, n = 25",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 25 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{polynomialMultiplication 25 25 R}$ at these inputs.",
+      "statement": "Circuits.C011985.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011985.lean"
+        }
+      ],
+      "catalogue": [
+        "C011985",
+        "R020179",
+        "R020180",
+        "R020181",
+        "R020182"
+      ]
+    }
+  ]
+}

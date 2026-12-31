@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for sedenions",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000179",
+      "Circuits.C000462",
+      "Circuits.C000715",
+      "Circuits.C000718",
+      "Circuits.C000719",
+      "Circuits.C000835",
+      "Circuits.C000844",
+      "Circuits.C000850",
+      "Circuits.C004313",
+      "Circuits.C004322",
+      "Circuits.C004331",
+      "Circuits.C004738",
+      "Circuits.C011512",
+      "Circuits.C012316",
+      "Circuits.C012326",
+      "Circuits.C012574",
+      "Circuits.C012583",
+      "Circuits.C012656"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000179",
+      "title": "Direct sedenion norm",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000179.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000179.lean"
+        }
+      ],
+      "catalogue": [
+        "C000179",
+        "R010210",
+        "R010211"
+      ]
+    },
+    {
+      "id": "c000462",
+      "title": "Direct sedenion inverse",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 16 R}$ of the field $\\texttt{RatFun 16 R}$ of rational functions is the rational function $\\texttt{sedenionInverse R k}$.",
+      "statement": "Circuits.C000462.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000462.lean"
+        }
+      ],
+      "catalogue": [
+        "C000462",
+        "R010886"
+      ]
+    },
+    {
+      "id": "c000715",
+      "title": "Direct sedenion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{sedenionMultiplication R}$ at these inputs, in the basis $\\texttt{Sedenions.basis R}$.",
+      "statement": "Circuits.C000715.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000715.lean"
+        }
+      ],
+      "catalogue": [
+        "C000715",
+        "R011247",
+        "R011248",
+        "R011249"
+      ]
+    },
+    {
+      "id": "c000718",
+      "title": "Direct sedenion squaring",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000718.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000718.lean"
+        }
+      ],
+      "catalogue": [
+        "C000718",
+        "R011252",
+        "R011253"
+      ]
+    },
+    {
+      "id": "c000719",
+      "title": "Direct sedenion conjugation",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{sedenionConjugation R}$ at this input, in the basis $\\texttt{Sedenions.basis R}$.",
+      "statement": "Circuits.C000719.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000719.lean"
+        }
+      ],
+      "catalogue": [
+        "C000719",
+        "R011254",
+        "R011255"
+      ]
+    },
+    {
+      "id": "c000835",
+      "title": "Sedenion squaring with a factored scalar difference",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000835.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000835.lean"
+        }
+      ],
+      "catalogue": [
+        "C000835",
+        "R011528",
+        "R011529"
+      ]
+    },
+    {
+      "id": "c000844",
+      "title": "Sedenion squaring with a common doubled coordinate",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000844.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000844.lean"
+        }
+      ],
+      "catalogue": [
+        "C000844"
+      ]
+    },
+    {
+      "id": "c000850",
+      "title": "Sedenion squaring on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 + x 8 \\^{} 2 + x 9 \\^{} 2 + x 10 \\^{} 2 + x 11 \\^{} 2 + x 12 \\^{} 2 + x 13 \\^{} 2 + x 14 \\^{} 2 + x 15 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000850.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000850.lean"
+        }
+      ],
+      "catalogue": [
+        "C000850",
+        "R011560",
+        "R011561",
+        "R011562"
+      ]
+    },
+    {
+      "id": "c004313",
+      "title": "Sedenion squaring with three adjacent differences",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C004313.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004313.lean"
+        }
+      ],
+      "catalogue": [
+        "C004313"
+      ]
+    },
+    {
+      "id": "c004322",
+      "title": "Sedenion squaring with a three-coordinate factorization",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C004322.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004322.lean"
+        }
+      ],
+      "catalogue": [
+        "C004322"
+      ]
+    },
+    {
+      "id": "c004331",
+      "title": "Sedenion squaring with four factored differences of squares",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C004331.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004331.lean"
+        }
+      ],
+      "catalogue": [
+        "C004331"
+      ]
+    },
+    {
+      "id": "c004738",
+      "title": "Sedenion multiplication with 135 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{sedenionMultiplication R}$ at these inputs, in the basis $\\texttt{Sedenions.basis R}$.",
+      "statement": "Circuits.C004738.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004738.lean"
+        }
+      ],
+      "catalogue": [
+        "C004738",
+        "R016284",
+        "R016285",
+        "R016286",
+        "R016287"
+      ]
+    },
+    {
+      "id": "c011512",
+      "title": "Sedenion multiplication with 160 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{sedenionMultiplication R}$ at these inputs, in the basis $\\texttt{Sedenions.basis R}$.",
+      "statement": "Circuits.C011512.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011512.lean"
+        }
+      ],
+      "catalogue": [
+        "C011512"
+      ]
+    },
+    {
+      "id": "c012316",
+      "title": "Sedenion squaring with one product",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sedenionSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012316.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012316.lean"
+        }
+      ],
+      "catalogue": [
+        "C012316",
+        "R020964",
+        "R020965",
+        "R020966"
+      ]
+    },
+    {
+      "id": "c012326",
+      "title": "Quasilinear sedenion multiplication",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{sedenionMultiplication R}$ at these inputs, in the basis $\\texttt{Sedenions.basis R}$.",
+      "statement": "Circuits.C012326.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012326.lean"
+        }
+      ],
+      "catalogue": [
+        "C012326"
+      ]
+    },
+    {
+      "id": "c012574",
+      "title": "Sedenion associator with 1024 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$, $y$, and $z$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of three elements of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x y z}$ is coordinate $k$ of the value of $\\texttt{sedenionAssociator R}$ at these inputs, in the basis $\\texttt{Sedenions.basis R}$.",
+      "statement": "Circuits.C012574.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012574.lean"
+        }
+      ],
+      "catalogue": [
+        "C012574",
+        "R021613",
+        "R021614"
+      ]
+    },
+    {
+      "id": "c012583",
+      "title": "Sedenion commutator with 210 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sedenions R}$ in the basis $\\texttt{e\\_0, e\\_1, ..., e\\_15}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{sedenionCommutator R}$ at these inputs, in the basis $\\texttt{Sedenions.basis R}$.",
+      "statement": "Circuits.C012583.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012583.lean"
+        }
+      ],
+      "catalogue": [
+        "C012583",
+        "R021630",
+        "R021631"
+      ]
+    },
+    {
+      "id": "c012656",
+      "title": "Cross product of pure sedenions with 210 products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 15 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{e\\_1, e\\_2, ..., e\\_15}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{pureSedenionCrossProduct R}$ at these inputs.",
+      "statement": "Circuits.C012656.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012656.lean"
+        }
+      ],
+      "catalogue": [
+        "C012656",
+        "R021808",
+        "R021809",
+        "R021810"
+      ]
+    }
+  ]
+}

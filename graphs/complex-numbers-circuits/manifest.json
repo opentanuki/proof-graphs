@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for complex numbers",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000184",
+      "Circuits.C000216",
+      "Circuits.C000230",
+      "Circuits.C000231",
+      "Circuits.C000386",
+      "Circuits.C000394",
+      "Circuits.C000409",
+      "Circuits.C000440",
+      "Circuits.C003437",
+      "Circuits.C010029",
+      "Circuits.C010030",
+      "Circuits.C011688"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000184",
+      "title": "Direct complex norm",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{complexNorm R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000184.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000184.lean"
+        }
+      ],
+      "catalogue": [
+        "C000184",
+        "R010225",
+        "R010226",
+        "R010227"
+      ]
+    },
+    {
+      "id": "c000216",
+      "title": "Direct complex conjugation",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z}$ is coordinate $k$ of the value of $\\texttt{complexConjugation R}$ at this input, in the basis $\\texttt{ComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000216.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000216.lean"
+        }
+      ],
+      "catalogue": [
+        "C000216",
+        "R010324",
+        "R010325",
+        "R010326"
+      ]
+    },
+    {
+      "id": "c000230",
+      "title": "Direct complex multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{complexMultiplication R}$ at these inputs, in the basis $\\texttt{ComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000230.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000230.lean"
+        }
+      ],
+      "catalogue": [
+        "C000230",
+        "R010374",
+        "R010375",
+        "R010376",
+        "R010486",
+        "R010487",
+        "R010488",
+        "R010668",
+        "R010669",
+        "R010670"
+      ]
+    },
+    {
+      "id": "c000231",
+      "title": "Direct complex squaring",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{complexSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000231.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000231.lean"
+        }
+      ],
+      "catalogue": [
+        "C000231",
+        "R010377",
+        "R010378",
+        "R010379"
+      ]
+    },
+    {
+      "id": "c000386",
+      "title": "Complex inverse by division by the norm",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 2 R}$ of the field $\\texttt{RatFun 2 R}$ of rational functions is the rational function $\\texttt{complexInverse R k}$.",
+      "statement": "Circuits.C000386.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000386.lean"
+        }
+      ],
+      "catalogue": [
+        "C000386",
+        "R010764"
+      ]
+    },
+    {
+      "id": "c000394",
+      "title": "Complex multiplication with three products of coordinate forms",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{complexMultiplication R}$ at these inputs, in the basis $\\texttt{ComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000394.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000394.lean"
+        }
+      ],
+      "catalogue": [
+        "C000394",
+        "R010772"
+      ]
+    },
+    {
+      "id": "c000409",
+      "title": "Complex squaring with two products",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{complexSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000409.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000409.lean"
+        }
+      ],
+      "catalogue": [
+        "C000409",
+        "R010806"
+      ]
+    },
+    {
+      "id": "c000440",
+      "title": "Complex squaring on the unit circle with two products",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$, such that $\\texttt{z 0 \\^{} 2 + z 1 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{complexSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000440.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000440.lean"
+        }
+      ],
+      "catalogue": [
+        "C000440",
+        "R010867",
+        "R010868",
+        "R010869"
+      ]
+    },
+    {
+      "id": "c003437",
+      "title": "Complex multiplication by Cariow and Cariowa's six-square scheme",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $z$ and $x$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z x}$ is coordinate $k$ of the value of $\\texttt{complexMultiplication R}$ at these inputs, in the basis $\\texttt{ComplexNumbers.basis R}$.",
+      "statement": "Circuits.C003437.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003437.lean"
+        }
+      ],
+      "catalogue": [
+        "C003437"
+      ]
+    },
+    {
+      "id": "c010029",
+      "title": "Complex multiplication with three products",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $x$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z x}$ is coordinate $k$ of the value of $\\texttt{complexMultiplication R}$ at these inputs, in the basis $\\texttt{ComplexNumbers.basis R}$.",
+      "statement": "Circuits.C010029.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010029.lean"
+        }
+      ],
+      "catalogue": [
+        "C010029"
+      ]
+    },
+    {
+      "id": "c010030",
+      "title": "Complex multiplication with three products",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{complexMultiplication R}$ at these inputs, in the basis $\\texttt{ComplexNumbers.basis R}$.",
+      "statement": "Circuits.C010030.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010030.lean"
+        }
+      ],
+      "catalogue": [
+        "C010030"
+      ]
+    },
+    {
+      "id": "c011688",
+      "title": "Complex squaring with three products",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{complexSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C011688.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011688.lean"
+        }
+      ],
+      "catalogue": [
+        "C011688"
+      ]
+    }
+  ]
+}

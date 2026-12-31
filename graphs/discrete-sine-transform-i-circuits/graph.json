@@ -1,0 +1,1948 @@
+{
+  "build": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
+    "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
+    "lakefiles": {
+      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "manifest_sha256": "b096c414dcdd64a5a070fd72f62b206da481d35eef8241691b2cc1872f8fa54c",
+    "modules": [
+      "Circuits.C000438",
+      "Circuits.C000629",
+      "Circuits.C000636",
+      "Circuits.C004228",
+      "Circuits.C004239",
+      "Circuits.C012578"
+    ],
+    "packages": [
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "TauCeti",
+        "rev": "1f9b4414105d86e487a4ac4c3d3397076a44d0d2",
+        "type": "git",
+        "url": "https://github.com/TauCetiProject/TauCeti.git"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4.git"
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    ],
+    "prebuilt": true,
+    "repository": {
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "url": "https://github.com/opentanuki/lean-proofs"
+    },
+    "sources": {
+      "Catalogue.Maps.DiscreteSineTransformI": "41f0fc8b99d36d81bbbd0db31107c32fff54f84248d365b7a0fd6b9fece717b5",
+      "Circuits.C000438": "91a4b1f46fa65e2bcb3751180fb99c238723945cf2e9108d4f50bfc823d03786",
+      "Circuits.C000629": "c34154844ca3786c79c15de403f9137cee99a4530f32f1f3c379e5b13b14dac7",
+      "Circuits.C000636": "e24af6df27f67e1f3f99d35dd9ada0cab7edf3ba13ff2843ad671008aa5355f9",
+      "Circuits.C004228": "2839885a08bd50fcdb2852bb0ea8157bf469a9e71dc9349b66fb21da51afb002",
+      "Circuits.C004239": "66d3be66d467f49054d0b9d6d68894be77299d4c77c7c0b503235aed2119e547",
+      "Circuits.C012578": "7d4ddcd5f5cfdcec7dcb6db232ea4884738d274157f6ae9eba7e7f1e89cb36c9",
+      "Circuits.Support.Algebraic": "238fe224f4170e277c5377f9495dfc54446bfccc548cc1598595b5138ca986b9"
+    },
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "declarations": {
+    "Catalogue.discreteSineTransformI": {
+      "display_name": "Catalogue.discreteSineTransformI",
+      "doc": "The type-I discrete sine transform of length `n` over the real numbers:\n`X_k := ∑ j < n, x_j sin(π(j + 1)(k + 1)/(n + 1))` for `0 ≤ k < n`. The definition also accepts\n`n = 0`, which the record excludes, and agrees with the record for `n ≥ 1`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.instEquivLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "EquivLike.toFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.mulVecLin",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.of",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.cast",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sin",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 10,
+      "module": "Catalogue.Maps.DiscreteSineTransformI",
+      "name": "Catalogue.discreteSineTransformI",
+      "private": false,
+      "sha256": "8cde58a7a2f54d67111319e7d6e4154d0be484718802e5f33f3136f30c76220a",
+      "signature": "Catalogue.discreteSineTransformI (n : ℕ) : (Fin n → ℝ) →ₗ[ℝ] Fin n → ℝ",
+      "source": "/-- The type-I discrete sine transform of length `n` over the real numbers:\n`X_k := ∑ j < n, x_j sin(π(j + 1)(k + 1)/(n + 1))` for `0 ≤ k < n`. The definition also accepts\n`n = 0`, which the record excludes, and agrees with the record for `n ≥ 1`. -/\nnoncomputable def discreteSineTransformI (n : ℕ) : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=\n  (Matrix.of fun k j : Fin n =>\n    Real.sin (Real.pi * ((j : ℝ) + 1) * ((k : ℝ) + 1) / (n + 1))).mulVecLin",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Maps/DiscreteSineTransformI.lean#L10",
+      "used_by": [
+        "Circuits.C000438.correct",
+        "Circuits.C000629.correct",
+        "Circuits.C000636.correct",
+        "Circuits.C004228.correct",
+        "Circuits.C004239.correct",
+        "Circuits.C012578.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C000438.correct": {
+      "display_name": "Circuits.C000438.correct",
+      "doc": "Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 51,
+      "module": "Circuits.C000438",
+      "name": "Circuits.C000438.correct",
+      "private": false,
+      "sha256": "4998700d0b7bcddae784e3b3fefe8ddf0cf5eeddce102ed25de6dee33bf017ac",
+      "signature": "Circuits.C000438.correct (x : Fin 4 → ℝ) (k : Fin 4) :\n  Circuits.C000438.program x k = (Catalogue.discreteSineTransformI 4) x k",
+      "source": "/-- Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. -/\ntheorem correct (x : Fin 4 → ℝ) (k : Fin 4) :\n    program x k = discreteSineTransformI 4 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000438.lean#L51",
+      "used_by": [],
+      "uses": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C000438.program"
+      ]
+    },
+    "Circuits.C000438.program": {
+      "display_name": "Circuits.C000438.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 22,
+      "module": "Circuits.C000438",
+      "name": "Circuits.C000438.program",
+      "private": false,
+      "sha256": "9c71859f1b0c9009266d7daa33efea3b72b4b77ae1b34e9e1bde36f8803ff70f",
+      "signature": "Circuits.C000438.program (x : Fin 4 → ℝ) : Fin 4 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let c1 : ℝ := Real.cos (Real.pi / 10)\n  let c3 : ℝ := Real.cos (3 * Real.pi / 10)\n  let m_c3_a0 := c3 * a0\n  let m_c1_a1 := c1 * a1\n  let m_c1_a2 := c1 * a2\n  let m_c3_a3 := c3 * a3\n  let o0 := m_c3_a0 + m_c1_a1 + m_c1_a2 + m_c3_a3\n  let m_c1_a0 := c1 * a0\n  let m_c3_a1 := c3 * a1\n  let m_c3_a2 := c3 * a2\n  let m_c1_a3 := c1 * a3\n  let o1 := m_c1_a0 + m_c3_a1 - m_c3_a2 - m_c1_a3\n  let o2 := m_c1_a0 - m_c3_a1 - m_c3_a2 + m_c1_a3\n  let o3 := m_c3_a0 - m_c1_a1 + m_c1_a2 - m_c3_a3\n  ![o0, o1, o2, o3]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000438.lean#L22",
+      "used_by": [
+        "Circuits.C000438.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C000629.correct": {
+      "display_name": "Circuits.C000629.correct",
+      "doc": "Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 59,
+      "module": "Circuits.C000629",
+      "name": "Circuits.C000629.correct",
+      "private": false,
+      "sha256": "2d50c3c770d0e3ef47a88383ce5d7d320aa0f074a33ab6d38d9ac6674b9df5fd",
+      "signature": "Circuits.C000629.correct (x : Fin 4 → ℝ) (k : Fin 4) :\n  Circuits.C000629.program x k = (Catalogue.discreteSineTransformI 4) x k",
+      "source": "/-- Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. -/\ntheorem correct (x : Fin 4 → ℝ) (k : Fin 4) :\n    program x k = discreteSineTransformI 4 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000629.lean#L59",
+      "used_by": [],
+      "uses": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C000629.program"
+      ]
+    },
+    "Circuits.C000629.program": {
+      "display_name": "Circuits.C000629.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 24,
+      "module": "Circuits.C000629",
+      "name": "Circuits.C000629.program",
+      "private": false,
+      "sha256": "ed1ba3a19896376a5358c0e14f265af5feb25363955a383f30fce44d284bf94f",
+      "signature": "Circuits.C000629.program (x : Fin 4 → ℝ) : Fin 4 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let c1 : ℝ := Real.cos (Real.pi / 10)\n  let c3 : ℝ := Real.cos (3 * Real.pi / 10)\n  let p : ℝ := c1 + c3\n  let m : ℝ := c1 - c3\n  let w0 := a0 + a3\n  let w1 := a0 - a3\n  let w2 := a1 + a2\n  let w3 := a1 - a2\n  let w4 := w0 - w2\n  let w5 := c3 * w4\n  let w6 := w1 + w3\n  let w7 := c3 * w6\n  let w8 := p * w2\n  let w9 := w5 + w8\n  let w10 := m * w0\n  let w11 := w5 + w10\n  let w12 := m * w1\n  let w13 := w7 + w12\n  let w14 := p * w3\n  let w15 := w7 - w14\n  ![w9, w13, w11, w15]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000629.lean#L24",
+      "used_by": [
+        "Circuits.C000629.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C000636.correct": {
+      "display_name": "Circuits.C000636.correct",
+      "doc": "Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 55,
+      "module": "Circuits.C000636",
+      "name": "Circuits.C000636.correct",
+      "private": false,
+      "sha256": "5025566c50361bea1584aa8cd6c78931256b9c2b54091666db0c0d8e756a7327",
+      "signature": "Circuits.C000636.correct (x : Fin 4 → ℝ) (k : Fin 4) :\n  Circuits.C000636.program x k = (Catalogue.discreteSineTransformI 4) x k",
+      "source": "/-- Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. -/\ntheorem correct (x : Fin 4 → ℝ) (k : Fin 4) :\n    program x k = discreteSineTransformI 4 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000636.lean#L55",
+      "used_by": [],
+      "uses": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C000636.program"
+      ]
+    },
+    "Circuits.C000636.program": {
+      "display_name": "Circuits.C000636.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 22,
+      "module": "Circuits.C000636",
+      "name": "Circuits.C000636.program",
+      "private": false,
+      "sha256": "5b132526f75cc085744119d68460cc9ef9ec3635f822ae2c997b5ffabe88a641",
+      "signature": "Circuits.C000636.program (x : Fin 4 → ℝ) : Fin 4 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let c1 : ℝ := Real.cos (Real.pi / 10)\n  let c3 : ℝ := Real.cos (3 * Real.pi / 10)\n  let w0 := a0 + a3\n  let w1 := a0 - a3\n  let w2 := a1 + a2\n  let w3 := a1 - a2\n  let w4 := c3 * w0\n  let w5 := c1 * w2\n  let w6 := w4 + w5\n  let w7 := c1 * w0\n  let w8 := c3 * w2\n  let w9 := w7 - w8\n  let w10 := c1 * w1\n  let w11 := c3 * w3\n  let w12 := w10 + w11\n  let w13 := c3 * w1\n  let w14 := c1 * w3\n  let w15 := w13 - w14\n  ![w6, w12, w9, w15]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000636.lean#L22",
+      "used_by": [
+        "Circuits.C000636.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C004228.correct": {
+      "display_name": "Circuits.C004228.correct",
+      "doc": "Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 61,
+      "module": "Circuits.C004228",
+      "name": "Circuits.C004228.correct",
+      "private": false,
+      "sha256": "6091023c34864f6105150c23d0a30691a79a702cd89d2c6073d5d4cd997c2cb6",
+      "signature": "Circuits.C004228.correct (x : Fin 4 → ℝ) (k : Fin 4) :\n  Circuits.C004228.program x k = (Catalogue.discreteSineTransformI 4) x k",
+      "source": "/-- Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. -/\ntheorem correct (x : Fin 4 → ℝ) (k : Fin 4) :\n    program x k = discreteSineTransformI 4 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004228.lean#L61",
+      "used_by": [],
+      "uses": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C004228.program"
+      ]
+    },
+    "Circuits.C004228.program": {
+      "display_name": "Circuits.C004228.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 23,
+      "module": "Circuits.C004228",
+      "name": "Circuits.C004228.program",
+      "private": false,
+      "sha256": "bd9e735325b079ab19289edb5ea888cef4520a57de3995cdf282e9d21fc917b8",
+      "signature": "Circuits.C004228.program (x : Fin 4 → ℝ) : Fin 4 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let c1 : ℝ := Real.cos (Real.pi / 10)\n  let c3 : ℝ := Real.cos (3 * Real.pi / 10)\n  let s : ℝ := 2 * c3\n  let r : ℝ := 2 * c1\n  let p : ℝ := -2 + 4 * c1 * c1\n  let t : ℝ := -3 + 4 * c1 * c1\n  let m : ℝ := c1 * p + c3\n  let n : ℝ := c1 + c3 * t\n  let w0 := a1 + a2\n  let w1 := a0 - a3\n  let w2 := c3 * w1\n  let w3 := c1 * w0\n  let w4 := w2 - w3\n  let w5 := s * a0\n  let w6 := w5 - w4\n  let w7 := r * a2\n  let w8 := w7 + w4\n  let w9 := p * w6\n  let w10 := m * w0\n  let w11 := w9 - w10\n  let w12 := n * w1\n  let w13 := t * w8\n  let w14 := w12 - w13\n  ![w6, w14, w11, w8]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004228.lean#L23",
+      "used_by": [
+        "Circuits.C004228.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C004239.correct": {
+      "display_name": "Circuits.C004239.correct",
+      "doc": "Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 64,
+      "module": "Circuits.C004239",
+      "name": "Circuits.C004239.correct",
+      "private": false,
+      "sha256": "e7a7c2853f3213abf03e85d1bf2c5d2d15f2afb8edf802058646ad0def5f5859",
+      "signature": "Circuits.C004239.correct (x : Fin 4 → ℝ) (k : Fin 4) :\n  Circuits.C004239.program x k = (Catalogue.discreteSineTransformI 4) x k",
+      "source": "/-- Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 4` at `x`. -/\ntheorem correct (x : Fin 4 → ℝ) (k : Fin 4) :\n    program x k = discreteSineTransformI 4 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004239.lean#L64",
+      "used_by": [],
+      "uses": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C004239.program"
+      ]
+    },
+    "Circuits.C004239.program": {
+      "display_name": "Circuits.C004239.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 26,
+      "module": "Circuits.C004239",
+      "name": "Circuits.C004239.program",
+      "private": false,
+      "sha256": "85599a4fb2d8f463a1d50ec9f4b4b77ac620b1ea8d3aa6866ba7a0029174a07a",
+      "signature": "Circuits.C004239.program (x : Fin 4 → ℝ) : Fin 4 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let c1 : ℝ := Real.cos (Real.pi / 10)\n  let c3 : ℝ := Real.cos (3 * Real.pi / 10)\n  let s : ℝ := 2 * c3\n  let r : ℝ := 2 * c1\n  let p : ℝ := -2 + 4 * c1 * c1\n  let t : ℝ := -3 + 4 * c1 * c1\n  let m : ℝ := c1 * p + c3\n  let n : ℝ := c1 + c3 * t\n  let h : ℝ := (1 / 5) * p + (1 / 5) * t\n  let w0 := p * a3\n  let w1 := a1 - w0\n  let w2 := t * a0\n  let w3 := w2 + a2\n  let w4 := w3 - w1\n  let w5 := h * w4\n  let w6 := a0 - w5\n  let w7 := n * w6\n  let w8 := w5 - a3\n  let w9 := m * w8\n  let w10 := r * w3\n  let w11 := w10 - w9\n  let w12 := s * w1\n  let w13 := w7 - w12\n  ![w11, w7, w13, w9]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004239.lean#L26",
+      "used_by": [
+        "Circuits.C004239.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C012578.correct": {
+      "display_name": "Circuits.C012578.correct",
+      "doc": "Let `x` in `Fin 8 → ℝ` be a real sequence of length 8. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 8` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 80,
+      "module": "Circuits.C012578",
+      "name": "Circuits.C012578.correct",
+      "private": false,
+      "sha256": "41401ec2386506f1d012be286801acb2c1f5db08960bf8a1f8144ec4e897671d",
+      "signature": "Circuits.C012578.correct (x : Fin 8 → ℝ) (k : Fin 8) :\n  Circuits.C012578.program x k = (Catalogue.discreteSineTransformI 8) x k",
+      "source": "/-- Let `x` in `Fin 8 → ℝ` be a real sequence of length 8. Then output `k` of `program x` is\ncoordinate `k` of `discreteSineTransformI 8` at `x`. -/\ntheorem correct (x : Fin 8 → ℝ) (k : Fin 8) :\n    program x k = discreteSineTransformI 8 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012578.lean#L80",
+      "used_by": [],
+      "uses": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C012578.program"
+      ]
+    },
+    "Circuits.C012578.program": {
+      "display_name": "Circuits.C012578.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 23,
+      "module": "Circuits.C012578",
+      "name": "Circuits.C012578.program",
+      "private": false,
+      "sha256": "30bf261cc088d57ef7860976d0fbcd845186f9138b84689a20825db811fe189c",
+      "signature": "Circuits.C012578.program (x : Fin 8 → ℝ) : Fin 8 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 8 → ℝ) : Fin 8 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let c1 : ℝ := Real.cos (Real.pi / 18)\n  let c3 : ℝ := Real.cos (3 * Real.pi / 18)\n  let c5 : ℝ := Real.cos (5 * Real.pi / 18)\n  let c7 : ℝ := Real.cos (7 * Real.pi / 18)\n  let m_c7_a0 := c7 * a0\n  let m_c5_a1 := c5 * a1\n  let m_c3_a2 := c3 * a2\n  let m_c1_a3 := c1 * a3\n  let m_c1_a4 := c1 * a4\n  let m_c3_a5 := c3 * a5\n  let m_c5_a6 := c5 * a6\n  let m_c7_a7 := c7 * a7\n  let o0 := m_c7_a0 + m_c5_a1 + m_c3_a2 + m_c1_a3 + m_c1_a4 + m_c3_a5 + m_c5_a6 + m_c7_a7\n  let m_c5_a0 := c5 * a0\n  let m_c1_a1 := c1 * a1\n  let m_c7_a3 := c7 * a3\n  let m_c7_a4 := c7 * a4\n  let m_c1_a6 := c1 * a6\n  let m_c5_a7 := c5 * a7\n  let o1 := m_c5_a0 + m_c1_a1 + m_c3_a2 + m_c7_a3 - m_c7_a4 - m_c3_a5 - m_c1_a6 - m_c5_a7\n  let m_c3_a0 := c3 * a0\n  let m_c3_a1 := c3 * a1\n  let m_c3_a3 := c3 * a3\n  let m_c3_a4 := c3 * a4\n  let m_c3_a6 := c3 * a6\n  let m_c3_a7 := c3 * a7\n  let o2 := m_c3_a0 + m_c3_a1 - m_c3_a3 - m_c3_a4 + m_c3_a6 + m_c3_a7\n  let m_c1_a0 := c1 * a0\n  let m_c7_a1 := c7 * a1\n  let m_c5_a3 := c5 * a3\n  let m_c5_a4 := c5 * a4\n  let m_c7_a6 := c7 * a6\n  let m_c1_a7 := c1 * a7\n  let o3 := m_c1_a0 + m_c7_a1 - m_c3_a2 - m_c5_a3 + m_c5_a4 + m_c3_a5 - m_c7_a6 - m_c1_a7\n  let o4 := m_c1_a0 - m_c7_a1 - m_c3_a2 + m_c5_a3 + m_c5_a4 - m_c3_a5 - m_c7_a6 + m_c1_a7\n  let o5 := m_c3_a0 - m_c3_a1 + m_c3_a3 - m_c3_a4 + m_c3_a6 - m_c3_a7\n  let o6 := m_c5_a0 - m_c1_a1 + m_c3_a2 - m_c7_a3 - m_c7_a4 + m_c3_a5 - m_c1_a6 + m_c5_a7\n  let o7 := m_c7_a0 - m_c5_a1 + m_c3_a2 - m_c1_a3 + m_c1_a4 - m_c3_a5 + m_c5_a6 - m_c7_a7\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012578.lean#L23",
+      "used_by": [
+        "Circuits.C012578.correct"
+      ],
+      "uses": []
+    }
+  },
+  "edges": [],
+  "lemmas": {
+    "Circuits.Algebraic.cos_eq_zero_of_eq_pi_div_two": {
+      "display_name": "Circuits.Algebraic.cos_eq_zero_of_eq_pi_div_two",
+      "doc": "Let `y` be a real number with `y = π/2`. Then `cos y = 0`. ",
+      "kind": "theorem",
+      "line": 57,
+      "module": "Circuits.Support.Algebraic",
+      "name": "Circuits.Algebraic.cos_eq_zero_of_eq_pi_div_two",
+      "private": false,
+      "signature": "Circuits.Algebraic.cos_eq_zero_of_eq_pi_div_two {y : ℝ} (h : y = Real.pi / 2) : Real.cos y = 0",
+      "source": "/-- Let `y` be a real number with `y = π/2`. Then `cos y = 0`. -/\ntheorem cos_eq_zero_of_eq_pi_div_two {y : ℝ} (h : y = Real.pi / 2) : Real.cos y = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Algebraic.lean#L57"
+    },
+    "Circuits.Algebraic.cos_pi_div_ne_zero": {
+      "display_name": "Circuits.Algebraic.cos_pi_div_ne_zero",
+      "doc": "Let `N` be a natural number with `2 < N`. Then `cos(π/N)` is nonzero. ",
+      "kind": "theorem",
+      "line": 61,
+      "module": "Circuits.Support.Algebraic",
+      "name": "Circuits.Algebraic.cos_pi_div_ne_zero",
+      "private": false,
+      "signature": "Circuits.Algebraic.cos_pi_div_ne_zero {N : ℕ} (hN : 2 < N) : Real.cos (Real.pi / ↑N) ≠ 0",
+      "source": "/-- Let `N` be a natural number with `2 < N`. Then `cos(π/N)` is nonzero. -/\ntheorem cos_pi_div_ne_zero {N : ℕ} (hN : 2 < N) : Real.cos (Real.pi / N) ≠ 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Algebraic.lean#L61"
+    },
+    "Circuits.Algebraic.cos_three_term": {
+      "display_name": "Circuits.Algebraic.cos_three_term",
+      "doc": "Let `θ`, `x`, `y`, and `z` be real numbers with `y = x + θ` and `z = x + 2θ`. Then\n`cos z = 2 cos θ cos y - cos x`. ",
+      "kind": "theorem",
+      "line": 24,
+      "module": "Circuits.Support.Algebraic",
+      "name": "Circuits.Algebraic.cos_three_term",
+      "private": false,
+      "signature": "Circuits.Algebraic.cos_three_term {θ x y z : ℝ} (hy : y = x + θ) (hz : z = x + 2 * θ) :\n  Real.cos z = 2 * Real.cos θ * Real.cos y - Real.cos x",
+      "source": "/-- Let `θ`, `x`, `y`, and `z` be real numbers with `y = x + θ` and `z = x + 2θ`. Then\n`cos z = 2 cos θ cos y - cos x`. -/\ntheorem cos_three_term {θ x y z : ℝ} (hy : y = x + θ) (hz : z = x + 2 * θ) :\n    Real.cos z = 2 * Real.cos θ * Real.cos y - Real.cos x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Algebraic.lean#L24"
+    },
+    "Circuits.Algebraic.sin_reduce": {
+      "display_name": "Circuits.Algebraic.sin_reduce",
+      "doc": "Let `x` and `y` be real numbers and `n` an integer with `π/2 - y = x + n π`. Then\n`sin y = (-1)^n cos x`. ",
+      "kind": "theorem",
+      "line": 45,
+      "module": "Circuits.Support.Algebraic",
+      "name": "Circuits.Algebraic.sin_reduce",
+      "private": false,
+      "signature": "Circuits.Algebraic.sin_reduce {x y : ℝ} (n : ℤ) (h : Real.pi / 2 - y = x + ↑n * Real.pi) :\n  Real.sin y = (-1) ^ n * Real.cos x",
+      "source": "/-- Let `x` and `y` be real numbers and `n` an integer with `π/2 - y = x + n π`. Then\n`sin y = (-1)^n cos x`. -/\ntheorem sin_reduce {x y : ℝ} (n : ℤ) (h : Real.pi / 2 - y = x + n * Real.pi) :\n    Real.sin y = (-1) ^ n * Real.cos x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Algebraic.lean#L45"
+    },
+    "Circuits.Algebraic.sin_reduce_neg": {
+      "display_name": "Circuits.Algebraic.sin_reduce_neg",
+      "doc": "Let `x` and `y` be real numbers and `n` an integer with `π/2 - y = -x + n π`. Then\n`sin y = (-1)^n cos x`. ",
+      "kind": "theorem",
+      "line": 51,
+      "module": "Circuits.Support.Algebraic",
+      "name": "Circuits.Algebraic.sin_reduce_neg",
+      "private": false,
+      "signature": "Circuits.Algebraic.sin_reduce_neg {x y : ℝ} (n : ℤ) (h : Real.pi / 2 - y = -x + ↑n * Real.pi) :\n  Real.sin y = (-1) ^ n * Real.cos x",
+      "source": "/-- Let `x` and `y` be real numbers and `n` an integer with `π/2 - y = -x + n π`. Then\n`sin y = (-1)^n cos x`. -/\ntheorem sin_reduce_neg {x y : ℝ} (n : ℤ) (h : Real.pi / 2 - y = -x + n * Real.pi) :\n    Real.sin y = (-1) ^ n * Real.cos x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Algebraic.lean#L51"
+    }
+  },
+  "nodes": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C000438",
+        "R010865"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c000438",
+      "informal": "Let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 4. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{discreteSineTransformI 4}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.cos_three_term",
+        "Circuits.Algebraic.sin_reduce",
+        "Circuits.Algebraic.sin_reduce_neg"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C000438.correct",
+        "Circuits.C000438.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000438.lean"
+        }
+      ],
+      "statement": "Circuits.C000438.correct",
+      "statement_declaration": "Circuits.C000438.correct",
+      "statement_module": "Circuits.C000438",
+      "statement_sha256": "4998700d0b7bcddae784e3b3fefe8ddf0cf5eeddce102ed25de6dee33bf017ac",
+      "statement_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000438.program x k) ((Catalogue.discreteSineTransformI 4) x k)",
+      "status": "proved",
+      "title": "Direct discrete sine transform of type I for n = 4",
+      "witness": "Circuits.C000438.correct",
+      "witness_module": "Circuits.C000438",
+      "witness_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000438.program x k) ((Catalogue.discreteSineTransformI 4) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C000629",
+        "R011128"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c000629",
+      "informal": "Let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 4. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{discreteSineTransformI 4}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.cos_three_term",
+        "Circuits.Algebraic.sin_reduce",
+        "Circuits.Algebraic.sin_reduce_neg"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C000629.correct",
+        "Circuits.C000629.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000629.lean"
+        }
+      ],
+      "statement": "Circuits.C000629.correct",
+      "statement_declaration": "Circuits.C000629.correct",
+      "statement_module": "Circuits.C000629",
+      "statement_sha256": "2d50c3c770d0e3ef47a88383ce5d7d320aa0f074a33ab6d38d9ac6674b9df5fd",
+      "statement_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000629.program x k) ((Catalogue.discreteSineTransformI 4) x k)",
+      "status": "proved",
+      "title": "Four-point type I sine transform with six scalar multiplications",
+      "witness": "Circuits.C000629.correct",
+      "witness_module": "Circuits.C000629",
+      "witness_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000629.program x k) ((Catalogue.discreteSineTransformI 4) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C000636"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c000636",
+      "informal": "Let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 4. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{discreteSineTransformI 4}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.cos_three_term",
+        "Circuits.Algebraic.sin_reduce",
+        "Circuits.Algebraic.sin_reduce_neg"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C000636.correct",
+        "Circuits.C000636.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000636.lean"
+        }
+      ],
+      "statement": "Circuits.C000636.correct",
+      "statement_declaration": "Circuits.C000636.correct",
+      "statement_module": "Circuits.C000636",
+      "statement_sha256": "5025566c50361bea1584aa8cd6c78931256b9c2b54091666db0c0d8e756a7327",
+      "statement_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000636.program x k) ((Catalogue.discreteSineTransformI 4) x k)",
+      "status": "proved",
+      "title": "Four-point type I sine transform with eight additions and eight scalar multiplications",
+      "witness": "Circuits.C000636.correct",
+      "witness_module": "Circuits.C000636",
+      "witness_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000636.program x k) ((Catalogue.discreteSineTransformI 4) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C004228",
+        "R015944"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c004228",
+      "informal": "Let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 4. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{discreteSineTransformI 4}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.cos_eq_zero_of_eq_pi_div_two",
+        "Circuits.Algebraic.cos_pi_div_ne_zero",
+        "Circuits.Algebraic.cos_three_term",
+        "Circuits.Algebraic.sin_reduce",
+        "Circuits.Algebraic.sin_reduce_neg"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C004228.correct",
+        "Circuits.C004228.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004228.lean"
+        }
+      ],
+      "statement": "Circuits.C004228.correct",
+      "statement_declaration": "Circuits.C004228.correct",
+      "statement_module": "Circuits.C004228",
+      "statement_sha256": "6091023c34864f6105150c23d0a30691a79a702cd89d2c6073d5d4cd997c2cb6",
+      "statement_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C004228.program x k) ((Catalogue.discreteSineTransformI 4) x k)",
+      "status": "proved",
+      "title": "Four-point type I sine transform in fifteen operations",
+      "witness": "Circuits.C004228.correct",
+      "witness_module": "Circuits.C004228",
+      "witness_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C004228.program x k) ((Catalogue.discreteSineTransformI 4) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C004239",
+        "R015955"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c004239",
+      "informal": "Let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 4. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{discreteSineTransformI 4}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.cos_eq_zero_of_eq_pi_div_two",
+        "Circuits.Algebraic.cos_pi_div_ne_zero",
+        "Circuits.Algebraic.cos_three_term",
+        "Circuits.Algebraic.sin_reduce",
+        "Circuits.Algebraic.sin_reduce_neg"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C004239.correct",
+        "Circuits.C004239.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004239.lean"
+        }
+      ],
+      "statement": "Circuits.C004239.correct",
+      "statement_declaration": "Circuits.C004239.correct",
+      "statement_module": "Circuits.C004239",
+      "statement_sha256": "e7a7c2853f3213abf03e85d1bf2c5d2d15f2afb8edf802058646ad0def5f5859",
+      "statement_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C004239.program x k) ((Catalogue.discreteSineTransformI 4) x k)",
+      "status": "proved",
+      "title": "Four-point type I sine transform with two weighted input pairs",
+      "witness": "Circuits.C004239.correct",
+      "witness_module": "Circuits.C004239",
+      "witness_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C004239.program x k) ((Catalogue.discreteSineTransformI 4) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012578",
+        "R021619"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012578",
+      "informal": "Let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 8. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{discreteSineTransformI 8}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.cos_three_term",
+        "Circuits.Algebraic.sin_reduce",
+        "Circuits.Algebraic.sin_reduce_neg"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.discreteSineTransformI",
+        "Circuits.C012578.correct",
+        "Circuits.C012578.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012578.lean"
+        }
+      ],
+      "statement": "Circuits.C012578.correct",
+      "statement_declaration": "Circuits.C012578.correct",
+      "statement_module": "Circuits.C012578",
+      "statement_sha256": "41401ec2386506f1d012be286801acb2c1f5db08960bf8a1f8144ec4e897671d",
+      "statement_type": "∀ (x : Fin 8 → ℝ) (k : Fin 8), Eq.{1} (Circuits.C012578.program x k) ((Catalogue.discreteSineTransformI 8) x k)",
+      "status": "proved",
+      "title": "Discrete sine transform of type I with zero products for n = 8",
+      "witness": "Circuits.C012578.correct",
+      "witness_module": "Circuits.C012578",
+      "witness_type": "∀ (x : Fin 8 → ℝ) (k : Fin 8), Eq.{1} (Circuits.C012578.program x k) ((Catalogue.discreteSineTransformI 8) x k)"
+    }
+  ],
+  "reference_evidence": {},
+  "schema_version": 1,
+  "title": "Circuits for discrete sine transform i"
+}

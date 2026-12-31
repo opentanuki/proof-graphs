@@ -1,0 +1,2002 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for degenerate clifford algebras",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000201",
+      "Circuits.C000224",
+      "Circuits.C000225",
+      "Circuits.C000467",
+      "Circuits.C000681",
+      "Circuits.C000692",
+      "Circuits.C000781",
+      "Circuits.C000783",
+      "Circuits.C001030",
+      "Circuits.C001039",
+      "Circuits.C001049",
+      "Circuits.C001059",
+      "Circuits.C001070",
+      "Circuits.C001078",
+      "Circuits.C001083",
+      "Circuits.C001095",
+      "Circuits.C001104",
+      "Circuits.C001110",
+      "Circuits.C001115",
+      "Circuits.C001125",
+      "Circuits.C001129",
+      "Circuits.C001133",
+      "Circuits.C001415",
+      "Circuits.C001418",
+      "Circuits.C002115",
+      "Circuits.C002128",
+      "Circuits.C002140",
+      "Circuits.C002260",
+      "Circuits.C002305",
+      "Circuits.C002323",
+      "Circuits.C002454",
+      "Circuits.C002559",
+      "Circuits.C002959",
+      "Circuits.C002966",
+      "Circuits.C002976",
+      "Circuits.C003294",
+      "Circuits.C003320",
+      "Circuits.C003342",
+      "Circuits.C003355",
+      "Circuits.C003373",
+      "Circuits.C003393",
+      "Circuits.C003406",
+      "Circuits.C003427",
+      "Circuits.C003444",
+      "Circuits.C003612",
+      "Circuits.C003627",
+      "Circuits.C004090",
+      "Circuits.C004101",
+      "Circuits.C004115",
+      "Circuits.C004128",
+      "Circuits.C004324",
+      "Circuits.C004708",
+      "Circuits.C004711",
+      "Circuits.C004824",
+      "Circuits.C005331",
+      "Circuits.C005360",
+      "Circuits.C005517",
+      "Circuits.C005534",
+      "Circuits.C005557",
+      "Circuits.C005683",
+      "Circuits.C005686",
+      "Circuits.C005711",
+      "Circuits.C005712",
+      "Circuits.C005736",
+      "Circuits.C005738",
+      "Circuits.C005744",
+      "Circuits.C005754",
+      "Circuits.C005758",
+      "Circuits.C005791",
+      "Circuits.C005792",
+      "Circuits.C005794",
+      "Circuits.C005821",
+      "Circuits.C005829",
+      "Circuits.C005852",
+      "Circuits.C005856",
+      "Circuits.C005881",
+      "Circuits.C005882",
+      "Circuits.C005907",
+      "Circuits.C005913",
+      "Circuits.C005931",
+      "Circuits.C005952",
+      "Circuits.C005955",
+      "Circuits.C005982",
+      "Circuits.C005988",
+      "Circuits.C006001",
+      "Circuits.C006016",
+      "Circuits.C006027",
+      "Circuits.C006047",
+      "Circuits.C006048",
+      "Circuits.C006075",
+      "Circuits.C006086",
+      "Circuits.C006098",
+      "Circuits.C006107",
+      "Circuits.C006113",
+      "Circuits.C006131",
+      "Circuits.C006141",
+      "Circuits.C006153",
+      "Circuits.C006168",
+      "Circuits.C006169",
+      "Circuits.C006174",
+      "Circuits.C006186",
+      "Circuits.C006192",
+      "Circuits.C006210",
+      "Circuits.C006229",
+      "Circuits.C006230",
+      "Circuits.C006252",
+      "Circuits.C006253",
+      "Circuits.C006274",
+      "Circuits.C006290",
+      "Circuits.C006298",
+      "Circuits.C006315",
+      "Circuits.C006334",
+      "Circuits.C006335",
+      "Circuits.C006360",
+      "Circuits.C006370",
+      "Circuits.C006381",
+      "Circuits.C006403",
+      "Circuits.C006407",
+      "Circuits.C006428",
+      "Circuits.C006429",
+      "Circuits.C006451",
+      "Circuits.C006452",
+      "Circuits.C006482",
+      "Circuits.C006507",
+      "Circuits.C006538",
+      "Circuits.C012303"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000201",
+      "title": "Direct degenerate Clifford squared bulk norm for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaredBulkNorm 0 0 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000201.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000201.lean"
+        }
+      ],
+      "catalogue": [
+        "C000201",
+        "R010279",
+        "R010280",
+        "R010281"
+      ]
+    },
+    {
+      "id": "c000224",
+      "title": "Direct degenerate Clifford product for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 2 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C000224.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000224.lean"
+        }
+      ],
+      "catalogue": [
+        "C000224",
+        "R010349",
+        "R010350",
+        "R010351",
+        "R010352"
+      ]
+    },
+    {
+      "id": "c000225",
+      "title": "Direct degenerate Clifford squaring for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000225.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000225.lean"
+        }
+      ],
+      "catalogue": [
+        "C000225",
+        "R010353",
+        "R010354",
+        "R010355"
+      ]
+    },
+    {
+      "id": "c000467",
+      "title": "Direct degenerate Clifford inverse for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{degenerateCliffordInverse 0 0 2 R k}$.",
+      "statement": "Circuits.C000467.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000467.lean"
+        }
+      ],
+      "catalogue": [
+        "C000467",
+        "R010895"
+      ]
+    },
+    {
+      "id": "c000681",
+      "title": "Degenerate Clifford multiplication with eight products for two null generators",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 2 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C000681.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000681.lean"
+        }
+      ],
+      "catalogue": [
+        "C000681",
+        "R011195",
+        "R011196"
+      ]
+    },
+    {
+      "id": "c000692",
+      "title": "Degenerate Clifford squaring with a doubled scalar for two null generators",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000692.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000692.lean"
+        }
+      ],
+      "catalogue": [
+        "C000692",
+        "R011225",
+        "R011226",
+        "R013483",
+        "R013484"
+      ]
+    },
+    {
+      "id": "c000781",
+      "title": "Direct degenerate Clifford product for p = 0, q = 0, r = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C000781.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000781.lean"
+        }
+      ],
+      "catalogue": [
+        "C000781",
+        "R011376",
+        "R011377",
+        "R011378",
+        "R011379"
+      ]
+    },
+    {
+      "id": "c000783",
+      "title": "Direct degenerate Clifford squaring for p = 0, q = 0, r = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000783.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000783.lean"
+        }
+      ],
+      "catalogue": [
+        "C000783",
+        "R011383",
+        "R011384",
+        "R011385"
+      ]
+    },
+    {
+      "id": "c001030",
+      "title": "Direct Clifford reversion for three null generators",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordReversion 0 0 3 R}$ at this input, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001030.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001030.lean"
+        }
+      ],
+      "catalogue": [
+        "C001030",
+        "R011864",
+        "R011865",
+        "R011866"
+      ]
+    },
+    {
+      "id": "c001039",
+      "title": "Direct Clifford outer product for three null generators",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001039.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001039.lean"
+        }
+      ],
+      "catalogue": [
+        "C001039",
+        "R011876",
+        "R011877",
+        "R011878",
+        "R011879"
+      ]
+    },
+    {
+      "id": "c001049",
+      "title": "Direct Clifford inner product for three null generators",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordInnerProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001049.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001049.lean"
+        }
+      ],
+      "catalogue": [
+        "C001049",
+        "R011891",
+        "R011892",
+        "R011893",
+        "R011894"
+      ]
+    },
+    {
+      "id": "c001059",
+      "title": "Direct Clifford inverse for three null generators",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 8 R}$ of the field $\\texttt{RatFun 8 R}$ of rational functions is the rational function $\\texttt{degenerateCliffordInverse 0 0 3 R k}$.",
+      "statement": "Circuits.C001059.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001059.lean"
+        }
+      ],
+      "catalogue": [
+        "C001059",
+        "R011906"
+      ]
+    },
+    {
+      "id": "c001070",
+      "title": "Clifford squaring on three null generators with four linear gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001070.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001070.lean"
+        }
+      ],
+      "catalogue": [
+        "C001070",
+        "R011920",
+        "R011921"
+      ]
+    },
+    {
+      "id": "c001078",
+      "title": "Clifford multiplication on three null generators with 20 products and 57 linear gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $z$ and $w$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001078.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001078.lean"
+        }
+      ],
+      "catalogue": [
+        "C001078",
+        "R011931",
+        "R011932"
+      ]
+    },
+    {
+      "id": "c001083",
+      "title": "Clifford multiplication on three null generators with 21 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001083.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001083.lean"
+        }
+      ],
+      "catalogue": [
+        "C001083",
+        "R011934",
+        "R011935"
+      ]
+    },
+    {
+      "id": "c001095",
+      "title": "Clifford squaring on three null generators with two doublings",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001095.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001095.lean"
+        }
+      ],
+      "catalogue": [
+        "C001095",
+        "R011947"
+      ]
+    },
+    {
+      "id": "c001104",
+      "title": "Clifford multiplication on three null generators with 20 products and 55 linear gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $z$ and $w$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001104.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001104.lean"
+        }
+      ],
+      "catalogue": [
+        "C001104"
+      ]
+    },
+    {
+      "id": "c001110",
+      "title": "Clifford multiplication on three null generators with 22 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001110.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001110.lean"
+        }
+      ],
+      "catalogue": [
+        "C001110"
+      ]
+    },
+    {
+      "id": "c001115",
+      "title": "Clifford multiplication on three null generators with 26 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001115.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001115.lean"
+        }
+      ],
+      "catalogue": [
+        "C001115"
+      ]
+    },
+    {
+      "id": "c001125",
+      "title": "Clifford multiplication on three null generators with 23 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001125.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001125.lean"
+        }
+      ],
+      "catalogue": [
+        "C001125"
+      ]
+    },
+    {
+      "id": "c001129",
+      "title": "Clifford multiplication on three null generators with 24 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001129.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001129.lean"
+        }
+      ],
+      "catalogue": [
+        "C001129"
+      ]
+    },
+    {
+      "id": "c001133",
+      "title": "Clifford multiplication on three null generators with 25 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C001133.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001133.lean"
+        }
+      ],
+      "catalogue": [
+        "C001133"
+      ]
+    },
+    {
+      "id": "c001415",
+      "title": "Direct degenerate Clifford product for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C001415.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001415.lean"
+        }
+      ],
+      "catalogue": [
+        "C001415",
+        "R012524",
+        "R012525",
+        "R012526",
+        "R012527"
+      ]
+    },
+    {
+      "id": "c001418",
+      "title": "Direct degenerate Clifford squaring for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001418.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001418.lean"
+        }
+      ],
+      "catalogue": [
+        "C001418",
+        "R012534",
+        "R012535",
+        "R012536"
+      ]
+    },
+    {
+      "id": "c002115",
+      "title": "Degenerate Clifford reversion with zero products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordReversion 0 0 4 R}$ at this input, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C002115.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002115.lean"
+        }
+      ],
+      "catalogue": [
+        "C002115",
+        "R013405",
+        "R013406",
+        "R013407"
+      ]
+    },
+    {
+      "id": "c002128",
+      "title": "Degenerate Clifford outer product with 81 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C002128.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002128.lean"
+        }
+      ],
+      "catalogue": [
+        "C002128",
+        "R013417",
+        "R013418",
+        "R013419",
+        "R013420"
+      ]
+    },
+    {
+      "id": "c002140",
+      "title": "Degenerate Clifford inner product with 31 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordInnerProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C002140.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002140.lean"
+        }
+      ],
+      "catalogue": [
+        "C002140",
+        "R013434",
+        "R013435",
+        "R013436",
+        "R013437"
+      ]
+    },
+    {
+      "id": "c002260",
+      "title": "Degenerate Clifford product with 54 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C002260.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002260.lean"
+        }
+      ],
+      "catalogue": [
+        "C002260",
+        "R013679",
+        "R013680"
+      ]
+    },
+    {
+      "id": "c002305",
+      "title": "Degenerate Clifford squaring with 26 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C002305.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002305.lean"
+        }
+      ],
+      "catalogue": [
+        "C002305",
+        "R013702",
+        "R013703"
+      ]
+    },
+    {
+      "id": "c002323",
+      "title": "Degenerate Clifford squaring with 31 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C002323.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002323.lean"
+        }
+      ],
+      "catalogue": [
+        "C002323",
+        "R013713",
+        "R013714"
+      ]
+    },
+    {
+      "id": "c002454",
+      "title": "Clifford product on three null generators with unshifted top coefficients",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C002454.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002454.lean"
+        }
+      ],
+      "catalogue": [
+        "C002454",
+        "R013782",
+        "R013783"
+      ]
+    },
+    {
+      "id": "c002559",
+      "title": "Clifford product on three null generators with a shared shifted coordinate",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C002559.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002559.lean"
+        }
+      ],
+      "catalogue": [
+        "C002559"
+      ]
+    },
+    {
+      "id": "c002959",
+      "title": "Direct degenerate Clifford reversion for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordReversion 0 0 2 R}$ at this input, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C002959.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002959.lean"
+        }
+      ],
+      "catalogue": [
+        "C002959",
+        "R014531",
+        "R014532",
+        "R014533"
+      ]
+    },
+    {
+      "id": "c002966",
+      "title": "Direct degenerate Clifford outer product for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 2 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C002966.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002966.lean"
+        }
+      ],
+      "catalogue": [
+        "C002966",
+        "R014549",
+        "R014550",
+        "R014551",
+        "R014552"
+      ]
+    },
+    {
+      "id": "c002976",
+      "title": "Direct degenerate Clifford inner product for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordInnerProduct 0 0 2 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C002976.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002976.lean"
+        }
+      ],
+      "catalogue": [
+        "C002976",
+        "R014562",
+        "R014563",
+        "R014564",
+        "R014565"
+      ]
+    },
+    {
+      "id": "c003294",
+      "title": "Degenerate Clifford product with 56 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C003294.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003294.lean"
+        }
+      ],
+      "catalogue": [
+        "C003294",
+        "R015142",
+        "R015143"
+      ]
+    },
+    {
+      "id": "c003320",
+      "title": "Degenerate Clifford product with 53 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C003320.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003320.lean"
+        }
+      ],
+      "catalogue": [
+        "C003320",
+        "R015169"
+      ]
+    },
+    {
+      "id": "c003342",
+      "title": "Degenerate Clifford outer product with 53 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C003342.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003342.lean"
+        }
+      ],
+      "catalogue": [
+        "C003342",
+        "R015203"
+      ]
+    },
+    {
+      "id": "c003355",
+      "title": "Degenerate Clifford outer product with 56 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C003355.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003355.lean"
+        }
+      ],
+      "catalogue": [
+        "C003355",
+        "R015216",
+        "R015217"
+      ]
+    },
+    {
+      "id": "c003373",
+      "title": "Degenerate Clifford squaring with 26 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003373.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003373.lean"
+        }
+      ],
+      "catalogue": [
+        "C003373"
+      ]
+    },
+    {
+      "id": "c003393",
+      "title": "Clifford outer product on three null generators with unshifted top coefficients",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C003393.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003393.lean"
+        }
+      ],
+      "catalogue": [
+        "C003393",
+        "R015247",
+        "R015248"
+      ]
+    },
+    {
+      "id": "c003406",
+      "title": "Degenerate Clifford outer product with 54 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C003406.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003406.lean"
+        }
+      ],
+      "catalogue": [
+        "C003406",
+        "R015254",
+        "R015255"
+      ]
+    },
+    {
+      "id": "c003427",
+      "title": "Degenerate Clifford product with 54 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C003427.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003427.lean"
+        }
+      ],
+      "catalogue": [
+        "C003427"
+      ]
+    },
+    {
+      "id": "c003444",
+      "title": "One-reciprocal inversion in the Clifford algebra on three null generators",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 8 R}$ of the field $\\texttt{RatFun 8 R}$ of rational functions is the rational function $\\texttt{degenerateCliffordInverse 0 0 3 R k}$.",
+      "statement": "Circuits.C003444.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003444.lean"
+        }
+      ],
+      "catalogue": [
+        "C003444",
+        "R015275"
+      ]
+    },
+    {
+      "id": "c003612",
+      "title": "Clifford outer product on three null generators with a shared shifted coordinate",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C003612.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003612.lean"
+        }
+      ],
+      "catalogue": [
+        "C003612"
+      ]
+    },
+    {
+      "id": "c003627",
+      "title": "Clifford outer product on three null generators with 22 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C003627.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003627.lean"
+        }
+      ],
+      "catalogue": [
+        "C003627"
+      ]
+    },
+    {
+      "id": "c004090",
+      "title": "Clifford outer product on three null generators with 23 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C004090.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004090.lean"
+        }
+      ],
+      "catalogue": [
+        "C004090"
+      ]
+    },
+    {
+      "id": "c004101",
+      "title": "Clifford outer product on three null generators with 24 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C004101.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004101.lean"
+        }
+      ],
+      "catalogue": [
+        "C004101"
+      ]
+    },
+    {
+      "id": "c004115",
+      "title": "Clifford outer product on three null generators with 25 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C004115.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004115.lean"
+        }
+      ],
+      "catalogue": [
+        "C004115"
+      ]
+    },
+    {
+      "id": "c004128",
+      "title": "Clifford outer product on three null generators with 26 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C004128.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004128.lean"
+        }
+      ],
+      "catalogue": [
+        "C004128"
+      ]
+    },
+    {
+      "id": "c004324",
+      "title": "Balanced Clifford multiplication with two null generators",
+      "informal": "Let $R$ be a commutative ring, and let $\\texttt{arg1}$ and $\\texttt{arg2}$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R arg1 arg2}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 2 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C004324.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004324.lean"
+        }
+      ],
+      "catalogue": [
+        "C004324"
+      ]
+    },
+    {
+      "id": "c004708",
+      "title": "Degenerate Clifford inverse with a squared reciprocal for two null generators",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{degenerateCliffordInverse 0 0 2 R k}$.",
+      "statement": "Circuits.C004708.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004708.lean"
+        }
+      ],
+      "catalogue": [
+        "C004708",
+        "R016264"
+      ]
+    },
+    {
+      "id": "c004711",
+      "title": "Direct degenerate Clifford sandwich product for p = 0, q = 0, r = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{degenerateCliffordSandwichProduct 0 0 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C004711.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004711.lean"
+        }
+      ],
+      "catalogue": [
+        "C004711",
+        "R016265",
+        "R016266",
+        "R016267"
+      ]
+    },
+    {
+      "id": "c004824",
+      "title": "Clifford outer product with a shared term for the two vector coordinates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 2 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C004824.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004824.lean"
+        }
+      ],
+      "catalogue": [
+        "C004824",
+        "R016380",
+        "R016381"
+      ]
+    },
+    {
+      "id": "c005331",
+      "title": "Degenerate Clifford outer product with 74 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005331.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005331.lean"
+        }
+      ],
+      "catalogue": [
+        "C005331"
+      ]
+    },
+    {
+      "id": "c005360",
+      "title": "Degenerate Clifford product with 74 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005360.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005360.lean"
+        }
+      ],
+      "catalogue": [
+        "C005360"
+      ]
+    },
+    {
+      "id": "c005517",
+      "title": "Degenerate Clifford product with eight products for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $w$ and $\\texttt{arg1}$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$. Then output $k$ of $\\texttt{program R w arg1}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 2 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 2 R}$.",
+      "statement": "Circuits.C005517.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005517.lean"
+        }
+      ],
+      "catalogue": [
+        "C005517"
+      ]
+    },
+    {
+      "id": "c005534",
+      "title": "Degenerate Clifford product with 80 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005534.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005534.lean"
+        }
+      ],
+      "catalogue": [
+        "C005534"
+      ]
+    },
+    {
+      "id": "c005557",
+      "title": "Degenerate Clifford outer product with 80 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005557.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005557.lean"
+        }
+      ],
+      "catalogue": [
+        "C005557"
+      ]
+    },
+    {
+      "id": "c005683",
+      "title": "Degenerate Clifford product with 78 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005683.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005683.lean"
+        }
+      ],
+      "catalogue": [
+        "C005683"
+      ]
+    },
+    {
+      "id": "c005686",
+      "title": "Degenerate Clifford outer product with 78 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005686.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005686.lean"
+        }
+      ],
+      "catalogue": [
+        "C005686"
+      ]
+    },
+    {
+      "id": "c005711",
+      "title": "Degenerate Clifford product with 79 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005711.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005711.lean"
+        }
+      ],
+      "catalogue": [
+        "C005711"
+      ]
+    },
+    {
+      "id": "c005712",
+      "title": "Degenerate Clifford outer product with 79 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005712.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005712.lean"
+        }
+      ],
+      "catalogue": [
+        "C005712"
+      ]
+    },
+    {
+      "id": "c005736",
+      "title": "Degenerate Clifford product with 75 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005736.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005736.lean"
+        }
+      ],
+      "catalogue": [
+        "C005736"
+      ]
+    },
+    {
+      "id": "c005738",
+      "title": "Degenerate Clifford outer product with 75 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005738.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005738.lean"
+        }
+      ],
+      "catalogue": [
+        "C005738"
+      ]
+    },
+    {
+      "id": "c005744",
+      "title": "Clifford outer product on three null generators with 20 integral products and 52 linear gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C005744.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005744.lean"
+        }
+      ],
+      "catalogue": [
+        "C005744"
+      ]
+    },
+    {
+      "id": "c005754",
+      "title": "Degenerate Clifford product with 77 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005754.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005754.lean"
+        }
+      ],
+      "catalogue": [
+        "C005754"
+      ]
+    },
+    {
+      "id": "c005758",
+      "title": "Degenerate Clifford outer product with 77 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005758.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005758.lean"
+        }
+      ],
+      "catalogue": [
+        "C005758"
+      ]
+    },
+    {
+      "id": "c005791",
+      "title": "Degenerate Clifford product with 72 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005791.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005791.lean"
+        }
+      ],
+      "catalogue": [
+        "C005791"
+      ]
+    },
+    {
+      "id": "c005792",
+      "title": "Degenerate Clifford outer product with 72 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005792.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005792.lean"
+        }
+      ],
+      "catalogue": [
+        "C005792"
+      ]
+    },
+    {
+      "id": "c005794",
+      "title": "Clifford product on three null generators with 20 integral products and 52 linear gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C005794.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005794.lean"
+        }
+      ],
+      "catalogue": [
+        "C005794"
+      ]
+    },
+    {
+      "id": "c005821",
+      "title": "Degenerate Clifford product with 73 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005821.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005821.lean"
+        }
+      ],
+      "catalogue": [
+        "C005821"
+      ]
+    },
+    {
+      "id": "c005829",
+      "title": "Degenerate Clifford outer product with 73 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005829.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005829.lean"
+        }
+      ],
+      "catalogue": [
+        "C005829"
+      ]
+    },
+    {
+      "id": "c005852",
+      "title": "Degenerate Clifford product with 71 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005852.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005852.lean"
+        }
+      ],
+      "catalogue": [
+        "C005852"
+      ]
+    },
+    {
+      "id": "c005856",
+      "title": "Degenerate Clifford outer product with 71 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005856.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005856.lean"
+        }
+      ],
+      "catalogue": [
+        "C005856"
+      ]
+    },
+    {
+      "id": "c005881",
+      "title": "Degenerate Clifford outer product with 69 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005881.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005881.lean"
+        }
+      ],
+      "catalogue": [
+        "C005881"
+      ]
+    },
+    {
+      "id": "c005882",
+      "title": "Degenerate Clifford product with 69 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005882.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005882.lean"
+        }
+      ],
+      "catalogue": [
+        "C005882"
+      ]
+    },
+    {
+      "id": "c005907",
+      "title": "Degenerate Clifford product with 68 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005907.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005907.lean"
+        }
+      ],
+      "catalogue": [
+        "C005907"
+      ]
+    },
+    {
+      "id": "c005913",
+      "title": "Degenerate Clifford outer product with 70 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005913.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005913.lean"
+        }
+      ],
+      "catalogue": [
+        "C005913"
+      ]
+    },
+    {
+      "id": "c005931",
+      "title": "Degenerate Clifford product with 67 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005931.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005931.lean"
+        }
+      ],
+      "catalogue": [
+        "C005931"
+      ]
+    },
+    {
+      "id": "c005952",
+      "title": "Degenerate Clifford product with 66 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005952.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005952.lean"
+        }
+      ],
+      "catalogue": [
+        "C005952"
+      ]
+    },
+    {
+      "id": "c005955",
+      "title": "Degenerate Clifford outer product with 67 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005955.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005955.lean"
+        }
+      ],
+      "catalogue": [
+        "C005955"
+      ]
+    },
+    {
+      "id": "c005982",
+      "title": "Degenerate Clifford outer product with 66 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005982.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005982.lean"
+        }
+      ],
+      "catalogue": [
+        "C005982"
+      ]
+    },
+    {
+      "id": "c005988",
+      "title": "Degenerate Clifford product with 65 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C005988.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005988.lean"
+        }
+      ],
+      "catalogue": [
+        "C005988"
+      ]
+    },
+    {
+      "id": "c006001",
+      "title": "Degenerate Clifford outer product with 65 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006001.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006001.lean"
+        }
+      ],
+      "catalogue": [
+        "C006001"
+      ]
+    },
+    {
+      "id": "c006016",
+      "title": "Degenerate Clifford product with 64 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006016.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006016.lean"
+        }
+      ],
+      "catalogue": [
+        "C006016"
+      ]
+    },
+    {
+      "id": "c006027",
+      "title": "Degenerate Clifford outer product with 64 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006027.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006027.lean"
+        }
+      ],
+      "catalogue": [
+        "C006027"
+      ]
+    },
+    {
+      "id": "c006047",
+      "title": "Degenerate Clifford product with 63 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006047.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006047.lean"
+        }
+      ],
+      "catalogue": [
+        "C006047"
+      ]
+    },
+    {
+      "id": "c006048",
+      "title": "Degenerate Clifford outer product with 63 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006048.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006048.lean"
+        }
+      ],
+      "catalogue": [
+        "C006048"
+      ]
+    },
+    {
+      "id": "c006075",
+      "title": "Degenerate Clifford outer product with 62 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006075.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006075.lean"
+        }
+      ],
+      "catalogue": [
+        "C006075"
+      ]
+    },
+    {
+      "id": "c006086",
+      "title": "Degenerate Clifford product with 62 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006086.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006086.lean"
+        }
+      ],
+      "catalogue": [
+        "C006086"
+      ]
+    },
+    {
+      "id": "c006098",
+      "title": "Degenerate Clifford outer product with 61 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006098.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006098.lean"
+        }
+      ],
+      "catalogue": [
+        "C006098"
+      ]
+    },
+    {
+      "id": "c006107",
+      "title": "Degenerate Clifford product with 61 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006107.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006107.lean"
+        }
+      ],
+      "catalogue": [
+        "C006107"
+      ]
+    },
+    {
+      "id": "c006113",
+      "title": "Degenerate Clifford outer product with 60 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006113.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006113.lean"
+        }
+      ],
+      "catalogue": [
+        "C006113"
+      ]
+    },
+    {
+      "id": "c006131",
+      "title": "Degenerate Clifford product with 59 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006131.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006131.lean"
+        }
+      ],
+      "catalogue": [
+        "C006131"
+      ]
+    },
+    {
+      "id": "c006141",
+      "title": "Clifford outer product on three null generators with two shifted complementary pairs",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C006141.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006141.lean"
+        }
+      ],
+      "catalogue": [
+        "C006141"
+      ]
+    },
+    {
+      "id": "c006153",
+      "title": "Degenerate Clifford product with 60 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006153.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006153.lean"
+        }
+      ],
+      "catalogue": [
+        "C006153"
+      ]
+    },
+    {
+      "id": "c006168",
+      "title": "Clifford product on three null generators with two shifted complementary pairs",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 3 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 3 R}$.",
+      "statement": "Circuits.C006168.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006168.lean"
+        }
+      ],
+      "catalogue": [
+        "C006168"
+      ]
+    },
+    {
+      "id": "c006169",
+      "title": "Degenerate Clifford outer product with 59 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006169.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006169.lean"
+        }
+      ],
+      "catalogue": [
+        "C006169"
+      ]
+    },
+    {
+      "id": "c006174",
+      "title": "Degenerate Clifford product with 58 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006174.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006174.lean"
+        }
+      ],
+      "catalogue": [
+        "C006174"
+      ]
+    },
+    {
+      "id": "c006186",
+      "title": "Degenerate Clifford outer product with 58 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006186.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006186.lean"
+        }
+      ],
+      "catalogue": [
+        "C006186"
+      ]
+    },
+    {
+      "id": "c006192",
+      "title": "Degenerate Clifford product with 57 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006192.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006192.lean"
+        }
+      ],
+      "catalogue": [
+        "C006192"
+      ]
+    },
+    {
+      "id": "c006210",
+      "title": "Degenerate Clifford outer product with 57 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006210.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006210.lean"
+        }
+      ],
+      "catalogue": [
+        "C006210"
+      ]
+    },
+    {
+      "id": "c006229",
+      "title": "Degenerate Clifford product with 55 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006229.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006229.lean"
+        }
+      ],
+      "catalogue": [
+        "C006229"
+      ]
+    },
+    {
+      "id": "c006230",
+      "title": "Degenerate Clifford outer product with 55 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006230.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006230.lean"
+        }
+      ],
+      "catalogue": [
+        "C006230"
+      ]
+    },
+    {
+      "id": "c006252",
+      "title": "Degenerate Clifford product with 77 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006252.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006252.lean"
+        }
+      ],
+      "catalogue": [
+        "C006252"
+      ]
+    },
+    {
+      "id": "c006253",
+      "title": "Degenerate Clifford outer product with 77 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006253.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006253.lean"
+        }
+      ],
+      "catalogue": [
+        "C006253"
+      ]
+    },
+    {
+      "id": "c006274",
+      "title": "Degenerate Clifford outer product with 76 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006274.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006274.lean"
+        }
+      ],
+      "catalogue": [
+        "C006274"
+      ]
+    },
+    {
+      "id": "c006290",
+      "title": "Degenerate Clifford product with 76 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006290.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006290.lean"
+        }
+      ],
+      "catalogue": [
+        "C006290"
+      ]
+    },
+    {
+      "id": "c006298",
+      "title": "Degenerate Clifford outer product with 75 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006298.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006298.lean"
+        }
+      ],
+      "catalogue": [
+        "C006298"
+      ]
+    },
+    {
+      "id": "c006315",
+      "title": "Degenerate Clifford product with 74 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006315.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006315.lean"
+        }
+      ],
+      "catalogue": [
+        "C006315"
+      ]
+    },
+    {
+      "id": "c006334",
+      "title": "Degenerate Clifford outer product with 74 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006334.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006334.lean"
+        }
+      ],
+      "catalogue": [
+        "C006334"
+      ]
+    },
+    {
+      "id": "c006335",
+      "title": "Degenerate Clifford product with 73 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006335.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006335.lean"
+        }
+      ],
+      "catalogue": [
+        "C006335"
+      ]
+    },
+    {
+      "id": "c006360",
+      "title": "Degenerate Clifford product with 72 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006360.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006360.lean"
+        }
+      ],
+      "catalogue": [
+        "C006360"
+      ]
+    },
+    {
+      "id": "c006370",
+      "title": "Degenerate Clifford outer product with 73 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006370.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006370.lean"
+        }
+      ],
+      "catalogue": [
+        "C006370"
+      ]
+    },
+    {
+      "id": "c006381",
+      "title": "Degenerate Clifford product with 71 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006381.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006381.lean"
+        }
+      ],
+      "catalogue": [
+        "C006381"
+      ]
+    },
+    {
+      "id": "c006403",
+      "title": "Degenerate Clifford product with 69 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006403.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006403.lean"
+        }
+      ],
+      "catalogue": [
+        "C006403"
+      ]
+    },
+    {
+      "id": "c006407",
+      "title": "Degenerate Clifford outer product with 72 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006407.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006407.lean"
+        }
+      ],
+      "catalogue": [
+        "C006407"
+      ]
+    },
+    {
+      "id": "c006428",
+      "title": "Degenerate Clifford product with 70 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006428.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006428.lean"
+        }
+      ],
+      "catalogue": [
+        "C006428"
+      ]
+    },
+    {
+      "id": "c006429",
+      "title": "Degenerate Clifford outer product with 71 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006429.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006429.lean"
+        }
+      ],
+      "catalogue": [
+        "C006429"
+      ]
+    },
+    {
+      "id": "c006451",
+      "title": "Degenerate Clifford product with 68 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006451.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006451.lean"
+        }
+      ],
+      "catalogue": [
+        "C006451"
+      ]
+    },
+    {
+      "id": "c006452",
+      "title": "Degenerate Clifford outer product with 69 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006452.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006452.lean"
+        }
+      ],
+      "catalogue": [
+        "C006452"
+      ]
+    },
+    {
+      "id": "c006482",
+      "title": "Degenerate Clifford outer product with 70 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006482.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006482.lean"
+        }
+      ],
+      "catalogue": [
+        "C006482"
+      ]
+    },
+    {
+      "id": "c006507",
+      "title": "Degenerate Clifford outer product with 68 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006507.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006507.lean"
+        }
+      ],
+      "catalogue": [
+        "C006507"
+      ]
+    },
+    {
+      "id": "c006538",
+      "title": "Degenerate Clifford outer product with 67 products for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{degenerateCliffordOuterProduct 0 0 4 R}$ at these inputs, in the basis $\\texttt{DegenerateCliffordAlgebras.basis 0 0 4 R}$.",
+      "statement": "Circuits.C006538.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006538.lean"
+        }
+      ],
+      "catalogue": [
+        "C006538"
+      ]
+    },
+    {
+      "id": "c012303",
+      "title": "Clifford square with four null generators by paired products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{degenerateCliffordSquaring 0 0 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C012303.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012303.lean"
+        }
+      ],
+      "catalogue": [
+        "C012303"
+      ]
+    }
+  ]
+}

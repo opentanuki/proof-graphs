@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for univariate polynomial quotients",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012449",
+      "Circuits.C012450"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012449",
+      "title": "Modular composition with 38 products for f = x^4+x+1, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $a$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates, and let $g$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{UnivariatePolynomialQuotients R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{UnivariatePolynomialQuotients.basis R}$. Then output $k$ of $\\texttt{program R a g}$ is the polynomial $\\texttt{modularComposition 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $a$ followed by those of $g$.",
+      "statement": "Circuits.C012449.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012449.lean"
+        }
+      ],
+      "catalogue": [
+        "C012449",
+        "R021304",
+        "R021305",
+        "R021306"
+      ]
+    },
+    {
+      "id": "c012450",
+      "title": "Norm modulo a monic polynomial with 52 products for f = x^4+x+1, n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $g$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{UnivariatePolynomialQuotients R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{UnivariatePolynomialQuotients.basis R}$. Then output $k$ of $\\texttt{program R g}$ is the polynomial $\\texttt{univariatePolynomialQuotientNorm 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $g$.",
+      "statement": "Circuits.C012450.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012450.lean"
+        }
+      ],
+      "catalogue": [
+        "C012450",
+        "R021307",
+        "R021308",
+        "R021309"
+      ]
+    }
+  ]
+}

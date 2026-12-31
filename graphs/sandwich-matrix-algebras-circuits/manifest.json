@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for sandwich matrix algebras",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012644",
+      "Circuits.C012651",
+      "Circuits.C012680"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012644",
+      "title": "Direct multiplication for the sandwich algebra of rows with the fourth standard column",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SandwichMatrixAlgebras 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$ in the basis $\\texttt{SandwichMatrixAlgebras.basis 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{sandwichMatrixMultiplication 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$ at these inputs, in the basis $\\texttt{SandwichMatrixAlgebras.basis 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$.",
+      "statement": "Circuits.C012644.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012644.lean"
+        }
+      ],
+      "catalogue": [
+        "C012644",
+        "R021773",
+        "R021774",
+        "R021775",
+        "R021776"
+      ]
+    },
+    {
+      "id": "c012651",
+      "title": "Direct squaring for the sandwich algebra of rows with the fourth standard column",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SandwichMatrixAlgebras 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$ in the basis $\\texttt{SandwichMatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{sandwichMatrixSquaring 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R) k}$ evaluated at $x$.",
+      "statement": "Circuits.C012651.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012651.lean"
+        }
+      ],
+      "catalogue": [
+        "C012651",
+        "R021794",
+        "R021795",
+        "R021796"
+      ]
+    },
+    {
+      "id": "c012680",
+      "title": "Direct commutator for the sandwich algebra of rows with the fourth standard column",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SandwichMatrixAlgebras 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$ in the basis $\\texttt{SandwichMatrixAlgebras.basis 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{sandwichMatrixCommutator 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$ at these inputs, in the basis $\\texttt{SandwichMatrixAlgebras.basis 1 4 R (!![0; 0; 0; 1] : Matrix (Fin 4) (Fin 1) R)}$.",
+      "statement": "Circuits.C012680.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012680.lean"
+        }
+      ],
+      "catalogue": [
+        "C012680",
+        "R021862",
+        "R021863",
+        "R021864",
+        "R021865"
+      ]
+    }
+  ]
+}

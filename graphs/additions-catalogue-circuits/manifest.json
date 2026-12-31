@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for additions catalogue",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000173",
+      "Circuits.C000183",
+      "Circuits.C000207",
+      "Circuits.C000208",
+      "Circuits.C000210",
+      "Circuits.C000311",
+      "Circuits.C000778",
+      "Circuits.C000798",
+      "Circuits.C000801",
+      "Circuits.C001182",
+      "Circuits.C001200",
+      "Circuits.C001202",
+      "Circuits.C001336"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000173",
+      "title": "Direct AES field addition",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{AesField}$ in the basis $\\texttt{AesField.basis R}$. Then output $k$ of $\\texttt{program (ZMod 2) x y}$ is the polynomial $\\texttt{aesFieldAddition k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000173.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000173.lean"
+        }
+      ],
+      "catalogue": [
+        "C000173",
+        "R010191",
+        "R010192",
+        "R010193"
+      ]
+    },
+    {
+      "id": "c000183",
+      "title": "Direct complex addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ComplexNumbers R}$ in the basis $\\texttt{1, i}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{complexAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000183.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000183.lean"
+        }
+      ],
+      "catalogue": [
+        "C000183",
+        "R010222",
+        "R010223",
+        "R010224"
+      ]
+    },
+    {
+      "id": "c000207",
+      "title": "Direct cyclic group algebra addition for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CyclicGroupAlgebras 4 R}$ in the basis $\\texttt{CyclicGroupAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cyclicGroupAlgebraAddition 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000207.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000207.lean"
+        }
+      ],
+      "catalogue": [
+        "C000207",
+        "R010297",
+        "R010298",
+        "R010299"
+      ]
+    },
+    {
+      "id": "c000208",
+      "title": "Direct Clifford addition for p = 0, q = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CliffordAlgebras 0 2 R}$ in the basis $\\texttt{CliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cliffordAddition 0 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000208.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000208.lean"
+        }
+      ],
+      "catalogue": [
+        "C000208",
+        "R010300",
+        "R010301",
+        "R010302"
+      ]
+    },
+    {
+      "id": "c000210",
+      "title": "Direct matrix addition for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebras 2 R}$ in the basis $\\texttt{MatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{matrixAddition 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000210.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000210.lean"
+        }
+      ],
+      "catalogue": [
+        "C000210",
+        "R010306",
+        "R010307",
+        "R010308"
+      ]
+    },
+    {
+      "id": "c000311",
+      "title": "Direct Clifford addition for p = 0, q = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CliffordAlgebras 0 3 R}$ in the basis $\\texttt{CliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cliffordAddition 0 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000311.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000311.lean"
+        }
+      ],
+      "catalogue": [
+        "C000311",
+        "R010637",
+        "R010638",
+        "R010639"
+      ]
+    },
+    {
+      "id": "c000778",
+      "title": "Direct addition in so(3)",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{So3LieAlgebra R}$ in the basis $\\texttt{L\\_1, L\\_2, L\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{additionInSo3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000778.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000778.lean"
+        }
+      ],
+      "catalogue": [
+        "C000778",
+        "R011366",
+        "R011367",
+        "R011368"
+      ]
+    },
+    {
+      "id": "c000798",
+      "title": "Direct cyclic group algebra addition for n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CyclicGroupAlgebras 5 R}$ in the basis $\\texttt{CyclicGroupAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cyclicGroupAlgebraAddition 5 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000798.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000798.lean"
+        }
+      ],
+      "catalogue": [
+        "C000798",
+        "R011426",
+        "R011427",
+        "R011428"
+      ]
+    },
+    {
+      "id": "c000801",
+      "title": "Direct cyclic group algebra addition for n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CyclicGroupAlgebras 6 R}$ in the basis $\\texttt{CyclicGroupAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cyclicGroupAlgebraAddition 6 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000801.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000801.lean"
+        }
+      ],
+      "catalogue": [
+        "C000801",
+        "R011436",
+        "R011437",
+        "R011438"
+      ]
+    },
+    {
+      "id": "c001182",
+      "title": "Direct Clifford addition for p = 0, q = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CliffordAlgebras 0 4 R}$ in the basis $\\texttt{CliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{cliffordAddition 0 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001182.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001182.lean"
+        }
+      ],
+      "catalogue": [
+        "C001182",
+        "R012075",
+        "R012076",
+        "R012077"
+      ]
+    },
+    {
+      "id": "c001200",
+      "title": "Direct matrix addition for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebras 3 R}$ in the basis $\\texttt{MatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{matrixAddition 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001200.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001200.lean"
+        }
+      ],
+      "catalogue": [
+        "C001200",
+        "R012123",
+        "R012124",
+        "R012125"
+      ]
+    },
+    {
+      "id": "c001202",
+      "title": "Direct matrix addition for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebras 4 R}$ in the basis $\\texttt{MatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{matrixAddition 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001202.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001202.lean"
+        }
+      ],
+      "catalogue": [
+        "C001202",
+        "R012129",
+        "R012130",
+        "R012131"
+      ]
+    },
+    {
+      "id": "c001336",
+      "title": "Jordan spin factor addition with three vector coordinates",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{JordanSpinFactors 3 R}$ in the basis $\\texttt{JordanSpinFactors.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{jordanSpinFactorAddition 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001336.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001336.lean"
+        }
+      ],
+      "catalogue": [
+        "C001336",
+        "R012385",
+        "R012386",
+        "R012387"
+      ]
+    }
+  ]
+}

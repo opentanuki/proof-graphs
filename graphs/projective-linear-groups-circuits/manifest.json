@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for projective linear groups",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012391",
+      "Circuits.C012546"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012391",
+      "title": "Projective linear group multiplication with 64 products for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveLinearGroups 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{projectiveLinearGroupMultiplication 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012391.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012391.lean"
+        }
+      ],
+      "catalogue": [
+        "C012391",
+        "R021145",
+        "R021146",
+        "R021147"
+      ]
+    },
+    {
+      "id": "c012546",
+      "title": "Projective linear group inverse with zero products for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be coordinates. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{projectiveLinearGroupInverse 2 R}$ at this input.",
+      "statement": "Circuits.C012546.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012546.lean"
+        }
+      ],
+      "catalogue": [
+        "C012546",
+        "R021536",
+        "R021537",
+        "R021538"
+      ]
+    }
+  ]
+}

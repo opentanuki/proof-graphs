@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for conformal orthogonal groups",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012264",
+      "Circuits.C012290"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012264",
+      "title": "Direct inversion in the conformal orthogonal group of size two",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{conformalOrthogonalGroupInverse 2 R k}$.",
+      "statement": "Circuits.C012264.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012264.lean"
+        }
+      ],
+      "catalogue": [
+        "C012264",
+        "R020864"
+      ]
+    },
+    {
+      "id": "c012290",
+      "title": "Direct multiplication in the conformal orthogonal group of size two",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ConformalOrthogonalGroups 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{conformalOrthogonalGroupMultiplication 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012290.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012290.lean"
+        }
+      ],
+      "catalogue": [
+        "C012290",
+        "R020911",
+        "R020912",
+        "R020913"
+      ]
+    }
+  ]
+}

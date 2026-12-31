@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for finite field extensions",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012351",
+      "Circuits.C012360",
+      "Circuits.C012361",
+      "Circuits.C012378",
+      "Circuits.C012435",
+      "Circuits.C012463",
+      "Circuits.C012521",
+      "Circuits.C012560",
+      "Circuits.C012569",
+      "Circuits.C012626",
+      "Circuits.C012664",
+      "Circuits.C012671"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012351",
+      "title": "Finite field squaring with fifteen products for g = x^5+x^2+1, n = 5",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R a}$ is the polynomial $\\texttt{finiteFieldSquaring 5 R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $a$.",
+      "statement": "Circuits.C012351.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012351.lean"
+        }
+      ],
+      "catalogue": [
+        "C012351",
+        "R021043",
+        "R021044",
+        "R021045"
+      ]
+    },
+    {
+      "id": "c012360",
+      "title": "Finite field multiplication with 36 products for g = x^6+x+1, n = 6",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ and $b$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis 6 R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R a b}$ is coordinate $k$ of the value of $\\texttt{finiteFieldMultiplication R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R)}$ at these inputs, in the basis $\\texttt{FiniteFieldExtensions.basis 6 R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$.",
+      "statement": "Circuits.C012360.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012360.lean"
+        }
+      ],
+      "catalogue": [
+        "C012360",
+        "R021074",
+        "R021075",
+        "R021076"
+      ]
+    },
+    {
+      "id": "c012361",
+      "title": "Finite field norm with 75 products for g = x^5+x^2+1, n = 5",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $x$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{finiteFieldNorm 5 R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $x$.",
+      "statement": "Circuits.C012361.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012361.lean"
+        }
+      ],
+      "catalogue": [
+        "C012361",
+        "R021077",
+        "R021078",
+        "R021079"
+      ]
+    },
+    {
+      "id": "c012378",
+      "title": "Finite field multiplication with 25 products for g = x^5+x^2+1, n = 5",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ and $b$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis 5 R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R a b}$ is coordinate $k$ of the value of $\\texttt{finiteFieldMultiplication R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R)}$ at these inputs, in the basis $\\texttt{FiniteFieldExtensions.basis 5 R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$.",
+      "statement": "Circuits.C012378.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012378.lean"
+        }
+      ],
+      "catalogue": [
+        "C012378",
+        "R021122",
+        "R021123",
+        "R021124"
+      ]
+    },
+    {
+      "id": "c012435",
+      "title": "Finite field norm with 28 products for g = x^4+x+1, n = 4",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R a}$ is the polynomial $\\texttt{finiteFieldNorm 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $a$.",
+      "statement": "Circuits.C012435.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012435.lean"
+        }
+      ],
+      "catalogue": [
+        "C012435",
+        "R021270",
+        "R021271",
+        "R021272"
+      ]
+    },
+    {
+      "id": "c012463",
+      "title": "Finite field multiplication with sixteen products for g = x^4+x+1, n = 4",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ and $b$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R a b}$ is coordinate $k$ of the value of $\\texttt{finiteFieldMultiplication R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ at these inputs, in the basis $\\texttt{FiniteFieldExtensions.basis 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$.",
+      "statement": "Circuits.C012463.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012463.lean"
+        }
+      ],
+      "catalogue": [
+        "C012463",
+        "R021344",
+        "R021345",
+        "R021346"
+      ]
+    },
+    {
+      "id": "c012521",
+      "title": "Finite field trace with zero products for g = x^4+x+1, n = 4",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R a}$ is coordinate $k$ of the value of $\\texttt{finiteFieldTrace 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$ at this input.",
+      "statement": "Circuits.C012521.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012521.lean"
+        }
+      ],
+      "catalogue": [
+        "C012521",
+        "R021475"
+      ]
+    },
+    {
+      "id": "c012560",
+      "title": "Finite field squaring with 21 products for g = x^6+x+1, n = 6",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R a}$ is the polynomial $\\texttt{finiteFieldSquaring 6 R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $a$.",
+      "statement": "Circuits.C012560.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012560.lean"
+        }
+      ],
+      "catalogue": [
+        "C012560",
+        "R021574",
+        "R021575",
+        "R021576"
+      ]
+    },
+    {
+      "id": "c012569",
+      "title": "Finite field trace with zero products for g = x^6+x+1, n = 6",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis 6 R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R a}$ is coordinate $k$ of the value of $\\texttt{finiteFieldTrace 6 R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$ at this input.",
+      "statement": "Circuits.C012569.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012569.lean"
+        }
+      ],
+      "catalogue": [
+        "C012569",
+        "R021601"
+      ]
+    },
+    {
+      "id": "c012626",
+      "title": "Finite field squaring with ten products for g = x^4+x+1, n = 4",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R a}$ is the polynomial $\\texttt{finiteFieldSquaring 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $a$.",
+      "statement": "Circuits.C012626.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012626.lean"
+        }
+      ],
+      "catalogue": [
+        "C012626",
+        "R021726",
+        "R021727",
+        "R021728"
+      ]
+    },
+    {
+      "id": "c012664",
+      "title": "Finite field norm with 186 products for g = x^6+x+1, n = 6",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $x$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{finiteFieldNorm 6 R (1 + Polynomial.X + Polynomial.X \\^{} 6 : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at $x$.",
+      "statement": "Circuits.C012664.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012664.lean"
+        }
+      ],
+      "catalogue": [
+        "C012664",
+        "R021830",
+        "R021831",
+        "R021832"
+      ]
+    },
+    {
+      "id": "c012671",
+      "title": "Finite field trace with zero products for g = x^5+x^2+1, n = 5",
+      "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis 5 R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R a}$ is coordinate $k$ of the value of $\\texttt{finiteFieldTrace 5 R (1 + Polynomial.X \\^{} 2 + Polynomial.X \\^{} 5 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$ at this input.",
+      "statement": "Circuits.C012671.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012671.lean"
+        }
+      ],
+      "catalogue": [
+        "C012671",
+        "R021840"
+      ]
+    }
+  ]
+}

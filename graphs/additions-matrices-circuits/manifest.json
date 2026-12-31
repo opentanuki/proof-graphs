@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for additions matrices",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C001221",
+      "Circuits.C001325",
+      "Circuits.C001414",
+      "Circuits.C001545",
+      "Circuits.C001605",
+      "Circuits.C003122",
+      "Circuits.C003157",
+      "Circuits.C012079",
+      "Circuits.C012433"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c001221",
+      "title": "Direct two-by-two matrix addition with truncation length one",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings 2 1 R}$ in the basis $\\texttt{MatrixAlgebrasOverTruncatedPolynomialRings.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{matrixAdditionOverTruncatedPolynomialRings 2 1 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001221.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001221.lean"
+        }
+      ],
+      "catalogue": [
+        "C001221",
+        "R012168",
+        "R012169",
+        "R012170"
+      ]
+    },
+    {
+      "id": "c001325",
+      "title": "Quaternion matrix addition with zero products for n = 1",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebrasOverQuaternions 1 R}$ in the basis $\\texttt{MatrixAlgebrasOverQuaternions.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{quaternionMatrixAddition 1 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001325.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001325.lean"
+        }
+      ],
+      "catalogue": [
+        "C001325",
+        "R012366",
+        "R012367",
+        "R012368"
+      ]
+    },
+    {
+      "id": "c001414",
+      "title": "Upper triangular matrix addition of order three",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{UpperTriangularMatrixAlgebras 3 R}$ in the basis $\\texttt{UpperTriangularMatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{upperTriangularMatrixAddition 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001414.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001414.lean"
+        }
+      ],
+      "catalogue": [
+        "C001414",
+        "R012521",
+        "R012522",
+        "R012523"
+      ]
+    },
+    {
+      "id": "c001545",
+      "title": "Strictly upper triangular matrix addition with zero products for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{StrictlyUpperTriangularMatrixAlgebras 4 R}$ in the basis $\\texttt{StrictlyUpperTriangularMatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{strictlyUpperTriangularMatrixAddition 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001545.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001545.lean"
+        }
+      ],
+      "catalogue": [
+        "C001545",
+        "R012806",
+        "R012807",
+        "R012808"
+      ]
+    },
+    {
+      "id": "c001605",
+      "title": "Direct homogeneous transformation matrix addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 13 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{HomogeneousTransformationMatrices R}$ in the basis $\\texttt{E\\_11, E\\_12, ..., E\\_44}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{homogeneousTransformationAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001605.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001605.lean"
+        }
+      ],
+      "catalogue": [
+        "C001605",
+        "R012917",
+        "R012918",
+        "R012919"
+      ]
+    },
+    {
+      "id": "c003122",
+      "title": "Direct addition for the mutation of two-by-two matrices at minus one",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{QuasiassociativeMatrixMutations 2 R (-1 : R)}$ in the basis $\\texttt{QuasiassociativeMatrixMutations.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{mutatedMatrixAddition 2 R (-1 : R) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003122.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003122.lean"
+        }
+      ],
+      "catalogue": [
+        "C003122",
+        "R014874",
+        "R014875",
+        "R014876"
+      ]
+    },
+    {
+      "id": "c003157",
+      "title": "Direct two-block upper triangular matrix addition for a = 1, b = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 7 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TwoBlockUpperTriangularMatrixAlgebras 1 2 R}$ in the basis $\\texttt{TwoBlockUpperTriangularMatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{twoBlockUpperTriangularMatrixAddition 1 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003157.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003157.lean"
+        }
+      ],
+      "catalogue": [
+        "C003157",
+        "R014935",
+        "R014936",
+        "R014937"
+      ]
+    },
+    {
+      "id": "c012079",
+      "title": "Direct addition in the sandwich algebra of four-entry rows",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SandwichMatrixAlgebras 1 4 R P}$ in the basis $\\texttt{SandwichMatrixAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{sandwichMatrixAddition 1 4 R P k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012079.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012079.lean"
+        }
+      ],
+      "catalogue": [
+        "C012079",
+        "R020367",
+        "R020368",
+        "R020369"
+      ]
+    },
+    {
+      "id": "c012433",
+      "title": "Matrix addition over field extensions with zero products for d = 1, g = x, n = 2",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MatrixAlgebrasOverFieldExtensions 2 R (Polynomial.X : Polynomial R)}$ in the basis $\\texttt{MatrixAlgebrasOverFieldExtensions.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{matrixAdditionOverFieldExtensions 2 1 R (Polynomial.X : Polynomial R) (by quotient\\_side) (by quotient\\_side) k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012433.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012433.lean"
+        }
+      ],
+      "catalogue": [
+        "C012433",
+        "R021263",
+        "R021264",
+        "R021265"
+      ]
+    }
+  ]
+}

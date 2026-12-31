@@ -1,0 +1,1739 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for cayley dickson algebras",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000198",
+      "Circuits.C000234",
+      "Circuits.C000283",
+      "Circuits.C000284",
+      "Circuits.C000466",
+      "Circuits.C000529",
+      "Circuits.C000583",
+      "Circuits.C000592",
+      "Circuits.C000611",
+      "Circuits.C000618",
+      "Circuits.C000624",
+      "Circuits.C000647",
+      "Circuits.C000657",
+      "Circuits.C000667",
+      "Circuits.C000675",
+      "Circuits.C000768",
+      "Circuits.C000771",
+      "Circuits.C000773",
+      "Circuits.C000774",
+      "Circuits.C000775",
+      "Circuits.C000776",
+      "Circuits.C000929",
+      "Circuits.C000936",
+      "Circuits.C000948",
+      "Circuits.C000965",
+      "Circuits.C000972",
+      "Circuits.C000982",
+      "Circuits.C000993",
+      "Circuits.C001001",
+      "Circuits.C001012",
+      "Circuits.C001021",
+      "Circuits.C001028",
+      "Circuits.C001036",
+      "Circuits.C001335",
+      "Circuits.C001340",
+      "Circuits.C001342",
+      "Circuits.C001343",
+      "Circuits.C001346",
+      "Circuits.C001860",
+      "Circuits.C001878",
+      "Circuits.C001888",
+      "Circuits.C001898",
+      "Circuits.C001950",
+      "Circuits.C001957",
+      "Circuits.C001970",
+      "Circuits.C001982",
+      "Circuits.C001989",
+      "Circuits.C002004",
+      "Circuits.C002010",
+      "Circuits.C002015",
+      "Circuits.C002021",
+      "Circuits.C002029",
+      "Circuits.C002035",
+      "Circuits.C002042",
+      "Circuits.C002048",
+      "Circuits.C002058",
+      "Circuits.C002068",
+      "Circuits.C002072",
+      "Circuits.C002076",
+      "Circuits.C002101",
+      "Circuits.C002113",
+      "Circuits.C002127",
+      "Circuits.C002136",
+      "Circuits.C002979",
+      "Circuits.C003005",
+      "Circuits.C003082",
+      "Circuits.C003288",
+      "Circuits.C003317",
+      "Circuits.C003374",
+      "Circuits.C003386",
+      "Circuits.C003469",
+      "Circuits.C003514",
+      "Circuits.C003549",
+      "Circuits.C003577",
+      "Circuits.C003605",
+      "Circuits.C003634",
+      "Circuits.C003789",
+      "Circuits.C003805",
+      "Circuits.C003820",
+      "Circuits.C003859",
+      "Circuits.C003909",
+      "Circuits.C003924",
+      "Circuits.C003986",
+      "Circuits.C004033",
+      "Circuits.C004058",
+      "Circuits.C004136",
+      "Circuits.C004164",
+      "Circuits.C004233",
+      "Circuits.C004327",
+      "Circuits.C004334",
+      "Circuits.C005335",
+      "Circuits.C005371",
+      "Circuits.C005446",
+      "Circuits.C005632",
+      "Circuits.C005635",
+      "Circuits.C005762",
+      "Circuits.C006092",
+      "Circuits.C006112",
+      "Circuits.C006184",
+      "Circuits.C006389",
+      "Circuits.C009701",
+      "Circuits.C011487",
+      "Circuits.C011488",
+      "Circuits.C011498",
+      "Circuits.C012321",
+      "Circuits.C012488",
+      "Circuits.C012640"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000198",
+      "title": "Direct Cayley-Dickson norm for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonNorm 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000198.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000198.lean"
+        }
+      ],
+      "catalogue": [
+        "C000198",
+        "R010271",
+        "R010272",
+        "R013465",
+        "R013466"
+      ]
+    },
+    {
+      "id": "c000234",
+      "title": "Direct Cayley-Dickson squaring for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000234.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000234.lean"
+        }
+      ],
+      "catalogue": [
+        "C000234",
+        "R010387",
+        "R010388"
+      ]
+    },
+    {
+      "id": "c000283",
+      "title": "Direct Cayley-Dickson multiplication for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000283.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000283.lean"
+        }
+      ],
+      "catalogue": [
+        "C000283",
+        "R010558",
+        "R010559",
+        "R010560",
+        "R010561",
+        "R013453",
+        "R013454"
+      ]
+    },
+    {
+      "id": "c000284",
+      "title": "Direct Cayley-Dickson commutator for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000284.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000284.lean"
+        }
+      ],
+      "catalogue": [
+        "C000284",
+        "R010562",
+        "R010563",
+        "R010564"
+      ]
+    },
+    {
+      "id": "c000466",
+      "title": "Direct Cayley-Dickson inverse for n = 2",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{cayleyDicksonInverse 2 R k}$.",
+      "statement": "Circuits.C000466.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000466.lean"
+        }
+      ],
+      "catalogue": [
+        "C000466",
+        "R010894"
+      ]
+    },
+    {
+      "id": "c000529",
+      "title": "Direct Cayley-Dickson conjugation for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonConjugation 2 R}$ at this input, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000529.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000529.lean"
+        }
+      ],
+      "catalogue": [
+        "C000529",
+        "R010994",
+        "R010995"
+      ]
+    },
+    {
+      "id": "c000583",
+      "title": "Cayley-Dickson inversion after two doublings by four quotients",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 4 R}$ of the field $\\texttt{RatFun 4 R}$ of rational functions is the rational function $\\texttt{cayleyDicksonInverse 2 R k}$.",
+      "statement": "Circuits.C000583.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000583.lean"
+        }
+      ],
+      "catalogue": [
+        "C000583",
+        "R011063"
+      ]
+    },
+    {
+      "id": "c000592",
+      "title": "Cayley-Dickson multiplication after two doublings with 8 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000592.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000592.lean"
+        }
+      ],
+      "catalogue": [
+        "C000592",
+        "R011067",
+        "R011068",
+        "R013455",
+        "R013456"
+      ]
+    },
+    {
+      "id": "c000611",
+      "title": "Cayley-Dickson squaring after two doublings with six products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000611.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000611.lean"
+        }
+      ],
+      "catalogue": [
+        "C000611",
+        "R011098",
+        "R011099",
+        "R013460",
+        "R013461"
+      ]
+    },
+    {
+      "id": "c000618",
+      "title": "Cayley-Dickson commutator after two doublings with five products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000618.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000618.lean"
+        }
+      ],
+      "catalogue": [
+        "C000618",
+        "R011107",
+        "R011108",
+        "R011109"
+      ]
+    },
+    {
+      "id": "c000624",
+      "title": "Cayley-Dickson squaring after two doublings on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000624.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000624.lean"
+        }
+      ],
+      "catalogue": [
+        "C000624",
+        "R011120",
+        "R011121",
+        "R011122"
+      ]
+    },
+    {
+      "id": "c000647",
+      "title": "Cayley-Dickson commutator after two doublings with four gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000647.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000647.lean"
+        }
+      ],
+      "catalogue": [
+        "C000647",
+        "R011150"
+      ]
+    },
+    {
+      "id": "c000657",
+      "title": "Cayley-Dickson squaring after two doublings with a shared factor",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000657.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000657.lean"
+        }
+      ],
+      "catalogue": [
+        "C000657"
+      ]
+    },
+    {
+      "id": "c000667",
+      "title": "Cayley-Dickson commutator after two doublings with a doubled vector",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000667.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000667.lean"
+        }
+      ],
+      "catalogue": [
+        "C000667",
+        "R011187"
+      ]
+    },
+    {
+      "id": "c000675",
+      "title": "Cayley-Dickson multiplication after two doublings with 12 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C000675.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000675.lean"
+        }
+      ],
+      "catalogue": [
+        "C000675"
+      ]
+    },
+    {
+      "id": "c000768",
+      "title": "Direct Cayley-Dickson multiplication for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C000768.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000768.lean"
+        }
+      ],
+      "catalogue": [
+        "C000768",
+        "R011342",
+        "R011343",
+        "R011344",
+        "R011345"
+      ]
+    },
+    {
+      "id": "c000771",
+      "title": "Direct Cayley-Dickson squaring for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000771.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000771.lean"
+        }
+      ],
+      "catalogue": [
+        "C000771",
+        "R011352",
+        "R011353"
+      ]
+    },
+    {
+      "id": "c000773",
+      "title": "Direct Cayley-Dickson inverse for n = 3",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 8 R}$ of the field $\\texttt{RatFun 8 R}$ of rational functions is the rational function $\\texttt{cayleyDicksonInverse 3 R k}$.",
+      "statement": "Circuits.C000773.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000773.lean"
+        }
+      ],
+      "catalogue": [
+        "C000773",
+        "R011356"
+      ]
+    },
+    {
+      "id": "c000774",
+      "title": "Direct Cayley-Dickson conjugation for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonConjugation 3 R}$ at this input, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C000774.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000774.lean"
+        }
+      ],
+      "catalogue": [
+        "C000774",
+        "R011357",
+        "R011358"
+      ]
+    },
+    {
+      "id": "c000775",
+      "title": "Direct Cayley-Dickson norm for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonNorm 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000775.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000775.lean"
+        }
+      ],
+      "catalogue": [
+        "C000775",
+        "R011359",
+        "R011360"
+      ]
+    },
+    {
+      "id": "c000776",
+      "title": "Direct Cayley-Dickson commutator for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C000776.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000776.lean"
+        }
+      ],
+      "catalogue": [
+        "C000776",
+        "R011361",
+        "R011362",
+        "R011363"
+      ]
+    },
+    {
+      "id": "c000929",
+      "title": "Cayley-Dickson inversion after three doublings by eight quotients",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 8 R}$ of the field $\\texttt{RatFun 8 R}$ of rational functions is the rational function $\\texttt{cayleyDicksonInverse 3 R k}$.",
+      "statement": "Circuits.C000929.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000929.lean"
+        }
+      ],
+      "catalogue": [
+        "C000929",
+        "R011717"
+      ]
+    },
+    {
+      "id": "c000936",
+      "title": "Cayley-Dickson squaring after three doublings with fourteen products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000936.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000936.lean"
+        }
+      ],
+      "catalogue": [
+        "C000936",
+        "R011725",
+        "R011726"
+      ]
+    },
+    {
+      "id": "c000948",
+      "title": "Cayley-Dickson squaring after three doublings on the Euclidean unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000948.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000948.lean"
+        }
+      ],
+      "catalogue": [
+        "C000948",
+        "R011742",
+        "R011743",
+        "R011744"
+      ]
+    },
+    {
+      "id": "c000965",
+      "title": "Cayley-Dickson multiplication after three doublings with 26 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C000965.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000965.lean"
+        }
+      ],
+      "catalogue": [
+        "C000965",
+        "R011765",
+        "R011766"
+      ]
+    },
+    {
+      "id": "c000972",
+      "title": "Cayley-Dickson commutator after three doublings with twenty-one products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C000972.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000972.lean"
+        }
+      ],
+      "catalogue": [
+        "C000972",
+        "R011770",
+        "R011771",
+        "R011772"
+      ]
+    },
+    {
+      "id": "c000982",
+      "title": "Cayley-Dickson multiplication after three doublings with 48 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C000982.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000982.lean"
+        }
+      ],
+      "catalogue": [
+        "C000982",
+        "R011788",
+        "R011789",
+        "R011790",
+        "R011791"
+      ]
+    },
+    {
+      "id": "c000993",
+      "title": "Cayley-Dickson multiplication after three doublings with 32 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C000993.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000993.lean"
+        }
+      ],
+      "catalogue": [
+        "C000993",
+        "R011810",
+        "R011811"
+      ]
+    },
+    {
+      "id": "c001001",
+      "title": "Cayley-Dickson commutator after three doublings with 29 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C001001.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001001.lean"
+        }
+      ],
+      "catalogue": [
+        "C001001",
+        "R011823",
+        "R011824",
+        "R011825",
+        "R011826"
+      ]
+    },
+    {
+      "id": "c001012",
+      "title": "Cayley-Dickson multiplication after three doublings with paired output coordinates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C001012.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001012.lean"
+        }
+      ],
+      "catalogue": [
+        "C001012"
+      ]
+    },
+    {
+      "id": "c001021",
+      "title": "Cayley-Dickson commutator after three doublings with 22 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C001021.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001021.lean"
+        }
+      ],
+      "catalogue": [
+        "C001021",
+        "R011851",
+        "R011852"
+      ]
+    },
+    {
+      "id": "c001028",
+      "title": "Cayley-Dickson commutator after three doublings with twenty products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C001028.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001028.lean"
+        }
+      ],
+      "catalogue": [
+        "C001028",
+        "R011862",
+        "R011863"
+      ]
+    },
+    {
+      "id": "c001036",
+      "title": "Cayley-Dickson squaring after three doublings by one shared doubling",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001036.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001036.lean"
+        }
+      ],
+      "catalogue": [
+        "C001036"
+      ]
+    },
+    {
+      "id": "c001335",
+      "title": "Direct Cayley-Dickson multiplication for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C001335.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001335.lean"
+        }
+      ],
+      "catalogue": [
+        "C001335",
+        "R012388",
+        "R012389",
+        "R012390",
+        "R012391"
+      ]
+    },
+    {
+      "id": "c001340",
+      "title": "Direct Cayley-Dickson squaring for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001340.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001340.lean"
+        }
+      ],
+      "catalogue": [
+        "C001340",
+        "R012399",
+        "R012400"
+      ]
+    },
+    {
+      "id": "c001342",
+      "title": "Direct Cayley-Dickson inverse for n = 4",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 16 R}$ of the field $\\texttt{RatFun 16 R}$ of rational functions is the rational function $\\texttt{cayleyDicksonInverse 4 R k}$.",
+      "statement": "Circuits.C001342.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001342.lean"
+        }
+      ],
+      "catalogue": [
+        "C001342",
+        "R012401"
+      ]
+    },
+    {
+      "id": "c001343",
+      "title": "Direct Cayley-Dickson conjugation for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonConjugation 4 R}$ at this input, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C001343.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001343.lean"
+        }
+      ],
+      "catalogue": [
+        "C001343",
+        "R012404",
+        "R012405"
+      ]
+    },
+    {
+      "id": "c001346",
+      "title": "Direct Cayley-Dickson norm for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonNorm 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001346.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001346.lean"
+        }
+      ],
+      "catalogue": [
+        "C001346",
+        "R012410",
+        "R012411"
+      ]
+    },
+    {
+      "id": "c001860",
+      "title": "Cayley-Dickson multiplication after two doublings with 11 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C001860.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001860.lean"
+        }
+      ],
+      "catalogue": [
+        "C001860"
+      ]
+    },
+    {
+      "id": "c001878",
+      "title": "Cayley-Dickson multiplication after two doublings with 9 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C001878.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001878.lean"
+        }
+      ],
+      "catalogue": [
+        "C001878"
+      ]
+    },
+    {
+      "id": "c001888",
+      "title": "Cayley-Dickson multiplication after two doublings with 10 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C001888.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001888.lean"
+        }
+      ],
+      "catalogue": [
+        "C001888"
+      ]
+    },
+    {
+      "id": "c001898",
+      "title": "Cayley-Dickson multiplication after two doublings with 15 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C001898.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001898.lean"
+        }
+      ],
+      "catalogue": [
+        "C001898"
+      ]
+    },
+    {
+      "id": "c001950",
+      "title": "Cayley-Dickson squaring after four doublings with 30 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001950.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001950.lean"
+        }
+      ],
+      "catalogue": [
+        "C001950",
+        "R013303",
+        "R013304"
+      ]
+    },
+    {
+      "id": "c001957",
+      "title": "Cayley-Dickson squaring after four doublings on the unit sphere",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 + x 8 \\^{} 2 + x 9 \\^{} 2 + x 10 \\^{} 2 + x 11 \\^{} 2 + x 12 \\^{} 2 + x 13 \\^{} 2 + x 14 \\^{} 2 + x 15 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001957.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001957.lean"
+        }
+      ],
+      "catalogue": [
+        "C001957",
+        "R013306",
+        "R013307",
+        "R013308"
+      ]
+    },
+    {
+      "id": "c001970",
+      "title": "Cayley-Dickson multiplication after four doublings with 128 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C001970.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001970.lean"
+        }
+      ],
+      "catalogue": [
+        "C001970",
+        "R013312",
+        "R013313",
+        "R013314",
+        "R013315"
+      ]
+    },
+    {
+      "id": "c001982",
+      "title": "Cayley-Dickson squaring after four doublings with a shared scalar factor",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonSquaring 4 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001982.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001982.lean"
+        }
+      ],
+      "catalogue": [
+        "C001982"
+      ]
+    },
+    {
+      "id": "c001989",
+      "title": "Cayley-Dickson multiplication after four doublings with 116 products using split blocks",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C001989.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001989.lean"
+        }
+      ],
+      "catalogue": [
+        "C001989",
+        "R013326",
+        "R013327",
+        "R013328"
+      ]
+    },
+    {
+      "id": "c002004",
+      "title": "Cayley-Dickson multiplication after four doublings with 114 products using coupled integral formulas",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002004.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002004.lean"
+        }
+      ],
+      "catalogue": [
+        "C002004",
+        "R013342",
+        "R013343"
+      ]
+    },
+    {
+      "id": "c002010",
+      "title": "Cayley-Dickson multiplication after four doublings with 98 products using coupled split formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002010.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002010.lean"
+        }
+      ],
+      "catalogue": [
+        "C002010",
+        "R013346",
+        "R013347"
+      ]
+    },
+    {
+      "id": "c002015",
+      "title": "Cayley-Dickson multiplication after four doublings with 135 products using cyclic integral formulas",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002015.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002015.lean"
+        }
+      ],
+      "catalogue": [
+        "C002015",
+        "R013348",
+        "R013349"
+      ]
+    },
+    {
+      "id": "c002021",
+      "title": "Cayley-Dickson multiplication after four doublings using quaternion units and 116 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002021.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002021.lean"
+        }
+      ],
+      "catalogue": [
+        "C002021",
+        "R013351"
+      ]
+    },
+    {
+      "id": "c002029",
+      "title": "Cayley-Dickson multiplication after four doublings with 128 products using cyclic integral formulas",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002029.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002029.lean"
+        }
+      ],
+      "catalogue": [
+        "C002029"
+      ]
+    },
+    {
+      "id": "c002035",
+      "title": "Cayley-Dickson multiplication after four doublings with 100 products using restricted quaternions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002035.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002035.lean"
+        }
+      ],
+      "catalogue": [
+        "C002035",
+        "R013356",
+        "R013357"
+      ]
+    },
+    {
+      "id": "c002042",
+      "title": "Cayley-Dickson multiplication after four doublings with 94 products using restricted and split blocks",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002042.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002042.lean"
+        }
+      ],
+      "catalogue": [
+        "C002042",
+        "R013361",
+        "R013362"
+      ]
+    },
+    {
+      "id": "c002048",
+      "title": "Cayley-Dickson multiplication after four doublings with 103 products using restricted quaternions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002048.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002048.lean"
+        }
+      ],
+      "catalogue": [
+        "C002048"
+      ]
+    },
+    {
+      "id": "c002058",
+      "title": "Cayley-Dickson multiplication after four doublings with 94 products using paired directions",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002058.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002058.lean"
+        }
+      ],
+      "catalogue": [
+        "C002058"
+      ]
+    },
+    {
+      "id": "c002068",
+      "title": "Cayley-Dickson multiplication after four doublings with 116 products using paired complex directions",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002068.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002068.lean"
+        }
+      ],
+      "catalogue": [
+        "C002068",
+        "R013375"
+      ]
+    },
+    {
+      "id": "c002072",
+      "title": "Cayley-Dickson multiplication after four doublings with 152 products using cyclic integral formulas",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002072.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002072.lean"
+        }
+      ],
+      "catalogue": [
+        "C002072"
+      ]
+    },
+    {
+      "id": "c002076",
+      "title": "Cayley-Dickson multiplication after four doublings with 135 products and signed sums",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002076.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002076.lean"
+        }
+      ],
+      "catalogue": [
+        "C002076",
+        "R013377"
+      ]
+    },
+    {
+      "id": "c002101",
+      "title": "Cayley-Dickson multiplication after four doublings with 119 products and shared halvings",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002101.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002101.lean"
+        }
+      ],
+      "catalogue": [
+        "C002101",
+        "R013395"
+      ]
+    },
+    {
+      "id": "c002113",
+      "title": "Cayley-Dickson multiplication after four doublings with 106 products using paired complex directions and cross products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002113.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002113.lean"
+        }
+      ],
+      "catalogue": [
+        "C002113"
+      ]
+    },
+    {
+      "id": "c002127",
+      "title": "Cayley-Dickson multiplication after four doublings with 107 products using integral quaternion pairings",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002127.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002127.lean"
+        }
+      ],
+      "catalogue": [
+        "C002127"
+      ]
+    },
+    {
+      "id": "c002136",
+      "title": "Cayley-Dickson multiplication after four doublings with 100 products using paired complex directions and cross products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C002136.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002136.lean"
+        }
+      ],
+      "catalogue": [
+        "C002136"
+      ]
+    },
+    {
+      "id": "c002979",
+      "title": "Cayley-Dickson multiplication after three doublings with 30 products by matching quaternion terms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C002979.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002979.lean"
+        }
+      ],
+      "catalogue": [
+        "C002979",
+        "R014554",
+        "R014555"
+      ]
+    },
+    {
+      "id": "c003005",
+      "title": "Cayley-Dickson multiplication after three doublings with thirty-two products and sixty-eight dyadic gates",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003005.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003005.lean"
+        }
+      ],
+      "catalogue": [
+        "C003005",
+        "R014607"
+      ]
+    },
+    {
+      "id": "c003082",
+      "title": "Cayley-Dickson commutator after three doublings with seven final doublings",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003082.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003082.lean"
+        }
+      ],
+      "catalogue": [
+        "C003082",
+        "R014792"
+      ]
+    },
+    {
+      "id": "c003288",
+      "title": "Cayley-Dickson commutator after three doublings with balanced direct sums",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003288.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003288.lean"
+        }
+      ],
+      "catalogue": [
+        "C003288"
+      ]
+    },
+    {
+      "id": "c003317",
+      "title": "Cayley-Dickson multiplication after three doublings with 27 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003317.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003317.lean"
+        }
+      ],
+      "catalogue": [
+        "C003317"
+      ]
+    },
+    {
+      "id": "c003374",
+      "title": "Quasilinear quaternion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C003374.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003374.lean"
+        }
+      ],
+      "catalogue": [
+        "C003374"
+      ]
+    },
+    {
+      "id": "c003386",
+      "title": "Quasilinear octonion multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003386.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003386.lean"
+        }
+      ],
+      "catalogue": [
+        "C003386"
+      ]
+    },
+    {
+      "id": "c003469",
+      "title": "Cayley-Dickson multiplication after three doublings with 28 products and weighted quaternion formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003469.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003469.lean"
+        }
+      ],
+      "catalogue": [
+        "C003469"
+      ]
+    },
+    {
+      "id": "c003514",
+      "title": "Cayley-Dickson multiplication after three doublings with 36 products in coordinated quaternion bases",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003514.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003514.lean"
+        }
+      ],
+      "catalogue": [
+        "C003514"
+      ]
+    },
+    {
+      "id": "c003549",
+      "title": "Cayley-Dickson commutator after three doublings with twenty dyadic products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003549.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003549.lean"
+        }
+      ],
+      "catalogue": [
+        "C003549"
+      ]
+    },
+    {
+      "id": "c003577",
+      "title": "Cayley-Dickson multiplication after three doublings with 34 products in coordinated quaternion bases",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003577.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003577.lean"
+        }
+      ],
+      "catalogue": [
+        "C003577"
+      ]
+    },
+    {
+      "id": "c003605",
+      "title": "Cayley-Dickson multiplication after three doublings with 44 products in coordinated quaternion bases",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003605.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003605.lean"
+        }
+      ],
+      "catalogue": [
+        "C003605"
+      ]
+    },
+    {
+      "id": "c003634",
+      "title": "Cayley-Dickson commutator after three doublings with 26 products from pure quaternion restrictions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003634.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003634.lean"
+        }
+      ],
+      "catalogue": [
+        "C003634"
+      ]
+    },
+    {
+      "id": "c003789",
+      "title": "Cayley-Dickson commutator after three doublings with 24 products and 62 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003789.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003789.lean"
+        }
+      ],
+      "catalogue": [
+        "C003789"
+      ]
+    },
+    {
+      "id": "c003805",
+      "title": "Cayley-Dickson multiplication after three doublings with 30 products and weighted quaternion formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003805.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003805.lean"
+        }
+      ],
+      "catalogue": [
+        "C003805"
+      ]
+    },
+    {
+      "id": "c003820",
+      "title": "Cayley-Dickson multiplication after four doublings with 120 products using integral quaternion pairings",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C003820.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003820.lean"
+        }
+      ],
+      "catalogue": [
+        "C003820"
+      ]
+    },
+    {
+      "id": "c003859",
+      "title": "Cayley-Dickson multiplication after four doublings with 104 products using restricted quaternions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C003859.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003859.lean"
+        }
+      ],
+      "catalogue": [
+        "C003859"
+      ]
+    },
+    {
+      "id": "c003909",
+      "title": "Cayley-Dickson commutator after three doublings with 28 products and 49 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003909.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003909.lean"
+        }
+      ],
+      "catalogue": [
+        "C003909"
+      ]
+    },
+    {
+      "id": "c003924",
+      "title": "Cayley-Dickson multiplication after three doublings with 42 products in coordinated quaternion bases",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003924.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003924.lean"
+        }
+      ],
+      "catalogue": [
+        "C003924"
+      ]
+    },
+    {
+      "id": "c003986",
+      "title": "Cayley-Dickson commutator after three doublings with 25 products and 59 gates",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C003986.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003986.lean"
+        }
+      ],
+      "catalogue": [
+        "C003986"
+      ]
+    },
+    {
+      "id": "c004033",
+      "title": "Cayley-Dickson commutator after three doublings with a shared signed triple",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C004033.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004033.lean"
+        }
+      ],
+      "catalogue": [
+        "C004033"
+      ]
+    },
+    {
+      "id": "c004058",
+      "title": "Cayley-Dickson commutator after three doublings with thirteen corrections and three line directions",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C004058.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004058.lean"
+        }
+      ],
+      "catalogue": [
+        "C004058"
+      ]
+    },
+    {
+      "id": "c004136",
+      "title": "Cayley-Dickson multiplication after three doublings with 31 products by matching quaternion terms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C004136.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004136.lean"
+        }
+      ],
+      "catalogue": [
+        "C004136"
+      ]
+    },
+    {
+      "id": "c004164",
+      "title": "Cayley-Dickson commutator after three doublings with 27 products from pure quaternion restrictions",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C004164.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004164.lean"
+        }
+      ],
+      "catalogue": [
+        "C004164"
+      ]
+    },
+    {
+      "id": "c004233",
+      "title": "Cayley-Dickson multiplication after three doublings with 31 products and weighted quaternion formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C004233.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004233.lean"
+        }
+      ],
+      "catalogue": [
+        "C004233"
+      ]
+    },
+    {
+      "id": "c004327",
+      "title": "Cayley-Dickson multiplication after three doublings with 33 products in coordinated quaternion bases",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C004327.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004327.lean"
+        }
+      ],
+      "catalogue": [
+        "C004327"
+      ]
+    },
+    {
+      "id": "c004334",
+      "title": "Cayley-Dickson multiplication after three doublings with 40 products in coordinated quaternion bases",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C004334.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004334.lean"
+        }
+      ],
+      "catalogue": [
+        "C004334"
+      ]
+    },
+    {
+      "id": "c005335",
+      "title": "Cayley-Dickson norm with pairwise summation",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonNorm 3 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C005335.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005335.lean"
+        }
+      ],
+      "catalogue": [
+        "C005335"
+      ]
+    },
+    {
+      "id": "c005371",
+      "title": "Cayley-Dickson norm with pairwise summation",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{cayleyDicksonNorm 2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C005371.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005371.lean"
+        }
+      ],
+      "catalogue": [
+        "C005371"
+      ]
+    },
+    {
+      "id": "c005446",
+      "title": "Quaternion commutator with five products and three final doublings",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C005446.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005446.lean"
+        }
+      ],
+      "catalogue": [
+        "C005446"
+      ]
+    },
+    {
+      "id": "c005632",
+      "title": "Cayley-Dickson multiplication after three doublings with 43 products in coordinated quaternion bases",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C005632.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005632.lean"
+        }
+      ],
+      "catalogue": [
+        "C005632"
+      ]
+    },
+    {
+      "id": "c005635",
+      "title": "Quaternion multiplication by signed sums with 8 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C005635.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005635.lean"
+        }
+      ],
+      "catalogue": [
+        "C005635"
+      ]
+    },
+    {
+      "id": "c005762",
+      "title": "Cayley-Dickson multiplication with twelve products for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $\\texttt{arg1}$ and $\\texttt{arg2}$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R arg1 arg2}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C005762.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005762.lean"
+        }
+      ],
+      "catalogue": [
+        "C005762"
+      ]
+    },
+    {
+      "id": "c006092",
+      "title": "Cayley-Dickson multiplication after three doublings with 26 products by signed Walsh convolution",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C006092.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006092.lean"
+        }
+      ],
+      "catalogue": [
+        "C006092"
+      ]
+    },
+    {
+      "id": "c006112",
+      "title": "Quaternion multiplication by signed sums with 10 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C006112.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006112.lean"
+        }
+      ],
+      "catalogue": [
+        "C006112"
+      ]
+    },
+    {
+      "id": "c006184",
+      "title": "Cayley-Dickson multiplication after three doublings with 29 products and weighted quaternion formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C006184.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006184.lean"
+        }
+      ],
+      "catalogue": [
+        "C006184"
+      ]
+    },
+    {
+      "id": "c006389",
+      "title": "Quaternion multiplication by signed sums with 9 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C006389.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C006389.lean"
+        }
+      ],
+      "catalogue": [
+        "C006389"
+      ]
+    },
+    {
+      "id": "c009701",
+      "title": "Cayley-Dickson multiplication with eight products for n = 2",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 2 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 2 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C009701.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009701.lean"
+        }
+      ],
+      "catalogue": [
+        "C009701"
+      ]
+    },
+    {
+      "id": "c011487",
+      "title": "Cayley-Dickson multiplication with 160 products for n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C011487.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011487.lean"
+        }
+      ],
+      "catalogue": [
+        "C011487"
+      ]
+    },
+    {
+      "id": "c011488",
+      "title": "Cayley-Dickson multiplication with 178 products for n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C011488.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011488.lean"
+        }
+      ],
+      "catalogue": [
+        "C011488"
+      ]
+    },
+    {
+      "id": "c011498",
+      "title": "Cayley-Dickson multiplication with 148 products for n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C011498.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011498.lean"
+        }
+      ],
+      "catalogue": [
+        "C011498"
+      ]
+    },
+    {
+      "id": "c012321",
+      "title": "Quasilinear sedenion multiplication",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonMultiplication 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C012321.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012321.lean"
+        }
+      ],
+      "catalogue": [
+        "C012321"
+      ]
+    },
+    {
+      "id": "c012488",
+      "title": "Cayley-Dickson associator with 210 products for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$, $y$, and $z$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of three elements of $\\texttt{CayleyDicksonAlgebras 3 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R x y z}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonAssociator 3 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C012488.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012488.lean"
+        }
+      ],
+      "catalogue": [
+        "C012488",
+        "R021401",
+        "R021402"
+      ]
+    },
+    {
+      "id": "c012640",
+      "title": "Cayley-Dickson commutator with 210 products for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{CayleyDicksonAlgebras 4 R}$ in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{cayleyDicksonCommutator 4 R}$ at these inputs, in the basis $\\texttt{CayleyDicksonAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C012640.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012640.lean"
+        }
+      ],
+      "catalogue": [
+        "C012640",
+        "R021765",
+        "R021766"
+      ]
+    }
+  ]
+}

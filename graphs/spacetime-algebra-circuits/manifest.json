@@ -1,0 +1,2184 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for spacetime algebra",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000810",
+      "Circuits.C000814",
+      "Circuits.C000815",
+      "Circuits.C001163",
+      "Circuits.C001169",
+      "Circuits.C001181",
+      "Circuits.C001199",
+      "Circuits.C001226",
+      "Circuits.C001233",
+      "Circuits.C001236",
+      "Circuits.C001242",
+      "Circuits.C001249",
+      "Circuits.C001254",
+      "Circuits.C001266",
+      "Circuits.C001272",
+      "Circuits.C001278",
+      "Circuits.C001280",
+      "Circuits.C001286",
+      "Circuits.C001292",
+      "Circuits.C001298",
+      "Circuits.C001304",
+      "Circuits.C001316",
+      "Circuits.C001322",
+      "Circuits.C001328",
+      "Circuits.C001334",
+      "Circuits.C001356",
+      "Circuits.C001361",
+      "Circuits.C001366",
+      "Circuits.C001371",
+      "Circuits.C001379",
+      "Circuits.C001386",
+      "Circuits.C001389",
+      "Circuits.C001400",
+      "Circuits.C001406",
+      "Circuits.C001412",
+      "Circuits.C001419",
+      "Circuits.C001424",
+      "Circuits.C001428",
+      "Circuits.C001433",
+      "Circuits.C001439",
+      "Circuits.C001442",
+      "Circuits.C001451",
+      "Circuits.C001456",
+      "Circuits.C001462",
+      "Circuits.C001468",
+      "Circuits.C001491",
+      "Circuits.C001496",
+      "Circuits.C001500",
+      "Circuits.C001503",
+      "Circuits.C001509",
+      "Circuits.C001523",
+      "Circuits.C001527",
+      "Circuits.C001536",
+      "Circuits.C001540",
+      "Circuits.C001558",
+      "Circuits.C001564",
+      "Circuits.C001567",
+      "Circuits.C001573",
+      "Circuits.C001583",
+      "Circuits.C001588",
+      "Circuits.C001594",
+      "Circuits.C001602",
+      "Circuits.C001617",
+      "Circuits.C001624",
+      "Circuits.C001631",
+      "Circuits.C001635",
+      "Circuits.C001653",
+      "Circuits.C001658",
+      "Circuits.C001668",
+      "Circuits.C001674",
+      "Circuits.C001693",
+      "Circuits.C001699",
+      "Circuits.C001705",
+      "Circuits.C001711",
+      "Circuits.C001723",
+      "Circuits.C001730",
+      "Circuits.C001736",
+      "Circuits.C001741",
+      "Circuits.C001747",
+      "Circuits.C001752",
+      "Circuits.C001758",
+      "Circuits.C001764",
+      "Circuits.C001787",
+      "Circuits.C001795",
+      "Circuits.C001801",
+      "Circuits.C001808",
+      "Circuits.C001821",
+      "Circuits.C001826",
+      "Circuits.C001832",
+      "Circuits.C001839",
+      "Circuits.C001846",
+      "Circuits.C001851",
+      "Circuits.C001859",
+      "Circuits.C001864",
+      "Circuits.C001875",
+      "Circuits.C001880",
+      "Circuits.C001884",
+      "Circuits.C001890",
+      "Circuits.C001902",
+      "Circuits.C001907",
+      "Circuits.C001914",
+      "Circuits.C001918",
+      "Circuits.C001924",
+      "Circuits.C001939",
+      "Circuits.C001945",
+      "Circuits.C001951",
+      "Circuits.C001956",
+      "Circuits.C001962",
+      "Circuits.C001968",
+      "Circuits.C001972",
+      "Circuits.C001978",
+      "Circuits.C001985",
+      "Circuits.C001992",
+      "Circuits.C001999",
+      "Circuits.C002002",
+      "Circuits.C002027",
+      "Circuits.C002033",
+      "Circuits.C002038",
+      "Circuits.C002043",
+      "Circuits.C002055",
+      "Circuits.C002060",
+      "Circuits.C002066",
+      "Circuits.C002071",
+      "Circuits.C002079",
+      "Circuits.C002087",
+      "Circuits.C002093",
+      "Circuits.C002099",
+      "Circuits.C003737",
+      "Circuits.C003752",
+      "Circuits.C003765",
+      "Circuits.C003788",
+      "Circuits.C003809",
+      "Circuits.C005006",
+      "Circuits.C005029",
+      "Circuits.C011777",
+      "Circuits.C011788",
+      "Circuits.C011789",
+      "Circuits.C011797",
+      "Circuits.C011798"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000810",
+      "title": "Direct spacetime algebra product",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C000810.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000810.lean"
+        }
+      ],
+      "catalogue": [
+        "C000810",
+        "R011458",
+        "R011459",
+        "R011460"
+      ]
+    },
+    {
+      "id": "c000814",
+      "title": "Direct spacetime algebra squaring",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000814.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000814.lean"
+        }
+      ],
+      "catalogue": [
+        "C000814",
+        "R011470",
+        "R011471",
+        "R011472"
+      ]
+    },
+    {
+      "id": "c000815",
+      "title": "Direct spacetime algebra squared norm",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000815.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000815.lean"
+        }
+      ],
+      "catalogue": [
+        "C000815",
+        "R011473",
+        "R011474",
+        "R011475"
+      ]
+    },
+    {
+      "id": "c001163",
+      "title": "Spacetime algebra reversion with zero products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraReversion R}$ at this input, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001163.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001163.lean"
+        }
+      ],
+      "catalogue": [
+        "C001163",
+        "R012028",
+        "R012029",
+        "R012030"
+      ]
+    },
+    {
+      "id": "c001169",
+      "title": "Spacetime algebra outer product with 81 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001169.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001169.lean"
+        }
+      ],
+      "catalogue": [
+        "C001169",
+        "R012042",
+        "R012043",
+        "R012044",
+        "R012045"
+      ]
+    },
+    {
+      "id": "c001181",
+      "title": "Spacetime algebra inner product with 146 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001181.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001181.lean"
+        }
+      ],
+      "catalogue": [
+        "C001181",
+        "R012065",
+        "R012066",
+        "R012067",
+        "R012068"
+      ]
+    },
+    {
+      "id": "c001199",
+      "title": "Spacetime algebra rotor sandwich product with 64 products",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001199.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001199.lean"
+        }
+      ],
+      "catalogue": [
+        "C001199",
+        "R012120",
+        "R012121",
+        "R012122"
+      ]
+    },
+    {
+      "id": "c001226",
+      "title": "Quaternion matrix multiplication for the spacetime algebra with 64 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001226.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001226.lean"
+        }
+      ],
+      "catalogue": [
+        "C001226",
+        "R012187",
+        "R012188",
+        "R012189",
+        "R012190"
+      ]
+    },
+    {
+      "id": "c001233",
+      "title": "Quaternion matrix multiplication for the spacetime algebra with 56 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001233.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001233.lean"
+        }
+      ],
+      "catalogue": [
+        "C001233",
+        "R012197",
+        "R012198"
+      ]
+    },
+    {
+      "id": "c001236",
+      "title": "Integral spacetime algebra multiplication with 64 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001236.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001236.lean"
+        }
+      ],
+      "catalogue": [
+        "C001236",
+        "R012202",
+        "R012203",
+        "R012204",
+        "R012205"
+      ]
+    },
+    {
+      "id": "c001242",
+      "title": "Integral spacetime algebra multiplication with 96 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001242.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001242.lean"
+        }
+      ],
+      "catalogue": [
+        "C001242",
+        "R012219",
+        "R012220"
+      ]
+    },
+    {
+      "id": "c001249",
+      "title": "Spacetime algebra squaring with 42 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001249.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001249.lean"
+        }
+      ],
+      "catalogue": [
+        "C001249",
+        "R012226",
+        "R012227"
+      ]
+    },
+    {
+      "id": "c001254",
+      "title": "Spacetime algebra squaring with 46 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001254.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001254.lean"
+        }
+      ],
+      "catalogue": [
+        "C001254",
+        "R012232",
+        "R012233"
+      ]
+    },
+    {
+      "id": "c001266",
+      "title": "Spacetime algebra squaring with 68 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001266.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001266.lean"
+        }
+      ],
+      "catalogue": [
+        "C001266",
+        "R012260"
+      ]
+    },
+    {
+      "id": "c001272",
+      "title": "Spacetime rotor sandwich with 30 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001272.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001272.lean"
+        }
+      ],
+      "catalogue": [
+        "C001272",
+        "R012268",
+        "R012269",
+        "R012270"
+      ]
+    },
+    {
+      "id": "c001278",
+      "title": "Integral spacetime rotor sandwich with 40 products",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001278.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001278.lean"
+        }
+      ],
+      "catalogue": [
+        "C001278",
+        "R012277",
+        "R012278"
+      ]
+    },
+    {
+      "id": "c001280",
+      "title": "Spacetime squared norm with 8 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001280.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001280.lean"
+        }
+      ],
+      "catalogue": [
+        "C001280",
+        "R012279"
+      ]
+    },
+    {
+      "id": "c001286",
+      "title": "Spacetime squared norm on the unit sphere from its negative terms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 + x 8 \\^{} 2 + x 9 \\^{} 2 + x 10 \\^{} 2 + x 11 \\^{} 2 + x 12 \\^{} 2 + x 13 \\^{} 2 + x 14 \\^{} 2 + x 15 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001286.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001286.lean"
+        }
+      ],
+      "catalogue": [
+        "C001286",
+        "R012288",
+        "R012289",
+        "R012290"
+      ]
+    },
+    {
+      "id": "c001292",
+      "title": "Spacetime outer product with 56 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001292.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001292.lean"
+        }
+      ],
+      "catalogue": [
+        "C001292",
+        "R012302",
+        "R012303"
+      ]
+    },
+    {
+      "id": "c001298",
+      "title": "Spacetime inner product with 81 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001298.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001298.lean"
+        }
+      ],
+      "catalogue": [
+        "C001298",
+        "R012313",
+        "R012314"
+      ]
+    },
+    {
+      "id": "c001304",
+      "title": "Spacetime algebra squaring on the unit sphere with 66 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$, such that $\\texttt{x 0 \\^{} 2 + x 1 \\^{} 2 + x 2 \\^{} 2 + x 3 \\^{} 2 + x 4 \\^{} 2 + x 5 \\^{} 2 + x 6 \\^{} 2 + x 7 \\^{} 2 + x 8 \\^{} 2 + x 9 \\^{} 2 + x 10 \\^{} 2 + x 11 \\^{} 2 + x 12 \\^{} 2 + x 13 \\^{} 2 + x 14 \\^{} 2 + x 15 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001304.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001304.lean"
+        }
+      ],
+      "catalogue": [
+        "C001304",
+        "R012326",
+        "R012327",
+        "R012328"
+      ]
+    },
+    {
+      "id": "c001316",
+      "title": "Quaternion matrix multiplication for the spacetime algebra with 96 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001316.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001316.lean"
+        }
+      ],
+      "catalogue": [
+        "C001316",
+        "R012350"
+      ]
+    },
+    {
+      "id": "c001322",
+      "title": "Spacetime rotor sandwich with 40 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001322.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001322.lean"
+        }
+      ],
+      "catalogue": [
+        "C001322",
+        "R012360",
+        "R012361"
+      ]
+    },
+    {
+      "id": "c001328",
+      "title": "Spacetime algebra squaring with 68 products with shared doubling",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001328.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001328.lean"
+        }
+      ],
+      "catalogue": [
+        "C001328",
+        "R012375"
+      ]
+    },
+    {
+      "id": "c001334",
+      "title": "Spacetime algebra squaring by shared projection with 65 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001334.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001334.lean"
+        }
+      ],
+      "catalogue": [
+        "C001334",
+        "R012384"
+      ]
+    },
+    {
+      "id": "c001356",
+      "title": "Spacetime multiplication with eight scalar multiplications by a half",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001356.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001356.lean"
+        }
+      ],
+      "catalogue": [
+        "C001356",
+        "R012425"
+      ]
+    },
+    {
+      "id": "c001361",
+      "title": "Integral spacetime algebra multiplication with 128 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001361.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001361.lean"
+        }
+      ],
+      "catalogue": [
+        "C001361"
+      ]
+    },
+    {
+      "id": "c001366",
+      "title": "Integral spacetime algebra multiplication with 80 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001366.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001366.lean"
+        }
+      ],
+      "catalogue": [
+        "C001366"
+      ]
+    },
+    {
+      "id": "c001371",
+      "title": "Integral spacetime multiplication with 100 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001371.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001371.lean"
+        }
+      ],
+      "catalogue": [
+        "C001371"
+      ]
+    },
+    {
+      "id": "c001379",
+      "title": "Integral spacetime multiplication with 120 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001379.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001379.lean"
+        }
+      ],
+      "catalogue": [
+        "C001379"
+      ]
+    },
+    {
+      "id": "c001386",
+      "title": "Spacetime multiplication with 56 products and shared Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001386.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001386.lean"
+        }
+      ],
+      "catalogue": [
+        "C001386"
+      ]
+    },
+    {
+      "id": "c001389",
+      "title": "Integral spacetime multiplication with 104 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001389.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001389.lean"
+        }
+      ],
+      "catalogue": [
+        "C001389"
+      ]
+    },
+    {
+      "id": "c001400",
+      "title": "Integral spacetime multiplication with 80 products and shared intermediate forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001400.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001400.lean"
+        }
+      ],
+      "catalogue": [
+        "C001400",
+        "R012498"
+      ]
+    },
+    {
+      "id": "c001406",
+      "title": "Integral spacetime multiplication with 64 products and shared intermediate forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001406.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001406.lean"
+        }
+      ],
+      "catalogue": [
+        "C001406"
+      ]
+    },
+    {
+      "id": "c001412",
+      "title": "Integral spacetime multiplication with 108 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001412.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001412.lean"
+        }
+      ],
+      "catalogue": [
+        "C001412"
+      ]
+    },
+    {
+      "id": "c001419",
+      "title": "Integral spacetime multiplication with 72 products using five split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001419.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001419.lean"
+        }
+      ],
+      "catalogue": [
+        "C001419",
+        "R012537"
+      ]
+    },
+    {
+      "id": "c001424",
+      "title": "Integral spacetime multiplication with 112 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001424.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001424.lean"
+        }
+      ],
+      "catalogue": [
+        "C001424"
+      ]
+    },
+    {
+      "id": "c001428",
+      "title": "Integral spacetime multiplication with 116 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001428.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001428.lean"
+        }
+      ],
+      "catalogue": [
+        "C001428"
+      ]
+    },
+    {
+      "id": "c001433",
+      "title": "Integral spacetime multiplication with 108 products using five split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001433.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001433.lean"
+        }
+      ],
+      "catalogue": [
+        "C001433",
+        "R012558"
+      ]
+    },
+    {
+      "id": "c001439",
+      "title": "Spacetime squared norm with 9 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001439.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001439.lean"
+        }
+      ],
+      "catalogue": [
+        "C001439"
+      ]
+    },
+    {
+      "id": "c001442",
+      "title": "Spacetime squared norm with 10 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001442.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001442.lean"
+        }
+      ],
+      "catalogue": [
+        "C001442"
+      ]
+    },
+    {
+      "id": "c001451",
+      "title": "Spacetime squared norm with 11 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001451.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001451.lean"
+        }
+      ],
+      "catalogue": [
+        "C001451"
+      ]
+    },
+    {
+      "id": "c001456",
+      "title": "Integral spacetime multiplication with 64 products using shared split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001456.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001456.lean"
+        }
+      ],
+      "catalogue": [
+        "C001456"
+      ]
+    },
+    {
+      "id": "c001462",
+      "title": "Spacetime multiplication with 63 products and shared Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001462.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001462.lean"
+        }
+      ],
+      "catalogue": [
+        "C001462"
+      ]
+    },
+    {
+      "id": "c001468",
+      "title": "Spacetime multiplication with 62 products and shared Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001468.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001468.lean"
+        }
+      ],
+      "catalogue": [
+        "C001468"
+      ]
+    },
+    {
+      "id": "c001491",
+      "title": "Spacetime multiplication with 61 products and shared Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001491.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001491.lean"
+        }
+      ],
+      "catalogue": [
+        "C001491"
+      ]
+    },
+    {
+      "id": "c001496",
+      "title": "Quaternion matrix multiplication for the spacetime algebra with 72 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001496.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001496.lean"
+        }
+      ],
+      "catalogue": [
+        "C001496"
+      ]
+    },
+    {
+      "id": "c001500",
+      "title": "Quaternion matrix multiplication for the spacetime algebra with 80 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001500.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001500.lean"
+        }
+      ],
+      "catalogue": [
+        "C001500"
+      ]
+    },
+    {
+      "id": "c001503",
+      "title": "Spacetime multiplication with 56 products and direct Winograd differences",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001503.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001503.lean"
+        }
+      ],
+      "catalogue": [
+        "C001503"
+      ]
+    },
+    {
+      "id": "c001509",
+      "title": "Quaternion matrix multiplication for the spacetime algebra with 88 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001509.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001509.lean"
+        }
+      ],
+      "catalogue": [
+        "C001509"
+      ]
+    },
+    {
+      "id": "c001523",
+      "title": "Integral spacetime multiplication with 108 products and no separate negations",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001523.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001523.lean"
+        }
+      ],
+      "catalogue": [
+        "C001523"
+      ]
+    },
+    {
+      "id": "c001527",
+      "title": "Spacetime multiplication with 57 products and direct Winograd differences",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001527.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001527.lean"
+        }
+      ],
+      "catalogue": [
+        "C001527"
+      ]
+    },
+    {
+      "id": "c001536",
+      "title": "Spacetime multiplication with 58 products and direct Winograd differences",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001536.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001536.lean"
+        }
+      ],
+      "catalogue": [
+        "C001536"
+      ]
+    },
+    {
+      "id": "c001540",
+      "title": "Spacetime multiplication with 59 products and direct Winograd differences",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001540.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001540.lean"
+        }
+      ],
+      "catalogue": [
+        "C001540"
+      ]
+    },
+    {
+      "id": "c001558",
+      "title": "Integral spacetime rotor sandwich with 48 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001558.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001558.lean"
+        }
+      ],
+      "catalogue": [
+        "C001558",
+        "R012840"
+      ]
+    },
+    {
+      "id": "c001564",
+      "title": "Integral spacetime multiplication with 85 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001564.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001564.lean"
+        }
+      ],
+      "catalogue": [
+        "C001564"
+      ]
+    },
+    {
+      "id": "c001567",
+      "title": "Integral spacetime multiplication with 71 products using shared split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001567.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001567.lean"
+        }
+      ],
+      "catalogue": [
+        "C001567"
+      ]
+    },
+    {
+      "id": "c001573",
+      "title": "Integral spacetime multiplication with 89 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001573.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001573.lean"
+        }
+      ],
+      "catalogue": [
+        "C001573"
+      ]
+    },
+    {
+      "id": "c001583",
+      "title": "Spacetime rotor sandwich with one halving",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001583.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001583.lean"
+        }
+      ],
+      "catalogue": [
+        "C001583",
+        "R012886"
+      ]
+    },
+    {
+      "id": "c001588",
+      "title": "Spacetime algebra multiplication with 92 products using two quaternion formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001588.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001588.lean"
+        }
+      ],
+      "catalogue": [
+        "C001588"
+      ]
+    },
+    {
+      "id": "c001594",
+      "title": "Spacetime algebra multiplication with 94 products using two quaternion formulas",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001594.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001594.lean"
+        }
+      ],
+      "catalogue": [
+        "C001594"
+      ]
+    },
+    {
+      "id": "c001602",
+      "title": "Integral spacetime multiplication with 87 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001602.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001602.lean"
+        }
+      ],
+      "catalogue": [
+        "C001602"
+      ]
+    },
+    {
+      "id": "c001617",
+      "title": "Integral spacetime multiplication with 93 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001617.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001617.lean"
+        }
+      ],
+      "catalogue": [
+        "C001617"
+      ]
+    },
+    {
+      "id": "c001624",
+      "title": "Integral spacetime multiplication with 98 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001624.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001624.lean"
+        }
+      ],
+      "catalogue": [
+        "C001624"
+      ]
+    },
+    {
+      "id": "c001631",
+      "title": "Spacetime inner product with shared diagonal sums",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001631.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001631.lean"
+        }
+      ],
+      "catalogue": [
+        "C001631"
+      ]
+    },
+    {
+      "id": "c001635",
+      "title": "Integral spacetime multiplication with 101 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001635.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001635.lean"
+        }
+      ],
+      "catalogue": [
+        "C001635"
+      ]
+    },
+    {
+      "id": "c001653",
+      "title": "Integral spacetime multiplication with 103 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001653.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001653.lean"
+        }
+      ],
+      "catalogue": [
+        "C001653"
+      ]
+    },
+    {
+      "id": "c001658",
+      "title": "Integral spacetime multiplication with 106 products using nine quaternion blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001658.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001658.lean"
+        }
+      ],
+      "catalogue": [
+        "C001658"
+      ]
+    },
+    {
+      "id": "c001668",
+      "title": "Integral spacetime multiplication with 70 products using shared split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001668.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001668.lean"
+        }
+      ],
+      "catalogue": [
+        "C001668"
+      ]
+    },
+    {
+      "id": "c001674",
+      "title": "Integral spacetime multiplication with 69 products using shared split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001674.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001674.lean"
+        }
+      ],
+      "catalogue": [
+        "C001674"
+      ]
+    },
+    {
+      "id": "c001693",
+      "title": "Integral spacetime multiplication with 68 products using shared split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001693.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001693.lean"
+        }
+      ],
+      "catalogue": [
+        "C001693"
+      ]
+    },
+    {
+      "id": "c001699",
+      "title": "Integral spacetime multiplication with 66 products using shared split-quaternion forms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001699.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001699.lean"
+        }
+      ],
+      "catalogue": [
+        "C001699"
+      ]
+    },
+    {
+      "id": "c001705",
+      "title": "Integral spacetime multiplication with 115 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001705.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001705.lean"
+        }
+      ],
+      "catalogue": [
+        "C001705"
+      ]
+    },
+    {
+      "id": "c001711",
+      "title": "Integral spacetime multiplication with 119 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001711.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001711.lean"
+        }
+      ],
+      "catalogue": [
+        "C001711"
+      ]
+    },
+    {
+      "id": "c001723",
+      "title": "Integral spacetime multiplication with 127 products in mixed blocks",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001723.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001723.lean"
+        }
+      ],
+      "catalogue": [
+        "C001723"
+      ]
+    },
+    {
+      "id": "c001730",
+      "title": "Spacetime multiplication with 60 products and shared Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001730.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001730.lean"
+        }
+      ],
+      "catalogue": [
+        "C001730"
+      ]
+    },
+    {
+      "id": "c001736",
+      "title": "Spacetime squared norm with 12 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001736.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001736.lean"
+        }
+      ],
+      "catalogue": [
+        "C001736"
+      ]
+    },
+    {
+      "id": "c001741",
+      "title": "Spacetime squared norm with 13 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001741.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001741.lean"
+        }
+      ],
+      "catalogue": [
+        "C001741"
+      ]
+    },
+    {
+      "id": "c001747",
+      "title": "Spacetime squared norm with 14 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001747.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001747.lean"
+        }
+      ],
+      "catalogue": [
+        "C001747"
+      ]
+    },
+    {
+      "id": "c001752",
+      "title": "Spacetime squared norm with 15 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaredNorm R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001752.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001752.lean"
+        }
+      ],
+      "catalogue": [
+        "C001752"
+      ]
+    },
+    {
+      "id": "c001758",
+      "title": "Spacetime rotor sandwich with 31 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001758.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001758.lean"
+        }
+      ],
+      "catalogue": [
+        "C001758"
+      ]
+    },
+    {
+      "id": "c001764",
+      "title": "Spacetime rotor sandwich with 32 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001764.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001764.lean"
+        }
+      ],
+      "catalogue": [
+        "C001764"
+      ]
+    },
+    {
+      "id": "c001787",
+      "title": "Spacetime multiplication with 64 products and shared intermediate sums",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001787.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001787.lean"
+        }
+      ],
+      "catalogue": [
+        "C001787"
+      ]
+    },
+    {
+      "id": "c001795",
+      "title": "Integral spacetime multiplication with 71 products using reordered transforms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001795.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001795.lean"
+        }
+      ],
+      "catalogue": [
+        "C001795"
+      ]
+    },
+    {
+      "id": "c001801",
+      "title": "Integral spacetime multiplication with 70 products using reordered transforms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001801.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001801.lean"
+        }
+      ],
+      "catalogue": [
+        "C001801"
+      ]
+    },
+    {
+      "id": "c001808",
+      "title": "Integral spacetime multiplication with 69 products using reordered transforms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001808.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001808.lean"
+        }
+      ],
+      "catalogue": [
+        "C001808"
+      ]
+    },
+    {
+      "id": "c001821",
+      "title": "Integral spacetime multiplication with 68 products using reordered transforms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001821.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001821.lean"
+        }
+      ],
+      "catalogue": [
+        "C001821"
+      ]
+    },
+    {
+      "id": "c001826",
+      "title": "Spacetime multiplication with paired transforms of quaternion matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001826.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001826.lean"
+        }
+      ],
+      "catalogue": [
+        "C001826",
+        "R013186"
+      ]
+    },
+    {
+      "id": "c001832",
+      "title": "Integral spacetime multiplication with 67 products using reordered transforms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001832.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001832.lean"
+        }
+      ],
+      "catalogue": [
+        "C001832"
+      ]
+    },
+    {
+      "id": "c001839",
+      "title": "Spacetime rotor sandwich with 34 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001839.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001839.lean"
+        }
+      ],
+      "catalogue": [
+        "C001839"
+      ]
+    },
+    {
+      "id": "c001846",
+      "title": "Spacetime rotor sandwich with 35 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001846.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001846.lean"
+        }
+      ],
+      "catalogue": [
+        "C001846"
+      ]
+    },
+    {
+      "id": "c001851",
+      "title": "Spacetime multiplication with 63 products using paired transforms and Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001851.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001851.lean"
+        }
+      ],
+      "catalogue": [
+        "C001851"
+      ]
+    },
+    {
+      "id": "c001859",
+      "title": "Spacetime multiplication with 62 products using paired transforms and Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001859.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001859.lean"
+        }
+      ],
+      "catalogue": [
+        "C001859"
+      ]
+    },
+    {
+      "id": "c001864",
+      "title": "Spacetime multiplication with 61 products using paired transforms and Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001864.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001864.lean"
+        }
+      ],
+      "catalogue": [
+        "C001864"
+      ]
+    },
+    {
+      "id": "c001875",
+      "title": "Spacetime multiplication with 60 products using paired transforms and Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001875.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001875.lean"
+        }
+      ],
+      "catalogue": [
+        "C001875"
+      ]
+    },
+    {
+      "id": "c001880",
+      "title": "Spacetime multiplication with 59 products using paired transforms and Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C001880.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001880.lean"
+        }
+      ],
+      "catalogue": [
+        "C001880"
+      ]
+    },
+    {
+      "id": "c001884",
+      "title": "Spacetime rotor sandwich with 36 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001884.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001884.lean"
+        }
+      ],
+      "catalogue": [
+        "C001884"
+      ]
+    },
+    {
+      "id": "c001890",
+      "title": "Spacetime rotor sandwich with 38 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001890.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001890.lean"
+        }
+      ],
+      "catalogue": [
+        "C001890"
+      ]
+    },
+    {
+      "id": "c001902",
+      "title": "Integral spacetime rotor sandwich with two complex dot products",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001902.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001902.lean"
+        }
+      ],
+      "catalogue": [
+        "C001902",
+        "R013253",
+        "R013254",
+        "R013255"
+      ]
+    },
+    {
+      "id": "c001907",
+      "title": "Integral spacetime rotor sandwich with 32 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001907.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001907.lean"
+        }
+      ],
+      "catalogue": [
+        "C001907",
+        "R013258",
+        "R013259"
+      ]
+    },
+    {
+      "id": "c001914",
+      "title": "Integral spacetime rotor sandwich with 38 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001914.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001914.lean"
+        }
+      ],
+      "catalogue": [
+        "C001914",
+        "R013268"
+      ]
+    },
+    {
+      "id": "c001918",
+      "title": "Integral spacetime rotor sandwich with a shared complex difference",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001918.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001918.lean"
+        }
+      ],
+      "catalogue": [
+        "C001918"
+      ]
+    },
+    {
+      "id": "c001924",
+      "title": "Integral spacetime rotor sandwich with 36 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001924.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001924.lean"
+        }
+      ],
+      "catalogue": [
+        "C001924"
+      ]
+    },
+    {
+      "id": "c001939",
+      "title": "Integral spacetime rotor sandwich with 34 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001939.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001939.lean"
+        }
+      ],
+      "catalogue": [
+        "C001939"
+      ]
+    },
+    {
+      "id": "c001945",
+      "title": "Integral spacetime rotor sandwich with 40 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001945.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001945.lean"
+        }
+      ],
+      "catalogue": [
+        "C001945"
+      ]
+    },
+    {
+      "id": "c001951",
+      "title": "Integral spacetime rotor sandwich with 30 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001951.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001951.lean"
+        }
+      ],
+      "catalogue": [
+        "C001951"
+      ]
+    },
+    {
+      "id": "c001956",
+      "title": "Integral spacetime rotor sandwich with 29 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001956.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001956.lean"
+        }
+      ],
+      "catalogue": [
+        "C001956"
+      ]
+    },
+    {
+      "id": "c001962",
+      "title": "Integral spacetime rotor sandwich with 31 products in two Hermitian representations",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001962.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001962.lean"
+        }
+      ],
+      "catalogue": [
+        "C001962"
+      ]
+    },
+    {
+      "id": "c001968",
+      "title": "Spacetime rotor sandwich with 39 products using Hermitian matrices",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001968.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001968.lean"
+        }
+      ],
+      "catalogue": [
+        "C001968"
+      ]
+    },
+    {
+      "id": "c001972",
+      "title": "Integral spacetime rotor sandwich with 42 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001972.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001972.lean"
+        }
+      ],
+      "catalogue": [
+        "C001972"
+      ]
+    },
+    {
+      "id": "c001978",
+      "title": "Integral spacetime rotor sandwich with 43 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001978.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001978.lean"
+        }
+      ],
+      "catalogue": [
+        "C001978"
+      ]
+    },
+    {
+      "id": "c001985",
+      "title": "Integral spacetime rotor sandwich with 44 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001985.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001985.lean"
+        }
+      ],
+      "catalogue": [
+        "C001985"
+      ]
+    },
+    {
+      "id": "c001992",
+      "title": "Integral spacetime rotor sandwich with 46 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001992.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001992.lean"
+        }
+      ],
+      "catalogue": [
+        "C001992"
+      ]
+    },
+    {
+      "id": "c001999",
+      "title": "Integral spacetime rotor sandwich with 47 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C001999.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001999.lean"
+        }
+      ],
+      "catalogue": [
+        "C001999"
+      ]
+    },
+    {
+      "id": "c002002",
+      "title": "Integral spacetime rotor sandwich with 50 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002002.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002002.lean"
+        }
+      ],
+      "catalogue": [
+        "C002002"
+      ]
+    },
+    {
+      "id": "c002027",
+      "title": "Integral spacetime rotor sandwich with 52 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002027.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002027.lean"
+        }
+      ],
+      "catalogue": [
+        "C002027"
+      ]
+    },
+    {
+      "id": "c002033",
+      "title": "Integral spacetime rotor sandwich with 53 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002033.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002033.lean"
+        }
+      ],
+      "catalogue": [
+        "C002033"
+      ]
+    },
+    {
+      "id": "c002038",
+      "title": "Integral spacetime rotor sandwich with 54 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002038.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002038.lean"
+        }
+      ],
+      "catalogue": [
+        "C002038"
+      ]
+    },
+    {
+      "id": "c002043",
+      "title": "Integral spacetime rotor sandwich with 55 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002043.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002043.lean"
+        }
+      ],
+      "catalogue": [
+        "C002043"
+      ]
+    },
+    {
+      "id": "c002055",
+      "title": "Integral spacetime rotor sandwich with 56 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002055.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002055.lean"
+        }
+      ],
+      "catalogue": [
+        "C002055"
+      ]
+    },
+    {
+      "id": "c002060",
+      "title": "Integral spacetime rotor sandwich with 58 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002060.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002060.lean"
+        }
+      ],
+      "catalogue": [
+        "C002060"
+      ]
+    },
+    {
+      "id": "c002066",
+      "title": "Integral spacetime rotor sandwich with 59 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002066.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002066.lean"
+        }
+      ],
+      "catalogue": [
+        "C002066"
+      ]
+    },
+    {
+      "id": "c002071",
+      "title": "Integral spacetime rotor sandwich with 60 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002071.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002071.lean"
+        }
+      ],
+      "catalogue": [
+        "C002071"
+      ]
+    },
+    {
+      "id": "c002079",
+      "title": "Integral spacetime rotor sandwich with 62 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002079.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002079.lean"
+        }
+      ],
+      "catalogue": [
+        "C002079"
+      ]
+    },
+    {
+      "id": "c002087",
+      "title": "Integral spacetime rotor sandwich with 63 products using selected coordinate pairs",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C002087.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002087.lean"
+        }
+      ],
+      "catalogue": [
+        "C002087"
+      ]
+    },
+    {
+      "id": "c002093",
+      "title": "Spacetime multiplication with 57 products and shared Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C002093.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002093.lean"
+        }
+      ],
+      "catalogue": [
+        "C002093"
+      ]
+    },
+    {
+      "id": "c002099",
+      "title": "Spacetime multiplication with 58 products and shared Winograd sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C002099.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002099.lean"
+        }
+      ],
+      "catalogue": [
+        "C002099"
+      ]
+    },
+    {
+      "id": "c003737",
+      "title": "Spacetime algebra squaring in 43 products with paired diagonal sums",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003737.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003737.lean"
+        }
+      ],
+      "catalogue": [
+        "C003737",
+        "R015536"
+      ]
+    },
+    {
+      "id": "c003752",
+      "title": "Spacetime outer product in 54 products by a weighted cycle",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C003752.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003752.lean"
+        }
+      ],
+      "catalogue": [
+        "C003752",
+        "R015545",
+        "R015546"
+      ]
+    },
+    {
+      "id": "c003765",
+      "title": "Spacetime inner product in 71 products using two three-generator subspaces",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C003765.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003765.lean"
+        }
+      ],
+      "catalogue": [
+        "C003765",
+        "R015557",
+        "R015558"
+      ]
+    },
+    {
+      "id": "c003788",
+      "title": "Spacetime outer product in 53 products by a weighted sum",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraOuterProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C003788.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003788.lean"
+        }
+      ],
+      "catalogue": [
+        "C003788",
+        "R015576"
+      ]
+    },
+    {
+      "id": "c003809",
+      "title": "Spacetime squaring with 60 products and grouped rotation terms",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{spacetimeAlgebraSquaring R k}$ evaluated at $x$.",
+      "statement": "Circuits.C003809.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003809.lean"
+        }
+      ],
+      "catalogue": [
+        "C003809"
+      ]
+    },
+    {
+      "id": "c005006",
+      "title": "Spacetime algebra inner product with 126 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraInnerProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C005006.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005006.lean"
+        }
+      ],
+      "catalogue": [
+        "C005006",
+        "R016575",
+        "R016576"
+      ]
+    },
+    {
+      "id": "c005029",
+      "title": "Integral spacetime rotor sandwich with one diagonal and three spatial coordinates",
+      "informal": "Let $R$ be a commutative ring, and let $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{1, \\textbackslash{}gamma\\_\\{01\\}, ..., \\textbackslash{}gamma\\_\\{0123\\}}$, and let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be coordinates in the basis $\\texttt{\\textbackslash{}gamma\\_0, \\textbackslash{}gamma\\_1, \\textbackslash{}gamma\\_2, \\textbackslash{}gamma\\_3}$. Then output $k$ of $\\texttt{program R v x}$ is the polynomial $\\texttt{spacetimeAlgebraRotorSandwichProduct R k}$ evaluated at the coordinates of $v$ followed by those of $x$.",
+      "statement": "Circuits.C005029.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C005029.lean"
+        }
+      ],
+      "catalogue": [
+        "C005029",
+        "R016601",
+        "R016602"
+      ]
+    },
+    {
+      "id": "c011777",
+      "title": "Spacetime algebra product with 112 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C011777.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011777.lean"
+        }
+      ],
+      "catalogue": [
+        "C011777"
+      ]
+    },
+    {
+      "id": "c011788",
+      "title": "Spacetime algebra product with 88 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C011788.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011788.lean"
+        }
+      ],
+      "catalogue": [
+        "C011788"
+      ]
+    },
+    {
+      "id": "c011789",
+      "title": "Spacetime algebra product with 92 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C011789.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011789.lean"
+        }
+      ],
+      "catalogue": [
+        "C011789"
+      ]
+    },
+    {
+      "id": "c011797",
+      "title": "Spacetime algebra product with 88 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C011797.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011797.lean"
+        }
+      ],
+      "catalogue": [
+        "C011797"
+      ]
+    },
+    {
+      "id": "c011798",
+      "title": "Spacetime algebra product with 88 products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{spacetimeAlgebraProduct R}$ at these inputs, in the basis $\\texttt{SpacetimeAlgebra.basis R}$.",
+      "statement": "Circuits.C011798.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011798.lean"
+        }
+      ],
+      "catalogue": [
+        "C011798"
+      ]
+    }
+  ]
+}

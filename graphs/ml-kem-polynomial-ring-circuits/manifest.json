@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for ml kem polynomial ring",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012473",
+      "Circuits.C012480",
+      "Circuits.C012630"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012473",
+      "title": "ML-KEM ring multiplication with 65536 products",
+      "informal": "Let $f$ and $g$ in $\\texttt{Fin 256 }\\to \\texttt{ ZMod 3329}$ be the coordinates of two elements of $\\texttt{MlKemPolynomialRing}$ in the basis $\\texttt{MlKemPolynomialRing.basis}$. Then output $k$ of $\\texttt{program (ZMod 3329) f g}$ is coordinate $k$ of the value of $\\texttt{mlKemRingMultiplication}$ at these inputs, in the basis $\\texttt{MlKemPolynomialRing.basis}$.",
+      "statement": "Circuits.C012473.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012473.lean"
+        }
+      ],
+      "catalogue": [
+        "C012473",
+        "R021387",
+        "R021388",
+        "R021389"
+      ]
+    },
+    {
+      "id": "c012480",
+      "title": "ML-KEM NTT-domain multiplication with 512 products",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 256 }\\to \\texttt{ ZMod 3329}$ be coordinates. Then output $k$ of $\\texttt{program (ZMod 3329) x y}$ is coordinate $k$ of the value of $\\texttt{mlKemNttDomainMultiplication}$ at these inputs.",
+      "statement": "Circuits.C012480.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012480.lean"
+        }
+      ],
+      "catalogue": [
+        "C012480",
+        "R021380",
+        "R021381"
+      ]
+    },
+    {
+      "id": "c012630",
+      "title": "ML-KEM number-theoretic transform with zero products",
+      "informal": "Let $f$ in $\\texttt{Fin 256 }\\to \\texttt{ ZMod 3329}$ be the coordinates of an element of $\\texttt{MlKemPolynomialRing}$ in the basis $\\texttt{MlKemPolynomialRing.basis}$. Then output $k$ of $\\texttt{program (ZMod 3329) f}$ is coordinate $k$ of the value of $\\texttt{mlKemNtt}$ at this input.",
+      "statement": "Circuits.C012630.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012630.lean"
+        }
+      ],
+      "catalogue": [
+        "C012630",
+        "R021743"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for split complex numbers",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000186",
+      "Circuits.C000217",
+      "Circuits.C000218",
+      "Circuits.C000219",
+      "Circuits.C000763",
+      "Circuits.C000777",
+      "Circuits.C000792",
+      "Circuits.C000808",
+      "Circuits.C000820",
+      "Circuits.C000826",
+      "Circuits.C000833",
+      "Circuits.C004527"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000186",
+      "title": "Direct split-complex norm",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{splitComplexNorm R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000186.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000186.lean"
+        }
+      ],
+      "catalogue": [
+        "C000186",
+        "R010231",
+        "R010232",
+        "R010233"
+      ]
+    },
+    {
+      "id": "c000217",
+      "title": "Direct split-complex multiplication",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{splitComplexMultiplication R}$ at these inputs, in the basis $\\texttt{SplitComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000217.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000217.lean"
+        }
+      ],
+      "catalogue": [
+        "C000217",
+        "R010327",
+        "R010328",
+        "R010329"
+      ]
+    },
+    {
+      "id": "c000218",
+      "title": "Direct split-complex squaring",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{splitComplexSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000218.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000218.lean"
+        }
+      ],
+      "catalogue": [
+        "C000218",
+        "R010330",
+        "R010331",
+        "R010332"
+      ]
+    },
+    {
+      "id": "c000219",
+      "title": "Direct split-complex conjugation",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z}$ is coordinate $k$ of the value of $\\texttt{splitComplexConjugation R}$ at this input, in the basis $\\texttt{SplitComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000219.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000219.lean"
+        }
+      ],
+      "catalogue": [
+        "C000219",
+        "R010333",
+        "R010334",
+        "R010335"
+      ]
+    },
+    {
+      "id": "c000763",
+      "title": "Split-complex multiplication at the two roots of unity",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{splitComplexMultiplication R}$ at these inputs, in the basis $\\texttt{SplitComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000763.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000763.lean"
+        }
+      ],
+      "catalogue": [
+        "C000763",
+        "R011329",
+        "R011330"
+      ]
+    },
+    {
+      "id": "c000777",
+      "title": "Split-complex multiplication with a product of sums",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{splitComplexMultiplication R}$ at these inputs, in the basis $\\texttt{SplitComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000777.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000777.lean"
+        }
+      ],
+      "catalogue": [
+        "C000777",
+        "R011364",
+        "R011365"
+      ]
+    },
+    {
+      "id": "c000792",
+      "title": "Split-complex squaring from the square of a sum",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{splitComplexSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000792.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000792.lean"
+        }
+      ],
+      "catalogue": [
+        "C000792",
+        "R011405"
+      ]
+    },
+    {
+      "id": "c000808",
+      "title": "Split-complex norm as a product of two linear forms",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{splitComplexNorm R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000808.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000808.lean"
+        }
+      ],
+      "catalogue": [
+        "C000808",
+        "R011454",
+        "R013475"
+      ]
+    },
+    {
+      "id": "c000820",
+      "title": "Split-complex squaring on the unit circle",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$, such that $\\texttt{z 0 \\^{} 2 + z 1 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{splitComplexSquaring R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000820.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000820.lean"
+        }
+      ],
+      "catalogue": [
+        "C000820",
+        "R011486",
+        "R011487",
+        "R011488",
+        "R013472",
+        "R013473",
+        "R013474"
+      ]
+    },
+    {
+      "id": "c000826",
+      "title": "Split-complex norm on the unit circle",
+      "informal": "Let $R$ be a commutative ring, and let $z$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$, such that $\\texttt{z 0 \\^{} 2 + z 1 \\^{} 2 = 1}$. Then output $k$ of $\\texttt{program R z}$ is the polynomial $\\texttt{splitComplexNorm R k}$ evaluated at $z$.",
+      "statement": "Circuits.C000826.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000826.lean"
+        }
+      ],
+      "catalogue": [
+        "C000826",
+        "R011506",
+        "R011507",
+        "R011508"
+      ]
+    },
+    {
+      "id": "c000833",
+      "title": "Split-complex multiplication with a shared correction",
+      "informal": "Let $R$ be a commutative ring, and let $z$ and $w$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SplitComplexNumbers R}$ in the basis $\\texttt{1, j}$. Then output $k$ of $\\texttt{program R z w}$ is coordinate $k$ of the value of $\\texttt{splitComplexMultiplication R}$ at these inputs, in the basis $\\texttt{SplitComplexNumbers.basis R}$.",
+      "statement": "Circuits.C000833.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000833.lean"
+        }
+      ],
+      "catalogue": [
+        "C000833"
+      ]
+    },
+    {
+      "id": "c004527",
+      "title": "Direct split-complex inverse",
+      "informal": "Let $R$ be a field. Then output $k$ of $\\texttt{program}$ at the generic point $\\texttt{vars 2 R}$ of the field $\\texttt{RatFun 2 R}$ of rational functions is the rational function $\\texttt{splitComplexInverse R k}$.",
+      "statement": "Circuits.C004527.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C004527.lean"
+        }
+      ],
+      "catalogue": [
+        "C004527",
+        "R016156"
+      ]
+    }
+  ]
+}

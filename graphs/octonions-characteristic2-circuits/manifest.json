@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for octonions characteristic2",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000250",
+      "Circuits.C000251",
+      "Circuits.C000252",
+      "Circuits.C000253",
+      "Circuits.C000559",
+      "Circuits.C001037",
+      "Circuits.C001043",
+      "Circuits.C001072",
+      "Circuits.C001076",
+      "Circuits.C001081",
+      "Circuits.C001085",
+      "Circuits.C001099",
+      "Circuits.C001103",
+      "Circuits.C001108",
+      "Circuits.C001113",
+      "Circuits.C001117",
+      "Circuits.C001120",
+      "Circuits.C001126",
+      "Circuits.C001135",
+      "Circuits.C001139",
+      "Circuits.C001143",
+      "Circuits.C001150",
+      "Circuits.C001155",
+      "Circuits.C001158",
+      "Circuits.C003066",
+      "Circuits.C012312"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000250",
+      "title": "Direct octonion multiplication in characteristic 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C000250.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000250.lean"
+        }
+      ],
+      "catalogue": [
+        "C000250",
+        "R010436",
+        "R010437",
+        "R010438",
+        "R010439"
+      ]
+    },
+    {
+      "id": "c000251",
+      "title": "Direct octonion squaring in characteristic 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{octonionSquaringCharacteristic2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000251.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000251.lean"
+        }
+      ],
+      "catalogue": [
+        "C000251",
+        "R010440",
+        "R010441",
+        "R010442"
+      ]
+    },
+    {
+      "id": "c000252",
+      "title": "Direct octonion norm in characteristic 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{octonionNormCharacteristic2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C000252.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000252.lean"
+        }
+      ],
+      "catalogue": [
+        "C000252",
+        "R010443",
+        "R010444",
+        "R010445"
+      ]
+    },
+    {
+      "id": "c000253",
+      "title": "Direct octonion commutator in characteristic 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C000253.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000253.lean"
+        }
+      ],
+      "catalogue": [
+        "C000253",
+        "R010446",
+        "R010447",
+        "R010448",
+        "R010449"
+      ]
+    },
+    {
+      "id": "c000559",
+      "title": "Direct octonion conjugation in characteristic 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x}$ is coordinate $k$ of the value of $\\texttt{octonionConjugationCharacteristic2 R}$ at this input, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C000559.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000559.lean"
+        }
+      ],
+      "catalogue": [
+        "C000559",
+        "R011053",
+        "R011054",
+        "R011055"
+      ]
+    },
+    {
+      "id": "c001037",
+      "title": "Octonion squaring in characteristic 2 with eleven products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x}$ is the polynomial $\\texttt{octonionSquaringCharacteristic2 R k}$ evaluated at $x$.",
+      "statement": "Circuits.C001037.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001037.lean"
+        }
+      ],
+      "catalogue": [
+        "C001037",
+        "R011873",
+        "R011874",
+        "R011875"
+      ]
+    },
+    {
+      "id": "c001043",
+      "title": "Octonion commutator in characteristic 2 with 30 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001043.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001043.lean"
+        }
+      ],
+      "catalogue": [
+        "C001043",
+        "R011882",
+        "R011883",
+        "R011884",
+        "R011885"
+      ]
+    },
+    {
+      "id": "c001072",
+      "title": "Octonion commutator in characteristic 2 with 24 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001072.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001072.lean"
+        }
+      ],
+      "catalogue": [
+        "C001072",
+        "R011924",
+        "R011925",
+        "R011926"
+      ]
+    },
+    {
+      "id": "c001076",
+      "title": "Octonion commutator in characteristic 2 with twenty products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001076.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001076.lean"
+        }
+      ],
+      "catalogue": [
+        "C001076",
+        "R011929",
+        "R011930"
+      ]
+    },
+    {
+      "id": "c001081",
+      "title": "Octonion commutator in characteristic 2 with 23 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001081.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001081.lean"
+        }
+      ],
+      "catalogue": [
+        "C001081"
+      ]
+    },
+    {
+      "id": "c001085",
+      "title": "Octonion commutator in characteristic 2 with 22 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001085.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001085.lean"
+        }
+      ],
+      "catalogue": [
+        "C001085"
+      ]
+    },
+    {
+      "id": "c001099",
+      "title": "Octonion commutator in characteristic 2 with 21 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001099.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001099.lean"
+        }
+      ],
+      "catalogue": [
+        "C001099"
+      ]
+    },
+    {
+      "id": "c001103",
+      "title": "Octonion multiplication in characteristic 2 with 31 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001103.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001103.lean"
+        }
+      ],
+      "catalogue": [
+        "C001103",
+        "R011954",
+        "R011955"
+      ]
+    },
+    {
+      "id": "c001108",
+      "title": "Octonion multiplication in characteristic 2 with 30 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001108.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001108.lean"
+        }
+      ],
+      "catalogue": [
+        "C001108",
+        "R011959",
+        "R011960"
+      ]
+    },
+    {
+      "id": "c001113",
+      "title": "Octonion multiplication in characteristic 2 with 24 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001113.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001113.lean"
+        }
+      ],
+      "catalogue": [
+        "C001113",
+        "R011962",
+        "R011963"
+      ]
+    },
+    {
+      "id": "c001117",
+      "title": "Octonion multiplication in characteristic 2 with 29 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001117.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001117.lean"
+        }
+      ],
+      "catalogue": [
+        "C001117"
+      ]
+    },
+    {
+      "id": "c001120",
+      "title": "Octonion multiplication in characteristic 2 with 28 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001120.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001120.lean"
+        }
+      ],
+      "catalogue": [
+        "C001120"
+      ]
+    },
+    {
+      "id": "c001126",
+      "title": "Octonion multiplication in characteristic 2 with 27 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001126.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001126.lean"
+        }
+      ],
+      "catalogue": [
+        "C001126"
+      ]
+    },
+    {
+      "id": "c001135",
+      "title": "Octonion multiplication in characteristic 2 with 26 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001135.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001135.lean"
+        }
+      ],
+      "catalogue": [
+        "C001135"
+      ]
+    },
+    {
+      "id": "c001139",
+      "title": "Octonion multiplication in characteristic 2 with 25 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001139.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001139.lean"
+        }
+      ],
+      "catalogue": [
+        "C001139"
+      ]
+    },
+    {
+      "id": "c001143",
+      "title": "Octonion multiplication in characteristic 2 with 24 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001143.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001143.lean"
+        }
+      ],
+      "catalogue": [
+        "C001143"
+      ]
+    },
+    {
+      "id": "c001150",
+      "title": "Octonion multiplication in characteristic 2 with 29 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionMultiplicationCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001150.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001150.lean"
+        }
+      ],
+      "catalogue": [
+        "C001150"
+      ]
+    },
+    {
+      "id": "c001155",
+      "title": "Octonion commutator in characteristic 2 with 29 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001155.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001155.lean"
+        }
+      ],
+      "catalogue": [
+        "C001155"
+      ]
+    },
+    {
+      "id": "c001158",
+      "title": "Octonion commutator in characteristic 2 with 28 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{octonionCommutatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C001158.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001158.lean"
+        }
+      ],
+      "catalogue": [
+        "C001158"
+      ]
+    },
+    {
+      "id": "c003066",
+      "title": "Direct octonion associator in characteristic 2",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$, $y$, and $z$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of three elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y z}$ is coordinate $k$ of the value of $\\texttt{octonionAssociatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C003066.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003066.lean"
+        }
+      ],
+      "catalogue": [
+        "C003066",
+        "R014748",
+        "R014749",
+        "R014750"
+      ]
+    },
+    {
+      "id": "c012312",
+      "title": "Octonion associator in characteristic 2 with 84 products",
+      "informal": "Let $R$ be a field with $\\texttt{CharP R 2}$, and let $x$, $y$, and $z$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of three elements of $\\texttt{OctonionsCharacteristic2 R}$ in the basis $\\texttt{e\\_1, u\\_1, ..., e\\_2}$. Then output $k$ of $\\texttt{program R x y z}$ is coordinate $k$ of the value of $\\texttt{octonionAssociatorCharacteristic2 R}$ at these inputs, in the basis $\\texttt{OctonionsCharacteristic2.basis R}$.",
+      "statement": "Circuits.C012312.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012312.lean"
+        }
+      ],
+      "catalogue": [
+        "C012312",
+        "R020954",
+        "R020955",
+        "R020956"
+      ]
+    }
+  ]
+}

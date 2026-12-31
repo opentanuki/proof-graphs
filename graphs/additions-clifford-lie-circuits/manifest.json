@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for additions clifford lie",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000171",
+      "Circuits.C000181",
+      "Circuits.C000190",
+      "Circuits.C000191",
+      "Circuits.C000193",
+      "Circuits.C000196",
+      "Circuits.C000200",
+      "Circuits.C000211",
+      "Circuits.C000247",
+      "Circuits.C000317",
+      "Circuits.C000686",
+      "Circuits.C000691",
+      "Circuits.C000782",
+      "Circuits.C000788",
+      "Circuits.C000793",
+      "Circuits.C000811",
+      "Circuits.C001234",
+      "Circuits.C001377",
+      "Circuits.C001416",
+      "Circuits.C001474",
+      "Circuits.C001499",
+      "Circuits.C001504",
+      "Circuits.C001531",
+      "Circuits.C001582",
+      "Circuits.C002729",
+      "Circuits.C003056"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000171",
+      "title": "Direct addition in su(2)",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Su2LieAlgebra R}$ in the basis $\\texttt{u\\_1, u\\_2, u\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{additionInSu2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000171.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000171.lean"
+        }
+      ],
+      "catalogue": [
+        "C000171",
+        "R010184",
+        "R010185",
+        "R010186"
+      ]
+    },
+    {
+      "id": "c000181",
+      "title": "Direct projective geometric algebra addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ProjectiveGeometricAlgebra R}$ in the basis $\\texttt{ProjectiveGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{projectiveGeometricAlgebraAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000181.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000181.lean"
+        }
+      ],
+      "catalogue": [
+        "C000181",
+        "R010216",
+        "R010217",
+        "R010218"
+      ]
+    },
+    {
+      "id": "c000190",
+      "title": "Direct addition in sl₃",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sl3LieAlgebra R}$ in the basis $\\texttt{E\\_12, E\\_13, ..., H\\_2}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{additionInSl3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000190.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000190.lean"
+        }
+      ],
+      "catalogue": [
+        "C000190",
+        "R010245",
+        "R010246",
+        "R010247"
+      ]
+    },
+    {
+      "id": "c000191",
+      "title": "Direct addition in se(3)",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Se3LieAlgebra R}$ in the basis $\\texttt{J\\_1, J\\_2, ..., P\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{additionInSe3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000191.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000191.lean"
+        }
+      ],
+      "catalogue": [
+        "C000191",
+        "R010248",
+        "R010249",
+        "R010250"
+      ]
+    },
+    {
+      "id": "c000193",
+      "title": "Direct addition in the Lorentz algebra",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{LorentzLieAlgebra R}$ in the basis $\\texttt{J\\_1, J\\_2, ..., K\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{additionInTheLorentzAlgebra R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000193.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000193.lean"
+        }
+      ],
+      "catalogue": [
+        "C000193",
+        "R010256",
+        "R010257",
+        "R010258"
+      ]
+    },
+    {
+      "id": "c000196",
+      "title": "Direct addition in su(3)",
+      "informal": "Let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ }\\mathbb{R}$ be the coordinates of two elements of $\\texttt{Su3LieAlgebra}$ in the basis $\\texttt{T\\_1, T\\_2, ..., T\\_8}$. Then output $k$ of $\\texttt{program }\\mathbb{R}\\texttt{ x y}$ is the polynomial $\\texttt{additionInSu3 k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000196.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000196.lean"
+        }
+      ],
+      "catalogue": [
+        "C000196",
+        "R010265",
+        "R010266",
+        "R010267"
+      ]
+    },
+    {
+      "id": "c000200",
+      "title": "Direct degenerate Clifford addition for p = 0, q = 0, r = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 2 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{degenerateCliffordAddition 0 0 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000200.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000200.lean"
+        }
+      ],
+      "catalogue": [
+        "C000200",
+        "R010276",
+        "R010277",
+        "R010278"
+      ]
+    },
+    {
+      "id": "c000211",
+      "title": "Direct even Clifford addition for p = 0, q = 0, r = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{EvenCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{EvenCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{evenCliffordAddition 0 0 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000211.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000211.lean"
+        }
+      ],
+      "catalogue": [
+        "C000211",
+        "R010309",
+        "R010310",
+        "R010311"
+      ]
+    },
+    {
+      "id": "c000247",
+      "title": "Direct exterior algebra addition for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ExteriorAlgebras 2 R}$ in the basis $\\texttt{ExteriorAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{exteriorAlgebraAddition 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000247.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000247.lean"
+        }
+      ],
+      "catalogue": [
+        "C000247",
+        "R010427",
+        "R010428",
+        "R010429"
+      ]
+    },
+    {
+      "id": "c000317",
+      "title": "Direct Pauli algebra addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{PauliAlgebra R}$ in the basis $\\texttt{PauliAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{pauliAlgebraAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000317.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000317.lean"
+        }
+      ],
+      "catalogue": [
+        "C000317",
+        "R010651",
+        "R010652",
+        "R010653"
+      ]
+    },
+    {
+      "id": "c000686",
+      "title": "Direct exterior algebra addition for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ExteriorAlgebras 3 R}$ in the basis $\\texttt{ExteriorAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{exteriorAlgebraAddition 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000686.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000686.lean"
+        }
+      ],
+      "catalogue": [
+        "C000686",
+        "R011208",
+        "R011209",
+        "R011210"
+      ]
+    },
+    {
+      "id": "c000691",
+      "title": "Direct addition in sl₂",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sl2LieAlgebra R}$ in the basis $\\texttt{E\\_12, E\\_21, H\\_1}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{additionInSl2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000691.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000691.lean"
+        }
+      ],
+      "catalogue": [
+        "C000691",
+        "R011222",
+        "R011223",
+        "R011224"
+      ]
+    },
+    {
+      "id": "c000782",
+      "title": "Direct degenerate Clifford addition for p = 0, q = 0, r = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 3 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{degenerateCliffordAddition 0 0 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000782.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000782.lean"
+        }
+      ],
+      "catalogue": [
+        "C000782",
+        "R011380",
+        "R011381",
+        "R011382"
+      ]
+    },
+    {
+      "id": "c000788",
+      "title": "Direct even Clifford addition for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{EvenCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{EvenCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{evenCliffordAddition 0 0 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000788.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000788.lean"
+        }
+      ],
+      "catalogue": [
+        "C000788",
+        "R011397",
+        "R011398",
+        "R011399"
+      ]
+    },
+    {
+      "id": "c000793",
+      "title": "Direct motor algebra addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{MotorAlgebra R}$ in the basis $\\texttt{MotorAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{motorAlgebraAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000793.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000793.lean"
+        }
+      ],
+      "catalogue": [
+        "C000793",
+        "R011410",
+        "R011411",
+        "R011412"
+      ]
+    },
+    {
+      "id": "c000811",
+      "title": "Direct spacetime algebra addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpacetimeAlgebra R}$ in the basis $\\texttt{SpacetimeAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{spacetimeAlgebraAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C000811.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000811.lean"
+        }
+      ],
+      "catalogue": [
+        "C000811",
+        "R011461",
+        "R011462",
+        "R011463"
+      ]
+    },
+    {
+      "id": "c001234",
+      "title": "Even exterior algebra addition with zero products for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{EvenExteriorAlgebras 3 R}$ in the basis $\\texttt{EvenExteriorAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{evenExteriorAlgebraAddition 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001234.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001234.lean"
+        }
+      ],
+      "catalogue": [
+        "C001234",
+        "R012199",
+        "R012200",
+        "R012201"
+      ]
+    },
+    {
+      "id": "c001377",
+      "title": "Direct exterior algebra addition for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ExteriorAlgebras 4 R}$ in the basis $\\texttt{ExteriorAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{exteriorAlgebraAddition 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001377.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001377.lean"
+        }
+      ],
+      "catalogue": [
+        "C001377",
+        "R012465",
+        "R012466",
+        "R012467"
+      ]
+    },
+    {
+      "id": "c001416",
+      "title": "Direct degenerate Clifford addition for p = 0, q = 0, r = 4",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DegenerateCliffordAlgebras 0 0 4 R}$ in the basis $\\texttt{DegenerateCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{degenerateCliffordAddition 0 0 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001416.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001416.lean"
+        }
+      ],
+      "catalogue": [
+        "C001416",
+        "R012531",
+        "R012532",
+        "R012533"
+      ]
+    },
+    {
+      "id": "c001474",
+      "title": "Direct even Clifford addition for p = 0, q = 0, r = 5",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{EvenCliffordAlgebras 0 0 5 R}$ in the basis $\\texttt{EvenCliffordAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{evenCliffordAddition 0 0 5 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001474.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001474.lean"
+        }
+      ],
+      "catalogue": [
+        "C001474",
+        "R012638",
+        "R012639",
+        "R012640"
+      ]
+    },
+    {
+      "id": "c001499",
+      "title": "Direct addition in the special linear Lie algebra of size three",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{SpecialLinearLieAlgebras 3 R}$ in the basis $\\texttt{SpecialLinearLieAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{specialLinearLieAlgebraAddition 3 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001499.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001499.lean"
+        }
+      ],
+      "catalogue": [
+        "C001499",
+        "R012707",
+        "R012708",
+        "R012709"
+      ]
+    },
+    {
+      "id": "c001504",
+      "title": "Orthogonal Lie algebra addition with zero products for n = 4",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{OrthogonalLieAlgebras 4 R}$ in the basis $\\texttt{OrthogonalLieAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{orthogonalLieAlgebraAddition 4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001504.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001504.lean"
+        }
+      ],
+      "catalogue": [
+        "C001504",
+        "R012716",
+        "R012717",
+        "R012718"
+      ]
+    },
+    {
+      "id": "c001531",
+      "title": "Direct Dirac algebra addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{DiracAlgebra R}$ in the basis $\\texttt{DiracAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{diracAlgebraAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001531.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001531.lean"
+        }
+      ],
+      "catalogue": [
+        "C001531",
+        "R012774",
+        "R012775",
+        "R012776"
+      ]
+    },
+    {
+      "id": "c001582",
+      "title": "Direct addition of two-by-two matrices in the general linear Lie algebra",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{GeneralLinearLieAlgebras 2 R}$ in the basis $\\texttt{GeneralLinearLieAlgebras.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{generalLinearLieAlgebraAddition 2 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C001582.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001582.lean"
+        }
+      ],
+      "catalogue": [
+        "C001582",
+        "R012883",
+        "R012884",
+        "R012885"
+      ]
+    },
+    {
+      "id": "c002729",
+      "title": "Addition in sl₄ with zero products",
+      "informal": "Let $R$ be a field, and let $x$ and $y$ in $\\texttt{Fin 15 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{Sl4LieAlgebra R}$ in the basis $\\texttt{E\\_12, E\\_13, ..., H\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{additionInSl4 R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C002729.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C002729.lean"
+        }
+      ],
+      "catalogue": [
+        "C002729",
+        "R014128",
+        "R014129",
+        "R014130"
+      ]
+    },
+    {
+      "id": "c003056",
+      "title": "Direct conformal geometric algebra addition",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 32 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{ConformalGeometricAlgebra R}$ in the basis $\\texttt{ConformalGeometricAlgebra.basis R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{conformalGeometricAlgebraAddition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C003056.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003056.lean"
+        }
+      ],
+      "catalogue": [
+        "C003056",
+        "R014754",
+        "R014755",
+        "R014756"
+      ]
+    }
+  ]
+}

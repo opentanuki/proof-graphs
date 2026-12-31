@@ -1,0 +1,1999 @@
+{
+  "build": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
+    "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
+    "lakefiles": {
+      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "manifest_sha256": "9f2b94d90f4033c383d13e3a9d139390be2521fbef4d0b3344c8daa247696a1e",
+    "modules": [
+      "Circuits.C000392",
+      "Circuits.C000460",
+      "Circuits.C010124",
+      "Circuits.C010164"
+    ],
+    "packages": [
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "TauCeti",
+        "rev": "1f9b4414105d86e487a4ac4c3d3397076a44d0d2",
+        "type": "git",
+        "url": "https://github.com/TauCetiProject/TauCeti.git"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4.git"
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    ],
+    "prebuilt": true,
+    "repository": {
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "url": "https://github.com/opentanuki/lean-proofs"
+    },
+    "sources": {
+      "Catalogue.Maps.HaarWaveletTransform": "421b8523a7855ffd4123ecb78d5ce53ebf9916834649a7afdfb09bc18d1c136d",
+      "Circuits.C000392": "8819cbb86a3b299d4a109f0defc6b6be5f6ff3505cf9e00e20d0b02feeee5575",
+      "Circuits.C000460": "74ca9f53e16e90fe0a8771f08c3f5a6573bc181ad7f766f972c398ea3e10e4af",
+      "Circuits.C010124": "a85cf65a2895ecb6d7cfd94a63c78b53492a2b8ed93e59013b1ddb554605b789",
+      "Circuits.C010164": "4a0c72def6ebbe0e8c4bec368c2c6acf98f3c5e77e43b360d67d7e680ab03150",
+      "Circuits.Support.Algebraic": "238fe224f4170e277c5377f9495dfc54446bfccc548cc1598595b5138ca986b9"
+    },
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "declarations": {
+    "Catalogue.haarApproximation": {
+      "display_name": "Catalogue.haarApproximation",
+      "doc": "The approximation coefficients `a^{(l)}` of the Haar wavelet transform of a sequence of length\n`2^m`: `a^{(0)}_t := x_t` for `t < 2^m` and `0` otherwise, and\n`a^{(l+1)}_t := (a^{(l)}_{2t} + a^{(l)}_{2t+1})/√2`. ",
+      "external": [
+        {
+          "name": "AddCommMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZero.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZeroClass.toAddZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.to_smulCommClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toNonUnitalCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribMulAction.toMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribSMul.toSMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Function.hasSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Function.smulCommClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "HSMul.hSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.comp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.funLeft",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.proj",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulAction.toSemigroupAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.below",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.brecOn",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.casesOn",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.decLt",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAtLeastTwoHAddOfNat",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.succ",
+          "origin": "lean"
+        },
+        {
+          "name": "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocSemiring.toDistribSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Not",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "PProd",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.distribSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHomCompTriple",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHomCompTriple.ids",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SMulCommClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SMulZeroClass.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SemigroupAction.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Unit.unit",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "dite",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 17,
+      "module": "Catalogue.Maps.HaarWaveletTransform",
+      "name": "Catalogue.haarApproximation",
+      "private": false,
+      "sha256": "3693823739c8e4bb2452106ef32ee4338655fe67797f2729f66fd4cd5b4ab190",
+      "signature": "Catalogue.haarApproximation (m a✝ : ℕ) : (Fin (2 ^ m) → ℝ) →ₗ[ℝ] ℕ → ℝ",
+      "source": "/-- The approximation coefficients `a^{(l)}` of the Haar wavelet transform of a sequence of length\n`2^m`: `a^{(0)}_t := x_t` for `t < 2^m` and `0` otherwise, and\n`a^{(l+1)}_t := (a^{(l)}_{2t} + a^{(l)}_{2t+1})/√2`. -/\nnoncomputable def haarApproximation (m : ℕ) : ℕ → (Fin (2 ^ m) → ℝ) →ₗ[ℝ] (ℕ → ℝ)\n  | 0 => LinearMap.pi fun t => if h : t < 2 ^ m then LinearMap.proj ⟨t, h⟩ else 0\n  | l + 1 => (Real.sqrt 2)⁻¹ • (LinearMap.funLeft ℝ ℝ (fun t => 2 * t) +\n      LinearMap.funLeft ℝ ℝ (fun t => 2 * t + 1)) ∘ₗ haarApproximation m l",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Maps/HaarWaveletTransform.lean#L17",
+      "used_by": [
+        "Catalogue.haarDetail",
+        "Catalogue.haarWaveletTransform"
+      ],
+      "uses": []
+    },
+    "Catalogue.haarDetail": {
+      "display_name": "Catalogue.haarDetail",
+      "doc": "The detail coefficients `d^{(l)}_t := (a^{(l-1)}_{2t} - a^{(l-1)}_{2t+1})/√2` of level\n`1 ≤ l ≤ m` of the Haar wavelet transform of a sequence of length `2^m`. ",
+      "external": [
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toNonUnitalCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "HSMul.hSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.comp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.funLeft",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocSemiring.toDistribSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.distribSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 25,
+      "module": "Catalogue.Maps.HaarWaveletTransform",
+      "name": "Catalogue.haarDetail",
+      "private": false,
+      "sha256": "fc6ee61d501d8f92c47fd1c44a30cd706a137b2ea0c00332f137ab41e2fad802",
+      "signature": "Catalogue.haarDetail (m l : ℕ) : (Fin (2 ^ m) → ℝ) →ₗ[ℝ] ℕ → ℝ",
+      "source": "/-- The detail coefficients `d^{(l)}_t := (a^{(l-1)}_{2t} - a^{(l-1)}_{2t+1})/√2` of level\n`1 ≤ l ≤ m` of the Haar wavelet transform of a sequence of length `2^m`. -/\nnoncomputable def haarDetail (m l : ℕ) : (Fin (2 ^ m) → ℝ) →ₗ[ℝ] (ℕ → ℝ) :=\n  (Real.sqrt 2)⁻¹ • (LinearMap.funLeft ℝ ℝ (fun t => 2 * t) -\n    LinearMap.funLeft ℝ ℝ (fun t => 2 * t + 1)) ∘ₗ haarApproximation m (l - 1)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Maps/HaarWaveletTransform.lean#L25",
+      "used_by": [
+        "Catalogue.haarWaveletTransform"
+      ],
+      "uses": [
+        "Catalogue.haarApproximation"
+      ]
+    },
+    "Catalogue.haarWaveletTransform": {
+      "display_name": "Catalogue.haarWaveletTransform",
+      "doc": "The Haar wavelet transform with `m` levels of a real sequence of length `2^m`: the output\n`a^{(m)}_0, d^{(m)}, d^{(m-1)}, …, d^{(1)}`, whose entry of index `p ≥ 1` is\n`d^{(m-q)}_{p - 2^q}` for `q := ⌊log_2 p⌋`. ",
+      "external": [
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.comp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.proj",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.log",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 31,
+      "module": "Catalogue.Maps.HaarWaveletTransform",
+      "name": "Catalogue.haarWaveletTransform",
+      "private": false,
+      "sha256": "0c8af75b2a7b52808bf6d97222b4ca618629d5104ec856be5430dbf5124823d0",
+      "signature": "Catalogue.haarWaveletTransform (m : ℕ) : (Fin (2 ^ m) → ℝ) →ₗ[ℝ] Fin (2 ^ m) → ℝ",
+      "source": "/-- The Haar wavelet transform with `m` levels of a real sequence of length `2^m`: the output\n`a^{(m)}_0, d^{(m)}, d^{(m-1)}, …, d^{(1)}`, whose entry of index `p ≥ 1` is\n`d^{(m-q)}_{p - 2^q}` for `q := ⌊log_2 p⌋`. -/\nnoncomputable def haarWaveletTransform (m : ℕ) : (Fin (2 ^ m) → ℝ) →ₗ[ℝ] (Fin (2 ^ m) → ℝ) :=\n  LinearMap.pi fun p => if (p : ℕ) = 0 then LinearMap.proj 0 ∘ₗ haarApproximation m m\n    else LinearMap.proj ((p : ℕ) - 2 ^ Nat.log 2 p) ∘ₗ haarDetail m (m - Nat.log 2 p)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Maps/HaarWaveletTransform.lean#L31",
+      "used_by": [
+        "Circuits.C000392.correct",
+        "Circuits.C000460.correct",
+        "Circuits.C010124.correct",
+        "Circuits.C010164.correct"
+      ],
+      "uses": [
+        "Catalogue.haarApproximation",
+        "Catalogue.haarDetail"
+      ]
+    },
+    "Circuits.C000392.correct": {
+      "display_name": "Circuits.C000392.correct",
+      "doc": "Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 2` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 44,
+      "module": "Circuits.C000392",
+      "name": "Circuits.C000392.correct",
+      "private": false,
+      "sha256": "4808b12bfc878ad65fbf2681e15e6e099766c9d8ce15a1ec2f7991ca21165a2d",
+      "signature": "Circuits.C000392.correct (x : Fin 4 → ℝ) (k : Fin 4) :\n  Circuits.C000392.program x k = (Catalogue.haarWaveletTransform 2) x k",
+      "source": "/-- Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 2` at `x`. -/\ntheorem correct (x : Fin 4 → ℝ) (k : Fin 4) :\n    program x k = haarWaveletTransform 2 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000392.lean#L44",
+      "used_by": [],
+      "uses": [
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C000392.program"
+      ]
+    },
+    "Circuits.C000392.program": {
+      "display_name": "Circuits.C000392.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 20,
+      "module": "Circuits.C000392",
+      "name": "Circuits.C000392.program",
+      "private": false,
+      "sha256": "d0c17a5415f161406cb41ec03f8a6edb4f698e33ead60089fb1b04709343bd57",
+      "signature": "Circuits.C000392.program (x : Fin 4 → ℝ) : Fin 4 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let r : ℝ := (Real.sqrt 2)⁻¹\n  let o0 := a0 / 2 + a1 / 2 + a2 / 2 + a3 / 2\n  let o1 := a0 / 2 + a1 / 2 - a2 / 2 - a3 / 2\n  let m_r_a0 := r * a0\n  let m_r_a1 := r * a1\n  let o2 := m_r_a0 - m_r_a1\n  let m_r_a2 := r * a2\n  let m_r_a3 := r * a3\n  let o3 := m_r_a2 - m_r_a3\n  ![o0, o1, o2, o3]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000392.lean#L20",
+      "used_by": [
+        "Circuits.C000392.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C000460.correct": {
+      "display_name": "Circuits.C000460.correct",
+      "doc": "Let `x` in `Fin 8 → ℝ` be a real sequence of length 8. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 3` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 66,
+      "module": "Circuits.C000460",
+      "name": "Circuits.C000460.correct",
+      "private": false,
+      "sha256": "33c598e76a4c44d8847b6b32aae21760e566225462d8f09c1507d198e04cf48f",
+      "signature": "Circuits.C000460.correct (x : Fin 8 → ℝ) (k : Fin 8) :\n  Circuits.C000460.program x k = (Catalogue.haarWaveletTransform 3) x k",
+      "source": "/-- Let `x` in `Fin 8 → ℝ` be a real sequence of length 8. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 3` at `x`. -/\ntheorem correct (x : Fin 8 → ℝ) (k : Fin 8) :\n    program x k = haarWaveletTransform 3 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000460.lean#L66",
+      "used_by": [],
+      "uses": [
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C000460.program"
+      ]
+    },
+    "Circuits.C000460.program": {
+      "display_name": "Circuits.C000460.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 21,
+      "module": "Circuits.C000460",
+      "name": "Circuits.C000460.program",
+      "private": false,
+      "sha256": "98c2e1754c608ba13174cc17507baebe9ccf9a63632a89daf4292f460385d825",
+      "signature": "Circuits.C000460.program (x : Fin 8 → ℝ) : Fin 8 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `a0`, `a1`, `a2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 8 → ℝ) : Fin 8 → ℝ :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let r : ℝ := (Real.sqrt 2)⁻¹\n  let k1 : ℝ := (1 / 2) * r\n  let m_k1_a0 := k1 * a0\n  let m_k1_a1 := k1 * a1\n  let m_k1_a2 := k1 * a2\n  let m_k1_a3 := k1 * a3\n  let m_k1_a4 := k1 * a4\n  let m_k1_a5 := k1 * a5\n  let m_k1_a6 := k1 * a6\n  let m_k1_a7 := k1 * a7\n  let o0 := m_k1_a0 + m_k1_a1 + m_k1_a2 + m_k1_a3 + m_k1_a4 + m_k1_a5 + m_k1_a6 + m_k1_a7\n  let o1 := m_k1_a0 + m_k1_a1 + m_k1_a2 + m_k1_a3 - m_k1_a4 - m_k1_a5 - m_k1_a6 - m_k1_a7\n  let o2 := a0 / 2 + a1 / 2 - a2 / 2 - a3 / 2\n  let o3 := a4 / 2 + a5 / 2 - a6 / 2 - a7 / 2\n  let m_r_a0 := r * a0\n  let m_r_a1 := r * a1\n  let o4 := m_r_a0 - m_r_a1\n  let m_r_a2 := r * a2\n  let m_r_a3 := r * a3\n  let o5 := m_r_a2 - m_r_a3\n  let m_r_a4 := r * a4\n  let m_r_a5 := r * a5\n  let o6 := m_r_a4 - m_r_a5\n  let m_r_a6 := r * a6\n  let m_r_a7 := r * a7\n  let o7 := m_r_a6 - m_r_a7\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000460.lean#L21",
+      "used_by": [
+        "Circuits.C000460.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C010124.correct": {
+      "display_name": "Circuits.C010124.correct",
+      "doc": "Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 2` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 60,
+      "module": "Circuits.C010124",
+      "name": "Circuits.C010124.correct",
+      "private": false,
+      "sha256": "ae89b4bfd7bfe61c8f7c68ed06db8de43a823b79790a433b1ba9bab84007f9ce",
+      "signature": "Circuits.C010124.correct (x : Fin 4 → ℝ) (k : Fin 4) :\n  Circuits.C010124.program x k = (Catalogue.haarWaveletTransform 2) x k",
+      "source": "/-- Let `x` in `Fin 4 → ℝ` be a real sequence of length 4. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 2` at `x`. -/\ntheorem correct (x : Fin 4 → ℝ) (k : Fin 4) :\n    program x k = haarWaveletTransform 2 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C010124.lean#L60",
+      "used_by": [],
+      "uses": [
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C010124.program"
+      ]
+    },
+    "Circuits.C010124.program": {
+      "display_name": "Circuits.C010124.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `x0`, `x1`, `x2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 24,
+      "module": "Circuits.C010124",
+      "name": "Circuits.C010124.program",
+      "private": false,
+      "sha256": "7d9b6775bc9d0976ee2aa782804622538eeb175b6ea1c16b08dd3642706a8f5e",
+      "signature": "Circuits.C010124.program (x : Fin 4 → ℝ) : Fin 4 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `x0`, `x1`, `x2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let primitiveCosine : ℝ := (Real.sqrt 2)⁻¹\n  let theta : ℝ := 2 * primitiveCosine\n  let k1 : ℝ := (Real.sqrt 2)⁻¹\n  let w0 := x1 - x0\n  let w1 := w0 / 2\n  let w2 := x0 + w1\n  let w3 := theta * w2\n  let w4 := k1 * w0\n  let w5 := x3 - x2\n  let w6 := w5 / 2\n  let w7 := x2 + w6\n  let w8 := theta * w7\n  let w9 := k1 * w5\n  let w10 := w8 - w3\n  let w11 := w10 / 2\n  let w12 := w3 + w11\n  let w13 := theta * w12\n  let w14 := k1 * w10\n  let w15 := -w14\n  let w16 := -w4\n  let w17 := -w9\n  ![w13, w15, w16, w17]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C010124.lean#L24",
+      "used_by": [
+        "Circuits.C010124.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C010164.correct": {
+      "display_name": "Circuits.C010164.correct",
+      "doc": "Let `x` in `Fin 8 → ℝ` be a real sequence of length 8. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 3` at `x`. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 88,
+      "module": "Circuits.C010164",
+      "name": "Circuits.C010164.correct",
+      "private": false,
+      "sha256": "6675b25d43eef6befd1d80db2cb75a8fd259a520789d5fe73727c7ee9b8dabc1",
+      "signature": "Circuits.C010164.correct (x : Fin 8 → ℝ) (k : Fin 8) :\n  Circuits.C010164.program x k = (Catalogue.haarWaveletTransform 3) x k",
+      "source": "/-- Let `x` in `Fin 8 → ℝ` be a real sequence of length 8. Then output `k` of `program x` is\ncoordinate `k` of `haarWaveletTransform 3` at `x`. -/\ntheorem correct (x : Fin 8 → ℝ) (k : Fin 8) :\n    program x k = haarWaveletTransform 3 x k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C010164.lean#L88",
+      "used_by": [],
+      "uses": [
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C010164.program"
+      ]
+    },
+    "Circuits.C010164.program": {
+      "display_name": "Circuits.C010164.program",
+      "doc": "The straight-line program of the circuit over the real numbers. The inputs `x0`, `x1`, `x2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 24,
+      "module": "Circuits.C010164",
+      "name": "Circuits.C010164.program",
+      "private": false,
+      "sha256": "ee7cab554e635fbe755b693fbfed5f70738cc8f21cfd3aef89b0be406ffaee90",
+      "signature": "Circuits.C010164.program (x : Fin 8 → ℝ) : Fin 8 → ℝ",
+      "source": "/-- The straight-line program of the circuit over the real numbers. The inputs `x0`, `x1`, `x2`, ...\nare the entries of `x`, each algebraic constant holds its real value, and each further `let` is one\nline of the circuit file. The result lists the outputs in order. -/\nnoncomputable def program (x : Fin 8 → ℝ) : Fin 8 → ℝ :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let x6 := x 6\n  let x7 := x 7\n  let primitiveCosine : ℝ := (Real.sqrt 2)⁻¹\n  let theta : ℝ := 2 * primitiveCosine\n  let k1 : ℝ := (Real.sqrt 2)⁻¹\n  let w0 := x1 - x0\n  let w1 := w0 / 2\n  let w2 := x0 + w1\n  let w3 := theta * w2\n  let w4 := k1 * w0\n  let w5 := x3 - x2\n  let w6 := w5 / 2\n  let w7 := x2 + w6\n  let w8 := theta * w7\n  let w9 := k1 * w5\n  let w10 := x5 - x4\n  let w11 := w10 / 2\n  let w12 := x4 + w11\n  let w13 := theta * w12\n  let w14 := k1 * w10\n  let w15 := x7 - x6\n  let w16 := w15 / 2\n  let w17 := x6 + w16\n  let w18 := theta * w17\n  let w19 := k1 * w15\n  let w20 := w8 - w3\n  let w21 := w20 / 2\n  let w22 := w3 + w21\n  let w23 := theta * w22\n  let w24 := k1 * w20\n  let w25 := w18 - w13\n  let w26 := w25 / 2\n  let w27 := w13 + w26\n  let w28 := theta * w27\n  let w29 := k1 * w25\n  let w30 := w28 - w23\n  let w31 := w30 / 2\n  let w32 := w23 + w31\n  let w33 := theta * w32\n  let w34 := k1 * w30\n  let w35 := -w34\n  let w36 := -w24\n  let w37 := -w29\n  let w38 := -w4\n  let w39 := -w9\n  let w40 := -w14\n  let w41 := -w19\n  ![w33, w35, w36, w37, w38, w39, w40, w41]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C010164.lean#L24",
+      "used_by": [
+        "Circuits.C010164.correct"
+      ],
+      "uses": []
+    }
+  },
+  "edges": [],
+  "lemmas": {
+    "Circuits.Algebraic.inv_sqrt_two_relation": {
+      "display_name": "Circuits.Algebraic.inv_sqrt_two_relation",
+      "doc": "The reciprocal of `√2` satisfies `2 (√2)⁻¹^2 = 1`. ",
+      "kind": "theorem",
+      "line": 69,
+      "module": "Circuits.Support.Algebraic",
+      "name": "Circuits.Algebraic.inv_sqrt_two_relation",
+      "private": false,
+      "signature": "Circuits.Algebraic.inv_sqrt_two_relation : 2 * (√2)⁻¹ ^ 2 = 1",
+      "source": "/-- The reciprocal of `√2` satisfies `2 (√2)⁻¹^2 = 1`. -/\ntheorem inv_sqrt_two_relation : 2 * (Real.sqrt 2)⁻¹ ^ 2 = 1",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Algebraic.lean#L69"
+    }
+  },
+  "nodes": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C000392",
+        "R010770"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c000392",
+      "informal": "Let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 4. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{haarWaveletTransform 2}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.inv_sqrt_two_relation"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.haarApproximation",
+        "Catalogue.haarDetail",
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C000392.correct",
+        "Circuits.C000392.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000392.lean"
+        }
+      ],
+      "statement": "Circuits.C000392.correct",
+      "statement_declaration": "Circuits.C000392.correct",
+      "statement_module": "Circuits.C000392",
+      "statement_sha256": "4808b12bfc878ad65fbf2681e15e6e099766c9d8ce15a1ec2f7991ca21165a2d",
+      "statement_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000392.program x k) ((Catalogue.haarWaveletTransform 2) x k)",
+      "status": "proved",
+      "title": "Direct haar wavelet transform for m = 2",
+      "witness": "Circuits.C000392.correct",
+      "witness_module": "Circuits.C000392",
+      "witness_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C000392.program x k) ((Catalogue.haarWaveletTransform 2) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C000460",
+        "R010885"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c000460",
+      "informal": "Let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 8. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{haarWaveletTransform 3}$ at $x$.",
+      "lemmas": [
+        "Circuits.Algebraic.inv_sqrt_two_relation"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.haarApproximation",
+        "Catalogue.haarDetail",
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C000460.correct",
+        "Circuits.C000460.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000460.lean"
+        }
+      ],
+      "statement": "Circuits.C000460.correct",
+      "statement_declaration": "Circuits.C000460.correct",
+      "statement_module": "Circuits.C000460",
+      "statement_sha256": "33c598e76a4c44d8847b6b32aae21760e566225462d8f09c1507d198e04cf48f",
+      "statement_type": "∀ (x : Fin 8 → ℝ) (k : Fin 8), Eq.{1} (Circuits.C000460.program x k) ((Catalogue.haarWaveletTransform 3) x k)",
+      "status": "proved",
+      "title": "Direct haar wavelet transform for m = 3",
+      "witness": "Circuits.C000460.correct",
+      "witness_module": "Circuits.C000460",
+      "witness_type": "∀ (x : Fin 8 → ℝ) (k : Fin 8), Eq.{1} (Circuits.C000460.program x k) ((Catalogue.haarWaveletTransform 3) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C010124",
+        "R017958"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c010124",
+      "informal": "Let $x$ in $\\texttt{Fin 4 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 4. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{haarWaveletTransform 2}$ at $x$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.haarApproximation",
+        "Catalogue.haarDetail",
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C010124.correct",
+        "Circuits.C010124.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010124.lean"
+        }
+      ],
+      "statement": "Circuits.C010124.correct",
+      "statement_declaration": "Circuits.C010124.correct",
+      "statement_module": "Circuits.C010124",
+      "statement_sha256": "ae89b4bfd7bfe61c8f7c68ed06db8de43a823b79790a433b1ba9bab84007f9ce",
+      "statement_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C010124.program x k) ((Catalogue.haarWaveletTransform 2) x k)",
+      "status": "proved",
+      "title": "Haar wavelet transform with zero products for m = 2",
+      "witness": "Circuits.C010124.correct",
+      "witness_module": "Circuits.C010124",
+      "witness_type": "∀ (x : Fin 4 → ℝ) (k : Fin 4), Eq.{1} (Circuits.C010124.program x k) ((Catalogue.haarWaveletTransform 2) x k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C010164",
+        "R017966"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c010164",
+      "informal": "Let $x$ in $\\texttt{Fin 8 }\\to \\texttt{ }\\mathbb{R}$ be a real sequence of length 8. Then output $k$ of $\\texttt{program x}$ is coordinate $k$ of $\\texttt{haarWaveletTransform 3}$ at $x$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.haarApproximation",
+        "Catalogue.haarDetail",
+        "Catalogue.haarWaveletTransform",
+        "Circuits.C010164.correct",
+        "Circuits.C010164.program"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C010164.lean"
+        }
+      ],
+      "statement": "Circuits.C010164.correct",
+      "statement_declaration": "Circuits.C010164.correct",
+      "statement_module": "Circuits.C010164",
+      "statement_sha256": "6675b25d43eef6befd1d80db2cb75a8fd259a520789d5fe73727c7ee9b8dabc1",
+      "statement_type": "∀ (x : Fin 8 → ℝ) (k : Fin 8), Eq.{1} (Circuits.C010164.program x k) ((Catalogue.haarWaveletTransform 3) x k)",
+      "status": "proved",
+      "title": "Haar wavelet transform with zero products for m = 3",
+      "witness": "Circuits.C010164.correct",
+      "witness_module": "Circuits.C010164",
+      "witness_type": "∀ (x : Fin 8 → ℝ) (k : Fin 8), Eq.{1} (Circuits.C010164.program x k) ((Catalogue.haarWaveletTransform 3) x k)"
+    }
+  ],
+  "reference_evidence": {},
+  "schema_version": 1,
+  "title": "Circuits for haar wavelet transform"
+}

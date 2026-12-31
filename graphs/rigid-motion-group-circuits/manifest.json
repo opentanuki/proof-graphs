@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for rigid motion group",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012442",
+      "Circuits.C012590"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012442",
+      "title": "Rigid motion adjoint action by two matrix-vector products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{RigidMotionGroup R}$, and let $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{Se3LieAlgebra R}$ in the basis $\\texttt{J\\_1, J\\_2, ..., P\\_3}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{rigidMotionAdjointAction R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012442.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012442.lean"
+        }
+      ],
+      "catalogue": [
+        "C012442",
+        "R021285",
+        "R021286",
+        "R021287"
+      ]
+    },
+    {
+      "id": "c012590",
+      "title": "Rigid motion composition with 36 products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{RigidMotionGroup R}$. Then output $k$ of $\\texttt{program R x y}$ is the polynomial $\\texttt{rigidMotionComposition R k}$ evaluated at the coordinates of $x$ followed by those of $y$.",
+      "statement": "Circuits.C012590.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012590.lean"
+        }
+      ],
+      "catalogue": [
+        "C012590",
+        "R021644",
+        "R021645",
+        "R021646"
+      ]
+    }
+  ]
+}

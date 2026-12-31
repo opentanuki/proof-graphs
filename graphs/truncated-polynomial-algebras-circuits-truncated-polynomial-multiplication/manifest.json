@@ -1,0 +1,1582 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for truncated polynomial algebras: truncated polynomial multiplication",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C000243",
+      "Circuits.C000879",
+      "Circuits.C000890",
+      "Circuits.C001034",
+      "Circuits.C001040",
+      "Circuits.C001067",
+      "Circuits.C001282",
+      "Circuits.C001289",
+      "Circuits.C001294",
+      "Circuits.C001314",
+      "Circuits.C001321",
+      "Circuits.C001326",
+      "Circuits.C001333",
+      "Circuits.C001341",
+      "Circuits.C001345",
+      "Circuits.C001364",
+      "Circuits.C001369",
+      "Circuits.C001372",
+      "Circuits.C001375",
+      "Circuits.C001383",
+      "Circuits.C001387",
+      "Circuits.C001402",
+      "Circuits.C001408",
+      "Circuits.C001426",
+      "Circuits.C001431",
+      "Circuits.C001436",
+      "Circuits.C001447",
+      "Circuits.C001452",
+      "Circuits.C003036",
+      "Circuits.C003115",
+      "Circuits.C003128",
+      "Circuits.C003167",
+      "Circuits.C003326",
+      "Circuits.C003343",
+      "Circuits.C009946",
+      "Circuits.C009949",
+      "Circuits.C009951",
+      "Circuits.C009952",
+      "Circuits.C009955",
+      "Circuits.C011012",
+      "Circuits.C011013",
+      "Circuits.C011014",
+      "Circuits.C011017",
+      "Circuits.C011019",
+      "Circuits.C011022",
+      "Circuits.C011023",
+      "Circuits.C011025",
+      "Circuits.C011026",
+      "Circuits.C011027",
+      "Circuits.C011028",
+      "Circuits.C011030",
+      "Circuits.C011036",
+      "Circuits.C011043",
+      "Circuits.C011045",
+      "Circuits.C011046",
+      "Circuits.C011049",
+      "Circuits.C011050",
+      "Circuits.C011052",
+      "Circuits.C011053",
+      "Circuits.C011054",
+      "Circuits.C011056",
+      "Circuits.C011057",
+      "Circuits.C011059",
+      "Circuits.C011062",
+      "Circuits.C011063",
+      "Circuits.C011066",
+      "Circuits.C011072",
+      "Circuits.C011073",
+      "Circuits.C011076",
+      "Circuits.C011078",
+      "Circuits.C011080",
+      "Circuits.C011086",
+      "Circuits.C011088",
+      "Circuits.C011089",
+      "Circuits.C011091",
+      "Circuits.C011092",
+      "Circuits.C011095",
+      "Circuits.C011097",
+      "Circuits.C011103",
+      "Circuits.C011105",
+      "Circuits.C011106",
+      "Circuits.C011108",
+      "Circuits.C011110",
+      "Circuits.C011113",
+      "Circuits.C011124",
+      "Circuits.C011127",
+      "Circuits.C011128",
+      "Circuits.C011594",
+      "Circuits.C011595",
+      "Circuits.C011596",
+      "Circuits.C011597",
+      "Circuits.C011598",
+      "Circuits.C011599",
+      "Circuits.C011600",
+      "Circuits.C011601",
+      "Circuits.C011606"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c000243",
+      "title": "Direct truncated polynomial multiplication for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C000243.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000243.lean"
+        }
+      ],
+      "catalogue": [
+        "C000243",
+        "R010413",
+        "R010414",
+        "R010415",
+        "R010416"
+      ]
+    },
+    {
+      "id": "c000879",
+      "title": "Direct truncated polynomial multiplication for n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C000879.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000879.lean"
+        }
+      ],
+      "catalogue": [
+        "C000879",
+        "R011613",
+        "R011614",
+        "R011615",
+        "R011616"
+      ]
+    },
+    {
+      "id": "c000890",
+      "title": "Direct truncated polynomial multiplication for n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C000890.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C000890.lean"
+        }
+      ],
+      "catalogue": [
+        "C000890",
+        "R011641",
+        "R011642",
+        "R011643",
+        "R011644"
+      ]
+    },
+    {
+      "id": "c001034",
+      "title": "Four-term truncated polynomial multiplication with 8 products and 13 additions or subtractions",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C001034.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001034.lean"
+        }
+      ],
+      "catalogue": [
+        "C001034",
+        "R011871",
+        "R011872"
+      ]
+    },
+    {
+      "id": "c001040",
+      "title": "Seven products for polynomial multiplication modulo the fourth power",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C001040.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001040.lean"
+        }
+      ],
+      "catalogue": [
+        "C001040",
+        "R011880"
+      ]
+    },
+    {
+      "id": "c001067",
+      "title": "Four-term truncated polynomial multiplication with 9 products and 9 additions or subtractions",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C001067.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001067.lean"
+        }
+      ],
+      "catalogue": [
+        "C001067"
+      ]
+    },
+    {
+      "id": "c001282",
+      "title": "Truncated multiplication through degree four with eleven integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001282.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001282.lean"
+        }
+      ],
+      "catalogue": [
+        "C001282",
+        "R012283",
+        "R012284"
+      ]
+    },
+    {
+      "id": "c001289",
+      "title": "Truncated multiplication through degree four with ten dyadic products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001289.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001289.lean"
+        }
+      ],
+      "catalogue": [
+        "C001289",
+        "R012294",
+        "R012295"
+      ]
+    },
+    {
+      "id": "c001294",
+      "title": "Truncated multiplication through degree four with nine products",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001294.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001294.lean"
+        }
+      ],
+      "catalogue": [
+        "C001294",
+        "R012308"
+      ]
+    },
+    {
+      "id": "c001314",
+      "title": "Truncated multiplication through degree five with eleven products",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, $5$, and $7$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001314.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001314.lean"
+        }
+      ],
+      "catalogue": [
+        "C001314",
+        "R012349"
+      ]
+    },
+    {
+      "id": "c001321",
+      "title": "Truncated multiplication through degree five with 14 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001321.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001321.lean"
+        }
+      ],
+      "catalogue": [
+        "C001321",
+        "R012358",
+        "R012359"
+      ]
+    },
+    {
+      "id": "c001326",
+      "title": "Truncated multiplication through degree five with thirteen dyadic products",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001326.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001326.lean"
+        }
+      ],
+      "catalogue": [
+        "C001326",
+        "R012369",
+        "R012370"
+      ]
+    },
+    {
+      "id": "c001333",
+      "title": "Truncated multiplication through degree five with 15 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001333.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001333.lean"
+        }
+      ],
+      "catalogue": [
+        "C001333"
+      ]
+    },
+    {
+      "id": "c001341",
+      "title": "Truncated multiplication through degree five with 16 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001341.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001341.lean"
+        }
+      ],
+      "catalogue": [
+        "C001341"
+      ]
+    },
+    {
+      "id": "c001345",
+      "title": "Truncated multiplication through degree four with ten products and shared input sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001345.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001345.lean"
+        }
+      ],
+      "catalogue": [
+        "C001345"
+      ]
+    },
+    {
+      "id": "c001364",
+      "title": "Truncated multiplication through degree four with a shared doubled constant",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001364.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001364.lean"
+        }
+      ],
+      "catalogue": [
+        "C001364"
+      ]
+    },
+    {
+      "id": "c001369",
+      "title": "Truncated multiplication through degree four with twelve products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001369.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001369.lean"
+        }
+      ],
+      "catalogue": [
+        "C001369"
+      ]
+    },
+    {
+      "id": "c001372",
+      "title": "Truncated multiplication through degree five with twelve products",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001372.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001372.lean"
+        }
+      ],
+      "catalogue": [
+        "C001372",
+        "R012453"
+      ]
+    },
+    {
+      "id": "c001375",
+      "title": "Truncated multiplication through degree four with thirteen products",
+      "informal": "Let $R$ be a commutative ring, and let $x$ and $y$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001375.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001375.lean"
+        }
+      ],
+      "catalogue": [
+        "C001375"
+      ]
+    },
+    {
+      "id": "c001383",
+      "title": "Truncated multiplication through degree four with fourteen products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C001383.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001383.lean"
+        }
+      ],
+      "catalogue": [
+        "C001383"
+      ]
+    },
+    {
+      "id": "c001387",
+      "title": "Truncated multiplication through degree five with thirteen products and direct corner terms",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001387.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001387.lean"
+        }
+      ],
+      "catalogue": [
+        "C001387"
+      ]
+    },
+    {
+      "id": "c001402",
+      "title": "Truncated multiplication through degree five with 15 products from crossed pairs",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001402.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001402.lean"
+        }
+      ],
+      "catalogue": [
+        "C001402"
+      ]
+    },
+    {
+      "id": "c001408",
+      "title": "Truncated multiplication through degree five with 16 products from crossed pairs",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001408.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001408.lean"
+        }
+      ],
+      "catalogue": [
+        "C001408"
+      ]
+    },
+    {
+      "id": "c001426",
+      "title": "Truncated multiplication through degree five with 17 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001426.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001426.lean"
+        }
+      ],
+      "catalogue": [
+        "C001426"
+      ]
+    },
+    {
+      "id": "c001431",
+      "title": "Truncated multiplication through degree five using a four-term cyclic product",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001431.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001431.lean"
+        }
+      ],
+      "catalogue": [
+        "C001431"
+      ]
+    },
+    {
+      "id": "c001436",
+      "title": "Truncated multiplication through degree five with 18 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001436.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001436.lean"
+        }
+      ],
+      "catalogue": [
+        "C001436"
+      ]
+    },
+    {
+      "id": "c001447",
+      "title": "Truncated multiplication through degree five with 19 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001447.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001447.lean"
+        }
+      ],
+      "catalogue": [
+        "C001447"
+      ]
+    },
+    {
+      "id": "c001452",
+      "title": "Truncated multiplication through degree five with 20 integral products",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C001452.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C001452.lean"
+        }
+      ],
+      "catalogue": [
+        "C001452"
+      ]
+    },
+    {
+      "id": "c003036",
+      "title": "Four evaluations and three endpoint products for four-term truncated polynomial multiplication",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C003036.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003036.lean"
+        }
+      ],
+      "catalogue": [
+        "C003036"
+      ]
+    },
+    {
+      "id": "c003115",
+      "title": "Truncated multiplication through degree four with a shared middle sum",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C003115.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003115.lean"
+        }
+      ],
+      "catalogue": [
+        "C003115"
+      ]
+    },
+    {
+      "id": "c003128",
+      "title": "Truncated multiplication through degree four with endpoint products and a shared sum",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C003128.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003128.lean"
+        }
+      ],
+      "catalogue": [
+        "C003128"
+      ]
+    },
+    {
+      "id": "c003167",
+      "title": "Truncated multiplication through degree four with three distinct shifts",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, and $5$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C003167.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003167.lean"
+        }
+      ],
+      "catalogue": [
+        "C003167"
+      ]
+    },
+    {
+      "id": "c003326",
+      "title": "Thirteen-product truncated multiplication with two paired differences",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C003326.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003326.lean"
+        }
+      ],
+      "catalogue": [
+        "C003326"
+      ]
+    },
+    {
+      "id": "c003343",
+      "title": "Thirteen-product truncated multiplication through two shared input sums",
+      "informal": "Let $R$ be a commutative ring in which $2$ is invertible, and let $x$ and $y$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R x y}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C003343.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C003343.lean"
+        }
+      ],
+      "catalogue": [
+        "C003343"
+      ]
+    },
+    {
+      "id": "c009946",
+      "title": "Truncated polynomial multiplication with nine products for n = 5",
+      "informal": "Let $R$ be a commutative ring in which $2$, $3$, $5$, and $7$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C009946.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009946.lean"
+        }
+      ],
+      "catalogue": [
+        "C009946"
+      ]
+    },
+    {
+      "id": "c009949",
+      "title": "Truncated polynomial multiplication with eleven products for n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C009949.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009949.lean"
+        }
+      ],
+      "catalogue": [
+        "C009949"
+      ]
+    },
+    {
+      "id": "c009951",
+      "title": "Truncated polynomial multiplication with seven products for n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C009951.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009951.lean"
+        }
+      ],
+      "catalogue": [
+        "C009951"
+      ]
+    },
+    {
+      "id": "c009952",
+      "title": "Truncated polynomial multiplication with seven products for n = 4",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C009952.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009952.lean"
+        }
+      ],
+      "catalogue": [
+        "C009952"
+      ]
+    },
+    {
+      "id": "c009955",
+      "title": "Truncated polynomial multiplication with eleven products for n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C009955.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C009955.lean"
+        }
+      ],
+      "catalogue": [
+        "C009955"
+      ]
+    },
+    {
+      "id": "c011012",
+      "title": "Truncated polynomial multiplication with three products for n = 2",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 2 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 2 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 2 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 2 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 2 R}$.",
+      "statement": "Circuits.C011012.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011012.lean"
+        }
+      ],
+      "catalogue": [
+        "C011012",
+        "R019389",
+        "R019390",
+        "R019391",
+        "R019392"
+      ]
+    },
+    {
+      "id": "c011013",
+      "title": "Truncated polynomial multiplication with five products for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 3 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 3 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C011013.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011013.lean"
+        }
+      ],
+      "catalogue": [
+        "C011013",
+        "R019393",
+        "R019394",
+        "R019395",
+        "R019396"
+      ]
+    },
+    {
+      "id": "c011014",
+      "title": "Truncated polynomial multiplication with nineteen products for n = 7",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 7 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 7 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 7 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$.",
+      "statement": "Circuits.C011014.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011014.lean"
+        }
+      ],
+      "catalogue": [
+        "C011014",
+        "R019397",
+        "R019398",
+        "R019399",
+        "R019400"
+      ]
+    },
+    {
+      "id": "c011017",
+      "title": "Truncated polynomial multiplication with 29 products for n = 9",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 9 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 9 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$.",
+      "statement": "Circuits.C011017.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011017.lean"
+        }
+      ],
+      "catalogue": [
+        "C011017",
+        "R019401",
+        "R019402",
+        "R019403",
+        "R019404"
+      ]
+    },
+    {
+      "id": "c011019",
+      "title": "Truncated polynomial multiplication with 33 products for n = 10",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 10 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 10 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 10 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$.",
+      "statement": "Circuits.C011019.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011019.lean"
+        }
+      ],
+      "catalogue": [
+        "C011019",
+        "R019409",
+        "R019410",
+        "R019411",
+        "R019412"
+      ]
+    },
+    {
+      "id": "c011022",
+      "title": "Truncated polynomial multiplication with 37 products for n = 11",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 11 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 11 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 11 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$.",
+      "statement": "Circuits.C011022.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011022.lean"
+        }
+      ],
+      "catalogue": [
+        "C011022",
+        "R019413",
+        "R019414",
+        "R019415",
+        "R019416"
+      ]
+    },
+    {
+      "id": "c011023",
+      "title": "Truncated polynomial multiplication with 49 products for n = 13",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 13 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 13 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 13 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 13 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 13 R}$.",
+      "statement": "Circuits.C011023.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011023.lean"
+        }
+      ],
+      "catalogue": [
+        "C011023",
+        "R019417",
+        "R019418",
+        "R019419",
+        "R019420"
+      ]
+    },
+    {
+      "id": "c011025",
+      "title": "Truncated polynomial multiplication with 45 products for n = 12",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 12 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 12 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 12 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 12 R}$.",
+      "statement": "Circuits.C011025.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011025.lean"
+        }
+      ],
+      "catalogue": [
+        "C011025",
+        "R019423",
+        "R019424",
+        "R019425",
+        "R019426"
+      ]
+    },
+    {
+      "id": "c011026",
+      "title": "Truncated polynomial multiplication with 57 products for n = 14",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 14 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 14 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 14 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 14 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 14 R}$.",
+      "statement": "Circuits.C011026.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011026.lean"
+        }
+      ],
+      "catalogue": [
+        "C011026",
+        "R019427",
+        "R019428",
+        "R019429",
+        "R019430"
+      ]
+    },
+    {
+      "id": "c011027",
+      "title": "Truncated polynomial multiplication with 27 products for n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 8 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 8 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$.",
+      "statement": "Circuits.C011027.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011027.lean"
+        }
+      ],
+      "catalogue": [
+        "C011027",
+        "R019431",
+        "R019432",
+        "R019433",
+        "R019434"
+      ]
+    },
+    {
+      "id": "c011028",
+      "title": "Truncated polynomial multiplication with 65 products for n = 15",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 15 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 15 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 15 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 15 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 15 R}$.",
+      "statement": "Circuits.C011028.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011028.lean"
+        }
+      ],
+      "catalogue": [
+        "C011028",
+        "R019435",
+        "R019436",
+        "R019437",
+        "R019438"
+      ]
+    },
+    {
+      "id": "c011030",
+      "title": "Truncated polynomial multiplication with 81 products for n = 16",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 16 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 16 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 16 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 16 R}$.",
+      "statement": "Circuits.C011030.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011030.lean"
+        }
+      ],
+      "catalogue": [
+        "C011030",
+        "R019443",
+        "R019444",
+        "R019445",
+        "R019446"
+      ]
+    },
+    {
+      "id": "c011036",
+      "title": "Truncated polynomial multiplication with 83 products for n = 17",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 17 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 17 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 17 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 17 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 17 R}$.",
+      "statement": "Circuits.C011036.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011036.lean"
+        }
+      ],
+      "catalogue": [
+        "C011036",
+        "R019459",
+        "R019460",
+        "R019461",
+        "R019462"
+      ]
+    },
+    {
+      "id": "c011043",
+      "title": "Truncated polynomial multiplication with nineteen products for n = 7",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 7 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 7 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 7 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$.",
+      "statement": "Circuits.C011043.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011043.lean"
+        }
+      ],
+      "catalogue": [
+        "C011043"
+      ]
+    },
+    {
+      "id": "c011045",
+      "title": "Truncated polynomial multiplication with five products for n = 3",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 3 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 3 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C011045.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011045.lean"
+        }
+      ],
+      "catalogue": [
+        "C011045"
+      ]
+    },
+    {
+      "id": "c011046",
+      "title": "Truncated polynomial multiplication with 27 products for n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 8 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 8 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$.",
+      "statement": "Circuits.C011046.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011046.lean"
+        }
+      ],
+      "catalogue": [
+        "C011046",
+        "R019473",
+        "R019474"
+      ]
+    },
+    {
+      "id": "c011049",
+      "title": "Truncated polynomial multiplication with 33 products for n = 10",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 10 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 10 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 10 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$.",
+      "statement": "Circuits.C011049.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011049.lean"
+        }
+      ],
+      "catalogue": [
+        "C011049",
+        "R019479",
+        "R019480"
+      ]
+    },
+    {
+      "id": "c011050",
+      "title": "Truncated polynomial multiplication with 29 products for n = 9",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 9 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 9 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$.",
+      "statement": "Circuits.C011050.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011050.lean"
+        }
+      ],
+      "catalogue": [
+        "C011050",
+        "R019481",
+        "R019482"
+      ]
+    },
+    {
+      "id": "c011052",
+      "title": "Truncated polynomial multiplication with 45 products for n = 12",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 12 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 12 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 12 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 12 R}$.",
+      "statement": "Circuits.C011052.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011052.lean"
+        }
+      ],
+      "catalogue": [
+        "C011052"
+      ]
+    },
+    {
+      "id": "c011053",
+      "title": "Truncated polynomial multiplication with 37 products for n = 11",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 11 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 11 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 11 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$.",
+      "statement": "Circuits.C011053.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011053.lean"
+        }
+      ],
+      "catalogue": [
+        "C011053"
+      ]
+    },
+    {
+      "id": "c011054",
+      "title": "Truncated polynomial multiplication with 49 products for n = 13",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 13 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 13 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 13 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 13 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 13 R}$.",
+      "statement": "Circuits.C011054.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011054.lean"
+        }
+      ],
+      "catalogue": [
+        "C011054"
+      ]
+    },
+    {
+      "id": "c011056",
+      "title": "Truncated polynomial multiplication with 57 products for n = 14",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 14 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 14 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 14 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 14 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 14 R}$.",
+      "statement": "Circuits.C011056.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011056.lean"
+        }
+      ],
+      "catalogue": [
+        "C011056"
+      ]
+    },
+    {
+      "id": "c011057",
+      "title": "Truncated polynomial multiplication with 65 products for n = 15",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 15 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 15 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 15 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 15 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 15 R}$.",
+      "statement": "Circuits.C011057.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011057.lean"
+        }
+      ],
+      "catalogue": [
+        "C011057"
+      ]
+    },
+    {
+      "id": "c011059",
+      "title": "Truncated polynomial multiplication with 81 products for n = 16",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 16 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 16 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 16 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 16 R}$.",
+      "statement": "Circuits.C011059.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011059.lean"
+        }
+      ],
+      "catalogue": [
+        "C011059",
+        "R019483",
+        "R019484"
+      ]
+    },
+    {
+      "id": "c011062",
+      "title": "Truncated polynomial multiplication with 83 products for n = 17",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 17 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 17 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 17 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 17 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 17 R}$.",
+      "statement": "Circuits.C011062.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011062.lean"
+        }
+      ],
+      "catalogue": [
+        "C011062",
+        "R019489",
+        "R019490"
+      ]
+    },
+    {
+      "id": "c011063",
+      "title": "Truncated polynomial multiplication with 87 products for n = 18",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 18 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 18 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 18 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 18 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 18 R}$.",
+      "statement": "Circuits.C011063.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011063.lean"
+        }
+      ],
+      "catalogue": [
+        "C011063",
+        "R019491",
+        "R019492",
+        "R019493",
+        "R019494"
+      ]
+    },
+    {
+      "id": "c011066",
+      "title": "Truncated polynomial multiplication with 91 products for n = 19",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 19 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 19 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 19 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 19 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 19 R}$.",
+      "statement": "Circuits.C011066.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011066.lean"
+        }
+      ],
+      "catalogue": [
+        "C011066",
+        "R019495",
+        "R019496",
+        "R019497",
+        "R019498"
+      ]
+    },
+    {
+      "id": "c011072",
+      "title": "Truncated polynomial multiplication with 30 products for n = 8",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 8 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 8 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$.",
+      "statement": "Circuits.C011072.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011072.lean"
+        }
+      ],
+      "catalogue": [
+        "C011072",
+        "R019513",
+        "R019514"
+      ]
+    },
+    {
+      "id": "c011073",
+      "title": "Truncated polynomial multiplication with 22 products for n = 7",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 7 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 7 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 7 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$.",
+      "statement": "Circuits.C011073.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011073.lean"
+        }
+      ],
+      "catalogue": [
+        "C011073",
+        "R019515",
+        "R019516"
+      ]
+    },
+    {
+      "id": "c011076",
+      "title": "Truncated polynomial multiplication with 36 products for n = 10",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 10 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 10 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 10 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$.",
+      "statement": "Circuits.C011076.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011076.lean"
+        }
+      ],
+      "catalogue": [
+        "C011076",
+        "R019521",
+        "R019522"
+      ]
+    },
+    {
+      "id": "c011078",
+      "title": "Truncated polynomial multiplication with 42 products for n = 11",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 11 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 11 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 11 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$.",
+      "statement": "Circuits.C011078.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011078.lean"
+        }
+      ],
+      "catalogue": [
+        "C011078",
+        "R019523",
+        "R019524"
+      ]
+    },
+    {
+      "id": "c011080",
+      "title": "Truncated polynomial multiplication with 54 products for n = 12",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 12 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 12 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 12 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 12 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 12 R}$.",
+      "statement": "Circuits.C011080.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011080.lean"
+        }
+      ],
+      "catalogue": [
+        "C011080",
+        "R019525",
+        "R019526"
+      ]
+    },
+    {
+      "id": "c011086",
+      "title": "Truncated polynomial multiplication with 66 products for n = 14",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 14 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 14 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 14 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 14 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 14 R}$.",
+      "statement": "Circuits.C011086.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011086.lean"
+        }
+      ],
+      "catalogue": [
+        "C011086",
+        "R019527",
+        "R019528"
+      ]
+    },
+    {
+      "id": "c011088",
+      "title": "Truncated polynomial multiplication with 90 products for n = 16",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 16 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 16 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 16 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 16 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 16 R}$.",
+      "statement": "Circuits.C011088.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011088.lean"
+        }
+      ],
+      "catalogue": [
+        "C011088",
+        "R019531",
+        "R019532"
+      ]
+    },
+    {
+      "id": "c011089",
+      "title": "Truncated polynomial multiplication with 74 products for n = 15",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 15 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 15 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 15 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 15 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 15 R}$.",
+      "statement": "Circuits.C011089.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011089.lean"
+        }
+      ],
+      "catalogue": [
+        "C011089",
+        "R019533",
+        "R019534"
+      ]
+    },
+    {
+      "id": "c011091",
+      "title": "Truncated polynomial multiplication with 32 products for n = 9",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 9 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 9 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$.",
+      "statement": "Circuits.C011091.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011091.lean"
+        }
+      ],
+      "catalogue": [
+        "C011091",
+        "R019535",
+        "R019536"
+      ]
+    },
+    {
+      "id": "c011092",
+      "title": "Truncated polynomial multiplication with 58 products for n = 13",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 13 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 13 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 13 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 13 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 13 R}$.",
+      "statement": "Circuits.C011092.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011092.lean"
+        }
+      ],
+      "catalogue": [
+        "C011092",
+        "R019537",
+        "R019538"
+      ]
+    },
+    {
+      "id": "c011095",
+      "title": "Truncated polynomial multiplication with 92 products for n = 17",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 17 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 17 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 17 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 17 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 17 R}$.",
+      "statement": "Circuits.C011095.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011095.lean"
+        }
+      ],
+      "catalogue": [
+        "C011095",
+        "R019543",
+        "R019544"
+      ]
+    },
+    {
+      "id": "c011097",
+      "title": "Truncated polynomial multiplication with 108 products for n = 20",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 20 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 20 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 20 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 20 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 20 R}$.",
+      "statement": "Circuits.C011097.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011097.lean"
+        }
+      ],
+      "catalogue": [
+        "C011097",
+        "R019545",
+        "R019546",
+        "R019547",
+        "R019548"
+      ]
+    },
+    {
+      "id": "c011103",
+      "title": "Truncated polynomial multiplication with five products for n = 3",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 3 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 3 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 3 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 3 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 3 R}$.",
+      "statement": "Circuits.C011103.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011103.lean"
+        }
+      ],
+      "catalogue": [
+        "C011103"
+      ]
+    },
+    {
+      "id": "c011105",
+      "title": "Truncated polynomial multiplication with seventeen products for n = 7",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 7 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 7 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 7 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$.",
+      "statement": "Circuits.C011105.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011105.lean"
+        }
+      ],
+      "catalogue": [
+        "C011105",
+        "R019557"
+      ]
+    },
+    {
+      "id": "c011106",
+      "title": "Truncated polynomial multiplication with 21 products for n = 8",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 8 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 8 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 8 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 8 R}$.",
+      "statement": "Circuits.C011106.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011106.lean"
+        }
+      ],
+      "catalogue": [
+        "C011106",
+        "R019558"
+      ]
+    },
+    {
+      "id": "c011108",
+      "title": "Truncated polynomial multiplication with 25 products for n = 9",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 9 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 9 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$.",
+      "statement": "Circuits.C011108.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011108.lean"
+        }
+      ],
+      "catalogue": [
+        "C011108",
+        "R019559"
+      ]
+    },
+    {
+      "id": "c011110",
+      "title": "Truncated polynomial multiplication with 31 products for n = 11",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 11 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 11 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 11 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 11 R}$.",
+      "statement": "Circuits.C011110.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011110.lean"
+        }
+      ],
+      "catalogue": [
+        "C011110",
+        "R019560"
+      ]
+    },
+    {
+      "id": "c011113",
+      "title": "Truncated polynomial multiplication with 27 products for n = 10",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 10 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 10 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 10 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$.",
+      "statement": "Circuits.C011113.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011113.lean"
+        }
+      ],
+      "catalogue": [
+        "C011113",
+        "R019563"
+      ]
+    },
+    {
+      "id": "c011124",
+      "title": "Truncated polynomial multiplication with seventeen products for n = 7",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 7 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 7 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 7 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 7 R}$.",
+      "statement": "Circuits.C011124.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011124.lean"
+        }
+      ],
+      "catalogue": [
+        "C011124"
+      ]
+    },
+    {
+      "id": "c011127",
+      "title": "Truncated polynomial multiplication with 25 products for n = 9",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 9 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 9 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 9 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 9 R}$.",
+      "statement": "Circuits.C011127.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011127.lean"
+        }
+      ],
+      "catalogue": [
+        "C011127"
+      ]
+    },
+    {
+      "id": "c011128",
+      "title": "Truncated polynomial multiplication with 27 products for n = 10",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 10 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 10 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 10 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 10 R}$.",
+      "statement": "Circuits.C011128.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011128.lean"
+        }
+      ],
+      "catalogue": [
+        "C011128"
+      ]
+    },
+    {
+      "id": "c011594",
+      "title": "Truncated polynomial multiplication with nine products for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C011594.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011594.lean"
+        }
+      ],
+      "catalogue": [
+        "C011594"
+      ]
+    },
+    {
+      "id": "c011595",
+      "title": "Truncated polynomial multiplication with fifteen products for n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C011595.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011595.lean"
+        }
+      ],
+      "catalogue": [
+        "C011595"
+      ]
+    },
+    {
+      "id": "c011596",
+      "title": "Truncated polynomial multiplication with eighteen products for n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C011596.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011596.lean"
+        }
+      ],
+      "catalogue": [
+        "C011596"
+      ]
+    },
+    {
+      "id": "c011597",
+      "title": "Truncated polynomial multiplication with nine products for n = 4",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 4 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 4 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 4 R}$.",
+      "statement": "Circuits.C011597.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011597.lean"
+        }
+      ],
+      "catalogue": [
+        "C011597"
+      ]
+    },
+    {
+      "id": "c011598",
+      "title": "Truncated polynomial multiplication with fifteen products for n = 6",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C011598.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011598.lean"
+        }
+      ],
+      "catalogue": [
+        "C011598"
+      ]
+    },
+    {
+      "id": "c011599",
+      "title": "Truncated polynomial multiplication with twelve products for n = 5",
+      "informal": "Let $R$ be a commutative ring, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C011599.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011599.lean"
+        }
+      ],
+      "catalogue": [
+        "C011599"
+      ]
+    },
+    {
+      "id": "c011600",
+      "title": "Truncated polynomial multiplication with eleven products for n = 5",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 5 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 5 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 5 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 5 R}$.",
+      "statement": "Circuits.C011600.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011600.lean"
+        }
+      ],
+      "catalogue": [
+        "C011600"
+      ]
+    },
+    {
+      "id": "c011601",
+      "title": "Truncated polynomial multiplication with fifteen products for n = 6",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C011601.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011601.lean"
+        }
+      ],
+      "catalogue": [
+        "C011601"
+      ]
+    },
+    {
+      "id": "c011606",
+      "title": "Truncated polynomial multiplication with fifteen products for n = 6",
+      "informal": "Let $R$ be a commutative ring in which $2$ and $3$ are invertible, and let $u$ and $v$ in $\\texttt{Fin 6 }\\to \\texttt{ R}$ be the coordinates of two elements of $\\texttt{TruncatedPolynomialAlgebras 6 R}$ in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$. Then output $k$ of $\\texttt{program R u v}$ is coordinate $k$ of the value of $\\texttt{truncatedPolynomialMultiplication 6 R}$ at these inputs, in the basis $\\texttt{TruncatedPolynomialAlgebras.basis 6 R}$.",
+      "statement": "Circuits.C011606.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C011606.lean"
+        }
+      ],
+      "catalogue": [
+        "C011606"
+      ]
+    }
+  ]
+}
