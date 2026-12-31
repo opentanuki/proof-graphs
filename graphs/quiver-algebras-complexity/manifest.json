@@ -1,0 +1,831 @@
+{
+  "schema_version": 1,
+  "title": "Complexity bounds for quiver algebras",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "PreprojectiveAlgebrasTypeA.R004268.Main",
+      "PreprojectiveAlgebrasTypeA.R004272.Main",
+      "PreprojectiveAlgebrasTypeA.R004273.Main",
+      "PreprojectiveAlgebrasTypeA.R004274.Main",
+      "PreprojectiveAlgebrasTypeA.R004275.Main",
+      "ErdmannSchrollAlgebra.R004284.Main",
+      "ErdmannSchrollAlgebra.R004285.Main",
+      "ErdmannSchrollAlgebra.R004286.Main",
+      "ErdmannSchrollAlgebra.R004287.Main",
+      "ErdmannSchrollAlgebra.R004288.Main",
+      "ErdmannSchrollAlgebra.R004289.Main",
+      "IncidenceAlgebrasPreorders.R004346.Main",
+      "IncidenceAlgebrasPreorders.R004348.Main",
+      "IncidenceAlgebrasPreorders.R004349.Main",
+      "IncidenceAlgebrasPreorders.R004350.Main",
+      "MonomialAlgebrasRadicalCubeZero.R004505.Main",
+      "MonomialAlgebrasRadicalCubeZero.R004506.Main",
+      "SymmetricNakayamaAlgebras.R004580.Main",
+      "SymmetricNakayamaAlgebras.R004581.Main",
+      "SymmetricNakayamaAlgebras.R004582.Main",
+      "SymmetricNakayamaAlgebras.R004583.Main",
+      "RadicalSquareZeroPathAlgebras.R004850.Main",
+      "RadicalSquareZeroPathAlgebras.R004853.Main",
+      "RadicalSquareZeroPathAlgebras.R004854.Main",
+      "RadicalSquareZeroPathAlgebras.R004856.Main",
+      "RadicalSquareZeroPathAlgebras.R004859.Main",
+      "RadicalSquareZeroPathAlgebras.R004860.Main",
+      "RadicalSquareZeroPathAlgebras.R004862.Main",
+      "RadicalSquareZeroPathAlgebras.R004865.Main",
+      "RadicalSquareZeroPathAlgebras.R004866.Main",
+      "RadicalSquareZeroPathAlgebras.R004868.Main",
+      "RadicalSquareZeroPathAlgebras.R004871.Main",
+      "RadicalSquareZeroPathAlgebras.R004872.Main",
+      "ZigzagAlgebras.R022892.Main",
+      "ZigzagAlgebras.R022893.Main",
+      "ZigzagAlgebras.R022894.Main",
+      "ZigzagAlgebras.R022895.Main",
+      "ZigzagAlgebras.R022896.Main",
+      "ZigzagAlgebras.R022897.Main",
+      "ZigzagAlgebras.R022898.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022899.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022900.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022901.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022902.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022903.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022904.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022905.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022906.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022907.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022908.Main",
+      "RadicalSquareZeroAlgebrasMatrixFactors.R022909.Main"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "r004268",
+      "title": "Π(A₃) multiplication, rank ≥ 17",
+      "informal": "Multiplication in the preprojective algebra $\\Pi(A_3)$ of type $A_3$ over $\\mathbb{C}$ has tensor rank at least $17$.",
+      "statement": "PreprojectiveAlgebrasTypeA.R004268.main",
+      "sources": [
+        {
+          "label": "Lean source results/PreprojectiveAlgebrasTypeA/R004268/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004268"
+      ]
+    },
+    {
+      "id": "r004272",
+      "title": "Π(A₃) multiplication, multiplicative complexity ≥ 17",
+      "informal": "Every division-free straight-line program over $\\mathbb{C}$ that computes the coordinates of the product $xy$ in the preprojective algebra $\\Pi(A_3)$ of type $A_3$ over $\\mathbb{C}$, as polynomials in the coordinates of $x$ and $y$, uses at least $17$ nonscalar multiplications.",
+      "statement": "PreprojectiveAlgebrasTypeA.R004272.main",
+      "sources": [
+        {
+          "label": "Lean source results/PreprojectiveAlgebrasTypeA/R004272/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004272"
+      ]
+    },
+    {
+      "id": "r004273",
+      "title": "Π(A₃) multiplication, quadratic complexity ≤ 21",
+      "informal": "The product $xy$ in the preprojective algebra $\\Pi(A_3)$ of type $A_3$ over $\\mathbb{C}$ has a quadratic algorithm with at most $21$ products: all its coordinates are linear combinations of $21$ products of two linear forms in the coordinates of $x$ and $y$.",
+      "statement": "PreprojectiveAlgebrasTypeA.R004273.main",
+      "sources": [
+        {
+          "label": "Lean source results/PreprojectiveAlgebrasTypeA/R004273/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004273"
+      ]
+    },
+    {
+      "id": "r004274",
+      "title": "Π(A₃) multiplication, operations ≥ 17",
+      "informal": "Every division-free straight-line program over $\\mathbb{C}$ that computes the coordinates of the product $xy$ in the preprojective algebra $\\Pi(A_3)$ of type $A_3$ over $\\mathbb{C}$ in its basis of classes of paths, as polynomials in the coordinates of $x$ and $y$, uses at least $17$ operations, counting sums, differences, scalar multiples, and products.",
+      "statement": "PreprojectiveAlgebrasTypeA.R004274.main",
+      "sources": [
+        {
+          "label": "Lean source results/PreprojectiveAlgebrasTypeA/R004274/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004274"
+      ]
+    },
+    {
+      "id": "r004275",
+      "title": "Π(A₃) multiplication, operations ≤ 32",
+      "informal": "Some division-free straight-line program over $\\mathbb{C}$ with at most $32$ operations, counting sums, differences, scalar multiples, and products, computes the coordinates of the product $xy$ in the preprojective algebra $\\Pi(A_3)$ of type $A_3$ over $\\mathbb{C}$ in its basis of classes of paths as polynomials in the coordinates of $x$ and $y$.",
+      "statement": "PreprojectiveAlgebrasTypeA.R004275.main",
+      "sources": [
+        {
+          "label": "Lean source results/PreprojectiveAlgebrasTypeA/R004275/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004275"
+      ]
+    },
+    {
+      "id": "r004284",
+      "title": "Erdmann-Schroll over ℂ, rank ≥ 20",
+      "informal": "Multiplication in the Erdmann-Schroll algebra over $\\mathbb{C}$ has tensor rank at least $20$.",
+      "statement": "ErdmannSchrollAlgebra.R004284.main",
+      "sources": [
+        {
+          "label": "Lean source results/ErdmannSchrollAlgebra/R004284/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004284"
+      ]
+    },
+    {
+      "id": "r004285",
+      "title": "Erdmann-Schroll over ℂ, rank ≤ 33",
+      "informal": "Multiplication in the Erdmann-Schroll algebra over $\\mathbb{C}$ has tensor rank at most $33$.",
+      "statement": "ErdmannSchrollAlgebra.R004285.main",
+      "sources": [
+        {
+          "label": "Lean source results/ErdmannSchrollAlgebra/R004285/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004285"
+      ]
+    },
+    {
+      "id": "r004286",
+      "title": "Erdmann-Schroll over ℂ, border rank ≥ 15",
+      "informal": "Multiplication in the Erdmann-Schroll algebra over $\\mathbb{C}$ has border rank at least $15$.",
+      "statement": "ErdmannSchrollAlgebra.R004286.main",
+      "sources": [
+        {
+          "label": "Lean source results/ErdmannSchrollAlgebra/R004286/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004286"
+      ]
+    },
+    {
+      "id": "r004287",
+      "title": "Erdmann-Schroll over ℂ, border rank ≤ 17",
+      "informal": "Multiplication in the Erdmann-Schroll algebra over $\\mathbb{C}$ has border rank at most $17$.",
+      "statement": "ErdmannSchrollAlgebra.R004287.main",
+      "sources": [
+        {
+          "label": "Lean source results/ErdmannSchrollAlgebra/R004287/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004287"
+      ]
+    },
+    {
+      "id": "r004288",
+      "title": "Erdmann-Schroll over ℂ, operations ≥ 20",
+      "informal": "Multiplication in the Erdmann-Schroll algebra over $\\mathbb{C}$ takes at least $20$ operations other than constants in every division-free straight-line program over $\\mathbb{C}$ that computes it in the path basis $e_1, e_2, \\alpha, \\beta, \\varepsilon, \\alpha\\beta, \\beta\\alpha, \\alpha\\beta\\alpha, \\beta\\alpha\\beta, (\\alpha\\beta)^2, (\\beta\\alpha)^2$.",
+      "statement": "ErdmannSchrollAlgebra.R004288.main",
+      "sources": [
+        {
+          "label": "Lean source results/ErdmannSchrollAlgebra/R004288/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004288"
+      ]
+    },
+    {
+      "id": "r004289",
+      "title": "Erdmann-Schroll over ℂ, operations ≤ 55",
+      "informal": "Some division-free straight-line program over $\\mathbb{C}$ computes multiplication in the Erdmann-Schroll algebra over $\\mathbb{C}$ in the path basis $e_1, e_2, \\alpha, \\beta, \\varepsilon, \\alpha\\beta, \\beta\\alpha, \\alpha\\beta\\alpha, \\beta\\alpha\\beta, (\\alpha\\beta)^2, (\\beta\\alpha)^2$ with at most $55$ operations other than constants.",
+      "statement": "ErdmannSchrollAlgebra.R004289.main",
+      "sources": [
+        {
+          "label": "Lean source results/ErdmannSchrollAlgebra/R004289/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004289"
+      ]
+    },
+    {
+      "id": "r004346",
+      "title": "I(B_n, ℂ) multiplication, rank ≥ 2·3ⁿ − 2ⁿ",
+      "informal": "Let $n \\ge 2$. Then multiplication in the incidence algebra $I(B_n, \\mathbb{C})$ of the Boolean lattice $B_n$ of subsets of $\\{1, \\dots, n\\}$ has tensor rank at least $2 \\cdot 3^n - 2^n$.",
+      "statement": "IncidenceAlgebrasPreorders.R004346.main",
+      "sources": [
+        {
+          "label": "Lean source results/IncidenceAlgebrasPreorders/R004346/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004346"
+      ]
+    },
+    {
+      "id": "r004348",
+      "title": "I(B_n, ℂ) multiplication, border rank ≥ 3ⁿ + ⌈3ⁿ⁻¹/2⌉",
+      "informal": "Let $n \\ge 2$. Then multiplication in the incidence algebra $I(B_n, \\mathbb{C})$ of the Boolean lattice $B_n$ of subsets of $\\{1, \\dots, n\\}$ has border rank at least $3^n + \\lceil 3^{n-1}/2 \\rceil$.",
+      "statement": "IncidenceAlgebrasPreorders.R004348.main",
+      "sources": [
+        {
+          "label": "Lean source results/IncidenceAlgebrasPreorders/R004348/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004348"
+      ]
+    },
+    {
+      "id": "r004349",
+      "title": "I(B_n, ℂ) multiplication, border rank ≤ 4ⁿ",
+      "informal": "Let $n \\ge 2$. Then multiplication in the incidence algebra $I(B_n, \\mathbb{C})$ of the Boolean lattice $B_n$ of subsets of $\\{1, \\dots, n\\}$ has border rank at most $4^n$.",
+      "statement": "IncidenceAlgebrasPreorders.R004349.main",
+      "sources": [
+        {
+          "label": "Lean source results/IncidenceAlgebrasPreorders/R004349/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004349"
+      ]
+    },
+    {
+      "id": "r004350",
+      "title": "I(B_n, ℂ) multiplication, multiplicative complexity ≥ 2·3ⁿ − 2ⁿ",
+      "informal": "Let $n \\ge 2$. Then every division-free straight-line program over $\\mathbb{C}$ that computes multiplication in the incidence algebra $I(B_n, \\mathbb{C})$ of the Boolean lattice $B_n$ of subsets of $\\{1, \\dots, n\\}$ uses at least $2 \\cdot 3^n - 2^n$ products of two wires.",
+      "statement": "IncidenceAlgebrasPreorders.R004350.main",
+      "sources": [
+        {
+          "label": "Lean source results/IncidenceAlgebrasPreorders/R004350/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004350"
+      ]
+    },
+    {
+      "id": "r004505",
+      "title": "Nonunital M(r, S) with all words, rank = r^2",
+      "informal": "Let $r \\ge 0$ and let $S$ be the list of all $r^2$ words $x_i x_j$ in the letters $x_1, \\dots, x_r$. Then multiplication in the nonunital monomial algebra $M(r, S)$ with radical cube zero over $\\mathbb{C}$ has tensor rank exactly $r^2$.",
+      "statement": "MonomialAlgebrasRadicalCubeZero.R004505.main",
+      "sources": [
+        {
+          "label": "Lean source results/MonomialAlgebrasRadicalCubeZero/R004505/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004505"
+      ]
+    },
+    {
+      "id": "r004506",
+      "title": "Nonunital M(r, S) with all words, border rank = r^2",
+      "informal": "Let $r \\ge 0$ and let $S$ be the list of all $r^2$ words $x_i x_j$ in the letters $x_1, \\dots, x_r$. Then multiplication in the nonunital monomial algebra $M(r, S)$ with radical cube zero over $\\mathbb{C}$ has border rank exactly $r^2$.",
+      "statement": "MonomialAlgebrasRadicalCubeZero.R004506.main",
+      "sources": [
+        {
+          "label": "Lean source results/MonomialAlgebrasRadicalCubeZero/R004506/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004506"
+      ]
+    },
+    {
+      "id": "r004580",
+      "title": "N(r, m) over ℂ, rank ≥ 2r(mr + 1) − r",
+      "informal": "Let $r \\ge 2$ and let $m \\ge 0$. Then multiplication in the symmetric Nakayama algebra $N(r, m)$ over $\\mathbb{C}$ has tensor rank at least $2r(mr + 1) - r$.",
+      "statement": "SymmetricNakayamaAlgebras.R004580.main",
+      "sources": [
+        {
+          "label": "Lean source results/SymmetricNakayamaAlgebras/R004580/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004580"
+      ]
+    },
+    {
+      "id": "r004581",
+      "title": "N(r, m) over ℂ, rank ≤ r(mr + 1)(mr + 2)/2",
+      "informal": "Let $r \\ge 2$ and let $m \\ge 0$. Then multiplication in the symmetric Nakayama algebra $N(r, m)$ over $\\mathbb{C}$ has tensor rank at most $r(mr + 1)(mr + 2)/2$.",
+      "statement": "SymmetricNakayamaAlgebras.R004581.main",
+      "sources": [
+        {
+          "label": "Lean source results/SymmetricNakayamaAlgebras/R004581/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004581"
+      ]
+    },
+    {
+      "id": "r004582",
+      "title": "N(r, m) over ℂ, border rank ≥ r(mr + 1) + ⌈mr²/2⌉",
+      "informal": "Let $r \\ge 2$ and let $m \\ge 0$. Then multiplication in the symmetric Nakayama algebra $N(r, m)$ over $\\mathbb{C}$ has border rank at least $r(mr + 1) + \\lceil mr^2/2 \\rceil$.",
+      "statement": "SymmetricNakayamaAlgebras.R004582.main",
+      "sources": [
+        {
+          "label": "Lean source results/SymmetricNakayamaAlgebras/R004582/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004582"
+      ]
+    },
+    {
+      "id": "r004583",
+      "title": "N(2, 1) over ℂ, border rank ≤ 9",
+      "informal": "Multiplication in the symmetric Nakayama algebra $N(2, 1)$ over $\\mathbb{C}$ has border rank at most $9$.",
+      "statement": "SymmetricNakayamaAlgebras.R004583.main",
+      "sources": [
+        {
+          "label": "Lean source results/SymmetricNakayamaAlgebras/R004583/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004583"
+      ]
+    },
+    {
+      "id": "r004850",
+      "title": "ℂQ/J², Kronecker quiver, multiplication, rank = 6",
+      "informal": "Let $Q$ be the Kronecker quiver, two vertices with two parallel arrows between them. Then multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ has tensor rank exactly $6$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004850.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004850/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004850"
+      ]
+    },
+    {
+      "id": "r004853",
+      "title": "ℂQ/J², Kronecker quiver, multiplication, quadratic products = 6",
+      "informal": "Let $Q$ be the Kronecker quiver, two vertices with two parallel arrows between them. Then the least number of products of linear forms in a quadratic algorithm over $\\mathbb{C}$ for multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ is exactly $6$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004853.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004853/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004853"
+      ]
+    },
+    {
+      "id": "r004854",
+      "title": "ℂQ/J², Kronecker quiver, multiplication, operations ≥ 6",
+      "informal": "Let $Q$ be the Kronecker quiver, two vertices with two parallel arrows between them. Then every division-free straight-line program over $\\mathbb{C}$ that computes multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ in coordinates for the basis of trivial paths and arrows uses at least $6$ operations, counting additions, subtractions, multiplications by constants, and products.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004854.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004854/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004854"
+      ]
+    },
+    {
+      "id": "r004856",
+      "title": "ℂQ/J², directed 2-cycle, multiplication, rank = 6",
+      "informal": "Let $Q$ be the directed $2$-cycle, two vertices with one arrow in each direction. Then multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ has tensor rank exactly $6$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004856.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004856/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004856"
+      ]
+    },
+    {
+      "id": "r004859",
+      "title": "ℂQ/J², directed 2-cycle, multiplication, quadratic products = 6",
+      "informal": "Let $Q$ be the directed $2$-cycle, two vertices with one arrow in each direction. Then the least number of products of linear forms in a quadratic algorithm over $\\mathbb{C}$ for multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ is exactly $6$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004859.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004859/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004859"
+      ]
+    },
+    {
+      "id": "r004860",
+      "title": "ℂQ/J², directed 2-cycle, multiplication, operations ≥ 6",
+      "informal": "Let $Q$ be the directed $2$-cycle, two vertices with one arrow in each direction. Then every division-free straight-line program over $\\mathbb{C}$ that computes multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ in coordinates for the basis of trivial paths and arrows uses at least $6$ operations, counting additions, subtractions, multiplications by constants, and products.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004860.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004860/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004860"
+      ]
+    },
+    {
+      "id": "r004862",
+      "title": "ℂQ/J², fork-oriented A₃ quiver, multiplication, rank = 7",
+      "informal": "Let $Q$ be the quiver of type $A_3$ with both arrows starting at the middle vertex. Then multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ has tensor rank exactly $7$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004862.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004862/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004862"
+      ]
+    },
+    {
+      "id": "r004865",
+      "title": "ℂQ/J², fork-oriented A₃ quiver, multiplication, quadratic products = 7",
+      "informal": "Let $Q$ be the quiver of type $A_3$ with both arrows starting at the middle vertex. Then the least number of products of linear forms in a quadratic algorithm over $\\mathbb{C}$ for multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ is exactly $7$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004865.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004865/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004865"
+      ]
+    },
+    {
+      "id": "r004866",
+      "title": "ℂQ/J², fork-oriented A₃ quiver, multiplication, operations ≥ 7",
+      "informal": "Let $Q$ be the quiver of type $A_3$ with both arrows starting at the middle vertex. Then every division-free straight-line program over $\\mathbb{C}$ that computes multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ in coordinates for the basis of trivial paths and arrows uses at least $7$ operations, counting additions, subtractions, multiplications by constants, and products.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004866.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004866/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004866"
+      ]
+    },
+    {
+      "id": "r004868",
+      "title": "ℂQ/J², outward D₄ quiver, multiplication, rank = 10",
+      "informal": "Let $Q$ be the quiver of type $D_4$ with all three arrows starting at the central vertex. Then multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ has tensor rank exactly $10$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004868.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004868/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004868"
+      ]
+    },
+    {
+      "id": "r004871",
+      "title": "ℂQ/J², outward D₄ quiver, multiplication, quadratic products = 10",
+      "informal": "Let $Q$ be the quiver of type $D_4$ with all three arrows starting at the central vertex. Then the least number of products of linear forms in a quadratic algorithm over $\\mathbb{C}$ for multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ is exactly $10$.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004871.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004871/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004871"
+      ]
+    },
+    {
+      "id": "r004872",
+      "title": "ℂQ/J², outward D₄ quiver, multiplication, operations ≥ 10",
+      "informal": "Let $Q$ be the quiver of type $D_4$ with all three arrows starting at the central vertex. Then every division-free straight-line program over $\\mathbb{C}$ that computes multiplication in the radical-square-zero path algebra $\\mathbb{C}Q/J^2$ in coordinates for the basis of trivial paths and arrows uses at least $10$ operations, counting additions, subtractions, multiplications by constants, and products.",
+      "statement": "RadicalSquareZeroPathAlgebras.R004872.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroPathAlgebras/R004872/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004872"
+      ]
+    },
+    {
+      "id": "r022892",
+      "title": "A(K_3) multiplication, rank ≥ 21",
+      "informal": "Let $F$ be a field. Then multiplication in the zigzag algebra $A(K_3)$ of the triangle $K_3$ over $F$ has tensor rank at least $21$.",
+      "statement": "ZigzagAlgebras.R022892.main",
+      "sources": [
+        {
+          "label": "Lean source results/ZigzagAlgebras/R022892/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022892"
+      ]
+    },
+    {
+      "id": "r022893",
+      "title": "A(K_3) multiplication, products ≥ 21",
+      "informal": "Let $F$ be a field. Then multiplication in the zigzag algebra $A(K_3)$ of the triangle $K_3$ over $F$ needs at least $21$ products of two wires in every division-free straight-line program over $F$ that computes it in coordinates.",
+      "statement": "ZigzagAlgebras.R022893.main",
+      "sources": [
+        {
+          "label": "Lean source results/ZigzagAlgebras/R022893/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022893"
+      ]
+    },
+    {
+      "id": "r022894",
+      "title": "A(K_3) multiplication, rank ≤ 27",
+      "informal": "Let $F$ be a field. Then multiplication in the zigzag algebra $A(K_3)$ of the triangle $K_3$ over $F$ has tensor rank at most $27$.",
+      "statement": "ZigzagAlgebras.R022894.main",
+      "sources": [
+        {
+          "label": "Lean source results/ZigzagAlgebras/R022894/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022894"
+      ]
+    },
+    {
+      "id": "r022895",
+      "title": "A(K_3) multiplication, quadratic products ≤ 27",
+      "informal": "Let $F$ be a field. Then the least number of products of linear forms in a quadratic algorithm over $F$ that computes multiplication in the zigzag algebra $A(K_3)$ of the triangle $K_3$ over $F$ in coordinates is at most $27$.",
+      "statement": "ZigzagAlgebras.R022895.main",
+      "sources": [
+        {
+          "label": "Lean source results/ZigzagAlgebras/R022895/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022895"
+      ]
+    },
+    {
+      "id": "r022896",
+      "title": "A(K_3) multiplication, border rank ≥ 12",
+      "informal": "Let $F$ be a field. Then multiplication in the zigzag algebra $A(K_3)$ of the triangle $K_3$ over $F$ has border rank at least $12$.",
+      "statement": "ZigzagAlgebras.R022896.main",
+      "sources": [
+        {
+          "label": "Lean source results/ZigzagAlgebras/R022896/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022896"
+      ]
+    },
+    {
+      "id": "r022897",
+      "title": "A(K_3) over ℂ, border rank ≥ 15",
+      "informal": "Multiplication in the zigzag algebra $A(K_3)$ of the triangle $K_3$ over $\\mathbb{C}$ has border rank at least $15$.",
+      "statement": "ZigzagAlgebras.R022897.main",
+      "sources": [
+        {
+          "label": "Lean source results/ZigzagAlgebras/R022897/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022897"
+      ]
+    },
+    {
+      "id": "r022898",
+      "title": "A(K_3) multiplication, border rank ≤ 27",
+      "informal": "Let $F$ be a field. Then multiplication in the zigzag algebra $A(K_3)$ of the triangle $K_3$ over $F$ has border rank at most $27$.",
+      "statement": "ZigzagAlgebras.R022898.main",
+      "sources": [
+        {
+          "label": "Lean source results/ZigzagAlgebras/R022898/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022898"
+      ]
+    },
+    {
+      "id": "r022899",
+      "title": "R(b, M) = T₂(F), rank = 4",
+      "informal": "Let $F$ be a field. Then multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (1, 1)$ and $M \\coloneqq \\bigl(\\begin{smallmatrix} 0 & 1 \\\\ 0 & 0 \\end{smallmatrix}\\bigr)$, the algebra of upper triangular $2 \\times 2$ matrices over $F$, has tensor rank $4$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022899.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022899/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022899"
+      ]
+    },
+    {
+      "id": "r022900",
+      "title": "R(b, M) = T₂(F), quadratic complexity = 4",
+      "informal": "Let $F$ be a field. Then the least number of products in a quadratic algorithm for the product $xy$ in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (1, 1)$ and $M \\coloneqq \\bigl(\\begin{smallmatrix} 0 & 1 \\\\ 0 & 0 \\end{smallmatrix}\\bigr)$, the algebra of upper triangular $2 \\times 2$ matrices over $F$, which writes every coordinate as a linear combination of products of two linear forms in the coordinates of $x$ and $y$, is $4$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022900.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022900/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022900"
+      ]
+    },
+    {
+      "id": "r022901",
+      "title": "R(b, M) = T₂(F), border rank ≥ 3",
+      "informal": "Let $F$ be a field. Then multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (1, 1)$ and $M \\coloneqq \\bigl(\\begin{smallmatrix} 0 & 1 \\\\ 0 & 0 \\end{smallmatrix}\\bigr)$, the algebra of upper triangular $2 \\times 2$ matrices over $F$, has border rank at least $3$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022901.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022901/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022901"
+      ]
+    },
+    {
+      "id": "r022902",
+      "title": "R(b, M) = T₂(ℂ), border rank = 4",
+      "informal": "Multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(\\mathbb{C}) \\oplus \\bigoplus_{i,j} (\\mathbb{C}^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (1, 1)$ and $M \\coloneqq \\bigl(\\begin{smallmatrix} 0 & 1 \\\\ 0 & 0 \\end{smallmatrix}\\bigr)$, the algebra of upper triangular $2 \\times 2$ matrices over $\\mathbb{C}$, has border rank $4$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022902.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022902/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022902"
+      ]
+    },
+    {
+      "id": "r022903",
+      "title": "R(b, M) = M₂(F[ε]/ε²), rank ≥ 15",
+      "informal": "Let $F$ be a field. Then multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (2)$ and $M \\coloneqq (1)$, the algebra $M_2(F[\\varepsilon]/(\\varepsilon^2))$, has tensor rank at least $15$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022903.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022903/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022903"
+      ]
+    },
+    {
+      "id": "r022904",
+      "title": "R(b, M) = M₂(F[ε]/ε²), multiplicative complexity ≥ 15",
+      "informal": "Let $F$ be a field. Then every division-free straight-line program over $F$ that computes the coordinates of the product $xy$ in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (2)$ and $M \\coloneqq (1)$, the algebra $M_2(F[\\varepsilon]/(\\varepsilon^2))$, as polynomials in the coordinates of $x$ and $y$, uses at least $15$ nonscalar multiplications.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022904.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022904/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022904"
+      ]
+    },
+    {
+      "id": "r022905",
+      "title": "R(b, M) = M₂(F[ε]/ε²), rank ≤ 21",
+      "informal": "Let $F$ be a field. Then multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (2)$ and $M \\coloneqq (1)$, the algebra $M_2(F[\\varepsilon]/(\\varepsilon^2))$, has tensor rank at most $21$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022905.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022905/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022905"
+      ]
+    },
+    {
+      "id": "r022906",
+      "title": "R(b, M) = M₂(F[ε]/ε²), quadratic complexity ≤ 21",
+      "informal": "Let $F$ be a field. Then the product $xy$ in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (2)$ and $M \\coloneqq (1)$, the algebra $M_2(F[\\varepsilon]/(\\varepsilon^2))$ has a quadratic algorithm with at most $21$ products: all its coordinates are linear combinations of $21$ products of two linear forms in the coordinates of $x$ and $y$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022906.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022906/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022906"
+      ]
+    },
+    {
+      "id": "r022907",
+      "title": "R(b, M) = M₂(F[ε]/ε²), border rank ≥ 8",
+      "informal": "Let $F$ be a field. Then multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (2)$ and $M \\coloneqq (1)$, the algebra $M_2(F[\\varepsilon]/(\\varepsilon^2))$, has border rank at least $8$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022907.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022907/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022907"
+      ]
+    },
+    {
+      "id": "r022908",
+      "title": "R(b, M) = M₂(ℂ[ε]/ε²), border rank ≥ 12",
+      "informal": "Multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(\\mathbb{C}) \\oplus \\bigoplus_{i,j} (\\mathbb{C}^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (2)$ and $M \\coloneqq (1)$, the algebra $M_2(\\mathbb{C}[\\varepsilon]/(\\varepsilon^2))$, has border rank at least $12$ over $\\mathbb{C}$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022908.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022908/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022908"
+      ]
+    },
+    {
+      "id": "r022909",
+      "title": "R(b, M) = M₂(F[ε]/ε²), border rank ≤ 14",
+      "informal": "Let $F$ be a field. Then multiplication in the split radical-square-zero algebra $R(b, M) \\coloneqq \\bigoplus_i M_{b_i}(F) \\oplus \\bigoplus_{i,j} (F^{b_i \\times b_j})^{m_{ij}}$ with $b \\coloneqq (2)$ and $M \\coloneqq (1)$, the algebra $M_2(F[\\varepsilon]/(\\varepsilon^2))$, has border rank at most $14$.",
+      "statement": "RadicalSquareZeroAlgebrasMatrixFactors.R022909.main",
+      "sources": [
+        {
+          "label": "Lean source results/RadicalSquareZeroAlgebrasMatrixFactors/R022909/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022909"
+      ]
+    }
+  ]
+}

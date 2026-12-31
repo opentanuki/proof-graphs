@@ -18,14 +18,17 @@
       "Circuits.C012350",
       "Circuits.C012358",
       "Circuits.C012438",
+      "Circuits.C012447",
+      "Circuits.C012486",
       "Circuits.C012490",
       "Circuits.C012550",
       "Circuits.C012567",
-      "Circuits.C012610"
+      "Circuits.C012610",
+      "Circuits.C012634"
     ],
     "repository": {
       "url": "https://github.com/opentanuki/lean-proofs",
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
     }
   },
   "nodes": [
@@ -249,6 +252,36 @@
       ]
     },
     {
+      "id": "c012447",
+      "title": "Binary field inverse with 75 products for g = x^5+x^2+1, n = 5",
+      "informal": "The straight-line program with divisions of the circuit, run at the variables of the field $\\mathbb{F}_2(x_0, \\dots, x_{4})$ of rational functions, outputs the coordinates in the basis $1, y, \\dots, y^{4}$ of the inverse of $a \\coloneqq \\sum_i x_i y^i$ in $\\mathbb{F}_2(x_0, \\dots, x_{4})[y]/(y^5 + y^2 + 1)$.",
+      "statement": "Circuits.C012447.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012447.lean"
+        }
+      ],
+      "catalogue": [
+        "C012447",
+        "R021300"
+      ]
+    },
+    {
+      "id": "c012486",
+      "title": "Binary field inverse with 197 products for g = x^6+x+1, n = 6",
+      "informal": "The straight-line program with divisions of the circuit, run at the variables of the field $\\mathbb{F}_2(x_0, \\dots, x_{5})$ of rational functions, outputs the coordinates in the basis $1, y, \\dots, y^{5}$ of the inverse of $a \\coloneqq \\sum_i x_i y^i$ in $\\mathbb{F}_2(x_0, \\dots, x_{5})[y]/(y^6 + y + 1)$.",
+      "statement": "Circuits.C012486.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012486.lean"
+        }
+      ],
+      "catalogue": [
+        "C012486",
+        "R021394"
+      ]
+    },
+    {
       "id": "c012490",
       "title": "Binary field multiplication with sixteen products for g = x^4+x+1, n = 4",
       "informal": "Let $a$ and $b$ in $\\texttt{Fin 4 }\\to \\texttt{ ZMod 2}$ be the coordinates of two elements of $\\texttt{BinaryExtensionFields (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2))}$ in the basis $\\texttt{BinaryExtensionFields.basis 4 (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2)) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program (ZMod 2) a b}$ is coordinate $k$ of the value of $\\texttt{binaryFieldMultiplication (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2))}$ at these inputs, in the basis $\\texttt{BinaryExtensionFields.basis 4 (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial (ZMod 2)) (by quotient\\_side) (by quotient\\_side)}$.",
@@ -312,6 +345,21 @@
       "catalogue": [
         "C012610",
         "R021692"
+      ]
+    },
+    {
+      "id": "c012634",
+      "title": "Binary field inverse with 28 products for g = x^4+x+1, n = 4",
+      "informal": "The straight-line program with divisions of the circuit, run at the variables of the field $\\mathbb{F}_2(x_0, \\dots, x_{3})$ of rational functions, outputs the coordinates in the basis $1, y, \\dots, y^{3}$ of the inverse of $a \\coloneqq \\sum_i x_i y^i$ in $\\mathbb{F}_2(x_0, \\dots, x_{3})[y]/(y^4 + y + 1)$.",
+      "statement": "Circuits.C012634.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012634.lean"
+        }
+      ],
+      "catalogue": [
+        "C012634",
+        "R021748"
       ]
     }
   ]

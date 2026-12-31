@@ -1,0 +1,1108 @@
+{
+  "build": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
+    "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
+    "lakefiles": {
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "manifest_sha256": "ae2bfd0368d3d033efb4a70408172164dcc275dc6d1b7c2ab7d913701a0af7be",
+    "modules": [
+      "Circuits.C012650"
+    ],
+    "packages": [
+      {
+        "name": "Cli",
+        "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "type": "git",
+        "url": "https://github.com/leanprover/lean4-cli"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "Qq",
+        "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "TauCeti",
+        "rev": "1f9b4414105d86e487a4ac4c3d3397076a44d0d2",
+        "type": "git",
+        "url": "https://github.com/TauCetiProject/TauCeti.git"
+      },
+      {
+        "name": "aesop",
+        "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "batteries",
+        "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "importGraph",
+        "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "mathlib",
+        "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/mathlib4.git"
+      },
+      {
+        "name": "plausible",
+        "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "type": "git",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      }
+    ],
+    "prebuilt": true,
+    "repository": {
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3",
+      "url": "https://github.com/opentanuki/lean-proofs"
+    },
+    "sources": {
+      "Catalogue.Maps.JpegForwardDiscreteCosineTransform": "5d9cd247788b051254d6bb4c38bb845e1fe6e3d09704ba7a5ce833be146f08e5",
+      "Circuits.C012650": "21e6ee602904a64b2de878da5b57d979638d4cc9d587d3c66dc95a3860a5cf11",
+      "Circuits.Support.Algebraic": "238fe224f4170e277c5377f9495dfc54446bfccc548cc1598595b5138ca986b9"
+    },
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "declarations": {
+    "Catalogue.jpegForwardDiscreteCosineTransform": {
+      "display_name": "Catalogue.jpegForwardDiscreteCosineTransform",
+      "doc": "The JPEG forward discrete cosine transform of an `8 × 8` block over the real numbers:\n`F(u, v) := (1/4) C(u) C(v) ∑ x, ∑ y, f(x, y) cos((2x + 1)uπ/16) cos((2y + 1)vπ/16)`, with\nsamples and coefficients in row-major order. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.instEquivLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.symm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "EquivLike.toFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.mulVecLin",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.of",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.cast",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "finProdFinEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 19,
+      "module": "Catalogue.Maps.JpegForwardDiscreteCosineTransform",
+      "name": "Catalogue.jpegForwardDiscreteCosineTransform",
+      "private": false,
+      "sha256": "ad78cbf6e001542f1a5b4c709e283ec8170c2b34f1362973de5c8184d655ca84",
+      "signature": "Catalogue.jpegForwardDiscreteCosineTransform : (Fin 64 → ℝ) →ₗ[ℝ] Fin 64 → ℝ",
+      "source": "/-- The JPEG forward discrete cosine transform of an `8 × 8` block over the real numbers:\n`F(u, v) := (1/4) C(u) C(v) ∑ x, ∑ y, f(x, y) cos((2x + 1)uπ/16) cos((2y + 1)vπ/16)`, with\nsamples and coefficients in row-major order. -/\nnoncomputable def jpegForwardDiscreteCosineTransform : (Fin 64 → ℝ) →ₗ[ℝ] (Fin 64 → ℝ) :=\n  (Matrix.of fun o i : Fin 64 =>\n    let u := (finProdFinEquiv.symm o : Fin 8 × Fin 8).1\n    let v := (finProdFinEquiv.symm o : Fin 8 × Fin 8).2\n    let x := (finProdFinEquiv.symm i : Fin 8 × Fin 8).1\n    let y := (finProdFinEquiv.symm i : Fin 8 × Fin 8).2\n    1 / 4 * jpegScale u * jpegScale v * Real.cos (((2 * x + 1) * u : ℕ) * Real.pi / 16) *\n      Real.cos (((2 * y + 1) * v : ℕ) * Real.pi / 16)).mulVecLin",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Maps/JpegForwardDiscreteCosineTransform.lean#L19",
+      "used_by": [
+        "Circuits.C012650.correct"
+      ],
+      "uses": [
+        "Catalogue.jpegScale"
+      ]
+    },
+    "Catalogue.jpegScale": {
+      "display_name": "Catalogue.jpegScale",
+      "doc": "The normalization `C(0) := 1/√2` and `C(u) := 1` for `1 ≤ u ≤ 7` of the JPEG cosine\ntransforms. ",
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.sqrt",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 15,
+      "module": "Catalogue.Maps.JpegForwardDiscreteCosineTransform",
+      "name": "Catalogue.jpegScale",
+      "private": false,
+      "sha256": "e1ccc7a00487b4e30c5da5c7e787be4045731f9d60966cee4eecc3ce6b11954e",
+      "signature": "Catalogue.jpegScale (u : Fin 8) : ℝ",
+      "source": "/-- The normalization `C(0) := 1/√2` and `C(u) := 1` for `1 ≤ u ≤ 7` of the JPEG cosine\ntransforms. -/\nnoncomputable def jpegScale (u : Fin 8) : ℝ := if (u : ℕ) = 0 then 1 / Real.sqrt 2 else 1",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Maps/JpegForwardDiscreteCosineTransform.lean#L15",
+      "used_by": [
+        "Catalogue.jpegForwardDiscreteCosineTransform"
+      ],
+      "uses": []
+    },
+    "Circuits.C012650.correct": {
+      "display_name": "Circuits.C012650.correct",
+      "doc": "Every row is the dot product with the two normalized cosine factors. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 301,
+      "module": "Circuits.C012650",
+      "name": "Circuits.C012650.correct",
+      "private": false,
+      "sha256": "2fe6bb8153dbc1ee6388fc0337c758e33ea104b241db4c62646fe7a36fc99fad",
+      "signature": "Circuits.C012650.correct (a : Fin 64 → ℝ) (k : Fin 64) :\n  Circuits.C012650.program a k = Catalogue.jpegForwardDiscreteCosineTransform a k",
+      "source": "/-- Every row is the dot product with the two normalized cosine factors. -/\ntheorem correct (a : Fin 64 → ℝ) (k : Fin 64) :\n    program a k = jpegForwardDiscreteCosineTransform a k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L301",
+      "used_by": [],
+      "uses": [
+        "Catalogue.jpegForwardDiscreteCosineTransform",
+        "Circuits.C012650.program"
+      ]
+    },
+    "Circuits.C012650.program": {
+      "display_name": "Circuits.C012650.program",
+      "doc": "Products are indexed by the input and the sorted pair of folded angle indices.\nThe angle pair (4, 4) uses the rational scaling by one eighth. ",
+      "external": [
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.instEquivLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Equiv.symm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "EquivLike.toFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "finProdFinEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 31,
+      "module": "Circuits.C012650",
+      "name": "Circuits.C012650.program",
+      "private": false,
+      "sha256": "28405fcadd3ab2d90188916cbb61a49271ff4c04af4d1f044ee1747d32e12779",
+      "signature": "Circuits.C012650.program (a : Fin 64 → ℝ) : Fin 64 → ℝ",
+      "source": "/-- Products are indexed by the input and the sorted pair of folded angle indices.\nThe angle pair (4, 4) uses the rational scaling by one eighth. -/\nnoncomputable def program (a : Fin 64 → ℝ) : Fin 64 → ℝ :=\n  fun k => ∑ i : Fin 64,\n    let uv := (finProdFinEquiv.symm k : Fin 8 × Fin 8)\n    let xy := (finProdFinEquiv.symm i : Fin 8 × Fin 8)\n    signedProduct (jpegIndex uv.1 xy.1) (jpegIndex uv.2 xy.2) (a i)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L31",
+      "used_by": [
+        "Circuits.C012650.correct"
+      ],
+      "uses": [
+        "_private.Circuits.C012650.0.Circuits.C012650.jpegIndex",
+        "_private.Circuits.C012650.0.Circuits.C012650.signedProduct"
+      ]
+    },
+    "_private.Circuits.C012650.0.Circuits.C012650.cosine": {
+      "display_name": "Circuits.C012650.cosine",
+      "doc": null,
+      "external": [
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.cast",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.cos",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.pi",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 21,
+      "module": "Circuits.C012650",
+      "name": "_private.Circuits.C012650.0.Circuits.C012650.cosine",
+      "private": true,
+      "sha256": "a0f0564a27f569a2e0bd8546f8d51b1f6f38d4fda681a583fbd0054735cd290e",
+      "signature": "Circuits.C012650.cosine✝ (a : ℕ) : ℝ",
+      "source": "private noncomputable def cosine (a : ℕ) : ℝ :=\n  Real.cos ((a : ℝ) * Real.pi / 16)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L21",
+      "used_by": [
+        "_private.Circuits.C012650.0.Circuits.C012650.scaledProduct"
+      ],
+      "uses": []
+    },
+    "_private.Circuits.C012650.0.Circuits.C012650.jpegIndex": {
+      "display_name": "Circuits.C012650.jpegIndex",
+      "doc": null,
+      "external": [
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Bool.false",
+          "origin": "lean"
+        },
+        {
+          "name": "Decidable.decide",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMod.hMod",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "LT.lt",
+          "origin": "lean"
+        },
+        {
+          "name": "Min.min",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.decLt",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMod",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMod",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instLTNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instMinNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSubNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 15,
+      "module": "Circuits.C012650",
+      "name": "_private.Circuits.C012650.0.Circuits.C012650.jpegIndex",
+      "private": true,
+      "sha256": "ef8f4d8ef9508b0b1bd0593742a3dbbdffa0f76511eb17daece5426a797b432b",
+      "signature": "Circuits.C012650.jpegIndex✝ (u x : Fin 8) : Bool × ℕ",
+      "source": "private def jpegIndex (u x : Fin 8) : Bool × ℕ :=\n  if u.val = 0 then (false, 4) else\n    let t := ((2 * x.val + 1) * u.val) % 32\n    let r := min t (32 - t)\n    (decide (8 < r), min r (16 - r))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L15",
+      "used_by": [
+        "Circuits.C012650.program"
+      ],
+      "uses": []
+    },
+    "_private.Circuits.C012650.0.Circuits.C012650.scaledProduct": {
+      "display_name": "Circuits.C012650.scaledProduct",
+      "doc": null,
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Max.max",
+          "origin": "lean"
+        },
+        {
+          "name": "Min.min",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMax",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableAnd",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMinNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 24,
+      "module": "Circuits.C012650",
+      "name": "_private.Circuits.C012650.0.Circuits.C012650.scaledProduct",
+      "private": true,
+      "sha256": "55b391eb95b133f623d6834341de268a20f34f65e30584098037466ce0032036",
+      "signature": "Circuits.C012650.scaledProduct✝ (i j : ℕ) (x : ℝ) : ℝ",
+      "source": "private noncomputable def scaledProduct (i j : ℕ) (x : ℝ) : ℝ :=\n  if i = 4 ∧ j = 4 then x / 8 else\n    (cosine (min i j) * cosine (max i j) / 4) * x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L24",
+      "used_by": [
+        "_private.Circuits.C012650.0.Circuits.C012650.signedProduct"
+      ],
+      "uses": [
+        "_private.Circuits.C012650.0.Circuits.C012650.cosine"
+      ]
+    },
+    "_private.Circuits.C012650.0.Circuits.C012650.signedProduct": {
+      "display_name": "Circuits.C012650.signedProduct",
+      "doc": null,
+      "external": [
+        {
+          "name": "Bool",
+          "origin": "lean"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.fst",
+          "origin": "lean"
+        },
+        {
+          "name": "Prod.snd",
+          "origin": "lean"
+        },
+        {
+          "name": "Real",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Real.instNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqBool",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 28,
+      "module": "Circuits.C012650",
+      "name": "_private.Circuits.C012650.0.Circuits.C012650.signedProduct",
+      "private": true,
+      "sha256": "120918dabe73e764d0925a7ee4105ff43526abb31a69e299a2a74265d4c9c277",
+      "signature": "Circuits.C012650.signedProduct✝ (p q : Bool × ℕ) (x : ℝ) : ℝ",
+      "source": "private noncomputable def signedProduct (p q : Bool × ℕ) (x : ℝ) : ℝ :=\n  if p.1 = q.1 then scaledProduct p.2 q.2 x else -scaledProduct p.2 q.2 x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L28",
+      "used_by": [
+        "Circuits.C012650.program"
+      ],
+      "uses": [
+        "_private.Circuits.C012650.0.Circuits.C012650.scaledProduct"
+      ]
+    }
+  },
+  "edges": [],
+  "lemmas": {
+    "_private.Circuits.C012650.0.Circuits.C012650.jpegFactor": {
+      "display_name": "Circuits.C012650.jpegFactor",
+      "doc": null,
+      "kind": "theorem",
+      "line": 49,
+      "module": "Circuits.C012650",
+      "name": "_private.Circuits.C012650.0.Circuits.C012650.jpegFactor",
+      "private": true,
+      "signature": "Circuits.C012650.jpegFactor✝ (u x : Fin 8) :\n  Catalogue.jpegScale u * Real.cos (↑((2 * ↑x + 1) * ↑u) * Real.pi / 16) =\n    Circuits.C012650.amplitude✝ (Circuits.C012650.jpegIndex✝ u x)",
+      "source": "private theorem jpegFactor (u x : Fin 8) :\n    jpegScale u * Real.cos (((2 * x + 1) * u : ℕ) * Real.pi / 16) =\n      amplitude (jpegIndex u x)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L49"
+    },
+    "_private.Circuits.C012650.0.Circuits.C012650.signedProduct_eq": {
+      "display_name": "Circuits.C012650.signedProduct_eq",
+      "doc": null,
+      "kind": "theorem",
+      "line": 295,
+      "module": "Circuits.C012650",
+      "name": "_private.Circuits.C012650.0.Circuits.C012650.signedProduct_eq",
+      "private": true,
+      "signature": "Circuits.C012650.signedProduct_eq✝ (p q : Bool × ℕ) (a : ℝ) :\n  Circuits.C012650.signedProduct✝ p q a = Circuits.C012650.amplitude✝ p * Circuits.C012650.amplitude✝ q / 4 * a",
+      "source": "private theorem signedProduct_eq (p q : Bool × ℕ) (a : ℝ) :\n    signedProduct p q a = amplitude p * amplitude q / 4 * a",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012650.lean#L295"
+    }
+  },
+  "nodes": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012650",
+        "R021780"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012650",
+      "informal": "Let $C(0) \\coloneqq 1/\\sqrt{2}$ and $C(u) \\coloneqq 1$ for $1 \\le u \\le 7$. Then for every $8 \\times 8$ block $f$ of real samples, listed in row-major order, the straight-line program of the circuit outputs the coefficients of the JPEG forward discrete cosine transform $F(u, v) \\coloneqq \\frac{1}{4} C(u)C(v) \\sum_{x,y} f(x, y) \\cos\\frac{(2x + 1)u\\pi}{16} \\cos\\frac{(2y + 1)v\\pi}{16}$ for $0 \\le u, v \\le 7$ in row-major order.",
+      "lemmas": [
+        "_private.Circuits.C012650.0.Circuits.C012650.jpegFactor",
+        "_private.Circuits.C012650.0.Circuits.C012650.signedProduct_eq"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.jpegForwardDiscreteCosineTransform",
+        "Catalogue.jpegScale",
+        "Circuits.C012650.correct",
+        "Circuits.C012650.program",
+        "_private.Circuits.C012650.0.Circuits.C012650.cosine",
+        "_private.Circuits.C012650.0.Circuits.C012650.jpegIndex",
+        "_private.Circuits.C012650.0.Circuits.C012650.scaledProduct",
+        "_private.Circuits.C012650.0.Circuits.C012650.signedProduct"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012650.lean"
+        }
+      ],
+      "statement": "Circuits.C012650.correct",
+      "statement_declaration": "Circuits.C012650.correct",
+      "statement_module": "Circuits.C012650",
+      "statement_sha256": "2fe6bb8153dbc1ee6388fc0337c758e33ea104b241db4c62646fe7a36fc99fad",
+      "statement_type": "∀ (a : Fin 64 → ℝ) (k : Fin 64),\n  Eq.{1} (Circuits.C012650.program a k) (Catalogue.jpegForwardDiscreteCosineTransform a k)",
+      "status": "proved",
+      "title": "JPEG forward discrete cosine transform with zero products",
+      "witness": "Circuits.C012650.correct",
+      "witness_module": "Circuits.C012650",
+      "witness_type": "∀ (a : Fin 64 → ℝ) (k : Fin 64),\n  Eq.{1} (Circuits.C012650.program a k) (Catalogue.jpegForwardDiscreteCosineTransform a k)"
+    }
+  ],
+  "reference_evidence": {},
+  "schema_version": 1,
+  "title": "Circuits for jpeg forward discrete cosine transform"
+}

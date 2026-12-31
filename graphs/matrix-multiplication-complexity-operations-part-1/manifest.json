@@ -1,0 +1,1039 @@
+{
+  "schema_version": 1,
+  "title": "Operation counts of matrix multiplication, part 1",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "MatrixAlgebras.R000111.Main",
+      "MatrixAlgebras.R000112.Main",
+      "MatrixAlgebras.R000133.Main",
+      "MatrixAlgebras.R000138.Main",
+      "MatrixAlgebras.R000618.Main",
+      "MatrixAlgebras.R000627.Main",
+      "MatrixAlgebras.R000634.Main",
+      "MatrixAlgebras.R000641.Main",
+      "MatrixAlgebras.R000648.Main",
+      "MatrixAlgebras.R000655.Main",
+      "MatrixAlgebras.R000662.Main",
+      "MatrixAlgebras.R000669.Main",
+      "MatrixAlgebras.R000678.Main",
+      "MatrixAlgebras.R000685.Main",
+      "MatrixAlgebras.R000692.Main",
+      "MatrixAlgebras.R000699.Main",
+      "MatrixAlgebras.R000706.Main",
+      "MatrixAlgebras.R000713.Main",
+      "MatrixAlgebras.R000722.Main",
+      "MatrixAlgebras.R000729.Main",
+      "MatrixAlgebras.R000736.Main",
+      "MatrixAlgebras.R000743.Main",
+      "MatrixAlgebras.R000750.Main",
+      "MatrixAlgebras.R000759.Main",
+      "MatrixAlgebras.R000768.Main",
+      "MatrixAlgebras.R000777.Main",
+      "MatrixAlgebras.R000786.Main",
+      "MatrixAlgebras.R000795.Main",
+      "MatrixAlgebras.R000804.Main",
+      "MatrixAlgebras.R001008.Main",
+      "MatrixAlgebras.R001017.Main",
+      "MatrixAlgebras.R001026.Main",
+      "MatrixAlgebras.R001035.Main",
+      "MatrixAlgebras.R001044.Main",
+      "MatrixAlgebras.R001243.Main",
+      "MatrixAlgebras.R001250.Main",
+      "MatrixAlgebras.R001437.Main",
+      "MatrixAlgebras.R001445.Main",
+      "MatrixAlgebras.R001452.Main",
+      "MatrixAlgebras.R001459.Main",
+      "MatrixAlgebras.R001468.Main",
+      "MatrixAlgebras.R001475.Main",
+      "MatrixAlgebras.R001483.Main",
+      "MatrixAlgebras.R001492.Main",
+      "MatrixAlgebras.R001500.Main",
+      "MatrixAlgebras.R001567.Main",
+      "MatrixAlgebras.R001576.Main",
+      "MatrixAlgebras.R001584.Main",
+      "MatrixAlgebras.R001592.Main",
+      "MatrixAlgebras.R001601.Main",
+      "MatrixAlgebras.R001610.Main",
+      "MatrixAlgebras.R001619.Main",
+      "MatrixAlgebras.R001627.Main",
+      "MatrixAlgebras.R001635.Main",
+      "MatrixAlgebras.R001644.Main",
+      "MatrixAlgebras.R001652.Main",
+      "MatrixAlgebras.R001660.Main",
+      "MatrixAlgebras.R001669.Main",
+      "MatrixAlgebras.R001676.Main",
+      "MatrixAlgebras.R001683.Main",
+      "MatrixAlgebras.R001692.Main",
+      "MatrixAlgebras.R001700.Main",
+      "MatrixAlgebras.R001708.Main",
+      "MatrixAlgebras.R001715.Main"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "r000111",
+      "title": "⟨m,n,p⟩ operations ≥ max(mp, mn + np - mp) over every field",
+      "informal": "Let $m, n, p \\ge 1$ and let $F$ be a field. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle m, n, p \\rangle$ of an $m \\times n$ matrix and an $n \\times p$ matrix as polynomials in the matrix entries uses at least $\\max(mp, mn + np - mp)$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000111.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000111/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000111"
+      ]
+    },
+    {
+      "id": "r000112",
+      "title": "⟨m,n,p⟩ operations ≤ mp(2n - 1) over every field",
+      "informal": "Let $m, n, p \\ge 0$ and let $F$ be a field. Then some division-free straight-line program over $F$ computes the matrix multiplication $\\langle m, n, p \\rangle$ of an $m \\times n$ matrix and an $n \\times p$ matrix as polynomials in the matrix entries with at most $mp \\max(2n - 1, 0)$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000112.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000112/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000112"
+      ]
+    },
+    {
+      "id": "r000133",
+      "title": "⟨2,3,3⟩ operations ≥ 9 over ℂ",
+      "informal": "Every division-free straight-line program over $\\mathbb{C}$ that computes the matrix multiplication $\\langle 2, 3, 3 \\rangle$ of a $2 \\times 3$ matrix and a $3 \\times 3$ matrix as polynomials in the matrix entries uses at least $9$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000133.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000133/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000133"
+      ]
+    },
+    {
+      "id": "r000138",
+      "title": "⟨2,3,4⟩ operations ≥ 10 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 3, 4 \\rangle$ of a $2 \\times 3$ matrix and a $3 \\times 4$ matrix as polynomials in the matrix entries uses at least $10$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000138.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000138/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000138"
+      ]
+    },
+    {
+      "id": "r000618",
+      "title": "⟨2,10,10⟩ operations ≥ 100 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 10, 10 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 10$ matrix as polynomials in the matrix entries uses at least $100$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000618.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000618/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000618"
+      ]
+    },
+    {
+      "id": "r000627",
+      "title": "⟨2,10,11⟩ operations ≥ 108 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 10, 11 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 11$ matrix as polynomials in the matrix entries uses at least $108$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000627.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000627/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000627"
+      ]
+    },
+    {
+      "id": "r000634",
+      "title": "⟨2,10,12⟩ operations ≥ 116 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 10, 12 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 12$ matrix as polynomials in the matrix entries uses at least $116$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000634.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000634/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000634"
+      ]
+    },
+    {
+      "id": "r000641",
+      "title": "⟨2,10,13⟩ operations ≥ 124 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 10, 13 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 13$ matrix as polynomials in the matrix entries uses at least $124$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000641.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000641/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000641"
+      ]
+    },
+    {
+      "id": "r000648",
+      "title": "⟨2,10,14⟩ operations ≥ 132 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 10, 14 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 14$ matrix as polynomials in the matrix entries uses at least $132$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000648.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000648/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000648"
+      ]
+    },
+    {
+      "id": "r000655",
+      "title": "⟨2,10,15⟩ operations ≥ 140 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 10, 15 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 15$ matrix as polynomials in the matrix entries uses at least $140$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000655.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000655/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000655"
+      ]
+    },
+    {
+      "id": "r000662",
+      "title": "⟨2,10,16⟩ operations ≥ 148 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 10, 16 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 16$ matrix as polynomials in the matrix entries uses at least $148$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000662.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000662/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000662"
+      ]
+    },
+    {
+      "id": "r000669",
+      "title": "⟨2,11,11⟩ operations ≥ 121 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 11, 11 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 11$ matrix as polynomials in the matrix entries uses at least $121$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000669.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000669/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000669"
+      ]
+    },
+    {
+      "id": "r000678",
+      "title": "⟨2,11,12⟩ operations ≥ 130 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 11, 12 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 12$ matrix as polynomials in the matrix entries uses at least $130$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000678.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000678/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000678"
+      ]
+    },
+    {
+      "id": "r000685",
+      "title": "⟨2,11,13⟩ operations ≥ 139 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 11, 13 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 13$ matrix as polynomials in the matrix entries uses at least $139$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000685.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000685/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000685"
+      ]
+    },
+    {
+      "id": "r000692",
+      "title": "⟨2,11,14⟩ operations ≥ 148 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 11, 14 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 14$ matrix as polynomials in the matrix entries uses at least $148$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000692.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000692/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000692"
+      ]
+    },
+    {
+      "id": "r000699",
+      "title": "⟨2,11,15⟩ operations ≥ 157 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 11, 15 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 15$ matrix as polynomials in the matrix entries uses at least $157$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000699.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000699/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000699"
+      ]
+    },
+    {
+      "id": "r000706",
+      "title": "⟨2,11,16⟩ operations ≥ 166 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 11, 16 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 16$ matrix as polynomials in the matrix entries uses at least $166$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000706.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000706/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000706"
+      ]
+    },
+    {
+      "id": "r000713",
+      "title": "⟨2,12,12⟩ operations ≥ 144 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 12, 12 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 12$ matrix as polynomials in the matrix entries uses at least $144$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000713.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000713/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000713"
+      ]
+    },
+    {
+      "id": "r000722",
+      "title": "⟨2,12,13⟩ operations ≥ 154 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 12, 13 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 13$ matrix as polynomials in the matrix entries uses at least $154$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000722.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000722/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000722"
+      ]
+    },
+    {
+      "id": "r000729",
+      "title": "⟨2,12,14⟩ operations ≥ 164 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 12, 14 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 14$ matrix as polynomials in the matrix entries uses at least $164$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000729.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000729/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000729"
+      ]
+    },
+    {
+      "id": "r000736",
+      "title": "⟨2,12,15⟩ operations ≥ 174 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 12, 15 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 15$ matrix as polynomials in the matrix entries uses at least $174$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000736.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000736/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000736"
+      ]
+    },
+    {
+      "id": "r000743",
+      "title": "⟨2,12,16⟩ operations ≥ 184 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 12, 16 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 16$ matrix as polynomials in the matrix entries uses at least $184$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000743.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000743/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000743"
+      ]
+    },
+    {
+      "id": "r000750",
+      "title": "⟨2,13,13⟩ operations ≥ 169 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 13, 13 \\rangle$ of a $2 \\times 13$ matrix and a $13 \\times 13$ matrix as polynomials in the matrix entries uses at least $169$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000750.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000750/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000750"
+      ]
+    },
+    {
+      "id": "r000759",
+      "title": "⟨2,14,14⟩ operations ≥ 196 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 14, 14 \\rangle$ of a $2 \\times 14$ matrix and a $14 \\times 14$ matrix as polynomials in the matrix entries uses at least $196$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000759.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000759/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000759"
+      ]
+    },
+    {
+      "id": "r000768",
+      "title": "⟨2,15,15⟩ operations ≥ 225 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 15, 15 \\rangle$ of a $2 \\times 15$ matrix and a $15 \\times 15$ matrix as polynomials in the matrix entries uses at least $225$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000768.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000768/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000768"
+      ]
+    },
+    {
+      "id": "r000777",
+      "title": "⟨2,16,16⟩ operations ≥ 256 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 16, 16 \\rangle$ of a $2 \\times 16$ matrix and a $16 \\times 16$ matrix as polynomials in the matrix entries uses at least $256$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000777.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000777/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000777"
+      ]
+    },
+    {
+      "id": "r000786",
+      "title": "⟨2,17,17⟩ operations ≥ 289 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 17, 17 \\rangle$ of a $2 \\times 17$ matrix and a $17 \\times 17$ matrix as polynomials in the matrix entries uses at least $289$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000786.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000786/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000786"
+      ]
+    },
+    {
+      "id": "r000795",
+      "title": "⟨2,18,18⟩ operations ≥ 324 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 18, 18 \\rangle$ of a $2 \\times 18$ matrix and an $18 \\times 18$ matrix as polynomials in the matrix entries uses at least $324$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000795.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000795/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000795"
+      ]
+    },
+    {
+      "id": "r000804",
+      "title": "⟨2,19,19⟩ operations ≥ 361 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 19, 19 \\rangle$ of a $2 \\times 19$ matrix and a $19 \\times 19$ matrix as polynomials in the matrix entries uses at least $361$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R000804.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000804/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000804"
+      ]
+    },
+    {
+      "id": "r001008",
+      "title": "⟨2,20,20⟩ operations ≥ 400 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 20, 20 \\rangle$ of a $2 \\times 20$ matrix and a $20 \\times 20$ matrix as polynomials in the matrix entries uses at least $400$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001008.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001008/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001008"
+      ]
+    },
+    {
+      "id": "r001017",
+      "title": "⟨2,21,21⟩ operations ≥ 441 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 21, 21 \\rangle$ of a $2 \\times 21$ matrix and a $21 \\times 21$ matrix as polynomials in the matrix entries uses at least $441$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001017.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001017/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001017"
+      ]
+    },
+    {
+      "id": "r001026",
+      "title": "⟨2,22,22⟩ operations ≥ 484 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 22, 22 \\rangle$ of a $2 \\times 22$ matrix and a $22 \\times 22$ matrix as polynomials in the matrix entries uses at least $484$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001026.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001026/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001026"
+      ]
+    },
+    {
+      "id": "r001035",
+      "title": "⟨2,23,23⟩ operations ≥ 529 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 23, 23 \\rangle$ of a $2 \\times 23$ matrix and a $23 \\times 23$ matrix as polynomials in the matrix entries uses at least $529$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001035.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001035/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001035"
+      ]
+    },
+    {
+      "id": "r001044",
+      "title": "⟨2,24,24⟩ operations ≥ 576 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 24, 24 \\rangle$ of a $2 \\times 24$ matrix and a $24 \\times 24$ matrix as polynomials in the matrix entries uses at least $576$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001044.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001044/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001044"
+      ]
+    },
+    {
+      "id": "r001243",
+      "title": "⟨2,3,3⟩ operations ≥ 9 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 3, 3 \\rangle$ of a $2 \\times 3$ matrix and a $3 \\times 3$ matrix as polynomials in the matrix entries uses at least $9$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001243.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001243/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001243"
+      ]
+    },
+    {
+      "id": "r001250",
+      "title": "⟨2,3,3⟩ operations ≥ 9 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 3, 3 \\rangle$ of a $2 \\times 3$ matrix and a $3 \\times 3$ matrix as polynomials in the matrix entries uses at least $9$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001250.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001250/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001250"
+      ]
+    },
+    {
+      "id": "r001437",
+      "title": "⟨2,4,4⟩ operations ≥ 16 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 4 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 4$ matrix as polynomials in the matrix entries uses at least $16$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001437.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001437/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001437"
+      ]
+    },
+    {
+      "id": "r001445",
+      "title": "⟨2,4,4⟩ operations ≥ 16 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 4 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 4$ matrix as polynomials in the matrix entries uses at least $16$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001445.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001445/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001445"
+      ]
+    },
+    {
+      "id": "r001452",
+      "title": "⟨2,4,4⟩ operations ≥ 16 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 4 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 4$ matrix as polynomials in the matrix entries uses at least $16$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001452.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001452/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001452"
+      ]
+    },
+    {
+      "id": "r001459",
+      "title": "⟨2,4,5⟩ operations ≥ 18 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 5 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 5$ matrix as polynomials in the matrix entries uses at least $18$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001459.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001459/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001459"
+      ]
+    },
+    {
+      "id": "r001468",
+      "title": "⟨2,4,5⟩ operations ≥ 18 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 5 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 5$ matrix as polynomials in the matrix entries uses at least $18$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001468.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001468/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001468"
+      ]
+    },
+    {
+      "id": "r001475",
+      "title": "⟨2,4,5⟩ operations ≥ 18 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 5 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 5$ matrix as polynomials in the matrix entries uses at least $18$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001475.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001475/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001475"
+      ]
+    },
+    {
+      "id": "r001483",
+      "title": "⟨2,4,6⟩ operations ≥ 20 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 6 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 6$ matrix as polynomials in the matrix entries uses at least $20$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001483.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001483/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001483"
+      ]
+    },
+    {
+      "id": "r001492",
+      "title": "⟨2,4,6⟩ operations ≥ 20 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 6 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 6$ matrix as polynomials in the matrix entries uses at least $20$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001492.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001492/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001492"
+      ]
+    },
+    {
+      "id": "r001500",
+      "title": "⟨2,4,6⟩ operations ≥ 20 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 4, 6 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 6$ matrix as polynomials in the matrix entries uses at least $20$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001500.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001500/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001500"
+      ]
+    },
+    {
+      "id": "r001567",
+      "title": "⟨2,5,11⟩ operations ≥ 43 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 11 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 11$ matrix as polynomials in the matrix entries uses at least $43$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001567.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001567/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001567"
+      ]
+    },
+    {
+      "id": "r001576",
+      "title": "⟨2,5,11⟩ operations ≥ 43 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 11 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 11$ matrix as polynomials in the matrix entries uses at least $43$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001576.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001576/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001576"
+      ]
+    },
+    {
+      "id": "r001584",
+      "title": "⟨2,5,11⟩ operations ≥ 43 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 11 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 11$ matrix as polynomials in the matrix entries uses at least $43$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001584.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001584/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001584"
+      ]
+    },
+    {
+      "id": "r001592",
+      "title": "⟨2,5,5⟩ operations ≥ 25 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 5 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 5$ matrix as polynomials in the matrix entries uses at least $25$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001592.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001592/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001592"
+      ]
+    },
+    {
+      "id": "r001601",
+      "title": "⟨2,5,6⟩ operations ≥ 28 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 6 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 6$ matrix as polynomials in the matrix entries uses at least $28$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001601.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001601/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001601"
+      ]
+    },
+    {
+      "id": "r001610",
+      "title": "⟨2,5,9⟩ operations ≥ 37 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 9 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 9$ matrix as polynomials in the matrix entries uses at least $37$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001610.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001610/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001610"
+      ]
+    },
+    {
+      "id": "r001619",
+      "title": "⟨2,5,9⟩ operations ≥ 37 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 9 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 9$ matrix as polynomials in the matrix entries uses at least $37$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001619.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001619/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001619"
+      ]
+    },
+    {
+      "id": "r001627",
+      "title": "⟨2,5,9⟩ operations ≥ 37 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 5, 9 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 9$ matrix as polynomials in the matrix entries uses at least $37$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001627.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001627/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001627"
+      ]
+    },
+    {
+      "id": "r001635",
+      "title": "⟨2,6,12⟩ operations ≥ 60 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 6, 12 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 12$ matrix as polynomials in the matrix entries uses at least $60$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001635.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001635/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001635"
+      ]
+    },
+    {
+      "id": "r001644",
+      "title": "⟨2,6,12⟩ operations ≥ 60 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 6, 12 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 12$ matrix as polynomials in the matrix entries uses at least $60$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001644.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001644/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001644"
+      ]
+    },
+    {
+      "id": "r001652",
+      "title": "⟨2,6,12⟩ operations ≥ 60 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 6, 12 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 12$ matrix as polynomials in the matrix entries uses at least $60$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001652.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001652/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001652"
+      ]
+    },
+    {
+      "id": "r001660",
+      "title": "⟨2,6,6⟩ operations ≥ 36 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 6, 6 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 6$ matrix as polynomials in the matrix entries uses at least $36$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001660.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001660/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001660"
+      ]
+    },
+    {
+      "id": "r001669",
+      "title": "⟨2,6,9⟩ operations ≥ 48 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 6, 9 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 9$ matrix as polynomials in the matrix entries uses at least $48$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001669.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001669/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001669"
+      ]
+    },
+    {
+      "id": "r001676",
+      "title": "⟨2,7,10⟩ operations ≥ 64 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 7, 10 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 10$ matrix as polynomials in the matrix entries uses at least $64$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001676.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001676/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001676"
+      ]
+    },
+    {
+      "id": "r001683",
+      "title": "⟨2,7,11⟩ operations ≥ 69 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 7, 11 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 11$ matrix as polynomials in the matrix entries uses at least $69$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001683.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001683/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001683"
+      ]
+    },
+    {
+      "id": "r001692",
+      "title": "⟨2,7,11⟩ operations ≥ 69 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 7, 11 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 11$ matrix as polynomials in the matrix entries uses at least $69$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001692.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001692/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001692"
+      ]
+    },
+    {
+      "id": "r001700",
+      "title": "⟨2,7,11⟩ operations ≥ 69 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 7, 11 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 11$ matrix as polynomials in the matrix entries uses at least $69$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001700.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001700/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001700"
+      ]
+    },
+    {
+      "id": "r001708",
+      "title": "⟨2,7,12⟩ operations ≥ 74 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 7, 12 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 12$ matrix as polynomials in the matrix entries uses at least $74$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001708.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001708/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001708"
+      ]
+    },
+    {
+      "id": "r001715",
+      "title": "⟨2,7,13⟩ operations ≥ 79 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 7, 13 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 13$ matrix as polynomials in the matrix entries uses at least $79$ operations, counting additions, subtractions, and multiplications including multiplications by constants.",
+      "statement": "MatrixAlgebras.R001715.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001715/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001715"
+      ]
+    }
+  ]
+}

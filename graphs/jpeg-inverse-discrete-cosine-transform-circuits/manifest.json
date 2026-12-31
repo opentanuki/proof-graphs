@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for jpeg inverse discrete cosine transform",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012530"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012530",
+      "title": "JPEG inverse discrete cosine transform with zero products",
+      "informal": "Let $C(0) \\coloneqq 1/\\sqrt{2}$ and $C(u) \\coloneqq 1$ for $1 \\le u \\le 7$. Then for every $8 \\times 8$ block $F$ of real coefficients, listed in row-major order, the straight-line program of the circuit outputs the samples of the JPEG inverse discrete cosine transform $f(x, y) \\coloneqq \\frac{1}{4} \\sum_{u,v} C(u)C(v) F(u, v) \\cos\\frac{(2x + 1)u\\pi}{16} \\cos\\frac{(2y + 1)v\\pi}{16}$ for $0 \\le x, y \\le 7$ in row-major order.",
+      "statement": "Circuits.C012530.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012530.lean"
+        }
+      ],
+      "catalogue": [
+        "C012530",
+        "R021498"
+      ]
+    }
+  ]
+}

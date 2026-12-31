@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "title": "Multiplicative complexity of matrix multiplication",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "MatrixAlgebras.R000114.Main",
+      "MatrixAlgebras.R000115.Main",
+      "MatrixAlgebras.R000116.Main",
+      "MatrixAlgebras.R000149.Main",
+      "MatrixAlgebras.R000151.Main",
+      "MatrixAlgebras.R000152.Main",
+      "MatrixAlgebras.R000156.Main",
+      "MatrixAlgebras.R000157.Main",
+      "MatrixAlgebras.R000158.Main",
+      "MatrixAlgebras.R000159.Main",
+      "MatrixAlgebras.R000815.Main",
+      "MatrixAlgebras.R000823.Main",
+      "MatrixAlgebras.R000831.Main",
+      "MatrixAlgebras.R000839.Main",
+      "MatrixAlgebras.R000847.Main",
+      "MatrixAlgebras.R000855.Main",
+      "MatrixAlgebras.R000863.Main",
+      "MatrixAlgebras.R000870.Main",
+      "MatrixAlgebras.R000877.Main",
+      "MatrixAlgebras.R000884.Main",
+      "MatrixAlgebras.R000892.Main",
+      "MatrixAlgebras.R000899.Main",
+      "MatrixAlgebras.R000906.Main",
+      "MatrixAlgebras.R000914.Main",
+      "MatrixAlgebras.R000921.Main",
+      "MatrixAlgebras.R000928.Main",
+      "MatrixAlgebras.R000936.Main",
+      "MatrixAlgebras.R000943.Main",
+      "MatrixAlgebras.R000950.Main",
+      "MatrixAlgebras.R000958.Main",
+      "MatrixAlgebras.R000965.Main",
+      "MatrixAlgebras.R000972.Main",
+      "MatrixAlgebras.R000980.Main",
+      "MatrixAlgebras.R000987.Main",
+      "MatrixAlgebras.R000994.Main",
+      "MatrixAlgebras.R001002.Main",
+      "MatrixAlgebras.R001448.Main",
+      "MatrixAlgebras.R001471.Main",
+      "MatrixAlgebras.R001495.Main",
+      "MatrixAlgebras.R001647.Main",
+      "MatrixAlgebras.R002046.Main",
+      "MatrixAlgebras.R002122.Main",
+      "MatrixAlgebras.R003532.Main",
+      "MatrixAlgebras.R003543.Main",
+      "MatrixAlgebras.R003544.Main",
+      "MatrixAlgebras.R003559.Main",
+      "MatrixAlgebras.R003938.Main",
+      "MatrixAlgebras.R003940.Main",
+      "MatrixAlgebras.R003949.Main",
+      "MatrixAlgebras.R003957.Main"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "r000114",
+      "title": "⟨m,n,p⟩ multiplicative complexity ≥ mp over every field",
+      "informal": "Let $m, p \\ge 0$, let $n \\ge 1$, and let $F$ be a field. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle m, n, p \\rangle$ of an $m \\times n$ matrix and an $n \\times p$ matrix as polynomials in the matrix entries uses at least $mp$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000114.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000114/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000114"
+      ]
+    },
+    {
+      "id": "r000115",
+      "title": "⟨m,n,p⟩ products ≤ mp⌈n/2⌉ + (m + p)⌊n/2⌋ over every field",
+      "informal": "Let $m, n, p \\ge 0$ and let $F$ be a field. Then the matrix multiplication $\\langle m, n, p \\rangle$ of an $m \\times n$ matrix and an $n \\times p$ matrix has a quadratic algorithm over $F$ with at most $mp\\lceil n/2 \\rceil + (m + p)\\lfloor n/2 \\rfloor$ products, that is, at most that many products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R000115.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000115/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000115"
+      ]
+    },
+    {
+      "id": "r000116",
+      "title": "⟨m,n,p⟩ products ≤ mp⌈n/2⌉ + (m + p - 1)⌊n/2⌋ over char ≠ 2",
+      "informal": "Let $m, p \\ge 1$, let $n \\ge 0$, and let $F$ be a field in which $2 \\ne 0$. Then the matrix multiplication $\\langle m, n, p \\rangle$ of an $m \\times n$ matrix and an $n \\times p$ matrix has a quadratic algorithm over $F$ with at most $mp\\lceil n/2 \\rceil + (m + p - 1)\\lfloor n/2 \\rfloor$ products, that is, at most that many products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R000116.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000116/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000116"
+      ]
+    },
+    {
+      "id": "r000149",
+      "title": "⟨m,2,p⟩ multiplicative complexity ≥ mp over every field",
+      "informal": "Let $m, p \\ge 0$ and let $F$ be a field. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle m, 2, p \\rangle$ of an $m \\times 2$ matrix and a $2 \\times p$ matrix as polynomials in the matrix entries uses at least $mp$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000149.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000149/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000149"
+      ]
+    },
+    {
+      "id": "r000151",
+      "title": "⟨m,2,p⟩ products ≤ mp + m + p over every field",
+      "informal": "Let $m, p \\ge 0$ and let $F$ be a field. Then the matrix multiplication $\\langle m, 2, p \\rangle$ of an $m \\times 2$ matrix and a $2 \\times p$ matrix has a quadratic algorithm over $F$ with at most $mp + m + p$ products, that is, at most that many products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R000151.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000151/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000151"
+      ]
+    },
+    {
+      "id": "r000152",
+      "title": "⟨m,2,p⟩ products ≤ mp + m + p - 1 over char ≠ 2",
+      "informal": "Let $m, p \\ge 0$ and let $F$ be a field in which $2 \\ne 0$. Then the matrix multiplication $\\langle m, 2, p \\rangle$ of an $m \\times 2$ matrix and a $2 \\times p$ matrix has a quadratic algorithm over $F$ with at most $\\max(mp + m + p - 1, 0)$ products, that is, at most that many products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R000152.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000152/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000152"
+      ]
+    },
+    {
+      "id": "r000156",
+      "title": "⟨2,2,p⟩ multiplicative complexity ≥ 2p over every field",
+      "informal": "Let $p \\ge 0$ and let $F$ be a field. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, p \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times p$ matrix as polynomials in the matrix entries uses at least $2p$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000156.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000156/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000156"
+      ]
+    },
+    {
+      "id": "r000157",
+      "title": "⟨2,2,p⟩ products ≤ ⌈7p/2⌉ over every field",
+      "informal": "Let $p \\ge 0$ and let $F$ be a field. Then the matrix multiplication $\\langle 2, 2, p \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times p$ matrix has a quadratic algorithm over $F$ with at most $\\lceil 7p/2 \\rceil$ products, that is, at most that many products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R000157.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000157/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000157"
+      ]
+    },
+    {
+      "id": "r000158",
+      "title": "⟨2,2,p⟩ products ≤ 3p + 2 over every field",
+      "informal": "Let $p \\ge 0$ and let $F$ be a field. Then the matrix multiplication $\\langle 2, 2, p \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times p$ matrix has a quadratic algorithm over $F$ with at most $3p + 2$ products, that is, at most that many products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R000158.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000158/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000158"
+      ]
+    },
+    {
+      "id": "r000159",
+      "title": "⟨2,2,p⟩ products ≤ 3p + 1 over char ≠ 2",
+      "informal": "Let $p \\ge 0$ and let $F$ be a field in which $2 \\ne 0$. Then the matrix multiplication $\\langle 2, 2, p \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times p$ matrix has a quadratic algorithm over $F$ with at most $3p + 1$ products, that is, at most that many products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R000159.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000159/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000159"
+      ]
+    },
+    {
+      "id": "r000815",
+      "title": "⟨2,2,10⟩ multiplicative complexity ≥ 20 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 10 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 10$ matrix as polynomials in the matrix entries uses at least $20$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000815.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000815/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000815"
+      ]
+    },
+    {
+      "id": "r000823",
+      "title": "⟨2,2,11⟩ multiplicative complexity ≥ 22 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 11 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 11$ matrix as polynomials in the matrix entries uses at least $22$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000823.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000823/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000823"
+      ]
+    },
+    {
+      "id": "r000831",
+      "title": "⟨2,2,12⟩ multiplicative complexity ≥ 24 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 12 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 12$ matrix as polynomials in the matrix entries uses at least $24$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000831.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000831/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000831"
+      ]
+    },
+    {
+      "id": "r000839",
+      "title": "⟨2,2,13⟩ multiplicative complexity ≥ 26 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 13 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 13$ matrix as polynomials in the matrix entries uses at least $26$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000839.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000839/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000839"
+      ]
+    },
+    {
+      "id": "r000847",
+      "title": "⟨2,2,14⟩ multiplicative complexity ≥ 28 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 14 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 14$ matrix as polynomials in the matrix entries uses at least $28$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000847.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000847/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000847"
+      ]
+    },
+    {
+      "id": "r000855",
+      "title": "⟨2,2,15⟩ multiplicative complexity ≥ 30 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 15 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 15$ matrix as polynomials in the matrix entries uses at least $30$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000855.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000855/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000855"
+      ]
+    },
+    {
+      "id": "r000863",
+      "title": "⟨2,2,16⟩ multiplicative complexity ≥ 32 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 16 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 16$ matrix as polynomials in the matrix entries uses at least $32$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000863.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000863/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000863"
+      ]
+    },
+    {
+      "id": "r000870",
+      "title": "⟨2,2,3⟩ multiplicative complexity ≥ 6 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 3 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 3$ matrix as polynomials in the matrix entries uses at least $6$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000870.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000870/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000870"
+      ]
+    },
+    {
+      "id": "r000877",
+      "title": "⟨2,2,3⟩ multiplicative complexity ≥ 6 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 3 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 3$ matrix as polynomials in the matrix entries uses at least $6$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000877.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000877/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000877"
+      ]
+    },
+    {
+      "id": "r000884",
+      "title": "⟨2,2,3⟩ multiplicative complexity ≥ 6 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 3 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 3$ matrix as polynomials in the matrix entries uses at least $6$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000884.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000884/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000884"
+      ]
+    },
+    {
+      "id": "r000892",
+      "title": "⟨2,2,4⟩ multiplicative complexity ≥ 8 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 4 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 4$ matrix as polynomials in the matrix entries uses at least $8$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000892.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000892/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000892"
+      ]
+    },
+    {
+      "id": "r000899",
+      "title": "⟨2,2,4⟩ multiplicative complexity ≥ 8 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 4 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 4$ matrix as polynomials in the matrix entries uses at least $8$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000899.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000899/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000899"
+      ]
+    },
+    {
+      "id": "r000906",
+      "title": "⟨2,2,4⟩ multiplicative complexity ≥ 8 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 4 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 4$ matrix as polynomials in the matrix entries uses at least $8$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000906.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000906/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000906"
+      ]
+    },
+    {
+      "id": "r000914",
+      "title": "⟨2,2,5⟩ multiplicative complexity ≥ 10 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 5 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 5$ matrix as polynomials in the matrix entries uses at least $10$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000914.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000914/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000914"
+      ]
+    },
+    {
+      "id": "r000921",
+      "title": "⟨2,2,5⟩ multiplicative complexity ≥ 10 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 5 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 5$ matrix as polynomials in the matrix entries uses at least $10$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000921.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000921/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000921"
+      ]
+    },
+    {
+      "id": "r000928",
+      "title": "⟨2,2,5⟩ multiplicative complexity ≥ 10 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 5 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 5$ matrix as polynomials in the matrix entries uses at least $10$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000928.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000928/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000928"
+      ]
+    },
+    {
+      "id": "r000936",
+      "title": "⟨2,2,6⟩ multiplicative complexity ≥ 12 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 6 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 6$ matrix as polynomials in the matrix entries uses at least $12$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000936.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000936/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000936"
+      ]
+    },
+    {
+      "id": "r000943",
+      "title": "⟨2,2,6⟩ multiplicative complexity ≥ 12 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 6 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 6$ matrix as polynomials in the matrix entries uses at least $12$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000943.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000943/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000943"
+      ]
+    },
+    {
+      "id": "r000950",
+      "title": "⟨2,2,6⟩ multiplicative complexity ≥ 12 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 6 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 6$ matrix as polynomials in the matrix entries uses at least $12$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000950.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000950/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000950"
+      ]
+    },
+    {
+      "id": "r000958",
+      "title": "⟨2,2,7⟩ multiplicative complexity ≥ 14 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 7 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 7$ matrix as polynomials in the matrix entries uses at least $14$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000958.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000958/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000958"
+      ]
+    },
+    {
+      "id": "r000965",
+      "title": "⟨2,2,7⟩ multiplicative complexity ≥ 14 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 7 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 7$ matrix as polynomials in the matrix entries uses at least $14$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000965.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000965/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000965"
+      ]
+    },
+    {
+      "id": "r000972",
+      "title": "⟨2,2,7⟩ multiplicative complexity ≥ 14 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 7 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 7$ matrix as polynomials in the matrix entries uses at least $14$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000972.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000972/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000972"
+      ]
+    },
+    {
+      "id": "r000980",
+      "title": "⟨2,2,8⟩ multiplicative complexity ≥ 16 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 8 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 8$ matrix as polynomials in the matrix entries uses at least $16$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000980.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000980/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000980"
+      ]
+    },
+    {
+      "id": "r000987",
+      "title": "⟨2,2,8⟩ multiplicative complexity ≥ 16 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 8 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 8$ matrix as polynomials in the matrix entries uses at least $16$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000987.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000987/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000987"
+      ]
+    },
+    {
+      "id": "r000994",
+      "title": "⟨2,2,8⟩ multiplicative complexity ≥ 16 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 8 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 8$ matrix as polynomials in the matrix entries uses at least $16$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R000994.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000994/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000994"
+      ]
+    },
+    {
+      "id": "r001002",
+      "title": "⟨2,2,9⟩ multiplicative complexity ≥ 18 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 2, 2, 9 \\rangle$ of a $2 \\times 2$ matrix and a $2 \\times 9$ matrix as polynomials in the matrix entries uses at least $18$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R001002.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001002/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001002"
+      ]
+    },
+    {
+      "id": "r001448",
+      "title": "⟨2,4,4⟩ products ≤ 26 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 4, 4 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 4$ matrix has a quadratic algorithm over $F$ with at most $26$ products, that is, at most $26$ products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R001448.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001448/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001448"
+      ]
+    },
+    {
+      "id": "r001471",
+      "title": "⟨2,4,5⟩ products ≤ 33 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 4, 5 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 5$ matrix has a quadratic algorithm over $F$ with at most $33$ products, that is, at most $33$ products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R001471.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001471/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001471"
+      ]
+    },
+    {
+      "id": "r001495",
+      "title": "⟨2,4,6⟩ products ≤ 39 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 4, 6 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 6$ matrix has a quadratic algorithm over $F$ with at most $39$ products, that is, at most $39$ products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R001495.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001495/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001495"
+      ]
+    },
+    {
+      "id": "r001647",
+      "title": "⟨2,6,12⟩ products ≤ 111 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 6, 12 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 12$ matrix has a quadratic algorithm over $F$ with at most $111$ products, that is, at most $111$ products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R001647.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001647/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001647"
+      ]
+    },
+    {
+      "id": "r002046",
+      "title": "⟨3,3,4⟩ multiplicative complexity ≥ 12 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 3, 3, 4 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 4$ matrix as polynomials in the matrix entries uses at least $12$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R002046.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002046/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002046"
+      ]
+    },
+    {
+      "id": "r002122",
+      "title": "⟨3,4,4⟩ multiplicative complexity ≥ 16 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 3, 4, 4 \\rangle$ of a $3 \\times 4$ matrix and a $4 \\times 4$ matrix as polynomials in the matrix entries uses at least $16$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R002122.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002122/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002122"
+      ]
+    },
+    {
+      "id": "r003532",
+      "title": "⟨4,4,4⟩ multiplicative complexity ≥ 31 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 4, 4, 4 \\rangle$ of two $4 \\times 4$ matrices as polynomials in the matrix entries uses at least $31$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R003532.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003532/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003532"
+      ]
+    },
+    {
+      "id": "r003543",
+      "title": "⟨4,4,4⟩ multiplicative complexity ≥ 31 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 4, 4, 4 \\rangle$ of two $4 \\times 4$ matrices as polynomials in the matrix entries uses at least $31$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R003543.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003543/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003543"
+      ]
+    },
+    {
+      "id": "r003544",
+      "title": "⟨4,4,4⟩ products ≤ 47 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 4, 4, 4 \\rangle$ of two $4 \\times 4$ matrices has a quadratic algorithm over $F$ with at most $47$ products, that is, at most $47$ products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R003544.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003544/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003544"
+      ]
+    },
+    {
+      "id": "r003559",
+      "title": "⟨5,5,5⟩ multiplicative complexity ≥ 49 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 5, 5, 5 \\rangle$ of two $5 \\times 5$ matrices as polynomials in the matrix entries uses at least $49$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R003559.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003559/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003559"
+      ]
+    },
+    {
+      "id": "r003938",
+      "title": "⟨16,16,16⟩ products ≤ 2209 over characteristic 2",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the matrix multiplication $\\langle 16, 16, 16 \\rangle$ of two $16 \\times 16$ matrices has a quadratic algorithm over $F$ with at most $2209$ products, that is, at most $2209$ products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R003938.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003938/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003938"
+      ]
+    },
+    {
+      "id": "r003940",
+      "title": "⟨2,2,2⟩ products = 7 over every field",
+      "informal": "Let $F$ be a field. Then the least number of products in a quadratic algorithm over $F$ for the matrix multiplication $\\langle 2, 2, 2 \\rangle$ of two $2 \\times 2$ matrices is $7$, where a quadratic algorithm with $r$ products consists of $r$ products of two linear forms in the matrix entries whose $F$-linear span contains every entry of the product.",
+      "statement": "MatrixAlgebras.R003940.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003940/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003940"
+      ]
+    },
+    {
+      "id": "r003949",
+      "title": "⟨4,4,4⟩ multiplicative complexity ≥ 31 over every field",
+      "informal": "Let $F$ be a field. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 4, 4, 4 \\rangle$ of two $4 \\times 4$ matrices as polynomials in the matrix entries uses at least $31$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R003949.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003949/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003949"
+      ]
+    },
+    {
+      "id": "r003957",
+      "title": "⟨5,5,5⟩ multiplicative complexity ≥ 49 over every field",
+      "informal": "Let $F$ be a field. Then every division-free straight-line program over $F$ that computes the matrix multiplication $\\langle 5, 5, 5 \\rangle$ of two $5 \\times 5$ matrices as polynomials in the matrix entries uses at least $49$ multiplications of two values, not counting additions, subtractions, and multiplications by constants.",
+      "statement": "MatrixAlgebras.R003957.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R003957/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R003957"
+      ]
+    }
+  ]
+}

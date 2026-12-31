@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "title": "Tensor rank of matrix multiplication, part 1",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "MatrixAlgebras.R000119.Main",
+      "MatrixAlgebras.R000652.Main",
+      "MatrixAlgebras.R000659.Main",
+      "MatrixAlgebras.R000682.Main",
+      "MatrixAlgebras.R000689.Main",
+      "MatrixAlgebras.R000696.Main",
+      "MatrixAlgebras.R000703.Main",
+      "MatrixAlgebras.R000719.Main",
+      "MatrixAlgebras.R000726.Main",
+      "MatrixAlgebras.R000740.Main",
+      "MatrixAlgebras.R000747.Main",
+      "MatrixAlgebras.R000756.Main",
+      "MatrixAlgebras.R000765.Main",
+      "MatrixAlgebras.R000774.Main",
+      "MatrixAlgebras.R000783.Main",
+      "MatrixAlgebras.R000792.Main",
+      "MatrixAlgebras.R000801.Main",
+      "MatrixAlgebras.R001005.Main",
+      "MatrixAlgebras.R001014.Main",
+      "MatrixAlgebras.R001023.Main",
+      "MatrixAlgebras.R001032.Main",
+      "MatrixAlgebras.R001041.Main",
+      "MatrixAlgebras.R001408.Main",
+      "MatrixAlgebras.R001417.Main",
+      "MatrixAlgebras.R001480.Main",
+      "MatrixAlgebras.R001497.Main",
+      "MatrixAlgebras.R001555.Main",
+      "MatrixAlgebras.R001564.Main",
+      "MatrixAlgebras.R001573.Main",
+      "MatrixAlgebras.R001581.Main",
+      "MatrixAlgebras.R001598.Main",
+      "MatrixAlgebras.R001607.Main",
+      "MatrixAlgebras.R001616.Main",
+      "MatrixAlgebras.R001624.Main",
+      "MatrixAlgebras.R001632.Main",
+      "MatrixAlgebras.R001641.Main",
+      "MatrixAlgebras.R001689.Main",
+      "MatrixAlgebras.R001697.Main",
+      "MatrixAlgebras.R001719.Main",
+      "MatrixAlgebras.R001726.Main",
+      "MatrixAlgebras.R001735.Main",
+      "MatrixAlgebras.R001744.Main",
+      "MatrixAlgebras.R001752.Main",
+      "MatrixAlgebras.R001769.Main",
+      "MatrixAlgebras.R001777.Main",
+      "MatrixAlgebras.R001806.Main",
+      "MatrixAlgebras.R001813.Main",
+      "MatrixAlgebras.R001820.Main",
+      "MatrixAlgebras.R001845.Main",
+      "MatrixAlgebras.R001853.Main",
+      "MatrixAlgebras.R001875.Main",
+      "MatrixAlgebras.R001882.Main",
+      "MatrixAlgebras.R001889.Main",
+      "MatrixAlgebras.R001905.Main",
+      "MatrixAlgebras.R001914.Main",
+      "MatrixAlgebras.R001923.Main",
+      "MatrixAlgebras.R001932.Main",
+      "MatrixAlgebras.R001941.Main",
+      "MatrixAlgebras.R001950.Main",
+      "MatrixAlgebras.R001959.Main",
+      "MatrixAlgebras.R001968.Main",
+      "MatrixAlgebras.R001977.Main",
+      "MatrixAlgebras.R001986.Main",
+      "MatrixAlgebras.R001995.Main",
+      "MatrixAlgebras.R002004.Main",
+      "MatrixAlgebras.R002013.Main",
+      "MatrixAlgebras.R002022.Main",
+      "MatrixAlgebras.R002031.Main",
+      "MatrixAlgebras.R002040.Main",
+      "MatrixAlgebras.R002049.Main",
+      "MatrixAlgebras.R002058.Main",
+      "MatrixAlgebras.R002066.Main",
+      "MatrixAlgebras.R002074.Main",
+      "MatrixAlgebras.R002083.Main",
+      "MatrixAlgebras.R002091.Main",
+      "MatrixAlgebras.R002099.Main"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "r000119",
+      "title": "⟨m,n,p⟩ rank ≥ mp over every field",
+      "informal": "Let $m, p \\ge 0$, let $n \\ge 1$, and let $F$ be a field. Then the matrix multiplication $\\langle m, n, p \\rangle$ of an $m \\times n$ matrix and an $n \\times p$ matrix over $F$ has tensor rank at least $mp$.",
+      "statement": "MatrixAlgebras.R000119.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000119/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000119"
+      ]
+    },
+    {
+      "id": "r000652",
+      "title": "⟨2,10,15⟩ rank ≤ 231 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 10, 15 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 15$ matrix over $F$ has tensor rank at most $231$.",
+      "statement": "MatrixAlgebras.R000652.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000652/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000652"
+      ]
+    },
+    {
+      "id": "r000659",
+      "title": "⟨2,10,16⟩ rank ≤ 246 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 10, 16 \\rangle$ of a $2 \\times 10$ matrix and a $10 \\times 16$ matrix over $F$ has tensor rank at most $246$.",
+      "statement": "MatrixAlgebras.R000659.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000659/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000659"
+      ]
+    },
+    {
+      "id": "r000682",
+      "title": "⟨2,11,13⟩ rank ≤ 219 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 11, 13 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 13$ matrix over $F$ has tensor rank at most $219$.",
+      "statement": "MatrixAlgebras.R000682.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000682/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000682"
+      ]
+    },
+    {
+      "id": "r000689",
+      "title": "⟨2,11,14⟩ rank ≤ 236 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 11, 14 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 14$ matrix over $F$ has tensor rank at most $236$.",
+      "statement": "MatrixAlgebras.R000689.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000689/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000689"
+      ]
+    },
+    {
+      "id": "r000696",
+      "title": "⟨2,11,15⟩ rank ≤ 253 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 11, 15 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 15$ matrix over $F$ has tensor rank at most $253$.",
+      "statement": "MatrixAlgebras.R000696.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000696/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000696"
+      ]
+    },
+    {
+      "id": "r000703",
+      "title": "⟨2,11,16⟩ rank ≤ 270 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 11, 16 \\rangle$ of a $2 \\times 11$ matrix and an $11 \\times 16$ matrix over $F$ has tensor rank at most $270$.",
+      "statement": "MatrixAlgebras.R000703.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000703/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000703"
+      ]
+    },
+    {
+      "id": "r000719",
+      "title": "⟨2,12,13⟩ rank ≤ 239 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 12, 13 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 13$ matrix over $F$ has tensor rank at most $239$.",
+      "statement": "MatrixAlgebras.R000719.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000719/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000719"
+      ]
+    },
+    {
+      "id": "r000726",
+      "title": "⟨2,12,14⟩ rank ≤ 257 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 12, 14 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 14$ matrix over $F$ has tensor rank at most $257$.",
+      "statement": "MatrixAlgebras.R000726.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000726/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000726"
+      ]
+    },
+    {
+      "id": "r000740",
+      "title": "⟨2,12,16⟩ rank ≤ 294 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 12, 16 \\rangle$ of a $2 \\times 12$ matrix and a $12 \\times 16$ matrix over $F$ has tensor rank at most $294$.",
+      "statement": "MatrixAlgebras.R000740.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000740/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000740"
+      ]
+    },
+    {
+      "id": "r000747",
+      "title": "⟨2,13,13⟩ rank ≤ 260 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 13, 13 \\rangle$ of a $2 \\times 13$ matrix and a $13 \\times 13$ matrix over $F$ has tensor rank at most $260$.",
+      "statement": "MatrixAlgebras.R000747.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000747/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000747"
+      ]
+    },
+    {
+      "id": "r000756",
+      "title": "⟨2,14,14⟩ rank ≤ 301 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 14, 14 \\rangle$ of a $2 \\times 14$ matrix and a $14 \\times 14$ matrix over $F$ has tensor rank at most $301$.",
+      "statement": "MatrixAlgebras.R000756.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000756/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000756"
+      ]
+    },
+    {
+      "id": "r000765",
+      "title": "⟨2,15,15⟩ rank ≤ 345 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 15, 15 \\rangle$ of a $2 \\times 15$ matrix and a $15 \\times 15$ matrix over $F$ has tensor rank at most $345$.",
+      "statement": "MatrixAlgebras.R000765.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000765/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000765"
+      ]
+    },
+    {
+      "id": "r000774",
+      "title": "⟨2,16,16⟩ rank ≤ 392 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 16, 16 \\rangle$ of a $2 \\times 16$ matrix and a $16 \\times 16$ matrix over $F$ has tensor rank at most $392$.",
+      "statement": "MatrixAlgebras.R000774.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000774/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000774"
+      ]
+    },
+    {
+      "id": "r000783",
+      "title": "⟨2,17,17⟩ rank ≤ 442 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 17, 17 \\rangle$ of a $2 \\times 17$ matrix and a $17 \\times 17$ matrix over $F$ has tensor rank at most $442$.",
+      "statement": "MatrixAlgebras.R000783.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000783/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000783"
+      ]
+    },
+    {
+      "id": "r000792",
+      "title": "⟨2,18,18⟩ rank ≤ 495 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 18, 18 \\rangle$ of a $2 \\times 18$ matrix and an $18 \\times 18$ matrix over $F$ has tensor rank at most $495$.",
+      "statement": "MatrixAlgebras.R000792.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000792/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000792"
+      ]
+    },
+    {
+      "id": "r000801",
+      "title": "⟨2,19,19⟩ rank ≤ 551 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 19, 19 \\rangle$ of a $2 \\times 19$ matrix and a $19 \\times 19$ matrix over $F$ has tensor rank at most $551$.",
+      "statement": "MatrixAlgebras.R000801.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R000801/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R000801"
+      ]
+    },
+    {
+      "id": "r001005",
+      "title": "⟨2,20,20⟩ rank ≤ 610 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 20, 20 \\rangle$ of a $2 \\times 20$ matrix and a $20 \\times 20$ matrix over $F$ has tensor rank at most $610$.",
+      "statement": "MatrixAlgebras.R001005.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001005/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001005"
+      ]
+    },
+    {
+      "id": "r001014",
+      "title": "⟨2,21,21⟩ rank ≤ 672 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 21, 21 \\rangle$ of a $2 \\times 21$ matrix and a $21 \\times 21$ matrix over $F$ has tensor rank at most $672$.",
+      "statement": "MatrixAlgebras.R001014.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001014/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001014"
+      ]
+    },
+    {
+      "id": "r001023",
+      "title": "⟨2,22,22⟩ rank ≤ 737 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 22, 22 \\rangle$ of a $2 \\times 22$ matrix and a $22 \\times 22$ matrix over $F$ has tensor rank at most $737$.",
+      "statement": "MatrixAlgebras.R001023.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001023/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001023"
+      ]
+    },
+    {
+      "id": "r001032",
+      "title": "⟨2,23,23⟩ rank ≤ 805 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 23, 23 \\rangle$ of a $2 \\times 23$ matrix and a $23 \\times 23$ matrix over $F$ has tensor rank at most $805$.",
+      "statement": "MatrixAlgebras.R001032.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001032/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001032"
+      ]
+    },
+    {
+      "id": "r001041",
+      "title": "⟨2,24,24⟩ rank ≤ 876 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 24, 24 \\rangle$ of a $2 \\times 24$ matrix and a $24 \\times 24$ matrix over $F$ has tensor rank at most $876$.",
+      "statement": "MatrixAlgebras.R001041.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001041/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001041"
+      ]
+    },
+    {
+      "id": "r001408",
+      "title": "⟨2,4,10⟩ rank ≤ 64 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 4, 10 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 10$ matrix over $F$ has tensor rank at most $64$.",
+      "statement": "MatrixAlgebras.R001408.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001408/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001408"
+      ]
+    },
+    {
+      "id": "r001417",
+      "title": "⟨2,4,11⟩ rank ≤ 71 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 4, 11 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 11$ matrix over $F$ has tensor rank at most $71$.",
+      "statement": "MatrixAlgebras.R001417.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001417/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001417"
+      ]
+    },
+    {
+      "id": "r001480",
+      "title": "⟨2,4,6⟩ rank ≤ 39 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 4, 6 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 6$ matrix over $F$ has tensor rank at most $39$.",
+      "statement": "MatrixAlgebras.R001480.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001480/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001480"
+      ]
+    },
+    {
+      "id": "r001497",
+      "title": "⟨2,4,6⟩ rank ≤ 39 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 2, 4, 6 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 6$ matrix over $F$ has tensor rank at most $39$.",
+      "statement": "MatrixAlgebras.R001497.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001497/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001497"
+      ]
+    },
+    {
+      "id": "r001555",
+      "title": "⟨2,4,9⟩ rank ≤ 58 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 4, 9 \\rangle$ of a $2 \\times 4$ matrix and a $4 \\times 9$ matrix over $F$ has tensor rank at most $58$.",
+      "statement": "MatrixAlgebras.R001555.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001555/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001555"
+      ]
+    },
+    {
+      "id": "r001564",
+      "title": "⟨2,5,11⟩ rank ≤ 86 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 5, 11 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 11$ matrix over $F$ has tensor rank at most $86$.",
+      "statement": "MatrixAlgebras.R001564.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001564/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001564"
+      ]
+    },
+    {
+      "id": "r001573",
+      "title": "⟨2,5,11⟩ rank ≤ 86 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 5, 11 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 11$ matrix over $F$ has tensor rank at most $86$.",
+      "statement": "MatrixAlgebras.R001573.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001573/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001573"
+      ]
+    },
+    {
+      "id": "r001581",
+      "title": "⟨2,5,11⟩ rank ≤ 88 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 2, 5, 11 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 11$ matrix over $F$ has tensor rank at most $88$.",
+      "statement": "MatrixAlgebras.R001581.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001581/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001581"
+      ]
+    },
+    {
+      "id": "r001598",
+      "title": "⟨2,5,6⟩ rank ≤ 48 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 5, 6 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 6$ matrix over $F$ has tensor rank at most $48$.",
+      "statement": "MatrixAlgebras.R001598.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001598/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001598"
+      ]
+    },
+    {
+      "id": "r001607",
+      "title": "⟨2,5,9⟩ rank ≤ 71 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 5, 9 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 9$ matrix over $F$ has tensor rank at most $71$.",
+      "statement": "MatrixAlgebras.R001607.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001607/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001607"
+      ]
+    },
+    {
+      "id": "r001616",
+      "title": "⟨2,5,9⟩ rank ≤ 71 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 5, 9 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 9$ matrix over $F$ has tensor rank at most $71$.",
+      "statement": "MatrixAlgebras.R001616.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001616/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001616"
+      ]
+    },
+    {
+      "id": "r001624",
+      "title": "⟨2,5,9⟩ rank ≤ 72 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 2, 5, 9 \\rangle$ of a $2 \\times 5$ matrix and a $5 \\times 9$ matrix over $F$ has tensor rank at most $72$.",
+      "statement": "MatrixAlgebras.R001624.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001624/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001624"
+      ]
+    },
+    {
+      "id": "r001632",
+      "title": "⟨2,6,12⟩ rank ≤ 111 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 6, 12 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 12$ matrix over $F$ has tensor rank at most $111$.",
+      "statement": "MatrixAlgebras.R001632.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001632/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001632"
+      ]
+    },
+    {
+      "id": "r001641",
+      "title": "⟨2,6,12⟩ rank ≤ 111 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 6, 12 \\rangle$ of a $2 \\times 6$ matrix and a $6 \\times 12$ matrix over $F$ has tensor rank at most $111$.",
+      "statement": "MatrixAlgebras.R001641.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001641/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001641"
+      ]
+    },
+    {
+      "id": "r001689",
+      "title": "⟨2,7,11⟩ rank ≤ 120 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 7, 11 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 11$ matrix over $F$ has tensor rank at most $120$.",
+      "statement": "MatrixAlgebras.R001689.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001689/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001689"
+      ]
+    },
+    {
+      "id": "r001697",
+      "title": "⟨2,7,11⟩ rank ≤ 121 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 2, 7, 11 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 11$ matrix over $F$ has tensor rank at most $121$.",
+      "statement": "MatrixAlgebras.R001697.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001697/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001697"
+      ]
+    },
+    {
+      "id": "r001719",
+      "title": "⟨2,7,15⟩ rank ≤ 163 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 7, 15 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 15$ matrix over $F$ has tensor rank at most $163$.",
+      "statement": "MatrixAlgebras.R001719.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001719/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001719"
+      ]
+    },
+    {
+      "id": "r001726",
+      "title": "⟨2,7,7⟩ rank ≤ 77 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 7, 7 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 7$ matrix over $F$ has tensor rank at most $77$.",
+      "statement": "MatrixAlgebras.R001726.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001726/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001726"
+      ]
+    },
+    {
+      "id": "r001735",
+      "title": "⟨2,7,8⟩ rank ≤ 87 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 7, 8 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 8$ matrix over $F$ has tensor rank at most $87$.",
+      "statement": "MatrixAlgebras.R001735.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001735/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001735"
+      ]
+    },
+    {
+      "id": "r001744",
+      "title": "⟨2,7,8⟩ rank ≤ 87 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 7, 8 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 8$ matrix over $F$ has tensor rank at most $87$.",
+      "statement": "MatrixAlgebras.R001744.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001744/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001744"
+      ]
+    },
+    {
+      "id": "r001752",
+      "title": "⟨2,7,8⟩ rank ≤ 87 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 2, 7, 8 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 8$ matrix over $F$ has tensor rank at most $87$.",
+      "statement": "MatrixAlgebras.R001752.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001752/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001752"
+      ]
+    },
+    {
+      "id": "r001769",
+      "title": "⟨2,7,9⟩ rank ≤ 98 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 7, 9 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 9$ matrix over $F$ has tensor rank at most $98$.",
+      "statement": "MatrixAlgebras.R001769.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001769/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001769"
+      ]
+    },
+    {
+      "id": "r001777",
+      "title": "⟨2,7,9⟩ rank ≤ 99 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 2, 7, 9 \\rangle$ of a $2 \\times 7$ matrix and a $7 \\times 9$ matrix over $F$ has tensor rank at most $99$.",
+      "statement": "MatrixAlgebras.R001777.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001777/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001777"
+      ]
+    },
+    {
+      "id": "r001806",
+      "title": "⟨2,8,13⟩ rank ≤ 161 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 8, 13 \\rangle$ of a $2 \\times 8$ matrix and an $8 \\times 13$ matrix over $F$ has tensor rank at most $161$.",
+      "statement": "MatrixAlgebras.R001806.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001806/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001806"
+      ]
+    },
+    {
+      "id": "r001813",
+      "title": "⟨2,8,14⟩ rank ≤ 173 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 8, 14 \\rangle$ of a $2 \\times 8$ matrix and an $8 \\times 14$ matrix over $F$ has tensor rank at most $173$.",
+      "statement": "MatrixAlgebras.R001813.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001813/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001813"
+      ]
+    },
+    {
+      "id": "r001820",
+      "title": "⟨2,8,15⟩ rank ≤ 186 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 8, 15 \\rangle$ of a $2 \\times 8$ matrix and an $8 \\times 15$ matrix over $F$ has tensor rank at most $186$.",
+      "statement": "MatrixAlgebras.R001820.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001820/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001820"
+      ]
+    },
+    {
+      "id": "r001845",
+      "title": "⟨2,9,11⟩ rank ≤ 154 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 2, 9, 11 \\rangle$ of a $2 \\times 9$ matrix and a $9 \\times 11$ matrix over $F$ has tensor rank at most $154$.",
+      "statement": "MatrixAlgebras.R001845.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001845/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001845"
+      ]
+    },
+    {
+      "id": "r001853",
+      "title": "⟨2,9,11⟩ rank ≤ 153 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 2, 9, 11 \\rangle$ of a $2 \\times 9$ matrix and a $9 \\times 11$ matrix over $F$ has tensor rank at most $153$.",
+      "statement": "MatrixAlgebras.R001853.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001853/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001853"
+      ]
+    },
+    {
+      "id": "r001875",
+      "title": "⟨2,9,14⟩ rank ≤ 194 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 9, 14 \\rangle$ of a $2 \\times 9$ matrix and a $9 \\times 14$ matrix over $F$ has tensor rank at most $194$.",
+      "statement": "MatrixAlgebras.R001875.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001875/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001875"
+      ]
+    },
+    {
+      "id": "r001882",
+      "title": "⟨2,9,15⟩ rank ≤ 208 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 9, 15 \\rangle$ of a $2 \\times 9$ matrix and a $9 \\times 15$ matrix over $F$ has tensor rank at most $208$.",
+      "statement": "MatrixAlgebras.R001882.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001882/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001882"
+      ]
+    },
+    {
+      "id": "r001889",
+      "title": "⟨2,9,16⟩ rank ≤ 222 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 2, 9, 16 \\rangle$ of a $2 \\times 9$ matrix and a $9 \\times 16$ matrix over $F$ has tensor rank at most $222$.",
+      "statement": "MatrixAlgebras.R001889.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001889/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001889"
+      ]
+    },
+    {
+      "id": "r001905",
+      "title": "⟨3,10,10⟩ rank ≤ 226 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 10, 10 \\rangle$ of a $3 \\times 10$ matrix and a $10 \\times 10$ matrix over $F$ has tensor rank at most $226$.",
+      "statement": "MatrixAlgebras.R001905.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001905/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001905"
+      ]
+    },
+    {
+      "id": "r001914",
+      "title": "⟨3,11,11⟩ rank ≤ 276 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 11, 11 \\rangle$ of a $3 \\times 11$ matrix and an $11 \\times 11$ matrix over $F$ has tensor rank at most $276$.",
+      "statement": "MatrixAlgebras.R001914.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001914/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001914"
+      ]
+    },
+    {
+      "id": "r001923",
+      "title": "⟨3,12,12⟩ rank ≤ 320 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 12, 12 \\rangle$ of a $3 \\times 12$ matrix and a $12 \\times 12$ matrix over $F$ has tensor rank at most $320$.",
+      "statement": "MatrixAlgebras.R001923.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001923/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001923"
+      ]
+    },
+    {
+      "id": "r001932",
+      "title": "⟨3,13,13⟩ rank ≤ 380 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 13, 13 \\rangle$ of a $3 \\times 13$ matrix and a $13 \\times 13$ matrix over $F$ has tensor rank at most $380$.",
+      "statement": "MatrixAlgebras.R001932.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001932/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001932"
+      ]
+    },
+    {
+      "id": "r001941",
+      "title": "⟨3,14,14⟩ rank ≤ 440 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 14, 14 \\rangle$ of a $3 \\times 14$ matrix and a $14 \\times 14$ matrix over $F$ has tensor rank at most $440$.",
+      "statement": "MatrixAlgebras.R001941.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001941/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001941"
+      ]
+    },
+    {
+      "id": "r001950",
+      "title": "⟨3,15,15⟩ rank ≤ 503 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 15, 15 \\rangle$ of a $3 \\times 15$ matrix and a $15 \\times 15$ matrix over $F$ has tensor rank at most $503$.",
+      "statement": "MatrixAlgebras.R001950.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001950/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001950"
+      ]
+    },
+    {
+      "id": "r001959",
+      "title": "⟨3,16,16⟩ rank ≤ 574 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 16, 16 \\rangle$ of a $3 \\times 16$ matrix and a $16 \\times 16$ matrix over $F$ has tensor rank at most $574$.",
+      "statement": "MatrixAlgebras.R001959.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001959/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001959"
+      ]
+    },
+    {
+      "id": "r001968",
+      "title": "⟨3,17,17⟩ rank ≤ 650 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 17, 17 \\rangle$ of a $3 \\times 17$ matrix and a $17 \\times 17$ matrix over $F$ has tensor rank at most $650$.",
+      "statement": "MatrixAlgebras.R001968.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001968/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001968"
+      ]
+    },
+    {
+      "id": "r001977",
+      "title": "⟨3,18,18⟩ rank ≤ 720 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 18, 18 \\rangle$ of a $3 \\times 18$ matrix and an $18 \\times 18$ matrix over $F$ has tensor rank at most $720$.",
+      "statement": "MatrixAlgebras.R001977.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001977/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001977"
+      ]
+    },
+    {
+      "id": "r001986",
+      "title": "⟨3,19,19⟩ rank ≤ 808 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 19, 19 \\rangle$ of a $3 \\times 19$ matrix and a $19 \\times 19$ matrix over $F$ has tensor rank at most $808$.",
+      "statement": "MatrixAlgebras.R001986.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001986/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001986"
+      ]
+    },
+    {
+      "id": "r001995",
+      "title": "⟨3,20,20⟩ rank ≤ 896 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 20, 20 \\rangle$ of a $3 \\times 20$ matrix and a $20 \\times 20$ matrix over $F$ has tensor rank at most $896$.",
+      "statement": "MatrixAlgebras.R001995.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R001995/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R001995"
+      ]
+    },
+    {
+      "id": "r002004",
+      "title": "⟨3,21,21⟩ rank ≤ 983 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 21, 21 \\rangle$ of a $3 \\times 21$ matrix and a $21 \\times 21$ matrix over $F$ has tensor rank at most $983$.",
+      "statement": "MatrixAlgebras.R002004.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002004/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002004"
+      ]
+    },
+    {
+      "id": "r002013",
+      "title": "⟨3,22,22⟩ rank ≤ 1082 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 22, 22 \\rangle$ of a $3 \\times 22$ matrix and a $22 \\times 22$ matrix over $F$ has tensor rank at most $1082$.",
+      "statement": "MatrixAlgebras.R002013.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002013/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002013"
+      ]
+    },
+    {
+      "id": "r002022",
+      "title": "⟨3,23,23⟩ rank ≤ 1186 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 23, 23 \\rangle$ of a $3 \\times 23$ matrix and a $23 \\times 23$ matrix over $F$ has tensor rank at most $1186$.",
+      "statement": "MatrixAlgebras.R002022.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002022/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002022"
+      ]
+    },
+    {
+      "id": "r002031",
+      "title": "⟨3,24,24⟩ rank ≤ 1280 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 24, 24 \\rangle$ of a $3 \\times 24$ matrix and a $24 \\times 24$ matrix over $F$ has tensor rank at most $1280$.",
+      "statement": "MatrixAlgebras.R002031.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002031/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002031"
+      ]
+    },
+    {
+      "id": "r002040",
+      "title": "⟨3,3,4⟩ rank ≤ 29 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 3, 4 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 4$ matrix over $F$ has tensor rank at most $29$.",
+      "statement": "MatrixAlgebras.R002040.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002040/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002040"
+      ]
+    },
+    {
+      "id": "r002049",
+      "title": "⟨3,3,5⟩ rank ≤ 36 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 3, 5 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 5$ matrix over $F$ has tensor rank at most $36$.",
+      "statement": "MatrixAlgebras.R002049.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002049/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002049"
+      ]
+    },
+    {
+      "id": "r002058",
+      "title": "⟨3,3,5⟩ rank ≤ 38 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 3, 3, 5 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 5$ matrix over $F$ has tensor rank at most $38$.",
+      "statement": "MatrixAlgebras.R002058.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002058/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002058"
+      ]
+    },
+    {
+      "id": "r002066",
+      "title": "⟨3,3,5⟩ rank ≤ 38 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 3, 3, 5 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 5$ matrix over $F$ has tensor rank at most $38$.",
+      "statement": "MatrixAlgebras.R002066.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002066/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002066"
+      ]
+    },
+    {
+      "id": "r002074",
+      "title": "⟨3,3,6⟩ rank ≤ 40 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 3, 6 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 6$ matrix over $F$ has tensor rank at most $40$.",
+      "statement": "MatrixAlgebras.R002074.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002074/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002074"
+      ]
+    },
+    {
+      "id": "r002083",
+      "title": "⟨3,3,6⟩ rank ≤ 42 over 𝔽₂",
+      "informal": "Let $F$ be a field with $2$ elements. Then the matrix multiplication $\\langle 3, 3, 6 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 6$ matrix over $F$ has tensor rank at most $42$.",
+      "statement": "MatrixAlgebras.R002083.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002083/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002083"
+      ]
+    },
+    {
+      "id": "r002091",
+      "title": "⟨3,3,6⟩ rank ≤ 45 over 𝔽₃",
+      "informal": "Let $F$ be a field with $3$ elements. Then the matrix multiplication $\\langle 3, 3, 6 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 6$ matrix over $F$ has tensor rank at most $45$.",
+      "statement": "MatrixAlgebras.R002091.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002091/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002091"
+      ]
+    },
+    {
+      "id": "r002099",
+      "title": "⟨3,3,7⟩ rank ≤ 49 over characteristic 0",
+      "informal": "Let $F$ be a field of characteristic $0$. Then the matrix multiplication $\\langle 3, 3, 7 \\rangle$ of a $3 \\times 3$ matrix and a $3 \\times 7$ matrix over $F$ has tensor rank at most $49$.",
+      "statement": "MatrixAlgebras.R002099.main",
+      "sources": [
+        {
+          "label": "Lean source results/MatrixAlgebras/R002099/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R002099"
+      ]
+    }
+  ]
+}

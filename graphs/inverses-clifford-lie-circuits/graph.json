@@ -8,11 +8,11 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "056711bd7ad3ac256f062cc27f5ec2b8c7ca6e98e5a0bb623099dfa246af7e72",
+    "manifest_sha256": "57850f4f26ca3f800d26ca7bfb10ae284eeaa884b5e098891eb730767e0836d6",
     "modules": [
       "Circuits.C000484",
       "Circuits.C000953",
@@ -21,7 +21,8 @@
       "Circuits.C003424",
       "Circuits.C004341",
       "Circuits.C004443",
-      "Circuits.C011766"
+      "Circuits.C011766",
+      "Circuits.C012045"
     ],
     "packages": [
       {
@@ -87,7 +88,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -118,6 +119,7 @@
       "Circuits.C004341": "9266751eb8b91dd93db94abfb0798afeeff444abc8af4068339060eaf6a042ea",
       "Circuits.C004443": "838503487c3d26ebb4c4f66a7c7cf68c66cc994be51c33677e0453379fcedbbd",
       "Circuits.C011766": "0643ae1ab71c208625cca8f3d87d0a52b6c69e618138d014428c9005de32bf4e",
+      "Circuits.C012045": "0b2cdcb091dfb6efb02203b9104f1dcc44b5c439bde3c9249a6711eefb5156ae",
       "Circuits.Support": "bc5b0eb1292f20c3d4cf883c30ca54896d527703c5caa3d41eeba6c2880a940e",
       "Circuits.Support.General": "dc861062d6d4d64f0340af1abc764718505305e704225c86667b8b82a1834a54",
       "Circuits.Support.Hypercomplex": "a48ded04ecb2fd5129093147c727cae6629610ac6b95f862f5fdd5cd6a2f0de7",
@@ -225,7 +227,7 @@
       "sha256": "7bc1dc2db6d3bac1d76368aab3a84c229e936fc81a7ff03d050ff88336a0270a",
       "signature": "Catalogue.Blade.even (m k : ℕ) : ℕ",
       "source": "/-- The integer of the `k`-th subset of even size in increasing order: `2k` plus the parity of the\nnumber of binary digits of `k`. -/\ndef even (m k : ℕ) : ℕ :=\n  2 * k + if parity m k = 1 then 1 else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/CliffordLie.lean#L67",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/CliffordLie.lean#L67",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.tensor"
       ],
@@ -354,7 +356,7 @@
       "sha256": "0afdc0112e962ea4bf1ceec66f08b337aaff73ab789f2868d95b6b3201e0d66a",
       "signature": "Catalogue.Blade.parity (m k : ℕ) : ZMod 2",
       "source": "/-- The parity, in `ZMod 2`, of the number of binary digits of `k` below `m`. -/\ndef parity (m k : ℕ) : ZMod 2 :=\n  ∑ s : Fin m, if k.testBit s then 1 else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/CliffordLie.lean#L63",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/CliffordLie.lean#L63",
       "used_by": [
         "Catalogue.Blade.even"
       ],
@@ -421,7 +423,7 @@
       "sha256": "7b8f147c4f9be81f4de9f2c944cf57ccd46c83b1b701863668ba2a53b527174a",
       "signature": "Catalogue.EvenExteriorAlgebras.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The even exterior algebra `Λ^even(R^n)` over a commutative ring `R`: the span of the basis\nelements `e_S` of the exterior algebra `Λ(R^n)` with `|S|` even, in increasing order of their\nindices, with the product of `Λ(R^n)`. -/\nabbrev EvenExteriorAlgebras (n : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  StructAlg R (EvenExteriorAlgebras.tensor n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/EvenExteriorAlgebras.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/EvenExteriorAlgebras.lean#L34",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.basis",
         "Catalogue.EvenExteriorAlgebras.instAlgebra",
@@ -518,7 +520,7 @@
       "sha256": "b3660bf90c28ea559db5e31f007d5f292bb9ef99024de9984fc2da69e1281db6",
       "signature": "Catalogue.EvenExteriorAlgebras.basis.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Module.Basis (Fin (2 ^ (n - 1))) R (Catalogue.EvenExteriorAlgebras n R)",
       "source": "/-- The basis `e_S`, `|S|` even, of `Λ^even(R^n)`, ordered by `∑ s ∈ S, 2^(s-1)`; the `k`-th is\n`e_S` with index `Blade.even n k` in `Λ(R^n)`. -/\nnoncomputable def EvenExteriorAlgebras.basis (n : ℕ) (R : Type*) [CommRing R] :\n    Basis (Fin (2 ^ (n - 1))) R (EvenExteriorAlgebras n R) :=\n  StructAlg.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/EvenExteriorAlgebras.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/EvenExteriorAlgebras.lean#L40",
       "used_by": [
         "Catalogue.evenExteriorAlgebraInverse"
       ],
@@ -691,7 +693,7 @@
       "sha256": "a259d536c28b35dbf3259a09e92c7cf56fb9b502f052784263035416601df880",
       "signature": "Catalogue.EvenExteriorAlgebras.instAlgebra.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Algebra R (Catalogue.EvenExteriorAlgebras n R)",
       "source": "/-- `Λ^even(R^n)` is an associative unital `R`-algebra. -/\nnoncomputable instance EvenExteriorAlgebras.instAlgebra (n : ℕ) (R : Type*) [CommRing R] :\n    Algebra R (EvenExteriorAlgebras n R) :=\n  Algebra.ofModule smul_mul_assoc mul_smul_comm",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/EvenExteriorAlgebras.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/EvenExteriorAlgebras.lean#L78",
       "used_by": [
         "Catalogue.evenExteriorAlgebraInverse"
       ],
@@ -831,7 +833,7 @@
       "sha256": "ede688b5b9bb49ac9aecce77075628711261a09a1549d560e865eff03de66397",
       "signature": "Catalogue.EvenExteriorAlgebras.instRing.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Ring (Catalogue.EvenExteriorAlgebras n R)",
       "source": "/-- `Λ^even(R^n)` is an associative ring with identity `e_∅`. -/\nnoncomputable instance EvenExteriorAlgebras.instRing (n : ℕ) (R : Type*) [CommRing R] :\n    Ring (EvenExteriorAlgebras n R) :=\n  StructAlg.ring (StructAlg.basis ⟨0, Nat.two_pow_pos _⟩)\n    (StructAlg.basis_mul_of_tensor fun j k => by\n      rw [EvenExteriorAlgebras.tensor_eq]; exact Blade.evenTensor_zero_left _ j k)\n    (StructAlg.mul_basis_of_tensor fun i k => by\n      rw [EvenExteriorAlgebras.tensor_eq]; exact Blade.evenTensor_zero_right _ i k)\n    (StructAlg.mul_assoc_of_tensor fun i j k l => by\n      rw [EvenExteriorAlgebras.tensor_eq]; exact Blade.evenTensor_assoc _ i j k l)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/EvenExteriorAlgebras.lean#L67",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/EvenExteriorAlgebras.lean#L67",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.instAlgebra",
         "Catalogue.evenExteriorAlgebraInverse"
@@ -1092,7 +1094,7 @@
       "sha256": "49ac148fc94fe36509ed9cec0f3819ca32568c5c4400c24bdfa245006e880be3",
       "signature": "Catalogue.EvenExteriorAlgebras.tensor.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  OpenTanuki.Tensor (2 ^ (n - 1)) (2 ^ (n - 1)) (2 ^ (n - 1)) R",
       "source": "/-- The structure constants of `Λ^even(R^n)` in its basis `e_S` with `|S|` even, the `k`-th basis\nelement being `e_S` with index `Blade.even n k` in `Λ(R^n)`: `e_S e_T := (-1)^N(S, T) e_{S ∪ T}`\nwhen `S` and `T` are disjoint and `e_S e_T := 0` otherwise. -/\ndef EvenExteriorAlgebras.tensor (n : ℕ) (R : Type*) [CommRing R] :\n    Tensor (2 ^ (n - 1)) (2 ^ (n - 1)) (2 ^ (n - 1)) R :=\n  fun a b c =>\n    if Blade.even n a &&& Blade.even n b = 0 ∧ Blade.even n a ||| Blade.even n b = Blade.even n c\n    then\n      (-1) ^ (univ.filter fun st : Fin n × Fin n =>\n        st.2 < st.1 ∧ (Blade.even n a).testBit st.1 ∧ (Blade.even n b).testBit st.2).card\n    else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/EvenExteriorAlgebras.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/EvenExteriorAlgebras.lean#L22",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras",
         "Catalogue.EvenExteriorAlgebras.basis",
@@ -1153,7 +1155,7 @@
       "sha256": "478d73fd1658d5c491fd8c4a702c0351e8b307f980b6d8dcd691b238e04d1c22",
       "signature": "Catalogue.ExteriorAlgebras.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The exterior algebra `Λ(R^n)` of the free module `R^n` over a commutative ring `R`, with the\nbasis `e_S` and the product `e_S e_T := (-1)^N(S, T) e_{S ∪ T}` for disjoint `S` and `T` and\n`e_S e_T := 0` otherwise. -/\nabbrev ExteriorAlgebras (n : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  StructAlg R (ExteriorAlgebras.tensor n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/ExteriorAlgebras.lean#L29",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/ExteriorAlgebras.lean#L29",
       "used_by": [
         "Catalogue.ExteriorAlgebras.basis",
         "Catalogue.ExteriorAlgebras.instAlgebra",
@@ -1238,7 +1240,7 @@
       "sha256": "0061870aff8f3bd757cfa80f15b989e5bfc8b36fe4c66f0315e18ace2527f622",
       "signature": "Catalogue.ExteriorAlgebras.basis.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Module.Basis (Fin (2 ^ n)) R (Catalogue.ExteriorAlgebras n R)",
       "source": "/-- The basis `e_S` of `Λ(R^n)`, where `e_S` has the index `∑ s ∈ S, 2^(s-1)`. -/\nnoncomputable def ExteriorAlgebras.basis (n : ℕ) (R : Type*) [CommRing R] :\n    Basis (Fin (2 ^ n)) R (ExteriorAlgebras n R) :=\n  StructAlg.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/ExteriorAlgebras.lean#L35",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/ExteriorAlgebras.lean#L35",
       "used_by": [
         "Catalogue.exteriorAlgebraInverse"
       ],
@@ -1399,7 +1401,7 @@
       "sha256": "f367d4bb3074d3642ac89181d2671630a2f7d84693ab93e30a7de65c4547468a",
       "signature": "Catalogue.ExteriorAlgebras.instAlgebra.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Algebra R (Catalogue.ExteriorAlgebras n R)",
       "source": "/-- `Λ(R^n)` is an associative unital `R`-algebra. -/\nnoncomputable instance ExteriorAlgebras.instAlgebra (n : ℕ) (R : Type*) [CommRing R] :\n    Algebra R (ExteriorAlgebras n R) :=\n  Algebra.ofModule smul_mul_assoc mul_smul_comm",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/ExteriorAlgebras.lean#L104",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/ExteriorAlgebras.lean#L104",
       "used_by": [
         "Catalogue.exteriorAlgebraInverse"
       ],
@@ -1515,7 +1517,7 @@
       "sha256": "2a8ee83b7f1624c0333a34be8db56364d69c91e6cd04ee4db958363439bea2e5",
       "signature": "Catalogue.ExteriorAlgebras.instRing.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Ring (Catalogue.ExteriorAlgebras n R)",
       "source": "/-- `Λ(R^n)` is an associative ring with identity `e_∅`. -/\nnoncomputable instance ExteriorAlgebras.instRing (n : ℕ) (R : Type*) [CommRing R] :\n    Ring (ExteriorAlgebras n R) :=\n  StructAlg.ring (StructAlg.basis ⟨0, Nat.two_pow_pos _⟩)\n    (StructAlg.basis_mul_of_tensor fun j k => by\n      rw [ExteriorAlgebras.tensor_eq]; exact Blade.tensor_zero_left _ j k)\n    (StructAlg.mul_basis_of_tensor fun i k => by\n      rw [ExteriorAlgebras.tensor_eq]; exact Blade.tensor_zero_right _ i k)\n    (StructAlg.mul_assoc_of_tensor fun i j k l => by\n      rw [ExteriorAlgebras.tensor_eq]; exact Blade.tensor_assoc _ i j k l)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/ExteriorAlgebras.lean#L93",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/ExteriorAlgebras.lean#L93",
       "used_by": [
         "Catalogue.ExteriorAlgebras.instAlgebra",
         "Catalogue.exteriorAlgebraInverse"
@@ -1764,7 +1766,7 @@
       "sha256": "bb2828573564c2bdab6979272ab5ea1b098b2106a1411f20ac7122f09b8e53a0",
       "signature": "Catalogue.ExteriorAlgebras.tensor.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  OpenTanuki.Tensor (2 ^ n) (2 ^ n) (2 ^ n) R",
       "source": "/-- The structure constants of `Λ(R^n)` in the basis `e_S`: `e_S e_T := (-1)^N(S, T) e_{S ∪ T}`\nwhen `S` and `T` are disjoint and `e_S e_T := 0` otherwise, where `N(S, T)` counts the pairs\n`(s, t) ∈ S × T` with `s > t`. -/\ndef ExteriorAlgebras.tensor (n : ℕ) (R : Type*) [CommRing R] :\n    Tensor (2 ^ n) (2 ^ n) (2 ^ n) R :=\n  fun a b c =>\n    if (a : ℕ) &&& (b : ℕ) = 0 ∧ (a : ℕ) ||| (b : ℕ) = c then\n      (-1) ^ (univ.filter fun st : Fin n × Fin n =>\n        st.2 < st.1 ∧ (a : ℕ).testBit st.1 ∧ (b : ℕ).testBit st.2).card\n    else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/ExteriorAlgebras.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/ExteriorAlgebras.lean#L18",
       "used_by": [
         "Catalogue.ExteriorAlgebras",
         "Catalogue.ExteriorAlgebras.basis",
@@ -1796,7 +1798,7 @@
       "sha256": "118e16c17b453352102798b61d683ca84d49c0f6f2acea4767c3e9617624ecf6",
       "signature": "Catalogue.StructAlg.{u_1} (R : Type u_1) {d : ℕ} (_T : OpenTanuki.Tensor d d d R) : Type u_1",
       "source": "/-- The algebra on `Fin d → R` whose product is given by the structure tensor `T`, so that\n`(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ndef StructAlg (R : Type*) {d : ℕ} (_T : Tensor d d d R) : Type _ := Fin d → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L32",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras",
         "Catalogue.EvenExteriorAlgebras.instRing",
@@ -1871,7 +1873,7 @@
       "sha256": "ca4ff0f6b3a21d769c47748d64f304c8a78e384dcea39db61807f2a2207b3b92",
       "signature": "Catalogue.StructAlg.basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Module.Basis (Fin d) R (Catalogue.StructAlg R T)",
       "source": "/-- The standard basis of `StructAlg R T`, whose `i`-th element has coordinate `1` at `i` and\n`0` elsewhere. -/\nnoncomputable def basis : Basis (Fin d) R (StructAlg R T) := Basis.ofEquivFun equivFun",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L115",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L115",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.basis",
         "Catalogue.EvenExteriorAlgebras.instRing",
@@ -1963,7 +1965,7 @@
       "sha256": "b4800eb961c22527b15aae9c53522a5af780325d5fdda23a4a5623089fd750e0",
       "signature": "Catalogue.StructAlg.equivFun.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Catalogue.StructAlg R T ≃ₗ[R] Fin d → R",
       "source": "/-- The coordinates of an element, a linear equivalence with `Fin d → R`. -/\ndef equivFun : StructAlg R T ≃ₗ[R] (Fin d → R) := LinearEquiv.refl R (Fin d → R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L106",
       "used_by": [
         "Catalogue.StructAlg.basis"
       ],
@@ -2191,7 +2193,7 @@
       "sha256": "6589669fe8758e7bf355e7b360b2300a862c483604bdb1359481b1724dd45e5f",
       "signature": "Catalogue.StructAlg.instAddCommGroup.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  AddCommGroup (Catalogue.StructAlg R T)",
       "source": "/-- The addition of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : AddCommGroup (StructAlg R T) := inferInstanceAs (AddCommGroup (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L40",
       "used_by": [
         "Catalogue.StructAlg.instModule",
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
@@ -2406,7 +2408,7 @@
       "sha256": "f40b3c2612e4902340bdcca92fb4f1bf4b502ca2e94d587e88ec2c878dc424c6",
       "signature": "Catalogue.StructAlg.instModule.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  _root_.Module R (Catalogue.StructAlg R T)",
       "source": "/-- The scalar multiplication of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : Module R (StructAlg R T) := inferInstanceAs (Module R (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L43",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.basis",
         "Catalogue.EvenExteriorAlgebras.instAlgebra",
@@ -2452,7 +2454,7 @@
       "sha256": "6fead6fb27decf8edecec7a91fb0faab93243f195bfa135a3096a5e7a0d9b455",
       "signature": "Catalogue.StructAlg.instMul.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Mul (Catalogue.StructAlg R T)",
       "source": "/-- The product of `StructAlg R T`, `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ninstance : Mul (StructAlg R T) := ⟨fun x y => T.eval x y⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L46",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.instRing",
         "Catalogue.ExteriorAlgebras.instRing",
@@ -2518,7 +2520,7 @@
       "sha256": "22f10c98fa25544f14ff0450ee94c9e6f2571d60a9252a20ac8ab0d97748b813",
       "signature": "Catalogue.StructAlg.instNonUnitalNonAssocRing.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  {T : OpenTanuki.Tensor d d d R} : NonUnitalNonAssocRing (Catalogue.StructAlg R T)",
       "source": "/-- The product given by a structure tensor is distributive, which makes `StructAlg R T` a\nnonunital, nonassociative ring. -/\ninstance : NonUnitalNonAssocRing (StructAlg R T) :=\n  { (inferInstance : AddCommGroup (StructAlg R T)) with\n    mul := (· * ·)\n    left_distrib := mul_add'\n    right_distrib := add_mul'\n    zero_mul := zero_mul'\n    mul_zero := mul_zero' }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L84",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L84",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.basis",
         "Catalogue.EvenExteriorAlgebras.instRing",
@@ -2784,7 +2786,7 @@
       "sha256": "fd4af60d47e77ef702d4334838986f14fe1f6e0d13ff2d151470fc452f99ec02",
       "signature": "Catalogue.StructAlg.ring.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (e : Catalogue.StructAlg R T) (one_mul : ∀ (x : Catalogue.StructAlg R T), e * x = x)\n  (mul_one : ∀ (x : Catalogue.StructAlg R T), x * e = x)\n  (mul_assoc : ∀ (x y z : Catalogue.StructAlg R T), x * y * z = x * (y * z)) : Ring (Catalogue.StructAlg R T)",
       "source": "/-- The ring structure on `StructAlg R T` for an associative product with a two-sided\nidentity `e`. -/\nabbrev ring (e : StructAlg R T) (one_mul : ∀ x : StructAlg R T, e * x = x)\n    (mul_one : ∀ x : StructAlg R T, x * e = x)\n    (mul_assoc : ∀ x y z : StructAlg R T, x * y * z = x * (y * z)) : Ring (StructAlg R T) :=\n  { (inferInstance : NonUnitalNonAssocRing (StructAlg R T)) with\n    one := e\n    one_mul := one_mul\n    mul_one := mul_one\n    mul_assoc := mul_assoc }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L189",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L189",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.instRing",
         "Catalogue.ExteriorAlgebras.instRing"
@@ -2865,7 +2867,7 @@
       "sha256": "cd5fd19ad8eb04b21c9936dcb4a7befcd2cb1d8d368e4835814ccd33cd442229",
       "signature": "Catalogue.evenExteriorAlgebraInverse.{u_1} (n : ℕ) (R : Type u_1) [Field R] :\n  Fin (2 ^ (n - 1)) → OpenTanuki.StraightLine.Division.RatFun (2 ^ (n - 1)) R",
       "source": "/-- Even exterior algebra inverse (M003618), `x ↦ x⁻¹` in the even exterior algebras (O000129) over a field: the\ncoordinates of the inverse of the generic element in the basis of the algebra, as rational\nfunctions of its coordinates. -/\nnoncomputable def evenExteriorAlgebraInverse (n : ℕ) (R : Type*) [Field R] :\n    Fin (2 ^ (n - 1)) → StraightLine.Division.RatFun (2 ^ (n - 1)) R :=\n  inverseRational (EvenExteriorAlgebras.basis n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/InversesCliffordLie.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/InversesCliffordLie.lean#L19",
       "used_by": [
         "Circuits.C001247.correct",
         "Circuits.C003372.correct",
@@ -2938,12 +2940,13 @@
       "sha256": "b0ef2c6b5922d161c65d3e460bf40274542782c5aae6a713aa3d515b508b8140",
       "signature": "Catalogue.exteriorAlgebraInverse.{u_1} (n : ℕ) (R : Type u_1) [Field R] :\n  Fin (2 ^ n) → OpenTanuki.StraightLine.Division.RatFun (2 ^ n) R",
       "source": "/-- Exterior algebra inverse (M003617), `x ↦ x⁻¹` in the exterior algebras (O000126) over a field: the\ncoordinates of the inverse of the generic element in the basis of the algebra, as rational\nfunctions of its coordinates. -/\nnoncomputable def exteriorAlgebraInverse (n : ℕ) (R : Type*) [Field R] :\n    Fin (2 ^ n) → StraightLine.Division.RatFun (2 ^ n) R :=\n  inverseRational (ExteriorAlgebras.basis n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/InversesCliffordLie.lean#L12",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/InversesCliffordLie.lean#L12",
       "used_by": [
         "Circuits.C000484.correct",
         "Circuits.C000953.correct",
         "Circuits.C003424.correct",
-        "Circuits.C004443.correct"
+        "Circuits.C004443.correct",
+        "Circuits.C012045.correct"
       ],
       "uses": [
         "Catalogue.ExteriorAlgebras",
@@ -3299,7 +3302,7 @@
       "sha256": "c1b7cb086172f8caa53da466b19a08347f0f3d2ae6ec95491cc68dade5c29364",
       "signature": "Catalogue.inverseRational.{u_1, u_2} {F : Type u_1} {A : Type u_2} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n  (b : Module.Basis (Fin d) F A) : Fin d → OpenTanuki.StraightLine.Division.RatFun d F",
       "source": "/-- The coordinates of the inverse of the generic element `x = ∑ i, x i • b i` of a unital\nalgebra `A` with basis `b`, as rational functions of `x 0, …, x (d - 1)`: the solution `y` of\n`x * y = 1`, given by the inverse of the matrix of multiplication by `x` applied to the\ncoordinates of `1`. -/\nnoncomputable def inverseRational {F A : Type*} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n    (b : Basis (Fin d) F A) : Fin d → StraightLine.Division.RatFun d F :=\n  let M : Matrix (Fin d) (Fin d) (StraightLine.Division.RatFun d F) := Matrix.of fun o j =>\n    ∑ i, algebraMap F _ (structureTensor b i j o) * StraightLine.Division.vars d F i\n  M⁻¹.mulVec fun o => algebraMap F _ (b.repr 1 o)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L279",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L279",
       "used_by": [
         "Catalogue.evenExteriorAlgebraInverse",
         "Catalogue.exteriorAlgebraInverse"
@@ -3423,7 +3426,7 @@
       "sha256": "d3a634a1ac43216bad7d87589d093b92b8d2082567b0e8332807d07433b9b882",
       "signature": "Circuits.C000484.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C000484.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.exteriorAlgebraInverse 2 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `exteriorAlgebraInverse 2 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = exteriorAlgebraInverse 2 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000484.lean#L110",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000484.lean#L110",
       "used_by": [],
       "uses": [
         "Catalogue.exteriorAlgebraInverse",
@@ -3593,7 +3596,7 @@
       "sha256": "10b7e70a3aa8de6a1aafd6c87b2e1d1842e9d09a79292febbc5a84aeb97a5fde",
       "signature": "Circuits.C000484.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, `a1`, `a2`, and\n`a3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `inv0`, `o1`, `o2`, and `o3`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let inv0 := 1 / a0\n  let m_a0_a0 := a0 * a0\n  let inv1 := 1 / m_a0_a0\n  let o1 := -(a1 * inv1)\n  let o2 := -(a2 * inv1)\n  let o3 := -(a3 * inv1)\n  ![inv0, o1, o2, o3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000484.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000484.lean#L28",
       "used_by": [
         "Circuits.C000484.correct"
       ],
@@ -3712,7 +3715,7 @@
       "sha256": "2d7fb600cc871104389664a462ff666367f2c16efc2ba9cc6a8f753505e93bd5",
       "signature": "Circuits.C000953.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 8) :\n  Circuits.C000953.program (OpenTanuki.StraightLine.Division.RatFun 8 R) (OpenTanuki.StraightLine.Division.vars 8 R) k =\n    Catalogue.exteriorAlgebraInverse 3 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 8 R` of the field\n`RatFun 8 R` of rational functions is the rational function `exteriorAlgebraInverse 3 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 8) :\n    program (RatFun 8 R) (vars 8 R) k = exteriorAlgebraInverse 3 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000953.lean#L132",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000953.lean#L132",
       "used_by": [],
       "uses": [
         "Catalogue.exteriorAlgebraInverse",
@@ -3918,7 +3921,7 @@
       "sha256": "1af6a03884f982729e1ab9f35914f944ac0b93419c7a327ac74b991708cf1beb",
       "signature": "Circuits.C000953.program.{u_1} (R : Type u_1) [Field R] (x : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a7` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`o0`, ..., `o7`. -/\ndef program (R : Type*) [Field R] (x : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let o0 := 1 / a0\n  let s2 := a0 * a0\n  let s3 := s2 * a0\n  let r2 := 1 / s2\n  let r3 := 1 / s3\n  let o1 := -(a1 * r2)\n  let o2 := -(a2 * r2)\n  let o3 := -(a3 * r2)\n  let o4 := -(a4 * r2)\n  let o5 := -(a5 * r2)\n  let o6 := -(a6 * r2)\n  let p07 := a0 * a7\n  let p16 := a1 * a6\n  let p25 := a2 * a5\n  let p34 := a3 * a4\n  let n7 := 2 * p16 - 2 * p25 + 2 * p34 - p07\n  let o7 := n7 * r3\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000953.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000953.lean#L28",
       "used_by": [
         "Circuits.C000953.correct"
       ],
@@ -4037,7 +4040,7 @@
       "sha256": "5924f13f46f85771da03314860da2d73afcb04d2a78728075a066d4284b44de8",
       "signature": "Circuits.C001247.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C001247.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.evenExteriorAlgebraInverse 3 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `evenExteriorAlgebraInverse 3 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = evenExteriorAlgebraInverse 3 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001247.lean#L110",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001247.lean#L110",
       "used_by": [],
       "uses": [
         "Catalogue.evenExteriorAlgebraInverse",
@@ -4207,7 +4210,7 @@
       "sha256": "85d62a5a2c48fe386a85db13038859756f73b147747469bf0118f67eff8dfb75",
       "signature": "Circuits.C001247.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, `a1`, `a2`, and\n`a3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `c0`, `c1`, `c2`, and `c3`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let c0 := 1 / a0\n  let s := a0 * a0\n  let r := 1 / s\n  let c1 := -(a1 * r)\n  let c2 := -(a2 * r)\n  let c3 := -(a3 * r)\n  ![c0, c1, c2, c3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001247.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001247.lean#L28",
       "used_by": [
         "Circuits.C001247.correct"
       ],
@@ -4326,7 +4329,7 @@
       "sha256": "ea3e63a3666f87408cffe3e6dd6586c8389fcd5103741639f1feb06191aa8641",
       "signature": "Circuits.C003372.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C003372.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.evenExteriorAlgebraInverse 3 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `evenExteriorAlgebraInverse 3 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = evenExteriorAlgebraInverse 3 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003372.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003372.lean#L106",
       "used_by": [],
       "uses": [
         "Catalogue.evenExteriorAlgebraInverse",
@@ -4496,7 +4499,7 @@
       "sha256": "c8030ceb787776c700bd7d599ae96a7f2815859103ac596a6ed4be6a3503e04b",
       "signature": "Circuits.C003372.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, `a1`, `a2`, and\n`a3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `r`, `c1`, `c2`, and `c3`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let r := 1 / a0\n  let q := r * r\n  let c1 := -(a1 * q)\n  let c2 := -(a2 * q)\n  let c3 := -(a3 * q)\n  ![r, c1, c2, c3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003372.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003372.lean#L28",
       "used_by": [
         "Circuits.C003372.correct"
       ],
@@ -4615,7 +4618,7 @@
       "sha256": "252b84cbcc25a9931d81c7ede90c65cf4a75b98202afa3a1127a8718bec08d95",
       "signature": "Circuits.C003424.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 8) :\n  Circuits.C003424.program (OpenTanuki.StraightLine.Division.RatFun 8 R) (OpenTanuki.StraightLine.Division.vars 8 R) k =\n    Catalogue.exteriorAlgebraInverse 3 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 8 R` of the field\n`RatFun 8 R` of rational functions is the rational function `exteriorAlgebraInverse 3 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 8) :\n    program (RatFun 8 R) (vars 8 R) k = exteriorAlgebraInverse 3 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003424.lean#L127",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003424.lean#L127",
       "used_by": [],
       "uses": [
         "Catalogue.exteriorAlgebraInverse",
@@ -4821,7 +4824,7 @@
       "sha256": "ec7a71d69501323cfb8b9ab45278073209d23862c456619c3ed659a5efd6b885",
       "signature": "Circuits.C003424.program.{u_1} (R : Type u_1) [Field R] (x : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a7` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`t`, ..., `o7`. -/\ndef program (R : Type*) [Field R] (x : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let t := 1 / a0\n  let u := t * t\n  let v1 := u * a1\n  let v2 := u * a2\n  let v3 := u * a3\n  let o1 := -v1\n  let o2 := -v2\n  let o3 := -v3\n  let o4 := -(u * a4)\n  let o5 := -(u * a5)\n  let o6 := -(u * a6)\n  let v7 := u * a7\n  let p := v1 * a6\n  let q := v2 * a5\n  let r := v3 * a4\n  let z := p - q + r\n  let h := t * z\n  let o7 := 2 * h - v7\n  ![t, o1, o2, o3, o4, o5, o6, o7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003424.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003424.lean#L28",
       "used_by": [
         "Circuits.C003424.correct"
       ],
@@ -4940,7 +4943,7 @@
       "sha256": "c43c37ad6ea4a586d3f9227ee26bccd031c3694e02e198da76ac027b0b3caad0",
       "signature": "Circuits.C004341.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C004341.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.evenExteriorAlgebraInverse 3 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `evenExteriorAlgebraInverse 3 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = evenExteriorAlgebraInverse 3 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004341.lean#L108",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C004341.lean#L108",
       "used_by": [],
       "uses": [
         "Catalogue.evenExteriorAlgebraInverse",
@@ -5110,7 +5113,7 @@
       "sha256": "b036048848e5f06b5e004ea44d89e763b5eaad0749cb5d02a91adeb44c7e6304",
       "signature": "Circuits.C004341.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, `a1`, `a2`, and\n`a3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `r`, `c1`, `c2`, and `c3`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let r := 1 / a0\n  let q := r / a0\n  let c1 := -(a1 * q)\n  let c2 := -(a2 * q)\n  let c3 := -(a3 * q)\n  ![r, c1, c2, c3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004341.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C004341.lean#L28",
       "used_by": [
         "Circuits.C004341.correct"
       ],
@@ -5229,7 +5232,7 @@
       "sha256": "2dd0756d62fa1a7274414f671170d6565b4a30770d6dc011d02d72af79268370",
       "signature": "Circuits.C004443.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C004443.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.exteriorAlgebraInverse 2 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `exteriorAlgebraInverse 2 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = exteriorAlgebraInverse 2 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004443.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C004443.lean#L106",
       "used_by": [],
       "uses": [
         "Catalogue.exteriorAlgebraInverse",
@@ -5399,7 +5402,7 @@
       "sha256": "dfb3c99d927dc48a0dee7da7902035a6398300660d22f74279a19dfd42115eb7",
       "signature": "Circuits.C004443.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, `a1`, `a2`, and\n`a3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `t`, `c1`, `c2`, and `c3`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let t := 1 / a0\n  let h := t * t\n  let c1 := -(a1 * h)\n  let c2 := -(a2 * h)\n  let c3 := -(a3 * h)\n  ![t, c1, c2, c3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004443.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C004443.lean#L28",
       "used_by": [
         "Circuits.C004443.correct"
       ],
@@ -5518,7 +5521,7 @@
       "sha256": "87e3fce4065b10e4bfd7a6d9bab0ac79838a337239863978130b19e0e050bd3a",
       "signature": "Circuits.C011766.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C011766.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.evenExteriorAlgebraInverse 3 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `evenExteriorAlgebraInverse 3 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = evenExteriorAlgebraInverse 3 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C011766.lean#L123",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C011766.lean#L123",
       "used_by": [],
       "uses": [
         "Catalogue.evenExteriorAlgebraInverse",
@@ -5688,9 +5691,322 @@
       "sha256": "8ebd5f9d7b3e2e90423ae445ed5c19140d4c8259946b5bfb35089440463627dc",
       "signature": "Circuits.C011766.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `x0`, `x1`, `x2`, and\n`x3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `w1`, `w4`, `w7`, and `w10`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let w1 := 1 / x0\n  let w2 := x1 * w1\n  let w3 := -w2\n  let w4 := w3 / x0\n  let w5 := x2 * w1\n  let w6 := -w5\n  let w7 := w6 / x0\n  let w8 := x3 * w1\n  let w9 := -w8\n  let w10 := w9 / x0\n  ![w1, w4, w7, w10]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C011766.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C011766.lean#L28",
       "used_by": [
         "Circuits.C011766.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C012045.correct": {
+      "display_name": "Circuits.C012045.correct",
+      "doc": "Output `k` of `program` over every field at the generic point `vars 16 R` of the field\n`RatFun 16 R` of rational functions is the rational function `exteriorAlgebraInverse 4 R k`. ",
+      "external": [
+        {
+          "name": "AddCancelMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toAddCancelMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 376,
+      "module": "Circuits.C012045",
+      "name": "Circuits.C012045.correct",
+      "private": false,
+      "sha256": "5e6f1f953a7df9a94c30752a2cb65d2511757667e1d878d573fe9004b774f54d",
+      "signature": "Circuits.C012045.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 16) :\n  Circuits.C012045.program (OpenTanuki.StraightLine.Division.RatFun 16 R) (OpenTanuki.StraightLine.Division.vars 16 R)\n      k =\n    Catalogue.exteriorAlgebraInverse 4 R k",
+      "source": "/-- Output `k` of `program` over every field at the generic point `vars 16 R` of the field\n`RatFun 16 R` of rational functions is the rational function `exteriorAlgebraInverse 4 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 16) :\n    program (RatFun 16 R) (vars 16 R) k = exteriorAlgebraInverse 4 R k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012045.lean#L376",
+      "used_by": [],
+      "uses": [
+        "Catalogue.exteriorAlgebraInverse",
+        "Circuits.C012045.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
+      ]
+    },
+    "Circuits.C012045.program": {
+      "display_name": "Circuits.C012045.program",
+      "doc": "The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a15` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`o0`, ..., `o15`. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 31,
+      "module": "Circuits.C012045",
+      "name": "Circuits.C012045.program",
+      "private": false,
+      "sha256": "a6489987dfb48bbb64c3fccb0367b04ec5183a4698491d9eeaf84ae5fd188362",
+      "signature": "Circuits.C012045.program.{u_1} (R : Type u_1) [Field R] (x : Fin 16 → R) : Fin 16 → R",
+      "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a15` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`o0`, ..., `o15`. -/\ndef program (R : Type*) [Field R] (x : Fin 16 → R) : Fin 16 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let a8 := x 8\n  let a9 := x 9\n  let a10 := x 10\n  let a11 := x 11\n  let a12 := x 12\n  let a13 := x 13\n  let a14 := x 14\n  let a15 := x 15\n  let o0 := 1 / a0\n  let p1_0 := a1 * o0\n  let r1 := -p1_0\n  let o1 := r1 / a0\n  let p2_0 := a2 * o0\n  let r2 := -p2_0\n  let o2 := r2 / a0\n  let p1_2 := a1 * o2\n  let p2_1 := a2 * o1\n  let p3_0 := a3 * o0\n  let r3 := -p1_2 + p2_1 - p3_0\n  let o3 := r3 / a0\n  let p4_0 := a4 * o0\n  let r4 := -p4_0\n  let o4 := r4 / a0\n  let p1_4 := a1 * o4\n  let p4_1 := a4 * o1\n  let p5_0 := a5 * o0\n  let r5 := -p1_4 + p4_1 - p5_0\n  let o5 := r5 / a0\n  let p2_4 := a2 * o4\n  let p4_2 := a4 * o2\n  let p6_0 := a6 * o0\n  let r6 := -p2_4 + p4_2 - p6_0\n  let o6 := r6 / a0\n  let p1_6 := a1 * o6\n  let p2_5 := a2 * o5\n  let p3_4 := a3 * o4\n  let p4_3 := a4 * o3\n  let p5_2 := a5 * o2\n  let p6_1 := a6 * o1\n  let p7_0 := a7 * o0\n  let r7 := -p1_6 + p2_5 - p3_4 - p4_3 + p5_2 - p6_1 - p7_0\n  let o7 := r7 / a0\n  let p8_0 := a8 * o0\n  let r8 := -p8_0\n  let o8 := r8 / a0\n  let p1_8 := a1 * o8\n  let p8_1 := a8 * o1\n  let p9_0 := a9 * o0\n  let r9 := -p1_8 + p8_1 - p9_0\n  let o9 := r9 / a0\n  let p2_8 := a2 * o8\n  let p8_2 := a8 * o2\n  let p10_0 := a10 * o0\n  let r10 := -p2_8 + p8_2 - p10_0\n  let o10 := r10 / a0\n  let p1_10 := a1 * o10\n  let p2_9 := a2 * o9\n  let p3_8 := a3 * o8\n  let p8_3 := a8 * o3\n  let p9_2 := a9 * o2\n  let p10_1 := a10 * o1\n  let p11_0 := a11 * o0\n  let r11 := -p1_10 + p2_9 - p3_8 - p8_3 + p9_2 - p10_1 - p11_0\n  let o11 := r11 / a0\n  let p4_8 := a4 * o8\n  let p8_4 := a8 * o4\n  let p12_0 := a12 * o0\n  let r12 := -p4_8 + p8_4 - p12_0\n  let o12 := r12 / a0\n  let p1_12 := a1 * o12\n  let p4_9 := a4 * o9\n  let p5_8 := a5 * o8\n  let p8_5 := a8 * o5\n  let p9_4 := a9 * o4\n  let p12_1 := a12 * o1\n  let p13_0 := a13 * o0\n  let r13 := -p1_12 + p4_9 - p5_8 - p8_5 + p9_4 - p12_1 - p13_0\n  let o13 := r13 / a0\n  let p2_12 := a2 * o12\n  let p4_10 := a4 * o10\n  let p6_8 := a6 * o8\n  let p8_6 := a8 * o6\n  let p10_4 := a10 * o4\n  let p12_2 := a12 * o2\n  let p14_0 := a14 * o0\n  let r14 := -p2_12 + p4_10 - p6_8 - p8_6 + p10_4 - p12_2 - p14_0\n  let o14 := r14 / a0\n  let p1_14 := a1 * o14\n  let p2_13 := a2 * o13\n  let p3_12 := a3 * o12\n  let p4_11 := a4 * o11\n  let p5_10 := a5 * o10\n  let p6_9 := a6 * o9\n  let p7_8 := a7 * o8\n  let p8_7 := a8 * o7\n  let p9_6 := a9 * o6\n  let p10_5 := a10 * o5\n  let p11_4 := a11 * o4\n  let p12_3 := a12 * o3\n  let p13_2 := a13 * o2\n  let p14_1 := a14 * o1\n  let p15_0 := a15 * o0\n  let r15 := -p1_14 + p2_13 - p3_12 - p4_11 + p5_10 - p6_9 - p7_8 + p8_7 - p9_6 + p10_5 + p11_4 -\n      p12_3 - p13_2 + p14_1 - p15_0\n  let o15 := r15 / a0\n  ![o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012045.lean#L31",
+      "used_by": [
+        "Circuits.C012045.correct"
       ],
       "uses": []
     },
@@ -5763,7 +6079,7 @@
       "sha256": "bf48aaa97af2f5a9a2e42073f3b98ceb47cb118af6f4a5f4fc190d6982a42240",
       "signature": "OpenTanuki.StraightLine.Division.RatFun.{u_2} (n : ℕ) (F : Type u_2) [Field F] : Type u_2",
       "source": "/-- The field of rational functions in `n` variables over `F`. -/\nabbrev RatFun (n : ℕ) (F : Type*) [Field F] := FractionRing (MvPolynomial (Fin n) F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Complexity/Division.lean#L118",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L118",
       "used_by": [
         "Catalogue.evenExteriorAlgebraInverse",
         "Catalogue.exteriorAlgebraInverse",
@@ -5776,6 +6092,7 @@
         "Circuits.C004341.correct",
         "Circuits.C004443.correct",
         "Circuits.C011766.correct",
+        "Circuits.C012045.correct",
         "OpenTanuki.StraightLine.Division.vars"
       ],
       "uses": []
@@ -5921,7 +6238,7 @@
       "sha256": "20bf20bc07f07a4031ff7395447c24c204498a4a00f00c24ab9ba47fc60ec4e1",
       "signature": "OpenTanuki.StraightLine.Division.vars.{u_2} (n : ℕ) (F : Type u_2) [Field F] :\n  Fin n → OpenTanuki.StraightLine.Division.RatFun n F",
       "source": "/-- The variables, as rational functions. -/\nnoncomputable def vars (n : ℕ) (F : Type*) [Field F] : Fin n → RatFun n F :=\n  fun i => algebraMap (MvPolynomial (Fin n) F) (RatFun n F) (X i)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Complexity/Division.lean#L121",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L121",
       "used_by": [
         "Catalogue.inverseRational",
         "Circuits.C000484.correct",
@@ -5931,7 +6248,8 @@
         "Circuits.C003424.correct",
         "Circuits.C004341.correct",
         "Circuits.C004443.correct",
-        "Circuits.C011766.correct"
+        "Circuits.C011766.correct",
+        "Circuits.C012045.correct"
       ],
       "uses": [
         "OpenTanuki.StraightLine.Division.RatFun"
@@ -5958,7 +6276,7 @@
       "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
       "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L18",
       "used_by": [
         "Catalogue.EvenExteriorAlgebras.tensor",
         "Catalogue.ExteriorAlgebras.tensor",
@@ -6045,7 +6363,7 @@
       "sha256": "6b2f7b3392ebaeb027952660831a46f038fd74a45976847d4ae8b9993fffae55",
       "signature": "OpenTanuki.Tensor.eval.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R)\n  (x : OpenTanuki.Vec m R) (y : OpenTanuki.Vec n R) : OpenTanuki.Vec k R",
       "source": "/-- The bilinear map of a tensor: `(T.eval x y) o = ∑ i j, T i j o * x i * y j`. -/\ndef eval (T : Tensor m n k R) (x : Vec m R) (y : Vec n R) : Vec k R :=\n  fun o => ∑ i, ∑ j, T i j o * x i * y j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L53",
       "used_by": [
         "Catalogue.StructAlg.instMul"
       ],
@@ -6075,7 +6393,7 @@
       "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
       "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L17",
       "used_by": [
         "OpenTanuki.Tensor.eval"
       ],
@@ -6254,7 +6572,7 @@
       "sha256": "31629b73468b2f5c5fbabc339c0086b148290c082be2e80572064505347f7790",
       "signature": "OpenTanuki.bilinearTensor.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {m n k : ℕ} {M : Type u_2} {N : Type u_3}\n  {P : Type u_4} [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P]\n  [_root_.Module R P] (bM : Module.Basis (Fin m) R M) (bN : Module.Basis (Fin n) R N) (bP : Module.Basis (Fin k) R P)\n  (f : M →ₗ[R] N →ₗ[R] P) : OpenTanuki.Tensor m n k R",
       "source": "/-- The coordinate tensor of a bilinear map in the given bases. -/\nnoncomputable def bilinearTensor (bM : Basis (Fin m) R M) (bN : Basis (Fin n) R N)\n    (bP : Basis (Fin k) R P) (f : M →ₗ[R] N →ₗ[R] P) : Tensor m n k R :=\n  fun i j o => bP.repr (f (bM i) (bN j)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Bilinear.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Bilinear.lean#L20",
       "used_by": [
         "OpenTanuki.structureTensor"
       ],
@@ -6387,7 +6705,7 @@
       "sha256": "da6a077fbae1e751fe0ee26927b37feccebdd8bb88b269a7a51f49536da3537b",
       "signature": "OpenTanuki.structureTensor.{u_1, u_2} {R : Type u_1} [CommRing R] {d : ℕ} {A : Type u_2} [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [SMulCommClass R A A] [IsScalarTower R A A] (b : Module.Basis (Fin d) R A) :\n  OpenTanuki.Tensor d d d R",
       "source": "/-- The structure tensor of `A` in the basis `b`. -/\nnoncomputable def structureTensor (b : Basis (Fin d) R A) : Tensor d d d R :=\n  bilinearTensor b b b (LinearMap.mul R A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Algebra/Structure.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Algebra/Structure.lean#L25",
       "used_by": [
         "Catalogue.inverseRational"
       ],
@@ -6453,7 +6771,7 @@
       "sha256": "5376a42392f6b5671e8b27a54d3ee2745c886c03e27600d89228187ae44f269d",
       "signature": "Catalogue.StructAlg.add_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : (x + y) * z = x * z + y * z",
       "source": "private theorem add_mul' (x y z : StructAlg R T) : (x + y) * z = x * z + y * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L75",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L75",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -6521,7 +6839,7 @@
       "sha256": "b60574c4af9d7caf71d96a52d0444aaf8dd000ac45fdd4d32043a04310b6ee30",
       "signature": "Catalogue.StructAlg.mul_add'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : x * (y + z) = x * y + x * z",
       "source": "private theorem mul_add' (x y z : StructAlg R T) : x * (y + z) = x * y + x * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L72",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L72",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -6593,7 +6911,7 @@
       "sha256": "2ef3cf4d586b8278866b97a41b2eaa2012bf9b576252bc1f3c6016117a741069",
       "signature": "Catalogue.StructAlg.mul_zero'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : x * 0 = 0",
       "source": "private theorem mul_zero' (x : StructAlg R T) : x * 0 = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L81",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L81",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -6665,7 +6983,7 @@
       "sha256": "b6c987fa411fa52946083ee3547ac227e1a9dc7a07845aa5a615a46e28e70e4b",
       "signature": "Catalogue.StructAlg.zero_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : 0 * x = 0",
       "source": "private theorem zero_mul' (x : StructAlg R T) : 0 * x = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L78",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -6679,6 +6997,18 @@
   },
   "edges": [],
   "lemmas": {
+    "Catalogue.StructAlg.basis_apply": {
+      "display_name": "Catalogue.StructAlg.basis_apply",
+      "doc": "The `i`-th standard basis element has coordinate `1` at `i` and `0` elsewhere. ",
+      "kind": "theorem",
+      "line": 122,
+      "module": "Catalogue.Basic",
+      "name": "Catalogue.StructAlg.basis_apply",
+      "private": false,
+      "signature": "Catalogue.StructAlg.basis_apply.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (i k : Fin d) : Catalogue.StructAlg.basis i k = if i = k then 1 else 0",
+      "source": "/-- The `i`-th standard basis element has coordinate `1` at `i` and `0` elsewhere. -/\ntheorem basis_apply (i k : Fin d) : (basis : Basis (Fin d) R (StructAlg R T)) i k =\n    if i = k then 1 else 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L122"
+    },
     "Catalogue.StructAlg.instIsScalarTower": {
       "display_name": "Catalogue.StructAlg.instIsScalarTower",
       "doc": "Scalars move out of the left factor of a product. ",
@@ -6689,7 +7019,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instIsScalarTower.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  IsScalarTower R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the left factor of a product. -/\ninstance : IsScalarTower R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L94"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L94"
     },
     "Catalogue.StructAlg.instSMulCommClass": {
       "display_name": "Catalogue.StructAlg.instSMulCommClass",
@@ -6701,7 +7031,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instSMulCommClass.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  SMulCommClass R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the right factor of a product. -/\ninstance : SMulCommClass R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L100"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L100"
     },
     "Catalogue.StructAlg.structureTensor_basis": {
       "display_name": "Catalogue.StructAlg.structureTensor_basis",
@@ -6713,7 +7043,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.structureTensor_basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  OpenTanuki.structureTensor Catalogue.StructAlg.basis = T",
       "source": "/-- The structure tensor of `StructAlg R T` in its standard basis is `T`. -/\ntheorem structureTensor_basis : structureTensor (basis : Basis (Fin d) R (StructAlg R T)) = T",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L141"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L141"
     },
     "Circuits.C000484.nonvanishing": {
       "display_name": "Circuits.C000484.nonvanishing",
@@ -6725,7 +7055,7 @@
       "private": false,
       "signature": "Circuits.C000484.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000484.lean#L46"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000484.lean#L46"
     },
     "Circuits.C000953.nonvanishing": {
       "display_name": "Circuits.C000953.nonvanishing",
@@ -6737,7 +7067,7 @@
       "private": false,
       "signature": "Circuits.C000953.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 8 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 8 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000953.lean#L61"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000953.lean#L61"
     },
     "Circuits.C001247.nonvanishing": {
       "display_name": "Circuits.C001247.nonvanishing",
@@ -6749,7 +7079,7 @@
       "private": false,
       "signature": "Circuits.C001247.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001247.lean#L46"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001247.lean#L46"
     },
     "Circuits.C003372.nonvanishing": {
       "display_name": "Circuits.C003372.nonvanishing",
@@ -6761,7 +7091,7 @@
       "private": false,
       "signature": "Circuits.C003372.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003372.lean#L45"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003372.lean#L45"
     },
     "Circuits.C003424.nonvanishing": {
       "display_name": "Circuits.C003424.nonvanishing",
@@ -6773,7 +7103,7 @@
       "private": false,
       "signature": "Circuits.C003424.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 8 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 8 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003424.lean#L62"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003424.lean#L62"
     },
     "Circuits.C004341.nonvanishing": {
       "display_name": "Circuits.C004341.nonvanishing",
@@ -6785,7 +7115,7 @@
       "private": false,
       "signature": "Circuits.C004341.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004341.lean#L45"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C004341.lean#L45"
     },
     "Circuits.C004443.nonvanishing": {
       "display_name": "Circuits.C004443.nonvanishing",
@@ -6797,7 +7127,7 @@
       "private": false,
       "signature": "Circuits.C004443.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C004443.lean#L45"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C004443.lean#L45"
     },
     "Circuits.C011766.nonvanishing": {
       "display_name": "Circuits.C011766.nonvanishing",
@@ -6809,7 +7139,19 @@
       "private": false,
       "signature": "Circuits.C011766.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C011766.lean#L50"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C011766.lean#L50"
+    },
+    "Circuits.C012045.nonvanishing": {
+      "display_name": "Circuits.C012045.nonvanishing",
+      "doc": "Let `R` be a field. At the generic point `x := vars 16 R` of the field of rational functions,\nthe polynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. ",
+      "kind": "theorem",
+      "line": 152,
+      "module": "Circuits.C012045",
+      "name": "Circuits.C012045.nonvanishing",
+      "private": false,
+      "signature": "Circuits.C012045.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 16 R;\n  x 0 ≠ 0",
+      "source": "/-- Let `R` be a field. At the generic point `x := vars 16 R` of the field of rational functions,\nthe polynomial `x 0` of the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012045.lean#L152"
     },
     "Circuits.inverseRational_eq_of_mul": {
       "display_name": "Circuits.inverseRational_eq_of_mul",
@@ -6821,7 +7163,7 @@
       "private": false,
       "signature": "Circuits.inverseRational_eq_of_mul.{u_2, u_3} {F : Type u_2} {A : Type u_3} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n  (b : Module.Basis (Fin d) F A) (y : Fin d → OpenTanuki.StraightLine.Division.RatFun d F)\n  (hy :\n    ∀ (o : Fin d),\n      ∑ i,\n          ∑ j,\n            (algebraMap F (OpenTanuki.StraightLine.Division.RatFun d F)) (OpenTanuki.structureTensor b i j o) *\n                OpenTanuki.StraightLine.Division.vars d F i *\n              y j =\n        (algebraMap F (OpenTanuki.StraightLine.Division.RatFun d F)) ((b.repr 1) o)) :\n  Catalogue.inverseRational b = y",
       "source": "/-- The inverse `inverseRational b` of the generic element of a unital algebra with basis `b` is\nthe vector `y` of rational functions as soon as the generic element times the element with\ncoordinates `y` is the identity: `∑ i j, c_ijo X_i y_j = e_o`, where `c_ijo` are the structure\nconstants and `e` the coordinates of `1`. The matrix of left multiplication by the generic element\nis invertible, since at the identity it is the identity matrix. -/\ntheorem inverseRational_eq_of_mul {F A : Type*} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n    (b : Basis (Fin d) F A) (y : Fin d → StraightLine.Division.RatFun d F)\n    (hy : ∀ o, ∑ i, ∑ j, algebraMap F _ (structureTensor b i j o) *\n      StraightLine.Division.vars d F i * y j = algebraMap F _ (b.repr 1 o)) :\n    inverseRational b = y",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/General.lean#L89"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/General.lean#L89"
     },
     "Circuits.repr_one_eq": {
       "display_name": "Circuits.repr_one_eq",
@@ -6833,7 +7175,31 @@
       "private": false,
       "signature": "Circuits.repr_one_eq.{u_1, u_2} {R : Type u_1} [CommRing R] {A : Type u_2} [Ring A] [Algebra R A] {d : ℕ}\n  (b : Module.Basis (Fin d) R A) (e : Fin d → R)\n  (h : ∀ (j k : Fin d), ∑ i, e i * OpenTanuki.structureTensor b i j k = if j = k then 1 else 0) (k : Fin d) :\n  (b.repr 1) k = e k",
       "source": "/-- In a ring with basis `b`, the identity has the coordinates `e` as soon as `∑ i, e_i b_i` is a\nleft identity for the basis, `∑ i, e_i c_ijk = [j = k]` in the structure constants. -/\ntheorem repr_one_eq {A : Type*} [Ring A] [Algebra R A] {d : ℕ} (b : Basis (Fin d) R A)\n    (e : Fin d → R) (h : ∀ j k, ∑ i, e i * structureTensor b i j k = if j = k then 1 else 0)\n    (k : Fin d) : b.repr 1 k = e k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/General.lean#L151"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/General.lean#L151"
+    },
+    "_private.Circuits.C012045.0.Circuits.C012045.product_row": {
+      "display_name": "Circuits.C012045.product_row",
+      "doc": null,
+      "kind": "theorem",
+      "line": 361,
+      "module": "Circuits.C012045",
+      "name": "_private.Circuits.C012045.0.Circuits.C012045.product_row",
+      "private": true,
+      "signature": "Circuits.C012045.product_row✝.{u_1, u_2} (R : Type u_1) (F : Type u_2) [Field R] [Field F] [Algebra R F]\n  (x y : Fin 16 → F) (o : Fin 16) :\n  ∑ i, ∑ j, (algebraMap R F) (OpenTanuki.structureTensor (Catalogue.ExteriorAlgebras.basis 4 R) i j o) * x i * y j =\n    x 0 * y o - Circuits.C012045.residual✝ F x y o + if o = 0 then 1 else 0",
+      "source": "private theorem product_row (R F : Type*) [Field R] [Field F] [Algebra R F]\n    (x y : Fin 16 → F) (o : Fin 16) :\n    (∑ i : Fin 16, ∑ j : Fin 16, algebraMap R F\n      (structureTensor (ExteriorAlgebras.basis 4 R) i j o) * x i * y j) =\n    x 0 * y o - residual F x y o + (if o = 0 then 1 else 0)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012045.lean#L361"
+    },
+    "_private.Circuits.C012045.0.Circuits.C012045.recurrence": {
+      "display_name": "Circuits.C012045.recurrence",
+      "doc": null,
+      "kind": "theorem",
+      "line": 343,
+      "module": "Circuits.C012045",
+      "name": "_private.Circuits.C012045.0.Circuits.C012045.recurrence",
+      "private": true,
+      "signature": "Circuits.C012045.recurrence✝.{u_1} (F : Type u_1) [Field F] (x : Fin 16 → F) (o : Fin 16) :\n  Circuits.C012045.program F x o = Circuits.C012045.residual✝ F x (Circuits.C012045.program F x) o / x 0",
+      "source": "private theorem recurrence (F : Type*) [Field F] (x : Fin 16 → F) (o : Fin 16) :\n    program F x o = residual F x (program F x) o / x 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012045.lean#L343"
     }
   },
   "nodes": [
@@ -7410,6 +7776,76 @@
       "witness": "Circuits.C011766.correct",
       "witness_module": "Circuits.C011766",
       "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 4),\n  Eq.{u_1 + 1}\n    (Circuits.C011766.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 4 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 4 R) k)\n    (Catalogue.evenExteriorAlgebraInverse.{u_1} 3 R k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012045",
+        "R020345"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012045",
+      "informal": "Let $F$ be a field. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_1, \\dots, x_{16})$ of rational functions, outputs the coordinates of $x^{-1}$ in the basis of wedge monomials, where $x$ is the element of the exterior algebra on four generators over $F(x_1, \\dots, x_{16})$ with coordinates $x_1, \\dots, x_{16}$ in that basis.",
+      "lemmas": [
+        "Catalogue.StructAlg.basis_apply",
+        "Circuits.C012045.nonvanishing",
+        "Circuits.inverseRational_eq_of_mul",
+        "_private.Circuits.C012045.0.Circuits.C012045.product_row",
+        "_private.Circuits.C012045.0.Circuits.C012045.recurrence"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.ExteriorAlgebras",
+        "Catalogue.ExteriorAlgebras.basis",
+        "Catalogue.ExteriorAlgebras.instAlgebra",
+        "Catalogue.ExteriorAlgebras.instRing",
+        "Catalogue.ExteriorAlgebras.tensor",
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "Catalogue.StructAlg.ring",
+        "Catalogue.exteriorAlgebraInverse",
+        "Catalogue.inverseRational",
+        "Circuits.C012045.correct",
+        "Circuits.C012045.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "OpenTanuki.bilinearTensor",
+        "OpenTanuki.structureTensor",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012045.lean"
+        }
+      ],
+      "statement": "Circuits.C012045.correct",
+      "statement_declaration": "Circuits.C012045.correct",
+      "statement_module": "Circuits.C012045",
+      "statement_sha256": "5e6f1f953a7df9a94c30752a2cb65d2511757667e1d878d573fe9004b774f54d",
+      "statement_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 16),\n  Eq.{u_1 + 1}\n    (Circuits.C012045.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 16 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 16 R) k)\n    (Catalogue.exteriorAlgebraInverse.{u_1} 4 R k)",
+      "status": "proved",
+      "title": "Exterior algebra inverse with 65 products for n = 4",
+      "witness": "Circuits.C012045.correct",
+      "witness_module": "Circuits.C012045",
+      "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 16),\n  Eq.{u_1 + 1}\n    (Circuits.C012045.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 16 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 16 R) k)\n    (Catalogue.exteriorAlgebraInverse.{u_1} 4 R k)"
     }
   ],
   "reference_evidence": {},

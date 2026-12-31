@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for bch syndromes",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012460"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012460",
+      "title": "BCH syndromes with zero products for alpha = x, b = 1, delta = 3, e = 3, h = x^3+x+1, k = 4, n = 7",
+      "informal": "Let $\\alpha$ be the class of $y$ in $L \\coloneqq \\mathbb{F}_2[y]/(y^3 + y + 1)$. Then for every received word $r = (r_0, \\dots, r_6) \\in \\mathbb{F}_2^7$, the six outputs of the straight-line program of the circuit at $r$ are the coordinates in the basis $1, y, y^2$ of $L$ of the syndromes $r(\\alpha)$ and $r(\\alpha^2)$, where $r(x) \\coloneqq \\sum_i r_i x^i$.",
+      "statement": "Circuits.C012460.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012460.lean"
+        }
+      ],
+      "catalogue": [
+        "C012460",
+        "R021335",
+        "R021336",
+        "R021337"
+      ]
+    }
+  ]
+}

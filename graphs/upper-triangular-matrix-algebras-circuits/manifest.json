@@ -11,11 +11,14 @@
       "Circuits.C003224",
       "Circuits.C004943",
       "Circuits.C005223",
-      "Circuits.C005482"
+      "Circuits.C005482",
+      "Circuits.C012541",
+      "Circuits.C012588",
+      "Circuits.C012607"
     ],
     "repository": {
       "url": "https://github.com/opentanuki/lean-proofs",
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
     }
   },
   "nodes": [
@@ -146,6 +149,51 @@
         "C005482",
         "R016863",
         "R016864"
+      ]
+    },
+    {
+      "id": "c012541",
+      "title": "Triangular solve of order three with one right-hand side",
+      "informal": "Let $F$ be a field. Then the straight-line program with divisions of the circuit, run at the variables $u_1, \\dots, u_6, b_1, \\dots, b_{3}$ of the field of rational functions over $F$ in these variables, outputs the entries in row-major order of $X \\coloneqq U^{-1}B$, the solution of $UX = B$, for the upper triangular $3 \\times 3$ matrix $U$ whose entries on and above the diagonal are $u_1, \\dots, u_6$ and the $3 \\times 1$ matrix $B$ with entries $b_1, \\dots, b_{3}$, both in row-major order.",
+      "statement": "Circuits.C012541.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012541.lean"
+        }
+      ],
+      "catalogue": [
+        "C012541",
+        "R021517"
+      ]
+    },
+    {
+      "id": "c012588",
+      "title": "Triangular solve of order three with two right-hand sides",
+      "informal": "Let $F$ be a field. Then the straight-line program with divisions of the circuit, run at the variables $u_1, \\dots, u_6, b_1, \\dots, b_{6}$ of the field of rational functions over $F$ in these variables, outputs the entries in row-major order of $X \\coloneqq U^{-1}B$, the solution of $UX = B$, for the upper triangular $3 \\times 3$ matrix $U$ whose entries on and above the diagonal are $u_1, \\dots, u_6$ and the $3 \\times 2$ matrix $B$ with entries $b_1, \\dots, b_{6}$, both in row-major order.",
+      "statement": "Circuits.C012588.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012588.lean"
+        }
+      ],
+      "catalogue": [
+        "C012588",
+        "R021639"
+      ]
+    },
+    {
+      "id": "c012607",
+      "title": "Upper triangular matrix inverse of order three",
+      "informal": "Let $F$ be a field. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_1, \\dots, x_{6})$ of rational functions, outputs the entries on and above the diagonal, in row-major order, of $\\det(X)^{-1}\\mathrm{adj}(X)$, the inverse of the upper triangular $3 \\times 3$ matrix $X$ over $F(x_1, \\dots, x_{6})$ whose entries on and above the diagonal are $x_1, \\dots, x_6$ in row-major order.",
+      "statement": "Circuits.C012607.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012607.lean"
+        }
+      ],
+      "catalogue": [
+        "C012607",
+        "R021684"
       ]
     }
   ]

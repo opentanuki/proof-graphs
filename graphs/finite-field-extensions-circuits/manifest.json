@@ -10,16 +10,18 @@
       "Circuits.C012378",
       "Circuits.C012435",
       "Circuits.C012463",
+      "Circuits.C012484",
       "Circuits.C012521",
       "Circuits.C012560",
       "Circuits.C012569",
+      "Circuits.C012605",
       "Circuits.C012626",
       "Circuits.C012664",
       "Circuits.C012671"
     ],
     "repository": {
       "url": "https://github.com/opentanuki/lean-proofs",
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a"
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
     }
   },
   "nodes": [
@@ -126,6 +128,21 @@
       ]
     },
     {
+      "id": "c012484",
+      "title": "Finite field inverse with 28 products for g = x^4+x+1, n = 4",
+      "informal": "Let $F$ be a finite field. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_0, \\dots, x_{3})$ of rational functions, outputs the coordinates in the basis $1, y, \\dots, y^{3}$ of the inverse of $a \\coloneqq \\sum_i x_i y^i$ in $F(x_0, \\dots, x_{3})[y]/(y^4 + y + 1)$.",
+      "statement": "Circuits.C012484.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012484.lean"
+        }
+      ],
+      "catalogue": [
+        "C012484",
+        "R021386"
+      ]
+    },
+    {
       "id": "c012521",
       "title": "Finite field trace with zero products for g = x^4+x+1, n = 4",
       "informal": "Let $R$ be a field with $\\texttt{Fintype R}$, and let $a$ in $\\texttt{Fin 4 }\\to \\texttt{ R}$ be the coordinates of an element of $\\texttt{FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R)}$ in the basis $\\texttt{FiniteFieldExtensions.basis 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$. Then output $k$ of $\\texttt{program R a}$ is coordinate $k$ of the value of $\\texttt{finiteFieldTrace 4 R (1 + Polynomial.X + Polynomial.X \\^{} 4 : Polynomial R) (by quotient\\_side) (by quotient\\_side)}$ at this input.",
@@ -170,6 +187,21 @@
       "catalogue": [
         "C012569",
         "R021601"
+      ]
+    },
+    {
+      "id": "c012605",
+      "title": "Finite field inverse with 75 products for g = x^5+x^2+1, n = 5",
+      "informal": "Let $F$ be a finite field. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_0, \\dots, x_{4})$ of rational functions, outputs the coordinates in the basis $1, y, \\dots, y^{4}$ of the inverse of $a \\coloneqq \\sum_i x_i y^i$ in $F(x_0, \\dots, x_{4})[y]/(y^5 + y^2 + 1)$.",
+      "statement": "Circuits.C012605.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012605.lean"
+        }
+      ],
+      "catalogue": [
+        "C012605",
+        "R021674"
       ]
     },
     {

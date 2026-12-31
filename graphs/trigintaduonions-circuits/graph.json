@@ -8,17 +8,18 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "7b0afc26cc1bde356478aafd8edbc4938022c5d6818c80dfcc14c652c9438878",
+    "manifest_sha256": "fabe107f3e5908c2c21f8dcbbf38fc2080abb49174feb28d8d27b4c63d5a99a9",
     "modules": [
       "Circuits.C002996",
       "Circuits.C012430",
       "Circuits.C012441",
       "Circuits.C012458",
       "Circuits.C012509",
+      "Circuits.C012520",
       "Circuits.C012633",
       "Circuits.C012639"
     ],
@@ -86,7 +87,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -115,6 +116,7 @@
       "Circuits.C012441": "3113d7fde6ab252c0c5370ce48ac50c3d9b3001a1be919499bde15dfc2e93818",
       "Circuits.C012458": "61600c543e961f763447e8135603b2ec53d5a5a5156b403816f87434dbe3e041",
       "Circuits.C012509": "d8995467dec8aba991932d66e03f3eef8b3cdb35fcf317e947ed5832cc404f01",
+      "Circuits.C012520": "371aa3b26ce4ecf2ff29d3af53154ffb222ef28e4f8a6e19907be7d326693cca",
       "Circuits.C012633": "b6b7a2fef808780637d5c163e2c7d6936bbf6f5a64b400b3a5267e4c5f9c04eb",
       "Circuits.C012639": "94b5f7e28863ee7f15d96640c8226c97fb1ff35799968bf921791551e36508f5",
       "Circuits.Support": "bc5b0eb1292f20c3d4cf883c30ca54896d527703c5caa3d41eeba6c2880a940e",
@@ -185,7 +187,7 @@
       "sha256": "9aef328aa2b5fe267b3de378c17d2213ed9989ec85c59a71f140058d4aa83dd6",
       "signature": "Catalogue.CayleyDicksonAlgebras.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The Cayley-Dickson algebra `A_n` over a commutative ring `R`, obtained from `A_0 := R` by\n`n` doublings `(a, b)(c, d) := (ac - d̄b, da + bc̄)`: the algebra with basis\n`e_0, …, e_{2^n - 1}` and product `e_i e_j := s_n(i, j) e_{i ⊕ j}`. -/\nabbrev CayleyDicksonAlgebras (n : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  StructAlg R (Tensor.cayleyDickson R n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L34",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L34",
       "used_by": [
         "Catalogue.CayleyDicksonAlgebras.basis",
         "Catalogue.CayleyDicksonAlgebras.imPart",
@@ -276,7 +278,7 @@
       "sha256": "a8594069d403581273b829384b3188e1514e546bbb74a05327bfac242b1de372",
       "signature": "Catalogue.CayleyDicksonAlgebras.basis.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Module.Basis (Fin (2 ^ n)) R (Catalogue.CayleyDicksonAlgebras n R)",
       "source": "/-- The basis `e_0, …, e_{2^n - 1}` of `A_n`, where `e_i` and `e_{2^m + i}` of `A_{m+1}` are\nthe pairs `(e_i, 0)` and `(0, e_i)` of elements of `A_m`. -/\nnoncomputable def CayleyDicksonAlgebras.basis (n : ℕ) (R : Type*) [CommRing R] :\n    Basis (Fin (2 ^ n)) R (CayleyDicksonAlgebras n R) :=\n  StructAlg.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L40",
       "used_by": [
         "Catalogue.Trigintaduonions.basis",
         "Catalogue.cayleyDicksonConjugation",
@@ -495,7 +497,7 @@
       "sha256": "1b4db3540a9e6d817a18d421bbe7d87557656593d508d3d9770340188228010f",
       "signature": "Catalogue.CayleyDicksonAlgebras.imPart.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Catalogue.CayleyDicksonAlgebras n R →ₗ[R] Fin (2 ^ n - 1) → R",
       "source": "/-- The imaginary part of an element of `A_n`, its coordinates in `e_1, …, e_{2^n - 1}`. -/\ndef CayleyDicksonAlgebras.imPart (n : ℕ) (R : Type*) [CommRing R] :\n    CayleyDicksonAlgebras n R →ₗ[R] (Fin (2 ^ n - 1) → R) where\n  toFun x := fun i => x ⟨i + 1, by have := i.isLt; omega⟩\n  map_add' _ _ := rfl\n  map_smul' _ _ := rfl",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L104",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L104",
       "used_by": [
         "Catalogue.cayleyDicksonCrossProduct"
       ],
@@ -743,7 +745,7 @@
       "sha256": "73798aa8853a63704a27be065d7267c90b0ab21d9c47fd948aa2bc80ee85fe1f",
       "signature": "Catalogue.CayleyDicksonAlgebras.ofPure.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  (Fin (2 ^ n - 1) → R) →ₗ[R] Catalogue.CayleyDicksonAlgebras n R",
       "source": "/-- The pure element `u_1 e_1 + ⋯ + u_{2^n - 1} e_{2^n - 1}` of `A_n` with coordinates `u` in\n`e_1, …, e_{2^n - 1}`, where `u i` is the coordinate of `e_{i + 1}`. -/\ndef CayleyDicksonAlgebras.ofPure (n : ℕ) (R : Type*) [CommRing R] :\n    (Fin (2 ^ n - 1) → R) →ₗ[R] CayleyDicksonAlgebras n R where\n  toFun u := fun k : Fin (2 ^ n) =>\n    if h : (k : ℕ) = 0 then 0 else u ⟨k - 1, by have := k.isLt; omega⟩\n  map_add' u v := StructAlg.ext fun k => by\n    change (if h : (k : ℕ) = 0 then 0 else (u + v) _) =\n      (if h : (k : ℕ) = 0 then 0 else u _) + (if h : (k : ℕ) = 0 then 0 else v _)\n    split_ifs <;> simp\n  map_smul' c u := StructAlg.ext fun k => by\n    change (if h : (k : ℕ) = 0 then 0 else (c • u) _) = c * (if h : (k : ℕ) = 0 then 0 else u _)\n    split_ifs <;> simp",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L90",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L90",
       "used_by": [
         "Catalogue.cayleyDicksonCrossProduct"
       ],
@@ -1004,7 +1006,7 @@
       "sha256": "512c0563771b3e6fa57de1f5d2f119eae397f56a10d025be21d4cf5bdec9f369",
       "signature": "Catalogue.Hypercomplex.associatorMap.{u_1, u_2} (R : Type u_1) (A : Type u_2) [CommRing R] [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A",
       "source": "/-- The associator `(x, y, z) ↦ (xy)z - x(yz)` of an algebra `A` over `R`, as a trilinear\nmap. -/\ndef associatorMap (R A : Type*) [CommRing R] [NonUnitalNonAssocRing A] [Module R A]\n    [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A where\n  toFun x := LinearMap.mk₂ R (fun y z => x * y * z - x * (y * z))\n    (fun y y' z => by simp only [mul_add, add_mul]; abel)\n    (fun c y z => by simp only [mul_smul_comm, smul_mul_assoc, smul_sub])\n    (fun y z z' => by simp only [mul_add]; abel)\n    (fun c y z => by simp only [mul_smul_comm, smul_sub])\n  map_add' x x' := by\n    ext y z\n    simp only [LinearMap.mk₂_apply, LinearMap.add_apply, add_mul]\n    abel\n  map_smul' c x := by\n    ext y z\n    simp only [LinearMap.mk₂_apply, LinearMap.smul_apply, RingHom.id_apply, smul_mul_assoc,\n      smul_sub]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/Hypercomplex.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/Hypercomplex.lean#L23",
       "used_by": [
         "Catalogue.cayleyDicksonAssociator"
       ],
@@ -1191,7 +1193,7 @@
       "sha256": "c4366acfcc6f5c2841641c823c2df630ee973166d61cec5c905b79b5344485c8",
       "signature": "Catalogue.Hypercomplex.diagonalMap.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {ι : Type u_3} [CommRing R]\n  [AddCommGroup A] [_root_.Module R A] (b : Module.Basis ι R A) (s : ι → R) : A →ₗ[R] A",
       "source": "/-- The linear map that multiplies each basis element `b a` by the scalar `s a`. -/\nnoncomputable def diagonalMap {R A ι : Type*} [CommRing R] [AddCommGroup A] [Module R A]\n    (b : Basis ι R A) (s : ι → R) : A →ₗ[R] A :=\n  b.constr R fun a => s a • b a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/Hypercomplex.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/Hypercomplex.lean#L46",
       "used_by": [
         "Catalogue.cayleyDicksonConjugation"
       ],
@@ -1218,7 +1220,7 @@
       "sha256": "118e16c17b453352102798b61d683ca84d49c0f6f2acea4767c3e9617624ecf6",
       "signature": "Catalogue.StructAlg.{u_1} (R : Type u_1) {d : ℕ} (_T : OpenTanuki.Tensor d d d R) : Type u_1",
       "source": "/-- The algebra on `Fin d → R` whose product is given by the structure tensor `T`, so that\n`(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ndef StructAlg (R : Type*) {d : ℕ} (_T : Tensor d d d R) : Type _ := Fin d → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L32",
       "used_by": [
         "Catalogue.CayleyDicksonAlgebras",
         "Catalogue.CayleyDicksonAlgebras.ofPure",
@@ -1291,7 +1293,7 @@
       "sha256": "ca4ff0f6b3a21d769c47748d64f304c8a78e384dcea39db61807f2a2207b3b92",
       "signature": "Catalogue.StructAlg.basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Module.Basis (Fin d) R (Catalogue.StructAlg R T)",
       "source": "/-- The standard basis of `StructAlg R T`, whose `i`-th element has coordinate `1` at `i` and\n`0` elsewhere. -/\nnoncomputable def basis : Basis (Fin d) R (StructAlg R T) := Basis.ofEquivFun equivFun",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L115",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L115",
       "used_by": [
         "Catalogue.CayleyDicksonAlgebras.basis"
       ],
@@ -1380,7 +1382,7 @@
       "sha256": "b4800eb961c22527b15aae9c53522a5af780325d5fdda23a4a5623089fd750e0",
       "signature": "Catalogue.StructAlg.equivFun.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Catalogue.StructAlg R T ≃ₗ[R] Fin d → R",
       "source": "/-- The coordinates of an element, a linear equivalence with `Fin d → R`. -/\ndef equivFun : StructAlg R T ≃ₗ[R] (Fin d → R) := LinearEquiv.refl R (Fin d → R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L106",
       "used_by": [
         "Catalogue.StructAlg.basis"
       ],
@@ -1608,7 +1610,7 @@
       "sha256": "6589669fe8758e7bf355e7b360b2300a862c483604bdb1359481b1724dd45e5f",
       "signature": "Catalogue.StructAlg.instAddCommGroup.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  AddCommGroup (Catalogue.StructAlg R T)",
       "source": "/-- The addition of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : AddCommGroup (StructAlg R T) := inferInstanceAs (AddCommGroup (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L40",
       "used_by": [
         "Catalogue.StructAlg.instModule",
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
@@ -1831,7 +1833,7 @@
       "sha256": "f40b3c2612e4902340bdcca92fb4f1bf4b502ca2e94d587e88ec2c878dc424c6",
       "signature": "Catalogue.StructAlg.instModule.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  _root_.Module R (Catalogue.StructAlg R T)",
       "source": "/-- The scalar multiplication of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : Module R (StructAlg R T) := inferInstanceAs (Module R (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L43",
       "used_by": [
         "Catalogue.CayleyDicksonAlgebras.basis",
         "Catalogue.CayleyDicksonAlgebras.imPart",
@@ -1889,7 +1891,7 @@
       "sha256": "6fead6fb27decf8edecec7a91fb0faab93243f195bfa135a3096a5e7a0d9b455",
       "signature": "Catalogue.StructAlg.instMul.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Mul (Catalogue.StructAlg R T)",
       "source": "/-- The product of `StructAlg R T`, `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ninstance : Mul (StructAlg R T) := ⟨fun x y => T.eval x y⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L46",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.cayleyDicksonMultiplication",
@@ -1953,7 +1955,7 @@
       "sha256": "22f10c98fa25544f14ff0450ee94c9e6f2571d60a9252a20ac8ab0d97748b813",
       "signature": "Catalogue.StructAlg.instNonUnitalNonAssocRing.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  {T : OpenTanuki.Tensor d d d R} : NonUnitalNonAssocRing (Catalogue.StructAlg R T)",
       "source": "/-- The product given by a structure tensor is distributive, which makes `StructAlg R T` a\nnonunital, nonassociative ring. -/\ninstance : NonUnitalNonAssocRing (StructAlg R T) :=\n  { (inferInstance : AddCommGroup (StructAlg R T)) with\n    mul := (· * ·)\n    left_distrib := mul_add'\n    right_distrib := add_mul'\n    zero_mul := zero_mul'\n    mul_zero := mul_zero' }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L84",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L84",
       "used_by": [
         "Catalogue.CayleyDicksonAlgebras.basis",
         "Catalogue.CayleyDicksonAlgebras.imPart",
@@ -2016,7 +2018,7 @@
       "sha256": "0a8b6625b0399b1313bd2539380cffda971d983e8623a6598c9d87261b9f5699",
       "signature": "Catalogue.Trigintaduonions.{u_1} (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The trigintaduonions over a commutative ring `R`, the Cayley-Dickson algebra `A_5` obtained from `R` by five doublings `(a, b)(c, d) := (ac - d̄b, da + bc̄)`. -/\nabbrev Trigintaduonions (R : Type*) [CommRing R] : Type _ :=\n  CayleyDicksonAlgebras 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L20",
       "used_by": [
         "Catalogue.Trigintaduonions.basis",
         "Catalogue.trigintaduonionAssociator",
@@ -2105,7 +2107,7 @@
       "sha256": "d9d8e1227153e4dc6e1e09bc8d08396de9d73d74b8c09c54f37617727242548a",
       "signature": "Catalogue.Trigintaduonions.basis.{u_1} (R : Type u_1) [CommRing R] :\n  Module.Basis (Fin 32) R (Catalogue.Trigintaduonions R)",
       "source": "/-- The basis `e_0, …, e_31` of the trigintaduonions, in which `e_i e_j = s_5(i, j) e_{i ⊕ j}`. -/\nnoncomputable def Trigintaduonions.basis (R : Type*) [CommRing R] : Basis (Fin 32) R (Trigintaduonions R) :=\n  CayleyDicksonAlgebras.basis 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L24",
       "used_by": [
         "Circuits.C002996.correct",
         "Circuits.C012441.correct",
@@ -2241,7 +2243,7 @@
       "sha256": "053dc4e131d90f4bbc079c058f8f0071ff880b201e4a13c2efb07611cd891b46",
       "signature": "Catalogue.cayleyDicksonAssociator.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Catalogue.CayleyDicksonAlgebras n R →ₗ[R]\n    Catalogue.CayleyDicksonAlgebras n R →ₗ[R]\n      Catalogue.CayleyDicksonAlgebras n R →ₗ[R] Catalogue.CayleyDicksonAlgebras n R",
       "source": "/-- The Cayley-Dickson associator, the trilinear map `(x, y, z) ↦ (xy)z - x(yz)` of `A_n`. -/\nnoncomputable def cayleyDicksonAssociator (n : ℕ) (R : Type*) [CommRing R] :\n    CayleyDicksonAlgebras n R →ₗ[R] CayleyDicksonAlgebras n R →ₗ[R]\n      CayleyDicksonAlgebras n R →ₗ[R] CayleyDicksonAlgebras n R :=\n  Hypercomplex.associatorMap R (CayleyDicksonAlgebras n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L63",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L63",
       "used_by": [
         "Catalogue.trigintaduonionAssociator"
       ],
@@ -2435,7 +2437,7 @@
       "sha256": "da847dd277f8493fa34fffe64ad0300f48f7b318da9d7dcc36619eead65420ac",
       "signature": "Catalogue.cayleyDicksonCommutator.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Catalogue.CayleyDicksonAlgebras n R →ₗ[R]\n    Catalogue.CayleyDicksonAlgebras n R →ₗ[R] Catalogue.CayleyDicksonAlgebras n R",
       "source": "/-- The Cayley-Dickson commutator, the bilinear map `(x, y) ↦ xy - yx` of `A_n`. -/\nnoncomputable def cayleyDicksonCommutator (n : ℕ) (R : Type*) [CommRing R] :\n    CayleyDicksonAlgebras n R →ₗ[R] CayleyDicksonAlgebras n R →ₗ[R] CayleyDicksonAlgebras n R :=\n  LinearMap.mul R (CayleyDicksonAlgebras n R) - (LinearMap.mul R (CayleyDicksonAlgebras n R)).flip",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L58",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L58",
       "used_by": [
         "Catalogue.cayleyDicksonCrossProduct",
         "Catalogue.trigintaduonionCommutator"
@@ -2594,7 +2596,7 @@
       "sha256": "9967471e981458fb392c67c092012096c24f77479b61be17870b47391fee7064",
       "signature": "Catalogue.cayleyDicksonConjugation.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Catalogue.CayleyDicksonAlgebras n R →ₗ[R] Catalogue.CayleyDicksonAlgebras n R",
       "source": "/-- Cayley-Dickson conjugation `x ↦ x̄ := x_0 e_0 - ∑_{i ≥ 1} x_i e_i`, which negates every\ncoordinate except that of `e_0`. -/\nnoncomputable def cayleyDicksonConjugation (n : ℕ) (R : Type*) [CommRing R] :\n    CayleyDicksonAlgebras n R →ₗ[R] CayleyDicksonAlgebras n R :=\n  Hypercomplex.diagonalMap (CayleyDicksonAlgebras.basis n R) fun i => if (i : ℕ) = 0 then 1 else -1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L69",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L69",
       "used_by": [
         "Catalogue.trigintaduonionConjugation"
       ],
@@ -2845,7 +2847,7 @@
       "sha256": "a5bd6cf39b5ca8fbad0d700d78646ca3ab21222010c6ddfa95968a0372ec0db7",
       "signature": "Catalogue.cayleyDicksonCrossProduct.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  (Fin (2 ^ n - 1) → R) →ₗ[R] (Fin (2 ^ n - 1) → R) →ₗ[R] Fin (2 ^ n - 1) → R",
       "source": "/-- The cross product `u × v := Im(uv)` of pure elements of `A_n` on their coordinates in\n`e_1, …, e_{2^n - 1}`. -/\nnoncomputable def cayleyDicksonCrossProduct (n : ℕ) (R : Type*) [CommRing R] :\n    (Fin (2 ^ n - 1) → R) →ₗ[R] (Fin (2 ^ n - 1) → R) →ₗ[R] (Fin (2 ^ n - 1) → R) :=\n  ((LinearMap.mul R (CayleyDicksonAlgebras n R)).compl₁₂ (CayleyDicksonAlgebras.ofPure n R)\n    (CayleyDicksonAlgebras.ofPure n R)).compr₂ (CayleyDicksonAlgebras.imPart n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L111",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L111",
       "used_by": [
         "Catalogue.pureTrigintaduonionCrossProduct"
       ],
@@ -2858,6 +2860,272 @@
         "Catalogue.cayleyDicksonCommutator",
         "Catalogue.cayleyDicksonMultiplication",
         "OpenTanuki.Tensor.cayleyDickson"
+      ]
+    },
+    "Catalogue.cayleyDicksonInverse": {
+      "display_name": "Catalogue.cayleyDicksonInverse",
+      "doc": "The Cayley-Dickson inverse `x⁻¹ := N(x)⁻¹ x̄` with `N(x) := ∑ i, x_i^2`, as rational\nfunctions of the coordinates of `x` over a field `F`. ",
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.ring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommMonoid.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HPow.hPow",
+          "origin": "lean"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toNPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NPow.toPow",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NoZeroDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nontrivial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "OreLocalization.instAddCommMonoidOreLocalization",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instDivisionRingNonZeroDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instNegOreLocalization",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHPow",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 81,
+      "module": "Catalogue.CayleyDicksonAlgebras",
+      "name": "Catalogue.cayleyDicksonInverse",
+      "private": false,
+      "sha256": "e9c394ef9f2f33f9b5ee7907045ea8beb1dba78058d5d554f01647e7dbbc8593",
+      "signature": "Catalogue.cayleyDicksonInverse.{u_1} (n : ℕ) (F : Type u_1) [Field F] :\n  Fin (2 ^ n) → OpenTanuki.StraightLine.Division.RatFun (2 ^ n) F",
+      "source": "/-- The Cayley-Dickson inverse `x⁻¹ := N(x)⁻¹ x̄` with `N(x) := ∑ i, x_i^2`, as rational\nfunctions of the coordinates of `x` over a field `F`. -/\nnoncomputable def cayleyDicksonInverse (n : ℕ) (F : Type*) [Field F] :\n    Fin (2 ^ n) → StraightLine.Division.RatFun (2 ^ n) F :=\n  let x := StraightLine.Division.vars (2 ^ n) F\n  fun k => (if (k : ℕ) = 0 then x k else -x k) / ∑ i, x i ^ 2",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L81",
+      "used_by": [
+        "Catalogue.trigintaduonionInverse"
+      ],
+      "uses": [
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
       ]
     },
     "Catalogue.cayleyDicksonMultiplication": {
@@ -3025,7 +3293,7 @@
       "sha256": "b1fdd674797ea57227f6298ff3756d97202817efee49ee8687d8fffd2e24e561",
       "signature": "Catalogue.cayleyDicksonMultiplication.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Catalogue.CayleyDicksonAlgebras n R →ₗ[R]\n    Catalogue.CayleyDicksonAlgebras n R →ₗ[R] Catalogue.CayleyDicksonAlgebras n R",
       "source": "/-- Cayley-Dickson multiplication, the bilinear map `(x, y) ↦ xy` of `A_n`. -/\nnoncomputable def cayleyDicksonMultiplication (n : ℕ) (R : Type*) [CommRing R] :\n    CayleyDicksonAlgebras n R →ₗ[R] CayleyDicksonAlgebras n R →ₗ[R] CayleyDicksonAlgebras n R :=\n  LinearMap.mul R (CayleyDicksonAlgebras n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L46",
       "used_by": [
         "Catalogue.cayleyDicksonAssociator",
         "Catalogue.cayleyDicksonCommutator",
@@ -3156,7 +3424,7 @@
       "sha256": "13857a4862d6c42dfa7caad8d5a9d0350713821a663916c48c34e450b9d1a21c",
       "signature": "Catalogue.cayleyDicksonNorm.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Fin 1 → MvPolynomial (Fin (2 ^ n)) R",
       "source": "/-- The Cayley-Dickson norm `N(x) := x x̄ = ∑ i, x_i^2`, as a polynomial in the coordinates of\n`x`. -/\nnoncomputable def cayleyDicksonNorm (n : ℕ) (R : Type*) [CommRing R] :\n    Fin 1 → MvPolynomial (Fin (2 ^ n)) R :=\n  fun _ => ∑ i, X i ^ 2",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L75",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L75",
       "used_by": [
         "Catalogue.trigintaduonionNorm"
       ],
@@ -3231,7 +3499,7 @@
       "sha256": "2122f98b9c3e38d53032077d7d4b58bcea9a29dedf116e184ce154def6e83c8a",
       "signature": "Catalogue.cayleyDicksonSquaring.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Fin (2 ^ n) → MvPolynomial (Fin (2 ^ n)) R",
       "source": "/-- Cayley-Dickson squaring `x ↦ xx`: the coordinates of `xx` in the basis `e_0, …, e_{2^n - 1}`\nas polynomials in the coordinates of `x`. -/\nnoncomputable def cayleyDicksonSquaring (n : ℕ) (R : Type*) [CommRing R] :\n    Fin (2 ^ n) → MvPolynomial (Fin (2 ^ n)) R :=\n  diagonalPolynomial (CayleyDicksonAlgebras.basis n R) (CayleyDicksonAlgebras.basis n R)\n    (LinearMap.mul R (CayleyDicksonAlgebras n R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L51",
       "used_by": [
         "Catalogue.trigintaduonionSquaring"
       ],
@@ -3439,7 +3707,7 @@
       "sha256": "8f36bb504191f8e7ef904407af71bd8d3f01fc6332b2072c8b5875f7171cbf4d",
       "signature": "Catalogue.diagonalPolynomial.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {m k : ℕ} {M : Type u_2} {P : Type u_3}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup P] [_root_.Module R P] (bM : Module.Basis (Fin m) R M)\n  (bP : Module.Basis (Fin k) R P) (f : M →ₗ[R] M →ₗ[R] P) : Fin k → MvPolynomial (Fin m) R",
       "source": "/-- The coordinates of `x ↦ f x x` in the basis `bP`, for a bilinear map `f`, as polynomials in\nthe coordinates `X i` of `x` in the basis `bM`. For the product of an algebra this is its\nsquaring map. -/\nnoncomputable def diagonalPolynomial (bM : Basis (Fin m) R M) (bP : Basis (Fin k) R P)\n    (f : M →ₗ[R] M →ₗ[R] P) : Fin k → MvPolynomial (Fin m) R :=\n  fun o => ∑ i, ∑ j, C (bilinearTensor bM bM bP f i j o) * X i * X j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L257",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L257",
       "used_by": [
         "Catalogue.cayleyDicksonSquaring"
       ],
@@ -3564,7 +3832,7 @@
       "sha256": "05facf1529e06e3ab9932fc7327abd83c1e4a6d205b839389ff902620c84d9f5",
       "signature": "Catalogue.pureTrigintaduonionCrossProduct.{u_1} (R : Type u_1) [CommRing R] :\n  (Fin 31 → R) →ₗ[R] (Fin 31 → R) →ₗ[R] Fin 31 → R",
       "source": "/-- The cross product of pure trigintaduonions `u × v := Im(uv)` on their coordinates in\n`e_1, …, e_31`. -/\nnoncomputable def pureTrigintaduonionCrossProduct (R : Type*) [CommRing R] :\n    (Fin 31 → R) →ₗ[R] (Fin 31 → R) →ₗ[R] (Fin 31 → R) :=\n  cayleyDicksonCrossProduct 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L63",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L63",
       "used_by": [
         "Circuits.C012633.correct"
       ],
@@ -3693,7 +3961,7 @@
       "sha256": "1c75095c1eadd516281c64a0ee4cdcda9e38d9cf3ee622d8ecc4173ed751d0d9",
       "signature": "Catalogue.trigintaduonionAssociator.{u_1} (R : Type u_1) [CommRing R] :\n  Catalogue.Trigintaduonions R →ₗ[R]\n    Catalogue.Trigintaduonions R →ₗ[R] Catalogue.Trigintaduonions R →ₗ[R] Catalogue.Trigintaduonions R",
       "source": "/-- The trigintaduonion associator, the trilinear map `(x, y, z) ↦ (xy)z - x(yz)`. -/\nnoncomputable def trigintaduonionAssociator (R : Type*) [CommRing R] :\n    Trigintaduonions R →ₗ[R] Trigintaduonions R →ₗ[R] Trigintaduonions R →ₗ[R] Trigintaduonions R :=\n  cayleyDicksonAssociator 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L43",
       "used_by": [
         "Circuits.C012509.correct"
       ],
@@ -3814,7 +4082,7 @@
       "sha256": "6aebe50d727b6ed74de4bbca39509a87090094c50372b153c9576ece488ad703",
       "signature": "Catalogue.trigintaduonionCommutator.{u_1} (R : Type u_1) [CommRing R] :\n  Catalogue.Trigintaduonions R →ₗ[R] Catalogue.Trigintaduonions R →ₗ[R] Catalogue.Trigintaduonions R",
       "source": "/-- The trigintaduonion commutator, the bilinear map `(x, y) ↦ xy - yx`. -/\nnoncomputable def trigintaduonionCommutator (R : Type*) [CommRing R] :\n    Trigintaduonions R →ₗ[R] Trigintaduonions R →ₗ[R] Trigintaduonions R :=\n  cayleyDicksonCommutator 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L38",
       "used_by": [
         "Circuits.C012639.correct"
       ],
@@ -3903,7 +4171,7 @@
       "sha256": "2a2feed56bacc93443b63cc25f1dae0b4ceb74ed003ca3635cad5131c773a80e",
       "signature": "Catalogue.trigintaduonionConjugation.{u_1} (R : Type u_1) [CommRing R] :\n  Catalogue.Trigintaduonions R →ₗ[R] Catalogue.Trigintaduonions R",
       "source": "/-- Trigintaduonion conjugation `x ↦ x̄ := x_0 e_0 - ∑_{i ≥ 1} x_i e_i`, which negates the 31\nimaginary coordinates. -/\nnoncomputable def trigintaduonionConjugation (R : Type*) [CommRing R] : Trigintaduonions R →ₗ[R] Trigintaduonions R :=\n  cayleyDicksonConjugation 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L48",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L48",
       "used_by": [
         "Circuits.C002996.correct"
       ],
@@ -3913,6 +4181,48 @@
         "Catalogue.Trigintaduonions",
         "Catalogue.cayleyDicksonConjugation",
         "OpenTanuki.Tensor.cayleyDickson"
+      ]
+    },
+    "Catalogue.trigintaduonionInverse": {
+      "display_name": "Catalogue.trigintaduonionInverse",
+      "doc": "The trigintaduonion inverse `x⁻¹ := N(x)⁻¹ x̄` with `N(x) := ∑ i, x_i^2`, as rational functions of\nthe coordinates of `x` over a field `F`. ",
+      "external": [
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 57,
+      "module": "Catalogue.Trigintaduonions",
+      "name": "Catalogue.trigintaduonionInverse",
+      "private": false,
+      "sha256": "5ad0461f4c54472a65be32f771463e8195cd05fbaf6884d3298075e0f4c01a09",
+      "signature": "Catalogue.trigintaduonionInverse.{u_1} (F : Type u_1) [Field F] : Fin 32 → OpenTanuki.StraightLine.Division.RatFun 32 F",
+      "source": "/-- The trigintaduonion inverse `x⁻¹ := N(x)⁻¹ x̄` with `N(x) := ∑ i, x_i^2`, as rational functions of\nthe coordinates of `x` over a field `F`. -/\nnoncomputable def trigintaduonionInverse (F : Type*) [Field F] :\n    Fin 32 → StraightLine.Division.RatFun 32 F :=\n  cayleyDicksonInverse 5 F",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L57",
+      "used_by": [
+        "Circuits.C012520.correct"
+      ],
+      "uses": [
+        "Catalogue.cayleyDicksonInverse",
+        "OpenTanuki.StraightLine.Division.RatFun"
       ]
     },
     "Catalogue.trigintaduonionMultiplication": {
@@ -4024,7 +4334,7 @@
       "sha256": "b245482456f915d07065a2deb73574ecd6fad066cd46c2553e70ef1bd91f6667",
       "signature": "Catalogue.trigintaduonionMultiplication.{u_1} (R : Type u_1) [CommRing R] :\n  Catalogue.Trigintaduonions R →ₗ[R] Catalogue.Trigintaduonions R →ₗ[R] Catalogue.Trigintaduonions R",
       "source": "/-- Trigintaduonion multiplication, the bilinear map `(x, y) ↦ xy`. -/\nnoncomputable def trigintaduonionMultiplication (R : Type*) [CommRing R] :\n    Trigintaduonions R →ₗ[R] Trigintaduonions R →ₗ[R] Trigintaduonions R :=\n  cayleyDicksonMultiplication 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L28",
       "used_by": [
         "Circuits.C012441.correct"
       ],
@@ -4077,7 +4387,7 @@
       "sha256": "f0e8a317e12a03d9ca5d7af58e7e760e57e1d28bc5e1f15df6ac88a293286ce4",
       "signature": "Catalogue.trigintaduonionNorm.{u_1} (R : Type u_1) [CommRing R] : Fin 1 → MvPolynomial (Fin 32) R",
       "source": "/-- The trigintaduonion norm `N(x) := x x̄ = ∑ i, x_i^2`, as a polynomial in the coordinates of `x`. -/\nnoncomputable def trigintaduonionNorm (R : Type*) [CommRing R] : Fin 1 → MvPolynomial (Fin 32) R :=\n  cayleyDicksonNorm 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L53",
       "used_by": [
         "Circuits.C012430.correct"
       ],
@@ -4126,7 +4436,7 @@
       "sha256": "cebf26bf36125a7b56fdf3e743de8d0997e839e6a84e97bef76f044aef5ac355",
       "signature": "Catalogue.trigintaduonionSquaring.{u_1} (R : Type u_1) [CommRing R] : Fin 32 → MvPolynomial (Fin 32) R",
       "source": "/-- Trigintaduonion squaring `x ↦ xx`: the coordinates of `xx` in the basis `e_0, …, e_31` as\npolynomials in the coordinates of `x`. -/\nnoncomputable def trigintaduonionSquaring (R : Type*) [CommRing R] : Fin 32 → MvPolynomial (Fin 32) R :=\n  cayleyDicksonSquaring 5 R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Trigintaduonions.lean#L33",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Trigintaduonions.lean#L33",
       "used_by": [
         "Circuits.C012458.correct"
       ],
@@ -4351,7 +4661,7 @@
       "sha256": "a07c306ab7a0112efcc99d6115eeeccf6f1e1266e2e9ded80017e0d14b3c7105",
       "signature": "Circuits.C002996.correct.{u_1} (R : Type u_1) [CommRing R] (x : Fin 32 → R) (k : Fin 32) :\n  Circuits.C002996.program R x k =\n    ((Catalogue.Trigintaduonions.basis R).repr\n        ((Catalogue.trigintaduonionConjugation R) (∑ i, x i • (Catalogue.Trigintaduonions.basis R) i)))\n      k",
       "source": "/-- Let `R` be a commutative ring, and let `x` in `Fin 32 → R` be the coordinates of an element of\n`Trigintaduonions R` in the basis `e_0, e_1, ..., e_31`. Then output `k` of `program R x` is\ncoordinate `k` of the value of `trigintaduonionConjugation R` at this input, in the basis\n`Trigintaduonions.basis R`. -/\ntheorem correct (R : Type*) [CommRing R] (x : Fin 32 → R) (k : Fin 32) :\n    program R x k = (Trigintaduonions.basis R).repr\n      (trigintaduonionConjugation R\n        (∑ i, x i • Trigintaduonions.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C002996.lean#L99",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C002996.lean#L99",
       "used_by": [],
       "uses": [
         "Catalogue.StructAlg.instAddCommGroup",
@@ -4461,7 +4771,7 @@
       "sha256": "821f86c1e500e69def77088b837ee3dd322c4a242ed667a514bcd27cf07b6869",
       "signature": "Circuits.C002996.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 32 → R) : Fin 32 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x31` are the entries\nof `x`. Each further `let` is one line of the circuit file, and the result lists the outputs `x0`,\n..., `o31`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 32 → R) : Fin 32 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let x6 := x 6\n  let x7 := x 7\n  let x8 := x 8\n  let x9 := x 9\n  let x10 := x 10\n  let x11 := x 11\n  let x12 := x 12\n  let x13 := x 13\n  let x14 := x 14\n  let x15 := x 15\n  let x16 := x 16\n  let x17 := x 17\n  let x18 := x 18\n  let x19 := x 19\n  let x20 := x 20\n  let x21 := x 21\n  let x22 := x 22\n  let x23 := x 23\n  let x24 := x 24\n  let x25 := x 25\n  let x26 := x 26\n  let x27 := x 27\n  let x28 := x 28\n  let x29 := x 29\n  let x30 := x 30\n  let x31 := x 31\n  let o1 := -x1\n  let o2 := -x2\n  let o3 := -x3\n  let o4 := -x4\n  let o5 := -x5\n  let o6 := -x6\n  let o7 := -x7\n  let o8 := -x8\n  let o9 := -x9\n  let o10 := -x10\n  let o11 := -x11\n  let o12 := -x12\n  let o13 := -x13\n  let o14 := -x14\n  let o15 := -x15\n  let o16 := -x16\n  let o17 := -x17\n  let o18 := -x18\n  let o19 := -x19\n  let o20 := -x20\n  let o21 := -x21\n  let o22 := -x22\n  let o23 := -x23\n  let o24 := -x24\n  let o25 := -x25\n  let o26 := -x26\n  let o27 := -x27\n  let o28 := -x28\n  let o29 := -x29\n  let o30 := -x30\n  let o31 := -x31\n  ![x0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22, o23, o24, o25, o26, o27, o28, o29, o30, o31]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C002996.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C002996.lean#L21",
       "used_by": [
         "Circuits.C002996.correct"
       ],
@@ -4564,7 +4874,7 @@
       "sha256": "0e1c4388b62c64e0aef96d3ed1ea75d97923357035e78b56b69acf46c105ad08",
       "signature": "Circuits.C012430.correct.{u_1} (R : Type u_1) [CommRing R] (x : Fin 32 → R) (k : Fin 1) :\n  Circuits.C012430.program R x k = (MvPolynomial.eval x) (Catalogue.trigintaduonionNorm R k)",
       "source": "/-- Let `R` be a commutative ring, and let `x` in `Fin 32 → R` be the coordinates of an element of\n`Trigintaduonions R` in the basis `e_0, e_1, ..., e_31`. Then output `k` of `program R x` is the\npolynomial `trigintaduonionNorm R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [CommRing R] (x : Fin 32 → R) (k : Fin 1) :\n    program R x k = eval x (trigintaduonionNorm R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012430.lean#L37",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012430.lean#L37",
       "used_by": [],
       "uses": [
         "Catalogue.trigintaduonionNorm",
@@ -4604,7 +4914,7 @@
       "sha256": "e99588e802753305609c3133daaa2f5b7aa4b796ec343d86ac8791113b087261",
       "signature": "Circuits.C012430.program.{u_1} (R : Type u_1) [CommRing R] (u : Fin 32 → R) : Fin 1 → R",
       "source": "/-- The circuit has one output, the sum of the squares. -/\ndef program (R : Type*) [CommRing R] (u : Fin 32 → R) : Fin 1 → R :=\n  fun _ =>\n    squareSum R u",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012430.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012430.lean#L23",
       "used_by": [
         "Circuits.C012430.correct"
       ],
@@ -4857,7 +5167,7 @@
       "sha256": "5dc50fb84efb8dd88998b67c520fad6b4ac314a8aa652b4eedb010b50114d2bf",
       "signature": "Circuits.C012441.correct.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 32 → R) (k : Fin 32) :\n  Circuits.C012441.program R x y k =\n    ((Catalogue.Trigintaduonions.basis R).repr\n        (((Catalogue.trigintaduonionMultiplication R) (∑ i, x i • (Catalogue.Trigintaduonions.basis R) i))\n          (∑ i, y i • (Catalogue.Trigintaduonions.basis R) i)))\n      k",
       "source": "/-- Let `R` be a commutative ring, and let `x` and `y` in `Fin 32 → R` be the coordinates of two\nelements of `Trigintaduonions R` in the basis `e_0, e_1, ..., e_31`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `trigintaduonionMultiplication R` at these inputs,\nin the basis `Trigintaduonions.basis R`. -/\ntheorem correct (R : Type*) [CommRing R] (x y : Fin 32 → R) (k : Fin 32) :\n    program R x y k = (Trigintaduonions.basis R).repr\n      (trigintaduonionMultiplication R\n        (∑ i, x i • Trigintaduonions.basis R i)\n        (∑ i, y i • Trigintaduonions.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012441.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012441.lean#L54",
       "used_by": [],
       "uses": [
         "Catalogue.StructAlg.instAddCommGroup",
@@ -4987,7 +5297,7 @@
       "sha256": "052896d100432c5bd30d0f85215a4003676105fa8f72a7cc988cdf1d87a2a75e",
       "signature": "Circuits.C012441.program.{u_1} (R : Type u_1) [CommRing R] (u v : Fin 32 → R) : Fin 32 → R",
       "source": "/-- The direct circuit with products grouped by their output coordinates. -/\ndef program (R : Type*) [CommRing R] (u v : Fin 32 → R) : Fin 32 → R :=\n  fun k =>\n    ∑ i : Fin 32, ∑ j : Fin 32 with i.val ^^^ j.val = k.val, u i * v j * (twist i j : R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012441.lean#L39",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012441.lean#L39",
       "used_by": [
         "Circuits.C012441.correct"
       ],
@@ -5092,7 +5402,7 @@
       "sha256": "07960204259e047771a500b39e678924e693a9dab240ae04bb2c400a3cfc108c",
       "signature": "Circuits.C012458.correct.{u_1} (R : Type u_1) [CommRing R] (x : Fin 32 → R) (k : Fin 32) :\n  Circuits.C012458.program R x k = (MvPolynomial.eval x) (Catalogue.trigintaduonionSquaring R k)",
       "source": "/-- Let `R` be a commutative ring, and let `x` in `Fin 32 → R` be the coordinates of an element of\n`Trigintaduonions R` in the basis `e_0, e_1, ..., e_31`. Then output `k` of `program R x` is the\npolynomial `trigintaduonionSquaring R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [CommRing R] (x : Fin 32 → R) (k : Fin 32) :\n    program R x k = eval x (trigintaduonionSquaring R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012458.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012458.lean#L38",
       "used_by": [],
       "uses": [
         "Catalogue.trigintaduonionSquaring",
@@ -5244,7 +5554,7 @@
       "sha256": "f2dc8ba153c75ca0ce08e5a5188929b87314dde51b474223515933eedc98b99b",
       "signature": "Circuits.C012458.program.{u_1} (R : Type u_1) [CommRing R] (u : Fin 32 → R) : Fin 32 → R",
       "source": "/-- The direct circuit with products grouped by their output coordinates. -/\ndef program (R : Type*) [CommRing R] (u : Fin 32 → R) : Fin 32 → R :=\n  fun k =>\n    if k.val = 0 then ∑ i : Fin 32, (squareSign i : R) * (u i * u i)\n    else 2 * (u 0 * u k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012458.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012458.lean#L23",
       "used_by": [
         "Circuits.C012458.correct"
       ],
@@ -5501,7 +5811,7 @@
       "sha256": "b15df79d10f310657a9e7fa131fe918efdd6d24c72e13ce848c0a352b693d36e",
       "signature": "Circuits.C012509.correct.{u_1} (R : Type u_1) [CommRing R] (x y z : Fin 32 → R) (k : Fin 32) :\n  Circuits.C012509.program R x y z k =\n    ((Catalogue.Trigintaduonions.basis R).repr\n        ((((Catalogue.trigintaduonionAssociator R) (∑ i, x i • (Catalogue.Trigintaduonions.basis R) i))\n            (∑ i, y i • (Catalogue.Trigintaduonions.basis R) i))\n          (∑ i, z i • (Catalogue.Trigintaduonions.basis R) i)))\n      k",
       "source": "/-- Let `R` be a commutative ring, and let `x`, `y`, and `z` in `Fin 32 → R` be the coordinates of\nthree elements of `Trigintaduonions R` in the basis `e_0, e_1, ..., e_31`. Then output `k` of\n`program R x y z` is coordinate `k` of the value of `trigintaduonionAssociator R` at these inputs,\nin the basis `Trigintaduonions.basis R`. -/\ntheorem correct (R : Type*) [CommRing R] (x y z : Fin 32 → R) (k : Fin 32) :\n    program R x y z k = (Trigintaduonions.basis R).repr\n      (trigintaduonionAssociator R\n        (∑ i, x i • Trigintaduonions.basis R i)\n        (∑ i, y i • Trigintaduonions.basis R i)\n        (∑ i, z i • Trigintaduonions.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012509.lean#L60",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012509.lean#L60",
       "used_by": [],
       "uses": [
         "Catalogue.StructAlg.instAddCommGroup",
@@ -5679,12 +5989,291 @@
       "sha256": "01cb5f81bde875a200bcdc4f5aee629b54ed96bbdd13ab8b949f71fb9cf09c67",
       "signature": "Circuits.C012509.program.{u_1} (R : Type u_1) [CommRing R] (u v w : Fin 32 → R) : Fin 32 → R",
       "source": "/-- The direct circuit with products grouped by their output coordinates. -/\ndef program (R : Type*) [CommRing R] (u v w : Fin 32 → R) : Fin 32 → R :=\n  let product (a b : Fin 32 → R) := Vector.ofFn fun o : Fin 32 =>\n    ∑ i : Fin 32, ∑ j : Fin 32 with i.val ^^^ j.val = o.val, a i * b j * (twist i j : R)\n  let left := product u v\n  let right := product v w\n  let p := product (fun i => left[i]) w\n  let q := product u (fun i => right[i])\n  fun k =>\n    p[k] - q[k]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012509.lean#L39",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012509.lean#L39",
       "used_by": [
         "Circuits.C012509.correct"
       ],
       "uses": [
         "_private.Circuits.C012509.0.Circuits.C012509.twist"
+      ]
+    },
+    "Circuits.C012520.correct": {
+      "display_name": "Circuits.C012520.correct",
+      "doc": "Output `k` of `program` over every field at the generic point `vars 32 R` of the field\n`RatFun 32 R` of rational functions is the rational function `trigintaduonionInverse R k`. ",
+      "external": [
+        {
+          "name": "AddCancelMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toAddCancelMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 183,
+      "module": "Circuits.C012520",
+      "name": "Circuits.C012520.correct",
+      "private": false,
+      "sha256": "352ed4f82717671257df6f82b3090541c7365615a109d5f5768c2877ef891d7c",
+      "signature": "Circuits.C012520.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 32) :\n  Circuits.C012520.program (OpenTanuki.StraightLine.Division.RatFun 32 R) (OpenTanuki.StraightLine.Division.vars 32 R)\n      k =\n    Catalogue.trigintaduonionInverse R k",
+      "source": "/-- Output `k` of `program` over every field at the generic point `vars 32 R` of the field\n`RatFun 32 R` of rational functions is the rational function `trigintaduonionInverse R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 32) :\n    program (RatFun 32 R) (vars 32 R) k = trigintaduonionInverse R k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012520.lean#L183",
+      "used_by": [],
+      "uses": [
+        "Catalogue.trigintaduonionInverse",
+        "Circuits.C012520.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
+      ]
+    },
+    "Circuits.C012520.program": {
+      "display_name": "Circuits.C012520.program",
+      "doc": "Multiply each conjugated coordinate by the same reciprocal. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDecidableEqNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "ite",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 34,
+      "module": "Circuits.C012520",
+      "name": "Circuits.C012520.program",
+      "private": false,
+      "sha256": "e191ff8b61fde754463e14b76eda15276707cc7529a4b324f4aa7e649582e3c8",
+      "signature": "Circuits.C012520.program.{u_1} (R : Type u_1) [Field R] (u : Fin 32 → R) : Fin 32 → R",
+      "source": "/-- Multiply each conjugated coordinate by the same reciprocal. -/\ndef program (R : Type*) [Field R] (u : Fin 32 → R) : Fin 32 → R :=\n  let r := 1 / squareSum R u\n  fun k =>\n    if k.val = 0 then u k * r else -(u k * r)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012520.lean#L34",
+      "used_by": [
+        "Circuits.C012520.correct"
+      ],
+      "uses": [
+        "_private.Circuits.C012520.0.Circuits.C012520.squareSum"
       ]
     },
     "Circuits.C012633.correct": {
@@ -5816,7 +6405,7 @@
       "sha256": "4b47d1d448a289254ca546c71c52c17d26c79f2fa925ae007d5740575225611f",
       "signature": "Circuits.C012633.correct.{u_1} (R : Type u_1) [CommRing R] (u v : Fin 31 → R) (k : Fin 31) :\n  Circuits.C012633.program R u v k = ((Catalogue.pureTrigintaduonionCrossProduct R) u) v k",
       "source": "/-- Let `R` be a commutative ring, and let `u` and `v` in `Fin 31 → R` be coordinates in the basis\n`e_1, e_2, ..., e_31`. Then output `k` of `program R u v` is coordinate `k` of the value of\n`pureTrigintaduonionCrossProduct R` at these inputs. -/\ntheorem correct (R : Type*) [CommRing R] (u v : Fin 31 → R) (k : Fin 31) :\n    program R u v k = pureTrigintaduonionCrossProduct R u v k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012633.lean#L57",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012633.lean#L57",
       "used_by": [],
       "uses": [
         "Catalogue.pureTrigintaduonionCrossProduct",
@@ -5996,7 +6585,7 @@
       "sha256": "47b34c42a54c7c03282adf1c4b700e135739cbb39408efbf4625237c6fbbb57b",
       "signature": "Circuits.C012633.program.{u_1} (R : Type u_1) [CommRing R] (u v : Fin 31 → R) : Fin 31 → R",
       "source": "/-- The direct circuit with products grouped by their output coordinates. -/\ndef program (R : Type*) [CommRing R] (u v : Fin 31 → R) : Fin 31 → R :=\n  fun k =>\n    let extend (a : Fin 31 → R) (i : Fin 32) : R :=\n      if h : i.val = 0 then 0 else a ⟨i.val - 1, by omega⟩\n    ∑ i : Fin 32, ∑ j : Fin 32 with i.val ^^^ j.val = k.val + 1,\n      (twist i j : R) * extend u i * extend v j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012633.lean#L39",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012633.lean#L39",
       "used_by": [
         "Circuits.C012633.correct"
       ],
@@ -6249,7 +6838,7 @@
       "sha256": "4034e822f6457e0b7c94dbf511bc79badaff6362042504a8eabca3a3a09d5d6b",
       "signature": "Circuits.C012639.correct.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 32 → R) (k : Fin 32) :\n  Circuits.C012639.program R x y k =\n    ((Catalogue.Trigintaduonions.basis R).repr\n        (((Catalogue.trigintaduonionCommutator R) (∑ i, x i • (Catalogue.Trigintaduonions.basis R) i))\n          (∑ i, y i • (Catalogue.Trigintaduonions.basis R) i)))\n      k",
       "source": "/-- Let `R` be a commutative ring, and let `x` and `y` in `Fin 32 → R` be the coordinates of two\nelements of `Trigintaduonions R` in the basis `e_0, e_1, ..., e_31`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `trigintaduonionCommutator R` at these inputs, in\nthe basis `Trigintaduonions.basis R`. -/\ntheorem correct (R : Type*) [CommRing R] (x y : Fin 32 → R) (k : Fin 32) :\n    program R x y k = (Trigintaduonions.basis R).repr\n      (trigintaduonionCommutator R\n        (∑ i, x i • Trigintaduonions.basis R i)\n        (∑ i, y i • Trigintaduonions.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012639.lean#L58",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012639.lean#L58",
       "used_by": [],
       "uses": [
         "Catalogue.StructAlg.instAddCommGroup",
@@ -6459,12 +7048,240 @@
       "sha256": "f527bd7ae118a5bfa519edd6ef458d55724e8a8dffa5080a446b9eada9970e00",
       "signature": "Circuits.C012639.program.{u_1} (R : Type u_1) [CommRing R] (u v : Fin 32 → R) : Fin 32 → R",
       "source": "/-- The direct circuit with products grouped by their output coordinates. -/\ndef program (R : Type*) [CommRing R] (u v : Fin 32 → R) : Fin 32 → R :=\n  fun k =>\n    let p := u 1 * v 2\n    let same := p\n    if k.val = 0 then p - same else\n      2 * (∑ i : Fin 32, ∑ j : Fin 32 with i.val ^^^ j.val = k.val ∧ i.val ≠ 0 ∧ j.val ≠ 0,\n        u i * v j * (twist i j : R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012639.lean#L39",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012639.lean#L39",
       "used_by": [
         "Circuits.C012639.correct"
       ],
       "uses": [
         "_private.Circuits.C012639.0.Circuits.C012639.twist"
+      ]
+    },
+    "OpenTanuki.StraightLine.Division.RatFun": {
+      "display_name": "OpenTanuki.StraightLine.Division.RatFun",
+      "doc": "The field of rational functions in `n` variables over `F`. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 118,
+      "module": "OpenTanuki.Complexity.Division",
+      "name": "OpenTanuki.StraightLine.Division.RatFun",
+      "private": false,
+      "sha256": "bf48aaa97af2f5a9a2e42073f3b98ceb47cb118af6f4a5f4fc190d6982a42240",
+      "signature": "OpenTanuki.StraightLine.Division.RatFun.{u_2} (n : ℕ) (F : Type u_2) [Field F] : Type u_2",
+      "source": "/-- The field of rational functions in `n` variables over `F`. -/\nabbrev RatFun (n : ℕ) (F : Type*) [Field F] := FractionRing (MvPolynomial (Fin n) F)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L118",
+      "used_by": [
+        "Catalogue.cayleyDicksonInverse",
+        "Catalogue.trigintaduonionInverse",
+        "Circuits.C012520.correct",
+        "OpenTanuki.StraightLine.Division.vars"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.StraightLine.Division.vars": {
+      "display_name": "OpenTanuki.StraightLine.Division.vars",
+      "doc": "The variables, as rational functions. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.algebraMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.X",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 121,
+      "module": "OpenTanuki.Complexity.Division",
+      "name": "OpenTanuki.StraightLine.Division.vars",
+      "private": false,
+      "sha256": "20bf20bc07f07a4031ff7395447c24c204498a4a00f00c24ab9ba47fc60ec4e1",
+      "signature": "OpenTanuki.StraightLine.Division.vars.{u_2} (n : ℕ) (F : Type u_2) [Field F] :\n  Fin n → OpenTanuki.StraightLine.Division.RatFun n F",
+      "source": "/-- The variables, as rational functions. -/\nnoncomputable def vars (n : ℕ) (F : Type*) [Field F] : Fin n → RatFun n F :=\n  fun i => algebraMap (MvPolynomial (Fin n) F) (RatFun n F) (X i)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L121",
+      "used_by": [
+        "Catalogue.cayleyDicksonInverse",
+        "Circuits.C012520.correct"
+      ],
+      "uses": [
+        "OpenTanuki.StraightLine.Division.RatFun"
       ]
     },
     "OpenTanuki.Tensor": {
@@ -6488,7 +7305,7 @@
       "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
       "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L18",
       "used_by": [
         "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
@@ -6624,7 +7441,7 @@
       "sha256": "b3a64da82617f41b09fb334e92eb3608ba1d61edfcf855bc8ebb2546473b6666",
       "signature": "OpenTanuki.Tensor.cayleyDickson.{u_1} (R : Type u_1) [CommRing R] (n : ℕ) : OpenTanuki.Tensor (2 ^ n) (2 ^ n) (2 ^ n) R",
       "source": "/-- The multiplication tensor of the Cayley-Dickson algebra `A_n` of dimension `2 ^ n`. -/\ndef cayleyDickson (R : Type*) [CommRing R] (n : ℕ) : Tensor (2 ^ n) (2 ^ n) (2 ^ n) R :=\n  fun i j o => if i.val ^^^ j.val = o.val then (cdSign n i.val j.val : R) else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Standard/CayleyDickson.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Standard/CayleyDickson.lean#L28",
       "used_by": [
         "Catalogue.CayleyDicksonAlgebras",
         "Catalogue.CayleyDicksonAlgebras.basis",
@@ -6716,7 +7533,7 @@
       "sha256": "6b2f7b3392ebaeb027952660831a46f038fd74a45976847d4ae8b9993fffae55",
       "signature": "OpenTanuki.Tensor.eval.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R)\n  (x : OpenTanuki.Vec m R) (y : OpenTanuki.Vec n R) : OpenTanuki.Vec k R",
       "source": "/-- The bilinear map of a tensor: `(T.eval x y) o = ∑ i j, T i j o * x i * y j`. -/\ndef eval (T : Tensor m n k R) (x : Vec m R) (y : Vec n R) : Vec k R :=\n  fun o => ∑ i, ∑ j, T i j o * x i * y j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L53",
       "used_by": [
         "Catalogue.StructAlg.instMul"
       ],
@@ -6746,7 +7563,7 @@
       "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
       "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L17",
       "used_by": [
         "OpenTanuki.Tensor.eval"
       ],
@@ -6925,7 +7742,7 @@
       "sha256": "31629b73468b2f5c5fbabc339c0086b148290c082be2e80572064505347f7790",
       "signature": "OpenTanuki.bilinearTensor.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {m n k : ℕ} {M : Type u_2} {N : Type u_3}\n  {P : Type u_4} [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P]\n  [_root_.Module R P] (bM : Module.Basis (Fin m) R M) (bN : Module.Basis (Fin n) R N) (bP : Module.Basis (Fin k) R P)\n  (f : M →ₗ[R] N →ₗ[R] P) : OpenTanuki.Tensor m n k R",
       "source": "/-- The coordinate tensor of a bilinear map in the given bases. -/\nnoncomputable def bilinearTensor (bM : Basis (Fin m) R M) (bN : Basis (Fin n) R N)\n    (bP : Basis (Fin k) R P) (f : M →ₗ[R] N →ₗ[R] P) : Tensor m n k R :=\n  fun i j o => bP.repr (f (bM i) (bN j)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Bilinear.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Bilinear.lean#L20",
       "used_by": [
         "Catalogue.diagonalPolynomial"
       ],
@@ -7062,7 +7879,7 @@
       "sha256": "5f2989facbe2633646abada84ce6a522eb45540cdb4377a1c612b1ed8d6ec6a2",
       "signature": "OpenTanuki.cdSign : ℕ → ℕ → ℕ → ℤ",
       "source": "/-- The Cayley-Dickson sign `s_n(i, j)`, from the doubling formula. -/\ndef cdSign : ℕ → ℕ → ℕ → ℤ\n  | 0, _, _ => 1\n  | n + 1, i, j =>\n    if i < 2 ^ n then\n      if j < 2 ^ n then cdSign n i j else cdSign n (j - 2 ^ n) i\n    else if j < 2 ^ n then\n      (if j = 0 then 1 else -1) * cdSign n (i - 2 ^ n) j\n    else\n      -((if j - 2 ^ n = 0 then 1 else -1) * cdSign n (j - 2 ^ n) (i - 2 ^ n))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Standard/CayleyDickson.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Standard/CayleyDickson.lean#L15",
       "used_by": [
         "OpenTanuki.Tensor.cayleyDickson"
       ],
@@ -7125,7 +7942,7 @@
       "sha256": "5376a42392f6b5671e8b27a54d3ee2745c886c03e27600d89228187ae44f269d",
       "signature": "Catalogue.StructAlg.add_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : (x + y) * z = x * z + y * z",
       "source": "private theorem add_mul' (x y z : StructAlg R T) : (x + y) * z = x * z + y * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L75",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L75",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7193,7 +8010,7 @@
       "sha256": "b60574c4af9d7caf71d96a52d0444aaf8dd000ac45fdd4d32043a04310b6ee30",
       "signature": "Catalogue.StructAlg.mul_add'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : x * (y + z) = x * y + x * z",
       "source": "private theorem mul_add' (x y z : StructAlg R T) : x * (y + z) = x * y + x * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L72",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L72",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7265,7 +8082,7 @@
       "sha256": "2ef3cf4d586b8278866b97a41b2eaa2012bf9b576252bc1f3c6016117a741069",
       "signature": "Catalogue.StructAlg.mul_zero'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : x * 0 = 0",
       "source": "private theorem mul_zero' (x : StructAlg R T) : x * 0 = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L81",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L81",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7337,7 +8154,7 @@
       "sha256": "b6c987fa411fa52946083ee3547ac227e1a9dc7a07845aa5a615a46e28e70e4b",
       "signature": "Catalogue.StructAlg.zero_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : 0 * x = 0",
       "source": "private theorem zero_mul' (x : StructAlg R T) : 0 * x = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L78",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7421,7 +8238,7 @@
       "sha256": "c26211b59b89094390e039470d651e93cae26e9eb00e0cabafffd7221c31924d",
       "signature": "Circuits.C012430.squareSum✝.{u_1} (R : Type u_1) [CommRing R] (u : Fin 32 → R) : R",
       "source": "/-- The norm is the sum of the 32 coordinate squares. -/\nprivate def squareSum (R : Type*) [CommRing R] (u : Fin 32 → R) : R :=\n  ∑ i, u i * u i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012430.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012430.lean#L19",
       "used_by": [
         "Circuits.C012430.program"
       ],
@@ -7464,7 +8281,7 @@
       "sha256": "f1ff49c742d45083ecc2adc6d02fadc68804c58a458ed222f0d7da0e487e2175",
       "signature": "Circuits.C012441.negativeRows✝ : Fin 32 → ℕ",
       "source": "/-- Bit j in row i is set when the product of coordinates i and j has negative sign. -/\nprivate def negativeRows : Fin 32 → ℕ :=\n  ![0, 1771476586, 3275504838, 2774162092,\n    267448350, 1437248116, 2573625048, 869059762,\n    4278190590, 1785370516, 3334880568, 2896976722,\n    505344480, 1953803146, 3638060838, 2998062412,\n    131070, 1771530644, 3275604792, 2774246738,\n    267456480, 1437291914, 2573703462, 869086028,\n    4278320640, 1785423978, 3334980294, 2897061036,\n    505351710, 1953846388, 3638139096, 2998088370]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012441.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012441.lean#L20",
       "used_by": [
         "_private.Circuits.C012441.0.Circuits.C012441.twist"
       ],
@@ -7543,7 +8360,7 @@
       "sha256": "5bc93abe9a05276bbfb44b0ded7d7ce8949862b54a73b792c251bc37b3ae93c5",
       "signature": "Circuits.C012441.twist✝ (i j : Fin 32) : ℤ",
       "source": "private def twist (i j : Fin 32) : ℤ :=\n  if (negativeRows i).testBit j.val then -1 else 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012441.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012441.lean#L31",
       "used_by": [
         "Circuits.C012441.program"
       ],
@@ -7612,7 +8429,7 @@
       "sha256": "1ad71d26c2bdafc1bdedb99c87fa465b88a0d0fb9ca1c0a30a3b9c6dd859e844",
       "signature": "Circuits.C012458.squareSign✝ (i : Fin 32) : ℤ",
       "source": "private def squareSign (i : Fin 32) : ℤ := if i.val = 0 then 1 else -1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012458.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012458.lean#L21",
       "used_by": [
         "Circuits.C012458.program"
       ],
@@ -7655,7 +8472,7 @@
       "sha256": "97a61e4dd5cc9fe256b8a1d4c0b2f02bf3bf399c9bd775760e8d40bf67de28da",
       "signature": "Circuits.C012509.negativeRows✝ : Fin 32 → ℕ",
       "source": "/-- Bit j in row i is set when the product of coordinates i and j has negative sign. -/\nprivate def negativeRows : Fin 32 → ℕ :=\n  ![0, 1771476586, 3275504838, 2774162092,\n    267448350, 1437248116, 2573625048, 869059762,\n    4278190590, 1785370516, 3334880568, 2896976722,\n    505344480, 1953803146, 3638060838, 2998062412,\n    131070, 1771530644, 3275604792, 2774246738,\n    267456480, 1437291914, 2573703462, 869086028,\n    4278320640, 1785423978, 3334980294, 2897061036,\n    505351710, 1953846388, 3638139096, 2998088370]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012509.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012509.lean#L20",
       "used_by": [
         "_private.Circuits.C012509.0.Circuits.C012509.twist"
       ],
@@ -7734,13 +8551,92 @@
       "sha256": "a3f4dbc1394bad63d7d12e49f5e87a5d43fdd90364c2f97075ba842249749c4b",
       "signature": "Circuits.C012509.twist✝ (i j : Fin 32) : ℤ",
       "source": "private def twist (i j : Fin 32) : ℤ :=\n  if (negativeRows i).testBit j.val then -1 else 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012509.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012509.lean#L31",
       "used_by": [
         "Circuits.C012509.program"
       ],
       "uses": [
         "_private.Circuits.C012509.0.Circuits.C012509.negativeRows"
       ]
+    },
+    "_private.Circuits.C012520.0.Circuits.C012520.squareSum": {
+      "display_name": "Circuits.C012520.squareSum",
+      "doc": "The norm is the sum of the 32 coordinate squares. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 30,
+      "module": "Circuits.C012520",
+      "name": "_private.Circuits.C012520.0.Circuits.C012520.squareSum",
+      "private": true,
+      "sha256": "b12747879927845b2a547999340f970b230ecb415577c4ede3e95cdffb4ef0c2",
+      "signature": "Circuits.C012520.squareSum✝.{u_1} (R : Type u_1) [CommRing R] (u : Fin 32 → R) : R",
+      "source": "/-- The norm is the sum of the 32 coordinate squares. -/\nprivate def squareSum (R : Type*) [CommRing R] (u : Fin 32 → R) : R :=\n  ∑ i, u i * u i",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012520.lean#L30",
+      "used_by": [
+        "Circuits.C012520.program"
+      ],
+      "uses": []
     },
     "_private.Circuits.C012633.0.Circuits.C012633.negativeRows": {
       "display_name": "Circuits.C012633.negativeRows",
@@ -7779,7 +8675,7 @@
       "sha256": "b5a2f59b69b677602805d682296dbaccecfb054e03f8f6e52bca54ece174ecf9",
       "signature": "Circuits.C012633.negativeRows✝ : Fin 32 → ℕ",
       "source": "/-- Bit j in row i is set when the product of coordinates i and j has negative sign. -/\nprivate def negativeRows : Fin 32 → ℕ :=\n  ![0, 1771476586, 3275504838, 2774162092,\n    267448350, 1437248116, 2573625048, 869059762,\n    4278190590, 1785370516, 3334880568, 2896976722,\n    505344480, 1953803146, 3638060838, 2998062412,\n    131070, 1771530644, 3275604792, 2774246738,\n    267456480, 1437291914, 2573703462, 869086028,\n    4278320640, 1785423978, 3334980294, 2897061036,\n    505351710, 1953846388, 3638139096, 2998088370]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012633.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012633.lean#L20",
       "used_by": [
         "_private.Circuits.C012633.0.Circuits.C012633.twist"
       ],
@@ -7858,7 +8754,7 @@
       "sha256": "a56bbf42857698a401e97deba54af296905263d4f307ea61d8c0dff70714d5e6",
       "signature": "Circuits.C012633.twist✝ (i j : Fin 32) : ℤ",
       "source": "private def twist (i j : Fin 32) : ℤ :=\n  if (negativeRows i).testBit j.val then -1 else 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012633.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012633.lean#L31",
       "used_by": [
         "Circuits.C012633.program"
       ],
@@ -7903,7 +8799,7 @@
       "sha256": "566643027a49c897b8879406c87936b4e5cbcecbf78990358fb5656e16708599",
       "signature": "Circuits.C012639.negativeRows✝ : Fin 32 → ℕ",
       "source": "/-- Bit j in row i is set when the product of coordinates i and j has negative sign. -/\nprivate def negativeRows : Fin 32 → ℕ :=\n  ![0, 1771476586, 3275504838, 2774162092,\n    267448350, 1437248116, 2573625048, 869059762,\n    4278190590, 1785370516, 3334880568, 2896976722,\n    505344480, 1953803146, 3638060838, 2998062412,\n    131070, 1771530644, 3275604792, 2774246738,\n    267456480, 1437291914, 2573703462, 869086028,\n    4278320640, 1785423978, 3334980294, 2897061036,\n    505351710, 1953846388, 3638139096, 2998088370]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012639.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012639.lean#L20",
       "used_by": [
         "_private.Circuits.C012639.0.Circuits.C012639.twist"
       ],
@@ -7982,7 +8878,7 @@
       "sha256": "b59467f82222d24e03add42846b2bf202fea1590d805206449616bc2653b457d",
       "signature": "Circuits.C012639.twist✝ (i j : Fin 32) : ℤ",
       "source": "private def twist (i j : Fin 32) : ℤ :=\n  if (negativeRows i).testBit j.val then -1 else 1",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012639.lean#L31",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012639.lean#L31",
       "used_by": [
         "Circuits.C012639.program"
       ],
@@ -8003,7 +8899,7 @@
       "private": false,
       "signature": "Catalogue.CayleyDicksonAlgebras.mul_self_eq.{u_1} {n : ℕ} {R : Type u_1} [CommRing R]\n  (x : Catalogue.CayleyDicksonAlgebras n R) :\n  x * x = (2 * x ⟨0, ⋯⟩) • x - (∑ i, x i ^ 2) • (Catalogue.CayleyDicksonAlgebras.basis n R) ⟨0, ⋯⟩",
       "source": "/-- Every element of `A_n` satisfies `x x = 2x_0 x - N(x) e_0` with `N(x) := ∑ i, x_i^2`. -/\ntheorem mul_self_eq {n : ℕ} {R : Type*} [CommRing R] (x : CayleyDicksonAlgebras n R) :\n    x * x = (2 * x ⟨0, Nat.two_pow_pos n⟩) • x -\n      (∑ i, x i ^ 2) • basis n R ⟨0, Nat.two_pow_pos n⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Properties/Families/CayleyDicksonAlgebras.lean#L71"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Properties/Families/CayleyDicksonAlgebras.lean#L71"
     },
     "Catalogue.Hypercomplex.diagonalMap_repr": {
       "display_name": "Catalogue.Hypercomplex.diagonalMap_repr",
@@ -8015,7 +8911,7 @@
       "private": false,
       "signature": "Catalogue.Hypercomplex.diagonalMap_repr.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {ι : Type u_3} [CommRing R]\n  [AddCommGroup A] [_root_.Module R A] [Fintype ι] (b : Module.Basis ι R A) (s : ι → R) (x : A) (a : ι) :\n  (b.repr ((Catalogue.Hypercomplex.diagonalMap b s) x)) a = s a * (b.repr x) a",
       "source": "/-- The coordinate `a` of `diagonalMap b s x` is `s a` times that of `x`. -/\ntheorem diagonalMap_repr {R A ι : Type*} [CommRing R] [AddCommGroup A] [Module R A] [Fintype ι]\n    (b : Basis ι R A) (s : ι → R) (x : A) (a : ι) :\n    b.repr (diagonalMap b s x) a = s a * b.repr x a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/Hypercomplex.lean#L51"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/Hypercomplex.lean#L51"
     },
     "Catalogue.StructAlg.basis_apply": {
       "display_name": "Catalogue.StructAlg.basis_apply",
@@ -8027,7 +8923,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.basis_apply.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (i k : Fin d) : Catalogue.StructAlg.basis i k = if i = k then 1 else 0",
       "source": "/-- The `i`-th standard basis element has coordinate `1` at `i` and `0` elsewhere. -/\ntheorem basis_apply (i k : Fin d) : (basis : Basis (Fin d) R (StructAlg R T)) i k =\n    if i = k then 1 else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L122"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L122"
     },
     "Catalogue.StructAlg.basis_repr": {
       "display_name": "Catalogue.StructAlg.basis_repr",
@@ -8039,7 +8935,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.basis_repr.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) (k : Fin d) : (Catalogue.StructAlg.basis.repr x) k = x k",
       "source": "/-- The coordinates in the standard basis are the entries. -/\n@[simp] theorem basis_repr (x : StructAlg R T) (k : Fin d) : basis.repr x k = x k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L119"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L119"
     },
     "Catalogue.StructAlg.instIsScalarTower": {
       "display_name": "Catalogue.StructAlg.instIsScalarTower",
@@ -8051,7 +8947,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instIsScalarTower.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  IsScalarTower R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the left factor of a product. -/\ninstance : IsScalarTower R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L94"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L94"
     },
     "Catalogue.StructAlg.instSMulCommClass": {
       "display_name": "Catalogue.StructAlg.instSMulCommClass",
@@ -8063,7 +8959,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instSMulCommClass.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  SMulCommClass R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the right factor of a product. -/\ninstance : SMulCommClass R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L100"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L100"
     },
     "Catalogue.StructAlg.mul_apply": {
       "display_name": "Catalogue.StructAlg.mul_apply",
@@ -8075,7 +8971,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.mul_apply.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y : Catalogue.StructAlg R T) (k : Fin d) : (x * y) k = ∑ i, ∑ j, T i j k * x i * y j",
       "source": "/-- Coordinates of a product: `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ntheorem mul_apply (x y : StructAlg R T) (k : Fin d) :\n    (x * y) k = ∑ i, ∑ j, T i j k * x i * y j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L64"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L64"
     },
     "Catalogue.StructAlg.smul_apply": {
       "display_name": "Catalogue.StructAlg.smul_apply",
@@ -8087,7 +8983,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.smul_apply.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} (r : R)\n  (x : Catalogue.StructAlg R T) (k : Fin d) : (r • x) k = r * x k",
       "source": "/-- Coordinates of a scalar multiple. -/\n@[simp] theorem smul_apply (r : R) (x : StructAlg R T) (k : Fin d) : (r • x) k = r * x k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L61"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L61"
     },
     "Catalogue.StructAlg.structureTensor_basis": {
       "display_name": "Catalogue.StructAlg.structureTensor_basis",
@@ -8099,7 +8995,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.structureTensor_basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  OpenTanuki.structureTensor Catalogue.StructAlg.basis = T",
       "source": "/-- The structure tensor of `StructAlg R T` in its standard basis is `T`. -/\ntheorem structureTensor_basis : structureTensor (basis : Basis (Fin d) R (StructAlg R T)) = T",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L141"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L141"
     },
     "Catalogue.StructAlg.sub_apply": {
       "display_name": "Catalogue.StructAlg.sub_apply",
@@ -8111,7 +9007,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.sub_apply.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y : Catalogue.StructAlg R T) (k : Fin d) : (x - y) k = x k - y k",
       "source": "/-- Coordinates of a difference. -/\n@[simp] theorem sub_apply (x y : StructAlg R T) (k : Fin d) : (x - y) k = x k - y k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L58"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L58"
     },
     "Catalogue.cdSign_anticomm": {
       "display_name": "Catalogue.cdSign_anticomm",
@@ -8123,7 +9019,7 @@
       "private": false,
       "signature": "Catalogue.cdSign_anticomm (n i j : ℕ) :\n  0 < i → 0 < j → i ≠ j → i < 2 ^ n → j < 2 ^ n → OpenTanuki.cdSign n i j = -OpenTanuki.cdSign n j i",
       "source": "/-- Distinct basis elements other than `e_0` anticommute. -/\ntheorem cdSign_anticomm : ∀ (n i j : ℕ), 0 < i → 0 < j → i ≠ j → i < 2 ^ n → j < 2 ^ n →\n    cdSign n i j = -cdSign n j i",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L145"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L145"
     },
     "Catalogue.cdSign_zero": {
       "display_name": "Catalogue.cdSign_zero",
@@ -8135,7 +9031,7 @@
       "private": false,
       "signature": "Catalogue.cdSign_zero (n : ℕ) : (∀ (j : ℕ), OpenTanuki.cdSign n 0 j = 1) ∧ ∀ (i : ℕ), OpenTanuki.cdSign n i 0 = 1",
       "source": "/-- Products with `e_0` on either side have the sign `1`. -/\ntheorem cdSign_zero : ∀ n : ℕ, (∀ j, cdSign n 0 j = 1) ∧ (∀ i, cdSign n i 0 = 1)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CayleyDicksonAlgebras.lean#L120"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CayleyDicksonAlgebras.lean#L120"
     },
     "Circuits.eval_diagonalPolynomial_sum": {
       "display_name": "Circuits.eval_diagonalPolynomial_sum",
@@ -8147,7 +9043,7 @@
       "private": false,
       "signature": "Circuits.eval_diagonalPolynomial_sum.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {m k : ℕ} {M : Type u_2} {P : Type u_3}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup P] [_root_.Module R P] (bM : Module.Basis (Fin m) R M)\n  (bP : Module.Basis (Fin k) R P) (f : M →ₗ[R] M →ₗ[R] P) (x : Fin m → R) (o : Fin k) :\n  (MvPolynomial.eval x) (Catalogue.diagonalPolynomial bM bP f o) = (bP.repr ((f (∑ i, x i • bM i)) (∑ i, x i • bM i))) o",
       "source": "/-- The polynomial `diagonalPolynomial bM bP f o` evaluated at `x` is coordinate `o` of `f X X`\nfor `X := ∑ i, x i • bM i`. -/\ntheorem eval_diagonalPolynomial_sum {m k : ℕ} {M P : Type*} [AddCommGroup M] [Module R M]\n    [AddCommGroup P] [Module R P] (bM : Basis (Fin m) R M) (bP : Basis (Fin k) R P)\n    (f : M →ₗ[R] M →ₗ[R] P) (x : Fin m → R) (o : Fin k) :\n    eval x (diagonalPolynomial bM bP f o) = bP.repr (f (∑ i, x i • bM i) (∑ i, x i • bM i)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Hypercomplex.lean#L43"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/Hypercomplex.lean#L43"
     },
     "Circuits.repr_mul_eq_structureTensor": {
       "display_name": "Circuits.repr_mul_eq_structureTensor",
@@ -8159,7 +9055,7 @@
       "private": false,
       "signature": "Circuits.repr_mul_eq_structureTensor.{u_1, u_2} {R : Type u_1} [CommRing R] {A : Type u_2} [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A] {d : ℕ} (b : Module.Basis (Fin d) R A) (u v : A)\n  (k : Fin d) : (b.repr (u * v)) k = ∑ i, ∑ j, (b.repr u) i * (b.repr v) j * OpenTanuki.structureTensor b i j k",
       "source": "/-- Coordinate `k` of a product `u * v` in a basis `b` is `∑ i j, u_i v_j c_ijk`, where `u_i` and\n`v_j` are the coordinates of the factors and `c_ijk := structureTensor b i j k` those of the\nproduct `b i * b j`. -/\ntheorem repr_mul_eq_structureTensor {A : Type*} [NonUnitalNonAssocRing A] [Module R A]\n    [IsScalarTower R A A] [SMulCommClass R A A] {d : ℕ} (b : Basis (Fin d) R A) (u v : A) (k : Fin d) :\n    b.repr (u * v) k = ∑ i, ∑ j, b.repr u i * b.repr v j * structureTensor b i j k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/General.lean#L34"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/General.lean#L34"
     },
     "Circuits.structAlg_sum_smul_basis": {
       "display_name": "Circuits.structAlg_sum_smul_basis",
@@ -8171,7 +9067,7 @@
       "private": false,
       "signature": "Circuits.structAlg_sum_smul_basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Fin d → R) : ∑ i, x i • Catalogue.StructAlg.basis i = Catalogue.StructAlg.equivFun.symm x",
       "source": "/-- In an algebra given by structure constants, `∑ i, x i • e_i` over the standard basis `e` is\nthe element with coordinate vector `x`. -/\ntheorem structAlg_sum_smul_basis (x : Fin d → R) :\n    ∑ i, x i • (StructAlg.basis : Basis (Fin d) R (StructAlg R T)) i =\n      StructAlg.equivFun.symm x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support.lean#L20"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support.lean#L20"
     },
     "_private.Circuits.C012441.0.Circuits.C012441.twist_eq": {
       "display_name": "Circuits.C012441.twist_eq",
@@ -8183,7 +9079,7 @@
       "private": true,
       "signature": "Circuits.C012441.twist_eq✝ (i j : Fin 32) : OpenTanuki.cdSign 5 ↑i ↑j = Circuits.C012441.twist✝ i j",
       "source": "private theorem twist_eq : ∀ i j : Fin 32, OpenTanuki.cdSign 5 i.val j.val = twist i j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012441.lean#L36"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012441.lean#L36"
     },
     "_private.Circuits.C012509.0.Circuits.C012509.twist_eq": {
       "display_name": "Circuits.C012509.twist_eq",
@@ -8195,7 +9091,7 @@
       "private": true,
       "signature": "Circuits.C012509.twist_eq✝ (i j : Fin 32) : OpenTanuki.cdSign 5 ↑i ↑j = Circuits.C012509.twist✝ i j",
       "source": "private theorem twist_eq : ∀ i j : Fin 32, OpenTanuki.cdSign 5 i.val j.val = twist i j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012509.lean#L36"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012509.lean#L36"
     },
     "_private.Circuits.C012633.0.Circuits.C012633.twist_eq": {
       "display_name": "Circuits.C012633.twist_eq",
@@ -8207,7 +9103,7 @@
       "private": true,
       "signature": "Circuits.C012633.twist_eq✝ (i j : Fin 32) : OpenTanuki.cdSign 5 ↑i ↑j = Circuits.C012633.twist✝ i j",
       "source": "private theorem twist_eq : ∀ i j : Fin 32, OpenTanuki.cdSign 5 i.val j.val = twist i j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012633.lean#L36"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012633.lean#L36"
     },
     "_private.Circuits.C012639.0.Circuits.C012639.twist_eq": {
       "display_name": "Circuits.C012639.twist_eq",
@@ -8219,7 +9115,7 @@
       "private": true,
       "signature": "Circuits.C012639.twist_eq✝ (i j : Fin 32) : OpenTanuki.cdSign 5 ↑i ↑j = Circuits.C012639.twist✝ i j",
       "source": "private theorem twist_eq : ∀ i j : Fin 32, OpenTanuki.cdSign 5 i.val j.val = twist i j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012639.lean#L36"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012639.lean#L36"
     }
   },
   "nodes": [
@@ -8542,6 +9438,49 @@
       "witness": "Circuits.C012509.correct",
       "witness_module": "Circuits.C012509",
       "witness_type": "∀ (R : Type u_1) [inst : CommRing.{u_1} R] (x y z : Fin 32 → R) (k : Fin 32),\n  Eq.{u_1 + 1} (Circuits.C012509.program.{u_1} R x y z k)\n    (((Module.Basis.repr.{0, u_1, u_1} (Catalogue.Trigintaduonions.basis.{u_1} R))\n        ((((Catalogue.trigintaduonionAssociator.{u_1} R)\n              (∑ i, HSMul.hSMul.{u_1, u_1, u_1} (x i) ((Catalogue.Trigintaduonions.basis.{u_1} R) i)))\n            (∑ i, HSMul.hSMul.{u_1, u_1, u_1} (y i) ((Catalogue.Trigintaduonions.basis.{u_1} R) i)))\n          (∑ i, HSMul.hSMul.{u_1, u_1, u_1} (z i) ((Catalogue.Trigintaduonions.basis.{u_1} R) i))))\n      k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012520",
+        "R021471"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012520",
+      "informal": "Let $F$ be a field. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_1, \\dots, x_{32})$ of rational functions, outputs the coordinates of $N(x)^{-1}\\bar{x}$, where $x$ is the trigintaduonion over $F(x_1, \\dots, x_{32})$ with coordinates $x_1, \\dots, x_{32}$ in the basis $e_0, \\dots, e_{31}$, $\\bar{x}$ is its conjugate, and $N(x) \\coloneqq \\sum_i x_i^2$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.cayleyDicksonInverse",
+        "Catalogue.trigintaduonionInverse",
+        "Circuits.C012520.correct",
+        "Circuits.C012520.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars",
+        "_private.Circuits.C012520.0.Circuits.C012520.squareSum"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012520.lean"
+        }
+      ],
+      "statement": "Circuits.C012520.correct",
+      "statement_declaration": "Circuits.C012520.correct",
+      "statement_module": "Circuits.C012520",
+      "statement_sha256": "352ed4f82717671257df6f82b3090541c7365615a109d5f5768c2877ef891d7c",
+      "statement_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 32),\n  Eq.{u_1 + 1}\n    (Circuits.C012520.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 32 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 32 R) k)\n    (Catalogue.trigintaduonionInverse.{u_1} R k)",
+      "status": "proved",
+      "title": "Trigintaduonion inverse with 64 products",
+      "witness": "Circuits.C012520.correct",
+      "witness_module": "Circuits.C012520",
+      "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 32),\n  Eq.{u_1 + 1}\n    (Circuits.C012520.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 32 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 32 R) k)\n    (Catalogue.trigintaduonionInverse.{u_1} R k)"
     },
     {
       "axioms": [

@@ -8,17 +8,18 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "b1b88c5779281b7f9f457270e97cbe2a6278ce715e16739006e2ed5aa2a8f4d5",
+    "manifest_sha256": "2f894d0eb94ea5fb0ce596095742c4981cebf24fb0784b183f51941cd99640ad",
     "modules": [
       "Circuits.C012335",
       "Circuits.C012338",
       "Circuits.C012362",
       "Circuits.C012406",
       "Circuits.C012411",
+      "Circuits.C012467",
       "Circuits.C012535",
       "Circuits.C012658"
     ],
@@ -86,7 +87,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -111,6 +112,7 @@
       "Circuits.C012362": "fd7e9ac91c556f34388789ef48087f82152166adb96b77602841a864a028d66d",
       "Circuits.C012406": "417826a77d4912b5a0c2f52909e3884909d70c0d460a47d4a3bf028c9f9d4a01",
       "Circuits.C012411": "6eaf2e7990215f921888dc21ac2d29f9221e140433ae2e52df815f816c1c91db",
+      "Circuits.C012467": "38bbb98d4750d09f3d9e850709f6a58f73db7163c06324d054b3197206c9d3c0",
       "Circuits.C012535": "2daa457a9e2356c68a7dfec813c107e72394aa7f14774e4ee467d134ead7c3dd",
       "Circuits.C012658": "92fb3b7f4b251ec249658941cefead72d27db270acfb6ab9a4f54782595ea986",
       "Circuits.Support": "bc5b0eb1292f20c3d4cf883c30ca54896d527703c5caa3d41eeba6c2880a940e",
@@ -256,7 +258,7 @@
       "sha256": "b1dfd924c19f3f01ff775eb83424dad3e50244ed337d571582192a3795f3315c",
       "signature": "Catalogue.JordanAlgebrasSymmetricMatrices.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] : Type u_1",
       "source": "/-- The Jordan algebra `Sym_n(F)^+` of the symmetric `n × n` matrices over a field `F` with the\nsymmetrized product `X ∘ Y := (XY + YX) / 2`. -/\nabbrev JordanAlgebrasSymmetricMatrices (n : ℕ) (F : Type*) [Field F]\n    [Invertible (2 : F)] : Type _ :=\n  StructAlg F (JordanAlgebrasSymmetricMatrices.tensor n F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L52",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L52",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.basis",
         "Catalogue.symmetricMatrixJordanAssociator",
@@ -420,7 +422,7 @@
       "sha256": "007df8e96600af114296e634dca91ec504c881c4c377b1322056af2772d00cc7",
       "signature": "Catalogue.JordanAlgebrasSymmetricMatrices.basis.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Module.Basis (Fin (n * (n + 1) / 2)) F (Catalogue.JordanAlgebrasSymmetricMatrices n F)",
       "source": "/-- The basis `E_11, …, E_nn`, then `E_ij + E_ji` for `i < j` in lexicographic order, of\n`Sym_n(F)^+`. -/\nnoncomputable def JordanAlgebrasSymmetricMatrices.basis (n : ℕ) (F : Type*) [Field F]\n    [Invertible (2 : F)] :\n    Basis (Fin (n * (n + 1) / 2)) F (JordanAlgebrasSymmetricMatrices n F) :=\n  StructAlg.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L58",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L58",
       "used_by": [
         "Catalogue.symmetricMatrixJordanQuadraticRepresentation",
         "Catalogue.symmetricMatrixJordanSquaring",
@@ -510,7 +512,7 @@
       "sha256": "7b83f2418d0d06cf8c35ae24412a504fd7f828be066dd7d6b5310d0c9c8d7761",
       "signature": "Catalogue.JordanAlgebrasSymmetricMatrices.basisMatrix.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] (a : ℕ) :\n  Matrix (Fin n) (Fin n) R",
       "source": "/-- The basis element with index `a` of `Sym_n(R)^+`: `E_ii` for `a = i < n`, and `E_ij + E_ji` for\nthe `(a - n)`-th pair `i < j`. -/\ndef basisMatrix (n : ℕ) (R : Type*) [CommRing R] (a : ℕ) : Matrix (Fin n) (Fin n) R :=\n  hermitianBasisMatrix n (fun _ => 1) id a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L27",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L27",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.tensor",
         "Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix"
@@ -560,12 +562,231 @@
       "sha256": "d924c8abfff4b381beb2321cc92897594072175ed672ee72ab044ec9b081fb77",
       "signature": "Catalogue.JordanAlgebrasSymmetricMatrices.coord.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] (c : ℕ)\n  (M : Matrix (Fin n) (Fin n) R) : R",
       "source": "/-- The coordinate with index `c` of a symmetric matrix `M`: its entry `M_ii` for `c = i < n`, and\nits entry `M_ij` for the `(c - n)`-th pair `i < j`. -/\ndef coord (n : ℕ) (R : Type*) [CommRing R] (c : ℕ) (M : Matrix (Fin n) (Fin n) R) : R :=\n  hermitianCoord n (fun _ r => r) c M",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L32",
       "used_by": [
+        "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf",
         "Catalogue.JordanAlgebrasSymmetricMatrices.tensor"
       ],
       "uses": [
         "Catalogue.hermitianCoord"
+      ]
+    },
+    "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf": {
+      "display_name": "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf",
+      "doc": "The coordinates of the inverse `det(X)⁻¹ adj(X)` of the symmetric matrix `X` with coordinates\n`x`\nover a field `K`. ",
+      "external": [
+        {
+          "name": "CommGroupWithZero.toDivisionCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvOneMonoid.toInvOneClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionCommMonoid.toDivisionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionMonoid.toDivInvOneMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin.val",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSMul.hSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Inv.inv",
+          "origin": "lean"
+        },
+        {
+          "name": "InvOneClass.toInv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearMap.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.adjugate",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.det",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.smul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommGroupWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDecidableEqFin",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instSMulOfMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 116,
+      "module": "Catalogue.JordanAlgebrasSymmetricMatrices",
+      "name": "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf",
+      "private": false,
+      "sha256": "a95724c2bccdd86e3263f6b0dd1143f0bd4c6f6203764699f7c13d8d57ace573",
+      "signature": "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf.{u_1} (n : ℕ) (K : Type u_1) [Field K]\n  (x : Fin (n * (n + 1) / 2) → K) : Fin (n * (n + 1) / 2) → K",
+      "source": "/-- The coordinates of the inverse `det(X)⁻¹ adj(X)` of the symmetric matrix `X` with coordinates\n`x`\nover a field `K`. -/\nnoncomputable def JordanAlgebrasSymmetricMatrices.inverseOf (n : ℕ) (K : Type*) [Field K]\n    (x : Fin (n * (n + 1) / 2) → K) : Fin (n * (n + 1) / 2) → K :=\n  let X := JordanAlgebrasSymmetricMatrices.toMatrix n K x\n  fun c => JordanAlgebrasSymmetricMatrices.coord n K c (X.det⁻¹ • X.adjugate)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L116",
+      "used_by": [
+        "Catalogue.symmetricMatrixJordanInverse"
+      ],
+      "uses": [
+        "Catalogue.JordanAlgebrasSymmetricMatrices.coord",
+        "Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix"
       ]
     },
     "Catalogue.JordanAlgebrasSymmetricMatrices.tensor": {
@@ -753,12 +974,13 @@
       "sha256": "19aff40566a4128fb3bfc48d885da84451cf4b04b7b40f19d77bb264975acb3a",
       "signature": "Catalogue.JordanAlgebrasSymmetricMatrices.tensor.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  OpenTanuki.Tensor (n * (n + 1) / 2) (n * (n + 1) / 2) (n * (n + 1) / 2) F",
       "source": "/-- The structure constants of `Sym_n(F)^+` in its basis: the coordinates of\n`E_a ∘ E_b = (E_a E_b + E_b E_a) / 2`. -/\ndef tensor (n : ℕ) (F : Type*) [Field F] [Invertible (2 : F)] :\n    Tensor (n * (n + 1) / 2) (n * (n + 1) / 2) (n * (n + 1) / 2) F :=\n  fun a b c => coord n F c (⅟(2 : F) •\n    (basisMatrix n F a * basisMatrix n F b + basisMatrix n F b * basisMatrix n F a))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L43",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices",
         "Catalogue.JordanAlgebrasSymmetricMatrices.basis",
         "Catalogue.symmetricMatrixJordanAssociator",
         "Catalogue.symmetricMatrixJordanDeterminant",
+        "Catalogue.symmetricMatrixJordanInverse",
         "Catalogue.symmetricMatrixJordanProduct",
         "Catalogue.symmetricMatrixJordanQuadraticRepresentation",
         "Catalogue.symmetricMatrixJordanSquaring",
@@ -904,8 +1126,9 @@
       "sha256": "396a9de7cc93647268762babc485214f4378ed908000dc2e42c34ca6cc3d5a65",
       "signature": "Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  (Fin (n * (n + 1) / 2) → R) →ₗ[R] Matrix (Fin n) (Fin n) R",
       "source": "/-- The symmetric matrix `∑ a, x a • E_a` with coordinates `x` in the basis of `Sym_n(R)^+`, over a\ncommutative ring `R`. -/\nnoncomputable def toMatrix (n : ℕ) (R : Type*) [CommRing R] :\n    (Fin (n * (n + 1) / 2) → R) →ₗ[R] Matrix (Fin n) (Fin n) R :=\n  Fintype.linearCombination R fun a => basisMatrix n R a",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L37",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L37",
       "used_by": [
+        "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf",
         "Catalogue.symmetricMatrixJordanDeterminant",
         "Catalogue.symmetricMatrixJordanTrace"
       ],
@@ -934,7 +1157,7 @@
       "sha256": "118e16c17b453352102798b61d683ca84d49c0f6f2acea4767c3e9617624ecf6",
       "signature": "Catalogue.StructAlg.{u_1} (R : Type u_1) {d : ℕ} (_T : OpenTanuki.Tensor d d d R) : Type u_1",
       "source": "/-- The algebra on `Fin d → R` whose product is given by the structure tensor `T`, so that\n`(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ndef StructAlg (R : Type*) {d : ℕ} (_T : Tensor d d d R) : Type _ := Fin d → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L32",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices",
         "Catalogue.StructAlg.basis",
@@ -1007,7 +1230,7 @@
       "sha256": "ca4ff0f6b3a21d769c47748d64f304c8a78e384dcea39db61807f2a2207b3b92",
       "signature": "Catalogue.StructAlg.basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Module.Basis (Fin d) R (Catalogue.StructAlg R T)",
       "source": "/-- The standard basis of `StructAlg R T`, whose `i`-th element has coordinate `1` at `i` and\n`0` elsewhere. -/\nnoncomputable def basis : Basis (Fin d) R (StructAlg R T) := Basis.ofEquivFun equivFun",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L115",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L115",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.basis"
       ],
@@ -1096,7 +1319,7 @@
       "sha256": "b4800eb961c22527b15aae9c53522a5af780325d5fdda23a4a5623089fd750e0",
       "signature": "Catalogue.StructAlg.equivFun.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Catalogue.StructAlg R T ≃ₗ[R] Fin d → R",
       "source": "/-- The coordinates of an element, a linear equivalence with `Fin d → R`. -/\ndef equivFun : StructAlg R T ≃ₗ[R] (Fin d → R) := LinearEquiv.refl R (Fin d → R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L106",
       "used_by": [
         "Catalogue.StructAlg.basis",
         "Catalogue.symmetricMatrixJordanTrace"
@@ -1325,7 +1548,7 @@
       "sha256": "6589669fe8758e7bf355e7b360b2300a862c483604bdb1359481b1724dd45e5f",
       "signature": "Catalogue.StructAlg.instAddCommGroup.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  AddCommGroup (Catalogue.StructAlg R T)",
       "source": "/-- The addition of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : AddCommGroup (StructAlg R T) := inferInstanceAs (AddCommGroup (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L40",
       "used_by": [
         "Catalogue.StructAlg.instModule",
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
@@ -1546,7 +1769,7 @@
       "sha256": "f40b3c2612e4902340bdcca92fb4f1bf4b502ca2e94d587e88ec2c878dc424c6",
       "signature": "Catalogue.StructAlg.instModule.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  _root_.Module R (Catalogue.StructAlg R T)",
       "source": "/-- The scalar multiplication of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : Module R (StructAlg R T) := inferInstanceAs (Module R (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L43",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.basis",
         "Catalogue.StructAlg.basis",
@@ -1597,7 +1820,7 @@
       "sha256": "6fead6fb27decf8edecec7a91fb0faab93243f195bfa135a3096a5e7a0d9b455",
       "signature": "Catalogue.StructAlg.instMul.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Mul (Catalogue.StructAlg R T)",
       "source": "/-- The product of `StructAlg R T`, `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ninstance : Mul (StructAlg R T) := ⟨fun x y => T.eval x y⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L46",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.symmetricMatrixJordanProduct",
@@ -1661,7 +1884,7 @@
       "sha256": "22f10c98fa25544f14ff0450ee94c9e6f2571d60a9252a20ac8ab0d97748b813",
       "signature": "Catalogue.StructAlg.instNonUnitalNonAssocRing.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  {T : OpenTanuki.Tensor d d d R} : NonUnitalNonAssocRing (Catalogue.StructAlg R T)",
       "source": "/-- The product given by a structure tensor is distributive, which makes `StructAlg R T` a\nnonunital, nonassociative ring. -/\ninstance : NonUnitalNonAssocRing (StructAlg R T) :=\n  { (inferInstance : AddCommGroup (StructAlg R T)) with\n    mul := (· * ·)\n    left_distrib := mul_add'\n    right_distrib := add_mul'\n    zero_mul := zero_mul'\n    mul_zero := mul_zero' }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L84",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L84",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.basis",
         "Catalogue.StructAlg.basis",
@@ -1933,7 +2156,7 @@
       "sha256": "d3ed6d30319122adb65377c239308ef7ef68233883d8a1e16b3c80bb54fd901a",
       "signature": "Catalogue.associatorMap.{u_1, u_2} (R : Type u_1) (A : Type u_2) [CommRing R] [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A",
       "source": "/-- The associator of an algebra `A`, the trilinear map `(x, y, z) ↦ (xy)z - x(yz)`. -/\nnoncomputable def associatorMap : A →ₗ[R] A →ₗ[R] A →ₗ[R] A :=\n  (LinearMap.mul R A).compr₂ (LinearMap.mul R A) -\n    (LinearMap.llcomp R A A A ∘ₗ LinearMap.mul R A).compl₂ (LinearMap.mul R A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/Associator.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/Associator.lean#L21",
       "used_by": [
         "Catalogue.symmetricMatrixJordanAssociator"
       ],
@@ -2132,7 +2355,7 @@
       "sha256": "8f36bb504191f8e7ef904407af71bd8d3f01fc6332b2072c8b5875f7171cbf4d",
       "signature": "Catalogue.diagonalPolynomial.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {m k : ℕ} {M : Type u_2} {P : Type u_3}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup P] [_root_.Module R P] (bM : Module.Basis (Fin m) R M)\n  (bP : Module.Basis (Fin k) R P) (f : M →ₗ[R] M →ₗ[R] P) : Fin k → MvPolynomial (Fin m) R",
       "source": "/-- The coordinates of `x ↦ f x x` in the basis `bP`, for a bilinear map `f`, as polynomials in\nthe coordinates `X i` of `x` in the basis `bM`. For the product of an algebra this is its\nsquaring map. -/\nnoncomputable def diagonalPolynomial (bM : Basis (Fin m) R M) (bP : Basis (Fin k) R P)\n    (f : M →ₗ[R] M →ₗ[R] P) : Fin k → MvPolynomial (Fin m) R :=\n  fun o => ∑ i, ∑ j, C (bilinearTensor bM bM bP f i j o) * X i * X j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L257",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L257",
       "used_by": [
         "Catalogue.symmetricMatrixJordanSquaring"
       ],
@@ -2213,7 +2436,7 @@
       "sha256": "17e02c93628e62c877fc5296e0768d4d6a8c91341e7f8892c521b5b89d841fc2",
       "signature": "Catalogue.hermitianBasisMatrix.{u_1} {D : Type u_1} [Zero D] (n : ℕ) (u : ℕ → D) (conj : D → D) (a : ℕ) :\n  Matrix (Fin n) (Fin n) D",
       "source": "/-- The basis element with index `a` of the Hermitian `n × n` matrices over an algebra `D` with\nunits `u t` (where `u 0 = 1`) and conjugation `conj`: the matrix `u_t E_ij + conj(u_t) E_ji` for the\nposition `(i, j, t) := hermitianPosition n a`, which is the matrix unit `E_ii` when `i = j`. -/\ndef hermitianBasisMatrix {D : Type*} [Zero D] (n : ℕ) (u : ℕ → D) (conj : D → D) (a : ℕ) :\n    Matrix (Fin n) (Fin n) D :=\n  fun i j =>\n    if (i : ℕ) = (hermitianPosition n a).1 ∧ (j : ℕ) = (hermitianPosition n a).2.1 then\n      u (hermitianPosition n a).2.2\n    else if (j : ℕ) = (hermitianPosition n a).1 ∧ (i : ℕ) = (hermitianPosition n a).2.1 then\n      conj (u (hermitianPosition n a).2.2)\n    else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L186",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L186",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.basisMatrix"
       ],
@@ -2322,7 +2545,7 @@
       "sha256": "2af4e74036ab21c58ac57f62d0b15a1286f3d4a50961edf44d724c02fa59d907",
       "signature": "Catalogue.hermitianCoord.{u_1, u_2} {D : Type u_1} {R : Type u_2} [AddCommMonoid R] (n : ℕ) (comp : ℕ → D → R) (a : ℕ)\n  (M : Matrix (Fin n) (Fin n) D) : R",
       "source": "/-- The coordinate with index `a` of a Hermitian matrix `M` over an algebra `D`: the component\n`comp t` of the entry of `M` at the position `(i, j, t) := hermitianPosition n a`, where `comp t`\nis the coefficient of the unit `u t`. -/\ndef hermitianCoord {D R : Type*} [AddCommMonoid R] (n : ℕ) (comp : ℕ → D → R) (a : ℕ)\n    (M : Matrix (Fin n) (Fin n) D) : R :=\n  ∑ i : Fin n, ∑ j : Fin n,\n    if (i : ℕ) = (hermitianPosition n a).1 ∧ (j : ℕ) = (hermitianPosition n a).2.1 then\n      comp (hermitianPosition n a).2.2 (M i j)\n    else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L198",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L198",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.coord"
       ],
@@ -2431,7 +2654,7 @@
       "sha256": "d539fc52adcfc47c088b2063cec4616c0e278f76e9229e60516e03a8474659e6",
       "signature": "Catalogue.hermitianPosition (n a : ℕ) : ℕ × ℕ × ℕ",
       "source": "/-- The row `i`, the column `j`, and the unit `t` of the basis element with index `a` of the\nHermitian `n × n` matrices over an algebra with units `u_0 = 1, u_1, …`: the indices `a < n` are\nthe diagonal matrix units `E_aa` (with `t = 0`), and the following indices run, for each unit\n`u_t` in turn, through the pairs `i < j` in lexicographic order, the element of a pair being\n`u_t E_ij + ū_t E_ji`. -/\ndef hermitianPosition (n a : ℕ) : ℕ × ℕ × ℕ :=\n  if a < n then (a, a, 0)\n  else\n    let p := (upperPairs n).getD ((a - n) % (upperPairs n).length) (0, 0)\n    (p.1, p.2, (a - n) / (upperPairs n).length)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L175",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L175",
       "used_by": [
         "Catalogue.hermitianBasisMatrix",
         "Catalogue.hermitianCoord"
@@ -2709,7 +2932,7 @@
       "sha256": "b7652d899e637a4f4108ad01afab5d8fc5758f99a12fedc0040cf436d5c8a31d",
       "signature": "Catalogue.jordanTripleMap.{u_1, u_2} (R : Type u_1) [CommRing R] (A : Type u_2) [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A",
       "source": "/-- The Jordan triple product `{x, y, z} := (xy)z + x(yz) - (xz)y` of an algebra `A` over `R`, a\ntrilinear map. -/\nnoncomputable def jordanTripleMap (R : Type*) [CommRing R] (A : Type*) [NonUnitalNonAssocRing A]\n    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A :=\n  (LinearMap.mul R A).compr₂ (LinearMap.mul R A) +\n    (LinearMap.llcomp R A A A).compl₁₂ (LinearMap.mul R A) (LinearMap.mul R A) -\n    (LinearMap.lflip : (A →ₗ[R] A →ₗ[R] A) ≃ₗ[R] _).toLinearMap ∘ₗ\n      (LinearMap.mul R A).compr₂ (LinearMap.mul R A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L33",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L33",
       "used_by": [
         "Catalogue.symmetricMatrixJordanTripleProduct"
       ],
@@ -2952,7 +3175,7 @@
       "sha256": "e3f4b6e60d2880d1d5f5e7bc65459412824116df2770e1c13f889f2c0008a5b7",
       "signature": "Catalogue.quadraticRepresentationPolynomial.{u_1, u_2} {R : Type u_1} [CommRing R] {A : Type u_2}\n  [NonUnitalNonAssocRing A] [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A] {d : ℕ}\n  (b : Module.Basis (Fin d) R A) : Fin d → MvPolynomial (Fin (d + d)) R",
       "source": "/-- The quadratic representation `U_x y := 2x(xy) - (xx)y` of an algebra with basis `b`: the\ncoordinates of `U_x y` in `b` as polynomials in the coordinates `X 0, …, X (d - 1)` of `x` and\n`X d, …, X (2d - 1)` of `y`. -/\nnoncomputable def quadraticRepresentationPolynomial (b : Basis (Fin d) R A) :\n    Fin d → MvPolynomial (Fin (d + d)) R :=\n  let T := structureTensor b\n  let x : Fin d → MvPolynomial (Fin (d + d)) R := fun i => X (Fin.castAdd d i)\n  let y : Fin d → MvPolynomial (Fin (d + d)) R := fun i => X (Fin.natAdd d i)\n  fun k => 2 * tensorPolyMul T x (tensorPolyMul T x y) k - tensorPolyMul T (tensorPolyMul T x x) y k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L62",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L62",
       "used_by": [
         "Catalogue.symmetricMatrixJordanQuadraticRepresentation"
       ],
@@ -3155,7 +3378,7 @@
       "sha256": "c876870822e618f10b89a97fe04f6d96c5d5fce9e9bb8c1de166d0780b3dcd33",
       "signature": "Catalogue.symmetricMatrixJordanAssociator.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n    Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n      Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F] Catalogue.JordanAlgebrasSymmetricMatrices n F",
       "source": "/-- The associator `(x, y, z) := (x ∘ y) ∘ z - x ∘ (y ∘ z)` of `Sym_n(F)^+`, a trilinear map. -/\nnoncomputable def symmetricMatrixJordanAssociator (n : ℕ) (F : Type*) [Field F]\n    [Invertible (2 : F)] :\n    JordanAlgebrasSymmetricMatrices n F →ₗ[F] JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n      JordanAlgebrasSymmetricMatrices n F →ₗ[F] JordanAlgebrasSymmetricMatrices n F :=\n  associatorMap F (JordanAlgebrasSymmetricMatrices n F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L79",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L79",
       "used_by": [
         "Circuits.C012362.correct"
       ],
@@ -3397,13 +3620,205 @@
       "sha256": "0df8ea756d9409757b5676f9be1363d696b02b9027b2d5248527119a2a2263d1",
       "signature": "Catalogue.symmetricMatrixJordanDeterminant.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Fin 1 → MvPolynomial (Fin (n * (n + 1) / 2)) F",
       "source": "/-- The determinant `det(x) := ∑_π sgn(π) ∏ i, x_{iπ(i)}` of a symmetric matrix `x` in\n`Sym_n(F)^+`, as a polynomial in the coordinates of `x`. -/\nnoncomputable def symmetricMatrixJordanDeterminant (n : ℕ) (F : Type*) [Field F]\n    [Invertible (2 : F)] :\n    Fin 1 → MvPolynomial (Fin (n * (n + 1) / 2)) F :=\n  fun _ => (JordanAlgebrasSymmetricMatrices.toMatrix n (MvPolynomial (Fin (n * (n + 1) / 2)) F)\n    fun a => X a).det",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L108",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L108",
       "used_by": [
         "Circuits.C012338.correct"
       ],
       "uses": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.tensor",
         "Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix"
+      ]
+    },
+    "Catalogue.symmetricMatrixJordanInverse": {
+      "display_name": "Catalogue.symmetricMatrixJordanInverse",
+      "doc": "The inverse `x⁻¹ := det(x)⁻¹ adj(x)` of a symmetric matrix `x` in `Sym_n(F)^+`, the matrix\ninverse: its coordinates as rational functions of the coordinates of `x` over a field `F`, the\nfunction `inverseOf` at the generic point. ",
+      "external": [
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Invertible",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "IsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAtLeastTwoHAddOfNat",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 124,
+      "module": "Catalogue.JordanAlgebrasSymmetricMatrices",
+      "name": "Catalogue.symmetricMatrixJordanInverse",
+      "private": false,
+      "sha256": "61fd4357d8aa3a3058fdf4c4fc9d4c93b22a255a9f9e60e83b41b69565491361",
+      "signature": "Catalogue.symmetricMatrixJordanInverse.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Fin (n * (n + 1) / 2) → OpenTanuki.StraightLine.Division.RatFun (n * (n + 1) / 2) F",
+      "source": "/-- The inverse `x⁻¹ := det(x)⁻¹ adj(x)` of a symmetric matrix `x` in `Sym_n(F)^+`, the matrix\ninverse: its coordinates as rational functions of the coordinates of `x` over a field `F`, the\nfunction `inverseOf` at the generic point. -/\nnoncomputable def symmetricMatrixJordanInverse (n : ℕ) (F : Type*) [Field F] [Invertible (2 : F)] :\n    Fin (n * (n + 1) / 2) → StraightLine.Division.RatFun (n * (n + 1) / 2) F :=\n  JordanAlgebrasSymmetricMatrices.inverseOf n _ (StraightLine.Division.vars (n * (n + 1) / 2) F)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L124",
+      "used_by": [
+        "Circuits.C012467.correct"
+      ],
+      "uses": [
+        "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf",
+        "Catalogue.JordanAlgebrasSymmetricMatrices.tensor",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
       ]
     },
     "Catalogue.symmetricMatrixJordanProduct": {
@@ -3647,7 +4062,7 @@
       "sha256": "94c1fc2ee84331c900b3d13cd981c405a4e22967a74e1c32d76e0a37373f1e70",
       "signature": "Catalogue.symmetricMatrixJordanProduct.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n    Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F] Catalogue.JordanAlgebrasSymmetricMatrices n F",
       "source": "/-- The Jordan product of `Sym_n(F)^+`, the bilinear map `(x, y) ↦ x ∘ y = (xy + yx) / 2`. -/\nnoncomputable def symmetricMatrixJordanProduct (n : ℕ) (F : Type*) [Field F] [Invertible (2 : F)] :\n    JordanAlgebrasSymmetricMatrices n F →ₗ[F] JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n      JordanAlgebrasSymmetricMatrices n F :=\n  LinearMap.mul F (JordanAlgebrasSymmetricMatrices n F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L65",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L65",
       "used_by": [
         "Catalogue.symmetricMatrixJordanAssociator",
         "Catalogue.symmetricMatrixJordanQuadraticRepresentation",
@@ -3802,7 +4217,7 @@
       "sha256": "6331b0196a77450865bf1c22e0db2d6b9058654ef9464e19082c640450c1dbc4",
       "signature": "Catalogue.symmetricMatrixJordanQuadraticRepresentation.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Fin (n * (n + 1) / 2) → MvPolynomial (Fin (n * (n + 1) / 2 + n * (n + 1) / 2)) F",
       "source": "/-- The quadratic representation `U_x y := 2x ∘ (x ∘ y) - x^2 ∘ y` of `Sym_n(F)^+`, which is `xyx`:\nthe coordinates of `U_x y` as polynomials in the coordinates of `x` and then of `y`. -/\nnoncomputable def symmetricMatrixJordanQuadraticRepresentation (n : ℕ) (F : Type*) [Field F]\n    [Invertible (2 : F)] :\n    Fin (n * (n + 1) / 2) → MvPolynomial (Fin (n * (n + 1) / 2 + n * (n + 1) / 2)) F :=\n  quadraticRepresentationPolynomial (JordanAlgebrasSymmetricMatrices.basis n F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L94",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L94",
       "used_by": [
         "Circuits.C012411.correct"
       ],
@@ -3961,7 +4376,7 @@
       "sha256": "0339aad573e01277f2fe6db03cb4650f89125cfb7a7a5de542a4ceb16737a973",
       "signature": "Catalogue.symmetricMatrixJordanSquaring.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Fin (n * (n + 1) / 2) → MvPolynomial (Fin (n * (n + 1) / 2)) F",
       "source": "/-- Squaring in `Sym_n(F)^+`, `x ↦ x^2 := x ∘ x`, which is the matrix square `xx`: the coordinates\nof `x^2` as polynomials in the coordinates of `x`. -/\nnoncomputable def symmetricMatrixJordanSquaring (n : ℕ) (F : Type*) [Field F] [Invertible (2 : F)] :\n    Fin (n * (n + 1) / 2) → MvPolynomial (Fin (n * (n + 1) / 2)) F :=\n  diagonalPolynomial (JordanAlgebrasSymmetricMatrices.basis n F)\n    (JordanAlgebrasSymmetricMatrices.basis n F)\n    (LinearMap.mul F (JordanAlgebrasSymmetricMatrices n F))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L71",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L71",
       "used_by": [
         "Circuits.C012658.correct"
       ],
@@ -4189,7 +4604,7 @@
       "sha256": "31a6c4a7cedb9856f9ec4316af58d014c0545137503789c25c6d44986b4b0539",
       "signature": "Catalogue.symmetricMatrixJordanTrace.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F] Fin 1 → F",
       "source": "/-- The trace `tr(x) := ∑ i, x_ii` of a symmetric matrix `x` in `Sym_n(F)^+`, the sum of its\ndiagonal entries, as a vector with one coordinate. -/\nnoncomputable def symmetricMatrixJordanTrace (n : ℕ) (F : Type*) [Field F] [Invertible (2 : F)] :\n    JordanAlgebrasSymmetricMatrices n F →ₗ[F] (Fin 1 → F) :=\n  LinearMap.pi fun _ => Matrix.traceLinearMap (Fin n) F F ∘ₗ\n    JordanAlgebrasSymmetricMatrices.toMatrix n F ∘ₗ StructAlg.equivFun.toLinearMap",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L101",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L101",
       "used_by": [
         "Circuits.C012535.correct"
       ],
@@ -4396,7 +4811,7 @@
       "sha256": "cd241ed9741e3b77c42bb54e9f3f98bf59a16a3830e2dec0ec65c1b1c86798db",
       "signature": "Catalogue.symmetricMatrixJordanTripleProduct.{u_1} (n : ℕ) (F : Type u_1) [Field F] [Invertible 2] :\n  Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n    Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n      Catalogue.JordanAlgebrasSymmetricMatrices n F →ₗ[F] Catalogue.JordanAlgebrasSymmetricMatrices n F",
       "source": "/-- The Jordan triple product `{x, y, z} := (x ∘ y) ∘ z + x ∘ (y ∘ z) - (x ∘ z) ∘ y` of\n`Sym_n(F)^+`, which is `(xyz + zyx) / 2`, a trilinear map. -/\nnoncomputable def symmetricMatrixJordanTripleProduct (n : ℕ) (F : Type*) [Field F]\n    [Invertible (2 : F)] :\n    JordanAlgebrasSymmetricMatrices n F →ₗ[F] JordanAlgebrasSymmetricMatrices n F →ₗ[F]\n      JordanAlgebrasSymmetricMatrices n F →ₗ[F] JordanAlgebrasSymmetricMatrices n F :=\n  jordanTripleMap F (JordanAlgebrasSymmetricMatrices n F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L86",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/JordanAlgebrasSymmetricMatrices.lean#L86",
       "used_by": [
         "Circuits.C012335.correct"
       ],
@@ -4526,7 +4941,7 @@
       "sha256": "350f81bfb65b31aea8994838a43a5333fd98d7d438914a7dcc5883ba8213d85a",
       "signature": "Catalogue.tensorPolyMul.{u_1, u_3} {R : Type u_1} [CommRing R] {d : ℕ} {σ : Type u_3} (T : OpenTanuki.Tensor d d d R)\n  (u v : Fin d → MvPolynomial σ R) : Fin d → MvPolynomial σ R",
       "source": "/-- The coordinates `k ↦ ∑ i j, T i j k * u i * v j` of the product of two elements with\ncoordinate vectors `u` and `v` in an algebra with structure tensor `T`, for coordinates that are\npolynomials. -/\nnoncomputable def tensorPolyMul {σ : Type*} (T : Tensor d d d R) (u v : Fin d → MvPolynomial σ R) :\n    Fin d → MvPolynomial σ R :=\n  fun k => ∑ i, ∑ j, C (T i j k) * u i * v j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L55",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L55",
       "used_by": [
         "Catalogue.quadraticRepresentationPolynomial"
       ],
@@ -4595,7 +5010,7 @@
       "sha256": "fbe6bbeac92a029b664693ed03ca151272392df375f8e79168062e8fa1ac5df1",
       "signature": "Catalogue.upperPairs (n : ℕ) : List (ℕ × ℕ)",
       "source": "/-- The pairs `(i, j)` with `i < j < n`, in lexicographic order. -/\ndef upperPairs (n : ℕ) : List (ℕ × ℕ) :=\n  (List.range n).flatMap fun i => ((List.range n).filter (i < ·)).map fun j => (i, j)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L171",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L171",
       "used_by": [
         "Catalogue.hermitianPosition"
       ],
@@ -4922,7 +5337,7 @@
       "sha256": "bae13cb6e932f32d96b65e039f6d197e9eaa1d80f5d297ba1de2d122e25abc37",
       "signature": "Circuits.C012335.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (x y z : Fin 6 → R) (k : Fin 6) :\n  Circuits.C012335.program R x y z k =\n    ((Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R).repr\n        ((((Catalogue.symmetricMatrixJordanTripleProduct 3 R)\n              (∑ i, x i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i))\n            (∑ i, y i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i))\n          (∑ i, z i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i)))\n      k",
       "source": "/-- Let `R` be a field in which `2` is invertible with `Invertible (2 : R)`, and let `x`, `y`, and\n`z` in `Fin 6 → R` be the coordinates of three elements of `JordanAlgebrasSymmetricMatrices 3 R` in\nthe basis `JordanAlgebrasSymmetricMatrices.basis 3 R`. Then output `k` of `program R x y z` is\ncoordinate `k` of the value of `symmetricMatrixJordanTripleProduct 3 R` at these inputs, in the\nbasis `JordanAlgebrasSymmetricMatrices.basis 3 R`. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (x y z : Fin 6 → R) (k : Fin 6) :\n    program R x y z k = (JordanAlgebrasSymmetricMatrices.basis 3 R).repr\n      (symmetricMatrixJordanTripleProduct 3 R\n        (∑ i, x i • JordanAlgebrasSymmetricMatrices.basis 3 R i)\n        (∑ i, y i • JordanAlgebrasSymmetricMatrices.basis 3 R i)\n        (∑ i, z i • JordanAlgebrasSymmetricMatrices.basis 3 R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012335.lean#L131",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012335.lean#L131",
       "used_by": [],
       "uses": [
         "Catalogue.JordanAlgebrasSymmetricMatrices",
@@ -5072,7 +5487,7 @@
       "sha256": "f7f55436dacc3d5b44f12ad66b74069a82f00c73a81f86870a2f67fb933e2998",
       "signature": "Circuits.C012335.program.{u_1} (R : Type u_1) [CommRing R] [Invertible 2] (x y z : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x5` are the entries of\n`x`, `y0`, ..., `y5` are those of `y`, and `z0`, ..., `z5` are those of `z`. Each further `let` is\none line of the circuit file, with `⅟p` in place of division by a prime `p`, and the result lists\nthe outputs `w36`, ..., `w71`. -/\ndef program (R : Type*) [CommRing R] [Invertible (2 : R)] (x y z : Fin 6 → R) : Fin 6 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let y0 := y 0\n  let y1 := y 1\n  let y2 := y 2\n  let y3 := y 3\n  let y4 := y 4\n  let y5 := y 5\n  let z0 := z 0\n  let z1 := z 1\n  let z2 := z 2\n  let z3 := z 3\n  let z4 := z 4\n  let z5 := z 5\n  let w0 := x0 * y0\n  let w1 := x3 * y3\n  let w2 := x4 * y4\n  let w3 := w0 + w1 + w2\n  let w4 := x0 * y3\n  let w5 := x3 * y1\n  let w6 := x4 * y5\n  let w7 := w4 + w5 + w6\n  let w8 := x0 * y4\n  let w9 := x3 * y5\n  let w10 := x4 * y2\n  let w11 := w8 + w9 + w10\n  let w12 := x3 * y0\n  let w13 := x1 * y3\n  let w14 := x5 * y4\n  let w15 := w12 + w13 + w14\n  let w16 := x1 * y1\n  let w17 := x5 * y5\n  let w18 := w1 + w16 + w17\n  let w19 := x3 * y4\n  let w20 := x1 * y5\n  let w21 := x5 * y2\n  let w22 := w19 + w20 + w21\n  let w23 := x4 * y0\n  let w24 := x5 * y3\n  let w25 := x2 * y4\n  let w26 := w23 + w24 + w25\n  let w27 := x4 * y3\n  let w28 := x5 * y1\n  let w29 := x2 * y5\n  let w30 := w27 + w28 + w29\n  let w31 := x2 * y2\n  let w32 := w2 + w17 + w31\n  let w33 := w3 * z0\n  let w34 := w7 * z3\n  let w35 := w11 * z4\n  let w36 := w33 + w34 + w35\n  let w37 := w3 * z3\n  let w38 := w7 * z1\n  let w39 := w11 * z5\n  let w40 := w37 + w38 + w39\n  let w41 := w3 * z4\n  let w42 := w7 * z5\n  let w43 := w11 * z2\n  let w44 := w41 + w42 + w43\n  let w45 := w15 * z0\n  let w46 := w18 * z3\n  let w47 := w22 * z4\n  let w48 := w45 + w46 + w47\n  let w49 := w15 * z3\n  let w50 := w18 * z1\n  let w51 := w22 * z5\n  let w52 := w49 + w50 + w51\n  let w53 := w15 * z4\n  let w54 := w18 * z5\n  let w55 := w22 * z2\n  let w56 := w53 + w54 + w55\n  let w57 := w26 * z0\n  let w58 := w30 * z3\n  let w59 := w32 * z4\n  let w60 := w57 + w58 + w59\n  let w61 := w26 * z3\n  let w62 := w30 * z1\n  let w63 := w32 * z5\n  let w64 := w61 + w62 + w63\n  let w65 := w26 * z4\n  let w66 := w30 * z5\n  let w67 := w32 * z2\n  let w68 := w65 + w66 + w67\n  let w69 := ⅟(2 : R) * w40 + ⅟(2 : R) * w48\n  let w70 := ⅟(2 : R) * w44 + ⅟(2 : R) * w60\n  let w71 := ⅟(2 : R) * w56 + ⅟(2 : R) * w64\n  ![w36, w52, w68, w69, w70, w71]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012335.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012335.lean#L23",
       "used_by": [
         "Circuits.C012335.correct"
       ],
@@ -5231,7 +5646,7 @@
       "sha256": "536fdea627cd77ce3a18893b9b9c8b76a2f97864e3e703dc4334915ad81b1b41",
       "signature": "Circuits.C012338.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (x : Fin 6 → R) (k : Fin 1) :\n  Circuits.C012338.program R x k = (MvPolynomial.eval x) (Catalogue.symmetricMatrixJordanDeterminant 3 R k)",
       "source": "/-- Let `R` be a field with `Invertible (2 : R)`, and let `x` in `Fin 6 → R` be the coordinates of\nan element of `JordanAlgebrasSymmetricMatrices 3 R` in the basis\n`JordanAlgebrasSymmetricMatrices.basis R`. Then output `k` of `program R x` is the polynomial\n`symmetricMatrixJordanDeterminant 3 R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (x : Fin 6 → R) (k : Fin 1) :\n    program R x k = eval x (symmetricMatrixJordanDeterminant 3 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012338.lean#L67",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012338.lean#L67",
       "used_by": [],
       "uses": [
         "Catalogue.symmetricMatrixJordanDeterminant",
@@ -5359,7 +5774,7 @@
       "sha256": "034338df27af094aa2d2c7289fe727adca9f72ca141caa17fe87e7f9cf5409c1",
       "signature": "Circuits.C012338.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 6 → R) : Fin 1 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x5` are the entries of\n`x`. Each further `let` is one line of the circuit file, and the result lists the outputs `w12`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 6 → R) : Fin 1 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let w0 := x1 * x2\n  let w1 := x5 * x5\n  let w2 := w0 - w1\n  let w3 := x3 * x2\n  let w4 := x5 * x4\n  let w5 := w4 - w3\n  let w6 := x3 * x5\n  let w7 := x1 * x4\n  let w8 := w6 - w7\n  let w9 := x0 * w2\n  let w10 := x3 * w5\n  let w11 := x4 * w8\n  let w12 := w9 + w10 + w11\n  ![w12]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012338.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012338.lean#L32",
       "used_by": [
         "Circuits.C012338.correct"
       ],
@@ -5686,7 +6101,7 @@
       "sha256": "91fc03434b31dfe3e190f0447a1183287d168e42f00978504e6daba7817206d6",
       "signature": "Circuits.C012362.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (x y z : Fin 6 → R) (k : Fin 6) :\n  Circuits.C012362.program R x y z k =\n    ((Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R).repr\n        ((((Catalogue.symmetricMatrixJordanAssociator 3 R)\n              (∑ i, x i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i))\n            (∑ i, y i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i))\n          (∑ i, z i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i)))\n      k",
       "source": "/-- Let `R` be a field in which `2` is invertible with `Invertible (2 : R)`, and let `x`, `y`, and\n`z` in `Fin 6 → R` be the coordinates of three elements of `JordanAlgebrasSymmetricMatrices 3 R` in\nthe basis `JordanAlgebrasSymmetricMatrices.basis 3 R`. Then output `k` of `program R x y z` is\ncoordinate `k` of the value of `symmetricMatrixJordanAssociator 3 R` at these inputs, in the basis\n`JordanAlgebrasSymmetricMatrices.basis 3 R`. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (x y z : Fin 6 → R) (k : Fin 6) :\n    program R x y z k = (JordanAlgebrasSymmetricMatrices.basis 3 R).repr\n      (symmetricMatrixJordanAssociator 3 R\n        (∑ i, x i • JordanAlgebrasSymmetricMatrices.basis 3 R i)\n        (∑ i, y i • JordanAlgebrasSymmetricMatrices.basis 3 R i)\n        (∑ i, z i • JordanAlgebrasSymmetricMatrices.basis 3 R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012362.lean#L197",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012362.lean#L197",
       "used_by": [],
       "uses": [
         "Catalogue.JordanAlgebrasSymmetricMatrices",
@@ -5856,7 +6271,7 @@
       "sha256": "75a8707f5c01e12eea4c09c3054757a6f11d8af1e9a93e714f5021e96dd32523",
       "signature": "Circuits.C012362.program.{u_1} (R : Type u_1) [CommRing R] [Invertible 2] (x y z : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x5` are the entries of\n`x`, `y0`, ..., `y5` are those of `y`, and `z0`, ..., `z5` are those of `z`. Each further `let` is\none line of the circuit file, with `⅟p` in place of division by a prime `p`, and the result lists\nthe outputs `w120`, ..., `w125`. -/\ndef program (R : Type*) [CommRing R] [Invertible (2 : R)] (x y z : Fin 6 → R) : Fin 6 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let y0 := y 0\n  let y1 := y 1\n  let y2 := y 2\n  let y3 := y 3\n  let y4 := y 4\n  let y5 := y 5\n  let z0 := z 0\n  let z1 := z 1\n  let z2 := z 2\n  let z3 := z 3\n  let z4 := z 4\n  let z5 := z 5\n  let w0 := x0 * y0\n  let w1 := x3 * y3\n  let w2 := x4 * y4\n  let w3 := w0 + w1 + w2\n  let w4 := x1 * y1\n  let w5 := x5 * y5\n  let w6 := w1 + w4 + w5\n  let w7 := x2 * y2\n  let w8 := w2 + w5 + w7\n  let w9 := x0 * y3\n  let w10 := x3 * y1\n  let w11 := x4 * y5\n  let w12 := x3 * y0\n  let w13 := x1 * y3\n  let w14 := x5 * y4\n  let w15 := ⅟(2 : R) * w9 + ⅟(2 : R) * w10 + ⅟(2 : R) * w11 + ⅟(2 : R) * w12 + ⅟(2 : R) * w13 +\n      ⅟(2 : R) * w14\n  let w16 := x0 * y4\n  let w17 := x3 * y5\n  let w18 := x4 * y2\n  let w19 := x4 * y0\n  let w20 := x5 * y3\n  let w21 := x2 * y4\n  let w22 := ⅟(2 : R) * w16 + ⅟(2 : R) * w17 + ⅟(2 : R) * w18 + ⅟(2 : R) * w19 + ⅟(2 : R) * w20 +\n      ⅟(2 : R) * w21\n  let w23 := x3 * y4\n  let w24 := x1 * y5\n  let w25 := x5 * y2\n  let w26 := x4 * y3\n  let w27 := x5 * y1\n  let w28 := x2 * y5\n  let w29 := ⅟(2 : R) * w23 + ⅟(2 : R) * w24 + ⅟(2 : R) * w25 + ⅟(2 : R) * w26 + ⅟(2 : R) * w27 +\n      ⅟(2 : R) * w28\n  let w30 := w3 * z0\n  let w31 := w15 * z3\n  let w32 := w22 * z4\n  let w33 := w30 + w31 + w32\n  let w34 := w6 * z1\n  let w35 := w29 * z5\n  let w36 := w31 + w34 + w35\n  let w37 := w8 * z2\n  let w38 := w32 + w35 + w37\n  let w39 := w3 * z3\n  let w40 := w15 * z1\n  let w41 := w22 * z5\n  let w42 := w15 * z0\n  let w43 := w6 * z3\n  let w44 := w29 * z4\n  let w45 := ⅟(2 : R) * w39 + ⅟(2 : R) * w40 + ⅟(2 : R) * w41 + ⅟(2 : R) * w42 + ⅟(2 : R) * w43 +\n      ⅟(2 : R) * w44\n  let w46 := w3 * z4\n  let w47 := w15 * z5\n  let w48 := w22 * z2\n  let w49 := w22 * z0\n  let w50 := w29 * z3\n  let w51 := w8 * z4\n  let w52 := ⅟(2 : R) * w46 + ⅟(2 : R) * w47 + ⅟(2 : R) * w48 + ⅟(2 : R) * w49 + ⅟(2 : R) * w50 +\n      ⅟(2 : R) * w51\n  let w53 := w15 * z4\n  let w54 := w6 * z5\n  let w55 := w29 * z2\n  let w56 := w22 * z3\n  let w57 := w29 * z1\n  let w58 := w8 * z5\n  let w59 := ⅟(2 : R) * w53 + ⅟(2 : R) * w54 + ⅟(2 : R) * w55 + ⅟(2 : R) * w56 + ⅟(2 : R) * w57 +\n      ⅟(2 : R) * w58\n  let w60 := y0 * z0\n  let w61 := y3 * z3\n  let w62 := y4 * z4\n  let w63 := w60 + w61 + w62\n  let w64 := y1 * z1\n  let w65 := y5 * z5\n  let w66 := w61 + w64 + w65\n  let w67 := y2 * z2\n  let w68 := w62 + w65 + w67\n  let w69 := y0 * z3\n  let w70 := y3 * z1\n  let w71 := y4 * z5\n  let w72 := y3 * z0\n  let w73 := y1 * z3\n  let w74 := y5 * z4\n  let w75 := ⅟(2 : R) * w69 + ⅟(2 : R) * w70 + ⅟(2 : R) * w71 + ⅟(2 : R) * w72 + ⅟(2 : R) * w73 +\n      ⅟(2 : R) * w74\n  let w76 := y0 * z4\n  let w77 := y3 * z5\n  let w78 := y4 * z2\n  let w79 := y4 * z0\n  let w80 := y5 * z3\n  let w81 := y2 * z4\n  let w82 := ⅟(2 : R) * w76 + ⅟(2 : R) * w77 + ⅟(2 : R) * w78 + ⅟(2 : R) * w79 + ⅟(2 : R) * w80 +\n      ⅟(2 : R) * w81\n  let w83 := y3 * z4\n  let w84 := y1 * z5\n  let w85 := y5 * z2\n  let w86 := y4 * z3\n  let w87 := y5 * z1\n  let w88 := y2 * z5\n  let w89 := ⅟(2 : R) * w83 + ⅟(2 : R) * w84 + ⅟(2 : R) * w85 + ⅟(2 : R) * w86 + ⅟(2 : R) * w87 +\n      ⅟(2 : R) * w88\n  let w90 := x0 * w63\n  let w91 := x3 * w75\n  let w92 := x4 * w82\n  let w93 := w90 + w91 + w92\n  let w94 := x1 * w66\n  let w95 := x5 * w89\n  let w96 := w91 + w94 + w95\n  let w97 := x2 * w68\n  let w98 := w92 + w95 + w97\n  let w99 := x0 * w75\n  let w100 := x3 * w66\n  let w101 := x4 * w89\n  let w102 := x3 * w63\n  let w103 := x1 * w75\n  let w104 := x5 * w82\n  let w105 := ⅟(2 : R) * w99 + ⅟(2 : R) * w100 + ⅟(2 : R) * w101 + ⅟(2 : R) * w102 +\n      ⅟(2 : R) * w103 + ⅟(2 : R) * w104\n  let w106 := x0 * w82\n  let w107 := x3 * w89\n  let w108 := x4 * w68\n  let w109 := x4 * w63\n  let w110 := x5 * w75\n  let w111 := x2 * w82\n  let w112 := ⅟(2 : R) * w106 + ⅟(2 : R) * w107 + ⅟(2 : R) * w108 + ⅟(2 : R) * w109 +\n      ⅟(2 : R) * w110 + ⅟(2 : R) * w111\n  let w113 := x3 * w82\n  let w114 := x1 * w89\n  let w115 := x5 * w68\n  let w116 := x4 * w75\n  let w117 := x5 * w66\n  let w118 := x2 * w89\n  let w119 := ⅟(2 : R) * w113 + ⅟(2 : R) * w114 + ⅟(2 : R) * w115 + ⅟(2 : R) * w116 +\n      ⅟(2 : R) * w117 + ⅟(2 : R) * w118\n  let w120 := w33 - w93\n  let w121 := w36 - w96\n  let w122 := w38 - w98\n  let w123 := w45 - w105\n  let w124 := w52 - w112\n  let w125 := w59 - w119\n  ![w120, w121, w122, w123, w124, w125]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012362.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012362.lean#L23",
       "used_by": [
         "Circuits.C012362.correct"
       ],
@@ -6179,7 +6594,7 @@
       "sha256": "2eacbf37337654e086c2a3996d2b8418923561ba562bb71385f237297a4bc3a0",
       "signature": "Circuits.C012406.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (x y : Fin 6 → R) (k : Fin 6) :\n  Circuits.C012406.program R x y k =\n    ((Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R).repr\n        (((Catalogue.symmetricMatrixJordanProduct 3 R)\n            (∑ i, x i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i))\n          (∑ i, y i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i)))\n      k",
       "source": "/-- Let `R` be a field in which `2` is invertible with `Invertible (2 : R)`, and let `x` and `y` in\n`Fin 6 → R` be the coordinates of two elements of `JordanAlgebrasSymmetricMatrices 3 R` in the basis\n`JordanAlgebrasSymmetricMatrices.basis 3 R`. Then output `k` of `program R x y` is coordinate `k` of\nthe value of `symmetricMatrixJordanProduct 3 R` at these inputs, in the basis\n`JordanAlgebrasSymmetricMatrices.basis 3 R`. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (x y : Fin 6 → R) (k : Fin 6) :\n    program R x y k = (JordanAlgebrasSymmetricMatrices.basis 3 R).repr\n      (symmetricMatrixJordanProduct 3 R\n        (∑ i, x i • JordanAlgebrasSymmetricMatrices.basis 3 R i)\n        (∑ i, y i • JordanAlgebrasSymmetricMatrices.basis 3 R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012406.lean#L85",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012406.lean#L85",
       "used_by": [],
       "uses": [
         "Catalogue.JordanAlgebrasSymmetricMatrices",
@@ -6329,7 +6744,7 @@
       "sha256": "22de00949bc4392214b93032500d5c116a3eef41a9939ebea2c6ac29b8697719",
       "signature": "Circuits.C012406.program.{u_1} (R : Type u_1) [CommRing R] [Invertible 2] (x y : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x5` are the entries of\n`x`, and `y0`, ..., `y5` are those of `y`. Each further `let` is one line of the circuit file, with\n`⅟p` in place of division by a prime `p`, and the result lists the outputs `w3`, ..., `w29`. -/\ndef program (R : Type*) [CommRing R] [Invertible (2 : R)] (x y : Fin 6 → R) : Fin 6 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let y0 := y 0\n  let y1 := y 1\n  let y2 := y 2\n  let y3 := y 3\n  let y4 := y 4\n  let y5 := y 5\n  let w0 := x0 * y0\n  let w1 := x3 * y3\n  let w2 := x4 * y4\n  let w3 := w0 + w1 + w2\n  let w4 := x1 * y1\n  let w5 := x5 * y5\n  let w6 := w1 + w4 + w5\n  let w7 := x2 * y2\n  let w8 := w2 + w5 + w7\n  let w9 := x0 * y3\n  let w10 := x3 * y1\n  let w11 := x4 * y5\n  let w12 := x3 * y0\n  let w13 := x1 * y3\n  let w14 := x5 * y4\n  let w15 := ⅟(2 : R) * w9 + ⅟(2 : R) * w10 + ⅟(2 : R) * w11 + ⅟(2 : R) * w12 + ⅟(2 : R) * w13 +\n      ⅟(2 : R) * w14\n  let w16 := x0 * y4\n  let w17 := x3 * y5\n  let w18 := x4 * y2\n  let w19 := x4 * y0\n  let w20 := x5 * y3\n  let w21 := x2 * y4\n  let w22 := ⅟(2 : R) * w16 + ⅟(2 : R) * w17 + ⅟(2 : R) * w18 + ⅟(2 : R) * w19 + ⅟(2 : R) * w20 +\n      ⅟(2 : R) * w21\n  let w23 := x3 * y4\n  let w24 := x1 * y5\n  let w25 := x5 * y2\n  let w26 := x4 * y3\n  let w27 := x5 * y1\n  let w28 := x2 * y5\n  let w29 := ⅟(2 : R) * w23 + ⅟(2 : R) * w24 + ⅟(2 : R) * w25 + ⅟(2 : R) * w26 + ⅟(2 : R) * w27 +\n      ⅟(2 : R) * w28\n  ![w3, w6, w8, w15, w22, w29]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012406.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012406.lean#L23",
       "used_by": [
         "Circuits.C012406.correct"
       ],
@@ -6504,7 +6919,7 @@
       "sha256": "af773fda0d3f8b4615172108807eebabec934a978d32a0617b521d1d851b1907",
       "signature": "Circuits.C012411.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (x y : Fin 6 → R) (k : Fin 6) :\n  Circuits.C012411.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5])\n      (Catalogue.symmetricMatrixJordanQuadraticRepresentation 3 R k)",
       "source": "/-- Let `R` be a field with `Invertible (2 : R)`, and let `x` and `y` in `Fin 6 → R` be the\ncoordinates of two elements of `JordanAlgebrasSymmetricMatrices 3 R` in the basis\n`JordanAlgebrasSymmetricMatrices.basis R`. Then output `k` of `program R x y` is the polynomial\n`symmetricMatrixJordanQuadraticRepresentation 3 R k` evaluated at the coordinates of `x` followed by\nthose of `y`. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (x y : Fin 6 → R) (k : Fin 6) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5] (symmetricMatrixJordanQuadraticRepresentation 3 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012411.lean#L109",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012411.lean#L109",
       "used_by": [],
       "uses": [
         "Catalogue.symmetricMatrixJordanQuadraticRepresentation",
@@ -6604,9 +7019,322 @@
       "sha256": "74583c572505bbc3563f2942e1084b5098ba7f6ac43f6679ba717c26b259a3f6",
       "signature": "Circuits.C012411.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x5` are the entries of\n`x`, and `y0`, ..., `y5` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `w36`, ..., `w56`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let y0 := y 0\n  let y1 := y 1\n  let y2 := y 2\n  let y3 := y 3\n  let y4 := y 4\n  let y5 := y 5\n  let w0 := x0 * y0\n  let w1 := x3 * y3\n  let w2 := x4 * y4\n  let w3 := w0 + w1 + w2\n  let w4 := x0 * y3\n  let w5 := x3 * y1\n  let w6 := x4 * y5\n  let w7 := w4 + w5 + w6\n  let w8 := x0 * y4\n  let w9 := x3 * y5\n  let w10 := x4 * y2\n  let w11 := w8 + w9 + w10\n  let w12 := x3 * y0\n  let w13 := x1 * y3\n  let w14 := x5 * y4\n  let w15 := w12 + w13 + w14\n  let w16 := x1 * y1\n  let w17 := x5 * y5\n  let w18 := w1 + w16 + w17\n  let w19 := x3 * y4\n  let w20 := x1 * y5\n  let w21 := x5 * y2\n  let w22 := w19 + w20 + w21\n  let w23 := x4 * y0\n  let w24 := x5 * y3\n  let w25 := x2 * y4\n  let w26 := w23 + w24 + w25\n  let w27 := x4 * y3\n  let w28 := x5 * y1\n  let w29 := x2 * y5\n  let w30 := w27 + w28 + w29\n  let w31 := x2 * y2\n  let w32 := w2 + w17 + w31\n  let w33 := w3 * x0\n  let w34 := w7 * x3\n  let w35 := w11 * x4\n  let w36 := w33 + w34 + w35\n  let w37 := w15 * x3\n  let w38 := w18 * x1\n  let w39 := w22 * x5\n  let w40 := w37 + w38 + w39\n  let w41 := w26 * x4\n  let w42 := w30 * x5\n  let w43 := w32 * x2\n  let w44 := w41 + w42 + w43\n  let w45 := w3 * x3\n  let w46 := w7 * x1\n  let w47 := w11 * x5\n  let w48 := w45 + w46 + w47\n  let w49 := w3 * x4\n  let w50 := w7 * x5\n  let w51 := w11 * x2\n  let w52 := w49 + w50 + w51\n  let w53 := w15 * x4\n  let w54 := w18 * x5\n  let w55 := w22 * x2\n  let w56 := w53 + w54 + w55\n  ![w36, w40, w44, w48, w52, w56]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012411.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012411.lean#L22",
       "used_by": [
         "Circuits.C012411.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C012467.correct": {
+      "display_name": "Circuits.C012467.correct",
+      "doc": "Output `k` of `program` over every field with `Invertible (2 : R)` at the generic point\n`vars 6 R` of the field `RatFun 6 R` of rational functions is the rational function\n`symmetricMatrixJordanInverse 3 R k`. ",
+      "external": [
+        {
+          "name": "AddCancelMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toAddCancelMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Invertible",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAtLeastTwoHAddOfNat",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instNeZeroSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 184,
+      "module": "Circuits.C012467",
+      "name": "Circuits.C012467.correct",
+      "private": false,
+      "sha256": "ee6dd95a9ef518826546359b6366d2a36c964601c5dca46940344255692277d1",
+      "signature": "Circuits.C012467.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (k : Fin 6) :\n  Circuits.C012467.program (OpenTanuki.StraightLine.Division.RatFun 6 R) (OpenTanuki.StraightLine.Division.vars 6 R) k =\n    Catalogue.symmetricMatrixJordanInverse 3 R k",
+      "source": "/-- Output `k` of `program` over every field with `Invertible (2 : R)` at the generic point\n`vars 6 R` of the field `RatFun 6 R` of rational functions is the rational function\n`symmetricMatrixJordanInverse 3 R k`. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (k : Fin 6) :\n    program (RatFun 6 R) (vars 6 R) k = symmetricMatrixJordanInverse 3 R k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012467.lean#L184",
+      "used_by": [],
+      "uses": [
+        "Catalogue.symmetricMatrixJordanInverse",
+        "Circuits.C012467.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
+      ]
+    },
+    "Circuits.C012467.program": {
+      "display_name": "Circuits.C012467.program",
+      "doc": "The straight-line program of the circuit over the field `R`. The inputs `x0`, ..., `x5` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`w22`, ..., `w27`. ",
+      "external": [
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 37,
+      "module": "Circuits.C012467",
+      "name": "Circuits.C012467.program",
+      "private": false,
+      "sha256": "4520e16da945e457d14187bc9d70761ae7fde270fc3c48533e1dc189f6f7f083",
+      "signature": "Circuits.C012467.program.{u_1} (R : Type u_1) [Field R] (x : Fin 6 → R) : Fin 6 → R",
+      "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `x0`, ..., `x5` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`w22`, ..., `w27`. -/\ndef program (R : Type*) [Field R] (x : Fin 6 → R) : Fin 6 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let w0 := x1 * x2\n  let w1 := x5 * x5\n  let w2 := w0 - w1\n  let w3 := x0 * x2\n  let w4 := x4 * x4\n  let w5 := w3 - w4\n  let w6 := x0 * x1\n  let w7 := x3 * x3\n  let w8 := w6 - w7\n  let w9 := x3 * x2\n  let w10 := x5 * x4\n  let w11 := w10 - w9\n  let w12 := x3 * x5\n  let w13 := x1 * x4\n  let w14 := w12 - w13\n  let w15 := x0 * x5\n  let w16 := x3 * x4\n  let w17 := w16 - w15\n  let w18 := x0 * w2\n  let w19 := x3 * w11\n  let w20 := x4 * w14\n  let w21 := w18 + w19 + w20\n  let w22 := w2 / w21\n  let w23 := w5 / w21\n  let w24 := w8 / w21\n  let w25 := w11 / w21\n  let w26 := w14 / w21\n  let w27 := w17 / w21\n  ![w22, w23, w24, w25, w26, w27]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012467.lean#L37",
+      "used_by": [
+        "Circuits.C012467.correct"
       ],
       "uses": []
     },
@@ -6863,7 +7591,7 @@
       "sha256": "cf731aed58ff787ad08db6ea2d421b40ac24a38edf1b5412464b58cdeb46030f",
       "signature": "Circuits.C012535.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (x : Fin 6 → R) (k : Fin 1) :\n  Circuits.C012535.program R x k =\n    (Catalogue.symmetricMatrixJordanTrace 3 R) (∑ i, x i • (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 R) i) k",
       "source": "/-- Let `R` be a field with `Invertible (2 : R)`, and let `x` in `Fin 6 → R` be the coordinates of\nan element of `JordanAlgebrasSymmetricMatrices 3 R` in the basis\n`JordanAlgebrasSymmetricMatrices.basis 3 R`. Then output `k` of `program R x` is coordinate `k` of\nthe value of `symmetricMatrixJordanTrace 3 R` at this input. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (x : Fin 6 → R) (k : Fin 1) :\n    program R x k = symmetricMatrixJordanTrace 3 R (∑ i, x i • JordanAlgebrasSymmetricMatrices.basis 3 R i) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012535.lean#L47",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012535.lean#L47",
       "used_by": [],
       "uses": [
         "Catalogue.JordanAlgebrasSymmetricMatrices",
@@ -6957,7 +7685,7 @@
       "sha256": "752aa328cddc00b693d30b6fcb4ea4aa4aae856fc1790de9cdca1890b3cf9e0e",
       "signature": "Circuits.C012535.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 6 → R) : Fin 1 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x5` are the entries of\n`x`. Each further `let` is one line of the circuit file, and the result lists the outputs `w0`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 6 → R) : Fin 1 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let w0 := x0 + x1 + x2\n  ![w0]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012535.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012535.lean#L24",
       "used_by": [
         "Circuits.C012535.correct"
       ],
@@ -7116,7 +7844,7 @@
       "sha256": "ffc32f6d636bd857320616fdbd0cd19963e4317f55e196257521a1eab807bf96",
       "signature": "Circuits.C012658.correct.{u_1} (R : Type u_1) [Field R] [Invertible 2] (x : Fin 6 → R) (k : Fin 6) :\n  Circuits.C012658.program R x k = (MvPolynomial.eval x) (Catalogue.symmetricMatrixJordanSquaring 3 R k)",
       "source": "/-- Let `R` be a field with `Invertible (2 : R)`, and let `x` in `Fin 6 → R` be the coordinates of\nan element of `JordanAlgebrasSymmetricMatrices 3 R` in the basis\n`JordanAlgebrasSymmetricMatrices.basis R`. Then output `k` of `program R x` is the polynomial\n`symmetricMatrixJordanSquaring 3 R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [Field R] [Invertible (2 : R)] (x : Fin 6 → R) (k : Fin 6) :\n    program R x k = eval x (symmetricMatrixJordanSquaring 3 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012658.lean#L65",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012658.lean#L65",
       "used_by": [],
       "uses": [
         "Catalogue.symmetricMatrixJordanSquaring",
@@ -7216,11 +7944,238 @@
       "sha256": "3d9f1763b8f3e926ffb65ebfe9df46af2ddf7ec00fb06693ab485b4723f35e58",
       "signature": "Circuits.C012658.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, ..., `x5` are the entries of\n`x`. Each further `let` is one line of the circuit file, and the result lists the outputs `w3`, ...,\n`w20`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 6 → R) : Fin 6 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let x4 := x 4\n  let x5 := x 5\n  let w0 := x0 * x0\n  let w1 := x3 * x3\n  let w2 := x4 * x4\n  let w3 := w0 + w1 + w2\n  let w4 := x1 * x1\n  let w5 := x5 * x5\n  let w6 := w1 + w4 + w5\n  let w7 := x2 * x2\n  let w8 := w2 + w5 + w7\n  let w9 := x0 * x3\n  let w10 := x3 * x1\n  let w11 := x4 * x5\n  let w12 := w9 + w10 + w11\n  let w13 := x0 * x4\n  let w14 := x3 * x5\n  let w15 := x4 * x2\n  let w16 := w13 + w14 + w15\n  let w17 := x3 * x4\n  let w18 := x1 * x5\n  let w19 := x5 * x2\n  let w20 := w17 + w18 + w19\n  ![w3, w6, w8, w12, w16, w20]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012658.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012658.lean#L21",
       "used_by": [
         "Circuits.C012658.correct"
       ],
       "uses": []
+    },
+    "OpenTanuki.StraightLine.Division.RatFun": {
+      "display_name": "OpenTanuki.StraightLine.Division.RatFun",
+      "doc": "The field of rational functions in `n` variables over `F`. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 118,
+      "module": "OpenTanuki.Complexity.Division",
+      "name": "OpenTanuki.StraightLine.Division.RatFun",
+      "private": false,
+      "sha256": "bf48aaa97af2f5a9a2e42073f3b98ceb47cb118af6f4a5f4fc190d6982a42240",
+      "signature": "OpenTanuki.StraightLine.Division.RatFun.{u_2} (n : ℕ) (F : Type u_2) [Field F] : Type u_2",
+      "source": "/-- The field of rational functions in `n` variables over `F`. -/\nabbrev RatFun (n : ℕ) (F : Type*) [Field F] := FractionRing (MvPolynomial (Fin n) F)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L118",
+      "used_by": [
+        "Catalogue.symmetricMatrixJordanInverse",
+        "Circuits.C012467.correct",
+        "OpenTanuki.StraightLine.Division.vars"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.StraightLine.Division.vars": {
+      "display_name": "OpenTanuki.StraightLine.Division.vars",
+      "doc": "The variables, as rational functions. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.algebraMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.X",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 121,
+      "module": "OpenTanuki.Complexity.Division",
+      "name": "OpenTanuki.StraightLine.Division.vars",
+      "private": false,
+      "sha256": "20bf20bc07f07a4031ff7395447c24c204498a4a00f00c24ab9ba47fc60ec4e1",
+      "signature": "OpenTanuki.StraightLine.Division.vars.{u_2} (n : ℕ) (F : Type u_2) [Field F] :\n  Fin n → OpenTanuki.StraightLine.Division.RatFun n F",
+      "source": "/-- The variables, as rational functions. -/\nnoncomputable def vars (n : ℕ) (F : Type*) [Field F] : Fin n → RatFun n F :=\n  fun i => algebraMap (MvPolynomial (Fin n) F) (RatFun n F) (X i)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L121",
+      "used_by": [
+        "Catalogue.symmetricMatrixJordanInverse",
+        "Circuits.C012467.correct"
+      ],
+      "uses": [
+        "OpenTanuki.StraightLine.Division.RatFun"
+      ]
     },
     "OpenTanuki.Tensor": {
       "display_name": "OpenTanuki.Tensor",
@@ -7243,7 +8198,7 @@
       "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
       "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L18",
       "used_by": [
         "Catalogue.JordanAlgebrasSymmetricMatrices.tensor",
         "Catalogue.StructAlg",
@@ -7330,7 +8285,7 @@
       "sha256": "6b2f7b3392ebaeb027952660831a46f038fd74a45976847d4ae8b9993fffae55",
       "signature": "OpenTanuki.Tensor.eval.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R)\n  (x : OpenTanuki.Vec m R) (y : OpenTanuki.Vec n R) : OpenTanuki.Vec k R",
       "source": "/-- The bilinear map of a tensor: `(T.eval x y) o = ∑ i j, T i j o * x i * y j`. -/\ndef eval (T : Tensor m n k R) (x : Vec m R) (y : Vec n R) : Vec k R :=\n  fun o => ∑ i, ∑ j, T i j o * x i * y j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L53",
       "used_by": [
         "Catalogue.StructAlg.instMul"
       ],
@@ -7360,7 +8315,7 @@
       "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
       "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L17",
       "used_by": [
         "OpenTanuki.Tensor.eval"
       ],
@@ -7539,7 +8494,7 @@
       "sha256": "31629b73468b2f5c5fbabc339c0086b148290c082be2e80572064505347f7790",
       "signature": "OpenTanuki.bilinearTensor.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {m n k : ℕ} {M : Type u_2} {N : Type u_3}\n  {P : Type u_4} [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P]\n  [_root_.Module R P] (bM : Module.Basis (Fin m) R M) (bN : Module.Basis (Fin n) R N) (bP : Module.Basis (Fin k) R P)\n  (f : M →ₗ[R] N →ₗ[R] P) : OpenTanuki.Tensor m n k R",
       "source": "/-- The coordinate tensor of a bilinear map in the given bases. -/\nnoncomputable def bilinearTensor (bM : Basis (Fin m) R M) (bN : Basis (Fin n) R N)\n    (bP : Basis (Fin k) R P) (f : M →ₗ[R] N →ₗ[R] P) : Tensor m n k R :=\n  fun i j o => bP.repr (f (bM i) (bN j)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Bilinear.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Bilinear.lean#L20",
       "used_by": [
         "Catalogue.diagonalPolynomial",
         "OpenTanuki.structureTensor"
@@ -7673,7 +8628,7 @@
       "sha256": "da6a077fbae1e751fe0ee26927b37feccebdd8bb88b269a7a51f49536da3537b",
       "signature": "OpenTanuki.structureTensor.{u_1, u_2} {R : Type u_1} [CommRing R] {d : ℕ} {A : Type u_2} [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [SMulCommClass R A A] [IsScalarTower R A A] (b : Module.Basis (Fin d) R A) :\n  OpenTanuki.Tensor d d d R",
       "source": "/-- The structure tensor of `A` in the basis `b`. -/\nnoncomputable def structureTensor (b : Basis (Fin d) R A) : Tensor d d d R :=\n  bilinearTensor b b b (LinearMap.mul R A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Algebra/Structure.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Algebra/Structure.lean#L25",
       "used_by": [
         "Catalogue.quadraticRepresentationPolynomial"
       ],
@@ -7739,7 +8694,7 @@
       "sha256": "5376a42392f6b5671e8b27a54d3ee2745c886c03e27600d89228187ae44f269d",
       "signature": "Catalogue.StructAlg.add_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : (x + y) * z = x * z + y * z",
       "source": "private theorem add_mul' (x y z : StructAlg R T) : (x + y) * z = x * z + y * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L75",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L75",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7807,7 +8762,7 @@
       "sha256": "b60574c4af9d7caf71d96a52d0444aaf8dd000ac45fdd4d32043a04310b6ee30",
       "signature": "Catalogue.StructAlg.mul_add'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : x * (y + z) = x * y + x * z",
       "source": "private theorem mul_add' (x y z : StructAlg R T) : x * (y + z) = x * y + x * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L72",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L72",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7879,7 +8834,7 @@
       "sha256": "2ef3cf4d586b8278866b97a41b2eaa2012bf9b576252bc1f3c6016117a741069",
       "signature": "Catalogue.StructAlg.mul_zero'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : x * 0 = 0",
       "source": "private theorem mul_zero' (x : StructAlg R T) : x * 0 = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L81",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L81",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7951,7 +8906,7 @@
       "sha256": "b6c987fa411fa52946083ee3547ac227e1a9dc7a07845aa5a615a46e28e70e4b",
       "signature": "Catalogue.StructAlg.zero_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : 0 * x = 0",
       "source": "private theorem zero_mul' (x : StructAlg R T) : 0 * x = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L78",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -7975,7 +8930,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.eval_quadraticRepresentationPolynomial.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  {T : OpenTanuki.Tensor d d d R} (x y : Catalogue.StructAlg R T) (k : Fin d) :\n  (MvPolynomial.eval (Fin.append x y)) (Catalogue.quadraticRepresentationPolynomial Catalogue.StructAlg.basis k) =\n    (2 • (x * (x * y)) - x * x * y) k",
       "source": "/-- Evaluating `quadraticRepresentationPolynomial` of an algebra given by structure constants at the\ncoordinates of `x` followed by those of `y` gives the coordinates of `U_x y = 2x(xy) - (xx)y`. -/\ntheorem StructAlg.eval_quadraticRepresentationPolynomial {T : Tensor d d d R}\n    (x y : StructAlg R T) (k : Fin d) :\n    eval (Fin.append x y)\n      (quadraticRepresentationPolynomial (StructAlg.basis : Basis (Fin d) R (StructAlg R T)) k) =\n      ((2 : R) • (x * (x * y)) - x * x * y) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L112"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L112"
     },
     "Catalogue.StructAlg.instIsScalarTower": {
       "display_name": "Catalogue.StructAlg.instIsScalarTower",
@@ -7987,7 +8942,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instIsScalarTower.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  IsScalarTower R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the left factor of a product. -/\ninstance : IsScalarTower R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L94"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L94"
     },
     "Catalogue.StructAlg.instSMulCommClass": {
       "display_name": "Catalogue.StructAlg.instSMulCommClass",
@@ -7999,7 +8954,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instSMulCommClass.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  SMulCommClass R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the right factor of a product. -/\ninstance : SMulCommClass R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L100"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L100"
     },
     "Catalogue.StructAlg.mul_apply": {
       "display_name": "Catalogue.StructAlg.mul_apply",
@@ -8011,7 +8966,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.mul_apply.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y : Catalogue.StructAlg R T) (k : Fin d) : (x * y) k = ∑ i, ∑ j, T i j k * x i * y j",
       "source": "/-- Coordinates of a product: `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ntheorem mul_apply (x y : StructAlg R T) (k : Fin d) :\n    (x * y) k = ∑ i, ∑ j, T i j k * x i * y j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L64"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L64"
     },
     "Catalogue.jordanTripleMap_apply": {
       "display_name": "Catalogue.jordanTripleMap_apply",
@@ -8023,7 +8978,7 @@
       "private": false,
       "signature": "Catalogue.jordanTripleMap_apply.{u_1, u_2} (R : Type u_1) [CommRing R] (A : Type u_2) [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A] (x y z : A) :\n  (((Catalogue.jordanTripleMap R A) x) y) z = x * y * z + x * (y * z) - x * z * y",
       "source": "/-- The value of the Jordan triple product is `(xy)z + x(yz) - (xz)y`. -/\n@[simp] theorem jordanTripleMap_apply (R : Type*) [CommRing R] (A : Type*)\n    [NonUnitalNonAssocRing A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]\n    (x y z : A) : jordanTripleMap R A x y z = x * y * z + x * (y * z) - x * z * y",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/JordanNonassociative.lean#L42"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/JordanNonassociative.lean#L42"
     },
     "Circuits.eval_diagonalPolynomial_sum": {
       "display_name": "Circuits.eval_diagonalPolynomial_sum",
@@ -8035,7 +8990,7 @@
       "private": false,
       "signature": "Circuits.eval_diagonalPolynomial_sum.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {m k : ℕ} {M : Type u_2} {P : Type u_3}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup P] [_root_.Module R P] (bM : Module.Basis (Fin m) R M)\n  (bP : Module.Basis (Fin k) R P) (f : M →ₗ[R] M →ₗ[R] P) (x : Fin m → R) (o : Fin k) :\n  (MvPolynomial.eval x) (Catalogue.diagonalPolynomial bM bP f o) = (bP.repr ((f (∑ i, x i • bM i)) (∑ i, x i • bM i))) o",
       "source": "/-- The polynomial `diagonalPolynomial bM bP f o` evaluated at `x` is coordinate `o` of `f X X`\nfor `X := ∑ i, x i • bM i`. -/\ntheorem eval_diagonalPolynomial_sum {m k : ℕ} {M P : Type*} [AddCommGroup M] [Module R M]\n    [AddCommGroup P] [Module R P] (bM : Basis (Fin m) R M) (bP : Basis (Fin k) R P)\n    (f : M →ₗ[R] M →ₗ[R] P) (x : Fin m → R) (o : Fin k) :\n    eval x (diagonalPolynomial bM bP f o) = bP.repr (f (∑ i, x i • bM i) (∑ i, x i • bM i)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Hypercomplex.lean#L43"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/Hypercomplex.lean#L43"
     },
     "Circuits.structAlg_sum_smul_basis": {
       "display_name": "Circuits.structAlg_sum_smul_basis",
@@ -8047,7 +9002,7 @@
       "private": false,
       "signature": "Circuits.structAlg_sum_smul_basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Fin d → R) : ∑ i, x i • Catalogue.StructAlg.basis i = Catalogue.StructAlg.equivFun.symm x",
       "source": "/-- In an algebra given by structure constants, `∑ i, x i • e_i` over the standard basis `e` is\nthe element with coordinate vector `x`. -/\ntheorem structAlg_sum_smul_basis (x : Fin d → R) :\n    ∑ i, x i • (StructAlg.basis : Basis (Fin d) R (StructAlg R T)) i =\n      StructAlg.equivFun.symm x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support.lean#L20"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support.lean#L20"
     },
     "_private.Circuits.C012338.0.Circuits.C012338.jordanMatrix": {
       "display_name": "Circuits.C012338.jordanMatrix",
@@ -8059,7 +9014,19 @@
       "private": true,
       "signature": "Circuits.C012338.jordanMatrix✝.{u_1} (S : Type u_1) [CommRing S] (v : Fin 6 → S) :\n  (Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix 3 S) v = !![v 0, v 3, v 4; v 3, v 1, v 5; v 4, v 5, v 2]",
       "source": "private theorem jordanMatrix (S : Type*) [CommRing S] (v : Fin 6 → S) :\n    JordanAlgebrasSymmetricMatrices.toMatrix 3 S v =\n      !![v 0, v 3, v 4;\n        v 3, v 1, v 5;\n        v 4, v 5, v 2]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012338.lean#L22"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012338.lean#L22"
+    },
+    "_private.Circuits.C012467.0.Circuits.C012467.jordanMatrix": {
+      "display_name": "Circuits.C012467.jordanMatrix",
+      "doc": null,
+      "kind": "theorem",
+      "line": 27,
+      "module": "Circuits.C012467",
+      "name": "_private.Circuits.C012467.0.Circuits.C012467.jordanMatrix",
+      "private": true,
+      "signature": "Circuits.C012467.jordanMatrix✝.{u_1} (S : Type u_1) [CommRing S] (v : Fin 6 → S) :\n  (Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix 3 S) v = !![v 0, v 3, v 4; v 3, v 1, v 5; v 4, v 5, v 2]",
+      "source": "private theorem jordanMatrix (S : Type*) [CommRing S] (v : Fin 6 → S) :\n    JordanAlgebrasSymmetricMatrices.toMatrix 3 S v =\n      !![v 0, v 3, v 4;\n        v 3, v 1, v 5;\n        v 4, v 5, v 2]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012467.lean#L27"
     }
   },
   "nodes": [
@@ -8394,6 +9361,59 @@
       "witness": "Circuits.C012411.correct",
       "witness_module": "Circuits.C012411",
       "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] [inst_1 : Invertible.{u_1} 2] (x y : Fin 6 → R) (k : Fin 6),\n  Eq.{u_1 + 1} (Circuits.C012411.program.{u_1} R x y k)\n    ((MvPolynomial.eval.{u_1, 0}\n        (Matrix.vecCons.{u_1} (x 0)\n          (Matrix.vecCons.{u_1} (x 1)\n            (Matrix.vecCons.{u_1} (x 2)\n              (Matrix.vecCons.{u_1} (x 3)\n                (Matrix.vecCons.{u_1} (x 4)\n                  (Matrix.vecCons.{u_1} (x 5)\n                    (Matrix.vecCons.{u_1} (y 0)\n                      (Matrix.vecCons.{u_1} (y 1)\n                        (Matrix.vecCons.{u_1} (y 2)\n                          (Matrix.vecCons.{u_1} (y 3)\n                            (Matrix.vecCons.{u_1} (y 4) (Matrix.vecCons.{u_1} (y 5) Matrix.vecEmpty.{u_1})))))))))))))\n      (Catalogue.symmetricMatrixJordanQuadraticRepresentation.{u_1} 3 R k))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012467",
+        "R021350"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012467",
+      "informal": "Let $F$ be a field in which $2$ is invertible. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_1, \\dots, x_{6})$ of rational functions, outputs the coordinates of the matrix inverse $\\det(x)^{-1}\\mathrm{adj}(x)$ in the basis $E_{11}, E_{22}, E_{33}, E_{12} + E_{21}, E_{13} + E_{31}, E_{23} + E_{32}$, where $x$ is the element of the Jordan algebra $\\mathrm{Sym}_3^+$ of symmetric $3 \\times 3$ matrices over $F(x_1, \\dots, x_{6})$ with coordinates $x_1, \\dots, x_6$ in that basis.",
+      "lemmas": [
+        "_private.Circuits.C012467.0.Circuits.C012467.jordanMatrix"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.JordanAlgebrasSymmetricMatrices.basisMatrix",
+        "Catalogue.JordanAlgebrasSymmetricMatrices.coord",
+        "Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf",
+        "Catalogue.JordanAlgebrasSymmetricMatrices.tensor",
+        "Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix",
+        "Catalogue.hermitianBasisMatrix",
+        "Catalogue.hermitianCoord",
+        "Catalogue.hermitianPosition",
+        "Catalogue.symmetricMatrixJordanInverse",
+        "Catalogue.upperPairs",
+        "Circuits.C012467.correct",
+        "Circuits.C012467.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars",
+        "OpenTanuki.Tensor"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012467.lean"
+        }
+      ],
+      "statement": "Circuits.C012467.correct",
+      "statement_declaration": "Circuits.C012467.correct",
+      "statement_module": "Circuits.C012467",
+      "statement_sha256": "ee6dd95a9ef518826546359b6366d2a36c964601c5dca46940344255692277d1",
+      "statement_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] [inst_1 : Invertible.{u_1} 2] (k : Fin 6),\n  Eq.{u_1 + 1}\n    (Circuits.C012467.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 6 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 6 R) k)\n    (Catalogue.symmetricMatrixJordanInverse.{u_1} 3 R k)",
+      "status": "proved",
+      "title": "Direct inverse for symmetric matrices of order three",
+      "witness": "Circuits.C012467.correct",
+      "witness_module": "Circuits.C012467",
+      "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] [inst_1 : Invertible.{u_1} 2] (k : Fin 6),\n  Eq.{u_1 + 1}\n    (Circuits.C012467.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 6 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 6 R) k)\n    (Catalogue.symmetricMatrixJordanInverse.{u_1} 3 R k)"
     },
     {
       "axioms": [

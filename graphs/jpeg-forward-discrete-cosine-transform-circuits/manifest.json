@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for jpeg forward discrete cosine transform",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012650"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012650",
+      "title": "JPEG forward discrete cosine transform with zero products",
+      "informal": "Let $C(0) \\coloneqq 1/\\sqrt{2}$ and $C(u) \\coloneqq 1$ for $1 \\le u \\le 7$. Then for every $8 \\times 8$ block $f$ of real samples, listed in row-major order, the straight-line program of the circuit outputs the coefficients of the JPEG forward discrete cosine transform $F(u, v) \\coloneqq \\frac{1}{4} C(u)C(v) \\sum_{x,y} f(x, y) \\cos\\frac{(2x + 1)u\\pi}{16} \\cos\\frac{(2y + 1)v\\pi}{16}$ for $0 \\le u, v \\le 7$ in row-major order.",
+      "statement": "Circuits.C012650.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012650.lean"
+        }
+      ],
+      "catalogue": [
+        "C012650",
+        "R021780"
+      ]
+    }
+  ]
+}

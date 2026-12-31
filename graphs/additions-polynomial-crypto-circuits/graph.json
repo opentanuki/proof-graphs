@@ -8,11 +8,11 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "04b28515ed09d2452c864920d47eaaac62ad9862632438c74c4ab74fd41e3167",
+    "manifest_sha256": "d1494601dce7d4c7dbfd704c039d14ed4f2811c44176aa49ccac264f36f24116",
     "modules": [
       "Circuits.C000244",
       "Circuits.C000882",
@@ -26,6 +26,7 @@
       "Circuits.C012499",
       "Circuits.C012553",
       "Circuits.C012563",
+      "Circuits.C012582",
       "Circuits.C012620",
       "Circuits.C012632"
     ],
@@ -93,7 +94,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -145,6 +146,7 @@
       "Circuits.C012499": "67412f759dcfee8ac4b06fc91167bd2064439d0fef38f58741f49941917f68f4",
       "Circuits.C012553": "c29d05e554dfd2871727983bdf6ea3b2be928946068429d2f37157f4a0d8af0e",
       "Circuits.C012563": "2719ea46aa136405fb7caf55f5f72b9f6f54fcd73104879d27189f26394ec730",
+      "Circuits.C012582": "f73c3dffa30cd97a7b47eaa3b1f6580e02b4567f9564dd0485243136ccc0f60a",
       "Circuits.C012620": "8cd049d3c7a156191648edf5175df0841d8e38f56053b4876569877d8ac806f7",
       "Circuits.C012632": "92424431acc0cea6226d2ee3f3774d7a8a3be9335087670d11b83ab4bf31d2fd",
       "Circuits.Support": "bc5b0eb1292f20c3d4cf883c30ca54896d527703c5caa3d41eeba6c2880a940e",
@@ -284,7 +286,7 @@
       "sha256": "17d9ec35e98caf5906380e7d9afa42eea6c07328efb9c05bfe6c342ac1440724",
       "signature": "Catalogue.AesColumnRing : Type",
       "source": "/-- The AES column ring `F[x]/(x^4 + 1)`, where `F` is the AES field, viewed over the field with\ntwo elements. -/\nabbrev AesColumnRing : Type :=\n  AdjoinRoot (Polynomial.X ^ 4 + 1 : Polynomial AesField)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/AesColumnRing.lean#L16",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/AesColumnRing.lean#L16",
       "used_by": [
         "Catalogue.AesColumnRing.basis",
         "Catalogue.AesColumnRing.columnBasis",
@@ -483,7 +485,7 @@
       "sha256": "5162c4f5b6d4fe64690875950df5bd7a7c089f644f020c509144a68ea65db348",
       "signature": "Catalogue.AesColumnRing.basis : Module.Basis (Fin 32) (ZMod 2) Catalogue.AesColumnRing",
       "source": "/-- The basis `y^a x^b` of the AES column ring over the field with two elements, ordered first by\n`b` and then by `a`: the element `y^a x^b` has index `8b + a`. -/\nnoncomputable def AesColumnRing.basis : Basis (Fin 32) (ZMod 2) AesColumnRing :=\n  towerBasis AesField.basis AesColumnRing.columnBasis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/AesColumnRing.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/AesColumnRing.lean#L25",
       "used_by": [
         "Catalogue.aesColumnRingAddition"
       ],
@@ -712,7 +714,7 @@
       "sha256": "f8e68b2cf1be1329532b93217a8cd29fd52e23b35f66339b3b6353fab8e118d1",
       "signature": "Catalogue.AesColumnRing.columnBasis : Module.Basis (Fin 4) Catalogue.AesField Catalogue.AesColumnRing",
       "source": "/-- The basis `1, x, x^2, x^3` of the AES column ring over the AES field. -/\nnoncomputable def AesColumnRing.columnBasis : Basis (Fin 4) AesField AesColumnRing :=\n  monicQuotientBasis _ 4 (by compute_degree!) (by simp [Polynomial.coeff_one])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/AesColumnRing.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/AesColumnRing.lean#L21",
       "used_by": [
         "Catalogue.AesColumnRing.basis"
       ],
@@ -831,7 +833,7 @@
       "sha256": "7aa18fbfd59ead22f1a117fb995e28fd2164542f8a7ce14c33bc2db3fddece59",
       "signature": "Catalogue.AesField : Type",
       "source": "/-- The AES field `K[y]/(m)`, where `K` is the field with two elements and\n`m := y^8 + y^4 + y^3 + y + 1`. -/\nabbrev AesField : Type :=\n  AdjoinRoot (Polynomial.X ^ 8 + Polynomial.X ^ 4 + Polynomial.X ^ 3 + Polynomial.X + 1 :\n    Polynomial (ZMod 2))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/AesField.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/AesField.lean#L17",
       "used_by": [
         "Catalogue.AesColumnRing",
         "Catalogue.AesColumnRing.basis",
@@ -1058,7 +1060,7 @@
       "sha256": "c0c1376bb70375a9e3dfa65007b58d8ee9b1032919da51f26688635d92119a45",
       "signature": "Catalogue.AesField.basis : Module.Basis (Fin 8) (ZMod 2) Catalogue.AesField",
       "source": "/-- The basis `1, y, …, y^7` of the AES field. -/\nnoncomputable def AesField.basis : Basis (Fin 8) (ZMod 2) AesField :=\n  monicQuotientBasis _ 8 (by compute_degree!) (by simp [Polynomial.coeff_X, Polynomial.coeff_one])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/AesField.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/AesField.lean#L23",
       "used_by": [
         "Catalogue.AesColumnRing.basis"
       ],
@@ -1128,7 +1130,7 @@
       "sha256": "43012de3e78335250d1617d62a01ea7a3bf0a2d1a1ea3d3ec206a0a01d292a6f",
       "signature": "Catalogue.BinaryExtensionFields (g : Polynomial (ZMod 2)) : Type",
       "source": "/-- The binary field `K[y]/(g)` over the field `K` with two elements, the field with `2^n`\nelements when `g` is irreducible of degree `n`. -/\nabbrev BinaryExtensionFields (g : Polynomial (ZMod 2)) : Type :=\n  AdjoinRoot g",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/BinaryExtensionFields.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/BinaryExtensionFields.lean#L19",
       "used_by": [
         "Catalogue.BinaryExtensionFields.basis",
         "Catalogue.binaryFieldAddition"
@@ -1312,7 +1314,7 @@
       "sha256": "cab230287a5cb4e8c334ea034868f94e6914b158dbc0d6117bc3aad95ad72ccd",
       "signature": "Catalogue.BinaryExtensionFields.basis (n : ℕ) (g : Polynomial (ZMod 2)) (hdeg : g.degree ≤ ↑n)\n  (hcoeff : g.coeff n = 1) : Module.Basis (Fin n) (ZMod 2) (Catalogue.BinaryExtensionFields g)",
       "source": "/-- The basis `1, y, …, y^(n - 1)` of `K[y]/(g)` for a monic `g` of degree `n`, given by\n`g.degree ≤ n` and `g.coeff n = 1`. -/\nnoncomputable def BinaryExtensionFields.basis (n : ℕ) (g : Polynomial (ZMod 2))\n    (hdeg : g.degree ≤ n) (hcoeff : g.coeff n = 1) :\n    Basis (Fin n) (ZMod 2) (BinaryExtensionFields g) :=\n  monicQuotientBasis g n hdeg hcoeff",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/BinaryExtensionFields.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/BinaryExtensionFields.lean#L24",
       "used_by": [
         "Catalogue.binaryFieldAddition"
       ],
@@ -1430,7 +1432,7 @@
       "sha256": "662500ce39e157c27047106a73a764fbc69cc97d6761e3638a53db83fb16930a",
       "signature": "Catalogue.ConstacyclicConvolutionAlgebras.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] (c : Rˣ) : Type u_1",
       "source": "/-- The constacyclic convolution algebra `R[x]/(x^n - c)` for a unit `c` of `R`, the quotient of\nthe polynomial ring `R[x]` by the ideal generated by `x^n - c`; for `c = 1` it is the cyclic and\nfor `c = -1` the negacyclic convolution algebra. -/\nabbrev ConstacyclicConvolutionAlgebras (n : ℕ) (R : Type*) [CommRing R] (c : Rˣ) : Type _ :=\n  AdjoinRoot (Polynomial.X ^ n - Polynomial.C (c : R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/ConstacyclicConvolutionAlgebras.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/ConstacyclicConvolutionAlgebras.lean#L17",
       "used_by": [
         "Catalogue.ConstacyclicConvolutionAlgebras.basis",
         "Catalogue.constacyclicConvolutionAddition"
@@ -1658,7 +1660,7 @@
       "sha256": "3c5f7fa210547e70a837b6ddf0fd595e932c639771c8a4ab955e107eaa5b1141",
       "signature": "Catalogue.ConstacyclicConvolutionAlgebras.basis.{u_1} (n : ℕ) [NeZero n] (R : Type u_1) [CommRing R] (c : Rˣ) :\n  Module.Basis (Fin n) R (Catalogue.ConstacyclicConvolutionAlgebras n R c)",
       "source": "/-- The basis `1, x, …, x^(n - 1)` of `R[x]/(x^n - c)` for `n ≥ 1`, in which `x^i x^j` is\n`x^(i + j)` when `i + j < n` and `c x^(i + j - n)` otherwise. -/\nnoncomputable def ConstacyclicConvolutionAlgebras.basis (n : ℕ) [NeZero n] (R : Type*)\n    [CommRing R] (c : Rˣ) : Basis (Fin n) R (ConstacyclicConvolutionAlgebras n R c) :=\n  monicQuotientBasis _ n (by compute_degree!)\n    (by simp [Polynomial.coeff_C, NeZero.ne n])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/ConstacyclicConvolutionAlgebras.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/ConstacyclicConvolutionAlgebras.lean#L23",
       "used_by": [
         "Catalogue.constacyclicConvolutionAddition"
       ],
@@ -1712,7 +1714,7 @@
       "sha256": "ec6a3ea8c223a8100285ca4b0f860f5eb7f8ad19ea605ba4bce35de6bf806ccc",
       "signature": "Catalogue.FiniteFieldExtensions.{u_1} (K : Type u_1) [Field K] [Fintype K] (g : Polynomial K) : Type u_1",
       "source": "/-- The finite field extension `K[y]/(g)` of a finite field `K` by a polynomial `g`, the field\nwith `q^n` elements when `g` is monic irreducible of degree `n` and `K` has `q` elements. -/\nabbrev FiniteFieldExtensions (K : Type*) [Field K] [Fintype K] (g : Polynomial K) : Type _ :=\n  AdjoinRoot g",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/FiniteFieldExtensions.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/FiniteFieldExtensions.lean#L19",
       "used_by": [
         "Catalogue.FiniteFieldExtensions.basis",
         "Catalogue.finiteFieldAddition"
@@ -1888,13 +1890,131 @@
       "sha256": "8c08863e1dc77899aebcecf7e719445e0e38a38133079048fb04de1c8d279e7c",
       "signature": "Catalogue.FiniteFieldExtensions.basis.{u_1} (n : ℕ) (K : Type u_1) [Field K] [Fintype K] (g : Polynomial K)\n  (hdeg : g.degree ≤ ↑n) (hcoeff : g.coeff n = 1) : Module.Basis (Fin n) K (Catalogue.FiniteFieldExtensions K g)",
       "source": "/-- The basis `1, y, …, y^(n - 1)` of `K[y]/(g)` for a monic `g` of degree `n`, given by\n`g.degree ≤ n` and `g.coeff n = 1`. -/\nnoncomputable def FiniteFieldExtensions.basis (n : ℕ) (K : Type*) [Field K] [Fintype K]\n    (g : Polynomial K) (hdeg : g.degree ≤ n) (hcoeff : g.coeff n = 1) :\n    Basis (Fin n) K (FiniteFieldExtensions K g) :=\n  monicQuotientBasis g n hdeg hcoeff",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/FiniteFieldExtensions.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/FiniteFieldExtensions.lean#L24",
       "used_by": [
         "Catalogue.finiteFieldAddition"
       ],
       "uses": [
         "Catalogue.FiniteFieldExtensions",
         "Catalogue.monicQuotientBasis"
+      ]
+    },
+    "Catalogue.FiniteSemifields": {
+      "display_name": "Catalogue.FiniteSemifields",
+      "doc": "The finite semifield of order `p^N`, for a prime `p`, with structure tensor `T` over the field\n`ZMod p`: the space `(ZMod p)^N` with the bilinear product\n`(x ⋆ y) k := ∑ i j, T i j k * x i * y j`, where `T` is the product of a semifield. For the\nrecord, `T` is the structure tensor of the semifield representative of the class with the given\nlabel. ",
+      "external": [
+        {
+          "name": "Fact",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.Prime",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 28,
+      "module": "Catalogue.FiniteSemifields",
+      "name": "Catalogue.FiniteSemifields",
+      "private": false,
+      "sha256": "cdf2dbe5f7971eef78205356ec887b9e57fd1436ff97540f5c9e72136f1fabed",
+      "signature": "Catalogue.FiniteSemifields (p N : ℕ) [Fact (Nat.Prime p)] (T : OpenTanuki.Tensor N N N (ZMod p))\n  (_hT : Catalogue.IsSemifieldTensor p N T) : Type",
+      "source": "/-- The finite semifield of order `p^N`, for a prime `p`, with structure tensor `T` over the field\n`ZMod p`: the space `(ZMod p)^N` with the bilinear product\n`(x ⋆ y) k := ∑ i j, T i j k * x i * y j`, where `T` is the product of a semifield. For the\nrecord, `T` is the structure tensor of the semifield representative of the class with the given\nlabel. -/\nabbrev FiniteSemifields (p N : ℕ) [Fact p.Prime] (T : Tensor N N N (ZMod p))\n    (_hT : IsSemifieldTensor p N T) : Type :=\n  StructAlg (ZMod p) T",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/FiniteSemifields.lean#L28",
+      "used_by": [
+        "Catalogue.FiniteSemifields.basis",
+        "Catalogue.finiteSemifieldAddition"
+      ],
+      "uses": [
+        "Catalogue.IsSemifieldTensor",
+        "Catalogue.StructAlg",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "Catalogue.FiniteSemifields.basis": {
+      "display_name": "Catalogue.FiniteSemifields.basis",
+      "doc": "The standard basis `e_0, …, e_{N-1}` of the finite semifield with structure tensor `T`. ",
+      "external": [
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fact",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Module.Basis",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.Prime",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocSemiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.instField",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 37,
+      "module": "Catalogue.FiniteSemifields",
+      "name": "Catalogue.FiniteSemifields.basis",
+      "private": false,
+      "sha256": "37b5de9540d2a5896a09c6d2135ce4e3281adee104d3fca945c634dbebe8af2d",
+      "signature": "Catalogue.FiniteSemifields.basis (p N : ℕ) [Fact (Nat.Prime p)] (T : OpenTanuki.Tensor N N N (ZMod p))\n  (hT : Catalogue.IsSemifieldTensor p N T) : Module.Basis (Fin N) (ZMod p) (Catalogue.FiniteSemifields p N T hT)",
+      "source": "/-- The standard basis `e_0, …, e_{N-1}` of the finite semifield with structure tensor `T`. -/\nnoncomputable def FiniteSemifields.basis (p N : ℕ) [Fact p.Prime] (T : Tensor N N N (ZMod p))\n    (hT : IsSemifieldTensor p N T) : Basis (Fin N) (ZMod p) (FiniteSemifields p N T hT) :=\n  StructAlg.basis",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/FiniteSemifields.lean#L37",
+      "used_by": [
+        "Catalogue.finiteSemifieldAddition"
+      ],
+      "uses": [
+        "Catalogue.FiniteSemifields",
+        "Catalogue.IsSemifieldTensor",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "OpenTanuki.Tensor"
       ]
     },
     "Catalogue.GhashField": {
@@ -1994,7 +2114,7 @@
       "sha256": "312e2f683ea06742bbfc4cd0d63dbfa89bd39d5c90506ae5d0cd748c2d0b063e",
       "signature": "Catalogue.GhashField : Type",
       "source": "/-- The GHASH field `K[y]/(y^128 + y^7 + y^2 + y + 1)` over the field `K` with two elements. -/\nabbrev GhashField : Type :=\n  AdjoinRoot (Polynomial.X ^ 128 + Polynomial.X ^ 7 + Polynomial.X ^ 2 + Polynomial.X + 1 :\n    Polynomial (ZMod 2))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/GhashField.lean#L16",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/GhashField.lean#L16",
       "used_by": [
         "Catalogue.GhashField.basis",
         "Catalogue.ghashFieldAddition"
@@ -2202,13 +2322,99 @@
       "sha256": "23456b8beb40ca8d22735dfd48278d08bbf98d7a8f23a7988214b7c9447e27d6",
       "signature": "Catalogue.GhashField.basis : Module.Basis (Fin 128) (ZMod 2) Catalogue.GhashField",
       "source": "/-- The basis `1, y, …, y^127` of the GHASH field. -/\nnoncomputable def GhashField.basis : Basis (Fin 128) (ZMod 2) GhashField :=\n  monicQuotientBasis _ 128 (by compute_degree!) (by simp [Polynomial.coeff_X, Polynomial.coeff_one])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/GhashField.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/GhashField.lean#L21",
       "used_by": [
         "Catalogue.ghashFieldAddition"
       ],
       "uses": [
         "Catalogue.GhashField",
         "Catalogue.monicQuotientBasis"
+      ]
+    },
+    "Catalogue.IsSemifieldTensor": {
+      "display_name": "Catalogue.IsSemifieldTensor",
+      "doc": "The structure tensor `T` over `ZMod p` is the product of a semifield: the product\n`(x ⋆ y) k = ∑ i j, T i j k * x i * y j` on `(ZMod p)^N` has a two-sided identity and\n`x ⋆ y = 0` only when `x = 0` or `y = 0`. ",
+      "external": [
+        {
+          "name": "And",
+          "origin": "lean"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Exists",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Or",
+          "origin": "lean"
+        },
+        {
+          "name": "Pi.instZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 21,
+      "module": "Catalogue.FiniteSemifields",
+      "name": "Catalogue.IsSemifieldTensor",
+      "private": false,
+      "sha256": "b4392091026f486382cad9eb4095a8175affc86e4e1e482ee28dd860adcb5950",
+      "signature": "Catalogue.IsSemifieldTensor (p N : ℕ) (T : OpenTanuki.Tensor N N N (ZMod p)) : Prop",
+      "source": "/-- The structure tensor `T` over `ZMod p` is the product of a semifield: the product\n`(x ⋆ y) k = ∑ i j, T i j k * x i * y j` on `(ZMod p)^N` has a two-sided identity and\n`x ⋆ y = 0` only when `x = 0` or `y = 0`. -/\ndef IsSemifieldTensor (p N : ℕ) (T : Tensor N N N (ZMod p)) : Prop :=\n  (∃ e : Fin N → ZMod p, ∀ x : Fin N → ZMod p, T.eval e x = x ∧ T.eval x e = x) ∧\n    ∀ x y : Fin N → ZMod p, T.eval x y = 0 → x = 0 ∨ y = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/FiniteSemifields.lean#L21",
+      "used_by": [
+        "Catalogue.FiniteSemifields",
+        "Catalogue.FiniteSemifields.basis",
+        "Catalogue.finiteSemifieldAddition",
+        "Circuits.C012582.correct"
+      ],
+      "uses": [
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec"
       ]
     },
     "Catalogue.MlDsaPolynomialRing": {
@@ -2308,7 +2514,7 @@
       "sha256": "b0b6fd274784c8c0381076c93e05fdbe48a480c2a17cde8916e1361cdd969f92",
       "signature": "Catalogue.MlDsaPolynomialRing : Type",
       "source": "/-- The ML-DSA polynomial ring `K[X]/(X^256 + 1)` over the field `K` of integers modulo\n`q := 8380417 = 2^23 - 2^13 + 1`. -/\nabbrev MlDsaPolynomialRing : Type :=\n  AdjoinRoot (Polynomial.X ^ 256 + 1 : Polynomial (ZMod 8380417))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/MlDsaPolynomialRing.lean#L14",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/MlDsaPolynomialRing.lean#L14",
       "used_by": [
         "Catalogue.MlDsaPolynomialRing.basis",
         "Catalogue.mlDsaRingAddition"
@@ -2516,7 +2722,7 @@
       "sha256": "cf986a972365ce55bb6929a475c9f9e54508f33c91801b00a3204a5764f19224",
       "signature": "Catalogue.MlDsaPolynomialRing.basis : Module.Basis (Fin 256) (ZMod 8380417) Catalogue.MlDsaPolynomialRing",
       "source": "/-- The basis `1, X, …, X^255` of the ML-DSA polynomial ring. -/\nnoncomputable def MlDsaPolynomialRing.basis : Basis (Fin 256) (ZMod 8380417) MlDsaPolynomialRing :=\n  monicQuotientBasis _ 256 (by compute_degree!) (by simp [Polynomial.coeff_one])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/MlDsaPolynomialRing.lean#L19",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/MlDsaPolynomialRing.lean#L19",
       "used_by": [
         "Catalogue.mlDsaRingAddition"
       ],
@@ -2622,7 +2828,7 @@
       "sha256": "4c15c28ec70e34d538a79749851d7b7a1aae449bfdca39585446ec391f28cb34",
       "signature": "Catalogue.MlKemPolynomialRing : Type",
       "source": "/-- The ML-KEM polynomial ring `K[X]/(X^256 + 1)` over the field `K` of integers modulo\n`q := 3329`. -/\nabbrev MlKemPolynomialRing : Type :=\n  AdjoinRoot (Polynomial.X ^ 256 + 1 : Polynomial (ZMod 3329))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/MlKemPolynomialRing.lean#L15",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/MlKemPolynomialRing.lean#L15",
       "used_by": [
         "Catalogue.MlKemPolynomialRing.basis",
         "Catalogue.mlKemRingAddition"
@@ -2830,7 +3036,7 @@
       "sha256": "106387b9eedc2d61a549e72dbb1c5ca57d64ca2d59445c40b12d4af1502ac695",
       "signature": "Catalogue.MlKemPolynomialRing.basis : Module.Basis (Fin 256) (ZMod 3329) Catalogue.MlKemPolynomialRing",
       "source": "/-- The basis `1, X, …, X^255` of the ML-KEM polynomial ring. -/\nnoncomputable def MlKemPolynomialRing.basis : Basis (Fin 256) (ZMod 3329) MlKemPolynomialRing :=\n  monicQuotientBasis _ 256 (by compute_degree!) (by simp [Polynomial.coeff_one])",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/MlKemPolynomialRing.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/MlKemPolynomialRing.lean#L20",
       "used_by": [
         "Catalogue.mlKemRingAddition"
       ],
@@ -2839,10 +3045,61 @@
         "Catalogue.monicQuotientBasis"
       ]
     },
+    "Catalogue.StructAlg": {
+      "display_name": "Catalogue.StructAlg",
+      "doc": "The algebra on `Fin d → R` whose product is given by the structure tensor `T`, so that\n`(x * y) k = ∑ i j, T i j k * x i * y j`. ",
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 32,
+      "module": "Catalogue.Basic",
+      "name": "Catalogue.StructAlg",
+      "private": false,
+      "sha256": "118e16c17b453352102798b61d683ca84d49c0f6f2acea4767c3e9617624ecf6",
+      "signature": "Catalogue.StructAlg.{u_1} (R : Type u_1) {d : ℕ} (_T : OpenTanuki.Tensor d d d R) : Type u_1",
+      "source": "/-- The algebra on `Fin d → R` whose product is given by the structure tensor `T`, so that\n`(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ndef StructAlg (R : Type*) {d : ℕ} (_T : Tensor d d d R) : Type _ := Fin d → R",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L32",
+      "used_by": [
+        "Catalogue.FiniteSemifields",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "uses": [
+        "OpenTanuki.Tensor"
+      ]
+    },
     "Catalogue.StructAlg.basis": {
       "display_name": "Catalogue.StructAlg.basis",
       "doc": "The standard basis of `StructAlg R T`, whose `i`-th element has coordinate `1` at `i` and\n`0` elsewhere. ",
       "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
         {
           "name": "Fin",
           "origin": "lean"
@@ -2852,8 +3109,24 @@
           "origin": "package:mathlib"
         },
         {
+          "name": "Module.Basis",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.Basis.ofEquivFun",
+          "origin": "package:mathlib"
+        },
+        {
           "name": "Nat",
           "origin": "lean"
+        },
+        {
+          "name": "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocSemiring.toAddCommMonoid",
+          "origin": "package:mathlib"
         }
       ],
       "kind": "definition",
@@ -2861,14 +3134,664 @@
       "module": "Catalogue.Basic",
       "name": "Catalogue.StructAlg.basis",
       "private": false,
-      "sha256": "910bd970ac1c85d833ad3e667d8997a854f94896d7717551f6cc81f9b7a84a1d",
+      "sha256": "ca4ff0f6b3a21d769c47748d64f304c8a78e384dcea39db61807f2a2207b3b92",
       "signature": "Catalogue.StructAlg.basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Module.Basis (Fin d) R (Catalogue.StructAlg R T)",
       "source": "/-- The standard basis of `StructAlg R T`, whose `i`-th element has coordinate `1` at `i` and\n`0` elsewhere. -/\nnoncomputable def basis : Basis (Fin d) R (StructAlg R T) := Basis.ofEquivFun equivFun",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L115",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L115",
       "used_by": [
+        "Catalogue.FiniteSemifields.basis",
         "Catalogue.monicQuotientBasis"
       ],
-      "uses": []
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "Catalogue.StructAlg.equivFun": {
+      "display_name": "Catalogue.StructAlg.equivFun",
+      "doc": "The coordinates of an element, a linear equivalence with `Fin d → R`. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "LinearEquiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "LinearEquiv.refl",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocSemiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.Function.module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Pi.addCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHomInvPair.ids",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 106,
+      "module": "Catalogue.Basic",
+      "name": "Catalogue.StructAlg.equivFun",
+      "private": false,
+      "sha256": "b4800eb961c22527b15aae9c53522a5af780325d5fdda23a4a5623089fd750e0",
+      "signature": "Catalogue.StructAlg.equivFun.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Catalogue.StructAlg R T ≃ₗ[R] Fin d → R",
+      "source": "/-- The coordinates of an element, a linear equivalence with `Fin d → R`. -/\ndef equivFun : StructAlg R T ≃ₗ[R] (Fin d → R) := LinearEquiv.refl R (Fin d → R)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L106",
+      "used_by": [
+        "Catalogue.StructAlg.basis"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "Catalogue.StructAlg.instAddCommGroup": {
+      "display_name": "Catalogue.StructAlg.instAddCommGroup",
+      "doc": "The addition of `StructAlg R T` is that of `Fin d → R`. ",
+      "external": [
+        {
+          "name": "Add.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "AddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommGroup.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toNSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddSemigroup.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZero.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZeroClass.toAddZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HSMul.hSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Int",
+          "origin": "lean"
+        },
+        {
+          "name": "Int.negSucc",
+          "origin": "lean"
+        },
+        {
+          "name": "NSMul.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NSMul.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.cast",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.succ",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Sub.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "SubNegMonoid.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toZSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZSMul.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZSMul.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "autoParam",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instNatCastInt",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 40,
+      "module": "Catalogue.Basic",
+      "name": "Catalogue.StructAlg.instAddCommGroup",
+      "private": false,
+      "sha256": "6589669fe8758e7bf355e7b360b2300a862c483604bdb1359481b1724dd45e5f",
+      "signature": "Catalogue.StructAlg.instAddCommGroup.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  AddCommGroup (Catalogue.StructAlg R T)",
+      "source": "/-- The addition of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : AddCommGroup (StructAlg R T) := inferInstanceAs (AddCommGroup (Fin d → R))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L40",
+      "used_by": [
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "Catalogue.finiteSemifieldAddition",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "Catalogue.StructAlg.instModule": {
+      "display_name": "Catalogue.StructAlg.instModule",
+      "doc": "The scalar multiplication of `StructAlg R T` is that of `Fin d → R`. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMagma.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMonoid.toAddCommSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommSemigroup.toAddCommMagma",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddSemigroup.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZero.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddZeroClass.toAddZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribMulAction.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DistribMulAction.toMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSMul.hSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Module",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toMulOneClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Monoid.toSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulAction.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulAction.toSemigroupAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulOneClass.toMulOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "SMul.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Semigroup.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SemigroupAction.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SemigroupAction.toSMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 43,
+      "module": "Catalogue.Basic",
+      "name": "Catalogue.StructAlg.instModule",
+      "private": false,
+      "sha256": "f40b3c2612e4902340bdcca92fb4f1bf4b502ca2e94d587e88ec2c878dc424c6",
+      "signature": "Catalogue.StructAlg.instModule.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  _root_.Module R (Catalogue.StructAlg R T)",
+      "source": "/-- The scalar multiplication of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : Module R (StructAlg R T) := inferInstanceAs (Module R (Fin d → R))",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L43",
+      "used_by": [
+        "Catalogue.FiniteSemifields.basis",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.finiteSemifieldAddition"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "Catalogue.StructAlg.instMul": {
+      "display_name": "Catalogue.StructAlg.instMul",
+      "doc": "The product of `StructAlg R T`, `(x * y) k = ∑ i j, T i j k * x i * y j`. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Mul",
+          "origin": "lean"
+        },
+        {
+          "name": "Mul.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 46,
+      "module": "Catalogue.Basic",
+      "name": "Catalogue.StructAlg.instMul",
+      "private": false,
+      "sha256": "6fead6fb27decf8edecec7a91fb0faab93243f195bfa135a3096a5e7a0d9b455",
+      "signature": "Catalogue.StructAlg.instMul.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Mul (Catalogue.StructAlg R T)",
+      "source": "/-- The product of `StructAlg R T`, `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ninstance : Mul (StructAlg R T) := ⟨fun x y => T.eval x y⟩",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L46",
+      "used_by": [
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval"
+      ]
+    },
+    "Catalogue.StructAlg.instNonUnitalNonAssocRing": {
+      "display_name": "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+      "doc": "The product given by a structure tensor is distributive, which makes `StructAlg R T` a\nnonunital, nonassociative ring. ",
+      "external": [
+        {
+          "name": "AddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Mul.mk",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NonUnitalNonAssocRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NonUnitalNonAssocRing.mk",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "inferInstance",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 84,
+      "module": "Catalogue.Basic",
+      "name": "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+      "private": false,
+      "sha256": "22f10c98fa25544f14ff0450ee94c9e6f2571d60a9252a20ac8ab0d97748b813",
+      "signature": "Catalogue.StructAlg.instNonUnitalNonAssocRing.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  {T : OpenTanuki.Tensor d d d R} : NonUnitalNonAssocRing (Catalogue.StructAlg R T)",
+      "source": "/-- The product given by a structure tensor is distributive, which makes `StructAlg R T` a\nnonunital, nonassociative ring. -/\ninstance : NonUnitalNonAssocRing (StructAlg R T) :=\n  { (inferInstance : AddCommGroup (StructAlg R T)) with\n    mul := (· * ·)\n    left_distrib := mul_add'\n    right_distrib := add_mul'\n    zero_mul := zero_mul'\n    mul_zero := mul_zero' }",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L84",
+      "used_by": [
+        "Catalogue.FiniteSemifields.basis",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instMul",
+        "OpenTanuki.Tensor",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ]
     },
     "Catalogue.TruncatedPolynomialAlgebras": {
       "display_name": "Catalogue.TruncatedPolynomialAlgebras",
@@ -2935,7 +3858,7 @@
       "sha256": "2ee892abe84c7ecdca227150aca7c0f2a51d1ef26f6f03912005018b1a8da998",
       "signature": "Catalogue.TruncatedPolynomialAlgebras.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The truncated polynomial algebra `R[x]/(x^n)`, the quotient of the polynomial ring `R[x]` by\nthe ideal generated by `x^n`. -/\nabbrev TruncatedPolynomialAlgebras (n : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  AdjoinRoot (Polynomial.X ^ n : Polynomial R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/TruncatedPolynomialAlgebras.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/TruncatedPolynomialAlgebras.lean#L24",
       "used_by": [
         "Catalogue.TruncatedPolynomialAlgebras.basis",
         "Catalogue.truncatedPolynomialAddition"
@@ -3119,7 +4042,7 @@
       "sha256": "8a28fb44ddec32ca1893382eb35aa1f2c3ae8b24fec8841403999fe2dfb41601",
       "signature": "Catalogue.TruncatedPolynomialAlgebras.basis.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] :\n  Module.Basis (Fin n) R (Catalogue.TruncatedPolynomialAlgebras n R)",
       "source": "/-- The basis `1, x, …, x^(n - 1)` of `R[x]/(x^n)`, in which `x^i x^j` is `x^(i + j)` when\n`i + j < n` and `0` otherwise. -/\nnoncomputable def TruncatedPolynomialAlgebras.basis (n : ℕ) (R : Type*) [CommRing R] :\n    Basis (Fin n) R (TruncatedPolynomialAlgebras n R) :=\n  monicQuotientBasis _ n (Polynomial.degree_X_pow_le n) (Polynomial.coeff_X_pow_self n)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/TruncatedPolynomialAlgebras.lean#L29",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/TruncatedPolynomialAlgebras.lean#L29",
       "used_by": [
         "Catalogue.truncatedPolynomialAddition"
       ],
@@ -3273,7 +4196,7 @@
       "sha256": "e2fe45299e0f6d74b73f6e873539478d4f4e105c3eb1f52ded9eaa5fad20cd74",
       "signature": "Catalogue.aesColumnRingAddition : Fin 32 → MvPolynomial (Fin (32 + 32)) (ZMod 2)",
       "source": "/-- AES column ring addition (M003594), `(x, y) ↦ x + y` in the AES column ring (O000376):\noutput coordinate `k` is `x_k + y_k` in the basis `AesColumnRing.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def aesColumnRingAddition  :\n    Fin 32 → MvPolynomial (Fin (32 + 32)) (ZMod 2) :=\n  basisAddition AesColumnRing.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L92",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L92",
       "used_by": [
         "Circuits.C002778.correct"
       ],
@@ -3393,12 +4316,13 @@
       "sha256": "94c480d6389b1011b849a4790ef40c589db9f257cab079a38f5d6e0d08b74bdc",
       "signature": "Catalogue.basisAddition.{u_1, u_2} {R : Type u_1} {M : Type u_2} [CommRing R] [AddCommGroup M] [_root_.Module R M]\n  {d : ℕ} (_b : Module.Basis (Fin d) R M) : Fin d → MvPolynomial (Fin (d + d)) R",
       "source": "/-- The coordinates of `x + y` in a basis `b` indexed by `Fin d`, as polynomials in the coordinates\n`x_0, …, x_(d-1)` of `x` followed by the coordinates `y_0, …, y_(d-1)` of `y`: output coordinate `k`\nis `x_k + y_k`. Coordinates in a basis are linear, so these polynomials are the same for every basis\nof the same size, as `eval_basisAddition` shows. -/\nnoncomputable def basisAddition (_b : Basis (Fin d) R M) : Fin d → MvPolynomial (Fin (d + d)) R :=\n  fun k => X (Fin.castAdd d k) + X (Fin.natAdd d k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/NaturalMaps.lean#L13",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/NaturalMaps.lean#L13",
       "used_by": [
         "Catalogue.aesColumnRingAddition",
         "Catalogue.binaryFieldAddition",
         "Catalogue.constacyclicConvolutionAddition",
         "Catalogue.finiteFieldAddition",
+        "Catalogue.finiteSemifieldAddition",
         "Catalogue.ghashFieldAddition",
         "Catalogue.mlDsaRingAddition",
         "Catalogue.mlKemRingAddition",
@@ -3599,7 +4523,7 @@
       "sha256": "5b9921d975e0dc2d10de585c1454ada24119df75321abd8e106abdfaa205835b",
       "signature": "Catalogue.binaryFieldAddition (n : ℕ) (g : Polynomial (ZMod 2)) (hdeg : g.degree ≤ ↑n) (hcoeff : g.coeff n = 1) :\n  Fin n → MvPolynomial (Fin (n + n)) (ZMod 2)",
       "source": "/-- Binary field addition (M003596), `(x, y) ↦ x + y` in the binary extension fields (O000378):\noutput coordinate `k` is `x_k + y_k` in the basis `BinaryExtensionFields.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def binaryFieldAddition (n : ℕ) (g : Polynomial (ZMod 2)) (hdeg : g.degree ≤ n) (hcoeff : g.coeff n = 1) :\n    Fin n → MvPolynomial (Fin (n + n)) (ZMod 2) :=\n  basisAddition (BinaryExtensionFields.basis n g hdeg hcoeff)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L106",
       "used_by": [
         "Circuits.C012369.correct",
         "Circuits.C012429.correct",
@@ -3768,7 +4692,7 @@
       "sha256": "a575913161867ada5911fb3894f1ae2a7bdeb90be9d7c776b961c9f020664606",
       "signature": "Catalogue.constacyclicConvolutionAddition.{u_1} (n : ℕ) [NeZero n] (R : Type u_1) [CommRing R] (c : Rˣ) :\n  Fin n → MvPolynomial (Fin (n + n)) R",
       "source": "/-- Constacyclic convolution addition (M003439), `(x, y) ↦ x + y` in the constacyclic convolution algebras (O000111):\noutput coordinate `k` is `x_k + y_k` in the basis `ConstacyclicConvolutionAlgebras.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def constacyclicConvolutionAddition (n : ℕ) [NeZero n] (R : Type*) [CommRing R] (c : Rˣ) :\n    Fin n → MvPolynomial (Fin (n + n)) R :=\n  basisAddition (ConstacyclicConvolutionAlgebras.basis n R c)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L36",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L36",
       "used_by": [
         "Circuits.C002672.correct"
       ],
@@ -3963,7 +4887,7 @@
       "sha256": "1f6a22747df9766287951107373f293afe64b7b1f94511af3d6fa4ad55087300",
       "signature": "Catalogue.finiteFieldAddition.{u_1} (n : ℕ) (K : Type u_1) [Field K] [Fintype K] (g : Polynomial K)\n  (hdeg : g.degree ≤ ↑n) (hcoeff : g.coeff n = 1) : Fin n → MvPolynomial (Fin (n + n)) K",
       "source": "/-- Finite field addition (M003446), `(x, y) ↦ x + y` in the finite field extensions (O000118):\noutput coordinate `k` is `x_k + y_k` in the basis `FiniteFieldExtensions.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def finiteFieldAddition (n : ℕ) (K : Type*) [Field K] [Fintype K] (g : Polynomial K) (hdeg : g.degree ≤ n) (hcoeff : g.coeff n = 1) :\n    Fin n → MvPolynomial (Fin (n + n)) K :=\n  basisAddition (FiniteFieldExtensions.basis n K g hdeg hcoeff)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L64",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L64",
       "used_by": [
         "Circuits.C012376.correct",
         "Circuits.C012553.correct",
@@ -3973,6 +4897,85 @@
         "Catalogue.FiniteFieldExtensions",
         "Catalogue.FiniteFieldExtensions.basis",
         "Catalogue.basisAddition"
+      ]
+    },
+    "Catalogue.finiteSemifieldAddition": {
+      "display_name": "Catalogue.finiteSemifieldAddition",
+      "doc": "Finite semifield addition (M003479), `(x, y) ↦ x + y` in the nonfield finite semifields of small order (O000221):\noutput coordinate `k` is `x_k + y_k` in the basis `FiniteSemifields.basis`, in the variables of `x`\nfollowed by those of `y`. ",
+      "external": [
+        {
+          "name": "Fact",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.Prime",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 85,
+      "module": "Catalogue.NaturalMaps.AdditionsPolynomialCrypto",
+      "name": "Catalogue.finiteSemifieldAddition",
+      "private": false,
+      "sha256": "3c2dcb9829bb7d798d81d6b25c6e38530f91082e441f7ecf1a62049095f07be7",
+      "signature": "Catalogue.finiteSemifieldAddition (p N : ℕ) [Fact (Nat.Prime p)] (T : OpenTanuki.Tensor N N N (ZMod p))\n  (hT : Catalogue.IsSemifieldTensor p N T) : Fin N → MvPolynomial (Fin (N + N)) (ZMod p)",
+      "source": "/-- Finite semifield addition (M003479), `(x, y) ↦ x + y` in the nonfield finite semifields of small order (O000221):\noutput coordinate `k` is `x_k + y_k` in the basis `FiniteSemifields.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def finiteSemifieldAddition (p N : ℕ) [Fact p.Prime] (T : Tensor N N N (ZMod p)) (hT : IsSemifieldTensor p N T) :\n    Fin N → MvPolynomial (Fin (N + N)) (ZMod p) :=\n  basisAddition (FiniteSemifields.basis p N T hT)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L85",
+      "used_by": [
+        "Circuits.C012582.correct"
+      ],
+      "uses": [
+        "Catalogue.FiniteSemifields",
+        "Catalogue.FiniteSemifields.basis",
+        "Catalogue.IsSemifieldTensor",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.basisAddition",
+        "OpenTanuki.Tensor"
       ]
     },
     "Catalogue.ghashFieldAddition": {
@@ -4120,7 +5123,7 @@
       "sha256": "11c907ad8308200939b79706373a6833d1633625ee48ce0a1f6a8110c8113693",
       "signature": "Catalogue.ghashFieldAddition : Fin 128 → MvPolynomial (Fin (128 + 128)) (ZMod 2)",
       "source": "/-- GHASH field addition (M003595), `(x, y) ↦ x + y` in the GHASH field (O000377):\noutput coordinate `k` is `x_k + y_k` in the basis `GhashField.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def ghashFieldAddition  :\n    Fin 128 → MvPolynomial (Fin (128 + 128)) (ZMod 2) :=\n  basisAddition GhashField.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L99",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L99",
       "used_by": [
         "Circuits.C012620.correct"
       ],
@@ -4259,7 +5262,7 @@
       "sha256": "902a9a2c84d53372cb1de004a968016b6c23621f68064fcea9181b1b7f915ab8",
       "signature": "Catalogue.mlDsaRingAddition : Fin 256 → MvPolynomial (Fin (256 + 256)) (ZMod 8380417)",
       "source": "/-- ML-DSA ring addition (M003601), `(x, y) ↦ x + y` in the ML-DSA polynomial ring (O000383):\noutput coordinate `k` is `x_k + y_k` in the basis `MlDsaPolynomialRing.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def mlDsaRingAddition  :\n    Fin 256 → MvPolynomial (Fin (256 + 256)) (ZMod 8380417) :=\n  basisAddition MlDsaPolynomialRing.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L141",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L141",
       "used_by": [
         "Circuits.C012632.correct"
       ],
@@ -4398,7 +5401,7 @@
       "sha256": "cb9af8d99bac7b372cc7257116c6bd5bd51ee115f119e27f5038e9d8fbd7c936",
       "signature": "Catalogue.mlKemRingAddition : Fin 256 → MvPolynomial (Fin (256 + 256)) (ZMod 3329)",
       "source": "/-- ML-KEM ring addition (M003600), `(x, y) ↦ x + y` in the ML-KEM polynomial ring (O000382):\noutput coordinate `k` is `x_k + y_k` in the basis `MlKemPolynomialRing.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def mlKemRingAddition  :\n    Fin 256 → MvPolynomial (Fin (256 + 256)) (ZMod 3329) :=\n  basisAddition MlKemPolynomialRing.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L134",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L134",
       "used_by": [
         "Circuits.C012364.correct"
       ],
@@ -4721,7 +5724,7 @@
       "sha256": "b3505157949ebc05a0d7fc39a51911a0e34f234ed82f2ffdfc47777b7b98ef3b",
       "signature": "Catalogue.monicQuotientBasis.{u_1} {R : Type u_1} [CommRing R] (g : Polynomial R) (d : ℕ) (hdeg : g.degree ≤ ↑d)\n  (hcoeff : g.coeff d = 1) : Module.Basis (Fin d) R (AdjoinRoot g)",
       "source": "/-- The basis `1, x, …, x^(d - 1)` of `R[x] / (g)` for a polynomial `g` of degree at most `d`\nwhose coefficient of `x^d` is `1`, that is, a monic polynomial of degree `d`. Unlike the power\nbasis of Mathlib, it is indexed by `Fin d` also over the zero ring. -/\nnoncomputable def monicQuotientBasis (g : R[X]) (d : ℕ) (hdeg : g.degree ≤ d)\n    (hcoeff : g.coeff d = 1) : Basis (Fin d) R (AdjoinRoot g) :=\n  Basis.ofEquivFun\n    { toFun := fun a i => (AdjoinRoot.modByMonicHom (monic_of_degree_le d hdeg hcoeff) a).coeff i\n      invFun := fun c => AdjoinRoot.mk g (∑ i : Fin d, monomial i (c i))\n      map_add' := fun a a' => funext fun i => by\n        simp only [map_add, coeff_add, Pi.add_apply]\n      map_smul' := fun c a => funext fun i => by\n        simp only [map_smul, Polynomial.coeff_smul, Pi.smul_apply, RingHom.id_apply]\n      left_inv := fun a => AdjoinRoot.induction_on g a fun f => by\n        have hg := monic_of_degree_le d hdeg hcoeff\n        refine (AdjoinRoot.mk_eq_mk.mpr ?_).symm\n        simp only [AdjoinRoot.modByMonicHom_mk, sum_modByMonic_coeff hg hdeg]\n        rw [modByMonic_eq_sub_mul_div f g, sub_sub_cancel]\n        exact dvd_mul_right _ _\n      right_inv := fun c => funext fun i => by\n        nontriviality R\n        have hg := monic_of_degree_le d hdeg hcoeff\n        have hnat : g.natDegree = d :=\n          natDegree_eq_of_le_of_coeff_ne_zero (natDegree_le_iff_degree_le.mpr hdeg)\n            (by rw [hcoeff]; exact one_ne_zero)\n        simp only [AdjoinRoot.modByMonicHom_mk]\n        rw [(modByMonic_eq_self_iff hg).mpr, finsetSum_coeff]\n        · simp only [Polynomial.coeff_monomial, Fin.val_eq_val, Finset.sum_ite_eq', mem_univ,\n            ↓reduceIte]\n        · simp_rw [← Polynomial.C_mul_X_pow_eq_monomial]\n          rw [degree_eq_natDegree hg.ne_zero, hnat]\n          exact degree_sum_fin_lt _ }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L297",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L297",
       "used_by": [
         "Catalogue.AesColumnRing.columnBasis",
         "Catalogue.AesField.basis",
@@ -4886,7 +5889,7 @@
       "sha256": "fb83ecabed96a301b6c705d16697a235e5ad260ec41db5f0c34d692b6156668d",
       "signature": "Catalogue.towerBasis.{u_1, u_2, u_3} {K : Type u_1} {L : Type u_2} {A : Type u_3} [CommRing K] [CommRing L] [Ring A]\n  [Algebra K L] [Algebra L A] [_root_.Module K A] [IsScalarTower K L A] {m n : ℕ} (bL : Module.Basis (Fin m) K L)\n  (bA : Module.Basis (Fin n) L A) : Module.Basis (Fin (n * m)) K A",
       "source": "/-- The basis `bL i • bA j` of an `L`-algebra `A`, where `L` is a `K`-algebra with basis `bL`,\nordered first by `j` and then by `i`: the element `bL i • bA j` has index `m * j + i`. -/\nnoncomputable def towerBasis {K L A : Type*} [CommRing K] [CommRing L] [Ring A] [Algebra K L]\n    [Algebra L A] [Module K A] [IsScalarTower K L A] {m n : ℕ} (bL : Basis (Fin m) K L)\n    (bA : Basis (Fin n) L A) : Basis (Fin (n * m)) K A :=\n  (bL.smulTower bA).reindex ((Equiv.prodComm _ _).trans finProdFinEquiv)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/PolynomialCrypto.lean#L288",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/PolynomialCrypto.lean#L288",
       "used_by": [
         "Catalogue.AesColumnRing.basis"
       ],
@@ -4997,7 +6000,7 @@
       "sha256": "24661b22ca42f0e99b6fd19996518faf5cb99b91eff96d3a320e0e2a1dd1e02d",
       "signature": "Catalogue.truncatedPolynomialAddition.{u_1} (n : ℕ) (R : Type u_1) [CommRing R] : Fin n → MvPolynomial (Fin (n + n)) R",
       "source": "/-- Truncated polynomial addition (M003438), `(x, y) ↦ x + y` in the truncated polynomial algebras (O000110):\noutput coordinate `k` is `x_k + y_k` in the basis `TruncatedPolynomialAlgebras.basis`, in the variables of `x`\nfollowed by those of `y`. -/\nnoncomputable def truncatedPolynomialAddition (n : ℕ) (R : Type*) [CommRing R] :\n    Fin n → MvPolynomial (Fin (n + n)) R :=\n  basisAddition (TruncatedPolynomialAlgebras.basis n R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L29",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/NaturalMaps/AdditionsPolynomialCrypto.lean#L29",
       "used_by": [
         "Circuits.C000244.correct",
         "Circuits.C000882.correct",
@@ -5126,7 +6129,7 @@
       "sha256": "a5ac42579670fef5a964ad7e9bd9f1658a3786f5beaf6df92c66884e072a11a6",
       "signature": "Circuits.C000244.correct.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :\n  Circuits.C000244.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3]) (Catalogue.truncatedPolynomialAddition 4 R k)",
       "source": "/-- Let `R` be a commutative ring, and let `x` and `y` in `Fin 4 → R` be the coordinates of two\nelements of `TruncatedPolynomialAlgebras 4 R` in the basis `TruncatedPolynomialAlgebras.basis R`.\nThen output `k` of `program R x y` is the polynomial `truncatedPolynomialAddition 4 R k` evaluated\nat the coordinates of `x` followed by those of `y`. -/\ntheorem correct (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3] (truncatedPolynomialAddition 4 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000244.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000244.lean#L51",
       "used_by": [],
       "uses": [
         "Catalogue.truncatedPolynomialAddition",
@@ -5214,7 +6217,7 @@
       "sha256": "c0176c3e3558cbef888e57b519296ed9a04dc9b8e899e14e1d6b5e035d1601cc",
       "signature": "Circuits.C000244.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, `a1`, `a2`, and `a3` are the\nentries of `x`, and `b0`, `b1`, `b2`, and `b3` are those of `y`. Each further `let` is one line of\nthe circuit file, and the result lists the outputs `o0`, `o1`, `o2`, and `o3`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  ![o0, o1, o2, o3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000244.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000244.lean#L22",
       "used_by": [
         "Circuits.C000244.correct"
       ],
@@ -5337,7 +6340,7 @@
       "sha256": "28dbad5ed60f9325f1b6de7818f58ced0e0fe6d5bcc11f890d305cd4b1eaccfd",
       "signature": "Circuits.C000882.correct.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 5 → R) (k : Fin 5) :\n  Circuits.C000882.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, x 4, y 0, y 1, y 2, y 3, y 4])\n      (Catalogue.truncatedPolynomialAddition 5 R k)",
       "source": "/-- Let `R` be a commutative ring, and let `x` and `y` in `Fin 5 → R` be the coordinates of two\nelements of `TruncatedPolynomialAlgebras 5 R` in the basis `TruncatedPolynomialAlgebras.basis R`.\nThen output `k` of `program R x y` is the polynomial `truncatedPolynomialAddition 5 R k` evaluated\nat the coordinates of `x` followed by those of `y`. -/\ntheorem correct (R : Type*) [CommRing R] (x y : Fin 5 → R) (k : Fin 5) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, x 4, y 0, y 1, y 2, y 3, y 4] (truncatedPolynomialAddition 5 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000882.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000882.lean#L54",
       "used_by": [],
       "uses": [
         "Catalogue.truncatedPolynomialAddition",
@@ -5425,7 +6428,7 @@
       "sha256": "01a12a9748021235d3a3495305d8c175d656c510e7b1dcfe25d4d77f573faee5",
       "signature": "Circuits.C000882.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 5 → R) : Fin 5 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a4` are the entries of\n`x`, and `b0`, ..., `b4` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o4`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 5 → R) : Fin 5 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  let o4 := a4 + b4\n  ![o0, o1, o2, o3, o4]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000882.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000882.lean#L22",
       "used_by": [
         "Circuits.C000882.correct"
       ],
@@ -5548,7 +6551,7 @@
       "sha256": "67d25e7d87281209a31cd332bd4152ac2745cc86b86ca14f635246c10d3b3da1",
       "signature": "Circuits.C000892.correct.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 6 → R) (k : Fin 6) :\n  Circuits.C000892.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5])\n      (Catalogue.truncatedPolynomialAddition 6 R k)",
       "source": "/-- Let `R` be a commutative ring, and let `x` and `y` in `Fin 6 → R` be the coordinates of two\nelements of `TruncatedPolynomialAlgebras 6 R` in the basis `TruncatedPolynomialAlgebras.basis R`.\nThen output `k` of `program R x y` is the polynomial `truncatedPolynomialAddition 6 R k` evaluated\nat the coordinates of `x` followed by those of `y`. -/\ntheorem correct (R : Type*) [CommRing R] (x y : Fin 6 → R) (k : Fin 6) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5] (truncatedPolynomialAddition 6 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000892.lean#L57",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000892.lean#L57",
       "used_by": [],
       "uses": [
         "Catalogue.truncatedPolynomialAddition",
@@ -5636,7 +6639,7 @@
       "sha256": "e18a2a4e3fb579e82bbff466047c3077c5055cde5c55fb91e4e212675f96d3d5",
       "signature": "Circuits.C000892.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a5` are the entries of\n`x`, and `b0`, ..., `b5` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o5`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  let o4 := a4 + b4\n  let o5 := a5 + b5\n  ![o0, o1, o2, o3, o4, o5]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000892.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000892.lean#L22",
       "used_by": [
         "Circuits.C000892.correct"
       ],
@@ -5799,7 +6802,7 @@
       "sha256": "2672c009136bbc27ecfebbec44be9ca596b377a385bd23f432d3d162f8f8938a",
       "signature": "Circuits.C002672.correct.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :\n  Circuits.C002672.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3]) (Catalogue.constacyclicConvolutionAddition 4 R (-1) k)",
       "source": "/-- Let `R` be a commutative ring, and let `x` and `y` in `Fin 4 → R` be the coordinates of two\nelements of `ConstacyclicConvolutionAlgebras 4 R (-1 : Rˣ)` in the basis\n`ConstacyclicConvolutionAlgebras.basis R`. Then output `k` of `program R x y` is the polynomial\n`constacyclicConvolutionAddition 4 R (-1 : Rˣ) k` evaluated at the coordinates of `x` followed by\nthose of `y`. -/\ntheorem correct (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3] (constacyclicConvolutionAddition 4 R (-1 : Rˣ) k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C002672.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C002672.lean#L51",
       "used_by": [],
       "uses": [
         "Catalogue.constacyclicConvolutionAddition",
@@ -5887,7 +6890,7 @@
       "sha256": "86fcfc57a1814960e789a577fd18702912219de1772cab469fda93f44b270418",
       "signature": "Circuits.C002672.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, `a1`, `a2`, and `a3` are the\nentries of `x`, and `b0`, `b1`, `b2`, and `b3` are those of `y`. Each further `let` is one line of\nthe circuit file, and the result lists the outputs `w0`, `w1`, `w2`, and `w3`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let w0 := a0 + b0\n  let w1 := a1 + b1\n  let w2 := a2 + b2\n  let w3 := a3 + b3\n  ![w0, w1, w2, w3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C002672.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C002672.lean#L22",
       "used_by": [
         "Circuits.C002672.correct"
       ],
@@ -6026,7 +7029,7 @@
       "sha256": "62565d71d5bece77e46ef572816206d9aacb3d7250f59a673f84cd6cf840a279",
       "signature": "Circuits.C002778.correct (x y : Fin 32 → ZMod 2) (k : Fin 32) :\n  Circuits.C002778.program (ZMod 2) x y k =\n    (MvPolynomial.eval\n        (Matrix.vecCons (x 0)\n          (Matrix.vecCons (x 1)\n            (Matrix.vecCons (x 2)\n              (Matrix.vecCons (x 3)\n                (Matrix.vecCons (x 4)\n                  (Matrix.vecCons (x 5)\n                    (Matrix.vecCons (x 6)\n                      (Matrix.vecCons (x 7)\n                        (Matrix.vecCons (x 8)\n                          (Matrix.vecCons (x 9)\n                            (Matrix.vecCons (x 10)\n                              (Matrix.vecCons (x 11)\n                                (Matrix.vecCons (x 12)\n                                  (Matrix.vecCons (x 13)\n                                    (Matrix.vecCons (x 14)\n                                      (Matrix.vecCons (x 15)\n                                        (Matrix.vecCons (x 16)\n                                          (Matrix.vecCons (x 17)\n                                            (Matrix.vecCons (x 18)\n                                              (Matrix.vecCons (x 19)\n                                                (Matrix.vecCons (x 20)\n                                                  (Matrix.vecCons (x 21)\n                                                    (Matrix.vecCons (x 22)\n                                                      (Matrix.vecCons (x 23)\n                                                        (Matrix.vecCons (x 24)\n                                                          (Matrix.vecCons (x 25)\n                                                            (Matrix.vecCons (x 26)\n                                                              (Matrix.vecCons (x 27)\n                                                                (Matrix.vecCons (x 28)\n                                                                  (Matrix.vecCons (x 29)\n                                                                    (Matrix.vecCons (x 30)\n                                                                      (Matrix.vecCons (x 31)\n                                                                        (Matrix.vecCons (y 0)\n                                                                          (Matrix.vecCons (y 1)\n                                                                            (Matrix.vecCons (y 2)\n                                                                              (Matrix.vecCons (y 3)\n                                                                                (Matrix.vecCons (y 4)\n                                                                                  (Matrix.vecCons (y 5)\n                                                                                    (Matrix.vecCons (y 6)\n                                                                                      (Matrix.vecCons (y 7)\n                                                                                        (Matrix.vecCons (y 8)\n                                                                                          (Matrix.vecCons (y 9)\n                                                                                            (Matrix.vecCons (y 10)\n                                                                                              (Matrix.vecCons (y 11)\n                                                                                                (Matrix.vecCons (y 12)\n                                                                                                  (Matrix.vecCons (y 13)\n                                                                                                    (Matrix.vecCons\n                                                                                                      (y 14)\n                                                                                                      (Matrix.vecCons\n                                                                                                        (y 15)\n                                                                                                        ⋯)))))))))))))))))))))))))))))))))))))))))))))))))\n      (Catalogue.aesColumnRingAddition k)",
       "source": "/-- Let `x` and `y` in `Fin 32 → ZMod 2` be the coordinates of two elements of `AesColumnRing` in\nthe basis `AesColumnRing.basis R`. Then output `k` of `program (ZMod 2) x y` is the polynomial\n`aesColumnRingAddition k` evaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (x y : Fin 32 → ZMod 2) (k : Fin 32) :\n    program (ZMod 2) x y k = eval ![x 0, x 1, x 2, x 3, x 4, x 5, x 6, x 7, x 8, x 9, x 10, x 11, x 12, x 13, x 14, x 15, x 16, x 17, x 18, x 19, x 20, x 21, x 22, x 23, x 24, x 25, x 26, x 27, x 28, x 29, x 30, x 31, y 0, y 1, y 2, y 3, y 4, y 5, y 6, y 7, y 8, y 9, y 10, y 11, y 12, y 13, y 14, y 15, y 16, y 17, y 18, y 19, y 20, y 21, y 22, y 23, y 24, y 25, y 26, y 27, y 28, y 29, y 30, y 31] (aesColumnRingAddition k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C002778.lean#L133",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C002778.lean#L133",
       "used_by": [],
       "uses": [
         "Catalogue.aesColumnRingAddition",
@@ -6114,7 +7117,7 @@
       "sha256": "d6bfdb1a4a2075172110ebf1cb6b5183341223183695969c453b2af0a7815d78",
       "signature": "Circuits.C002778.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 32 → R) : Fin 32 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a31` are the entries\nof `x`, and `b0`, ..., `b31` are those of `y`. Each further `let` is one line of the circuit file,\nand the result lists the outputs `o0`, ..., `o31`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 32 → R) : Fin 32 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let a8 := x 8\n  let a9 := x 9\n  let a10 := x 10\n  let a11 := x 11\n  let a12 := x 12\n  let a13 := x 13\n  let a14 := x 14\n  let a15 := x 15\n  let a16 := x 16\n  let a17 := x 17\n  let a18 := x 18\n  let a19 := x 19\n  let a20 := x 20\n  let a21 := x 21\n  let a22 := x 22\n  let a23 := x 23\n  let a24 := x 24\n  let a25 := x 25\n  let a26 := x 26\n  let a27 := x 27\n  let a28 := x 28\n  let a29 := x 29\n  let a30 := x 30\n  let a31 := x 31\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let b8 := y 8\n  let b9 := y 9\n  let b10 := y 10\n  let b11 := y 11\n  let b12 := y 12\n  let b13 := y 13\n  let b14 := y 14\n  let b15 := y 15\n  let b16 := y 16\n  let b17 := y 17\n  let b18 := y 18\n  let b19 := y 19\n  let b20 := y 20\n  let b21 := y 21\n  let b22 := y 22\n  let b23 := y 23\n  let b24 := y 24\n  let b25 := y 25\n  let b26 := y 26\n  let b27 := y 27\n  let b28 := y 28\n  let b29 := y 29\n  let b30 := y 30\n  let b31 := y 31\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  let o4 := a4 + b4\n  let o5 := a5 + b5\n  let o6 := a6 + b6\n  let o7 := a7 + b7\n  let o8 := a8 + b8\n  let o9 := a9 + b9\n  let o10 := a10 + b10\n  let o11 := a11 + b11\n  let o12 := a12 + b12\n  let o13 := a13 + b13\n  let o14 := a14 + b14\n  let o15 := a15 + b15\n  let o16 := a16 + b16\n  let o17 := a17 + b17\n  let o18 := a18 + b18\n  let o19 := a19 + b19\n  let o20 := a20 + b20\n  let o21 := a21 + b21\n  let o22 := a22 + b22\n  let o23 := a23 + b23\n  let o24 := a24 + b24\n  let o25 := a25 + b25\n  let o26 := a26 + b26\n  let o27 := a27 + b27\n  let o28 := a28 + b28\n  let o29 := a29 + b29\n  let o30 := a30 + b30\n  let o31 := a31 + b31\n  ![o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22, o23, o24, o25, o26, o27, o28, o29, o30, o31]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C002778.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C002778.lean#L20",
       "used_by": [
         "Circuits.C002778.correct"
       ],
@@ -6237,7 +7240,7 @@
       "sha256": "c46ed7ad0f7ba1c39ee64d4174fe8dd288fd21047819119ad77fd849b117aa00",
       "signature": "Circuits.C012364.correct (x y : Fin 256 → ZMod 3329) (k : Fin 256) :\n  Circuits.C012364.program (ZMod 3329) x y k = (MvPolynomial.eval (Fin.append x y)) (Catalogue.mlKemRingAddition k)",
       "source": "/-- Let `x` and `y` in `Fin 256 → ZMod 3329` be the coordinates of two elements of\n`MlKemPolynomialRing` in the basis `MlKemPolynomialRing.basis R`. Then output `k` of\n`program (ZMod 3329) x y` is the polynomial `mlKemRingAddition k` evaluated at the coordinates of\n`x` followed by those of `y`. -/\ntheorem correct (x y : Fin 256 → ZMod 3329) (k : Fin 256) :\n    program (ZMod 3329) x y k = eval (Fin.append x y) (mlKemRingAddition k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012364.lean#L35",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012364.lean#L35",
       "used_by": [],
       "uses": [
         "Catalogue.mlKemRingAddition",
@@ -6301,7 +7304,7 @@
       "sha256": "8a508f0c20eacbf5c2103d25f4d63b086fae7d2c7e1e525ee0759bb3fe0e9a98",
       "signature": "Circuits.C012364.program.{u_1} (R : Type u_1) [CommRing R] (u v : Fin 256 → R) : Fin 256 → R",
       "source": "/-- Add the two entries at each coordinate of the circuit. -/\ndef program (R : Type*) [CommRing R] (u v : Fin 256 → R) : Fin 256 → R :=\n  fun k => u k + v k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012364.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012364.lean#L20",
       "used_by": [
         "Circuits.C012364.correct"
       ],
@@ -6984,7 +7987,7 @@
       "sha256": "9c7e8d17c70904313fe0c7f9b7703fedf38a9dd8007132a43a5d0f058d83b096",
       "signature": "Circuits.C012369.correct (x y : Fin 4 → ZMod 2) (k : Fin 4) :\n  Circuits.C012369.program (ZMod 2) x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3])\n      (Catalogue.binaryFieldAddition 4 (1 + Polynomial.X + Polynomial.X ^ 4) ⋯ ⋯ k)",
       "source": "/-- Let `x` and `y` in `Fin 4 → ZMod 2` be the coordinates of two elements of\n`BinaryExtensionFields (1 + Polynomial.X + Polynomial.X ^ 4 : Polynomial (ZMod 2))` in the basis\n`BinaryExtensionFields.basis R`. Then output `k` of `program (ZMod 2) x y` is the polynomial\n`binaryFieldAddition 4 (1 + Polynomial.X + Polynomial.X ^ 4 : Polynomial (ZMod 2)) (by quotient_side) (by quotient_side) k`\nevaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (x y : Fin 4 → ZMod 2) (k : Fin 4) :\n    program (ZMod 2) x y k = eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3] (binaryFieldAddition 4 (1 +\n      Polynomial.X +\n      Polynomial.X ^ 4 : Polynomial (ZMod 2)) (by quotient_side) (by quotient_side) k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012369.lean#L52",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012369.lean#L52",
       "used_by": [],
       "uses": [
         "Catalogue.binaryFieldAddition",
@@ -7072,7 +8075,7 @@
       "sha256": "50049b3d4e1f2ff9695201da462e04533f49e9b0e19e7403c2fc7af74249d78a",
       "signature": "Circuits.C012369.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, `a1`, `a2`, and `a3` are the\nentries of `x`, and `b0`, `b1`, `b2`, and `b3` are those of `y`. Each further `let` is one line of\nthe circuit file, and the result lists the outputs `o0`, `o1`, `o2`, and `o3`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  ![o0, o1, o2, o3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012369.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012369.lean#L23",
       "used_by": [
         "Circuits.C012369.correct"
       ],
@@ -7751,7 +8754,7 @@
       "sha256": "2b9afd9ce91b3f8c02967f957a461054a84f3568789a78f00f71c59cff10c128",
       "signature": "Circuits.C012376.correct.{u_1} (R : Type u_1) [Field R] [Fintype R] (x y : Fin 6 → R) (k : Fin 6) :\n  Circuits.C012376.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5])\n      (Catalogue.finiteFieldAddition 6 R (1 + Polynomial.X + Polynomial.X ^ 6) ⋯ ⋯ k)",
       "source": "/-- Let `R` be a field with `Fintype R`, and let `x` and `y` in `Fin 6 → R` be the coordinates of\ntwo elements of `FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X ^ 6 : Polynomial R)` in\nthe basis `FiniteFieldExtensions.basis R`. Then output `k` of `program R x y` is the polynomial\n`finiteFieldAddition 6 R (1 + Polynomial.X + Polynomial.X ^ 6 : Polynomial R) (by quotient_side) (by quotient_side) k`\nevaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (R : Type*) [Field R] [Fintype R] (x y : Fin 6 → R) (k : Fin 6) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5] (finiteFieldAddition 6 R (1 +\n      Polynomial.X + Polynomial.X ^ 6 : Polynomial R) (by quotient_side) (by quotient_side) k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012376.lean#L57",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012376.lean#L57",
       "used_by": [],
       "uses": [
         "Catalogue.finiteFieldAddition",
@@ -7839,7 +8842,7 @@
       "sha256": "08fe4eb1c4ee6dbf0577b3541a16716356c3f786299533672c1f964ec635f206",
       "signature": "Circuits.C012376.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a5` are the entries of\n`x`, and `b0`, ..., `b5` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o5`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  let o4 := a4 + b4\n  let o5 := a5 + b5\n  ![o0, o1, o2, o3, o4, o5]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012376.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012376.lean#L22",
       "used_by": [
         "Circuits.C012376.correct"
       ],
@@ -8518,7 +9521,7 @@
       "sha256": "c2521a3241d1bd7bcc1c53bebb7c9c08490356df37f909da627bf2e72a01b3f8",
       "signature": "Circuits.C012429.correct (x y : Fin 5 → ZMod 2) (k : Fin 5) :\n  Circuits.C012429.program (ZMod 2) x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, x 4, y 0, y 1, y 2, y 3, y 4])\n      (Catalogue.binaryFieldAddition 5 (1 + Polynomial.X ^ 2 + Polynomial.X ^ 5) ⋯ ⋯ k)",
       "source": "/-- Let `x` and `y` in `Fin 5 → ZMod 2` be the coordinates of two elements of\n`BinaryExtensionFields (1 + Polynomial.X ^ 2 + Polynomial.X ^ 5 : Polynomial (ZMod 2))` in the basis\n`BinaryExtensionFields.basis R`. Then output `k` of `program (ZMod 2) x y` is the polynomial\n`binaryFieldAddition 5 (1 + Polynomial.X ^ 2 + Polynomial.X ^ 5 : Polynomial (ZMod 2)) (by quotient_side) (by quotient_side) k`\nevaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (x y : Fin 5 → ZMod 2) (k : Fin 5) :\n    program (ZMod 2) x y k = eval ![x 0, x 1, x 2, x 3, x 4, y 0, y 1, y 2, y 3, y 4] (binaryFieldAddition 5 (1 +\n      Polynomial.X ^ 2 +\n      Polynomial.X ^ 5 : Polynomial (ZMod 2)) (by quotient_side) (by quotient_side) k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012429.lean#L55",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012429.lean#L55",
       "used_by": [],
       "uses": [
         "Catalogue.binaryFieldAddition",
@@ -8606,7 +9609,7 @@
       "sha256": "6107b91ceb7e3091bcda5d631e196a2aad446c2c7471d427464d9a5af34f79e7",
       "signature": "Circuits.C012429.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 5 → R) : Fin 5 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a4` are the entries of\n`x`, and `b0`, ..., `b4` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o4`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 5 → R) : Fin 5 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  let o4 := a4 + b4\n  ![o0, o1, o2, o3, o4]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012429.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012429.lean#L23",
       "used_by": [
         "Circuits.C012429.correct"
       ],
@@ -9289,7 +10292,7 @@
       "sha256": "0b8f8425aa640207d4c44e7b4dee95e363bdf0f88c884296206e33e59089afe2",
       "signature": "Circuits.C012499.correct (x y : Fin 6 → ZMod 2) (k : Fin 6) :\n  Circuits.C012499.program (ZMod 2) x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5])\n      (Catalogue.binaryFieldAddition 6 (1 + Polynomial.X + Polynomial.X ^ 6) ⋯ ⋯ k)",
       "source": "/-- Let `x` and `y` in `Fin 6 → ZMod 2` be the coordinates of two elements of\n`BinaryExtensionFields (1 + Polynomial.X + Polynomial.X ^ 6 : Polynomial (ZMod 2))` in the basis\n`BinaryExtensionFields.basis R`. Then output `k` of `program (ZMod 2) x y` is the polynomial\n`binaryFieldAddition 6 (1 + Polynomial.X + Polynomial.X ^ 6 : Polynomial (ZMod 2)) (by quotient_side) (by quotient_side) k`\nevaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (x y : Fin 6 → ZMod 2) (k : Fin 6) :\n    program (ZMod 2) x y k = eval ![x 0, x 1, x 2, x 3, x 4, x 5, y 0, y 1, y 2, y 3, y 4, y 5] (binaryFieldAddition 6 (1 +\n      Polynomial.X +\n      Polynomial.X ^ 6 : Polynomial (ZMod 2)) (by quotient_side) (by quotient_side) k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012499.lean#L58",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012499.lean#L58",
       "used_by": [],
       "uses": [
         "Catalogue.binaryFieldAddition",
@@ -9377,7 +10380,7 @@
       "sha256": "922b6f36b66e7d0a5cb582554a287e560c0fc7f142fd3340cddc2bd4c5ec0649",
       "signature": "Circuits.C012499.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a5` are the entries of\n`x`, and `b0`, ..., `b5` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o5`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 6 → R) : Fin 6 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  let o4 := a4 + b4\n  let o5 := a5 + b5\n  ![o0, o1, o2, o3, o4, o5]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012499.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012499.lean#L23",
       "used_by": [
         "Circuits.C012499.correct"
       ],
@@ -10056,7 +11059,7 @@
       "sha256": "397d25e6ea7c59d8772faeb491f95bda8c655da8c8236cb1ac2770aa62b92cc0",
       "signature": "Circuits.C012553.correct.{u_1} (R : Type u_1) [Field R] [Fintype R] (x y : Fin 4 → R) (k : Fin 4) :\n  Circuits.C012553.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3])\n      (Catalogue.finiteFieldAddition 4 R (1 + Polynomial.X + Polynomial.X ^ 4) ⋯ ⋯ k)",
       "source": "/-- Let `R` be a field with `Fintype R`, and let `x` and `y` in `Fin 4 → R` be the coordinates of\ntwo elements of `FiniteFieldExtensions R (1 + Polynomial.X + Polynomial.X ^ 4 : Polynomial R)` in\nthe basis `FiniteFieldExtensions.basis R`. Then output `k` of `program R x y` is the polynomial\n`finiteFieldAddition 4 R (1 + Polynomial.X + Polynomial.X ^ 4 : Polynomial R) (by quotient_side) (by quotient_side) k`\nevaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (R : Type*) [Field R] [Fintype R] (x y : Fin 4 → R) (k : Fin 4) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3] (finiteFieldAddition 4 R (1 +\n      Polynomial.X + Polynomial.X ^ 4 : Polynomial R) (by quotient_side) (by quotient_side) k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012553.lean#L51",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012553.lean#L51",
       "used_by": [],
       "uses": [
         "Catalogue.finiteFieldAddition",
@@ -10144,7 +11147,7 @@
       "sha256": "a72116d4befdd1b3908542bc133f403f7b69ca453d84a672726b9c2cc0bf2ccf",
       "signature": "Circuits.C012553.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, `a1`, `a2`, and `a3` are the\nentries of `x`, and `b0`, `b1`, `b2`, and `b3` are those of `y`. Each further `let` is one line of\nthe circuit file, and the result lists the outputs `o0`, `o1`, `o2`, and `o3`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  ![o0, o1, o2, o3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012553.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012553.lean#L22",
       "used_by": [
         "Circuits.C012553.correct"
       ],
@@ -10819,7 +11822,7 @@
       "sha256": "0837854f98e653ffec159c15a2462e62335bcd140c8f70520bd80874f9f7a654",
       "signature": "Circuits.C012563.correct.{u_1} (R : Type u_1) [Field R] [Fintype R] (x y : Fin 5 → R) (k : Fin 5) :\n  Circuits.C012563.program R x y k =\n    (MvPolynomial.eval ![x 0, x 1, x 2, x 3, x 4, y 0, y 1, y 2, y 3, y 4])\n      (Catalogue.finiteFieldAddition 5 R (1 + Polynomial.X ^ 2 + Polynomial.X ^ 5) ⋯ ⋯ k)",
       "source": "/-- Let `R` be a field with `Fintype R`, and let `x` and `y` in `Fin 5 → R` be the coordinates of\ntwo elements of `FiniteFieldExtensions R (1 + Polynomial.X ^ 2 + Polynomial.X ^ 5 : Polynomial R)`\nin the basis `FiniteFieldExtensions.basis R`. Then output `k` of `program R x y` is the polynomial\n`finiteFieldAddition 5 R (1 + Polynomial.X ^ 2 + Polynomial.X ^ 5 : Polynomial R) (by quotient_side) (by quotient_side) k`\nevaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (R : Type*) [Field R] [Fintype R] (x y : Fin 5 → R) (k : Fin 5) :\n    program R x y k = eval ![x 0, x 1, x 2, x 3, x 4, y 0, y 1, y 2, y 3, y 4] (finiteFieldAddition 5 R (1 +\n      Polynomial.X ^ 2 +\n      Polynomial.X ^ 5 : Polynomial R) (by quotient_side) (by quotient_side) k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012563.lean#L54",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012563.lean#L54",
       "used_by": [],
       "uses": [
         "Catalogue.finiteFieldAddition",
@@ -10907,9 +11910,270 @@
       "sha256": "e21f7dc60f011d9862ce4a969517b18f2ea28d7e6e10d037f8d9274badf87013",
       "signature": "Circuits.C012563.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 5 → R) : Fin 5 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a4` are the entries of\n`x`, and `b0`, ..., `b4` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o4`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 5 → R) : Fin 5 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let o0 := a0 + b0\n  let o1 := a1 + b1\n  let o2 := a2 + b2\n  let o3 := a3 + b3\n  let o4 := a4 + b4\n  ![o0, o1, o2, o3, o4]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012563.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012563.lean#L22",
       "used_by": [
         "Circuits.C012563.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C012582.correct": {
+      "display_name": "Circuits.C012582.correct",
+      "doc": "Addition agrees in every basis admitted by the map's parameters. ",
+      "external": [
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.nonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.append",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.eval",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "RingHom",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "ZMod.instField",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 37,
+      "module": "Circuits.C012582",
+      "name": "Circuits.C012582.correct",
+      "private": false,
+      "sha256": "58df4a0e68bf168590d953cfdc3486419022d5c8765880931552232b724f01b9",
+      "signature": "Circuits.C012582.correct (T : OpenTanuki.Tensor 4 4 4 (ZMod 2)) (hT : Catalogue.IsSemifieldTensor 2 4 T)\n  (x y : Fin 4 → ZMod 2) (k : Fin 4) :\n  Circuits.C012582.program (ZMod 2) x y k =\n    (MvPolynomial.eval (Fin.append x y)) (Catalogue.finiteSemifieldAddition 2 4 T hT k)",
+      "source": "/-- Addition agrees in every basis admitted by the map's parameters. -/\ntheorem correct (T : OpenTanuki.Tensor 4 4 4 (ZMod 2)) (hT : IsSemifieldTensor 2 4 T)\n    (x y : Fin 4 → (ZMod 2)) (k : Fin 4) :\n    program (ZMod 2) x y k = eval (Fin.append x y) (finiteSemifieldAddition 2 4 T hT k)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012582.lean#L37",
+      "used_by": [],
+      "uses": [
+        "Catalogue.IsSemifieldTensor",
+        "Catalogue.finiteSemifieldAddition",
+        "Circuits.C012582.instFactPrimeOfNatNat_circuits",
+        "Circuits.C012582.program",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "Circuits.C012582.instFactPrimeOfNatNat_circuits": {
+      "display_name": "Circuits.C012582.instFactPrimeOfNatNat_circuits",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fact",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.Prime",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 35,
+      "module": "Circuits.C012582",
+      "name": "Circuits.C012582.instFactPrimeOfNatNat_circuits",
+      "private": false,
+      "sha256": "3be6c283c66748a787469895d80ee4be7564c4bbb9f8308b821e40a3d357a9fb",
+      "signature": "Circuits.C012582.instFactPrimeOfNatNat_circuits : Fact (Nat.Prime 2)",
+      "source": "local instance : Fact (Nat.Prime 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012582.lean#L35",
+      "used_by": [
+        "Circuits.C012582.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C012582.program": {
+      "display_name": "Circuits.C012582.program",
+      "doc": "The straight-line program of the circuit over `R`. The inputs `x0`, `x1`, `x2`, and `x3` are the\nentries of `x`, and `y0`, `y1`, `y2`, and `y3` are those of `y`. Each further `let` is one line of\nthe circuit file, and the result lists the outputs `z0`, `z1`, `z2`, and `z3`. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 17,
+      "module": "Circuits.C012582",
+      "name": "Circuits.C012582.program",
+      "private": false,
+      "sha256": "4be350378fc0077fd12e4dd876cc399b47d66fd34a7fb37659bcfb0af6f3dc1c",
+      "signature": "Circuits.C012582.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R",
+      "source": "/-- The straight-line program of the circuit over `R`. The inputs `x0`, `x1`, `x2`, and `x3` are the\nentries of `x`, and `y0`, `y1`, `y2`, and `y3` are those of `y`. Each further `let` is one line of\nthe circuit file, and the result lists the outputs `z0`, `z1`, `z2`, and `z3`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let y0 := y 0\n  let y1 := y 1\n  let y2 := y 2\n  let y3 := y 3\n  let z0 := x0 + y0\n  let z1 := x1 + y1\n  let z2 := x2 + y2\n  let z3 := x3 + y3\n  ![z0, z1, z2, z3]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012582.lean#L17",
+      "used_by": [
+        "Circuits.C012582.correct"
       ],
       "uses": []
     },
@@ -11042,7 +12306,7 @@
       "sha256": "f9c42b546707f4123bc98e71bdc1962533a67b53762a27abfde85d0e33717b26",
       "signature": "Circuits.C012620.correct (x y : Fin 128 → ZMod 2) (k : Fin 128) :\n  Circuits.C012620.program (ZMod 2) x y k = (MvPolynomial.eval (Fin.append x y)) (Catalogue.ghashFieldAddition k)",
       "source": "/-- Let `x` and `y` in `Fin 128 → ZMod 2` be the coordinates of two elements of `GhashField` in the\nbasis `GhashField.basis R`. Then output `k` of `program (ZMod 2) x y` is the polynomial\n`ghashFieldAddition k` evaluated at the coordinates of `x` followed by those of `y`. -/\ntheorem correct (x y : Fin 128 → ZMod 2) (k : Fin 128) :\n    program (ZMod 2) x y k = eval (Fin.append x y) (ghashFieldAddition k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012620.lean#L35",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012620.lean#L35",
       "used_by": [],
       "uses": [
         "Catalogue.ghashFieldAddition",
@@ -11106,7 +12370,7 @@
       "sha256": "e3d24168a8ea5d9daa4f0308b9300b700aef451027562c984f0b97bc7da4640f",
       "signature": "Circuits.C012620.program.{u_1} (R : Type u_1) [CommRing R] (u v : Fin 128 → R) : Fin 128 → R",
       "source": "/-- Add the two entries at each coordinate of the circuit. -/\ndef program (R : Type*) [CommRing R] (u v : Fin 128 → R) : Fin 128 → R :=\n  fun k => u k + v k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012620.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012620.lean#L20",
       "used_by": [
         "Circuits.C012620.correct"
       ],
@@ -11229,7 +12493,7 @@
       "sha256": "13d35854e1ebe3e2a4ca44d7b51caad52bd6815e427ffd7b7a9518906a56fb6a",
       "signature": "Circuits.C012632.correct (x y : Fin 256 → ZMod 8380417) (k : Fin 256) :\n  Circuits.C012632.program (ZMod 8380417) x y k = (MvPolynomial.eval (Fin.append x y)) (Catalogue.mlDsaRingAddition k)",
       "source": "/-- Let `x` and `y` in `Fin 256 → ZMod 8380417` be the coordinates of two elements of\n`MlDsaPolynomialRing` in the basis `MlDsaPolynomialRing.basis R`. Then output `k` of\n`program (ZMod 8380417) x y` is the polynomial `mlDsaRingAddition k` evaluated at the coordinates of\n`x` followed by those of `y`. -/\ntheorem correct (x y : Fin 256 → ZMod 8380417) (k : Fin 256) :\n    program (ZMod 8380417) x y k = eval (Fin.append x y) (mlDsaRingAddition k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012632.lean#L35",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012632.lean#L35",
       "used_by": [],
       "uses": [
         "Catalogue.mlDsaRingAddition",
@@ -11293,15 +12557,454 @@
       "sha256": "4a7166bee4bd14397d370affab8dcf71cbba6e3eeb8c4d451cdca1514d21a730",
       "signature": "Circuits.C012632.program.{u_1} (R : Type u_1) [CommRing R] (u v : Fin 256 → R) : Fin 256 → R",
       "source": "/-- Add the two entries at each coordinate of the circuit. -/\ndef program (R : Type*) [CommRing R] (u v : Fin 256 → R) : Fin 256 → R :=\n  fun k => u k + v k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012632.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012632.lean#L20",
       "used_by": [
         "Circuits.C012632.correct"
       ],
       "uses": []
+    },
+    "OpenTanuki.Tensor": {
+      "display_name": "OpenTanuki.Tensor",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 18,
+      "module": "OpenTanuki.Tensor.Basic",
+      "name": "OpenTanuki.Tensor",
+      "private": false,
+      "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
+      "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
+      "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "used_by": [
+        "Catalogue.FiniteSemifields",
+        "Catalogue.FiniteSemifields.basis",
+        "Catalogue.IsSemifieldTensor",
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "Catalogue.finiteSemifieldAddition",
+        "Circuits.C012582.correct",
+        "OpenTanuki.Tensor.eval",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.Tensor.eval": {
+      "display_name": "OpenTanuki.Tensor.eval",
+      "doc": "The bilinear map of a tensor: `(T.eval x y) o = ∑ i j, T i j o * x i * y j`. ",
+      "external": [
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.fintype",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.sum",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finset.univ",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semiring.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 53,
+      "module": "OpenTanuki.Tensor.Basic",
+      "name": "OpenTanuki.Tensor.eval",
+      "private": false,
+      "sha256": "6b2f7b3392ebaeb027952660831a46f038fd74a45976847d4ae8b9993fffae55",
+      "signature": "OpenTanuki.Tensor.eval.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R)\n  (x : OpenTanuki.Vec m R) (y : OpenTanuki.Vec n R) : OpenTanuki.Vec k R",
+      "source": "/-- The bilinear map of a tensor: `(T.eval x y) o = ∑ i j, T i j o * x i * y j`. -/\ndef eval (T : Tensor m n k R) (x : Vec m R) (y : Vec n R) : Vec k R :=\n  fun o => ∑ i, ∑ j, T i j o * x i * y j",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L53",
+      "used_by": [
+        "Catalogue.IsSemifieldTensor",
+        "Catalogue.StructAlg.instMul"
+      ],
+      "uses": [
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Vec"
+      ]
+    },
+    "OpenTanuki.Vec": {
+      "display_name": "OpenTanuki.Vec",
+      "doc": null,
+      "external": [
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 17,
+      "module": "OpenTanuki.Tensor.Basic",
+      "name": "OpenTanuki.Vec",
+      "private": false,
+      "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
+      "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
+      "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "used_by": [
+        "Catalogue.IsSemifieldTensor",
+        "OpenTanuki.Tensor.eval"
+      ],
+      "uses": []
+    },
+    "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'": {
+      "display_name": "Catalogue.StructAlg.add_mul'",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMagma.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMonoid.toAddCommSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommSemigroup.toAddCommMagma",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 75,
+      "module": "Catalogue.Basic",
+      "name": "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+      "private": true,
+      "sha256": "5376a42392f6b5671e8b27a54d3ee2745c886c03e27600d89228187ae44f269d",
+      "signature": "Catalogue.StructAlg.add_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : (x + y) * z = x * z + y * z",
+      "source": "private theorem add_mul' (x y z : StructAlg R T) : (x + y) * z = x * z + y * z",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L75",
+      "used_by": [
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instMul",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'": {
+      "display_name": "Catalogue.StructAlg.mul_add'",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMagma.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommMonoid.toAddCommSemigroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddCommSemigroup.toAddCommMagma",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 72,
+      "module": "Catalogue.Basic",
+      "name": "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+      "private": true,
+      "sha256": "b60574c4af9d7caf71d96a52d0444aaf8dd000ac45fdd4d32043a04310b6ee30",
+      "signature": "Catalogue.StructAlg.mul_add'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : x * (y + z) = x * y + x * z",
+      "source": "private theorem mul_add' (x y z : StructAlg R T) : x * (y + z) = x * y + x * z",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L72",
+      "used_by": [
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instMul",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'": {
+      "display_name": "Catalogue.StructAlg.mul_zero'",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 81,
+      "module": "Catalogue.Basic",
+      "name": "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+      "private": true,
+      "sha256": "2ef3cf4d586b8278866b97a41b2eaa2012bf9b576252bc1f3c6016117a741069",
+      "signature": "Catalogue.StructAlg.mul_zero'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : x * 0 = 0",
+      "source": "private theorem mul_zero' (x : StructAlg R T) : x * 0 = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L81",
+      "used_by": [
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instMul",
+        "OpenTanuki.Tensor"
+      ]
+    },
+    "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'": {
+      "display_name": "Catalogue.StructAlg.zero_mul'",
+      "doc": null,
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.toOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 78,
+      "module": "Catalogue.Basic",
+      "name": "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'",
+      "private": true,
+      "sha256": "b6c987fa411fa52946083ee3547ac227e1a9dc7a07845aa5a615a46e28e70e4b",
+      "signature": "Catalogue.StructAlg.zero_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : 0 * x = 0",
+      "source": "private theorem zero_mul' (x : StructAlg R T) : 0 * x = 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L78",
+      "used_by": [
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing"
+      ],
+      "uses": [
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instMul",
+        "OpenTanuki.Tensor"
+      ]
     }
   },
   "edges": [],
-  "lemmas": {},
+  "lemmas": {
+    "Circuits.C012582.instFactPrimeOfNatNat_circuits": {
+      "display_name": "Circuits.C012582.instFactPrimeOfNatNat_circuits",
+      "doc": null,
+      "kind": "theorem",
+      "line": 35,
+      "module": "Circuits.C012582",
+      "name": "Circuits.C012582.instFactPrimeOfNatNat_circuits",
+      "private": false,
+      "signature": "Circuits.C012582.instFactPrimeOfNatNat_circuits : Fact (Nat.Prime 2)",
+      "source": "local instance : Fact (Nat.Prime 2)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012582.lean#L35"
+    }
+  },
   "nodes": [
     {
       "axioms": [
@@ -11324,14 +13027,27 @@
       "open_premises": [],
       "premises": [],
       "review_declarations": [
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.TruncatedPolynomialAlgebras",
         "Catalogue.TruncatedPolynomialAlgebras.basis",
         "Catalogue.basisAddition",
         "Catalogue.monicQuotientBasis",
         "Catalogue.truncatedPolynomialAddition",
         "Circuits.C000244.correct",
-        "Circuits.C000244.program"
+        "Circuits.C000244.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11370,14 +13086,27 @@
       "open_premises": [],
       "premises": [],
       "review_declarations": [
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.TruncatedPolynomialAlgebras",
         "Catalogue.TruncatedPolynomialAlgebras.basis",
         "Catalogue.basisAddition",
         "Catalogue.monicQuotientBasis",
         "Catalogue.truncatedPolynomialAddition",
         "Circuits.C000882.correct",
-        "Circuits.C000882.program"
+        "Circuits.C000882.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11416,14 +13145,27 @@
       "open_premises": [],
       "premises": [],
       "review_declarations": [
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.TruncatedPolynomialAlgebras",
         "Catalogue.TruncatedPolynomialAlgebras.basis",
         "Catalogue.basisAddition",
         "Catalogue.monicQuotientBasis",
         "Catalogue.truncatedPolynomialAddition",
         "Circuits.C000892.correct",
-        "Circuits.C000892.program"
+        "Circuits.C000892.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11464,12 +13206,25 @@
       "review_declarations": [
         "Catalogue.ConstacyclicConvolutionAlgebras",
         "Catalogue.ConstacyclicConvolutionAlgebras.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.constacyclicConvolutionAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C002672.correct",
-        "Circuits.C002672.program"
+        "Circuits.C002672.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11513,13 +13268,26 @@
         "Catalogue.AesColumnRing.columnBasis",
         "Catalogue.AesField",
         "Catalogue.AesField.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.aesColumnRingAddition",
         "Catalogue.basisAddition",
         "Catalogue.monicQuotientBasis",
         "Catalogue.towerBasis",
         "Circuits.C002778.correct",
-        "Circuits.C002778.program"
+        "Circuits.C002778.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11560,12 +13328,25 @@
       "review_declarations": [
         "Catalogue.MlKemPolynomialRing",
         "Catalogue.MlKemPolynomialRing.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.mlKemRingAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012364.correct",
-        "Circuits.C012364.program"
+        "Circuits.C012364.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11606,12 +13387,25 @@
       "review_declarations": [
         "Catalogue.BinaryExtensionFields",
         "Catalogue.BinaryExtensionFields.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.binaryFieldAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012369.correct",
-        "Circuits.C012369.program"
+        "Circuits.C012369.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11652,12 +13446,25 @@
       "review_declarations": [
         "Catalogue.FiniteFieldExtensions",
         "Catalogue.FiniteFieldExtensions.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.finiteFieldAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012376.correct",
-        "Circuits.C012376.program"
+        "Circuits.C012376.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11698,12 +13505,25 @@
       "review_declarations": [
         "Catalogue.BinaryExtensionFields",
         "Catalogue.BinaryExtensionFields.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.binaryFieldAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012429.correct",
-        "Circuits.C012429.program"
+        "Circuits.C012429.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11744,12 +13564,25 @@
       "review_declarations": [
         "Catalogue.BinaryExtensionFields",
         "Catalogue.BinaryExtensionFields.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.binaryFieldAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012499.correct",
-        "Circuits.C012499.program"
+        "Circuits.C012499.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11790,12 +13623,25 @@
       "review_declarations": [
         "Catalogue.FiniteFieldExtensions",
         "Catalogue.FiniteFieldExtensions.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.finiteFieldAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012553.correct",
-        "Circuits.C012553.program"
+        "Circuits.C012553.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11836,12 +13682,25 @@
       "review_declarations": [
         "Catalogue.FiniteFieldExtensions",
         "Catalogue.FiniteFieldExtensions.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.finiteFieldAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012563.correct",
-        "Circuits.C012563.program"
+        "Circuits.C012563.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11866,6 +13725,70 @@
         "propext"
       ],
       "catalogue": [
+        "C012582",
+        "R021620",
+        "R021621",
+        "R021622"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [
+        "Catalogue.IsSemifieldTensor"
+      ],
+      "id": "c012582",
+      "informal": "Let $T$ be a $4 \\times 4 \\times 4$ tensor over $\\mathbb{F}_2$ whose product $(x \\star y)_k \\coloneqq \\sum_{i,j} T_{ijk} x_i y_j$ makes $\\mathbb{F}_2^4$ a semifield. Then for all $x, y \\in \\mathbb{F}_2^4$, output $k$ of the straight-line program of the circuit is $x_k + y_k$, coordinate $k$ of the sum $x + y$ in this semifield.",
+      "lemmas": [
+        "Circuits.C012582.instFactPrimeOfNatNat_circuits"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.FiniteSemifields",
+        "Catalogue.FiniteSemifields.basis",
+        "Catalogue.IsSemifieldTensor",
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "Catalogue.basisAddition",
+        "Catalogue.finiteSemifieldAddition",
+        "Circuits.C012582.correct",
+        "Circuits.C012582.instFactPrimeOfNatNat_circuits",
+        "Circuits.C012582.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012582.lean"
+        }
+      ],
+      "statement": "Circuits.C012582.correct",
+      "statement_declaration": "Circuits.C012582.correct",
+      "statement_module": "Circuits.C012582",
+      "statement_sha256": "58df4a0e68bf168590d953cfdc3486419022d5c8765880931552232b724f01b9",
+      "statement_type": "∀ (T : OpenTanuki.Tensor.{0} 4 4 4 (ZMod 2)) (hT : Catalogue.IsSemifieldTensor 2 4 T) (x y : Fin 4 → ZMod 2)\n  (k : Fin 4),\n  Eq.{1} (Circuits.C012582.program.{0} (ZMod 2) x y k)\n    ((MvPolynomial.eval.{0, 0} (Fin.append.{1} x y)) (Catalogue.finiteSemifieldAddition 2 4 T hT k))",
+      "status": "proved",
+      "title": "Finite semifield addition with zero products for N = 4, label = S_{2^4} #2, p = 2",
+      "witness": "Circuits.C012582.correct",
+      "witness_module": "Circuits.C012582",
+      "witness_type": "∀ (T : OpenTanuki.Tensor.{0} 4 4 4 (ZMod 2)) (hT : Catalogue.IsSemifieldTensor 2 4 T) (x y : Fin 4 → ZMod 2)\n  (k : Fin 4),\n  Eq.{1} (Circuits.C012582.program.{0} (ZMod 2) x y k)\n    ((MvPolynomial.eval.{0, 0} (Fin.append.{1} x y)) (Catalogue.finiteSemifieldAddition 2 4 T hT k))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
         "C012620",
         "R021701",
         "R021702",
@@ -11882,12 +13805,25 @@
       "review_declarations": [
         "Catalogue.GhashField",
         "Catalogue.GhashField.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.ghashFieldAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012620.correct",
-        "Circuits.C012620.program"
+        "Circuits.C012620.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {
@@ -11928,12 +13864,25 @@
       "review_declarations": [
         "Catalogue.MlDsaPolynomialRing",
         "Catalogue.MlDsaPolynomialRing.basis",
+        "Catalogue.StructAlg",
         "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.basisAddition",
         "Catalogue.mlDsaRingAddition",
         "Catalogue.monicQuotientBasis",
         "Circuits.C012632.correct",
-        "Circuits.C012632.program"
+        "Circuits.C012632.program",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
       ],
       "sources": [
         {

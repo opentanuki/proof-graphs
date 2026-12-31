@@ -8,11 +8,11 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "ca4d4f01f6eac7fcf1f31e178693c08aaadf0a4b89598d599374e8a2eb6a9895",
+    "manifest_sha256": "e3c39a7359c8d1d0c9be4370b328d4566f082e69cc837fe310003e099bfa845e",
     "modules": [
       "Circuits.C000250",
       "Circuits.C000251",
@@ -39,7 +39,8 @@
       "Circuits.C001155",
       "Circuits.C001158",
       "Circuits.C003066",
-      "Circuits.C012312"
+      "Circuits.C012312",
+      "Circuits.C012549"
     ],
     "packages": [
       {
@@ -105,7 +106,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -150,6 +151,7 @@
       "Circuits.C001158": "36d15dbb3b104a98c8b183b41db1d039084b9d7caa1c3ab78aee457522abbebc",
       "Circuits.C003066": "a7a8f92eebf7e3fc970292fa07b58779dee6629aa676b8979ad711af9fa1d872",
       "Circuits.C012312": "0318cec659d1a03fa7033f4617104dc18b60efa1da00e24749fa5cc26c6b8a46",
+      "Circuits.C012549": "2effcc286a01b99c291085b40fdde83267ca5354305529406da738e3e05edad7",
       "Circuits.Support": "bc5b0eb1292f20c3d4cf883c30ca54896d527703c5caa3d41eeba6c2880a940e",
       "Circuits.Support.General": "dc861062d6d4d64f0340af1abc764718505305e704225c86667b8b82a1834a54",
       "Circuits.Support.Hypercomplex": "a48ded04ecb2fd5129093147c727cae6629610ac6b95f862f5fdd5cd6a2f0de7",
@@ -417,7 +419,7 @@
       "sha256": "512c0563771b3e6fa57de1f5d2f119eae397f56a10d025be21d4cf5bdec9f369",
       "signature": "Catalogue.Hypercomplex.associatorMap.{u_1, u_2} (R : Type u_1) (A : Type u_2) [CommRing R] [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A",
       "source": "/-- The associator `(x, y, z) ↦ (xy)z - x(yz)` of an algebra `A` over `R`, as a trilinear\nmap. -/\ndef associatorMap (R A : Type*) [CommRing R] [NonUnitalNonAssocRing A] [Module R A]\n    [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A where\n  toFun x := LinearMap.mk₂ R (fun y z => x * y * z - x * (y * z))\n    (fun y y' z => by simp only [mul_add, add_mul]; abel)\n    (fun c y z => by simp only [mul_smul_comm, smul_mul_assoc, smul_sub])\n    (fun y z z' => by simp only [mul_add]; abel)\n    (fun c y z => by simp only [mul_smul_comm, smul_sub])\n  map_add' x x' := by\n    ext y z\n    simp only [LinearMap.mk₂_apply, LinearMap.add_apply, add_mul]\n    abel\n  map_smul' c x := by\n    ext y z\n    simp only [LinearMap.mk₂_apply, LinearMap.smul_apply, RingHom.id_apply, smul_mul_assoc,\n      smul_sub]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/Hypercomplex.lean#L23",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/Hypercomplex.lean#L23",
       "used_by": [
         "Catalogue.octonionAssociatorCharacteristic2"
       ],
@@ -492,7 +494,7 @@
       "sha256": "5bd11e803378bf91e01cb5e2b0f9c1fc0d65f5d4d7134c28686b473edb9b1e9b",
       "signature": "Catalogue.Hypercomplex.structAlgLinear.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (f : (Fin d → R) →ₗ[R] Fin d → R) : Catalogue.StructAlg R T →ₗ[R] Catalogue.StructAlg R T",
       "source": "/-- A linear map of `Fin d → R` as a linear map of `StructAlg R T`, whose elements are their\ncoordinate vectors. -/\ndef structAlgLinear {R : Type*} [CommRing R] {d : ℕ} {T : Tensor d d d R}\n    (f : (Fin d → R) →ₗ[R] (Fin d → R)) : StructAlg R T →ₗ[R] StructAlg R T :=\n  f",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/Hypercomplex.lean#L100",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/Hypercomplex.lean#L100",
       "used_by": [
         "Catalogue.octonionConjugationCharacteristic2"
       ],
@@ -668,7 +670,7 @@
       "sha256": "1c6301f7b4db46225af9e4cebdde98a93e6e9712612268b3a6fb85c7f4b93d96",
       "signature": "Catalogue.Hypercomplex.tensorOfBilin.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  (B : (Fin d → R) →ₗ[R] (Fin d → R) →ₗ[R] Fin d → R) : OpenTanuki.Tensor d d d R",
       "source": "/-- The structure tensor `T i j k := B e_i e_j k` of a bilinear product `B` on `Fin d → R`,\nwhere `e_i` is the `i`-th standard basis vector. -/\ndef tensorOfBilin {R : Type*} [CommRing R] {d : ℕ}\n    (B : (Fin d → R) →ₗ[R] (Fin d → R) →ₗ[R] (Fin d → R)) : Tensor d d d R :=\n  fun i j k => B (Pi.single i 1) (Pi.single j 1) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Support/Hypercomplex.lean#L75",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Support/Hypercomplex.lean#L75",
       "used_by": [
         "Catalogue.OctonionsCharacteristic2.tensor"
       ],
@@ -725,7 +727,7 @@
       "sha256": "18e31700c2bbec28784a54c21a45c3a9b5b7d784a200b6e6816d6a281d394cac",
       "signature": "Catalogue.OctonionsCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] : Type u_1",
       "source": "/-- The octonions over a field `F` of characteristic 2, the split octonion algebra of Zorn's\nvector matrices `(a, u; v, b)` with `a, b ∈ F` and `u, v ∈ F^3`, under the product\n`(a, u; v, b)(c, x; y, d) := (ac + u ⬝ᵥ y, ax + du + v ⨯₃ y; cv + by + u ⨯₃ x, v ⬝ᵥ x + bd)`. -/\nabbrev OctonionsCharacteristic2 (F : Type*) [Field F] [CharP F 2] : Type _ :=\n  StructAlg F (OctonionsCharacteristic2.tensor F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L49",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L49",
       "used_by": [
         "Catalogue.OctonionsCharacteristic2.basis",
         "Catalogue.octonionAssociatorCharacteristic2",
@@ -843,7 +845,7 @@
       "sha256": "665993522b8ddda0df777df1e536b95059ce636481f010a051403a3aab9d9998",
       "signature": "Catalogue.OctonionsCharacteristic2.basis.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  Module.Basis (Fin 8) F (Catalogue.OctonionsCharacteristic2 F)",
       "source": "/-- The basis `e_1, u_1, u_2, u_3, v_1, v_2, v_3, e_2`, where `e_1` and `e_2` are the vector\nmatrices with `a = 1` and with `b = 1`, and `u_i` and `v_i` those whose vector `u` or `v` is the\n`i`-th unit vector. -/\nnoncomputable def OctonionsCharacteristic2.basis (F : Type*) [Field F] [CharP F 2] :\n    Basis (Fin 8) F (OctonionsCharacteristic2 F) :=\n  StructAlg.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L55",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L55",
       "used_by": [
         "Catalogue.octonionSquaringCharacteristic2",
         "Circuits.C000250.correct",
@@ -911,7 +913,7 @@
       "sha256": "8b6bfb54b71aa1c2ef31750bf5563cea1e96c211bd32c8634cc8122c36130ac9",
       "signature": "Catalogue.OctonionsCharacteristic2.tensor.{u_1} (F : Type u_1) [Field F] : OpenTanuki.Tensor 8 8 8 F",
       "source": "/-- The structure constants of the octonions in characteristic 2 in the basis\n`e_1, u_1, u_2, u_3, v_1, v_2, v_3, e_2`, those of Zorn's product of the record. -/\ndef OctonionsCharacteristic2.tensor (F : Type*) [Field F] : Tensor 8 8 8 F :=\n  Hypercomplex.tensorOfBilin (OctonionsCharacteristic2.zornProduct F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L44",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L44",
       "used_by": [
         "Catalogue.OctonionsCharacteristic2",
         "Catalogue.OctonionsCharacteristic2.basis",
@@ -1223,10 +1225,11 @@
       "sha256": "26f05defef5901987a23db3710bdbd2e1e940527ef078bb9072a2091f3f2ab54",
       "signature": "Catalogue.OctonionsCharacteristic2.zornProduct.{u_1} (F : Type u_1) [Field F] :\n  (Fin 8 → F) →ₗ[F] (Fin 8 → F) →ₗ[F] Fin 8 → F",
       "source": "/-- Zorn's product in the form of the record,\n`(a, u; v, b)(c, x; y, d) := (ac + u ⬝ᵥ y, ax + du + v ⨯₃ y; cv + by + u ⨯₃ x, v ⬝ᵥ x + bd)`, on\nthe coordinates `(a, u₁, u₂, u₃, v₁, v₂, v₃, b)`. -/\ndef OctonionsCharacteristic2.zornProduct (F : Type*) [Field F] :\n    (Fin 8 → F) →ₗ[F] (Fin 8 → F) →ₗ[F] (Fin 8 → F) :=\n  LinearMap.mk₂ F (fun p q =>\n    let a := p 0; let u := ![p 1, p 2, p 3]; let v := ![p 4, p 5, p 6]; let b := p 7\n    let c := q 0; let x := ![q 1, q 2, q 3]; let y := ![q 4, q 5, q 6]; let d := q 7\n    let s := a • x + d • u + v ⨯₃ y\n    let t := c • v + b • y + u ⨯₃ x\n    ![a * c + u ⬝ᵥ y, s 0, s 1, s 2, t 0, t 1, t 2, v ⬝ᵥ x + b * d])\n    (fun p p' q => by\n      ext k; fin_cases k <;> simp [cross_apply, dotProduct, Fin.sum_univ_three] <;> ring)\n    (fun c p q => by\n      ext k; fin_cases k <;> simp [cross_apply, dotProduct, Fin.sum_univ_three] <;> ring)\n    (fun p q q' => by\n      ext k; fin_cases k <;> simp [cross_apply, dotProduct, Fin.sum_univ_three] <;> ring)\n    (fun c p q => by\n      ext k; fin_cases k <;> simp [cross_apply, dotProduct, Fin.sum_univ_three] <;> ring)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L24",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L24",
       "used_by": [
         "Catalogue.OctonionsCharacteristic2.tensor",
         "Catalogue.octonionConjugationCharacteristic2",
+        "Catalogue.octonionInverseCharacteristic2",
         "Catalogue.octonionNormCharacteristic2"
       ],
       "uses": []
@@ -1252,7 +1255,7 @@
       "sha256": "118e16c17b453352102798b61d683ca84d49c0f6f2acea4767c3e9617624ecf6",
       "signature": "Catalogue.StructAlg.{u_1} (R : Type u_1) {d : ℕ} (_T : OpenTanuki.Tensor d d d R) : Type u_1",
       "source": "/-- The algebra on `Fin d → R` whose product is given by the structure tensor `T`, so that\n`(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ndef StructAlg (R : Type*) {d : ℕ} (_T : Tensor d d d R) : Type _ := Fin d → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L32",
       "used_by": [
         "Catalogue.Hypercomplex.structAlgLinear",
         "Catalogue.OctonionsCharacteristic2",
@@ -1325,7 +1328,7 @@
       "sha256": "ca4ff0f6b3a21d769c47748d64f304c8a78e384dcea39db61807f2a2207b3b92",
       "signature": "Catalogue.StructAlg.basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Module.Basis (Fin d) R (Catalogue.StructAlg R T)",
       "source": "/-- The standard basis of `StructAlg R T`, whose `i`-th element has coordinate `1` at `i` and\n`0` elsewhere. -/\nnoncomputable def basis : Basis (Fin d) R (StructAlg R T) := Basis.ofEquivFun equivFun",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L115",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L115",
       "used_by": [
         "Catalogue.OctonionsCharacteristic2.basis"
       ],
@@ -1414,7 +1417,7 @@
       "sha256": "b4800eb961c22527b15aae9c53522a5af780325d5fdda23a4a5623089fd750e0",
       "signature": "Catalogue.StructAlg.equivFun.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Catalogue.StructAlg R T ≃ₗ[R] Fin d → R",
       "source": "/-- The coordinates of an element, a linear equivalence with `Fin d → R`. -/\ndef equivFun : StructAlg R T ≃ₗ[R] (Fin d → R) := LinearEquiv.refl R (Fin d → R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L106",
       "used_by": [
         "Catalogue.StructAlg.basis"
       ],
@@ -1642,7 +1645,7 @@
       "sha256": "6589669fe8758e7bf355e7b360b2300a862c483604bdb1359481b1724dd45e5f",
       "signature": "Catalogue.StructAlg.instAddCommGroup.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  AddCommGroup (Catalogue.StructAlg R T)",
       "source": "/-- The addition of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : AddCommGroup (StructAlg R T) := inferInstanceAs (AddCommGroup (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L40",
       "used_by": [
         "Catalogue.StructAlg.instModule",
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
@@ -1883,7 +1886,7 @@
       "sha256": "f40b3c2612e4902340bdcca92fb4f1bf4b502ca2e94d587e88ec2c878dc424c6",
       "signature": "Catalogue.StructAlg.instModule.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  _root_.Module R (Catalogue.StructAlg R T)",
       "source": "/-- The scalar multiplication of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : Module R (StructAlg R T) := inferInstanceAs (Module R (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L43",
       "used_by": [
         "Catalogue.Hypercomplex.structAlgLinear",
         "Catalogue.OctonionsCharacteristic2.basis",
@@ -1953,7 +1956,7 @@
       "sha256": "6fead6fb27decf8edecec7a91fb0faab93243f195bfa135a3096a5e7a0d9b455",
       "signature": "Catalogue.StructAlg.instMul.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Mul (Catalogue.StructAlg R T)",
       "source": "/-- The product of `StructAlg R T`, `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ninstance : Mul (StructAlg R T) := ⟨fun x y => T.eval x y⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L46",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
         "Catalogue.octonionMultiplicationCharacteristic2",
@@ -2017,7 +2020,7 @@
       "sha256": "22f10c98fa25544f14ff0450ee94c9e6f2571d60a9252a20ac8ab0d97748b813",
       "signature": "Catalogue.StructAlg.instNonUnitalNonAssocRing.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  {T : OpenTanuki.Tensor d d d R} : NonUnitalNonAssocRing (Catalogue.StructAlg R T)",
       "source": "/-- The product given by a structure tensor is distributive, which makes `StructAlg R T` a\nnonunital, nonassociative ring. -/\ninstance : NonUnitalNonAssocRing (StructAlg R T) :=\n  { (inferInstance : AddCommGroup (StructAlg R T)) with\n    mul := (· * ·)\n    left_distrib := mul_add'\n    right_distrib := add_mul'\n    zero_mul := zero_mul'\n    mul_zero := mul_zero' }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L84",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L84",
       "used_by": [
         "Catalogue.Hypercomplex.structAlgLinear",
         "Catalogue.OctonionsCharacteristic2.basis",
@@ -2256,7 +2259,7 @@
       "sha256": "8f36bb504191f8e7ef904407af71bd8d3f01fc6332b2072c8b5875f7171cbf4d",
       "signature": "Catalogue.diagonalPolynomial.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {m k : ℕ} {M : Type u_2} {P : Type u_3}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup P] [_root_.Module R P] (bM : Module.Basis (Fin m) R M)\n  (bP : Module.Basis (Fin k) R P) (f : M →ₗ[R] M →ₗ[R] P) : Fin k → MvPolynomial (Fin m) R",
       "source": "/-- The coordinates of `x ↦ f x x` in the basis `bP`, for a bilinear map `f`, as polynomials in\nthe coordinates `X i` of `x` in the basis `bM`. For the product of an algebra this is its\nsquaring map. -/\nnoncomputable def diagonalPolynomial (bM : Basis (Fin m) R M) (bP : Basis (Fin k) R P)\n    (f : M →ₗ[R] M →ₗ[R] P) : Fin k → MvPolynomial (Fin m) R :=\n  fun o => ∑ i, ∑ j, C (bilinearTensor bM bM bP f i j o) * X i * X j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L257",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L257",
       "used_by": [
         "Catalogue.octonionSquaringCharacteristic2"
       ],
@@ -2393,7 +2396,7 @@
       "sha256": "b3acff93bf7a8f19bae2ed25210c11be645c5273884b2f8b41d526b55e12aea5",
       "signature": "Catalogue.octonionAssociatorCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  Catalogue.OctonionsCharacteristic2 F →ₗ[F]\n    Catalogue.OctonionsCharacteristic2 F →ₗ[F]\n      Catalogue.OctonionsCharacteristic2 F →ₗ[F] Catalogue.OctonionsCharacteristic2 F",
       "source": "/-- The octonion associator in characteristic 2, the trilinear map `(x, y, z) ↦ (xy)z - x(yz)`. -/\nnoncomputable def octonionAssociatorCharacteristic2 (F : Type*) [Field F] [CharP F 2] :\n    OctonionsCharacteristic2 F →ₗ[F] OctonionsCharacteristic2 F →ₗ[F]\n      OctonionsCharacteristic2 F →ₗ[F] OctonionsCharacteristic2 F :=\n  Hypercomplex.associatorMap F (OctonionsCharacteristic2 F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L79",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L79",
       "used_by": [
         "Circuits.C003066.correct",
         "Circuits.C012312.correct"
@@ -2596,7 +2599,7 @@
       "sha256": "a6eb5a8a014dd7e9df8163c8d8dbddfafe33413152ca78ea8675edec7b812f2f",
       "signature": "Catalogue.octonionCommutatorCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  Catalogue.OctonionsCharacteristic2 F →ₗ[F]\n    Catalogue.OctonionsCharacteristic2 F →ₗ[F] Catalogue.OctonionsCharacteristic2 F",
       "source": "/-- The octonion commutator in characteristic 2, the bilinear map `(x, y) ↦ xy - yx`. -/\nnoncomputable def octonionCommutatorCharacteristic2 (F : Type*) [Field F] [CharP F 2] :\n    OctonionsCharacteristic2 F →ₗ[F] OctonionsCharacteristic2 F →ₗ[F] OctonionsCharacteristic2 F :=\n  LinearMap.mul F (OctonionsCharacteristic2 F) - (LinearMap.mul F (OctonionsCharacteristic2 F)).flip",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L74",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L74",
       "used_by": [
         "Circuits.C000253.correct",
         "Circuits.C001043.correct",
@@ -2830,7 +2833,7 @@
       "sha256": "4ef95b54e11f4e58255d5a2377714afa353ebf9ccc7b2bdf92baf357b74767cc",
       "signature": "Catalogue.octonionConjugationCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  Catalogue.OctonionsCharacteristic2 F →ₗ[F] Catalogue.OctonionsCharacteristic2 F",
       "source": "/-- Octonion conjugation in characteristic 2, `(a, u; v, b) ↦ (b, u; v, a)`: Zorn's conjugation\n`(b, -u; -v, a)`, in which `-1 = 1`. -/\ndef octonionConjugationCharacteristic2 (F : Type*) [Field F] [CharP F 2] :\n    OctonionsCharacteristic2 F →ₗ[F] OctonionsCharacteristic2 F :=\n  Hypercomplex.structAlgLinear\n    { toFun := fun x => ![x 7, x 1, x 2, x 3, x 4, x 5, x 6, x 0]\n      map_add' := fun x y => by funext k; fin_cases k <;> simp\n      map_smul' := fun c x => by funext k; fin_cases k <;> simp }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L85",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L85",
       "used_by": [
         "Circuits.C000559.correct"
       ],
@@ -2841,6 +2844,253 @@
         "Catalogue.OctonionsCharacteristic2.zornProduct",
         "Catalogue.StructAlg.instModule",
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
+      ]
+    },
+    "Catalogue.octonionInverseCharacteristic2": {
+      "display_name": "Catalogue.octonionInverseCharacteristic2",
+      "doc": "The octonion inverse in characteristic 2, `x⁻¹ := N(x)⁻¹ x̄` with `x̄ = (b, u; v, a)` and\n`N(x) = ab + u ⬝ᵥ v`, as rational functions of the coordinates `(a, u₁, u₂, u₃, v₁, v₂, v₃, b)`. ",
+      "external": [
+        {
+          "name": "AddCommMonoid.toAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoid.toAddZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.ring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharP",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommMonoid.toMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Module.toDistribMulAction",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.succ",
+          "origin": "lean"
+        },
+        {
+          "name": "NoZeroDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nontrivial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "OreLocalization.instAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instDivisionRingNonZeroDivisors",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toModule",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instMulZeroClassOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 100,
+      "module": "Catalogue.OctonionsCharacteristic2",
+      "name": "Catalogue.octonionInverseCharacteristic2",
+      "private": false,
+      "sha256": "9e1c082e9d43705d510394a72c250d56572410d44e1944451acdfdce67335289",
+      "signature": "Catalogue.octonionInverseCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  Fin 8 → OpenTanuki.StraightLine.Division.RatFun 8 F",
+      "source": "/-- The octonion inverse in characteristic 2, `x⁻¹ := N(x)⁻¹ x̄` with `x̄ = (b, u; v, a)` and\n`N(x) = ab + u ⬝ᵥ v`, as rational functions of the coordinates `(a, u₁, u₂, u₃, v₁, v₂, v₃, b)`. -/\nnoncomputable def octonionInverseCharacteristic2 (F : Type*) [Field F] [CharP F 2] :\n    Fin 8 → StraightLine.Division.RatFun 8 F :=\n  let x := StraightLine.Division.vars 8 F\n  let N := x 0 * x 7 + x 1 * x 4 + x 2 * x 5 + x 3 * x 6\n  fun k => ![x 7, x 1, x 2, x 3, x 4, x 5, x 6, x 0] k / N",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L100",
+      "used_by": [
+        "Circuits.C012549.correct"
+      ],
+      "uses": [
+        "Catalogue.OctonionsCharacteristic2.zornProduct",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
       ]
     },
     "Catalogue.octonionMultiplicationCharacteristic2": {
@@ -3020,7 +3270,7 @@
       "sha256": "6f5583c1d31340f462ae4cda32174396a9d55c71ea9196d1b39797531c3fea42",
       "signature": "Catalogue.octonionMultiplicationCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] :\n  Catalogue.OctonionsCharacteristic2 F →ₗ[F]\n    Catalogue.OctonionsCharacteristic2 F →ₗ[F] Catalogue.OctonionsCharacteristic2 F",
       "source": "/-- Octonion multiplication in characteristic 2, the bilinear map `(x, y) ↦ xy`. -/\nnoncomputable def octonionMultiplicationCharacteristic2 (F : Type*) [Field F] [CharP F 2] :\n    OctonionsCharacteristic2 F →ₗ[F] OctonionsCharacteristic2 F →ₗ[F] OctonionsCharacteristic2 F :=\n  LinearMap.mul F (OctonionsCharacteristic2 F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L62",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L62",
       "used_by": [
         "Catalogue.octonionAssociatorCharacteristic2",
         "Catalogue.octonionCommutatorCharacteristic2",
@@ -3184,7 +3434,7 @@
       "sha256": "b773cc1beaf9443c9ddb074f7f9ea4ce798139fc6e1afa4b8ddf8d1957cd9a88",
       "signature": "Catalogue.octonionNormCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] : Fin 1 → MvPolynomial (Fin 8) F",
       "source": "/-- The octonion norm in characteristic 2, `N(x) := x x̄ = ab + u ⬝ᵥ v = ab + u₁v₁ + u₂v₂ + u₃v₃`\nof `x = (a, u; v, b)`, as a polynomial in the coordinates `(a, u₁, u₂, u₃, v₁, v₂, v₃, b)`. -/\nnoncomputable def octonionNormCharacteristic2 (F : Type*) [Field F] [CharP F 2] :\n    Fin 1 → MvPolynomial (Fin 8) F :=\n  fun _ => X 0 * X 7 + X 1 * X 4 + X 2 * X 5 + X 3 * X 6",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L94",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L94",
       "used_by": [
         "Circuits.C000252.correct"
       ],
@@ -3269,7 +3519,7 @@
       "sha256": "3240dd14147aaaeb44f8b33ba067b8dd41413cea0bacf50dcf97f3a43889dd0e",
       "signature": "Catalogue.octonionSquaringCharacteristic2.{u_1} (F : Type u_1) [Field F] [CharP F 2] : Fin 8 → MvPolynomial (Fin 8) F",
       "source": "/-- Octonion squaring in characteristic 2, `x ↦ xx`: the coordinates of `xx` in the basis\n`e_1, u_1, u_2, u_3, v_1, v_2, v_3, e_2` as polynomials in the coordinates of `x`. -/\nnoncomputable def octonionSquaringCharacteristic2 (F : Type*) [Field F] [CharP F 2] :\n    Fin 8 → MvPolynomial (Fin 8) F :=\n  diagonalPolynomial (OctonionsCharacteristic2.basis F) (OctonionsCharacteristic2.basis F)\n    (LinearMap.mul F (OctonionsCharacteristic2 F))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/OctonionsCharacteristic2.lean#L67",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/OctonionsCharacteristic2.lean#L67",
       "used_by": [
         "Circuits.C000251.correct",
         "Circuits.C001037.correct"
@@ -3538,7 +3788,7 @@
       "sha256": "ba8bfbf9c2e0461212c52766a098c7cb1080990ff8494c17d43e62e4448102f8",
       "signature": "Circuits.C000250.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C000250.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000250.lean#L92",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000250.lean#L92",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -3700,7 +3950,7 @@
       "sha256": "1227c938c227e66ee5dc6c44583a4730e084f0a11f43bd6e0799ba2aeac59f39",
       "signature": "Circuits.C000250.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let m_a0_b0 := a0 * b0\n  let m_a1_b4 := a1 * b4\n  let m_a2_b5 := a2 * b5\n  let m_a3_b6 := a3 * b6\n  let o0 := m_a0_b0 + m_a1_b4 + m_a2_b5 + m_a3_b6\n  let m_a0_b1 := a0 * b1\n  let m_a1_b7 := a1 * b7\n  let m_a5_b6 := a5 * b6\n  let m_a6_b5 := a6 * b5\n  let o1 := m_a0_b1 + m_a1_b7 + m_a5_b6 - m_a6_b5\n  let m_a0_b2 := a0 * b2\n  let m_a2_b7 := a2 * b7\n  let m_a4_b6 := a4 * b6\n  let m_a6_b4 := a6 * b4\n  let o2 := m_a0_b2 + m_a2_b7 - m_a4_b6 + m_a6_b4\n  let m_a0_b3 := a0 * b3\n  let m_a3_b7 := a3 * b7\n  let m_a4_b5 := a4 * b5\n  let m_a5_b4 := a5 * b4\n  let o3 := m_a0_b3 + m_a3_b7 + m_a4_b5 - m_a5_b4\n  let m_a2_b3 := a2 * b3\n  let m_a3_b2 := a3 * b2\n  let m_a4_b0 := a4 * b0\n  let m_a7_b4 := a7 * b4\n  let o4 := m_a2_b3 - m_a3_b2 + m_a4_b0 + m_a7_b4\n  let m_a1_b3 := a1 * b3\n  let m_a3_b1 := a3 * b1\n  let m_a5_b0 := a5 * b0\n  let m_a7_b5 := a7 * b5\n  let o5 := -m_a1_b3 + m_a3_b1 + m_a5_b0 + m_a7_b5\n  let m_a1_b2 := a1 * b2\n  let m_a2_b1 := a2 * b1\n  let m_a6_b0 := a6 * b0\n  let m_a7_b6 := a7 * b6\n  let o6 := m_a1_b2 - m_a2_b1 + m_a6_b0 + m_a7_b6\n  let m_a4_b1 := a4 * b1\n  let m_a5_b2 := a5 * b2\n  let m_a6_b3 := a6 * b3\n  let m_a7_b7 := a7 * b7\n  let o7 := m_a4_b1 + m_a5_b2 + m_a6_b3 + m_a7_b7\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000250.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000250.lean#L21",
       "used_by": [
         "Circuits.C000250.correct"
       ],
@@ -3831,7 +4081,7 @@
       "sha256": "54bc167f65c3178251aa189f47ba6653c3c870ce93b3b5f8db0e96dc0c6e4804",
       "signature": "Circuits.C000251.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n  Circuits.C000251.program R x k = (MvPolynomial.eval x) (Catalogue.octonionSquaringCharacteristic2 R k)",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` in `Fin 8 → R` be the coordinates of an element\nof `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of `program R x`\nis the polynomial `octonionSquaringCharacteristic2 R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n    program R x k = eval x (octonionSquaringCharacteristic2 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000251.lean#L68",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000251.lean#L68",
       "used_by": [],
       "uses": [
         "Catalogue.octonionSquaringCharacteristic2",
@@ -3931,7 +4181,7 @@
       "sha256": "2fa08c47b3b9284add1ceb2a5552ed8b36a50f0d6859f5220f49634105c572f3",
       "signature": "Circuits.C000251.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`. Each further `let` is one line of the circuit file, and the result lists the outputs `o0`, ...,\n`o7`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let m_a0_a0 := a0 * a0\n  let m_a1_a4 := a1 * a4\n  let m_a2_a5 := a2 * a5\n  let m_a3_a6 := a3 * a6\n  let o0 := m_a0_a0 + m_a1_a4 + m_a2_a5 + m_a3_a6\n  let m_a0_a1 := a0 * a1\n  let m_a1_a7 := a1 * a7\n  let o1 := m_a0_a1 + m_a1_a7\n  let m_a0_a2 := a0 * a2\n  let m_a2_a7 := a2 * a7\n  let o2 := m_a0_a2 + m_a2_a7\n  let m_a0_a3 := a0 * a3\n  let m_a3_a7 := a3 * a7\n  let o3 := m_a0_a3 + m_a3_a7\n  let m_a0_a4 := a0 * a4\n  let m_a4_a7 := a4 * a7\n  let o4 := m_a0_a4 + m_a4_a7\n  let m_a0_a5 := a0 * a5\n  let m_a5_a7 := a5 * a7\n  let o5 := m_a0_a5 + m_a5_a7\n  let m_a0_a6 := a0 * a6\n  let m_a6_a7 := a6 * a7\n  let o6 := m_a0_a6 + m_a6_a7\n  let m_a7_a7 := a7 * a7\n  let o7 := m_a1_a4 + m_a2_a5 + m_a3_a6 + m_a7_a7\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000251.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000251.lean#L20",
       "used_by": [
         "Circuits.C000251.correct"
       ],
@@ -4062,7 +4312,7 @@
       "sha256": "866c3147f2ad9937ad7a05bcc401600a915c556e329adf0a92c4bad58324073a",
       "signature": "Circuits.C000252.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 1) :\n  Circuits.C000252.program R x k = (MvPolynomial.eval x) (Catalogue.octonionNormCharacteristic2 R k)",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` in `Fin 8 → R` be the coordinates of an element\nof `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of `program R x`\nis the polynomial `octonionNormCharacteristic2 R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 1) :\n    program R x k = eval x (octonionNormCharacteristic2 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000252.lean#L47",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000252.lean#L47",
       "used_by": [],
       "uses": [
         "Catalogue.octonionNormCharacteristic2",
@@ -4162,7 +4412,7 @@
       "sha256": "aa20fe146971493c46a767ae14b212fa3313db26afa1bf74d0a686ba518b0456",
       "signature": "Circuits.C000252.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 8 → R) : Fin 1 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`. Each further `let` is one line of the circuit file, and the result lists the outputs `o0`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 8 → R) : Fin 1 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let m_a0_a7 := a0 * a7\n  let m_a1_a4 := a1 * a4\n  let m_a2_a5 := a2 * a5\n  let m_a3_a6 := a3 * a6\n  let o0 := m_a0_a7 + m_a1_a4 + m_a2_a5 + m_a3_a6\n  ![o0]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000252.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000252.lean#L20",
       "used_by": [
         "Circuits.C000252.correct"
       ],
@@ -4421,7 +4671,7 @@
       "sha256": "6ca0af2a13b8869ddc8d2c10907b264be35c126d20582c265ec9a806013d79ce",
       "signature": "Circuits.C000253.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C000253.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000253.lean#L102",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000253.lean#L102",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -4599,7 +4849,7 @@
       "sha256": "8cecfba0d6534f7537aa4ba563975c430eb778a03128bd15a125d1042fc27381",
       "signature": "Circuits.C000253.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `o0`, ..., `o7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let m_a1_b4 := a1 * b4\n  let m_a2_b5 := a2 * b5\n  let m_a3_b6 := a3 * b6\n  let m_a4_b1 := a4 * b1\n  let m_a5_b2 := a5 * b2\n  let m_a6_b3 := a6 * b3\n  let o0 := m_a1_b4 + m_a2_b5 + m_a3_b6 - m_a4_b1 - m_a5_b2 - m_a6_b3\n  let m_a0_b1 := a0 * b1\n  let m_a1_b0 := a1 * b0\n  let m_a1_b7 := a1 * b7\n  let m_a5_b6 := a5 * b6\n  let m_a6_b5 := a6 * b5\n  let m_a7_b1 := a7 * b1\n  let o1 := m_a0_b1 - m_a1_b0 + m_a1_b7 + 2 * m_a5_b6 - 2 * m_a6_b5 - m_a7_b1\n  let m_a0_b2 := a0 * b2\n  let m_a2_b0 := a2 * b0\n  let m_a2_b7 := a2 * b7\n  let m_a4_b6 := a4 * b6\n  let m_a6_b4 := a6 * b4\n  let m_a7_b2 := a7 * b2\n  let o2 := m_a0_b2 - m_a2_b0 + m_a2_b7 - 2 * m_a4_b6 + 2 * m_a6_b4 - m_a7_b2\n  let m_a0_b3 := a0 * b3\n  let m_a3_b0 := a3 * b0\n  let m_a3_b7 := a3 * b7\n  let m_a4_b5 := a4 * b5\n  let m_a5_b4 := a5 * b4\n  let m_a7_b3 := a7 * b3\n  let o3 := m_a0_b3 - m_a3_b0 + m_a3_b7 + 2 * m_a4_b5 - 2 * m_a5_b4 - m_a7_b3\n  let m_a0_b4 := a0 * b4\n  let m_a2_b3 := a2 * b3\n  let m_a3_b2 := a3 * b2\n  let m_a4_b0 := a4 * b0\n  let m_a4_b7 := a4 * b7\n  let m_a7_b4 := a7 * b4\n  let o4 := -m_a0_b4 + 2 * m_a2_b3 - 2 * m_a3_b2 + m_a4_b0 - m_a4_b7 + m_a7_b4\n  let m_a0_b5 := a0 * b5\n  let m_a1_b3 := a1 * b3\n  let m_a3_b1 := a3 * b1\n  let m_a5_b0 := a5 * b0\n  let m_a5_b7 := a5 * b7\n  let m_a7_b5 := a7 * b5\n  let o5 := -m_a0_b5 - 2 * m_a1_b3 + 2 * m_a3_b1 + m_a5_b0 - m_a5_b7 + m_a7_b5\n  let m_a0_b6 := a0 * b6\n  let m_a1_b2 := a1 * b2\n  let m_a2_b1 := a2 * b1\n  let m_a6_b0 := a6 * b0\n  let m_a6_b7 := a6 * b7\n  let m_a7_b6 := a7 * b6\n  let o6 := -m_a0_b6 + 2 * m_a1_b2 - 2 * m_a2_b1 + m_a6_b0 - m_a6_b7 + m_a7_b6\n  let o7 := -m_a1_b4 - m_a2_b5 - m_a3_b6 + m_a4_b1 + m_a5_b2 + m_a6_b3\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000253.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000253.lean#L21",
       "used_by": [
         "Circuits.C000253.correct"
       ],
@@ -4830,7 +5080,7 @@
       "sha256": "06033cdff71cf9d05d426138242a1fbdbfaf474349b1594bf20c487e2ccefb5e",
       "signature": "Circuits.C000559.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n  Circuits.C000559.program R x k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        ((Catalogue.octonionConjugationCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` in `Fin 8 → R` be the coordinates of an element\nof `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of `program R x`\nis coordinate `k` of the value of `octonionConjugationCharacteristic2 R` at this input, in the basis\n`OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n    program R x k = (OctonionsCharacteristic2.basis R).repr\n      (octonionConjugationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000559.lean#L44",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000559.lean#L44",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -4908,7 +5158,7 @@
       "sha256": "c92fd013e69785efd634a34681aff112faf197427b303af477bf58de071fecbd",
       "signature": "Circuits.C000559.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`. Each further `let` is one line of the circuit file, and the result lists the outputs `a7`, ...,\n`a0`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  ![a7, a1, a2, a3, a4, a5, a6, a0]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000559.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000559.lean#L21",
       "used_by": [
         "Circuits.C000559.correct"
       ],
@@ -5039,7 +5289,7 @@
       "sha256": "1094204d56949ba10c543b259c4f26ffd08d87eb6b131426725602a83083d24a",
       "signature": "Circuits.C001037.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001037.program R x k = (MvPolynomial.eval x) (Catalogue.octonionSquaringCharacteristic2 R k)",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` in `Fin 8 → R` be the coordinates of an element\nof `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of `program R x`\nis the polynomial `octonionSquaringCharacteristic2 R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n    program R x k = eval x (octonionSquaringCharacteristic2 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001037.lean#L57",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001037.lean#L57",
       "used_by": [],
       "uses": [
         "Catalogue.octonionSquaringCharacteristic2",
@@ -5139,7 +5389,7 @@
       "sha256": "ad26ee1494ddfa832e3197e04ccf576a97062dfbadfa4b27505d542fbbfeea78",
       "signature": "Circuits.C001037.program.{u_1} (R : Type u_1) [CommRing R] (x : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`. Each further `let` is one line of the circuit file, and the result lists the outputs `c0`, ...,\n`c7`. -/\ndef program (R : Type*) [CommRing R] (x : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let s := a0 + a7\n  let p1 := a1 * a4\n  let p2 := a2 * a5\n  let p3 := a3 * a6\n  let d := p1 + p2 + p3\n  let q0 := a0 * a0\n  let c0 := q0 + d\n  let q7 := a7 * a7\n  let c7 := q7 + d\n  let c1 := s * a1\n  let c2 := s * a2\n  let c3 := s * a3\n  let c4 := s * a4\n  let c5 := s * a5\n  let c6 := s * a6\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001037.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001037.lean#L22",
       "used_by": [
         "Circuits.C001037.correct"
       ],
@@ -5398,7 +5648,7 @@
       "sha256": "a614b5c61de228e9c62e3d20bad7c003bcc55d450fb998316702fca733711729",
       "signature": "Circuits.C001043.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001043.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001043.lean#L90",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001043.lean#L90",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -5576,7 +5826,7 @@
       "sha256": "46d7a4e760b34e470647c23d98f0f12dcb1f2b511e217095315b46279a11707a",
       "signature": "Circuits.C001043.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let p0 := a1 * b4\n  let p1 := a2 * b5\n  let p2 := a3 * b6\n  let q0 := a4 * b1\n  let q1 := a5 * b2\n  let q2 := a6 * b3\n  let c0 := p0 + p1 + p2 - q0 - q1 - q2\n  let c7 := -c0\n  let sa := a0 - a7\n  let sb := b0 - b7\n  let Up0 := a5 * b6\n  let Uq0 := a6 * b5\n  let Up1 := a6 * b4\n  let Uq1 := a4 * b6\n  let Up2 := a4 * b5\n  let Uq2 := a5 * b4\n  let l1 := sa * b1\n  let r1 := a1 * sb\n  let c1 := l1 - r1 + 2 * Up0 - 2 * Uq0\n  let l2 := sa * b2\n  let r2 := a2 * sb\n  let c2 := l2 - r2 + 2 * Up1 - 2 * Uq1\n  let l3 := sa * b3\n  let r3 := a3 * sb\n  let c3 := l3 - r3 + 2 * Up2 - 2 * Uq2\n  let Vp0 := a2 * b3\n  let Vq0 := a3 * b2\n  let Vp1 := a3 * b1\n  let Vq1 := a1 * b3\n  let Vp2 := a1 * b2\n  let Vq2 := a2 * b1\n  let l4 := sa * b4\n  let r4 := a4 * sb\n  let c4 := r4 - l4 + 2 * Vp0 - 2 * Vq0\n  let l5 := sa * b5\n  let r5 := a5 * sb\n  let c5 := r5 - l5 + 2 * Vp1 - 2 * Vq1\n  let l6 := sa * b6\n  let r6 := a6 * sb\n  let c6 := r6 - l6 + 2 * Vp2 - 2 * Vq2\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001043.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001043.lean#L22",
       "used_by": [
         "Circuits.C001043.correct"
       ],
@@ -5835,7 +6085,7 @@
       "sha256": "2658f489acb9da0633272e05c5f49904812fefd6423b0a5dc4dcad041a54d14c",
       "signature": "Circuits.C001072.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001072.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001072.lean#L97",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001072.lean#L97",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -6013,7 +6263,7 @@
       "sha256": "8d8c976d08fad0855c4b548b87930824b3ce5940c48b1fffa64ce3f638d2934d",
       "signature": "Circuits.C001072.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let left_t := a0 - a7\n  let left_m := 2 * a3 - left_t\n  let left_n := 2 * a6 - left_t\n  let left_r := a1 - a5\n  let left_s := a4 + a2\n  let right_t := b0 - b7\n  let right_m := 2 * b3 - right_t\n  let right_n := 2 * b6 - right_t\n  let right_r := b1 - b5\n  let right_s := b4 + b2\n  let Ap0 := a1 * b2\n  let Aq0 := a2 * b1\n  let Ap1 := a2 * right_m\n  let Aq1 := left_m * b2\n  let Ap2 := left_m * b1\n  let Aq2 := a1 * right_m\n  let Bp0 := a4 * b5\n  let Bq0 := a5 * b4\n  let Bp1 := a5 * right_n\n  let Bq1 := left_n * b5\n  let Bp2 := left_n * b4\n  let Bq2 := a4 * right_n\n  let Cp0 := left_r * right_s\n  let Cq0 := left_s * right_r\n  let Cp1 := left_s * right_t\n  let Cq1 := left_t * right_s\n  let Cp2 := left_t * right_r\n  let Cq2 := left_r * right_t\n  let Dp0 := a3 * b6\n  let Dq0 := a6 * b3\n  let Dp1 := a6 * right_t\n  let Dq1 := left_t * b6\n  let Dp2 := left_t * b3\n  let Dq2 := a3 * right_t\n  let h0 := Ap0 - Aq0\n  let h1 := Bp0 - Bq0\n  let h2 := Cp0 - Cq0\n  let g1 := Cp1 - Cq1\n  let g2 := Cp2 - Cq2\n  let c0 := -h0 - h1 + h2 + Dp0 - Dq0\n  let c7 := -c0\n  let c4 := Ap1 - Aq1 + g1\n  let c5 := Ap2 - Aq2 + g2\n  let c6 := 2 * h0 + Dp1 - Dq1\n  let c1 := Bp1 - Bq1 + g2\n  let c2 := Bp2 - Bq2 - g1\n  let c3 := 2 * h1 + Dp2 - Dq2\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001072.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001072.lean#L22",
       "used_by": [
         "Circuits.C001072.correct"
       ],
@@ -6272,7 +6522,7 @@
       "sha256": "9eeb126f424803036c73b8f27b9cbcab3a527b05524971c651d040d10d7e5706",
       "signature": "Circuits.C001076.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001076.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001076.lean#L113",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001076.lean#L113",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -6450,7 +6700,7 @@
       "sha256": "061b1c33a6547116abacb9c428508c84d0da0421988b8824ef5f63ad9abd50b3",
       "signature": "Circuits.C001076.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let left_t := a0 - a7\n  let left_m := 2 * a3 - left_t\n  let left_n := 2 * a6 - left_t\n  let left_r := a1 - a5\n  let left_s := a4 + a2\n  let right_t := b0 - b7\n  let right_m := 2 * b3 - right_t\n  let right_n := 2 * b6 - right_t\n  let right_r := b1 - b5\n  let right_s := b4 + b2\n  let Au := left_m + a2\n  let Av := b1 + b2\n  let Ag := Au + a1\n  let Ah := Av + right_m\n  let Ap := left_m * b1\n  let Aq := a1 * right_m\n  let Ar := a2 * Ah\n  let As := Ag * b2\n  let At := Au * Av\n  let Af := At - Ap\n  let Bu := left_n + a5\n  let Bv := b4 + b5\n  let Bg := Bu + a4\n  let Bh := Bv + right_n\n  let Bp := left_n * b4\n  let Bq := a4 * right_n\n  let Br := a5 * Bh\n  let Bs := Bg * b5\n  let Bt := Bu * Bv\n  let Bf := Bt - Bp\n  let Cu := left_t + left_s\n  let Cv := right_r + right_s\n  let Cg := Cu + left_r\n  let Ch := Cv + right_t\n  let Cp := left_t * right_r\n  let Cq := left_r * right_t\n  let Cr := left_s * Ch\n  let Cs := Cg * right_s\n  let Ct := Cu * Cv\n  let Cf := Ct - Cp\n  let Du := left_t + a6\n  let Dv := b3 + b6\n  let Dg := Du + a3\n  let Dh := Dv + right_t\n  let Dp := left_t * b3\n  let Dq := a3 * right_t\n  let Dr := a6 * Dh\n  let Ds := Dg * b6\n  let Dt := Du * Dv\n  let Df := Dt - Dp\n  let h0 := As - Af\n  let h1 := Bs - Bf\n  let h2 := Cs - Cf\n  let g1 := Cr - Cf\n  let g2 := Cp - Cq\n  let c0 := -h0 - h1 + h2 + Ds - Df\n  let c7 := -c0\n  let c4 := Ar - Af + g1\n  let c5 := Ap - Aq + g2\n  let c6 := 2 * h0 + Dr - Df\n  let c1 := Br - Bf + g2\n  let c2 := Bp - Bq - g1\n  let c3 := 2 * h1 + Dp - Dq\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001076.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001076.lean#L22",
       "used_by": [
         "Circuits.C001076.correct"
       ],
@@ -6709,7 +6959,7 @@
       "sha256": "e98d303529496e2d7a54bbf36be641695ed1f21b570f1fa1c4f3464254212ba2",
       "signature": "Circuits.C001081.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001081.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001081.lean#L101",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001081.lean#L101",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -6887,7 +7137,7 @@
       "sha256": "4ca64826adc065bc121b5fe41cbd4eb061172aff43142889a78ad638789449ef",
       "signature": "Circuits.C001081.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let left_t := a0 - a7\n  let left_m := 2 * a3 - left_t\n  let left_n := 2 * a6 - left_t\n  let left_r := a1 - a5\n  let left_s := a4 + a2\n  let right_t := b0 - b7\n  let right_m := 2 * b3 - right_t\n  let right_n := 2 * b6 - right_t\n  let right_r := b1 - b5\n  let right_s := b4 + b2\n  let Au := left_m + a2\n  let Av := b1 + b2\n  let Ag := Au + a1\n  let Ah := Av + right_m\n  let Ap := left_m * b1\n  let Aq := a1 * right_m\n  let Ar := a2 * Ah\n  let As := Ag * b2\n  let At := Au * Av\n  let Af := At - Ap\n  let Bp0 := a4 * b5\n  let Bq0 := a5 * b4\n  let Bp1 := a5 * right_n\n  let Bq1 := left_n * b5\n  let Bp2 := left_n * b4\n  let Bq2 := a4 * right_n\n  let Cp0 := left_r * right_s\n  let Cq0 := left_s * right_r\n  let Cp1 := left_s * right_t\n  let Cq1 := left_t * right_s\n  let Cp2 := left_t * right_r\n  let Cq2 := left_r * right_t\n  let Dp0 := a3 * b6\n  let Dq0 := a6 * b3\n  let Dp1 := a6 * right_t\n  let Dq1 := left_t * b6\n  let Dp2 := left_t * b3\n  let Dq2 := a3 * right_t\n  let h0 := As - Af\n  let h1 := Bp0 - Bq0\n  let h2 := Cp0 - Cq0\n  let g1 := Cp1 - Cq1\n  let g2 := Cp2 - Cq2\n  let c0 := -h0 - h1 + h2 + Dp0 - Dq0\n  let c7 := -c0\n  let c4 := Ar - Af + g1\n  let c5 := Ap - Aq + g2\n  let c6 := 2 * h0 + Dp1 - Dq1\n  let c1 := Bp1 - Bq1 + g2\n  let c2 := Bp2 - Bq2 - g1\n  let c3 := 2 * h1 + Dp2 - Dq2\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001081.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001081.lean#L22",
       "used_by": [
         "Circuits.C001081.correct"
       ],
@@ -7146,7 +7396,7 @@
       "sha256": "e4f20ed6303caa24e74d8e8ed47f8fb3c9373aeec6adc40b0c9a7f9ccb17713f",
       "signature": "Circuits.C001085.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001085.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001085.lean#L105",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001085.lean#L105",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -7324,7 +7574,7 @@
       "sha256": "496f2c8fc5459f06fab94cbad1ab70459ac994dee11f1eec577cee6b58449d26",
       "signature": "Circuits.C001085.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let left_t := a0 - a7\n  let left_m := 2 * a3 - left_t\n  let left_n := 2 * a6 - left_t\n  let left_r := a1 - a5\n  let left_s := a4 + a2\n  let right_t := b0 - b7\n  let right_m := 2 * b3 - right_t\n  let right_n := 2 * b6 - right_t\n  let right_r := b1 - b5\n  let right_s := b4 + b2\n  let Au := left_m + a2\n  let Av := b1 + b2\n  let Ag := Au + a1\n  let Ah := Av + right_m\n  let Ap := left_m * b1\n  let Aq := a1 * right_m\n  let Ar := a2 * Ah\n  let As := Ag * b2\n  let At := Au * Av\n  let Af := At - Ap\n  let Bu := left_n + a5\n  let Bv := b4 + b5\n  let Bg := Bu + a4\n  let Bh := Bv + right_n\n  let Bp := left_n * b4\n  let Bq := a4 * right_n\n  let Br := a5 * Bh\n  let Bs := Bg * b5\n  let Bt := Bu * Bv\n  let Bf := Bt - Bp\n  let Cp0 := left_r * right_s\n  let Cq0 := left_s * right_r\n  let Cp1 := left_s * right_t\n  let Cq1 := left_t * right_s\n  let Cp2 := left_t * right_r\n  let Cq2 := left_r * right_t\n  let Dp0 := a3 * b6\n  let Dq0 := a6 * b3\n  let Dp1 := a6 * right_t\n  let Dq1 := left_t * b6\n  let Dp2 := left_t * b3\n  let Dq2 := a3 * right_t\n  let h0 := As - Af\n  let h1 := Bs - Bf\n  let h2 := Cp0 - Cq0\n  let g1 := Cp1 - Cq1\n  let g2 := Cp2 - Cq2\n  let c0 := -h0 - h1 + h2 + Dp0 - Dq0\n  let c7 := -c0\n  let c4 := Ar - Af + g1\n  let c5 := Ap - Aq + g2\n  let c6 := 2 * h0 + Dp1 - Dq1\n  let c1 := Br - Bf + g2\n  let c2 := Bp - Bq - g1\n  let c3 := 2 * h1 + Dp2 - Dq2\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001085.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001085.lean#L22",
       "used_by": [
         "Circuits.C001085.correct"
       ],
@@ -7583,7 +7833,7 @@
       "sha256": "4d83ffe9815563b6395c12c9febda2a905de8efa7d883711b3c7e4116cf10c22",
       "signature": "Circuits.C001099.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001099.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001099.lean#L109",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001099.lean#L109",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -7761,7 +8011,7 @@
       "sha256": "06ec9c753fc24c0b19546d24ca647a0a2662ce94310c6814b8c4c3477887dae2",
       "signature": "Circuits.C001099.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let left_t := a0 - a7\n  let left_m := 2 * a3 - left_t\n  let left_n := 2 * a6 - left_t\n  let left_r := a1 - a5\n  let left_s := a4 + a2\n  let right_t := b0 - b7\n  let right_m := 2 * b3 - right_t\n  let right_n := 2 * b6 - right_t\n  let right_r := b1 - b5\n  let right_s := b4 + b2\n  let Au := left_m + a2\n  let Av := b1 + b2\n  let Ag := Au + a1\n  let Ah := Av + right_m\n  let Ap := left_m * b1\n  let Aq := a1 * right_m\n  let Ar := a2 * Ah\n  let As := Ag * b2\n  let At := Au * Av\n  let Af := At - Ap\n  let Bu := left_n + a5\n  let Bv := b4 + b5\n  let Bg := Bu + a4\n  let Bh := Bv + right_n\n  let Bp := left_n * b4\n  let Bq := a4 * right_n\n  let Br := a5 * Bh\n  let Bs := Bg * b5\n  let Bt := Bu * Bv\n  let Bf := Bt - Bp\n  let Cu := left_t + left_s\n  let Cv := right_r + right_s\n  let Cg := Cu + left_r\n  let Ch := Cv + right_t\n  let Cp := left_t * right_r\n  let Cq := left_r * right_t\n  let Cr := left_s * Ch\n  let Cs := Cg * right_s\n  let Ct := Cu * Cv\n  let Cf := Ct - Cp\n  let Dp0 := a3 * b6\n  let Dq0 := a6 * b3\n  let Dp1 := a6 * right_t\n  let Dq1 := left_t * b6\n  let Dp2 := left_t * b3\n  let Dq2 := a3 * right_t\n  let h0 := As - Af\n  let h1 := Bs - Bf\n  let h2 := Cs - Cf\n  let g1 := Cr - Cf\n  let g2 := Cp - Cq\n  let c0 := -h0 - h1 + h2 + Dp0 - Dq0\n  let c7 := -c0\n  let c4 := Ar - Af + g1\n  let c5 := Ap - Aq + g2\n  let c6 := 2 * h0 + Dp1 - Dq1\n  let c1 := Br - Bf + g2\n  let c2 := Bp - Bq - g1\n  let c3 := 2 * h1 + Dp2 - Dq2\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001099.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001099.lean#L22",
       "used_by": [
         "Circuits.C001099.correct"
       ],
@@ -8020,7 +8270,7 @@
       "sha256": "ae186c3d6ff0ff9486a05431b670ef00e866d4d119375fbbfbf4c167ba9c9615",
       "signature": "Circuits.C001103.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001103.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001103.lean#L94",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001103.lean#L94",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -8154,7 +8404,7 @@
       "sha256": "2a4452eff540c25a9102a366e04b6d694abb7132338eb7858a30c40eefd659a6",
       "signature": "Circuits.C001103.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let p0 := a1 * b4\n  let p1 := a2 * b5\n  let p2 := a3 * b6\n  let q0 := a4 * b1\n  let q1 := a5 * b2\n  let q2 := a6 * b3\n  let d0 := a0 * b0\n  let c0 := p0 + p1 + p2 + d0\n  let d7 := a7 * b7\n  let c7 := q0 + q1 + q2 + d7\n  let Uu := a4 + a6\n  let Uv := b5 + b6\n  let Ug := Uu + a5\n  let Uh := Uv + b4\n  let Up := a4 * b5\n  let Uq := a5 * b4\n  let Ur := a6 * Uh\n  let Us := Ug * b6\n  let Ut := Uu * Uv\n  let Uf := Ut - Up\n  let l1 := a0 * b1\n  let r1 := a1 * b7\n  let c1 := l1 + r1 + Us - Uf\n  let l2 := a0 * b2\n  let r2 := a2 * b7\n  let c2 := l2 + r2 + Ur - Uf\n  let l3 := a0 * b3\n  let r3 := a3 * b7\n  let c3 := l3 + r3 + Up - Uq\n  let Vp0 := a2 * b3\n  let Vq0 := a3 * b2\n  let Vp1 := a3 * b1\n  let Vq1 := a1 * b3\n  let Vp2 := a1 * b2\n  let Vq2 := a2 * b1\n  let l4 := a7 * b4\n  let r4 := a4 * b0\n  let c4 := l4 + r4 + Vp0 - Vq0\n  let l5 := a7 * b5\n  let r5 := a5 * b0\n  let c5 := l5 + r5 + Vp1 - Vq1\n  let l6 := a7 * b6\n  let r6 := a6 * b0\n  let c6 := l6 + r6 + Vp2 - Vq2\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001103.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001103.lean#L22",
       "used_by": [
         "Circuits.C001103.correct"
       ],
@@ -8413,7 +8663,7 @@
       "sha256": "9b679ede6c49763667ee7cba6d61add525ec70db891423af730a865c7f7609cc",
       "signature": "Circuits.C001108.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001108.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001108.lean#L98",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001108.lean#L98",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -8547,7 +8797,7 @@
       "sha256": "5321d5e478b28fd22f486a4f5d9f798a30deb047c8ca7d39517dec47e273d4e3",
       "signature": "Circuits.C001108.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let p0 := a1 * b4\n  let p1 := a2 * b5\n  let p2 := a3 * b6\n  let q0 := a4 * b1\n  let q1 := a5 * b2\n  let q2 := a6 * b3\n  let d0 := a0 * b0\n  let c0 := p0 + p1 + p2 + d0\n  let d7 := a7 * b7\n  let c7 := q0 + q1 + q2 + d7\n  let Uu := a4 + a6\n  let Uv := b5 + b6\n  let Ug := Uu + a5\n  let Uh := Uv + b4\n  let Up := a4 * b5\n  let Uq := a5 * b4\n  let Ur := a6 * Uh\n  let Us := Ug * b6\n  let Ut := Uu * Uv\n  let Uf := Ut - Up\n  let l1 := a0 * b1\n  let r1 := a1 * b7\n  let c1 := l1 + r1 + Us - Uf\n  let l2 := a0 * b2\n  let r2 := a2 * b7\n  let c2 := l2 + r2 + Ur - Uf\n  let l3 := a0 * b3\n  let r3 := a3 * b7\n  let c3 := l3 + r3 + Up - Uq\n  let Vu := a1 + a3\n  let Vv := b2 + b3\n  let Vg := Vu + a2\n  let Vh := Vv + b1\n  let Vp := a1 * b2\n  let Vq := a2 * b1\n  let Vr := a3 * Vh\n  let Vs := Vg * b3\n  let Vt := Vu * Vv\n  let Vf := Vt - Vp\n  let l4 := a7 * b4\n  let r4 := a4 * b0\n  let c4 := l4 + r4 + Vs - Vf\n  let l5 := a7 * b5\n  let r5 := a5 * b0\n  let c5 := l5 + r5 + Vr - Vf\n  let l6 := a7 * b6\n  let r6 := a6 * b0\n  let c6 := l6 + r6 + Vp - Vq\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001108.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001108.lean#L22",
       "used_by": [
         "Circuits.C001108.correct"
       ],
@@ -8806,7 +9056,7 @@
       "sha256": "4ae04161ed17ec916e0856ce5733ffcf833175ced073e6eda94063aea10a2f45",
       "signature": "Circuits.C001113.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001113.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001113.lean#L121",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001113.lean#L121",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -8940,7 +9190,7 @@
       "sha256": "3fe0fc02b571353152b0501bb5f43eeab0512cefa8c0581aef04ffdc0bbe1072",
       "signature": "Circuits.C001113.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `t69`, ..., `t76`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let t0 := a4 - a2\n  let t1 := a5 - a3\n  let t2 := a5 - a0\n  let t3 := a6 - a4\n  let t4 := a2 + a6\n  let t5 := a3 + a7\n  let t6 := a6 - t2\n  let t7 := a7 - t0\n  let t8 := a1 + t5\n  let t9 := t8 - t7\n  let t10 := t2 + t8\n  let t11 := t1 + t4\n  let t12 := t11 - a1\n  let t13 := t6 - a3\n  let t14 := t13 - a2\n  let t15 := t14 - a1\n  let t16 := b1 - b0\n  let t17 := b0 + b3\n  let t18 := b2 + b3\n  let t19 := b5 - b1\n  let t20 := b6 - b4\n  let t21 := b5 + b6\n  let t22 := b7 - b6\n  let t23 := b2 + t17\n  let t24 := b1 + t18\n  let t25 := b6 + t19\n  let t26 := b7 - t21\n  let t27 := t26 - b4\n  let t28 := b7 - b4\n  let t29 := t28 - t18\n  let t30 := t23 + t28\n  let p31 := a0 * b0\n  let p32 := a0 * b1\n  let p33 := a0 * b2\n  let p34 := a1 * b2\n  let p35 := a1 * t20\n  let p36 := t0 * t21\n  let p37 := a4 * t16\n  let p38 := a4 * b5\n  let p39 := t9 * b6\n  let p40 := t1 * b7\n  let p41 := t2 * t23\n  let p42 := a5 * t30\n  let p43 := t15 * b3\n  let p44 := t6 * t17\n  let p45 := t3 * b0\n  let p46 := a6 * t27\n  let p47 := t4 * t26\n  let p48 := t12 * t22\n  let p49 := t7 * t25\n  let p50 := a7 * t19\n  let p51 := a7 * t29\n  let p52 := a7 * b7\n  let p53 := t5 * t24\n  let p54 := t10 * t18\n  let t55 := p32 - p48\n  let t58 := p43 + p51\n  let t59 := p44 + p52\n  let t64 := p38 - p36\n  let t65 := p33 + p41\n  let t66 := p37 - p45\n  let t67 := p34 + p41 - p54\n  let t68 := p39 + t64\n  let t69 := p31 + t68 - p35\n  let t70 := p47 + t55 + p40 + t68\n  let t71 := p33 + p47 + t64 - p46\n  let t72 := p38 + p42 - p31 - p40 - t65\n  let t73 := t59 + t67 - t58 - p45\n  let t74 := p31 + p53 + p50 + t67\n  let t75 := p34 + p36 + p49 - p50 - t66\n  let t76 := t59 + t65 + t66\n  ![t69, t70, t71, t72, t73, t74, t75, t76]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001113.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001113.lean#L22",
       "used_by": [
         "Circuits.C001113.correct"
       ],
@@ -9199,7 +9449,7 @@
       "sha256": "f6f9222f752d4fe3d5756752811c14a17625fd06038ff01669d6fd933e3938d2",
       "signature": "Circuits.C001117.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001117.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001117.lean#L108",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001117.lean#L108",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -9333,7 +9583,7 @@
       "sha256": "9379d044974b6cfc0efc7036e09959f2d651d693c47d6a6f6b3c687c0d6a08b0",
       "signature": "Circuits.C001117.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `t41`, ..., `t50`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let t0 := a2 - a0\n  let t1 := a1 + a3\n  let t2 := a4 + a6\n  let t3 := t0 - a1\n  let t4 := a2 + t1\n  let t5 := a5 + t2\n  let t6 := b2 + b3\n  let t7 := b5 + b6\n  let t8 := b7 - b1\n  let t9 := b1 + t6\n  let t10 := b4 + t7\n  let t11 := b2 + t8\n  let p12 := a0 * b0\n  let p13 := a0 * b3\n  let p14 := a0 * t11\n  let p15 := a1 * b2\n  let p16 := a1 * b4\n  let p17 := t3 * b7\n  let p18 := t0 * t8\n  let p19 := a2 * b1\n  let p20 := a2 * b5\n  let p21 := a3 * t9\n  let p22 := a3 * b6\n  let p23 := a3 * b7\n  let p24 := t1 * t6\n  let p25 := t4 * b3\n  let p26 := a4 * b0\n  let p27 := a4 * b1\n  let p28 := a4 * b5\n  let p29 := a5 * b0\n  let p30 := a5 * b2\n  let p31 := a5 * b4\n  let p32 := a6 * b0\n  let p33 := a6 * b3\n  let p34 := a6 * t10\n  let p35 := t2 * t7\n  let p36 := t5 * b6\n  let p37 := a7 * b4\n  let p38 := a7 * b5\n  let p39 := a7 * b6\n  let p40 := a7 * b7\n  let t41 := p12 + p16 + p20 + p22\n  let t42 := p13 + p23 - p31\n  let t43 := p14 + p34\n  let t44 := p36 - p17\n  let t45 := p18 - p35\n  let t47 := p21 + p29 + p38\n  let t49 := p25 + p26 + p37\n  let t50 := p27 + p30 + p33 + p40\n  let t51 := p32 + p39\n  let t52 := p15 - p24\n  let t53 := p28 + t45 + p19\n  let t54 := t44 + t53\n  let t55 := t43 + t53\n  let t56 := p28 + t42\n  let t57 := t49 + t52\n  let t58 := t47 + t52\n  let t59 := p15 + t51 - p19\n  ![t41, t54, t55, t56, t57, t58, t59, t50]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001117.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001117.lean#L22",
       "used_by": [
         "Circuits.C001117.correct"
       ],
@@ -9592,7 +9842,7 @@
       "sha256": "4fdcf7826746b6c0c9c62aa5b34349e3bc90c2a486762982171c7eb255ca740a",
       "signature": "Circuits.C001120.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001120.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001120.lean#L111",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001120.lean#L111",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -9726,7 +9976,7 @@
       "sha256": "4f0c444ebf1f6e778c07a0eb5802297bfe19a7bf43cd89c7bb11e7971ab5976e",
       "signature": "Circuits.C001120.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `t55`, ..., `t61`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let t0 := a0 + a4\n  let t1 := a6 - a0\n  let t2 := a4 + a6\n  let t3 := a3 + a7\n  let t4 := a5 + t1\n  let t5 := a5 + t2\n  let t6 := t3 - a2\n  let t7 := b3 - b2\n  let t8 := b3 - b1\n  let t9 := b5 - b1\n  let t10 := b5 + b6\n  let t11 := b6 + t9\n  let t12 := t10 - t7\n  let t13 := b4 + t12\n  let p14 := a0 * b0\n  let p15 := a0 * t8\n  let p16 := a1 * b2\n  let p17 := a1 * b3\n  let p18 := a1 * b4\n  let p19 := a1 * b7\n  let p20 := a2 * b1\n  let p21 := a2 * b3\n  let p22 := a2 * b7\n  let p23 := a3 * b2\n  let p24 := a3 * t11\n  let p25 := a3 * b7\n  let p26 := a4 * b0\n  let p27 := a4 * t9\n  let p28 := t0 * b1\n  let p29 := a5 * b0\n  let p30 := a5 * b4\n  let p31 := t1 * t7\n  let p32 := a6 * b0\n  let p33 := a6 * t13\n  let p34 := t2 * t10\n  let p35 := t4 * b2\n  let p36 := t5 * b6\n  let p37 := a7 * b4\n  let p38 := a7 * b6\n  let p39 := a7 * b7\n  let p40 := t6 * b5\n  let p41 := t3 * t10\n  let t42 := p14 + p18 - p40\n  let t43 := p16 + p32 - p20\n  let t44 := p29 - p17 - p24\n  let t45 := p19 + p36\n  let t46 := p21 + p26 + p37 - p23\n  let t47 := p22 + p33\n  let t48 := p25 - p30\n  let t50 := p35 + p39\n  let t51 := p27 + p28\n  let t52 := p15 + p31\n  let t53 := p41 - p38\n  let t54 := t51 - p34\n  let t55 := t42 + t53\n  let t56 := t45 + t54\n  let t57 := t47 + t52 + t54\n  let t58 := p15 + t48 + t51\n  let t59 := t44 + t53\n  let t60 := p38 + t43\n  let t61 := p28 + t50 + t52\n  ![t55, t56, t57, t58, t46, t59, t60, t61]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001120.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001120.lean#L22",
       "used_by": [
         "Circuits.C001120.correct"
       ],
@@ -9985,7 +10235,7 @@
       "sha256": "f28bd11f76a8181ea3cb181ae884c091d31455dc2adb991551820844ce188c46",
       "signature": "Circuits.C001126.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001126.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001126.lean#L116",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001126.lean#L116",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -10119,7 +10369,7 @@
       "sha256": "1bbb5ea5cfa5e01685bd7e01d109299b17abe5efe4e969da48ed8f5b9d2d2807",
       "signature": "Circuits.C001126.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `t60`, ..., `t67`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let t0 := a1 + a3\n  let t1 := a0 + a4\n  let t2 := a6 - a0\n  let t3 := a4 + a6\n  let t4 := a3 + a7\n  let t5 := a2 + t0\n  let t6 := a5 + t2\n  let t7 := a5 + t3\n  let t8 := t4 - a2\n  let t9 := b3 - b2\n  let t10 := b3 - b1\n  let t11 := b2 + b3\n  let t12 := b5 - b1\n  let t13 := b5 + b6\n  let t14 := t13 - t9\n  let t15 := b4 + t14\n  let t16 := t13 - t11\n  let t17 := t16 - b1\n  let p18 := a0 * b0\n  let p19 := a0 * t10\n  let p20 := a1 * b2\n  let p21 := a1 * b4\n  let p22 := a1 * b7\n  let p23 := a2 * b1\n  let p24 := a2 * b7\n  let p25 := a3 * t17\n  let p26 := a3 * b7\n  let p27 := t0 * t11\n  let p28 := t5 * b3\n  let p29 := a4 * b0\n  let p30 := a4 * t12\n  let p31 := t1 * b1\n  let p32 := a5 * b0\n  let p33 := a5 * b4\n  let p34 := t2 * t9\n  let p35 := a6 * b0\n  let p36 := a6 * t15\n  let p37 := t3 * t13\n  let p38 := t6 * b2\n  let p39 := t7 * b6\n  let p40 := a7 * b4\n  let p41 := a7 * b6\n  let p42 := a7 * b7\n  let p43 := t8 * b5\n  let p44 := t4 * t13\n  let t45 := p18 + p21 - p43\n  let t46 := p22 + p39\n  let t47 := p35 - p23\n  let t48 := p24 + p36\n  let t49 := p32 - p25\n  let t50 := p26 - p33\n  let t52 := p28 + p29 + p40\n  let t54 := p38 + p42\n  let t55 := p30 + p31\n  let t56 := p19 + p34\n  let t57 := p20 - p27\n  let t58 := p44 - p41\n  let t59 := t55 - p37\n  let t60 := t45 + t58\n  let t61 := t46 + t59\n  let t62 := t48 + t56 + t59\n  let t63 := p19 + t50 + t55\n  let t64 := t52 + t57\n  let t65 := t49 + t57 + t58\n  let t66 := p20 + p41 + t47\n  let t67 := p31 + t54 + t56\n  ![t60, t61, t62, t63, t64, t65, t66, t67]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001126.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001126.lean#L22",
       "used_by": [
         "Circuits.C001126.correct"
       ],
@@ -10378,7 +10628,7 @@
       "sha256": "daac13a637aff2b0ebe9ac7ad179f26c5b45e5b6985d281e5f08c83afddc2efe",
       "signature": "Circuits.C001135.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001135.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001135.lean#L118",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001135.lean#L118",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -10512,7 +10762,7 @@
       "sha256": "7976b8ec6dd603b09450a496b78553100bee0b070f2de99967e3fa78e1b05577",
       "signature": "Circuits.C001135.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `t62`, ..., `t69`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let t0 := a1 + a3\n  let t1 := a0 + a4\n  let t2 := a6 - a0\n  let t3 := a4 + a6\n  let t4 := a3 + a7\n  let t5 := a2 + t0\n  let t6 := a5 + t2\n  let t7 := a5 + t3\n  let t8 := t4 - a2\n  let t9 := a7 + t0\n  let t10 := b3 - b2\n  let t11 := b3 - b1\n  let t12 := b5 - b1\n  let t13 := b5 + b6\n  let t14 := t13 - b4\n  let t15 := b3 + b4\n  let t16 := b2 + t15\n  let t17 := t13 - t10\n  let t18 := b4 + t17\n  let t19 := t13 - t16\n  let t20 := t19 - b1\n  let p21 := a0 * b0\n  let p22 := a0 * t11\n  let p23 := a1 * b2\n  let p24 := a1 * b7\n  let p25 := a2 * b1\n  let p26 := a2 * b7\n  let p27 := a3 * t20\n  let p28 := a3 * b7\n  let p29 := t0 * t16\n  let p30 := t5 * b3\n  let p31 := a4 * b0\n  let p32 := a4 * t12\n  let p33 := t1 * b1\n  let p34 := a5 * b0\n  let p35 := a5 * b4\n  let p36 := t2 * t10\n  let p37 := a6 * b0\n  let p38 := a6 * t18\n  let p39 := t3 * t13\n  let p40 := t6 * b2\n  let p41 := t7 * b6\n  let p42 := a7 * b6\n  let p43 := a7 * b7\n  let p44 := t8 * b5\n  let p45 := t4 * t14\n  let p46 := t9 * b4\n  let t47 := p21 - p44\n  let t48 := p24 + p41\n  let t49 := p37 - p25\n  let t50 := p26 + p38\n  let t51 := p34 - p27\n  let t52 := p28 - p35\n  let t54 := p30 + p31\n  let t56 := p40 + p43\n  let t57 := p32 + p33\n  let t58 := p22 + p36\n  let t59 := p23 - p29\n  let t60 := p45 + p46 - p42\n  let t61 := t57 - p39\n  let t62 := t47 + t60\n  let t63 := t48 + t61\n  let t64 := t50 + t58 + t61\n  let t65 := p22 + t52 + t57\n  let t66 := p46 + t54 + t59\n  let t67 := t51 + t59 + t60\n  let t68 := p23 + p42 + t49\n  let t69 := p33 + t56 + t58\n  ![t62, t63, t64, t65, t66, t67, t68, t69]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001135.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001135.lean#L22",
       "used_by": [
         "Circuits.C001135.correct"
       ],
@@ -10771,7 +11021,7 @@
       "sha256": "ee1107ce31d28d71db8ecee9ba47a4d9ca2575d264be12a18f57e0e6b7f6e8d5",
       "signature": "Circuits.C001139.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001139.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001139.lean#L118",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001139.lean#L118",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -10905,7 +11155,7 @@
       "sha256": "962426e996eb517e96ed03dd8ae458e629a6384e966bd6fc7db3732634631503",
       "signature": "Circuits.C001139.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `t66`, ..., `t73`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let t0 := a4 - a2\n  let t1 := a5 - a3\n  let t2 := a5 - a0\n  let t3 := a6 - a4\n  let t4 := a6 - a2\n  let t5 := a2 + a6\n  let t6 := t2 - a4\n  let t7 := a1 + a3\n  let t8 := t0 + t7\n  let t9 := t2 + t7\n  let t10 := t9 - t0\n  let t11 := t1 + t5\n  let t12 := t11 - a1\n  let t13 := b1 - b0\n  let t14 := b0 + b3\n  let t15 := b2 + b3\n  let t16 := b6 - b4\n  let t17 := b5 + b6\n  let t18 := b7 - b6\n  let t19 := b3 - t13\n  let t20 := b2 + t14\n  let t21 := b1 + t15\n  let t22 := b7 - t17\n  let t23 := t22 - b4\n  let t24 := b7 + t20\n  let t25 := t24 - b4\n  let p26 := a0 * b0\n  let p27 := a0 * b1\n  let p28 := a0 * b2\n  let p29 := a1 * b2\n  let p30 := a1 * t16\n  let p31 := a3 * t21\n  let p32 := t0 * t17\n  let p33 := a4 * b5\n  let p34 := t8 * b6\n  let p35 := t6 * t14\n  let p36 := t10 * b3\n  let p37 := t1 * b7\n  let p38 := t2 * t20\n  let p39 := a5 * t25\n  let p40 := t9 * t15\n  let p41 := t3 * t19\n  let p42 := t4 * b1\n  let p43 := a6 * t13\n  let p44 := a6 * t23\n  let p45 := t5 * t22\n  let p46 := t12 * t18\n  let p47 := a7 * b4\n  let p48 := a7 * b5\n  let p49 := a7 * b6\n  let p50 := a7 * b7\n  let t51 := p27 - p46\n  let t53 := p31 + p48\n  let t56 := p36 + p47\n  let t59 := p41 + p50\n  let t60 := p42 + p49\n  let t62 := p28 + p38\n  let t63 := p33 - p32\n  let t64 := p29 + p38 - p40\n  let t65 := p34 + t63\n  let t66 := p26 + t65 - p30\n  let t67 := p45 + t51 + p37 + t65\n  let t68 := p28 + p45 + t63 - p44\n  let t69 := p33 + p39 - p26 - p37 - t62\n  let t70 := t56 + t64 - p35\n  let t71 := p26 + t53 + t64\n  let t72 := p29 + t60 - p43\n  let t73 := p43 + t59 + t62 - p35\n  ![t66, t67, t68, t69, t70, t71, t72, t73]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001139.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001139.lean#L22",
       "used_by": [
         "Circuits.C001139.correct"
       ],
@@ -11164,7 +11414,7 @@
       "sha256": "89bcd864da4ea4d34e68f85c80f0300cfc6062b371ff083e9b83038d2ba46e64",
       "signature": "Circuits.C001143.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001143.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001143.lean#L120",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001143.lean#L120",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -11298,7 +11548,7 @@
       "sha256": "201a686e5b959d7a81854f9d94551fe06560b06cd97911717291a039db8e7bb9",
       "signature": "Circuits.C001143.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `t68`, ..., `t75`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let t0 := a4 - a2\n  let t1 := a5 - a3\n  let t2 := a5 - a0\n  let t3 := a6 - a4\n  let t4 := a2 + a6\n  let t5 := a3 + a7\n  let t6 := a6 - t2\n  let t7 := a7 - t0\n  let t8 := a1 + t5\n  let t9 := t8 - t7\n  let t10 := t2 + t8\n  let t11 := t1 + t4\n  let t12 := t11 - a1\n  let t13 := t8 - t6\n  let t14 := a2 + t13\n  let t15 := b1 - b0\n  let t16 := b0 + b3\n  let t17 := b2 + b3\n  let t18 := b5 - b1\n  let t19 := b6 - b4\n  let t20 := b5 + b6\n  let t21 := b7 - b6\n  let t22 := b2 + t16\n  let t23 := b1 + t17\n  let t24 := b6 + t18\n  let t25 := b7 - t20\n  let t26 := t25 - b4\n  let t27 := b7 - b4\n  let t28 := t27 - b2\n  let t29 := t22 + t27\n  let p30 := a0 * b0\n  let p31 := a0 * b1\n  let p32 := a0 * b2\n  let p33 := a1 * b2\n  let p34 := a1 * t19\n  let p35 := t0 * t20\n  let p36 := a4 * t15\n  let p37 := a4 * b5\n  let p38 := t9 * b6\n  let p39 := t1 * b7\n  let p40 := t2 * t22\n  let p41 := a5 * t29\n  let p42 := t6 * t16\n  let p43 := t3 * b0\n  let p44 := a6 * t26\n  let p45 := t4 * t25\n  let p46 := t12 * t21\n  let p47 := t14 * b3\n  let p48 := t7 * t24\n  let p49 := a7 * t18\n  let p50 := a7 * t28\n  let p51 := a7 * b7\n  let p52 := t5 * t23\n  let p53 := t10 * t17\n  let t54 := p31 - p46\n  let t57 := p42 + p51\n  let t60 := p47 - p50\n  let t63 := p37 - p35\n  let t64 := p32 + p40\n  let t65 := p36 - p43\n  let t66 := p33 + p40 - p53\n  let t67 := p38 + t63\n  let t68 := p30 + t67 - p34\n  let t69 := p45 + t54 + p39 + t67\n  let t70 := p32 + p45 + t63 - p44\n  let t71 := p37 + p41 - p30 - p39 - t64\n  let t72 := t57 + t60 + t66 - p43\n  let t73 := p30 + p52 + p49 + t66\n  let t74 := p33 + p35 + p48 - p49 - t65\n  let t75 := t57 + t64 + t65\n  ![t68, t69, t70, t71, t72, t73, t74, t75]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001143.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001143.lean#L22",
       "used_by": [
         "Circuits.C001143.correct"
       ],
@@ -11557,7 +11807,7 @@
       "sha256": "afcb6a0fb83935c91fbe20d9ddd768ef942dce2e69ac2bd2878fca1ad98b180f",
       "signature": "Circuits.C001150.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001150.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001150.lean#L108",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001150.lean#L108",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -11691,7 +11941,7 @@
       "sha256": "fca3eea8dbf027d5ac0ed1977aa404b2db0d5f05394b8378401993f6db59f62d",
       "signature": "Circuits.C001150.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let g1 := a4 + a7\n  let g2 := g1 - a0\n  let g3 := a0 - a4\n  let g4 := a1 - g2\n  let h1 := b1 - b0\n  let h2 := b7 - h1\n  let h3 := b7 - b1\n  let h4 := h2 - b4\n  let w1 := a0 * b0\n  let w2 := a1 * b4\n  let w3 := g4 * b7\n  let w4 := a7 * h4\n  let w5 := g1 * h1\n  let w6 := g2 * h2\n  let w7 := g3 * h3\n  let k1 := w1 + w6\n  let k2 := k1 + w7\n  let k3 := k1 + w5\n  let p2 := a2 * b5\n  let q2 := a5 * b2\n  let p3 := a3 * b6\n  let q3 := a6 * b3\n  let Uu := a4 + a6\n  let Uv := b5 + b6\n  let Ug := Uu + a5\n  let Uh := Uv + b4\n  let Up := a4 * b5\n  let Uq := a5 * b4\n  let Ur := a6 * Uh\n  let Us := Ug * b6\n  let Ut := Uu * Uv\n  let Uf := Ut - Up\n  let l2 := a0 * b2\n  let r2 := a2 * b7\n  let l3 := a0 * b3\n  let r3 := a3 * b7\n  let Vu := a1 + a3\n  let Vv := b2 + b3\n  let Vg := Vu + a2\n  let Vh := Vv + b1\n  let Vp := a1 * b2\n  let Vq := a2 * b1\n  let Vr := a3 * Vh\n  let Vs := Vg * b3\n  let Vt := Vu * Vv\n  let Vf := Vt - Vp\n  let l5 := a7 * b5\n  let r5 := a5 * b0\n  let l6 := a7 * b6\n  let r6 := a6 * b0\n  let c0 := w1 + w2 + p2 + p3\n  let c1 := k3 + w3 + Us - Uf\n  let c2 := l2 + r2 + Ur - Uf\n  let c3 := l3 + r3 + Up - Uq\n  let c4 := k2 - w4 + Vs - Vf\n  let c5 := l5 + r5 + Vr - Vf\n  let c6 := l6 + r6 + Vp - Vq\n  let c7 := k2 + w5 + q2 + q3\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001150.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001150.lean#L22",
       "used_by": [
         "Circuits.C001150.correct"
       ],
@@ -11950,7 +12200,7 @@
       "sha256": "974c2df73d956639590cef247c310fae45623627aef13bd20efe7e1e307c20dc",
       "signature": "Circuits.C001155.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001155.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001155.lean#L94",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001155.lean#L94",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -12128,7 +12378,7 @@
       "sha256": "016cb9a36c311261dde02ef828d6e4c71dd4b3b027709fce71f50b020310101c",
       "signature": "Circuits.C001155.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let p0 := a1 * b4\n  let p1 := a2 * b5\n  let p2 := a3 * b6\n  let q0 := a4 * b1\n  let q1 := a5 * b2\n  let q2 := a6 * b3\n  let c0 := p0 + p1 + p2 - q0 - q1 - q2\n  let c7 := -c0\n  let sa := a0 - a7\n  let sb := b0 - b7\n  let Uu := a4 + a6\n  let Uv := b5 + b6\n  let Ug := Uu + a5\n  let Uh := Uv + b4\n  let Up := a4 * b5\n  let Uq := a5 * b4\n  let Ur := a6 * Uh\n  let Us := Ug * b6\n  let Ut := Uu * Uv\n  let Uf := Ut - Up\n  let l1 := sa * b1\n  let r1 := a1 * sb\n  let c1 := l1 - r1 + 2 * Us - 2 * Uf\n  let l2 := sa * b2\n  let r2 := a2 * sb\n  let c2 := l2 - r2 + 2 * Ur - 2 * Uf\n  let l3 := sa * b3\n  let r3 := a3 * sb\n  let c3 := l3 - r3 + 2 * Up - 2 * Uq\n  let Vp0 := a2 * b3\n  let Vq0 := a3 * b2\n  let Vp1 := a3 * b1\n  let Vq1 := a1 * b3\n  let Vp2 := a1 * b2\n  let Vq2 := a2 * b1\n  let l4 := sa * b4\n  let r4 := a4 * sb\n  let c4 := r4 - l4 + 2 * Vp0 - 2 * Vq0\n  let l5 := sa * b5\n  let r5 := a5 * sb\n  let c5 := r5 - l5 + 2 * Vp1 - 2 * Vq1\n  let l6 := sa * b6\n  let r6 := a6 * sb\n  let c6 := r6 - l6 + 2 * Vp2 - 2 * Vq2\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001155.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001155.lean#L22",
       "used_by": [
         "Circuits.C001155.correct"
       ],
@@ -12387,7 +12637,7 @@
       "sha256": "c8115d2089f3af2ba28c91865ffd16ecac58f5605b6a9a1be1ce2caac6ffbd2b",
       "signature": "Circuits.C001158.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C001158.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001158.lean#L98",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001158.lean#L98",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -12565,7 +12815,7 @@
       "sha256": "babd78a35fc29c9cb953f3ea5f7bfed1f0ffc0af898ec4ed58900255249e51e7",
       "signature": "Circuits.C001158.program.{u_1} (R : Type u_1) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, and `b0`, ..., `b7` are those of `y`. Each further `let` is one line of the circuit file, and\nthe result lists the outputs `c0`, ..., `c7`. -/\ndef program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let p0 := a1 * b4\n  let p1 := a2 * b5\n  let p2 := a3 * b6\n  let q0 := a4 * b1\n  let q1 := a5 * b2\n  let q2 := a6 * b3\n  let c0 := p0 + p1 + p2 - q0 - q1 - q2\n  let c7 := -c0\n  let sa := a0 - a7\n  let sb := b0 - b7\n  let Uu := a4 + a6\n  let Uv := b5 + b6\n  let Ug := Uu + a5\n  let Uh := Uv + b4\n  let Up := a4 * b5\n  let Uq := a5 * b4\n  let Ur := a6 * Uh\n  let Us := Ug * b6\n  let Ut := Uu * Uv\n  let Uf := Ut - Up\n  let l1 := sa * b1\n  let r1 := a1 * sb\n  let c1 := l1 - r1 + 2 * Us - 2 * Uf\n  let l2 := sa * b2\n  let r2 := a2 * sb\n  let c2 := l2 - r2 + 2 * Ur - 2 * Uf\n  let l3 := sa * b3\n  let r3 := a3 * sb\n  let c3 := l3 - r3 + 2 * Up - 2 * Uq\n  let Vu := a1 + a3\n  let Vv := b2 + b3\n  let Vg := Vu + a2\n  let Vh := Vv + b1\n  let Vp := a1 * b2\n  let Vq := a2 * b1\n  let Vr := a3 * Vh\n  let Vs := Vg * b3\n  let Vt := Vu * Vv\n  let Vf := Vt - Vp\n  let l4 := sa * b4\n  let r4 := a4 * sb\n  let c4 := r4 - l4 + 2 * Vs - 2 * Vf\n  let l5 := sa * b5\n  let r5 := a5 * sb\n  let c5 := r5 - l5 + 2 * Vr - 2 * Vf\n  let l6 := sa * b6\n  let r6 := a6 * sb\n  let c6 := r6 - l6 + 2 * Vp - 2 * Vq\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001158.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001158.lean#L22",
       "used_by": [
         "Circuits.C001158.correct"
       ],
@@ -12828,7 +13078,7 @@
       "sha256": "b43b087da2bf21caaf06fb62acd15cfca8ea222bce730a90c8737f976b1d80ad",
       "signature": "Circuits.C003066.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y z : Fin 8 → R) (k : Fin 8) :\n  Circuits.C003066.program R x y z k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        ((((Catalogue.octonionAssociatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n            (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, z i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x`, `y`, and `z` in `Fin 8 → R` be the coordinates\nof three elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k`\nof `program R x y z` is coordinate `k` of the value of `octonionAssociatorCharacteristic2 R` at\nthese inputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y z : Fin 8 → R) (k : Fin 8) :\n    program R x y z k = (OctonionsCharacteristic2.basis R).repr\n      (octonionAssociatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)\n        (∑ i, z i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003066.lean#L298",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003066.lean#L298",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -12990,7 +13240,7 @@
       "sha256": "5ca2dd604f15e47807d1ff5ae7fd05461ad25dc719944e48d2aca65afae01051",
       "signature": "Circuits.C003066.program.{u_1} (R : Type u_1) [CommRing R] (x y z : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, `b0`, ..., `b7` are those of `y`, and `c0`, ..., `c7` are those of `z`. Each further `let` is\none line of the circuit file, and the result lists the outputs `o0`, ..., `o7`. -/\ndef program (R : Type*) [CommRing R] (x y z : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let c0 := z 0\n  let c1 := z 1\n  let c2 := z 2\n  let c3 := z 3\n  let c4 := z 4\n  let c5 := z 5\n  let c6 := z 6\n  let c7 := z 7\n  let m_a1_b2 := a1 * b2\n  let m_a1_b2_c3 := m_a1_b2 * c3\n  let m_a1_b3 := a1 * b3\n  let m_a1_b3_c2 := m_a1_b3 * c2\n  let m_a2_b1 := a2 * b1\n  let m_a2_b1_c3 := m_a2_b1 * c3\n  let m_a2_b3 := a2 * b3\n  let m_a2_b3_c1 := m_a2_b3 * c1\n  let m_a3_b1 := a3 * b1\n  let m_a3_b1_c2 := m_a3_b1 * c2\n  let m_a3_b2 := a3 * b2\n  let m_a3_b2_c1 := m_a3_b2 * c1\n  let m_a4_b5 := a4 * b5\n  let m_a4_b5_c6 := m_a4_b5 * c6\n  let m_a4_b6 := a4 * b6\n  let m_a4_b6_c5 := m_a4_b6 * c5\n  let m_a5_b4 := a5 * b4\n  let m_a5_b4_c6 := m_a5_b4 * c6\n  let m_a5_b6 := a5 * b6\n  let m_a5_b6_c4 := m_a5_b6 * c4\n  let m_a6_b4 := a6 * b4\n  let m_a6_b4_c5 := m_a6_b4 * c5\n  let m_a6_b5 := a6 * b5\n  let m_a6_b5_c4 := m_a6_b5 * c4\n  let o0 := -m_a1_b2_c3 + m_a1_b3_c2 + m_a2_b1_c3 - m_a2_b3_c1 - m_a3_b1_c2 + m_a3_b2_c1 +\n      m_a4_b5_c6 - m_a4_b6_c5 - m_a5_b4_c6 + m_a5_b6_c4 + m_a6_b4_c5 - m_a6_b5_c4\n  let m_a0_b5 := a0 * b5\n  let m_a0_b5_c6 := m_a0_b5 * c6\n  let m_a0_b6 := a0 * b6\n  let m_a0_b6_c5 := m_a0_b6 * c5\n  let m_a1_b2_c5 := m_a1_b2 * c5\n  let m_a1_b3_c6 := m_a1_b3 * c6\n  let m_a1_b5 := a1 * b5\n  let m_a1_b5_c2 := m_a1_b5 * c2\n  let m_a1_b6 := a1 * b6\n  let m_a1_b6_c3 := m_a1_b6 * c3\n  let m_a2_b1_c5 := m_a2_b1 * c5\n  let m_a2_b5 := a2 * b5\n  let m_a2_b5_c1 := m_a2_b5 * c1\n  let m_a3_b1_c6 := m_a3_b1 * c6\n  let m_a3_b6 := a3 * b6\n  let m_a3_b6_c1 := m_a3_b6 * c1\n  let m_a5_b0 := a5 * b0\n  let m_a5_b0_c6 := m_a5_b0 * c6\n  let m_a5_b1 := a5 * b1\n  let m_a5_b1_c2 := m_a5_b1 * c2\n  let m_a5_b2 := a5 * b2\n  let m_a5_b2_c1 := m_a5_b2 * c1\n  let m_a5_b6_c0 := m_a5_b6 * c0\n  let m_a5_b6_c7 := m_a5_b6 * c7\n  let m_a5_b7 := a5 * b7\n  let m_a5_b7_c6 := m_a5_b7 * c6\n  let m_a6_b0 := a6 * b0\n  let m_a6_b0_c5 := m_a6_b0 * c5\n  let m_a6_b1 := a6 * b1\n  let m_a6_b1_c3 := m_a6_b1 * c3\n  let m_a6_b3 := a6 * b3\n  let m_a6_b3_c1 := m_a6_b3 * c1\n  let m_a6_b5_c0 := m_a6_b5 * c0\n  let m_a6_b5_c7 := m_a6_b5 * c7\n  let m_a6_b7 := a6 * b7\n  let m_a6_b7_c5 := m_a6_b7 * c5\n  let m_a7_b5 := a7 * b5\n  let m_a7_b5_c6 := m_a7_b5 * c6\n  let m_a7_b6 := a7 * b6\n  let m_a7_b6_c5 := m_a7_b6 * c5\n  let o1 := -m_a0_b5_c6 + m_a0_b6_c5 - m_a1_b2_c5 - m_a1_b3_c6 - m_a1_b5_c2 - m_a1_b6_c3 +\n      m_a2_b1_c5 + m_a2_b5_c1 + m_a3_b1_c6 + m_a3_b6_c1 + m_a5_b0_c6 - m_a5_b1_c2 + m_a5_b2_c1 -\n      m_a5_b6_c0 + m_a5_b6_c7 - m_a5_b7_c6 - m_a6_b0_c5 - m_a6_b1_c3 + m_a6_b3_c1 + m_a6_b5_c0 -\n      m_a6_b5_c7 + m_a6_b7_c5 + m_a7_b5_c6 - m_a7_b6_c5\n  let m_a0_b4 := a0 * b4\n  let m_a0_b4_c6 := m_a0_b4 * c6\n  let m_a0_b6_c4 := m_a0_b6 * c4\n  let m_a1_b2_c4 := m_a1_b2 * c4\n  let m_a1_b4 := a1 * b4\n  let m_a1_b4_c2 := m_a1_b4 * c2\n  let m_a2_b1_c4 := m_a2_b1 * c4\n  let m_a2_b3_c6 := m_a2_b3 * c6\n  let m_a2_b4 := a2 * b4\n  let m_a2_b4_c1 := m_a2_b4 * c1\n  let m_a2_b6 := a2 * b6\n  let m_a2_b6_c3 := m_a2_b6 * c3\n  let m_a3_b2_c6 := m_a3_b2 * c6\n  let m_a3_b6_c2 := m_a3_b6 * c2\n  let m_a4_b0 := a4 * b0\n  let m_a4_b0_c6 := m_a4_b0 * c6\n  let m_a4_b1 := a4 * b1\n  let m_a4_b1_c2 := m_a4_b1 * c2\n  let m_a4_b2 := a4 * b2\n  let m_a4_b2_c1 := m_a4_b2 * c1\n  let m_a4_b6_c0 := m_a4_b6 * c0\n  let m_a4_b6_c7 := m_a4_b6 * c7\n  let m_a4_b7 := a4 * b7\n  let m_a4_b7_c6 := m_a4_b7 * c6\n  let m_a6_b0_c4 := m_a6_b0 * c4\n  let m_a6_b2 := a6 * b2\n  let m_a6_b2_c3 := m_a6_b2 * c3\n  let m_a6_b3_c2 := m_a6_b3 * c2\n  let m_a6_b4_c0 := m_a6_b4 * c0\n  let m_a6_b4_c7 := m_a6_b4 * c7\n  let m_a6_b7_c4 := m_a6_b7 * c4\n  let m_a7_b4 := a7 * b4\n  let m_a7_b4_c6 := m_a7_b4 * c6\n  let m_a7_b6_c4 := m_a7_b6 * c4\n  let o2 := m_a0_b4_c6 - m_a0_b6_c4 + m_a1_b2_c4 + m_a1_b4_c2 - m_a2_b1_c4 - m_a2_b3_c6 -\n      m_a2_b4_c1 - m_a2_b6_c3 + m_a3_b2_c6 + m_a3_b6_c2 - m_a4_b0_c6 + m_a4_b1_c2 - m_a4_b2_c1 +\n      m_a4_b6_c0 - m_a4_b6_c7 + m_a4_b7_c6 + m_a6_b0_c4 - m_a6_b2_c3 + m_a6_b3_c2 - m_a6_b4_c0 +\n      m_a6_b4_c7 - m_a6_b7_c4 - m_a7_b4_c6 + m_a7_b6_c4\n  let m_a0_b4_c5 := m_a0_b4 * c5\n  let m_a0_b5_c4 := m_a0_b5 * c4\n  let m_a1_b3_c4 := m_a1_b3 * c4\n  let m_a1_b4_c3 := m_a1_b4 * c3\n  let m_a2_b3_c5 := m_a2_b3 * c5\n  let m_a2_b5_c3 := m_a2_b5 * c3\n  let m_a3_b1_c4 := m_a3_b1 * c4\n  let m_a3_b2_c5 := m_a3_b2 * c5\n  let m_a3_b4 := a3 * b4\n  let m_a3_b4_c1 := m_a3_b4 * c1\n  let m_a3_b5 := a3 * b5\n  let m_a3_b5_c2 := m_a3_b5 * c2\n  let m_a4_b0_c5 := m_a4_b0 * c5\n  let m_a4_b1_c3 := m_a4_b1 * c3\n  let m_a4_b3 := a4 * b3\n  let m_a4_b3_c1 := m_a4_b3 * c1\n  let m_a4_b5_c0 := m_a4_b5 * c0\n  let m_a4_b5_c7 := m_a4_b5 * c7\n  let m_a4_b7_c5 := m_a4_b7 * c5\n  let m_a5_b0_c4 := m_a5_b0 * c4\n  let m_a5_b2_c3 := m_a5_b2 * c3\n  let m_a5_b3 := a5 * b3\n  let m_a5_b3_c2 := m_a5_b3 * c2\n  let m_a5_b4_c0 := m_a5_b4 * c0\n  let m_a5_b4_c7 := m_a5_b4 * c7\n  let m_a5_b7_c4 := m_a5_b7 * c4\n  let m_a7_b4_c5 := m_a7_b4 * c5\n  let m_a7_b5_c4 := m_a7_b5 * c4\n  let o3 := -m_a0_b4_c5 + m_a0_b5_c4 + m_a1_b3_c4 + m_a1_b4_c3 + m_a2_b3_c5 + m_a2_b5_c3 -\n      m_a3_b1_c4 - m_a3_b2_c5 - m_a3_b4_c1 - m_a3_b5_c2 + m_a4_b0_c5 + m_a4_b1_c3 - m_a4_b3_c1 -\n      m_a4_b5_c0 + m_a4_b5_c7 - m_a4_b7_c5 - m_a5_b0_c4 + m_a5_b2_c3 - m_a5_b3_c2 + m_a5_b4_c0 -\n      m_a5_b4_c7 + m_a5_b7_c4 + m_a7_b4_c5 - m_a7_b5_c4\n  let m_a0_b2 := a0 * b2\n  let m_a0_b2_c3 := m_a0_b2 * c3\n  let m_a0_b3 := a0 * b3\n  let m_a0_b3_c2 := m_a0_b3 * c2\n  let m_a2_b0 := a2 * b0\n  let m_a2_b0_c3 := m_a2_b0 * c3\n  let m_a2_b3_c0 := m_a2_b3 * c0\n  let m_a2_b3_c7 := m_a2_b3 * c7\n  let m_a2_b4_c5 := m_a2_b4 * c5\n  let m_a2_b5_c4 := m_a2_b5 * c4\n  let m_a2_b7 := a2 * b7\n  let m_a2_b7_c3 := m_a2_b7 * c3\n  let m_a3_b0 := a3 * b0\n  let m_a3_b0_c2 := m_a3_b0 * c2\n  let m_a3_b2_c0 := m_a3_b2 * c0\n  let m_a3_b2_c7 := m_a3_b2 * c7\n  let m_a3_b4_c6 := m_a3_b4 * c6\n  let m_a3_b6_c4 := m_a3_b6 * c4\n  let m_a3_b7 := a3 * b7\n  let m_a3_b7_c2 := m_a3_b7 * c2\n  let m_a4_b2_c5 := m_a4_b2 * c5\n  let m_a4_b3_c6 := m_a4_b3 * c6\n  let m_a4_b5_c2 := m_a4_b5 * c2\n  let m_a4_b6_c3 := m_a4_b6 * c3\n  let m_a5_b2_c4 := m_a5_b2 * c4\n  let m_a5_b4_c2 := m_a5_b4 * c2\n  let m_a6_b3_c4 := m_a6_b3 * c4\n  let m_a6_b4_c3 := m_a6_b4 * c3\n  let m_a7_b2 := a7 * b2\n  let m_a7_b2_c3 := m_a7_b2 * c3\n  let m_a7_b3 := a7 * b3\n  let m_a7_b3_c2 := m_a7_b3 * c2\n  let o4 := m_a0_b2_c3 - m_a0_b3_c2 - m_a2_b0_c3 + m_a2_b3_c0 - m_a2_b3_c7 - m_a2_b4_c5 +\n      m_a2_b5_c4 + m_a2_b7_c3 + m_a3_b0_c2 - m_a3_b2_c0 + m_a3_b2_c7 - m_a3_b4_c6 + m_a3_b6_c4 -\n      m_a3_b7_c2 - m_a4_b2_c5 - m_a4_b3_c6 - m_a4_b5_c2 - m_a4_b6_c3 + m_a5_b2_c4 + m_a5_b4_c2 +\n      m_a6_b3_c4 + m_a6_b4_c3 - m_a7_b2_c3 + m_a7_b3_c2\n  let m_a0_b1 := a0 * b1\n  let m_a0_b1_c3 := m_a0_b1 * c3\n  let m_a0_b3_c1 := m_a0_b3 * c1\n  let m_a1_b0 := a1 * b0\n  let m_a1_b0_c3 := m_a1_b0 * c3\n  let m_a1_b3_c0 := m_a1_b3 * c0\n  let m_a1_b3_c7 := m_a1_b3 * c7\n  let m_a1_b4_c5 := m_a1_b4 * c5\n  let m_a1_b5_c4 := m_a1_b5 * c4\n  let m_a1_b7 := a1 * b7\n  let m_a1_b7_c3 := m_a1_b7 * c3\n  let m_a3_b0_c1 := m_a3_b0 * c1\n  let m_a3_b1_c0 := m_a3_b1 * c0\n  let m_a3_b1_c7 := m_a3_b1 * c7\n  let m_a3_b5_c6 := m_a3_b5 * c6\n  let m_a3_b6_c5 := m_a3_b6 * c5\n  let m_a3_b7_c1 := m_a3_b7 * c1\n  let m_a4_b1_c5 := m_a4_b1 * c5\n  let m_a4_b5_c1 := m_a4_b5 * c1\n  let m_a5_b1_c4 := m_a5_b1 * c4\n  let m_a5_b3_c6 := m_a5_b3 * c6\n  let m_a5_b4_c1 := m_a5_b4 * c1\n  let m_a5_b6_c3 := m_a5_b6 * c3\n  let m_a6_b3_c5 := m_a6_b3 * c5\n  let m_a6_b5_c3 := m_a6_b5 * c3\n  let m_a7_b1 := a7 * b1\n  let m_a7_b1_c3 := m_a7_b1 * c3\n  let m_a7_b3_c1 := m_a7_b3 * c1\n  let o5 := -m_a0_b1_c3 + m_a0_b3_c1 + m_a1_b0_c3 - m_a1_b3_c0 + m_a1_b3_c7 + m_a1_b4_c5 -\n      m_a1_b5_c4 - m_a1_b7_c3 - m_a3_b0_c1 + m_a3_b1_c0 - m_a3_b1_c7 - m_a3_b5_c6 + m_a3_b6_c5 +\n      m_a3_b7_c1 + m_a4_b1_c5 + m_a4_b5_c1 - m_a5_b1_c4 - m_a5_b3_c6 - m_a5_b4_c1 - m_a5_b6_c3 +\n      m_a6_b3_c5 + m_a6_b5_c3 + m_a7_b1_c3 - m_a7_b3_c1\n  let m_a0_b1_c2 := m_a0_b1 * c2\n  let m_a0_b2_c1 := m_a0_b2 * c1\n  let m_a1_b0_c2 := m_a1_b0 * c2\n  let m_a1_b2_c0 := m_a1_b2 * c0\n  let m_a1_b2_c7 := m_a1_b2 * c7\n  let m_a1_b4_c6 := m_a1_b4 * c6\n  let m_a1_b6_c4 := m_a1_b6 * c4\n  let m_a1_b7_c2 := m_a1_b7 * c2\n  let m_a2_b0_c1 := m_a2_b0 * c1\n  let m_a2_b1_c0 := m_a2_b1 * c0\n  let m_a2_b1_c7 := m_a2_b1 * c7\n  let m_a2_b5_c6 := m_a2_b5 * c6\n  let m_a2_b6_c5 := m_a2_b6 * c5\n  let m_a2_b7_c1 := m_a2_b7 * c1\n  let m_a4_b1_c6 := m_a4_b1 * c6\n  let m_a4_b6_c1 := m_a4_b6 * c1\n  let m_a5_b2_c6 := m_a5_b2 * c6\n  let m_a5_b6_c2 := m_a5_b6 * c2\n  let m_a6_b1_c4 := m_a6_b1 * c4\n  let m_a6_b2_c5 := m_a6_b2 * c5\n  let m_a6_b4_c1 := m_a6_b4 * c1\n  let m_a6_b5_c2 := m_a6_b5 * c2\n  let m_a7_b1_c2 := m_a7_b1 * c2\n  let m_a7_b2_c1 := m_a7_b2 * c1\n  let o6 := m_a0_b1_c2 - m_a0_b2_c1 - m_a1_b0_c2 + m_a1_b2_c0 - m_a1_b2_c7 + m_a1_b4_c6 -\n      m_a1_b6_c4 + m_a1_b7_c2 + m_a2_b0_c1 - m_a2_b1_c0 + m_a2_b1_c7 + m_a2_b5_c6 - m_a2_b6_c5 -\n      m_a2_b7_c1 + m_a4_b1_c6 + m_a4_b6_c1 + m_a5_b2_c6 + m_a5_b6_c2 - m_a6_b1_c4 - m_a6_b2_c5 -\n      m_a6_b4_c1 - m_a6_b5_c2 - m_a7_b1_c2 + m_a7_b2_c1\n  let o7 := m_a1_b2_c3 - m_a1_b3_c2 - m_a2_b1_c3 + m_a2_b3_c1 + m_a3_b1_c2 - m_a3_b2_c1 -\n      m_a4_b5_c6 + m_a4_b6_c5 + m_a5_b4_c6 - m_a5_b6_c4 - m_a6_b4_c5 + m_a6_b5_c4\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003066.lean#L21",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003066.lean#L21",
       "used_by": [
         "Circuits.C003066.correct"
       ],
@@ -13253,7 +13503,7 @@
       "sha256": "7c3b2de876db37d5d25b4556087cd8c598c2abbf21525fd8bb20a0109bc20198",
       "signature": "Circuits.C012312.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y z : Fin 8 → R) (k : Fin 8) :\n  Circuits.C012312.program R x y z k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        ((((Catalogue.octonionAssociatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n            (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, z i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x`, `y`, and `z` in `Fin 8 → R` be the coordinates\nof three elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k`\nof `program R x y z` is coordinate `k` of the value of `octonionAssociatorCharacteristic2 R` at\nthese inputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y z : Fin 8 → R) (k : Fin 8) :\n    program R x y z k = (OctonionsCharacteristic2.basis R).repr\n      (octonionAssociatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)\n        (∑ i, z i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012312.lean#L174",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012312.lean#L174",
       "used_by": [],
       "uses": [
         "Catalogue.OctonionsCharacteristic2",
@@ -13423,11 +13673,491 @@
       "sha256": "8ef23936ff8252576bdb24683f563ea5d97d95a14ce1352ca1c1921e2ae0b331",
       "signature": "Circuits.C012312.program.{u_1} (R : Type u_1) [CommRing R] [CharP R 2] (x y z : Fin 8 → R) : Fin 8 → R",
       "source": "/-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of\n`x`, `b0`, ..., `b7` are those of `y`, and `c0`, ..., `c7` are those of `z`. Each further `let` is\none line of the circuit file, and the result lists the outputs `o0`, ..., `o7`. -/\ndef program (R : Type*) [CommRing R] [CharP R 2] (x y z : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let b0 := y 0\n  let b1 := y 1\n  let b2 := y 2\n  let b3 := y 3\n  let b4 := y 4\n  let b5 := y 5\n  let b6 := y 6\n  let b7 := y 7\n  let c0 := z 0\n  let c1 := z 1\n  let c2 := z 2\n  let c3 := z 3\n  let c4 := z 4\n  let c5 := z 5\n  let c6 := z 6\n  let c7 := z 7\n  let s4 := a0 - a7\n  let s5 := b0 - b7\n  let s6 := c0 - c7\n  let p7 := a1 * b4\n  let p8 := a2 * b5\n  let p9 := a3 * b6\n  let p10 := a4 * b1\n  let p11 := a5 * b2\n  let p12 := a6 * b3\n  let s13 := p7 + p8 + p9 + p10 + p11 + p12\n  let p14 := b1 * c4\n  let p15 := b2 * c5\n  let p16 := b3 * c6\n  let p17 := b4 * c1\n  let p18 := b5 * c2\n  let p19 := b6 * c3\n  let s20 := p14 + p15 + p16 + p17 + p18 + p19\n  let p21 := a1 * c4\n  let p22 := a2 * c5\n  let p23 := a3 * c6\n  let p24 := a4 * c1\n  let p25 := a5 * c2\n  let p26 := a6 * c3\n  let s27 := p21 + p22 + p23 - p24 - p25 - p26\n  let p28 := a2 * b3\n  let p29 := a3 * b2\n  let s30 := p28 - p29\n  let p31 := a3 * b1\n  let p32 := a1 * b3\n  let s33 := p31 - p32\n  let p34 := a1 * b2\n  let p35 := a2 * b1\n  let s36 := p34 - p35\n  let p37 := a5 * b6\n  let p38 := a6 * b5\n  let s39 := p37 - p38\n  let p40 := a6 * b4\n  let p41 := a4 * b6\n  let s42 := p40 - p41\n  let p43 := a4 * b5\n  let p44 := a5 * b4\n  let s45 := p43 - p44\n  let p46 := s4 * b4\n  let p47 := a4 * s5\n  let s48 := p46 - p47\n  let p49 := s4 * b5\n  let p50 := a5 * s5\n  let s51 := p49 - p50\n  let p52 := s4 * b6\n  let p53 := a6 * s5\n  let s54 := p52 - p53\n  let p55 := s51 * c6\n  let p56 := s54 * c5\n  let s57 := p55 - p56\n  let p58 := s54 * c4\n  let p59 := s48 * c6\n  let s60 := p58 - p59\n  let p61 := s48 * c5\n  let p62 := s51 * c4\n  let s63 := p61 - p62\n  let p64 := s4 * b1\n  let p65 := a1 * s5\n  let s66 := p64 - p65\n  let p67 := s4 * b2\n  let p68 := a2 * s5\n  let s69 := p67 - p68\n  let p70 := s4 * b3\n  let p71 := a3 * s5\n  let s72 := p70 - p71\n  let p73 := s69 * c3\n  let p74 := s72 * c2\n  let s75 := p73 - p74\n  let p76 := s72 * c1\n  let p77 := s66 * c3\n  let s78 := p76 - p77\n  let p79 := s66 * c2\n  let p80 := s69 * c1\n  let s81 := p79 - p80\n  let p82 := s39 * c4\n  let p83 := s42 * c5\n  let p84 := s45 * c6\n  let p85 := s30 * c1\n  let p86 := s33 * c2\n  let p87 := s36 * c3\n  let o0 := p82 + p83 + p84 - p85 - p86 - p87\n  let p89 := s13 * c1\n  let p90 := s20 * a1\n  let p91 := s27 * b1\n  let p92 := s39 * s6\n  let o1 := p89 - p90 + p91 - s57 - p92\n  let p94 := s13 * c4\n  let p95 := s20 * a4\n  let p96 := s27 * b4\n  let p97 := s30 * s6\n  let o4 := p94 - p95 - p96 + s75 + p97\n  let p99 := s13 * c2\n  let p100 := s20 * a2\n  let p101 := s27 * b2\n  let p102 := s42 * s6\n  let o2 := p99 - p100 + p101 - s60 - p102\n  let p104 := s13 * c5\n  let p105 := s20 * a5\n  let p106 := s27 * b5\n  let p107 := s33 * s6\n  let o5 := p104 - p105 - p106 + s78 + p107\n  let p109 := s13 * c3\n  let p110 := s20 * a3\n  let p111 := s27 * b3\n  let p112 := s45 * s6\n  let o3 := p109 - p110 + p111 - s63 - p112\n  let p114 := s13 * c6\n  let p115 := s20 * a6\n  let p116 := s27 * b6\n  let p117 := s36 * s6\n  let o6 := p114 - p115 - p116 + s81 + p117\n  let o7 := -o0\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C012312.lean#L22",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012312.lean#L22",
       "used_by": [
         "Circuits.C012312.correct"
       ],
       "uses": []
+    },
+    "Circuits.C012549.correct": {
+      "display_name": "Circuits.C012549.correct",
+      "doc": "Output `k` of `program` over every field with `CharP R 2` at the generic point `vars 8 R` of the\nfield `RatFun 8 R` of rational functions is the rational function\n`octonionInverseCharacteristic2 R k`. ",
+      "external": [
+        {
+          "name": "AddCancelMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toAddCancelMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CharP",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 145,
+      "module": "Circuits.C012549",
+      "name": "Circuits.C012549.correct",
+      "private": false,
+      "sha256": "8bf2bf6d62d266adff0d34d75da50c734373f717567d6d03f5a8ad34c4dbef7b",
+      "signature": "Circuits.C012549.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (k : Fin 8) :\n  Circuits.C012549.program (OpenTanuki.StraightLine.Division.RatFun 8 R) (OpenTanuki.StraightLine.Division.vars 8 R) k =\n    Catalogue.octonionInverseCharacteristic2 R k",
+      "source": "/-- Output `k` of `program` over every field with `CharP R 2` at the generic point `vars 8 R` of the\nfield `RatFun 8 R` of rational functions is the rational function\n`octonionInverseCharacteristic2 R k`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (k : Fin 8) :\n    program (RatFun 8 R) (vars 8 R) k = octonionInverseCharacteristic2 R k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012549.lean#L145",
+      "used_by": [],
+      "uses": [
+        "Catalogue.octonionInverseCharacteristic2",
+        "Circuits.C012549.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
+      ]
+    },
+    "Circuits.C012549.program": {
+      "display_name": "Circuits.C012549.program",
+      "doc": "The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a7` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`c0`, ..., `c7`. ",
+      "external": [
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 28,
+      "module": "Circuits.C012549",
+      "name": "Circuits.C012549.program",
+      "private": false,
+      "sha256": "648c2cd5dba3ae8d90efcb9403eae7cc05355dd008d6b68af355d59243c38672",
+      "signature": "Circuits.C012549.program.{u_1} (R : Type u_1) [Field R] (x : Fin 8 → R) : Fin 8 → R",
+      "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a7` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`c0`, ..., `c7`. -/\ndef program (R : Type*) [Field R] (x : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let p := a0 * a7\n  let q := a1 * a4\n  let r := a2 * a5\n  let s := a3 * a6\n  let d := p + q + r + s\n  let c0 := a7 / d\n  let c1 := a1 / d\n  let c2 := a2 / d\n  let c3 := a3 / d\n  let c4 := a4 / d\n  let c5 := a5 / d\n  let c6 := a6 / d\n  let c7 := a0 / d\n  ![c0, c1, c2, c3, c4, c5, c6, c7]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012549.lean#L28",
+      "used_by": [
+        "Circuits.C012549.correct"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.StraightLine.Division.RatFun": {
+      "display_name": "OpenTanuki.StraightLine.Division.RatFun",
+      "doc": "The field of rational functions in `n` variables over `F`. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "abbrev",
+      "line": 118,
+      "module": "OpenTanuki.Complexity.Division",
+      "name": "OpenTanuki.StraightLine.Division.RatFun",
+      "private": false,
+      "sha256": "bf48aaa97af2f5a9a2e42073f3b98ceb47cb118af6f4a5f4fc190d6982a42240",
+      "signature": "OpenTanuki.StraightLine.Division.RatFun.{u_2} (n : ℕ) (F : Type u_2) [Field F] : Type u_2",
+      "source": "/-- The field of rational functions in `n` variables over `F`. -/\nabbrev RatFun (n : ℕ) (F : Type*) [Field F] := FractionRing (MvPolynomial (Fin n) F)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L118",
+      "used_by": [
+        "Catalogue.octonionInverseCharacteristic2",
+        "Circuits.C012549.correct",
+        "OpenTanuki.StraightLine.Division.vars"
+      ],
+      "uses": []
+    },
+    "OpenTanuki.StraightLine.Division.vars": {
+      "display_name": "OpenTanuki.StraightLine.Division.vars",
+      "doc": "The variables, as rational functions. ",
+      "external": [
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.semiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.algebraMap",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Algebra.id",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommRing.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DFunLike.coe",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.X",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instAddMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instAlgebra",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.instSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OreLocalization.oreSetComm",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "RingHom.instFunLike",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toMonoidWithZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semiring.toNonAssocSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "nonZeroDivisors",
+          "origin": "package:mathlib"
+        }
+      ],
+      "kind": "definition",
+      "line": 121,
+      "module": "OpenTanuki.Complexity.Division",
+      "name": "OpenTanuki.StraightLine.Division.vars",
+      "private": false,
+      "sha256": "20bf20bc07f07a4031ff7395447c24c204498a4a00f00c24ab9ba47fc60ec4e1",
+      "signature": "OpenTanuki.StraightLine.Division.vars.{u_2} (n : ℕ) (F : Type u_2) [Field F] :\n  Fin n → OpenTanuki.StraightLine.Division.RatFun n F",
+      "source": "/-- The variables, as rational functions. -/\nnoncomputable def vars (n : ℕ) (F : Type*) [Field F] : Fin n → RatFun n F :=\n  fun i => algebraMap (MvPolynomial (Fin n) F) (RatFun n F) (X i)",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L121",
+      "used_by": [
+        "Catalogue.octonionInverseCharacteristic2",
+        "Circuits.C012549.correct"
+      ],
+      "uses": [
+        "OpenTanuki.StraightLine.Division.RatFun"
+      ]
     },
     "OpenTanuki.Tensor": {
       "display_name": "OpenTanuki.Tensor",
@@ -13450,7 +14180,7 @@
       "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
       "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L18",
       "used_by": [
         "Catalogue.Hypercomplex.structAlgLinear",
         "Catalogue.Hypercomplex.tensorOfBilin",
@@ -13536,7 +14266,7 @@
       "sha256": "6b2f7b3392ebaeb027952660831a46f038fd74a45976847d4ae8b9993fffae55",
       "signature": "OpenTanuki.Tensor.eval.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R)\n  (x : OpenTanuki.Vec m R) (y : OpenTanuki.Vec n R) : OpenTanuki.Vec k R",
       "source": "/-- The bilinear map of a tensor: `(T.eval x y) o = ∑ i j, T i j o * x i * y j`. -/\ndef eval (T : Tensor m n k R) (x : Vec m R) (y : Vec n R) : Vec k R :=\n  fun o => ∑ i, ∑ j, T i j o * x i * y j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L53",
       "used_by": [
         "Catalogue.StructAlg.instMul"
       ],
@@ -13566,7 +14296,7 @@
       "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
       "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L17",
       "used_by": [
         "OpenTanuki.Tensor.eval"
       ],
@@ -13745,7 +14475,7 @@
       "sha256": "31629b73468b2f5c5fbabc339c0086b148290c082be2e80572064505347f7790",
       "signature": "OpenTanuki.bilinearTensor.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {m n k : ℕ} {M : Type u_2} {N : Type u_3}\n  {P : Type u_4} [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P]\n  [_root_.Module R P] (bM : Module.Basis (Fin m) R M) (bN : Module.Basis (Fin n) R N) (bP : Module.Basis (Fin k) R P)\n  (f : M →ₗ[R] N →ₗ[R] P) : OpenTanuki.Tensor m n k R",
       "source": "/-- The coordinate tensor of a bilinear map in the given bases. -/\nnoncomputable def bilinearTensor (bM : Basis (Fin m) R M) (bN : Basis (Fin n) R N)\n    (bP : Basis (Fin k) R P) (f : M →ₗ[R] N →ₗ[R] P) : Tensor m n k R :=\n  fun i j o => bP.repr (f (bM i) (bN j)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Bilinear.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Bilinear.lean#L20",
       "used_by": [
         "Catalogue.diagonalPolynomial"
       ],
@@ -13810,7 +14540,7 @@
       "sha256": "5376a42392f6b5671e8b27a54d3ee2745c886c03e27600d89228187ae44f269d",
       "signature": "Catalogue.StructAlg.add_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : (x + y) * z = x * z + y * z",
       "source": "private theorem add_mul' (x y z : StructAlg R T) : (x + y) * z = x * z + y * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L75",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L75",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -13878,7 +14608,7 @@
       "sha256": "b60574c4af9d7caf71d96a52d0444aaf8dd000ac45fdd4d32043a04310b6ee30",
       "signature": "Catalogue.StructAlg.mul_add'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : x * (y + z) = x * y + x * z",
       "source": "private theorem mul_add' (x y z : StructAlg R T) : x * (y + z) = x * y + x * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L72",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L72",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -13950,7 +14680,7 @@
       "sha256": "2ef3cf4d586b8278866b97a41b2eaa2012bf9b576252bc1f3c6016117a741069",
       "signature": "Catalogue.StructAlg.mul_zero'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : x * 0 = 0",
       "source": "private theorem mul_zero' (x : StructAlg R T) : x * 0 = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L81",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L81",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -14022,7 +14752,7 @@
       "sha256": "b6c987fa411fa52946083ee3547ac227e1a9dc7a07845aa5a615a46e28e70e4b",
       "signature": "Catalogue.StructAlg.zero_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : 0 * x = 0",
       "source": "private theorem zero_mul' (x : StructAlg R T) : 0 * x = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L78",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -14227,7 +14957,7 @@
       "private": false,
       "signature": "Circuits.C000250.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C000250.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionMultiplicationCharacteristic2 R)\n            (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionMultiplicationCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionMultiplicationCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000250.lean#L92"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000250.lean#L92"
     },
     "Circuits.C000251.correct": {
       "display_name": "Circuits.C000251.correct",
@@ -14239,7 +14969,7 @@
       "private": false,
       "signature": "Circuits.C000251.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n  Circuits.C000251.program R x k = (MvPolynomial.eval x) (Catalogue.octonionSquaringCharacteristic2 R k)",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` in `Fin 8 → R` be the coordinates of an element\nof `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of `program R x`\nis the polynomial `octonionSquaringCharacteristic2 R k` evaluated at `x`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x : Fin 8 → R) (k : Fin 8) :\n    program R x k = eval x (octonionSquaringCharacteristic2 R k)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000251.lean#L68"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000251.lean#L68"
     },
     "Circuits.C000253.correct": {
       "display_name": "Circuits.C000253.correct",
@@ -14251,7 +14981,7 @@
       "private": false,
       "signature": "Circuits.C000253.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n  Circuits.C000253.program R x y k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        (((Catalogue.octonionCommutatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x` and `y` in `Fin 8 → R` be the coordinates of\ntwo elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k` of\n`program R x y` is coordinate `k` of the value of `octonionCommutatorCharacteristic2 R` at these\ninputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y : Fin 8 → R) (k : Fin 8) :\n    program R x y k = (OctonionsCharacteristic2.basis R).repr\n      (octonionCommutatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000253.lean#L102"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000253.lean#L102"
     },
     "Circuits.C003066.correct": {
       "display_name": "Circuits.C003066.correct",
@@ -14263,7 +14993,7 @@
       "private": false,
       "signature": "Circuits.C003066.correct.{u_1} (R : Type u_1) [Field R] [CharP R 2] (x y z : Fin 8 → R) (k : Fin 8) :\n  Circuits.C003066.program R x y z k =\n    ((Catalogue.OctonionsCharacteristic2.basis R).repr\n        ((((Catalogue.octonionAssociatorCharacteristic2 R) (∑ i, x i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n            (∑ i, y i • (Catalogue.OctonionsCharacteristic2.basis R) i))\n          (∑ i, z i • (Catalogue.OctonionsCharacteristic2.basis R) i)))\n      k",
       "source": "/-- Let `R` be a field with `CharP R 2`, and let `x`, `y`, and `z` in `Fin 8 → R` be the coordinates\nof three elements of `OctonionsCharacteristic2 R` in the basis `e_1, u_1, ..., e_2`. Then output `k`\nof `program R x y z` is coordinate `k` of the value of `octonionAssociatorCharacteristic2 R` at\nthese inputs, in the basis `OctonionsCharacteristic2.basis R`. -/\ntheorem correct (R : Type*) [Field R] [CharP R 2] (x y z : Fin 8 → R) (k : Fin 8) :\n    program R x y z k = (OctonionsCharacteristic2.basis R).repr\n      (octonionAssociatorCharacteristic2 R\n        (∑ i, x i • OctonionsCharacteristic2.basis R i)\n        (∑ i, y i • OctonionsCharacteristic2.basis R i)\n        (∑ i, z i • OctonionsCharacteristic2.basis R i)) k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C003066.lean#L298"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C003066.lean#L298"
     },
     "Circuits.eval_diagonalPolynomial_sum": {
       "display_name": "Circuits.eval_diagonalPolynomial_sum",
@@ -14275,7 +15005,7 @@
       "private": false,
       "signature": "Circuits.eval_diagonalPolynomial_sum.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {m k : ℕ} {M : Type u_2} {P : Type u_3}\n  [AddCommGroup M] [_root_.Module R M] [AddCommGroup P] [_root_.Module R P] (bM : Module.Basis (Fin m) R M)\n  (bP : Module.Basis (Fin k) R P) (f : M →ₗ[R] M →ₗ[R] P) (x : Fin m → R) (o : Fin k) :\n  (MvPolynomial.eval x) (Catalogue.diagonalPolynomial bM bP f o) = (bP.repr ((f (∑ i, x i • bM i)) (∑ i, x i • bM i))) o",
       "source": "/-- The polynomial `diagonalPolynomial bM bP f o` evaluated at `x` is coordinate `o` of `f X X`\nfor `X := ∑ i, x i • bM i`. -/\ntheorem eval_diagonalPolynomial_sum {m k : ℕ} {M P : Type*} [AddCommGroup M] [Module R M]\n    [AddCommGroup P] [Module R P] (bM : Basis (Fin m) R M) (bP : Basis (Fin k) R P)\n    (f : M →ₗ[R] M →ₗ[R] P) (x : Fin m → R) (o : Fin k) :\n    eval x (diagonalPolynomial bM bP f o) = bP.repr (f (∑ i, x i • bM i) (∑ i, x i • bM i)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/Hypercomplex.lean#L43"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/Hypercomplex.lean#L43"
     },
     "Circuits.structAlg_sum_smul_basis": {
       "display_name": "Circuits.structAlg_sum_smul_basis",
@@ -14287,7 +15017,7 @@
       "private": false,
       "signature": "Circuits.structAlg_sum_smul_basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Fin d → R) : ∑ i, x i • Catalogue.StructAlg.basis i = Catalogue.StructAlg.equivFun.symm x",
       "source": "/-- In an algebra given by structure constants, `∑ i, x i • e_i` over the standard basis `e` is\nthe element with coordinate vector `x`. -/\ntheorem structAlg_sum_smul_basis (x : Fin d → R) :\n    ∑ i, x i • (StructAlg.basis : Basis (Fin d) R (StructAlg R T)) i =\n      StructAlg.equivFun.symm x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support.lean#L20"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support.lean#L20"
     }
   },
   "nodes": [
@@ -15866,6 +16596,48 @@
       "witness": "Circuits.C012312.correct",
       "witness_module": "Circuits.C012312",
       "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] [inst_1 : CharP.{u_1} R 2] (x y z : Fin 8 → R) (k : Fin 8),\n  Eq.{u_1 + 1} (Circuits.C012312.program.{u_1} R x y z k)\n    (((Module.Basis.repr.{0, u_1, u_1} (Catalogue.OctonionsCharacteristic2.basis.{u_1} R))\n        ((((Catalogue.octonionAssociatorCharacteristic2.{u_1} R)\n              (∑ i, HSMul.hSMul.{u_1, u_1, u_1} (x i) ((Catalogue.OctonionsCharacteristic2.basis.{u_1} R) i)))\n            (∑ i, HSMul.hSMul.{u_1, u_1, u_1} (y i) ((Catalogue.OctonionsCharacteristic2.basis.{u_1} R) i)))\n          (∑ i, HSMul.hSMul.{u_1, u_1, u_1} (z i) ((Catalogue.OctonionsCharacteristic2.basis.{u_1} R) i))))\n      k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012549",
+        "R021543"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012549",
+      "informal": "Let $F$ be a field of characteristic $2$. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_1, \\dots, x_{8})$ of rational functions, outputs the coordinates of $N(x)^{-1}\\bar{x}$, where $x = (a, u; v, b)$ is the octonion, written as a Zorn vector matrix over $F(x_1, \\dots, x_{8})$, with coordinates $x_1, \\dots, x_8$ in the basis $e_1, u_1, u_2, u_3, v_1, v_2, v_3, e_2$, $\\bar{x} \\coloneqq (b, u; v, a)$, and $N(x) \\coloneqq ab + u \\cdot v$.",
+      "lemmas": [],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.OctonionsCharacteristic2.zornProduct",
+        "Catalogue.octonionInverseCharacteristic2",
+        "Circuits.C012549.correct",
+        "Circuits.C012549.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012549.lean"
+        }
+      ],
+      "statement": "Circuits.C012549.correct",
+      "statement_declaration": "Circuits.C012549.correct",
+      "statement_module": "Circuits.C012549",
+      "statement_sha256": "8bf2bf6d62d266adff0d34d75da50c734373f717567d6d03f5a8ad34c4dbef7b",
+      "statement_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] [inst_1 : CharP.{u_1} R 2] (k : Fin 8),\n  Eq.{u_1 + 1}\n    (Circuits.C012549.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 8 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 8 R) k)\n    (Catalogue.octonionInverseCharacteristic2.{u_1} R k)",
+      "status": "proved",
+      "title": "Octonion inverse in characteristic 2 with four products",
+      "witness": "Circuits.C012549.correct",
+      "witness_module": "Circuits.C012549",
+      "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] [inst_1 : CharP.{u_1} R 2] (k : Fin 8),\n  Eq.{u_1 + 1}\n    (Circuits.C012549.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 8 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 8 R) k)\n    (Catalogue.octonionInverseCharacteristic2.{u_1} R k)"
     }
   ],
   "reference_evidence": {

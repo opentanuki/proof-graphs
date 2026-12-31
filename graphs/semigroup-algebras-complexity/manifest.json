@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "title": "Complexity bounds for semigroup and monoid algebras",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "BooleanUnionSemilatticeAlgebras.R004354.Main",
+      "BooleanUnionSemilatticeAlgebras.R004355.Main",
+      "BooleanUnionSemilatticeAlgebras.R004356.Main",
+      "BooleanUnionSemilatticeAlgebras.R004357.Main",
+      "PartialRotationMonoidAlgebras.R004358.Main",
+      "RookMonoidAlgebras.R004359.Main",
+      "FaceSemigroupAlgebrasLineArrangements.R004389.Main",
+      "FaceSemigroupAlgebrasLineArrangements.R004393.Main",
+      "KiselmanMonoidAlgebras.R004476.Main",
+      "KiselmanMonoidAlgebras.R004477.Main",
+      "KiselmanMonoidAlgebras.R004478.Main",
+      "KiselmanMonoidAlgebras.R004479.Main",
+      "WreathRookMonoidAlgebras.R022910.Main",
+      "WreathRookMonoidAlgebras.R022911.Main",
+      "WreathRookMonoidAlgebras.R022912.Main",
+      "WreathRookMonoidAlgebras.R022913.Main",
+      "WreathRookMonoidAlgebras.R022914.Main",
+      "WreathRookMonoidAlgebras.R022916.Main",
+      "WreathRookMonoidAlgebras.R022919.Main",
+      "WreathRookMonoidAlgebras.R022920.Main",
+      "WreathRookMonoidAlgebras.R022921.Main",
+      "WreathRookMonoidAlgebras.R022923.Main",
+      "SemilatticeAlgebras.R022934.Main",
+      "SemilatticeAlgebras.R022935.Main",
+      "SemilatticeAlgebras.R022936.Main",
+      "InverseSemigroupAlgebras.R022944.Main",
+      "InverseSemigroupAlgebras.R022945.Main",
+      "InverseSemigroupAlgebras.R022946.Main",
+      "InverseSemigroupAlgebras.R022947.Main",
+      "InverseSemigroupAlgebras.R022948.Main"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "r004354",
+      "title": "F[2^[n], ∪] multiplication, rank = 2^n",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the Boolean union semilattice algebra $F[2^{[n]}, \\cup]$ has tensor rank $2^n$.",
+      "statement": "BooleanUnionSemilatticeAlgebras.R004354.main",
+      "sources": [
+        {
+          "label": "Lean source results/BooleanUnionSemilatticeAlgebras/R004354/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004354"
+      ]
+    },
+    {
+      "id": "r004355",
+      "title": "F[2^[n], ∪] multiplication, border rank = 2^n",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the Boolean union semilattice algebra $F[2^{[n]}, \\cup]$ has border rank $2^n$.",
+      "statement": "BooleanUnionSemilatticeAlgebras.R004355.main",
+      "sources": [
+        {
+          "label": "Lean source results/BooleanUnionSemilatticeAlgebras/R004355/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004355"
+      ]
+    },
+    {
+      "id": "r004356",
+      "title": "F[2^[n], ∪] multiplication, operations ≥ 2^n",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then every division-free straight-line program over $F$ that computes the coordinates of the product $xy$ in the Boolean union semilattice algebra $F[2^{[n]}, \\cup]$ in its basis $e_S$, $S \\subseteq \\{1, \\dots, n\\}$, with $e_S e_T = e_{S \\cup T}$, as polynomials in the coordinates of $x$ and $y$, uses at least $2^n$ operations, counting sums, differences, scalar multiples, and products.",
+      "statement": "BooleanUnionSemilatticeAlgebras.R004356.main",
+      "sources": [
+        {
+          "label": "Lean source results/BooleanUnionSemilatticeAlgebras/R004356/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004356"
+      ]
+    },
+    {
+      "id": "r004357",
+      "title": "F[2^[n], ∪] multiplication, operations ≤ 2^n + 3n·2^(n−1)",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then some division-free straight-line program over $F$ with at most $2^n + 3n \\cdot 2^{n-1}$ operations, counting sums, differences, scalar multiples, and products, computes the coordinates of the product $xy$ in the Boolean union semilattice algebra $F[2^{[n]}, \\cup]$ in its basis $e_S$, $S \\subseteq \\{1, \\dots, n\\}$, with $e_S e_T = e_{S \\cup T}$ as polynomials in the coordinates of $x$ and $y$.",
+      "statement": "BooleanUnionSemilatticeAlgebras.R004357.main",
+      "sources": [
+        {
+          "label": "Lean source results/BooleanUnionSemilatticeAlgebras/R004357/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004357"
+      ]
+    },
+    {
+      "id": "r004358",
+      "title": "ℂ[PRot_n] multiplication, operations ≥ n2^n − n + 1",
+      "informal": "Let $n \\ge 1$. Then every division-free straight-line program over $\\mathbb{C}$ that computes the coordinates of the product $xy$ in the partial rotation monoid algebra $\\mathbb{C}[\\mathrm{PRot}_n]$ in its basis $e_\\sigma$ of monoid elements, as polynomials in the coordinates of $x$ and $y$, uses at least $n 2^n - n + 1$ operations, counting sums, differences, scalar multiples, and products.",
+      "statement": "PartialRotationMonoidAlgebras.R004358.main",
+      "sources": [
+        {
+          "label": "Lean source results/PartialRotationMonoidAlgebras/R004358/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004358"
+      ]
+    },
+    {
+      "id": "r004359",
+      "title": "ℂ[R_2] multiplication, rank = 10",
+      "informal": "Multiplication in the rook monoid algebra $\\mathbb{C}[R_2]$ of the monoid $R_2$ of partial bijections of a $2$-element set has tensor rank exactly $10$.",
+      "statement": "RookMonoidAlgebras.R004359.main",
+      "sources": [
+        {
+          "label": "Lean source results/RookMonoidAlgebras/R004359/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004359"
+      ]
+    },
+    {
+      "id": "r004389",
+      "title": "Face semigroup multiplication, rank ≥ 7c",
+      "informal": "Let $c \\ge 3$. Then multiplication in the face semigroup algebra $\\mathbb{C}[\\mathcal{F}_c]$ of an arrangement of $c$ lines through the origin of $\\mathbb{R}^2$ has tensor rank at least $7c$.",
+      "statement": "FaceSemigroupAlgebrasLineArrangements.R004389.main",
+      "sources": [
+        {
+          "label": "Lean source results/FaceSemigroupAlgebrasLineArrangements/R004389/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004389"
+      ]
+    },
+    {
+      "id": "r004393",
+      "title": "Face semigroup multiplication, operations ≥ 7c",
+      "informal": "Let $c \\ge 3$. Then every division-free straight-line program over $\\mathbb{C}$ that computes multiplication in the face semigroup algebra $\\mathbb{C}[\\mathcal{F}_c]$ of an arrangement of $c$ lines through the origin of $\\mathbb{R}^2$ in coordinates for the basis of faces uses at least $7c$ operations, counting additions, subtractions, multiplications by constants, and products.",
+      "statement": "FaceSemigroupAlgebrasLineArrangements.R004393.main",
+      "sources": [
+        {
+          "label": "Lean source results/FaceSemigroupAlgebrasLineArrangements/R004393/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004393"
+      ]
+    },
+    {
+      "id": "r004476",
+      "title": "ℂ[K_3] multiplication, rank ≥ 28",
+      "informal": "Multiplication in the Kiselman monoid algebra $\\mathbb{C}[K_3]$ has tensor rank at least $28$.",
+      "statement": "KiselmanMonoidAlgebras.R004476.main",
+      "sources": [
+        {
+          "label": "Lean source results/KiselmanMonoidAlgebras/R004476/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004476"
+      ]
+    },
+    {
+      "id": "r004477",
+      "title": "ℂ[K_3] multiplication, rank ≤ 30",
+      "informal": "Multiplication in the Kiselman monoid algebra $\\mathbb{C}[K_3]$ has tensor rank at most $30$.",
+      "statement": "KiselmanMonoidAlgebras.R004477.main",
+      "sources": [
+        {
+          "label": "Lean source results/KiselmanMonoidAlgebras/R004477/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004477"
+      ]
+    },
+    {
+      "id": "r004478",
+      "title": "ℂ[K_3] multiplication, border rank ≥ 20",
+      "informal": "Multiplication in the Kiselman monoid algebra $\\mathbb{C}[K_3]$ has border rank at least $20$.",
+      "statement": "KiselmanMonoidAlgebras.R004478.main",
+      "sources": [
+        {
+          "label": "Lean source results/KiselmanMonoidAlgebras/R004478/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004478"
+      ]
+    },
+    {
+      "id": "r004479",
+      "title": "ℂ[K_3] multiplication, border rank ≤ 30",
+      "informal": "Multiplication in the Kiselman monoid algebra $\\mathbb{C}[K_3]$ has border rank at most $30$.",
+      "statement": "KiselmanMonoidAlgebras.R004479.main",
+      "sources": [
+        {
+          "label": "Lean source results/KiselmanMonoidAlgebras/R004479/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R004479"
+      ]
+    },
+    {
+      "id": "r022910",
+      "title": "F[R_n] multiplication, rank ≥ 2|R_n| − 2^n",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the wreath rook monoid algebra $F[G \\wr R_n]$ of the trivial group $G$, which is the rook monoid algebra $F[R_n]$, has tensor rank at least $2\\sum_{k=0}^{n} \\binom{n}{k}^2 k! - 2^n$.",
+      "statement": "WreathRookMonoidAlgebras.R022910.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022910/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022910"
+      ]
+    },
+    {
+      "id": "r022911",
+      "title": "F[R_n] multiplication, multiplicative complexity ≥ 2|R_n| − 2^n",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then every division-free straight-line program over $F$ that computes the coordinates of the product $xy$ in the wreath rook monoid algebra $F[G \\wr R_n]$ of the trivial group $G$, which is the rook monoid algebra $F[R_n]$, as polynomials in the coordinates of $x$ and $y$, uses at least $2\\sum_{k=0}^{n} \\binom{n}{k}^2 k! - 2^n$ nonscalar multiplications.",
+      "statement": "WreathRookMonoidAlgebras.R022911.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022911/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022911"
+      ]
+    },
+    {
+      "id": "r022912",
+      "title": "F[R_n] multiplication, rank ≤ Σ C(n,k)³ (k!)²",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the wreath rook monoid algebra $F[G \\wr R_n]$ of the trivial group $G$, which is the rook monoid algebra $F[R_n]$, has tensor rank at most $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!)^2$.",
+      "statement": "WreathRookMonoidAlgebras.R022912.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022912/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022912"
+      ]
+    },
+    {
+      "id": "r022913",
+      "title": "F[R_n] multiplication, quadratic complexity ≤ Σ C(n,k)³ (k!)²",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then the product $xy$ in the wreath rook monoid algebra $F[G \\wr R_n]$ of the trivial group $G$, which is the rook monoid algebra $F[R_n]$, has a quadratic algorithm with at most $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!)^2$ products: all its coordinates are linear combinations of $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!)^2$ products of two linear forms in the coordinates of $x$ and $y$.",
+      "statement": "WreathRookMonoidAlgebras.R022913.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022913/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022913"
+      ]
+    },
+    {
+      "id": "r022914",
+      "title": "F[R_n] multiplication, border rank ≥ |R_n|",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the wreath rook monoid algebra $F[G \\wr R_n]$ of the trivial group $G$, which is the rook monoid algebra $F[R_n]$, has border rank at least $\\sum_{k=0}^{n} \\binom{n}{k}^2 k!$.",
+      "statement": "WreathRookMonoidAlgebras.R022914.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022914/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022914"
+      ]
+    },
+    {
+      "id": "r022916",
+      "title": "F[R_n] multiplication, border rank ≤ Σ C(n,k)³ (k!)²",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the wreath rook monoid algebra $F[G \\wr R_n]$ of the trivial group $G$, which is the rook monoid algebra $F[R_n]$, has border rank at most $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!)^2$.",
+      "statement": "WreathRookMonoidAlgebras.R022916.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022916/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022916"
+      ]
+    },
+    {
+      "id": "r022919",
+      "title": "F[C₂ ≀ R_n] multiplication, rank ≤ Σ C(n,k)³ (k! 2^k)²",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the wreath rook monoid algebra $F[C_2 \\wr R_n]$ of the cyclic group $C_2$ of order $2$ has tensor rank at most $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!\\, 2^k)^2$.",
+      "statement": "WreathRookMonoidAlgebras.R022919.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022919/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022919"
+      ]
+    },
+    {
+      "id": "r022920",
+      "title": "F[C₂ ≀ R_n] multiplication, quadratic complexity ≤ Σ C(n,k)³ (k! 2^k)²",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then the product $xy$ in the wreath rook monoid algebra $F[C_2 \\wr R_n]$ of the cyclic group $C_2$ of order $2$ has a quadratic algorithm with at most $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!\\, 2^k)^2$ products: all its coordinates are linear combinations of $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!\\, 2^k)^2$ products of two linear forms in the coordinates of $x$ and $y$.",
+      "statement": "WreathRookMonoidAlgebras.R022920.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022920/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022920"
+      ]
+    },
+    {
+      "id": "r022921",
+      "title": "F[C₂ ≀ R_n] multiplication, border rank ≥ |C₂ ≀ R_n|",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the wreath rook monoid algebra $F[C_2 \\wr R_n]$ of the cyclic group $C_2$ of order $2$ has border rank at least $\\sum_{k=0}^{n} \\binom{n}{k}^2 k!\\, 2^k$.",
+      "statement": "WreathRookMonoidAlgebras.R022921.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022921/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022921"
+      ]
+    },
+    {
+      "id": "r022923",
+      "title": "F[C₂ ≀ R_n] multiplication, border rank ≤ Σ C(n,k)³ (k! 2^k)²",
+      "informal": "Let $n \\ge 0$ and let $F$ be a field. Then multiplication in the wreath rook monoid algebra $F[C_2 \\wr R_n]$ of the cyclic group $C_2$ of order $2$ has border rank at most $\\sum_{k=0}^{n} \\binom{n}{k}^3 (k!\\, 2^k)^2$.",
+      "statement": "WreathRookMonoidAlgebras.R022923.main",
+      "sources": [
+        {
+          "label": "Lean source results/WreathRookMonoidAlgebras/R022923/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022923"
+      ]
+    },
+    {
+      "id": "r022934",
+      "title": "R[0 < 1 < 2] multiplication, rank = 3",
+      "informal": "Let $R$ be a commutative ring with the strong rank condition. Then multiplication in the semilattice algebra $R[S]$ of the chain $S \\coloneqq \\{0 < 1 < 2\\}$, with $[x][y] \\coloneqq [\\min(x, y)]$, has tensor rank exactly $3$.",
+      "statement": "SemilatticeAlgebras.R022934.main",
+      "sources": [
+        {
+          "label": "Lean source results/SemilatticeAlgebras/R022934/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022934"
+      ]
+    },
+    {
+      "id": "r022935",
+      "title": "F[0 < 1 < 2] multiplication, quadratic products = 3",
+      "informal": "Let $F$ be a field. Then the least number of products of linear forms in a quadratic algorithm over $F$ for multiplication in the semilattice algebra $F[S]$ of the chain $S \\coloneqq \\{0 < 1 < 2\\}$, with $[x][y] \\coloneqq [\\min(x, y)]$, is exactly $3$.",
+      "statement": "SemilatticeAlgebras.R022935.main",
+      "sources": [
+        {
+          "label": "Lean source results/SemilatticeAlgebras/R022935/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022935"
+      ]
+    },
+    {
+      "id": "r022936",
+      "title": "F[0 < 1 < 2] multiplication, border rank = 3",
+      "informal": "Let $F$ be a field. Then multiplication in the semilattice algebra $F[S]$ of the chain $S \\coloneqq \\{0 < 1 < 2\\}$, with $[x][y] \\coloneqq [\\min(x, y)]$, has border rank exactly $3$.",
+      "statement": "SemilatticeAlgebras.R022936.main",
+      "sources": [
+        {
+          "label": "Lean source results/SemilatticeAlgebras/R022936/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022936"
+      ]
+    },
+    {
+      "id": "r022944",
+      "title": "R[I_2] multiplication, rank ≤ 11 over rings",
+      "informal": "Let $R$ be a commutative ring with the strong rank condition. Then multiplication in the semigroup algebra $R[I_2]$ of the symmetric inverse monoid $I_2$ of partial bijections of a two-element set has tensor rank at most $11$.",
+      "statement": "InverseSemigroupAlgebras.R022944.main",
+      "sources": [
+        {
+          "label": "Lean source results/InverseSemigroupAlgebras/R022944/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022944"
+      ],
+      "hypotheses": [
+        "Catalogue.IsInverseSemigroup"
+      ]
+    },
+    {
+      "id": "r022945",
+      "title": "R[I_2] multiplication, rank ≤ 10 with 2 invertible",
+      "informal": "Let $R$ be a commutative ring with the strong rank condition in which $2$ is invertible. Then multiplication in the semigroup algebra $R[I_2]$ of the symmetric inverse monoid $I_2$ of partial bijections of a two-element set has tensor rank at most $10$.",
+      "statement": "InverseSemigroupAlgebras.R022945.main",
+      "sources": [
+        {
+          "label": "Lean source results/InverseSemigroupAlgebras/R022945/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022945"
+      ],
+      "hypotheses": [
+        "Catalogue.IsInverseSemigroup"
+      ]
+    },
+    {
+      "id": "r022946",
+      "title": "F[I_2] multiplication, border rank ≥ 7",
+      "informal": "Let $F$ be a field. Then multiplication in the semigroup algebra $F[I_2]$ of the symmetric inverse monoid $I_2$ of partial bijections of a two-element set has border rank at least $7$.",
+      "statement": "InverseSemigroupAlgebras.R022946.main",
+      "sources": [
+        {
+          "label": "Lean source results/InverseSemigroupAlgebras/R022946/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022946"
+      ],
+      "hypotheses": [
+        "Catalogue.IsInverseSemigroup"
+      ]
+    },
+    {
+      "id": "r022947",
+      "title": "ℂ[I_2] multiplication, border rank ≥ 9",
+      "informal": "Multiplication in the semigroup algebra $\\mathbb{C}[I_2]$ of the symmetric inverse monoid $I_2$ of partial bijections of a two-element set has border rank at least $9$.",
+      "statement": "InverseSemigroupAlgebras.R022947.main",
+      "sources": [
+        {
+          "label": "Lean source results/InverseSemigroupAlgebras/R022947/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022947"
+      ],
+      "hypotheses": [
+        "Catalogue.IsInverseSemigroup"
+      ]
+    },
+    {
+      "id": "r022948",
+      "title": "F[I_2] multiplication, border rank ≤ 10 for 2 ≠ 0",
+      "informal": "Let $F$ be a field in which $2 \\ne 0$. Then multiplication in the semigroup algebra $F[I_2]$ of the symmetric inverse monoid $I_2$ of partial bijections of a two-element set has border rank at most $10$.",
+      "statement": "InverseSemigroupAlgebras.R022948.main",
+      "sources": [
+        {
+          "label": "Lean source results/InverseSemigroupAlgebras/R022948/Main.lean"
+        }
+      ],
+      "catalogue": [
+        "P000500",
+        "R022948"
+      ],
+      "hypotheses": [
+        "Catalogue.IsInverseSemigroup"
+      ]
+    }
+  ]
+}

@@ -8,15 +8,17 @@
     "exporter_sha256": "94d5c8e84c6c49c06e4bdf077c130977d1a3f7de4aeb412fc33cbde1e9917a0e",
     "lake_manifest_sha256": "6e09f3d60a84f6d760e41d557b4e43097a62c3bef0747f67a02a721e5593d408",
     "lakefiles": {
-      "lakefile.toml": "cecfaaad66b7fad02df56e40f87a9013b844cf614532ffd3de7cbeec7691c06c"
+      "lakefile.toml": "6cac0da2eabd16be67cd65d5440812fa933640b228ce478809b56b6604c5be15"
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "manifest_sha256": "a680bf9db5dcee046f33faa989c8e5e8cd6d4398c0e4c4fb9f062f50ed8993f6",
+    "manifest_sha256": "ea722b6773f4a9930c146347adf9902e107860b42bee5c0cc46001fa536b5cc7",
     "modules": [
       "Circuits.C000469",
       "Circuits.C001269",
-      "Circuits.C010149"
+      "Circuits.C010149",
+      "Circuits.C012534",
+      "Circuits.C012597"
     ],
     "packages": [
       {
@@ -82,7 +84,7 @@
     ],
     "prebuilt": true,
     "repository": {
-      "rev": "105375b1e655532d90c43fed3402c33b5047f87a",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3",
       "url": "https://github.com/opentanuki/lean-proofs"
     },
     "sources": {
@@ -106,6 +108,8 @@
       "Circuits.C000469": "b876543f9d9ccdd7d8a2d754f0e0ae84b2a4ab7eb627c1da01950af2bafb271d",
       "Circuits.C001269": "3528f4bd5f50a10eb9413bf5a89cbd17ab0776d6423e0d096fb612126dd8974a",
       "Circuits.C010149": "1968cbce73f572660b99595d11cceeecde33dfdfc2b24529750199894031f0e0",
+      "Circuits.C012534": "e3ac08d300d1fe37f5e1d21595ae739904bd0abd49b9214b30e6182508930427",
+      "Circuits.C012597": "202e42f063f609326277b3cb2991fe2d57a456b2595532796451f27796869edf",
       "Circuits.Support": "bc5b0eb1292f20c3d4cf883c30ca54896d527703c5caa3d41eeba6c2880a940e",
       "Circuits.Support.General": "dc861062d6d4d64f0340af1abc764718505305e704225c86667b8b82a1834a54",
       "Circuits.Support.Hypercomplex": "a48ded04ecb2fd5129093147c727cae6629610ac6b95f862f5fdd5cd6a2f0de7",
@@ -185,7 +189,7 @@
       "sha256": "c458e0b39a1d4a4b19c34a569d3b0424c883bb93dcd77f58ba82abafa39191ab",
       "signature": "Catalogue.CliffordAlgebras.{u_1} (p q : ℕ) (R : Type u_1) [CommRing R] : Type u_1",
       "source": "/-- The Clifford algebra `Cl_{p,q}(R)` of the quadratic form\n`x_1^2 + ⋯ + x_p^2 - x_{p+1}^2 - ⋯ - x_{p+q}^2` over a commutative ring `R`, with the basis of\nblades `e_S` and the product `e_S e_T := (-1)^N(S, T) ε(S ∩ T) e_{S △ T}`. -/\nabbrev CliffordAlgebras (p q : ℕ) (R : Type*) [CommRing R] : Type _ :=\n  StructAlg R (CliffordAlgebras.tensor p q R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CliffordAlgebras.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CliffordAlgebras.lean#L32",
       "used_by": [
         "Catalogue.CliffordAlgebras.basis",
         "Catalogue.CliffordAlgebras.instAlgebra",
@@ -282,7 +286,7 @@
       "sha256": "d4feeb4474f8c97d0e46d6be7f0c306478962a6d7810a1d39dfc2a993d91af83",
       "signature": "Catalogue.CliffordAlgebras.basis.{u_1} (p q : ℕ) (R : Type u_1) [CommRing R] :\n  Module.Basis (Fin (2 ^ (p + q))) R (Catalogue.CliffordAlgebras p q R)",
       "source": "/-- The basis of blades `e_S` of `Cl_{p,q}(R)`, where `e_S` has the index `∑ s ∈ S, 2^(s-1)`. -/\nnoncomputable def CliffordAlgebras.basis (p q : ℕ) (R : Type*) [CommRing R] :\n    Basis (Fin (2 ^ (p + q))) R (CliffordAlgebras p q R) :=\n  StructAlg.basis",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CliffordAlgebras.lean#L38",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CliffordAlgebras.lean#L38",
       "used_by": [
         "Catalogue.cliffordInverse"
       ],
@@ -455,7 +459,7 @@
       "sha256": "063134241d417eacacf3740a2eae5b4dae2a124d937cce7f0f45f7bf4aab4c79",
       "signature": "Catalogue.CliffordAlgebras.instAlgebra.{u_1} (p q : ℕ) (R : Type u_1) [CommRing R] :\n  Algebra R (Catalogue.CliffordAlgebras p q R)",
       "source": "/-- `Cl_{p,q}(R)` is an associative unital `R`-algebra. -/\nnoncomputable instance CliffordAlgebras.instAlgebra (p q : ℕ) (R : Type*) [CommRing R] :\n    Algebra R (CliffordAlgebras p q R) :=\n  Algebra.ofModule smul_mul_assoc mul_smul_comm",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CliffordAlgebras.lean#L114",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CliffordAlgebras.lean#L114",
       "used_by": [
         "Catalogue.cliffordInverse"
       ],
@@ -595,7 +599,7 @@
       "sha256": "8d98dece5f94d7bff6a52d1d754f4db03e422b573e0e2525a26c994271241747",
       "signature": "Catalogue.CliffordAlgebras.instRing.{u_1} (p q : ℕ) (R : Type u_1) [CommRing R] :\n  Ring (Catalogue.CliffordAlgebras p q R)",
       "source": "/-- `Cl_{p,q}(R)` is an associative ring with identity `e_∅`. -/\nnoncomputable instance CliffordAlgebras.instRing (p q : ℕ) (R : Type*) [CommRing R] :\n    Ring (CliffordAlgebras p q R) :=\n  StructAlg.ring (StructAlg.basis ⟨0, Nat.two_pow_pos _⟩)\n    (StructAlg.basis_mul_of_tensor CliffordAlgebras.tensor_zero_left)\n    (StructAlg.mul_basis_of_tensor CliffordAlgebras.tensor_zero_right)\n    (StructAlg.mul_assoc_of_tensor CliffordAlgebras.tensor_assoc)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CliffordAlgebras.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CliffordAlgebras.lean#L106",
       "used_by": [
         "Catalogue.CliffordAlgebras.instAlgebra",
         "Catalogue.cliffordInverse"
@@ -832,7 +836,7 @@
       "sha256": "c05b9d6e6d1b8b9503446211f9c7a2b6d6b3768895a0eaf12e692420587e1ac5",
       "signature": "Catalogue.CliffordAlgebras.sign.{u_1} (p q : ℕ) (R : Type u_1) [CommRing R] (a b : ℕ) : R",
       "source": "/-- The sign `(-1)^N(S, T) ε(S ∩ T)` of the product `e_S e_T`, where `S` and `T` are the sets of\nbinary digits of `a` and `b` (digit `s` standing for the generator `e_{s+1}`): `N(S, T)` counts\nthe pairs `(s, t) ∈ S × T` with `s > t`, and `ε(S ∩ T)` is `-1` raised to the number of elements\nof `S ∩ T` whose generators square to `-1`, the digits `s ≥ p`. -/\ndef CliffordAlgebras.sign (p q : ℕ) (R : Type*) [CommRing R] (a b : ℕ) : R :=\n  (-1) ^ (univ.filter fun st : Fin (p + q) × Fin (p + q) =>\n      st.2 < st.1 ∧ a.testBit st.1 ∧ b.testBit st.2).card *\n    (-1) ^ (univ.filter fun s : Fin (p + q) => p ≤ (s : ℕ) ∧ a.testBit s ∧ b.testBit s).card",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CliffordAlgebras.lean#L16",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CliffordAlgebras.lean#L16",
       "used_by": [
         "Catalogue.CliffordAlgebras.tensor"
       ],
@@ -951,7 +955,7 @@
       "sha256": "29f6c6b345fd30833f17eb3c647049bcc9b5fc72ac108cbfbf9f4d02e062deb8",
       "signature": "Catalogue.CliffordAlgebras.tensor.{u_1} (p q : ℕ) (R : Type u_1) [CommRing R] :\n  OpenTanuki.Tensor (2 ^ (p + q)) (2 ^ (p + q)) (2 ^ (p + q)) R",
       "source": "/-- The structure constants of `Cl_{p,q}(R)` in the basis of blades:\n`e_S e_T := (-1)^N(S, T) ε(S ∩ T) e_{S △ T}`, where the index of `S △ T` is the exclusive or of\nthe indices of `S` and `T`. -/\ndef CliffordAlgebras.tensor (p q : ℕ) (R : Type*) [CommRing R] :\n    Tensor (2 ^ (p + q)) (2 ^ (p + q)) (2 ^ (p + q)) R :=\n  fun a b c => if (a : ℕ) ^^^ (b : ℕ) = c then CliffordAlgebras.sign p q R a b else 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/CliffordAlgebras.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/CliffordAlgebras.lean#L25",
       "used_by": [
         "Catalogue.CliffordAlgebras",
         "Catalogue.CliffordAlgebras.basis",
@@ -984,7 +988,7 @@
       "sha256": "118e16c17b453352102798b61d683ca84d49c0f6f2acea4767c3e9617624ecf6",
       "signature": "Catalogue.StructAlg.{u_1} (R : Type u_1) {d : ℕ} (_T : OpenTanuki.Tensor d d d R) : Type u_1",
       "source": "/-- The algebra on `Fin d → R` whose product is given by the structure tensor `T`, so that\n`(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ndef StructAlg (R : Type*) {d : ℕ} (_T : Tensor d d d R) : Type _ := Fin d → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L32",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L32",
       "used_by": [
         "Catalogue.CliffordAlgebras",
         "Catalogue.CliffordAlgebras.instRing",
@@ -1057,7 +1061,7 @@
       "sha256": "ca4ff0f6b3a21d769c47748d64f304c8a78e384dcea39db61807f2a2207b3b92",
       "signature": "Catalogue.StructAlg.basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Module.Basis (Fin d) R (Catalogue.StructAlg R T)",
       "source": "/-- The standard basis of `StructAlg R T`, whose `i`-th element has coordinate `1` at `i` and\n`0` elsewhere. -/\nnoncomputable def basis : Basis (Fin d) R (StructAlg R T) := Basis.ofEquivFun equivFun",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L115",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L115",
       "used_by": [
         "Catalogue.CliffordAlgebras.basis",
         "Catalogue.CliffordAlgebras.instRing"
@@ -1147,7 +1151,7 @@
       "sha256": "b4800eb961c22527b15aae9c53522a5af780325d5fdda23a4a5623089fd750e0",
       "signature": "Catalogue.StructAlg.equivFun.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Catalogue.StructAlg R T ≃ₗ[R] Fin d → R",
       "source": "/-- The coordinates of an element, a linear equivalence with `Fin d → R`. -/\ndef equivFun : StructAlg R T ≃ₗ[R] (Fin d → R) := LinearEquiv.refl R (Fin d → R)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L106",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L106",
       "used_by": [
         "Catalogue.StructAlg.basis"
       ],
@@ -1375,7 +1379,7 @@
       "sha256": "6589669fe8758e7bf355e7b360b2300a862c483604bdb1359481b1724dd45e5f",
       "signature": "Catalogue.StructAlg.instAddCommGroup.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  AddCommGroup (Catalogue.StructAlg R T)",
       "source": "/-- The addition of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : AddCommGroup (StructAlg R T) := inferInstanceAs (AddCommGroup (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L40",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L40",
       "used_by": [
         "Catalogue.StructAlg.instModule",
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
@@ -1590,7 +1594,7 @@
       "sha256": "f40b3c2612e4902340bdcca92fb4f1bf4b502ca2e94d587e88ec2c878dc424c6",
       "signature": "Catalogue.StructAlg.instModule.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  _root_.Module R (Catalogue.StructAlg R T)",
       "source": "/-- The scalar multiplication of `StructAlg R T` is that of `Fin d → R`. -/\ninstance : Module R (StructAlg R T) := inferInstanceAs (Module R (Fin d → R))",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L43",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L43",
       "used_by": [
         "Catalogue.CliffordAlgebras.basis",
         "Catalogue.CliffordAlgebras.instAlgebra",
@@ -1633,7 +1637,7 @@
       "sha256": "6fead6fb27decf8edecec7a91fb0faab93243f195bfa135a3096a5e7a0d9b455",
       "signature": "Catalogue.StructAlg.instMul.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  Mul (Catalogue.StructAlg R T)",
       "source": "/-- The product of `StructAlg R T`, `(x * y) k = ∑ i j, T i j k * x i * y j`. -/\ninstance : Mul (StructAlg R T) := ⟨fun x y => T.eval x y⟩",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L46",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L46",
       "used_by": [
         "Catalogue.CliffordAlgebras.instRing",
         "Catalogue.StructAlg.instNonUnitalNonAssocRing",
@@ -1698,7 +1702,7 @@
       "sha256": "22f10c98fa25544f14ff0450ee94c9e6f2571d60a9252a20ac8ab0d97748b813",
       "signature": "Catalogue.StructAlg.instNonUnitalNonAssocRing.{u_1} {R : Type u_1} [CommRing R] {d : ℕ}\n  {T : OpenTanuki.Tensor d d d R} : NonUnitalNonAssocRing (Catalogue.StructAlg R T)",
       "source": "/-- The product given by a structure tensor is distributive, which makes `StructAlg R T` a\nnonunital, nonassociative ring. -/\ninstance : NonUnitalNonAssocRing (StructAlg R T) :=\n  { (inferInstance : AddCommGroup (StructAlg R T)) with\n    mul := (· * ·)\n    left_distrib := mul_add'\n    right_distrib := add_mul'\n    zero_mul := zero_mul'\n    mul_zero := mul_zero' }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L84",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L84",
       "used_by": [
         "Catalogue.CliffordAlgebras.basis",
         "Catalogue.CliffordAlgebras.instRing",
@@ -1962,7 +1966,7 @@
       "sha256": "fd4af60d47e77ef702d4334838986f14fe1f6e0d13ff2d151470fc452f99ec02",
       "signature": "Catalogue.StructAlg.ring.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (e : Catalogue.StructAlg R T) (one_mul : ∀ (x : Catalogue.StructAlg R T), e * x = x)\n  (mul_one : ∀ (x : Catalogue.StructAlg R T), x * e = x)\n  (mul_assoc : ∀ (x y z : Catalogue.StructAlg R T), x * y * z = x * (y * z)) : Ring (Catalogue.StructAlg R T)",
       "source": "/-- The ring structure on `StructAlg R T` for an associative product with a two-sided\nidentity `e`. -/\nabbrev ring (e : StructAlg R T) (one_mul : ∀ x : StructAlg R T, e * x = x)\n    (mul_one : ∀ x : StructAlg R T, x * e = x)\n    (mul_assoc : ∀ x y z : StructAlg R T, x * y * z = x * (y * z)) : Ring (StructAlg R T) :=\n  { (inferInstance : NonUnitalNonAssocRing (StructAlg R T)) with\n    one := e\n    one_mul := one_mul\n    mul_one := mul_one\n    mul_assoc := mul_assoc }",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L189",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L189",
       "used_by": [
         "Catalogue.CliffordAlgebras.instRing"
       ],
@@ -2042,11 +2046,13 @@
       "sha256": "031eee2781cc838ed12c6188549c1b89ee78f8fc7b188e369ca1c2c0d1cee4c9",
       "signature": "Catalogue.cliffordInverse.{u_1} (p q : ℕ) (F : Type u_1) [Field F] :\n  Fin (2 ^ (p + q)) → OpenTanuki.StraightLine.Division.RatFun (2 ^ (p + q)) F",
       "source": "/-- The inverse `x⁻¹ := L_x⁻¹ u` in `Cl_{p,q}(F)` over a field `F`, where `L_x` is the matrix of\nleft multiplication by `x` in the basis of blades and `u` the coordinate vector of `1`: its\ncoordinates as rational functions of the coordinates of `x`. -/\nnoncomputable def cliffordInverse (p q : ℕ) (F : Type*) [Field F] :\n    Fin (2 ^ (p + q)) → StraightLine.Division.RatFun (2 ^ (p + q)) F :=\n  inverseRational (CliffordAlgebras.basis p q F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Maps/CliffordInverse.lean#L9",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Maps/CliffordInverse.lean#L9",
       "used_by": [
         "Circuits.C000469.correct",
         "Circuits.C001269.correct",
-        "Circuits.C010149.correct"
+        "Circuits.C010149.correct",
+        "Circuits.C012534.correct",
+        "Circuits.C012597.correct"
       ],
       "uses": [
         "Catalogue.CliffordAlgebras",
@@ -2402,7 +2408,7 @@
       "sha256": "c1b7cb086172f8caa53da466b19a08347f0f3d2ae6ec95491cc68dade5c29364",
       "signature": "Catalogue.inverseRational.{u_1, u_2} {F : Type u_1} {A : Type u_2} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n  (b : Module.Basis (Fin d) F A) : Fin d → OpenTanuki.StraightLine.Division.RatFun d F",
       "source": "/-- The coordinates of the inverse of the generic element `x = ∑ i, x i • b i` of a unital\nalgebra `A` with basis `b`, as rational functions of `x 0, …, x (d - 1)`: the solution `y` of\n`x * y = 1`, given by the inverse of the matrix of multiplication by `x` applied to the\ncoordinates of `1`. -/\nnoncomputable def inverseRational {F A : Type*} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n    (b : Basis (Fin d) F A) : Fin d → StraightLine.Division.RatFun d F :=\n  let M : Matrix (Fin d) (Fin d) (StraightLine.Division.RatFun d F) := Matrix.of fun o j =>\n    ∑ i, algebraMap F _ (structureTensor b i j o) * StraightLine.Division.vars d F i\n  M⁻¹.mulVec fun o => algebraMap F _ (b.repr 1 o)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L279",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L279",
       "used_by": [
         "Catalogue.cliffordInverse"
       ],
@@ -2525,7 +2531,7 @@
       "sha256": "e03ba2198a55f6d1db3ed3bd19c5e424bd28470db8cfe7d5a2d778c0e17b46af",
       "signature": "Circuits.C000469.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C000469.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.cliffordInverse 0 2 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `cliffordInverse 0 2 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = cliffordInverse 0 2 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000469.lean#L119",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000469.lean#L119",
       "used_by": [],
       "uses": [
         "Catalogue.cliffordInverse",
@@ -2699,7 +2705,7 @@
       "sha256": "0f597d4e723127c694e2b931d32fe888acab646852d307cdcd78cfc56c3c0459",
       "signature": "Circuits.C000469.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, `a1`, `a2`, and\n`a3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `o0`, `o1`, `o2`, and `o3`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let m_a3_a3 := a3 * a3\n  let m_a2_a2 := a2 * a2\n  let m_a1_a1 := a1 * a1\n  let m_a0_a0 := a0 * a0\n  let den0 := m_a3_a3 + m_a2_a2 + m_a1_a1 + m_a0_a0\n  let inv0 := 1 / den0\n  let o0 := a0 * inv0\n  let o1 := -(a1 * inv0)\n  let o2 := -(a2 * inv0)\n  let o3 := -(a3 * inv0)\n  ![o0, o1, o2, o3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000469.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000469.lean#L28",
       "used_by": [
         "Circuits.C000469.correct"
       ],
@@ -2818,7 +2824,7 @@
       "sha256": "808e7969207937f233ddbe7a848f7c68e080e97b35c7d12e070ab61f93da6052",
       "signature": "Circuits.C001269.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C001269.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.cliffordInverse 0 2 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `cliffordInverse 0 2 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = cliffordInverse 0 2 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001269.lean#L129",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001269.lean#L129",
       "used_by": [],
       "uses": [
         "Catalogue.cliffordInverse",
@@ -2976,7 +2982,7 @@
       "sha256": "095aba5f0b1687c08ce73e95a0f13f70bdc0559bef49154860b335dd0609ada5",
       "signature": "Circuits.C001269.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, `a1`, `a2`, and\n`a3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `r0`, `r1`, `r2`, and `r3`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let p0 := a0 * a0\n  let p1 := a1 * a1\n  let p2 := a2 * a2\n  let p3 := a3 * a3\n  let n0 := p0 + p1 + p2 + p3\n  let r0 := a0 / n0\n  let v1 := a1 / n0\n  let v2 := a2 / n0\n  let v3 := a3 / n0\n  let r1 := -v1\n  let r2 := -v2\n  let r3 := -v3\n  ![r0, r1, r2, r3]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001269.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001269.lean#L28",
       "used_by": [
         "Circuits.C001269.correct"
       ],
@@ -3095,7 +3101,7 @@
       "sha256": "37ef6ed16f531327780d5b43fb1cb321beb157eed3e32685bcff00887822048d",
       "signature": "Circuits.C010149.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 4) :\n  Circuits.C010149.program (OpenTanuki.StraightLine.Division.RatFun 4 R) (OpenTanuki.StraightLine.Division.vars 4 R) k =\n    Catalogue.cliffordInverse 0 2 R k",
       "source": "/-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 4 R` of the field\n`RatFun 4 R` of rational functions is the rational function `cliffordInverse 0 2 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 4) :\n    program (RatFun 4 R) (vars 4 R) k = cliffordInverse 0 2 R k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C010149.lean#L131",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C010149.lean#L131",
       "used_by": [],
       "uses": [
         "Catalogue.cliffordInverse",
@@ -3261,9 +3267,659 @@
       "sha256": "96b4cc74839a77dd797963e8c319054a49c74662d08a4c17c5e9cf0e86e0f946",
       "signature": "Circuits.C010149.program.{u_1} (R : Type u_1) [Field R] (x : Fin 4 → R) : Fin 4 → R",
       "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `x0`, `x1`, `x2`, and\n`x3` are the entries of `x`. Each further `let` is one line of the circuit file, and the result\nlists the outputs `w7`, `w8`, `w9`, and `w10`. -/\ndef program (R : Type*) [Field R] (x : Fin 4 → R) : Fin 4 → R :=\n  let x0 := x 0\n  let x1 := x 1\n  let x2 := x 2\n  let x3 := x 3\n  let w0 := 2 * x0\n  let w1 := x0 - w0\n  let w2 := x0 * w1\n  let w3 := x1 * x1\n  let w4 := x2 * x2\n  let w5 := x3 * x3\n  let w6 := w2 - w3 - w4 - w5\n  let w7 := w1 / w6\n  let w8 := x1 / w6\n  let w9 := x2 / w6\n  let w10 := x3 / w6\n  ![w7, w8, w9, w10]",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C010149.lean#L28",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C010149.lean#L28",
       "used_by": [
         "Circuits.C010149.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C012534.correct": {
+      "display_name": "Circuits.C012534.correct",
+      "doc": "Output `k` of `program` over every field at the generic point `vars 16 R` of the field\n`RatFun 16 R` of rational functions is the rational function `cliffordInverse 0 4 R k`. ",
+      "external": [
+        {
+          "name": "AddCancelMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toAddCancelMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 2692,
+      "module": "Circuits.C012534",
+      "name": "Circuits.C012534.correct",
+      "private": false,
+      "sha256": "207a17f256e40d891ea3bc1d0ef46ccf64873ad38baf68c7158c30443b7e19b5",
+      "signature": "Circuits.C012534.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 16) :\n  Circuits.C012534.program (OpenTanuki.StraightLine.Division.RatFun 16 R) (OpenTanuki.StraightLine.Division.vars 16 R)\n      k =\n    Catalogue.cliffordInverse 0 4 R k",
+      "source": "/-- Output `k` of `program` over every field at the generic point `vars 16 R` of the field\n`RatFun 16 R` of rational functions is the rational function `cliffordInverse 0 4 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 16) :\n    program (RatFun 16 R) (vars 16 R) k = cliffordInverse 0 4 R k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012534.lean#L2692",
+      "used_by": [],
+      "uses": [
+        "Catalogue.cliffordInverse",
+        "Circuits.C012534.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
+      ]
+    },
+    "Circuits.C012534.program": {
+      "display_name": "Circuits.C012534.program",
+      "doc": "The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a15` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`p555`, ..., `p921`. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 31,
+      "module": "Circuits.C012534",
+      "name": "Circuits.C012534.program",
+      "private": false,
+      "sha256": "75a6731e2350a324689248e70017634e0c3f35accec35f82de51901967b675db",
+      "signature": "Circuits.C012534.program.{u_1} (R : Type u_1) [Field R] (x : Fin 16 → R) : Fin 16 → R",
+      "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a15` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`p555`, ..., `p921`. -/\ndef program (R : Type*) [Field R] (x : Fin 16 → R) : Fin 16 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let a8 := x 8\n  let a9 := x 9\n  let a10 := x 10\n  let a11 := x 11\n  let a12 := x 12\n  let a13 := x 13\n  let a14 := x 14\n  let a15 := x 15\n  let p0 := a0 * a0\n  let p1 := p0 * a0\n  let p2 := p1 * a0\n  let p3 := p0 * a1\n  let p4 := p3 * a1\n  let p5 := p0 * a2\n  let p6 := p5 * a2\n  let p7 := p0 * a3\n  let p8 := p7 * a3\n  let p9 := p0 * a4\n  let p10 := p9 * a4\n  let p11 := p0 * a5\n  let p12 := p11 * a5\n  let p13 := p0 * a6\n  let p14 := p13 * a6\n  let p15 := p0 * a7\n  let p16 := p15 * a7\n  let p17 := p0 * a8\n  let p18 := p17 * a8\n  let p19 := p0 * a9\n  let p20 := p19 * a9\n  let p21 := p0 * a10\n  let p22 := p21 * a10\n  let p23 := p0 * a11\n  let p24 := p23 * a11\n  let p25 := p0 * a12\n  let p26 := p25 * a12\n  let p27 := p0 * a13\n  let p28 := p27 * a13\n  let p29 := p0 * a14\n  let p30 := p29 * a14\n  let p31 := p0 * a15\n  let p32 := p31 * a15\n  let p33 := a0 * a1\n  let p34 := p33 * a6\n  let p35 := p34 * a7\n  let s36 := 4 * p35\n  let p37 := p33 * a10\n  let p38 := p37 * a11\n  let s39 := 4 * p38\n  let p40 := p33 * a12\n  let p41 := p40 * a13\n  let s42 := 4 * p41\n  let p43 := a0 * a2\n  let p44 := p43 * a5\n  let p45 := p44 * a7\n  let s46 := 4 * p45\n  let p47 := p43 * a9\n  let p48 := p47 * a11\n  let s49 := 4 * p48\n  let p50 := p43 * a12\n  let p51 := p50 * a14\n  let s52 := 4 * p51\n  let p53 := a0 * a3\n  let p54 := p53 * a4\n  let p55 := p54 * a7\n  let s56 := 4 * p55\n  let p57 := p53 * a8\n  let p58 := p57 * a11\n  let s59 := 4 * p58\n  let p60 := p53 * a12\n  let p61 := p60 * a15\n  let s62 := 4 * p61\n  let p63 := a0 * a4\n  let p64 := p63 * a9\n  let p65 := p64 * a13\n  let s66 := 4 * p65\n  let p67 := p63 * a10\n  let p68 := p67 * a14\n  let s69 := 4 * p68\n  let p70 := a0 * a5\n  let p71 := p70 * a8\n  let p72 := p71 * a13\n  let s73 := 4 * p72\n  let p74 := p70 * a10\n  let p75 := p74 * a15\n  let s76 := 4 * p75\n  let p77 := a0 * a6\n  let p78 := p77 * a8\n  let p79 := p78 * a14\n  let s80 := 4 * p79\n  let p81 := p77 * a9\n  let p82 := p81 * a15\n  let s83 := 4 * p82\n  let p84 := a1 * a1\n  let p85 := p84 * a1\n  let p86 := p85 * a1\n  let p87 := p84 * a2\n  let p88 := p87 * a2\n  let p89 := p84 * a3\n  let p90 := p89 * a3\n  let p91 := p84 * a4\n  let p92 := p91 * a4\n  let p93 := p84 * a5\n  let p94 := p93 * a5\n  let p95 := p84 * a6\n  let p96 := p95 * a6\n  let p97 := p84 * a7\n  let p98 := p97 * a7\n  let p99 := p84 * a8\n  let p100 := p99 * a8\n  let p101 := p84 * a9\n  let p102 := p101 * a9\n  let p103 := p84 * a10\n  let p104 := p103 * a10\n  let p105 := p84 * a11\n  let p106 := p105 * a11\n  let p107 := p84 * a12\n  let p108 := p107 * a12\n  let p109 := p84 * a13\n  let p110 := p109 * a13\n  let p111 := p84 * a14\n  let p112 := p111 * a14\n  let p113 := p84 * a15\n  let p114 := p113 * a15\n  let p115 := a1 * a2\n  let p116 := p115 * a5\n  let p117 := p116 * a6\n  let s118 := 4 * p117\n  let p119 := p115 * a9\n  let p120 := p119 * a10\n  let s121 := 4 * p120\n  let p122 := p115 * a13\n  let p123 := p122 * a14\n  let s124 := 4 * p123\n  let p125 := a1 * a3\n  let p126 := p125 * a4\n  let p127 := p126 * a6\n  let s128 := 4 * p127\n  let p129 := p125 * a8\n  let p130 := p129 * a10\n  let s131 := 4 * p130\n  let p132 := p125 * a13\n  let p133 := p132 * a15\n  let s134 := 4 * p133\n  let p135 := a1 * a4\n  let p136 := p135 * a9\n  let p137 := p136 * a12\n  let s138 := 4 * p137\n  let p139 := p135 * a11\n  let p140 := p139 * a14\n  let s141 := 4 * p140\n  let p142 := a1 * a5\n  let p143 := p142 * a8\n  let p144 := p143 * a12\n  let s145 := 4 * p144\n  let p146 := p142 * a11\n  let p147 := p146 * a15\n  let s148 := 4 * p147\n  let p149 := a1 * a7\n  let p150 := p149 * a8\n  let p151 := p150 * a14\n  let s152 := 4 * p151\n  let p153 := p149 * a9\n  let p154 := p153 * a15\n  let s155 := 4 * p154\n  let p156 := a2 * a2\n  let p157 := p156 * a2\n  let p158 := p157 * a2\n  let p159 := p156 * a3\n  let p160 := p159 * a3\n  let p161 := p156 * a4\n  let p162 := p161 * a4\n  let p163 := p156 * a5\n  let p164 := p163 * a5\n  let p165 := p156 * a6\n  let p166 := p165 * a6\n  let p167 := p156 * a7\n  let p168 := p167 * a7\n  let p169 := p156 * a8\n  let p170 := p169 * a8\n  let p171 := p156 * a9\n  let p172 := p171 * a9\n  let p173 := p156 * a10\n  let p174 := p173 * a10\n  let p175 := p156 * a11\n  let p176 := p175 * a11\n  let p177 := p156 * a12\n  let p178 := p177 * a12\n  let p179 := p156 * a13\n  let p180 := p179 * a13\n  let p181 := p156 * a14\n  let p182 := p181 * a14\n  let p183 := p156 * a15\n  let p184 := p183 * a15\n  let p185 := a2 * a3\n  let p186 := p185 * a4\n  let p187 := p186 * a5\n  let s188 := 4 * p187\n  let p189 := p185 * a8\n  let p190 := p189 * a9\n  let s191 := 4 * p190\n  let p192 := p185 * a14\n  let p193 := p192 * a15\n  let s194 := 4 * p193\n  let p195 := a2 * a4\n  let p196 := p195 * a10\n  let p197 := p196 * a12\n  let s198 := 4 * p197\n  let p199 := p195 * a11\n  let p200 := p199 * a13\n  let s201 := 4 * p200\n  let p202 := a2 * a6\n  let p203 := p202 * a8\n  let p204 := p203 * a12\n  let s205 := 4 * p204\n  let p206 := p202 * a11\n  let p207 := p206 * a15\n  let s208 := 4 * p207\n  let p209 := a2 * a7\n  let p210 := p209 * a8\n  let p211 := p210 * a13\n  let s212 := 4 * p211\n  let p213 := p209 * a10\n  let p214 := p213 * a15\n  let s215 := 4 * p214\n  let p216 := a3 * a3\n  let p217 := p216 * a3\n  let p218 := p217 * a3\n  let p219 := p216 * a4\n  let p220 := p219 * a4\n  let p221 := p216 * a5\n  let p222 := p221 * a5\n  let p223 := p216 * a6\n  let p224 := p223 * a6\n  let p225 := p216 * a7\n  let p226 := p225 * a7\n  let p227 := p216 * a8\n  let p228 := p227 * a8\n  let p229 := p216 * a9\n  let p230 := p229 * a9\n  let p231 := p216 * a10\n  let p232 := p231 * a10\n  let p233 := p216 * a11\n  let p234 := p233 * a11\n  let p235 := p216 * a12\n  let p236 := p235 * a12\n  let p237 := p216 * a13\n  let p238 := p237 * a13\n  let p239 := p216 * a14\n  let p240 := p239 * a14\n  let p241 := p216 * a15\n  let p242 := p241 * a15\n  let p243 := a3 * a5\n  let p244 := p243 * a10\n  let p245 := p244 * a12\n  let s246 := 4 * p245\n  let p247 := p243 * a11\n  let p248 := p247 * a13\n  let s249 := 4 * p248\n  let p250 := a3 * a6\n  let p251 := p250 * a9\n  let p252 := p251 * a12\n  let s253 := 4 * p252\n  let p254 := p250 * a11\n  let p255 := p254 * a14\n  let s256 := 4 * p255\n  let p257 := a3 * a7\n  let p258 := p257 * a9\n  let p259 := p258 * a13\n  let s260 := 4 * p259\n  let p261 := p257 * a10\n  let p262 := p261 * a14\n  let s263 := 4 * p262\n  let p264 := a4 * a4\n  let p265 := p264 * a4\n  let p266 := p265 * a4\n  let p267 := p264 * a5\n  let p268 := p267 * a5\n  let p269 := p264 * a6\n  let p270 := p269 * a6\n  let p271 := p264 * a7\n  let p272 := p271 * a7\n  let p273 := p264 * a8\n  let p274 := p273 * a8\n  let p275 := p264 * a9\n  let p276 := p275 * a9\n  let p277 := p264 * a10\n  let p278 := p277 * a10\n  let p279 := p264 * a11\n  let p280 := p279 * a11\n  let p281 := p264 * a12\n  let p282 := p281 * a12\n  let p283 := p264 * a13\n  let p284 := p283 * a13\n  let p285 := p264 * a14\n  let p286 := p285 * a14\n  let p287 := p264 * a15\n  let p288 := p287 * a15\n  let p289 := a4 * a5\n  let p290 := p289 * a8\n  let p291 := p290 * a9\n  let s292 := 4 * p291\n  let p293 := p289 * a14\n  let p294 := p293 * a15\n  let s295 := 4 * p294\n  let p296 := a4 * a6\n  let p297 := p296 * a8\n  let p298 := p297 * a10\n  let s299 := 4 * p298\n  let p300 := p296 * a13\n  let p301 := p300 * a15\n  let s302 := 4 * p301\n  let p303 := a4 * a7\n  let p304 := p303 * a8\n  let p305 := p304 * a11\n  let s306 := 4 * p305\n  let p307 := p303 * a12\n  let p308 := p307 * a15\n  let s309 := 4 * p308\n  let p310 := a5 * a5\n  let p311 := p310 * a5\n  let p312 := p311 * a5\n  let p313 := p310 * a6\n  let p314 := p313 * a6\n  let p315 := p310 * a7\n  let p316 := p315 * a7\n  let p317 := p310 * a8\n  let p318 := p317 * a8\n  let p319 := p310 * a9\n  let p320 := p319 * a9\n  let p321 := p310 * a10\n  let p322 := p321 * a10\n  let p323 := p310 * a11\n  let p324 := p323 * a11\n  let p325 := p310 * a12\n  let p326 := p325 * a12\n  let p327 := p310 * a13\n  let p328 := p327 * a13\n  let p329 := p310 * a14\n  let p330 := p329 * a14\n  let p331 := p310 * a15\n  let p332 := p331 * a15\n  let p333 := a5 * a6\n  let p334 := p333 * a9\n  let p335 := p334 * a10\n  let s336 := 4 * p335\n  let p337 := p333 * a13\n  let p338 := p337 * a14\n  let s339 := 4 * p338\n  let p340 := a5 * a7\n  let p341 := p340 * a9\n  let p342 := p341 * a11\n  let s343 := 4 * p342\n  let p344 := p340 * a12\n  let p345 := p344 * a14\n  let s346 := 4 * p345\n  let p347 := a6 * a6\n  let p348 := p347 * a6\n  let p349 := p348 * a6\n  let p350 := p347 * a7\n  let p351 := p350 * a7\n  let p352 := p347 * a8\n  let p353 := p352 * a8\n  let p354 := p347 * a9\n  let p355 := p354 * a9\n  let p356 := p347 * a10\n  let p357 := p356 * a10\n  let p358 := p347 * a11\n  let p359 := p358 * a11\n  let p360 := p347 * a12\n  let p361 := p360 * a12\n  let p362 := p347 * a13\n  let p363 := p362 * a13\n  let p364 := p347 * a14\n  let p365 := p364 * a14\n  let p366 := p347 * a15\n  let p367 := p366 * a15\n  let p368 := a6 * a7\n  let p369 := p368 * a10\n  let p370 := p369 * a11\n  let s371 := 4 * p370\n  let p372 := p368 * a12\n  let p373 := p372 * a13\n  let s374 := 4 * p373\n  let p375 := a7 * a7\n  let p376 := p375 * a7\n  let p377 := p376 * a7\n  let p378 := p375 * a8\n  let p379 := p378 * a8\n  let p380 := p375 * a9\n  let p381 := p380 * a9\n  let p382 := p375 * a10\n  let p383 := p382 * a10\n  let p384 := p375 * a11\n  let p385 := p384 * a11\n  let p386 := p375 * a12\n  let p387 := p386 * a12\n  let p388 := p375 * a13\n  let p389 := p388 * a13\n  let p390 := p375 * a14\n  let p391 := p390 * a14\n  let p392 := p375 * a15\n  let p393 := p392 * a15\n  let p394 := a8 * a8\n  let p395 := p394 * a8\n  let p396 := p395 * a8\n  let p397 := p394 * a9\n  let p398 := p397 * a9\n  let p399 := p394 * a10\n  let p400 := p399 * a10\n  let p401 := p394 * a11\n  let p402 := p401 * a11\n  let p403 := p394 * a12\n  let p404 := p403 * a12\n  let p405 := p394 * a13\n  let p406 := p405 * a13\n  let p407 := p394 * a14\n  let p408 := p407 * a14\n  let p409 := p394 * a15\n  let p410 := p409 * a15\n  let p411 := a8 * a9\n  let p412 := p411 * a14\n  let p413 := p412 * a15\n  let s414 := 4 * p413\n  let p415 := a8 * a10\n  let p416 := p415 * a13\n  let p417 := p416 * a15\n  let s418 := 4 * p417\n  let p419 := a8 * a11\n  let p420 := p419 * a12\n  let p421 := p420 * a15\n  let s422 := 4 * p421\n  let p423 := a9 * a9\n  let p424 := p423 * a9\n  let p425 := p424 * a9\n  let p426 := p423 * a10\n  let p427 := p426 * a10\n  let p428 := p423 * a11\n  let p429 := p428 * a11\n  let p430 := p423 * a12\n  let p431 := p430 * a12\n  let p432 := p423 * a13\n  let p433 := p432 * a13\n  let p434 := p423 * a14\n  let p435 := p434 * a14\n  let p436 := p423 * a15\n  let p437 := p436 * a15\n  let p438 := a9 * a10\n  let p439 := p438 * a13\n  let p440 := p439 * a14\n  let s441 := 4 * p440\n  let p442 := a9 * a11\n  let p443 := p442 * a12\n  let p444 := p443 * a14\n  let s445 := 4 * p444\n  let p446 := a10 * a10\n  let p447 := p446 * a10\n  let p448 := p447 * a10\n  let p449 := p446 * a11\n  let p450 := p449 * a11\n  let p451 := p446 * a12\n  let p452 := p451 * a12\n  let p453 := p446 * a13\n  let p454 := p453 * a13\n  let p455 := p446 * a14\n  let p456 := p455 * a14\n  let p457 := p446 * a15\n  let p458 := p457 * a15\n  let p459 := a10 * a11\n  let p460 := p459 * a12\n  let p461 := p460 * a13\n  let s462 := 4 * p461\n  let p463 := a11 * a11\n  let p464 := p463 * a11\n  let p465 := p464 * a11\n  let p466 := p463 * a12\n  let p467 := p466 * a12\n  let p468 := p463 * a13\n  let p469 := p468 * a13\n  let p470 := p463 * a14\n  let p471 := p470 * a14\n  let p472 := p463 * a15\n  let p473 := p472 * a15\n  let p474 := a12 * a12\n  let p475 := p474 * a12\n  let p476 := p475 * a12\n  let p477 := p474 * a13\n  let p478 := p477 * a13\n  let p479 := p474 * a14\n  let p480 := p479 * a14\n  let p481 := p474 * a15\n  let p482 := p481 * a15\n  let p483 := a13 * a13\n  let p484 := p483 * a13\n  let p485 := p484 * a13\n  let p486 := p483 * a14\n  let p487 := p486 * a14\n  let p488 := p483 * a15\n  let p489 := p488 * a15\n  let p490 := a14 * a14\n  let p491 := p490 * a14\n  let p492 := p491 * a14\n  let p493 := p490 * a15\n  let p494 := p493 * a15\n  let p495 := a15 * a15\n  let p496 := p495 * a15\n  let p497 := p496 * a15\n  let s498 := p2 + 2 * p4 + 2 * p6 + 2 * p8 + 2 * p10 + 2 * p12 + 2 * p14 - 2 * p16 + 2 * p18 +\n      2 * p20 + 2 * p22 - 2 * p24 + 2 * p26 - 2 * p28 - 2 * p30 - 2 * p32 + 2 * s36 + 2 * s39 +\n      2 * s42 - 2 * s46 - 2 * s49 + 2 * s52 + 2 * s56 + 2 * s59 + 2 * s62 - 2 * s66 - 2 * s69 +\n      2 * s73 - 2 * s76 + 2 * s80 + 2 * s83 + p86 + 2 * p88 + 2 * p90 + 2 * p92 + 2 * p94 -\n      2 * p96 + 2 * p98 + 2 * p100 + 2 * p102 - 2 * p104 + 2 * p106 - 2 * p108 + 2 * p110 -\n      2 * p112 - 2 * p114 + 2 * s118 + 2 * s121 + 2 * s124 - 2 * s128 - 2 * s131 + 2 * s134 +\n      2 * s138 - 2 * s141 - 2 * s145 - 2 * s148 + 2 * s152 + 2 * s155 + p158 + 2 * p160 + 2 * p162 -\n      2 * p164 + 2 * p166 + 2 * p168 + 2 * p170 - 2 * p172 + 2 * p174 + 2 * p176 - 2 * p178 -\n      2 * p180 + 2 * p182 - 2 * p184 + 2 * s188 + 2 * s191 + 2 * s194 + 2 * s198 + 2 * s201 -\n      2 * s205 - 2 * s208 - 2 * s212 + 2 * s215 + p218 - 2 * p220 + 2 * p222 + 2 * p224 + 2 * p226 -\n      2 * p228 + 2 * p230 + 2 * p232 + 2 * p234 - 2 * p236 - 2 * p238 - 2 * p240 + 2 * p242 +\n      2 * s246 + 2 * s249 - 2 * s253 + 2 * s256 - 2 * s260 - 2 * s263 + p266 + 2 * p268 + 2 * p270 +\n      2 * p272 + 2 * p274 - 2 * p276 - 2 * p278 - 2 * p280 + 2 * p282 + 2 * p284 + 2 * p286 -\n      2 * p288 + 2 * s292 + 2 * s295 + 2 * s299 - 2 * s302 + 2 * s306 + 2 * s309 + p312 + 2 * p314 +\n      2 * p316 - 2 * p318 + 2 * p320 - 2 * p322 - 2 * p324 + 2 * p326 + 2 * p328 - 2 * p330 +\n      2 * p332 + 2 * s336 + 2 * s339 + 2 * s343 - 2 * s346 + p349 + 2 * p351 - 2 * p353 - 2 * p355 +\n      2 * p357 - 2 * p359 + 2 * p361 - 2 * p363 + 2 * p365 + 2 * p367 + 2 * s371 + 2 * s374 + p377 -\n      2 * p379 - 2 * p381 - 2 * p383 + 2 * p385 - 2 * p387 + 2 * p389 + 2 * p391 + 2 * p393 + p396 +\n      2 * p398 + 2 * p400 + 2 * p402 + 2 * p404 + 2 * p406 + 2 * p408 - 2 * p410 + 2 * s414 -\n      2 * s418 + 2 * s422 + p425 + 2 * p427 + 2 * p429 + 2 * p431 + 2 * p433 - 2 * p435 + 2 * p437 +\n      2 * s441 - 2 * s445 + p448 + 2 * p450 + 2 * p452 - 2 * p454 + 2 * p456 + 2 * p458 + 2 * s462 +\n      p465 - 2 * p467 + 2 * p469 + 2 * p471 + 2 * p473 + p476 + 2 * p478 + 2 * p480 + 2 * p482 +\n      p485 + 2 * p487 + 2 * p489 + p492 + 2 * p494 + p497\n  let inv499 := 1 / s498\n  let p500 := p33 * a1\n  let p501 := p43 * a2\n  let p502 := p53 * a3\n  let p503 := p63 * a4\n  let p504 := p70 * a5\n  let p505 := p77 * a6\n  let p506 := a0 * a7\n  let p507 := p506 * a7\n  let p508 := a0 * a8\n  let p509 := p508 * a8\n  let p510 := a0 * a9\n  let p511 := p510 * a9\n  let p512 := a0 * a10\n  let p513 := p512 * a10\n  let p514 := a0 * a11\n  let p515 := p514 * a11\n  let p516 := a0 * a12\n  let p517 := p516 * a12\n  let p518 := a0 * a13\n  let p519 := p518 * a13\n  let p520 := a0 * a14\n  let p521 := p520 * a14\n  let p522 := a0 * a15\n  let p523 := p522 * a15\n  let p524 := a1 * a6\n  let p525 := p524 * a7\n  let p526 := a1 * a10\n  let p527 := p526 * a11\n  let p528 := a1 * a12\n  let p529 := p528 * a13\n  let p530 := a2 * a5\n  let p531 := p530 * a7\n  let p532 := a2 * a9\n  let p533 := p532 * a11\n  let p534 := a2 * a12\n  let p535 := p534 * a14\n  let p536 := a3 * a4\n  let p537 := p536 * a7\n  let p538 := a3 * a8\n  let p539 := p538 * a11\n  let p540 := a3 * a12\n  let p541 := p540 * a15\n  let p542 := a4 * a9\n  let p543 := p542 * a13\n  let p544 := a4 * a10\n  let p545 := p544 * a14\n  let p546 := a5 * a8\n  let p547 := p546 * a13\n  let p548 := a5 * a10\n  let p549 := p548 * a15\n  let p550 := a6 * a8\n  let p551 := p550 * a14\n  let p552 := a6 * a9\n  let p553 := p552 * a15\n  let s554 := p1 + p500 + p501 + p502 + p503 + p504 + p505 - p507 + p509 + p511 + p513 - p515 +\n      p517 - p519 - p521 - p523 + 2 * p525 + 2 * p527 + 2 * p529 - 2 * p531 - 2 * p533 + 2 * p535 +\n      2 * p537 + 2 * p539 + 2 * p541 - 2 * p543 - 2 * p545 + 2 * p547 - 2 * p549 + 2 * p551 +\n      2 * p553\n  let p555 := s554 * inv499\n  let p556 := p77 * a7\n  let p557 := p512 * a11\n  let p558 := p516 * a13\n  let p559 := p115 * a2\n  let p560 := p125 * a3\n  let p561 := p135 * a4\n  let p562 := p142 * a5\n  let p563 := p524 * a6\n  let p564 := p149 * a7\n  let p565 := a1 * a8\n  let p566 := p565 * a8\n  let p567 := a1 * a9\n  let p568 := p567 * a9\n  let p569 := p526 * a10\n  let p570 := a1 * a11\n  let p571 := p570 * a11\n  let p572 := p528 * a12\n  let p573 := a1 * a13\n  let p574 := p573 * a13\n  let p575 := a1 * a14\n  let p576 := p575 * a14\n  let p577 := a1 * a15\n  let p578 := p577 * a15\n  let p579 := p530 * a6\n  let p580 := p532 * a10\n  let p581 := a2 * a13\n  let p582 := p581 * a14\n  let p583 := p536 * a6\n  let p584 := p538 * a10\n  let p585 := a3 * a13\n  let p586 := p585 * a15\n  let p587 := p542 * a12\n  let p588 := a4 * a11\n  let p589 := p588 * a14\n  let p590 := p546 * a12\n  let p591 := a5 * a11\n  let p592 := p591 * a15\n  let p593 := a7 * a8\n  let p594 := p593 * a14\n  let p595 := a7 * a9\n  let p596 := p595 * a15\n  let s597 := -p3 - 2 * p556 - 2 * p557 - 2 * p558 - p85 - p559 - p560 - p561 - p562 + p563 - p564 -\n      p566 - p568 + p569 - p571 + p572 - p574 + p576 + p578 - 2 * p579 - 2 * p580 - 2 * p582 +\n      2 * p583 + 2 * p584 - 2 * p586 - 2 * p587 + 2 * p589 + 2 * p590 + 2 * p592 - 2 * p594 -\n      2 * p596\n  let p598 := s597 * inv499\n  let p599 := p70 * a7\n  let p600 := p510 * a11\n  let p601 := p516 * a14\n  let p602 := p142 * a6\n  let p603 := p567 * a10\n  let p604 := p573 * a14\n  let p605 := p185 * a3\n  let p606 := p195 * a4\n  let p607 := p530 * a5\n  let p608 := p202 * a6\n  let p609 := p209 * a7\n  let p610 := a2 * a8\n  let p611 := p610 * a8\n  let p612 := p532 * a9\n  let p613 := a2 * a10\n  let p614 := p613 * a10\n  let p615 := a2 * a11\n  let p616 := p615 * a11\n  let p617 := p534 * a12\n  let p618 := p581 * a13\n  let p619 := a2 * a14\n  let p620 := p619 * a14\n  let p621 := a2 * a15\n  let p622 := p621 * a15\n  let p623 := p536 * a5\n  let p624 := p538 * a9\n  let p625 := a3 * a14\n  let p626 := p625 * a15\n  let p627 := p544 * a12\n  let p628 := p588 * a13\n  let p629 := p550 * a12\n  let p630 := a6 * a11\n  let p631 := p630 * a15\n  let p632 := p593 * a13\n  let p633 := a7 * a10\n  let p634 := p633 * a15\n  let s635 := -p5 + 2 * p599 + 2 * p600 - 2 * p601 - p87 - 2 * p602 - 2 * p603 - 2 * p604 - p157 -\n      p605 - p606 + p607 - p608 - p609 - p611 + p612 - p614 - p616 + p617 + p618 - p620 + p622 -\n      2 * p623 - 2 * p624 - 2 * p626 - 2 * p627 - 2 * p628 + 2 * p629 + 2 * p631 + 2 * p632 -\n      2 * p634\n  let p636 := s635 * inv499\n  let p637 := p63 * a7\n  let p638 := p508 * a11\n  let p639 := p516 * a15\n  let p640 := p135 * a6\n  let p641 := p565 * a10\n  let p642 := p573 * a15\n  let p643 := p195 * a5\n  let p644 := p610 * a9\n  let p645 := p619 * a15\n  let p646 := p536 * a4\n  let p647 := p243 * a5\n  let p648 := p250 * a6\n  let p649 := p257 * a7\n  let p650 := p538 * a8\n  let p651 := a3 * a9\n  let p652 := p651 * a9\n  let p653 := a3 * a10\n  let p654 := p653 * a10\n  let p655 := a3 * a11\n  let p656 := p655 * a11\n  let p657 := p540 * a12\n  let p658 := p585 * a13\n  let p659 := p625 * a14\n  let p660 := a3 * a15\n  let p661 := p660 * a15\n  let p662 := p548 * a12\n  let p663 := p591 * a13\n  let p664 := p552 * a12\n  let p665 := p630 * a14\n  let p666 := p595 * a13\n  let p667 := p633 * a14\n  let s668 := -p7 - 2 * p637 - 2 * p638 - 2 * p639 - p89 + 2 * p640 + 2 * p641 - 2 * p642 - p159 -\n      2 * p643 - 2 * p644 - 2 * p645 - p217 + p646 - p647 - p648 - p649 + p650 - p652 - p654 -\n      p656 + p657 + p658 + p659 - p661 - 2 * p662 - 2 * p663 + 2 * p664 - 2 * p665 + 2 * p666 +\n      2 * p667\n  let p669 := s668 * inv499\n  let p670 := p53 * a7\n  let p671 := p510 * a13\n  let p672 := p512 * a14\n  let p673 := p125 * a6\n  let p674 := p567 * a12\n  let p675 := p570 * a14\n  let p676 := p185 * a5\n  let p677 := p613 * a12\n  let p678 := p615 * a13\n  let p679 := p289 * a5\n  let p680 := p296 * a6\n  let p681 := p303 * a7\n  let p682 := a4 * a8\n  let p683 := p682 * a8\n  let p684 := p542 * a9\n  let p685 := p544 * a10\n  let p686 := p588 * a11\n  let p687 := a4 * a12\n  let p688 := p687 * a12\n  let p689 := a4 * a13\n  let p690 := p689 * a13\n  let p691 := a4 * a14\n  let p692 := p691 * a14\n  let p693 := a4 * a15\n  let p694 := p693 * a15\n  let p695 := p546 * a9\n  let p696 := a5 * a14\n  let p697 := p696 * a15\n  let p698 := p550 * a10\n  let p699 := a6 * a13\n  let p700 := p699 * a15\n  let p701 := p593 * a11\n  let p702 := a7 * a12\n  let p703 := p702 * a15\n  let s704 := -p9 - 2 * p670 + 2 * p671 + 2 * p672 - p91 + 2 * p673 - 2 * p674 + 2 * p675 - p161 -\n      2 * p676 - 2 * p677 - 2 * p678 + p219 - p265 - p679 - p680 - p681 - p683 + p684 + p685 +\n      p686 - p688 - p690 - p692 + p694 - 2 * p695 - 2 * p697 - 2 * p698 + 2 * p700 - 2 * p701 -\n      2 * p703\n  let p705 := s704 * inv499\n  let p706 := p43 * a7\n  let p707 := p508 * a13\n  let p708 := p512 * a15\n  let p709 := p115 * a6\n  let p710 := p565 * a12\n  let p711 := p570 * a15\n  let p712 := p653 * a12\n  let p713 := p655 * a13\n  let p714 := p682 * a9\n  let p715 := p691 * a15\n  let p716 := p333 * a6\n  let p717 := p340 * a7\n  let p718 := p546 * a8\n  let p719 := a5 * a9\n  let p720 := p719 * a9\n  let p721 := p548 * a10\n  let p722 := p591 * a11\n  let p723 := a5 * a12\n  let p724 := p723 * a12\n  let p725 := a5 * a13\n  let p726 := p725 * a13\n  let p727 := p696 * a14\n  let p728 := a5 * a15\n  let p729 := p728 * a15\n  let p730 := p552 * a10\n  let p731 := p699 * a14\n  let p732 := p595 * a11\n  let p733 := p702 * a14\n  let s734 := -p11 + 2 * p706 - 2 * p707 + 2 * p708 - p93 - 2 * p709 + 2 * p710 + 2 * p711 + p163 -\n      2 * p186 - p221 - 2 * p712 - 2 * p713 - p267 - 2 * p714 - 2 * p715 - p311 - p716 - p717 +\n      p718 - p720 + p721 + p722 - p724 - p726 + p727 - p729 - 2 * p730 - 2 * p731 - 2 * p732 +\n      2 * p733\n  let p735 := s734 * inv499\n  let p736 := p33 * a7\n  let p737 := p508 * a14\n  let p738 := p510 * a15\n  let p739 := p610 * a12\n  let p740 := p615 * a15\n  let p741 := p651 * a12\n  let p742 := p655 * a14\n  let p743 := p682 * a10\n  let p744 := p689 * a15\n  let p745 := p719 * a10\n  let p746 := p725 * a14\n  let p747 := p368 * a7\n  let p748 := p550 * a8\n  let p749 := p552 * a9\n  let p750 := a6 * a10\n  let p751 := p750 * a10\n  let p752 := p630 * a11\n  let p753 := a6 * a12\n  let p754 := p753 * a12\n  let p755 := p699 * a13\n  let p756 := a6 * a14\n  let p757 := p756 * a14\n  let p758 := a6 * a15\n  let p759 := p758 * a15\n  let p760 := p633 * a11\n  let p761 := p702 * a13\n  let s762 := -p13 - 2 * p736 - 2 * p737 - 2 * p738 + p95 - 2 * p116 + 2 * p126 - p165 + 2 * p739 +\n      2 * p740 - p223 + 2 * p741 - 2 * p742 - p269 - 2 * p743 + 2 * p744 - p313 - 2 * p745 -\n      2 * p746 - p348 - p747 + p748 + p749 - p751 + p752 - p754 + p755 - p757 - p759 - 2 * p760 -\n      2 * p761\n  let p763 := s762 * inv499\n  let p764 := p565 * a14\n  let p765 := p567 * a15\n  let p766 := p610 * a13\n  let p767 := p613 * a15\n  let p768 := p651 * a13\n  let p769 := p653 * a14\n  let p770 := p682 * a11\n  let p771 := p687 * a15\n  let p772 := p719 * a11\n  let p773 := p723 * a14\n  let p774 := p750 * a11\n  let p775 := p753 * a13\n  let p776 := p593 * a8\n  let p777 := p595 * a9\n  let p778 := p633 * a10\n  let p779 := a7 * a11\n  let p780 := p779 * a11\n  let p781 := p702 * a12\n  let p782 := a7 * a13\n  let p783 := p782 * a13\n  let p784 := a7 * a14\n  let p785 := p784 * a14\n  let p786 := a7 * a15\n  let p787 := p786 * a15\n  let s788 := -p15 + 2 * p34 - 2 * p44 + 2 * p54 + p97 + 2 * p764 + 2 * p765 + p167 - 2 * p766 +\n      2 * p767 + p225 - 2 * p768 - 2 * p769 + p271 + 2 * p770 + 2 * p771 + p315 + 2 * p772 -\n      2 * p773 + p350 + 2 * p774 + 2 * p775 + p376 - p776 - p777 - p778 + p780 - p781 + p783 +\n      p785 + p787\n  let p789 := s788 * inv499\n  let p790 := p53 * a11\n  let p791 := p70 * a13\n  let p792 := p77 * a14\n  let p793 := p125 * a10\n  let p794 := p142 * a12\n  let p795 := p149 * a14\n  let p796 := p185 * a9\n  let p797 := p202 * a12\n  let p798 := p209 * a13\n  let p799 := p289 * a9\n  let p800 := p296 * a10\n  let p801 := p303 * a11\n  let p802 := p411 * a9\n  let p803 := p415 * a10\n  let p804 := p419 * a11\n  let p805 := a8 * a12\n  let p806 := p805 * a12\n  let p807 := a8 * a13\n  let p808 := p807 * a13\n  let p809 := a8 * a14\n  let p810 := p809 * a14\n  let p811 := a8 * a15\n  let p812 := p811 * a15\n  let p813 := a9 * a14\n  let p814 := p813 * a15\n  let p815 := a10 * a13\n  let p816 := p815 * a15\n  let p817 := a11 * a12\n  let p818 := p817 * a15\n  let s819 := -p17 - 2 * p790 - 2 * p791 - 2 * p792 - p99 + 2 * p793 + 2 * p794 - 2 * p795 - p169 -\n      2 * p796 + 2 * p797 + 2 * p798 + p227 - p273 - 2 * p799 - 2 * p800 - 2 * p801 + p317 + p352 +\n      p378 - p395 - p802 - p803 - p804 - p806 - p808 - p810 + p812 - 2 * p814 + 2 * p816 - 2 * p818\n  let p820 := s819 * inv499\n  let p821 := p43 * a11\n  let p822 := p63 * a13\n  let p823 := p77 * a15\n  let p824 := p115 * a10\n  let p825 := p135 * a12\n  let p826 := p149 * a15\n  let p827 := p250 * a12\n  let p828 := p257 * a13\n  let p829 := p333 * a10\n  let p830 := p340 * a11\n  let p831 := p809 * a15\n  let p832 := p438 * a10\n  let p833 := p442 * a11\n  let p834 := a9 * a12\n  let p835 := p834 * a12\n  let p836 := a9 * a13\n  let p837 := p836 * a13\n  let p838 := p813 * a14\n  let p839 := a9 * a15\n  let p840 := p839 * a15\n  let p841 := p815 * a14\n  let p842 := p817 * a14\n  let s843 := -p19 + 2 * p821 + 2 * p822 - 2 * p823 - p101 - 2 * p824 - 2 * p825 - 2 * p826 + p171 -\n      2 * p189 - p229 + 2 * p827 + 2 * p828 + p275 - 2 * p290 - p319 - 2 * p829 - 2 * p830 + p354 +\n      p380 - p397 - 2 * p831 - p424 - p832 - p833 - p835 - p837 + p838 - p840 - 2 * p841 + 2 * p842\n  let p844 := s843 * inv499\n  let p845 := p33 * a11\n  let p846 := p63 * a14\n  let p847 := p70 * a15\n  let p848 := p195 * a12\n  let p849 := p209 * a15\n  let p850 := p243 * a12\n  let p851 := p257 * a14\n  let p852 := p368 * a11\n  let p853 := p807 * a15\n  let p854 := p836 * a14\n  let p855 := p459 * a11\n  let p856 := a10 * a12\n  let p857 := p856 * a12\n  let p858 := p815 * a13\n  let p859 := a10 * a14\n  let p860 := p859 * a14\n  let p861 := a10 * a15\n  let p862 := p861 * a15\n  let p863 := p817 * a13\n  let s864 := -p21 - 2 * p845 + 2 * p846 + 2 * p847 + p103 - 2 * p119 + 2 * p129 - p173 - 2 * p848 -\n      2 * p849 - p231 - 2 * p850 + 2 * p851 + p277 - 2 * p297 + p321 - 2 * p334 - p356 - 2 * p852 +\n      p382 - p399 + 2 * p853 - p426 - 2 * p854 - p447 - p855 - p857 + p858 - p860 - p862 - 2 * p863\n  let p865 := s864 * inv499\n  let p866 := p135 * a14\n  let p867 := p142 * a15\n  let p868 := p195 * a13\n  let p869 := p202 * a15\n  let p870 := p243 * a13\n  let p871 := p250 * a14\n  let p872 := p805 * a15\n  let p873 := p834 * a14\n  let p874 := p856 * a13\n  let p875 := p817 * a12\n  let p876 := a11 * a13\n  let p877 := p876 * a13\n  let p878 := a11 * a14\n  let p879 := p878 * a14\n  let p880 := a11 * a15\n  let p881 := p880 * a15\n  let s882 := -p23 + 2 * p37 - 2 * p47 + 2 * p57 + p105 - 2 * p866 - 2 * p867 + p175 + 2 * p868 -\n      2 * p869 + p233 + 2 * p870 + 2 * p871 - p279 + 2 * p304 - p323 + 2 * p341 - p358 + 2 * p369 +\n      p384 + p401 + 2 * p872 + p428 - 2 * p873 + p449 + 2 * p874 + p464 - p875 + p877 + p879 + p881\n  let p883 := s882 * inv499\n  let p884 := p33 * a13\n  let p885 := p43 * a14\n  let p886 := p53 * a15\n  let p887 := p303 * a15\n  let p888 := p340 * a14\n  let p889 := p368 * a13\n  let p890 := p419 * a15\n  let p891 := p442 * a14\n  let p892 := p459 * a13\n  let p893 := a12 * a13\n  let p894 := p893 * a13\n  let p895 := a12 * a14\n  let p896 := p895 * a14\n  let p897 := a12 * a15\n  let p898 := p897 * a15\n  let s899 := -p25 - 2 * p884 - 2 * p885 - 2 * p886 + p107 - 2 * p136 + 2 * p143 + p177 - 2 * p196 +\n      2 * p203 + p235 - 2 * p244 + 2 * p251 - p281 - 2 * p887 - p325 + 2 * p888 - p360 - 2 * p889 +\n      p386 - p403 - 2 * p890 - p430 + 2 * p891 - p451 - 2 * p892 + p466 - p475 - p894 - p896 - p898\n  let p900 := s899 * inv499\n  let p901 := p115 * a14\n  let p902 := p125 * a15\n  let p903 := p296 * a15\n  let p904 := p333 * a14\n  let p905 := p415 * a15\n  let p906 := p438 * a14\n  let p907 := a13 * a14\n  let p908 := p907 * a14\n  let p909 := a13 * a15\n  let p910 := p909 * a15\n  let s911 := -p27 + 2 * p40 - 2 * p64 + 2 * p71 + p109 + 2 * p901 + 2 * p902 - p179 + 2 * p199 -\n      2 * p210 - p237 + 2 * p247 - 2 * p258 + p283 - 2 * p903 + p327 + 2 * p904 - p362 + 2 * p372 +\n      p388 + p405 - 2 * p905 + p432 + 2 * p906 - p453 + 2 * p460 + p468 + p477 + p484 + p908 + p910\n  let p912 := s911 * inv499\n  let p913 := p185 * a15\n  let p914 := p289 * a15\n  let p915 := p411 * a15\n  let p916 := a14 * a15\n  let p917 := p916 * a15\n  let s918 := -p29 + 2 * p50 - 2 * p67 + 2 * p78 - p111 + 2 * p122 - 2 * p139 + 2 * p150 + p181 +\n      2 * p913 - p239 + 2 * p254 - 2 * p261 + p285 + 2 * p914 - p329 + 2 * p337 - 2 * p344 + p364 +\n      p390 + p407 + 2 * p915 - p434 + 2 * p439 - 2 * p443 + p455 + p470 + p479 + p486 + p491 + p917\n  let p919 := s918 * inv499\n  let s920 := -p31 + 2 * p60 - 2 * p74 + 2 * p81 - p113 + 2 * p132 - 2 * p146 + 2 * p153 - p183 +\n      2 * p192 - 2 * p206 + 2 * p213 + p241 - p287 + 2 * p293 - 2 * p300 + 2 * p307 + p331 + p366 +\n      p392 - p409 + 2 * p412 - 2 * p416 + 2 * p420 + p436 + p457 + p472 + p481 + p488 + p493 + p496\n  let p921 := s920 * inv499\n  ![p555, p598, p636, p669, p705, p735, p763, p789, p820, p844, p865, p883, p900, p912, p919, p921]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012534.lean#L31",
+      "used_by": [
+        "Circuits.C012534.correct"
+      ],
+      "uses": []
+    },
+    "Circuits.C012597.correct": {
+      "display_name": "Circuits.C012597.correct",
+      "doc": "Output `k` of `program` over every field at the generic point `vars 8 R` of the field\n`RatFun 8 R` of rational functions is the rational function `cliffordInverse 0 3 R k`. ",
+      "external": [
+        {
+          "name": "AddCancelMonoid.toIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toAddCancelMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidAlgebra.commRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Eq",
+          "origin": "lean"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toCommRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Finsupp",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Finsupp.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "FractionRing.field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MulZeroClass.toZero",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "MvPolynomial.instIsDomainOfIsCancelAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.instAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat.instMulZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instIsDomain",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "theorem",
+      "line": 791,
+      "module": "Circuits.C012597",
+      "name": "Circuits.C012597.correct",
+      "private": false,
+      "sha256": "ef3c146f202fe9634f84449fe1de83194b7c8e2e027b894e0951a1436079d26d",
+      "signature": "Circuits.C012597.correct.{u_1} (R : Type u_1) [Field R] (k : Fin 8) :\n  Circuits.C012597.program (OpenTanuki.StraightLine.Division.RatFun 8 R) (OpenTanuki.StraightLine.Division.vars 8 R) k =\n    Catalogue.cliffordInverse 0 3 R k",
+      "source": "/-- Output `k` of `program` over every field at the generic point `vars 8 R` of the field\n`RatFun 8 R` of rational functions is the rational function `cliffordInverse 0 3 R k`. -/\ntheorem correct (R : Type*) [Field R] (k : Fin 8) :\n    program (RatFun 8 R) (vars 8 R) k = cliffordInverse 0 3 R k",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012597.lean#L791",
+      "used_by": [],
+      "uses": [
+        "Catalogue.cliffordInverse",
+        "Circuits.C012597.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars"
+      ]
+    },
+    "Circuits.C012597.program": {
+      "display_name": "Circuits.C012597.program",
+      "doc": "The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a7` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`o0`, ..., `o7`. ",
+      "external": [
+        {
+          "name": "AddCommGroup.toDivisionAddCommMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroup.toSubNegMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddGroupWithOne.toAddMonoidWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toNatCast",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "AddMonoidWithOne.toOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "CommSemiring.toSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toAdd",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Distrib.toMul",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivInvMonoid.toDiv",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toDivInvMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "DivisionRing.toRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toDivisionRing",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Field.toSemifield",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Fin",
+          "origin": "lean"
+        },
+        {
+          "name": "Fin.instOfNat",
+          "origin": "lean"
+        },
+        {
+          "name": "HAdd.hAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "HDiv.hDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "HMul.hMul",
+          "origin": "lean"
+        },
+        {
+          "name": "HSub.hSub",
+          "origin": "lean"
+        },
+        {
+          "name": "Matrix.vecCons",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Matrix.vecEmpty",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Nat",
+          "origin": "lean"
+        },
+        {
+          "name": "Nat.AtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "NeZero",
+          "origin": "lean"
+        },
+        {
+          "name": "Neg.neg",
+          "origin": "lean"
+        },
+        {
+          "name": "NegZeroClass.toNeg",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "OfNat.ofNat",
+          "origin": "lean"
+        },
+        {
+          "name": "One.toOfNat1",
+          "origin": "lean"
+        },
+        {
+          "name": "Ring.toAddCommGroup",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Ring.toAddGroupWithOne",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Semifield.toCommSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegMonoid.toSub",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubNegZeroMonoid.toNegZeroClass",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionCommMonoid.toSubtractionMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "SubtractionMonoid.toSubNegZeroMonoid",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "Zero.ofOfNat0",
+          "origin": "lean"
+        },
+        {
+          "name": "instAddNat",
+          "origin": "lean"
+        },
+        {
+          "name": "instDistribOfSemiring",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instHAdd",
+          "origin": "lean"
+        },
+        {
+          "name": "instHDiv",
+          "origin": "lean"
+        },
+        {
+          "name": "instHMul",
+          "origin": "lean"
+        },
+        {
+          "name": "instHSub",
+          "origin": "lean"
+        },
+        {
+          "name": "instOfNatAtLeastTwo",
+          "origin": "package:mathlib"
+        },
+        {
+          "name": "instOfNatNat",
+          "origin": "lean"
+        }
+      ],
+      "kind": "definition",
+      "line": 31,
+      "module": "Circuits.C012597",
+      "name": "Circuits.C012597.program",
+      "private": false,
+      "sha256": "42fa59f2a789d7fcc656017c8e6db265ad990ee03a05bc376a32ce21ba881d6b",
+      "signature": "Circuits.C012597.program.{u_1} (R : Type u_1) [Field R] (x : Fin 8 → R) : Fin 8 → R",
+      "source": "/-- The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a7` are the\nentries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs\n`o0`, ..., `o7`. -/\ndef program (R : Type*) [Field R] (x : Fin 8 → R) : Fin 8 → R :=\n  let a0 := x 0\n  let a1 := x 1\n  let a2 := x 2\n  let a3 := x 3\n  let a4 := x 4\n  let a5 := x 5\n  let a6 := x 6\n  let a7 := x 7\n  let m0 := a0 * a0\n  let m1 := m0 * a0\n  let m2 := m1 * a0\n  let m3 := m0 * a1\n  let m4 := m3 * a1\n  let m5 := m0 * a2\n  let m6 := m5 * a2\n  let m7 := m0 * a3\n  let m8 := m7 * a3\n  let m9 := m0 * a4\n  let m10 := m9 * a4\n  let m11 := m0 * a5\n  let m12 := m11 * a5\n  let m13 := m0 * a6\n  let m14 := m13 * a6\n  let m15 := m0 * a7\n  let m16 := m15 * a7\n  let m17 := a0 * a1\n  let m18 := m17 * a6\n  let m19 := m18 * a7\n  let t22 := 4 * m19\n  let m20 := a0 * a2\n  let m21 := m20 * a5\n  let m22 := m21 * a7\n  let t26 := 4 * m22\n  let m23 := a0 * a3\n  let m24 := m23 * a4\n  let m25 := m24 * a7\n  let t30 := 4 * m25\n  let m26 := a1 * a1\n  let m27 := m26 * a1\n  let m28 := m27 * a1\n  let m29 := m26 * a2\n  let m30 := m29 * a2\n  let m31 := m26 * a3\n  let m32 := m31 * a3\n  let m33 := m26 * a4\n  let m34 := m33 * a4\n  let m35 := m26 * a5\n  let m36 := m35 * a5\n  let m37 := m26 * a6\n  let m38 := m37 * a6\n  let m39 := m26 * a7\n  let m40 := m39 * a7\n  let m41 := a1 * a2\n  let m42 := m41 * a5\n  let m43 := m42 * a6\n  let t49 := 4 * m43\n  let m44 := a1 * a3\n  let m45 := m44 * a4\n  let m46 := m45 * a6\n  let t53 := 4 * m46\n  let m47 := a2 * a2\n  let m48 := m47 * a2\n  let m49 := m48 * a2\n  let m50 := m47 * a3\n  let m51 := m50 * a3\n  let m52 := m47 * a4\n  let m53 := m52 * a4\n  let m54 := m47 * a5\n  let m55 := m54 * a5\n  let m56 := m47 * a6\n  let m57 := m56 * a6\n  let m58 := m47 * a7\n  let m59 := m58 * a7\n  let m60 := a2 * a3\n  let m61 := m60 * a4\n  let m62 := m61 * a5\n  let t70 := 4 * m62\n  let m63 := a3 * a3\n  let m64 := m63 * a3\n  let m65 := m64 * a3\n  let m66 := m63 * a4\n  let m67 := m66 * a4\n  let m68 := m63 * a5\n  let m69 := m68 * a5\n  let m70 := m63 * a6\n  let m71 := m70 * a6\n  let m72 := m63 * a7\n  let m73 := m72 * a7\n  let m74 := a4 * a4\n  let m75 := m74 * a4\n  let m76 := m75 * a4\n  let m77 := m74 * a5\n  let m78 := m77 * a5\n  let m79 := m74 * a6\n  let m80 := m79 * a6\n  let m81 := m74 * a7\n  let m82 := m81 * a7\n  let m83 := a5 * a5\n  let m84 := m83 * a5\n  let m85 := m84 * a5\n  let m86 := m83 * a6\n  let m87 := m86 * a6\n  let m88 := m83 * a7\n  let m89 := m88 * a7\n  let m90 := a6 * a6\n  let m91 := m90 * a6\n  let m92 := m91 * a6\n  let m93 := m90 * a7\n  let m94 := m93 * a7\n  let m95 := a7 * a7\n  let m96 := m95 * a7\n  let m97 := m96 * a7\n  let den := m2 + 2 * m4 + 2 * m6 + 2 * m8 + 2 * m10 + 2 * m12 + 2 * m14 - 2 * m16 + 2 * t22 -\n      2 * t26 + 2 * t30 + m28 + 2 * m30 + 2 * m32 + 2 * m34 + 2 * m36 - 2 * m38 + 2 * m40 +\n      2 * t49 - 2 * t53 + m49 + 2 * m51 + 2 * m53 - 2 * m55 + 2 * m57 + 2 * m59 + 2 * t70 + m65 -\n      2 * m67 + 2 * m69 + 2 * m71 + 2 * m73 + m76 + 2 * m78 + 2 * m80 + 2 * m82 + m85 + 2 * m87 +\n      2 * m89 + m92 + 2 * m94 + m97\n  let «rec» := 1 / den\n  let m98 := m17 * a1\n  let m99 := m20 * a2\n  let m100 := m23 * a3\n  let m101 := a0 * a4\n  let m102 := m101 * a4\n  let m103 := a0 * a5\n  let m104 := m103 * a5\n  let m105 := a0 * a6\n  let m106 := m105 * a6\n  let m107 := a0 * a7\n  let m108 := m107 * a7\n  let m109 := a1 * a6\n  let m110 := m109 * a7\n  let m111 := a2 * a5\n  let m112 := m111 * a7\n  let m113 := a3 * a4\n  let m114 := m113 * a7\n  let num0 := m1 + m98 + m99 + m100 + m102 + m104 + m106 - m108 + 2 * m110 - 2 * m112 + 2 * m114\n  let o0 := num0 * «rec»\n  let m115 := m105 * a7\n  let m116 := m41 * a2\n  let m117 := m44 * a3\n  let m118 := a1 * a4\n  let m119 := m118 * a4\n  let m120 := a1 * a5\n  let m121 := m120 * a5\n  let m122 := m109 * a6\n  let m123 := a1 * a7\n  let m124 := m123 * a7\n  let m125 := m111 * a6\n  let m126 := m113 * a6\n  let num1 := -m3 - 2 * m115 - m27 - m116 - m117 - m119 - m121 + m122 - m124 - 2 * m125 + 2 * m126\n  let o1 := num1 * «rec»\n  let m127 := m103 * a7\n  let m128 := m120 * a6\n  let m129 := m60 * a3\n  let m130 := a2 * a4\n  let m131 := m130 * a4\n  let m132 := m111 * a5\n  let m133 := a2 * a6\n  let m134 := m133 * a6\n  let m135 := a2 * a7\n  let m136 := m135 * a7\n  let m137 := m113 * a5\n  let num2 := -m5 + 2 * m127 - m29 - 2 * m128 - m48 - m129 - m131 + m132 - m134 - m136 - 2 * m137\n  let o2 := num2 * «rec»\n  let m138 := m101 * a7\n  let m139 := m118 * a6\n  let m140 := m130 * a5\n  let m141 := m113 * a4\n  let m142 := a3 * a5\n  let m143 := m142 * a5\n  let m144 := a3 * a6\n  let m145 := m144 * a6\n  let m146 := a3 * a7\n  let m147 := m146 * a7\n  let num3 := -m7 - 2 * m138 - m31 + 2 * m139 - m50 - 2 * m140 - m64 + m141 - m143 - m145 - m147\n  let o3 := num3 * «rec»\n  let m148 := m23 * a7\n  let m149 := m44 * a6\n  let m150 := m60 * a5\n  let m151 := a4 * a5\n  let m152 := m151 * a5\n  let m153 := a4 * a6\n  let m154 := m153 * a6\n  let m155 := a4 * a7\n  let m156 := m155 * a7\n  let num4 := -m9 - 2 * m148 - m33 + 2 * m149 - m52 - 2 * m150 + m66 - m75 - m152 - m154 - m156\n  let o4 := num4 * «rec»\n  let m157 := m20 * a7\n  let m158 := m41 * a6\n  let m159 := a5 * a6\n  let m160 := m159 * a6\n  let m161 := a5 * a7\n  let m162 := m161 * a7\n  let num5 := -m11 + 2 * m157 - m35 - 2 * m158 + m54 - 2 * m61 - m68 - m77 - m84 - m160 - m162\n  let o5 := num5 * «rec»\n  let m163 := m17 * a7\n  let m164 := a6 * a7\n  let m165 := m164 * a7\n  let num6 := -m13 - 2 * m163 + m37 - 2 * m42 + 2 * m45 - m56 - m70 - m79 - m86 - m91 - m165\n  let o6 := num6 * «rec»\n  let num7 := -m15 + 2 * m18 - 2 * m21 + 2 * m24 + m39 + m58 + m72 + m81 + m88 + m93 + m96\n  let o7 := num7 * «rec»\n  ![o0, o1, o2, o3, o4, o5, o6, o7]",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012597.lean#L31",
+      "used_by": [
+        "Circuits.C012597.correct"
       ],
       "uses": []
     },
@@ -3336,13 +3992,15 @@
       "sha256": "bf48aaa97af2f5a9a2e42073f3b98ceb47cb118af6f4a5f4fc190d6982a42240",
       "signature": "OpenTanuki.StraightLine.Division.RatFun.{u_2} (n : ℕ) (F : Type u_2) [Field F] : Type u_2",
       "source": "/-- The field of rational functions in `n` variables over `F`. -/\nabbrev RatFun (n : ℕ) (F : Type*) [Field F] := FractionRing (MvPolynomial (Fin n) F)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Complexity/Division.lean#L118",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L118",
       "used_by": [
         "Catalogue.cliffordInverse",
         "Catalogue.inverseRational",
         "Circuits.C000469.correct",
         "Circuits.C001269.correct",
         "Circuits.C010149.correct",
+        "Circuits.C012534.correct",
+        "Circuits.C012597.correct",
         "OpenTanuki.StraightLine.Division.vars"
       ],
       "uses": []
@@ -3488,12 +4146,14 @@
       "sha256": "20bf20bc07f07a4031ff7395447c24c204498a4a00f00c24ab9ba47fc60ec4e1",
       "signature": "OpenTanuki.StraightLine.Division.vars.{u_2} (n : ℕ) (F : Type u_2) [Field F] :\n  Fin n → OpenTanuki.StraightLine.Division.RatFun n F",
       "source": "/-- The variables, as rational functions. -/\nnoncomputable def vars (n : ℕ) (F : Type*) [Field F] : Fin n → RatFun n F :=\n  fun i => algebraMap (MvPolynomial (Fin n) F) (RatFun n F) (X i)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Complexity/Division.lean#L121",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Complexity/Division.lean#L121",
       "used_by": [
         "Catalogue.inverseRational",
         "Circuits.C000469.correct",
         "Circuits.C001269.correct",
-        "Circuits.C010149.correct"
+        "Circuits.C010149.correct",
+        "Circuits.C012534.correct",
+        "Circuits.C012597.correct"
       ],
       "uses": [
         "OpenTanuki.StraightLine.Division.RatFun"
@@ -3520,7 +4180,7 @@
       "sha256": "ad082c87c1aea9de9c3000ad6446d34fd882f462fb80ab870374b1f07c0c5f15",
       "signature": "OpenTanuki.Tensor.{u_1} (m n k : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Tensor (m n k : ℕ) (R : Type*) := Fin m → Fin n → Fin k → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L18",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L18",
       "used_by": [
         "Catalogue.CliffordAlgebras.tensor",
         "Catalogue.StructAlg",
@@ -3606,7 +4266,7 @@
       "sha256": "6b2f7b3392ebaeb027952660831a46f038fd74a45976847d4ae8b9993fffae55",
       "signature": "OpenTanuki.Tensor.eval.{u_1} {R : Type u_1} [CommRing R] {m n k : ℕ} (T : OpenTanuki.Tensor m n k R)\n  (x : OpenTanuki.Vec m R) (y : OpenTanuki.Vec n R) : OpenTanuki.Vec k R",
       "source": "/-- The bilinear map of a tensor: `(T.eval x y) o = ∑ i j, T i j o * x i * y j`. -/\ndef eval (T : Tensor m n k R) (x : Vec m R) (y : Vec n R) : Vec k R :=\n  fun o => ∑ i, ∑ j, T i j o * x i * y j",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L53",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L53",
       "used_by": [
         "Catalogue.StructAlg.instMul"
       ],
@@ -3636,7 +4296,7 @@
       "sha256": "9f69bce6151250fe178d80962022f4a0f23cb0dc99246769ecf217e00f785970",
       "signature": "OpenTanuki.Vec.{u_1} (n : ℕ) (R : Type u_1) : Type u_1",
       "source": "abbrev Vec (n : ℕ) (R : Type*) := Fin n → R",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Tensor/Basic.lean#L17",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Tensor/Basic.lean#L17",
       "used_by": [
         "OpenTanuki.Tensor.eval"
       ],
@@ -3815,7 +4475,7 @@
       "sha256": "31629b73468b2f5c5fbabc339c0086b148290c082be2e80572064505347f7790",
       "signature": "OpenTanuki.bilinearTensor.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {m n k : ℕ} {M : Type u_2} {N : Type u_3}\n  {P : Type u_4} [AddCommGroup M] [_root_.Module R M] [AddCommGroup N] [_root_.Module R N] [AddCommGroup P]\n  [_root_.Module R P] (bM : Module.Basis (Fin m) R M) (bN : Module.Basis (Fin n) R N) (bP : Module.Basis (Fin k) R P)\n  (f : M →ₗ[R] N →ₗ[R] P) : OpenTanuki.Tensor m n k R",
       "source": "/-- The coordinate tensor of a bilinear map in the given bases. -/\nnoncomputable def bilinearTensor (bM : Basis (Fin m) R M) (bN : Basis (Fin n) R N)\n    (bP : Basis (Fin k) R P) (f : M →ₗ[R] N →ₗ[R] P) : Tensor m n k R :=\n  fun i j o => bP.repr (f (bM i) (bN j)) o",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Bilinear.lean#L20",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Bilinear.lean#L20",
       "used_by": [
         "OpenTanuki.structureTensor"
       ],
@@ -3948,7 +4608,7 @@
       "sha256": "da6a077fbae1e751fe0ee26927b37feccebdd8bb88b269a7a51f49536da3537b",
       "signature": "OpenTanuki.structureTensor.{u_1, u_2} {R : Type u_1} [CommRing R] {d : ℕ} {A : Type u_2} [NonUnitalNonAssocRing A]\n  [_root_.Module R A] [SMulCommClass R A A] [IsScalarTower R A A] (b : Module.Basis (Fin d) R A) :\n  OpenTanuki.Tensor d d d R",
       "source": "/-- The structure tensor of `A` in the basis `b`. -/\nnoncomputable def structureTensor (b : Basis (Fin d) R A) : Tensor d d d R :=\n  bilinearTensor b b b (LinearMap.mul R A)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/lean/OpenTanuki/Algebra/Structure.lean#L25",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/lean/OpenTanuki/Algebra/Structure.lean#L25",
       "used_by": [
         "Catalogue.inverseRational"
       ],
@@ -4014,7 +4674,7 @@
       "sha256": "5376a42392f6b5671e8b27a54d3ee2745c886c03e27600d89228187ae44f269d",
       "signature": "Catalogue.StructAlg.add_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : (x + y) * z = x * z + y * z",
       "source": "private theorem add_mul' (x y z : StructAlg R T) : (x + y) * z = x * z + y * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L75",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L75",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -4082,7 +4742,7 @@
       "sha256": "b60574c4af9d7caf71d96a52d0444aaf8dd000ac45fdd4d32043a04310b6ee30",
       "signature": "Catalogue.StructAlg.mul_add'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x y z : Catalogue.StructAlg R T) : x * (y + z) = x * y + x * z",
       "source": "private theorem mul_add' (x y z : StructAlg R T) : x * (y + z) = x * y + x * z",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L72",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L72",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -4154,7 +4814,7 @@
       "sha256": "2ef3cf4d586b8278866b97a41b2eaa2012bf9b576252bc1f3c6016117a741069",
       "signature": "Catalogue.StructAlg.mul_zero'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : x * 0 = 0",
       "source": "private theorem mul_zero' (x : StructAlg R T) : x * 0 = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L81",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L81",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -4226,7 +4886,7 @@
       "sha256": "b6c987fa411fa52946083ee3547ac227e1a9dc7a07845aa5a615a46e28e70e4b",
       "signature": "Catalogue.StructAlg.zero_mul'✝.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R}\n  (x : Catalogue.StructAlg R T) : 0 * x = 0",
       "source": "private theorem zero_mul' (x : StructAlg R T) : 0 * x = 0",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L78",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L78",
       "used_by": [
         "Catalogue.StructAlg.instNonUnitalNonAssocRing"
       ],
@@ -4250,7 +4910,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instIsScalarTower.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  IsScalarTower R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the left factor of a product. -/\ninstance : IsScalarTower R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L94"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L94"
     },
     "Catalogue.StructAlg.instSMulCommClass": {
       "display_name": "Catalogue.StructAlg.instSMulCommClass",
@@ -4262,7 +4922,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.instSMulCommClass.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  SMulCommClass R (Catalogue.StructAlg R T) (Catalogue.StructAlg R T)",
       "source": "/-- Scalars move out of the right factor of a product. -/\ninstance : SMulCommClass R (StructAlg R T) (StructAlg R T)",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L100"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L100"
     },
     "Catalogue.StructAlg.structureTensor_basis": {
       "display_name": "Catalogue.StructAlg.structureTensor_basis",
@@ -4274,7 +4934,7 @@
       "private": false,
       "signature": "Catalogue.StructAlg.structureTensor_basis.{u_1} {R : Type u_1} [CommRing R] {d : ℕ} {T : OpenTanuki.Tensor d d d R} :\n  OpenTanuki.structureTensor Catalogue.StructAlg.basis = T",
       "source": "/-- The structure tensor of `StructAlg R T` in its standard basis is `T`. -/\ntheorem structureTensor_basis : structureTensor (basis : Basis (Fin d) R (StructAlg R T)) = T",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/definitions/Catalogue/Basic.lean#L141"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/definitions/Catalogue/Basic.lean#L141"
     },
     "Circuits.C000469.nonvanishing": {
       "display_name": "Circuits.C000469.nonvanishing",
@@ -4286,7 +4946,7 @@
       "private": false,
       "signature": "Circuits.C000469.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2` of the circuit's nonvanishing hypothesis is\nnonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C000469.lean#L50"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C000469.lean#L50"
     },
     "Circuits.C001269.nonvanishing": {
       "display_name": "Circuits.C001269.nonvanishing",
@@ -4298,7 +4958,7 @@
       "private": false,
       "signature": "Circuits.C001269.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2` of the circuit's nonvanishing hypothesis is\nnonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C001269.lean#L52"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C001269.lean#L52"
     },
     "Circuits.C010149.nonvanishing": {
       "display_name": "Circuits.C010149.nonvanishing",
@@ -4310,7 +4970,55 @@
       "private": false,
       "signature": "Circuits.C010149.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 4 R;\n  x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + x 3 * x 3 ≠ 0",
       "source": "/-- Let `R` be a field. At the generic point `x := vars 4 R` of the field of rational functions, the\npolynomial `x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + x 3 * x 3` of the circuit's nonvanishing hypothesis\nis nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/C010149.lean#L51"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C010149.lean#L51"
+    },
+    "Circuits.C012534.divisors_ne_zero": {
+      "display_name": "Circuits.C012534.divisors_ne_zero",
+      "doc": "Let `R` be a field, and let `x` be a point of `Fin 16 → R` at which the polynomial of the\ncircuit's nonvanishing hypothesis is nonzero. Then no divisor of the program vanishes there. ",
+      "kind": "theorem",
+      "line": 1662,
+      "module": "Circuits.C012534",
+      "name": "Circuits.C012534.divisors_ne_zero",
+      "private": false,
+      "signature": "Circuits.C012534.divisors_ne_zero.{u_1} (R : Type u_1) [Field R] (x : Fin 16 → R)\n  (h1 :\n    (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 + x 6 ^ 2 + x 7 ^ 2 + x 8 ^ 2 + x 9 ^ 2 + x 10 ^ 2 +\n                            x 11 ^ 2 +\n                          x 12 ^ 2 +\n                        x 13 ^ 2 +\n                      x 14 ^ 2 +\n                    x 15 ^ 2) ^\n                  2 -\n                (2 * x 0 * x 7 - 2 * x 1 * x 6 + 2 * x 2 * x 5 - 2 * x 3 * x 4 + 2 * x 8 * x 15 - 2 * x 9 * x 14 +\n                      2 * x 10 * x 13 -\n                    2 * x 11 * x 12) ^\n                  2 -\n              (2 * x 0 * x 11 - 2 * x 1 * x 10 + 2 * x 2 * x 9 - 2 * x 3 * x 8 - 2 * x 4 * x 15 + 2 * x 5 * x 14 -\n                    2 * x 6 * x 13 +\n                  2 * x 7 * x 12) ^\n                2 -\n            (2 * x 0 * x 13 - 2 * x 1 * x 12 + 2 * x 2 * x 15 - 2 * x 3 * x 14 + 2 * x 4 * x 9 - 2 * x 5 * x 8 +\n                  2 * x 6 * x 11 -\n                2 * x 7 * x 10) ^\n              2 -\n          (2 * x 0 * x 14 - 2 * x 1 * x 15 - 2 * x 2 * x 12 + 2 * x 3 * x 13 + 2 * x 4 * x 10 - 2 * x 5 * x 11 -\n                2 * x 6 * x 8 +\n              2 * x 7 * x 9) ^\n            2 -\n        (2 * x 0 * x 15 + 2 * x 1 * x 14 - 2 * x 2 * x 13 - 2 * x 3 * x 12 + 2 * x 4 * x 11 + 2 * x 5 * x 10 -\n              2 * x 6 * x 9 -\n            2 * x 7 * x 8) ^\n          2 ≠\n      0)\n  (j : Fin 1) : Circuits.C012534.divisors R x j ≠ 0",
+      "source": "/-- Let `R` be a field, and let `x` be a point of `Fin 16 → R` at which the polynomial of the\ncircuit's nonvanishing hypothesis is nonzero. Then no divisor of the program vanishes there. -/\ntheorem divisors_ne_zero (R : Type*) [Field R] (x : Fin 16 → R)\n    (h1 : (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 + x 6 ^ 2 + x 7 ^ 2 + x 8 ^ 2 + x 9 ^ 2 + x 10 ^ 2 + x 11 ^ 2 + x 12 ^ 2 + x 13 ^ 2 + x 14 ^ 2 + x 15 ^ 2) ^ 2 - (2 * x 0 * x 7 - 2 * x 1 * x 6 + 2 * x 2 * x 5 - 2 * x 3 * x 4 + 2 * x 8 * x 15 - 2 * x 9 * x 14 + 2 * x 10 * x 13 - 2 * x 11 * x 12) ^ 2 - (2 * x 0 * x 11 - 2 * x 1 * x 10 + 2 * x 2 * x 9 - 2 * x 3 * x 8 - 2 * x 4 * x 15 + 2 * x 5 * x 14 - 2 * x 6 * x 13 + 2 * x 7 * x 12) ^ 2 - (2 * x 0 * x 13 - 2 * x 1 * x 12 + 2 * x 2 * x 15 - 2 * x 3 * x 14 + 2 * x 4 * x 9 - 2 * x 5 * x 8 + 2 * x 6 * x 11 - 2 * x 7 * x 10) ^ 2 - (2 * x 0 * x 14 - 2 * x 1 * x 15 - 2 * x 2 * x 12 + 2 * x 3 * x 13 + 2 * x 4 * x 10 - 2 * x 5 * x 11 - 2 * x 6 * x 8 + 2 * x 7 * x 9) ^ 2 - (2 * x 0 * x 15 + 2 * x 1 * x 14 - 2 * x 2 * x 13 - 2 * x 3 * x 12 + 2 * x 4 * x 11 + 2 * x 5 * x 10 - 2 * x 6 * x 9 - 2 * x 7 * x 8) ^ 2 ≠ 0)\n    (j : Fin 1) :\n    divisors R x j ≠ 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012534.lean#L1662"
+    },
+    "Circuits.C012534.nonvanishing": {
+      "display_name": "Circuits.C012534.nonvanishing",
+      "doc": "Let `R` be a field. At the generic point `x := vars 16 R` of the field of rational functions,\nthe polynomial\n`(x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 + x 6 ^ 2 + x 7 ^ 2 + x 8 ^ 2 + x 9 ^ 2 + x 10 ^ 2 + x 11 ^ 2 + x 12 ^ 2 + x 13 ^ 2 + x 14 ^ 2 + x 15 ^ 2) ^ 2 - (2 * x 0 * x 7 - 2 * x 1 * x 6 + 2 * x 2 * x 5 - 2 * x 3 * x 4 + 2 * x 8 * x 15 - 2 * x 9 * x 14 + 2 * x 10 * x 13 - 2 * x 11 * x 12) ^ 2 - (2 * x 0 * x 11 - 2 * x 1 * x 10 + 2 * x 2 * x 9 - 2 * x 3 * x 8 - 2 * x 4 * x 15 + 2 * x 5 * x 14 - 2 * x 6 * x 13 + 2 * x 7 * x 12) ^ 2 - (2 * x 0 * x 13 - 2 * x 1 * x 12 + 2 * x 2 * x 15 - 2 * x 3 * x 14 + 2 * x 4 * x 9 - 2 * x 5 * x 8 + 2 * x 6 * x 11 - 2 * x 7 * x 10) ^ 2 - (2 * x 0 * x 14 - 2 * x 1 * x 15 - 2 * x 2 * x 12 + 2 * x 3 * x 13 + 2 * x 4 * x 10 - 2 * x 5 * x 11 - 2 * x 6 * x 8 + 2 * x 7 * x 9) ^ 2 - (2 * x 0 * x 15 + 2 * x 1 * x 14 - 2 * x 2 * x 13 - 2 * x 3 * x 12 + 2 * x 4 * x 11 + 2 * x 5 * x 10 - 2 * x 6 * x 9 - 2 * x 7 * x 8) ^ 2`\nof the circuit's nonvanishing hypothesis is nonzero. ",
+      "kind": "theorem",
+      "line": 1039,
+      "module": "Circuits.C012534",
+      "name": "Circuits.C012534.nonvanishing",
+      "private": false,
+      "signature": "Circuits.C012534.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 16 R;\n  (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 + x 6 ^ 2 + x 7 ^ 2 + x 8 ^ 2 + x 9 ^ 2 + x 10 ^ 2 +\n                          x 11 ^ 2 +\n                        x 12 ^ 2 +\n                      x 13 ^ 2 +\n                    x 14 ^ 2 +\n                  x 15 ^ 2) ^\n                2 -\n              (2 * x 0 * x 7 - 2 * x 1 * x 6 + 2 * x 2 * x 5 - 2 * x 3 * x 4 + 2 * x 8 * x 15 - 2 * x 9 * x 14 +\n                    2 * x 10 * x 13 -\n                  2 * x 11 * x 12) ^\n                2 -\n            (2 * x 0 * x 11 - 2 * x 1 * x 10 + 2 * x 2 * x 9 - 2 * x 3 * x 8 - 2 * x 4 * x 15 + 2 * x 5 * x 14 -\n                  2 * x 6 * x 13 +\n                2 * x 7 * x 12) ^\n              2 -\n          (2 * x 0 * x 13 - 2 * x 1 * x 12 + 2 * x 2 * x 15 - 2 * x 3 * x 14 + 2 * x 4 * x 9 - 2 * x 5 * x 8 +\n                2 * x 6 * x 11 -\n              2 * x 7 * x 10) ^\n            2 -\n        (2 * x 0 * x 14 - 2 * x 1 * x 15 - 2 * x 2 * x 12 + 2 * x 3 * x 13 + 2 * x 4 * x 10 - 2 * x 5 * x 11 -\n              2 * x 6 * x 8 +\n            2 * x 7 * x 9) ^\n          2 -\n      (2 * x 0 * x 15 + 2 * x 1 * x 14 - 2 * x 2 * x 13 - 2 * x 3 * x 12 + 2 * x 4 * x 11 + 2 * x 5 * x 10 -\n            2 * x 6 * x 9 -\n          2 * x 7 * x 8) ^\n        2 ≠\n    0",
+      "source": "/-- Let `R` be a field. At the generic point `x := vars 16 R` of the field of rational functions,\nthe polynomial\n`(x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 + x 6 ^ 2 + x 7 ^ 2 + x 8 ^ 2 + x 9 ^ 2 + x 10 ^ 2 + x 11 ^ 2 + x 12 ^ 2 + x 13 ^ 2 + x 14 ^ 2 + x 15 ^ 2) ^ 2 - (2 * x 0 * x 7 - 2 * x 1 * x 6 + 2 * x 2 * x 5 - 2 * x 3 * x 4 + 2 * x 8 * x 15 - 2 * x 9 * x 14 + 2 * x 10 * x 13 - 2 * x 11 * x 12) ^ 2 - (2 * x 0 * x 11 - 2 * x 1 * x 10 + 2 * x 2 * x 9 - 2 * x 3 * x 8 - 2 * x 4 * x 15 + 2 * x 5 * x 14 - 2 * x 6 * x 13 + 2 * x 7 * x 12) ^ 2 - (2 * x 0 * x 13 - 2 * x 1 * x 12 + 2 * x 2 * x 15 - 2 * x 3 * x 14 + 2 * x 4 * x 9 - 2 * x 5 * x 8 + 2 * x 6 * x 11 - 2 * x 7 * x 10) ^ 2 - (2 * x 0 * x 14 - 2 * x 1 * x 15 - 2 * x 2 * x 12 + 2 * x 3 * x 13 + 2 * x 4 * x 10 - 2 * x 5 * x 11 - 2 * x 6 * x 8 + 2 * x 7 * x 9) ^ 2 - (2 * x 0 * x 15 + 2 * x 1 * x 14 - 2 * x 2 * x 13 - 2 * x 3 * x 12 + 2 * x 4 * x 11 + 2 * x 5 * x 10 - 2 * x 6 * x 9 - 2 * x 7 * x 8) ^ 2`\nof the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012534.lean#L1039"
+    },
+    "Circuits.C012597.divisors_ne_zero": {
+      "display_name": "Circuits.C012597.divisors_ne_zero",
+      "doc": "Let `R` be a field, and let `x` be a point of `Fin 8 → R` at which the polynomial of the\ncircuit's nonvanishing hypothesis is nonzero. Then no divisor of the program vanishes there. ",
+      "kind": "theorem",
+      "line": 455,
+      "module": "Circuits.C012597",
+      "name": "Circuits.C012597.divisors_ne_zero",
+      "private": false,
+      "signature": "Circuits.C012597.divisors_ne_zero.{u_1} (R : Type u_1) [Field R] (x : Fin 8 → R)\n  (h1 :\n    x 0 ^ 4 + 2 * x 0 ^ 2 * x 1 ^ 2 + 2 * x 0 ^ 2 * x 2 ^ 2 + 2 * x 0 ^ 2 * x 3 ^ 2 + 2 * x 0 ^ 2 * x 4 ^ 2 +\n                                                                                2 * x 0 ^ 2 * x 5 ^ 2 +\n                                                                              2 * x 0 ^ 2 * x 6 ^ 2 -\n                                                                            2 * x 0 ^ 2 * x 7 ^ 2 +\n                                                                          8 * x 0 * x 1 * x 6 * x 7 -\n                                                                        8 * x 0 * x 2 * x 5 * x 7 +\n                                                                      8 * x 0 * x 3 * x 4 * x 7 +\n                                                                    x 1 ^ 4 +\n                                                                  2 * x 1 ^ 2 * x 2 ^ 2 +\n                                                                2 * x 1 ^ 2 * x 3 ^ 2 +\n                                                              2 * x 1 ^ 2 * x 4 ^ 2 +\n                                                            2 * x 1 ^ 2 * x 5 ^ 2 -\n                                                          2 * x 1 ^ 2 * x 6 ^ 2 +\n                                                        2 * x 1 ^ 2 * x 7 ^ 2 +\n                                                      8 * x 1 * x 2 * x 5 * x 6 -\n                                                    8 * x 1 * x 3 * x 4 * x 6 +\n                                                  x 2 ^ 4 +\n                                                2 * x 2 ^ 2 * x 3 ^ 2 +\n                                              2 * x 2 ^ 2 * x 4 ^ 2 -\n                                            2 * x 2 ^ 2 * x 5 ^ 2 +\n                                          2 * x 2 ^ 2 * x 6 ^ 2 +\n                                        2 * x 2 ^ 2 * x 7 ^ 2 +\n                                      8 * x 2 * x 3 * x 4 * x 5 +\n                                    x 3 ^ 4 -\n                                  2 * x 3 ^ 2 * x 4 ^ 2 +\n                                2 * x 3 ^ 2 * x 5 ^ 2 +\n                              2 * x 3 ^ 2 * x 6 ^ 2 +\n                            2 * x 3 ^ 2 * x 7 ^ 2 +\n                          x 4 ^ 4 +\n                        2 * x 4 ^ 2 * x 5 ^ 2 +\n                      2 * x 4 ^ 2 * x 6 ^ 2 +\n                    2 * x 4 ^ 2 * x 7 ^ 2 +\n                  x 5 ^ 4 +\n                2 * x 5 ^ 2 * x 6 ^ 2 +\n              2 * x 5 ^ 2 * x 7 ^ 2 +\n            x 6 ^ 4 +\n          2 * x 6 ^ 2 * x 7 ^ 2 +\n        x 7 ^ 4 ≠\n      0)\n  (j : Fin 1) : Circuits.C012597.divisors R x j ≠ 0",
+      "source": "/-- Let `R` be a field, and let `x` be a point of `Fin 8 → R` at which the polynomial of the\ncircuit's nonvanishing hypothesis is nonzero. Then no divisor of the program vanishes there. -/\ntheorem divisors_ne_zero (R : Type*) [Field R] (x : Fin 8 → R)\n    (h1 : x 0 ^ 4 + 2 * x 0 ^ 2 * x 1 ^ 2 + 2 * x 0 ^ 2 * x 2 ^ 2 + 2 * x 0 ^ 2 * x 3 ^ 2 + 2 * x 0 ^ 2 * x 4 ^ 2 + 2 * x 0 ^ 2 * x 5 ^ 2 + 2 * x 0 ^ 2 * x 6 ^ 2 - 2 * x 0 ^ 2 * x 7 ^ 2 + 8 * x 0 * x 1 * x 6 * x 7 - 8 * x 0 * x 2 * x 5 * x 7 + 8 * x 0 * x 3 * x 4 * x 7 + x 1 ^ 4 + 2 * x 1 ^ 2 * x 2 ^ 2 + 2 * x 1 ^ 2 * x 3 ^ 2 + 2 * x 1 ^ 2 * x 4 ^ 2 + 2 * x 1 ^ 2 * x 5 ^ 2 - 2 * x 1 ^ 2 * x 6 ^ 2 + 2 * x 1 ^ 2 * x 7 ^ 2 + 8 * x 1 * x 2 * x 5 * x 6 - 8 * x 1 * x 3 * x 4 * x 6 + x 2 ^ 4 + 2 * x 2 ^ 2 * x 3 ^ 2 + 2 * x 2 ^ 2 * x 4 ^ 2 - 2 * x 2 ^ 2 * x 5 ^ 2 + 2 * x 2 ^ 2 * x 6 ^ 2 + 2 * x 2 ^ 2 * x 7 ^ 2 + 8 * x 2 * x 3 * x 4 * x 5 + x 3 ^ 4 - 2 * x 3 ^ 2 * x 4 ^ 2 + 2 * x 3 ^ 2 * x 5 ^ 2 + 2 * x 3 ^ 2 * x 6 ^ 2 + 2 * x 3 ^ 2 * x 7 ^ 2 + x 4 ^ 4 + 2 * x 4 ^ 2 * x 5 ^ 2 + 2 * x 4 ^ 2 * x 6 ^ 2 + 2 * x 4 ^ 2 * x 7 ^ 2 + x 5 ^ 4 + 2 * x 5 ^ 2 * x 6 ^ 2 + 2 * x 5 ^ 2 * x 7 ^ 2 + x 6 ^ 4 + 2 * x 6 ^ 2 * x 7 ^ 2 + x 7 ^ 4 ≠ 0)\n    (j : Fin 1) :\n    divisors R x j ≠ 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012597.lean#L455"
+    },
+    "Circuits.C012597.nonvanishing": {
+      "display_name": "Circuits.C012597.nonvanishing",
+      "doc": "Let `R` be a field. At the generic point `x := vars 8 R` of the field of rational functions, the\npolynomial\n`x 0 ^ 4 + 2 * x 0 ^ 2 * x 1 ^ 2 + 2 * x 0 ^ 2 * x 2 ^ 2 + 2 * x 0 ^ 2 * x 3 ^ 2 + 2 * x 0 ^ 2 * x 4 ^ 2 + 2 * x 0 ^ 2 * x 5 ^ 2 + 2 * x 0 ^ 2 * x 6 ^ 2 - 2 * x 0 ^ 2 * x 7 ^ 2 + 8 * x 0 * x 1 * x 6 * x 7 - 8 * x 0 * x 2 * x 5 * x 7 + 8 * x 0 * x 3 * x 4 * x 7 + x 1 ^ 4 + 2 * x 1 ^ 2 * x 2 ^ 2 + 2 * x 1 ^ 2 * x 3 ^ 2 + 2 * x 1 ^ 2 * x 4 ^ 2 + 2 * x 1 ^ 2 * x 5 ^ 2 - 2 * x 1 ^ 2 * x 6 ^ 2 + 2 * x 1 ^ 2 * x 7 ^ 2 + 8 * x 1 * x 2 * x 5 * x 6 - 8 * x 1 * x 3 * x 4 * x 6 + x 2 ^ 4 + 2 * x 2 ^ 2 * x 3 ^ 2 + 2 * x 2 ^ 2 * x 4 ^ 2 - 2 * x 2 ^ 2 * x 5 ^ 2 + 2 * x 2 ^ 2 * x 6 ^ 2 + 2 * x 2 ^ 2 * x 7 ^ 2 + 8 * x 2 * x 3 * x 4 * x 5 + x 3 ^ 4 - 2 * x 3 ^ 2 * x 4 ^ 2 + 2 * x 3 ^ 2 * x 5 ^ 2 + 2 * x 3 ^ 2 * x 6 ^ 2 + 2 * x 3 ^ 2 * x 7 ^ 2 + x 4 ^ 4 + 2 * x 4 ^ 2 * x 5 ^ 2 + 2 * x 4 ^ 2 * x 6 ^ 2 + 2 * x 4 ^ 2 * x 7 ^ 2 + x 5 ^ 4 + 2 * x 5 ^ 2 * x 6 ^ 2 + 2 * x 5 ^ 2 * x 7 ^ 2 + x 6 ^ 4 + 2 * x 6 ^ 2 * x 7 ^ 2 + x 7 ^ 4`\nof the circuit's nonvanishing hypothesis is nonzero. ",
+      "kind": "theorem",
+      "line": 241,
+      "module": "Circuits.C012597",
+      "name": "Circuits.C012597.nonvanishing",
+      "private": false,
+      "signature": "Circuits.C012597.nonvanishing.{u_1} (R : Type u_1) [Field R] :\n  have x := OpenTanuki.StraightLine.Division.vars 8 R;\n  x 0 ^ 4 + 2 * x 0 ^ 2 * x 1 ^ 2 + 2 * x 0 ^ 2 * x 2 ^ 2 + 2 * x 0 ^ 2 * x 3 ^ 2 + 2 * x 0 ^ 2 * x 4 ^ 2 +\n                                                                              2 * x 0 ^ 2 * x 5 ^ 2 +\n                                                                            2 * x 0 ^ 2 * x 6 ^ 2 -\n                                                                          2 * x 0 ^ 2 * x 7 ^ 2 +\n                                                                        8 * x 0 * x 1 * x 6 * x 7 -\n                                                                      8 * x 0 * x 2 * x 5 * x 7 +\n                                                                    8 * x 0 * x 3 * x 4 * x 7 +\n                                                                  x 1 ^ 4 +\n                                                                2 * x 1 ^ 2 * x 2 ^ 2 +\n                                                              2 * x 1 ^ 2 * x 3 ^ 2 +\n                                                            2 * x 1 ^ 2 * x 4 ^ 2 +\n                                                          2 * x 1 ^ 2 * x 5 ^ 2 -\n                                                        2 * x 1 ^ 2 * x 6 ^ 2 +\n                                                      2 * x 1 ^ 2 * x 7 ^ 2 +\n                                                    8 * x 1 * x 2 * x 5 * x 6 -\n                                                  8 * x 1 * x 3 * x 4 * x 6 +\n                                                x 2 ^ 4 +\n                                              2 * x 2 ^ 2 * x 3 ^ 2 +\n                                            2 * x 2 ^ 2 * x 4 ^ 2 -\n                                          2 * x 2 ^ 2 * x 5 ^ 2 +\n                                        2 * x 2 ^ 2 * x 6 ^ 2 +\n                                      2 * x 2 ^ 2 * x 7 ^ 2 +\n                                    8 * x 2 * x 3 * x 4 * x 5 +\n                                  x 3 ^ 4 -\n                                2 * x 3 ^ 2 * x 4 ^ 2 +\n                              2 * x 3 ^ 2 * x 5 ^ 2 +\n                            2 * x 3 ^ 2 * x 6 ^ 2 +\n                          2 * x 3 ^ 2 * x 7 ^ 2 +\n                        x 4 ^ 4 +\n                      2 * x 4 ^ 2 * x 5 ^ 2 +\n                    2 * x 4 ^ 2 * x 6 ^ 2 +\n                  2 * x 4 ^ 2 * x 7 ^ 2 +\n                x 5 ^ 4 +\n              2 * x 5 ^ 2 * x 6 ^ 2 +\n            2 * x 5 ^ 2 * x 7 ^ 2 +\n          x 6 ^ 4 +\n        2 * x 6 ^ 2 * x 7 ^ 2 +\n      x 7 ^ 4 ≠\n    0",
+      "source": "/-- Let `R` be a field. At the generic point `x := vars 8 R` of the field of rational functions, the\npolynomial\n`x 0 ^ 4 + 2 * x 0 ^ 2 * x 1 ^ 2 + 2 * x 0 ^ 2 * x 2 ^ 2 + 2 * x 0 ^ 2 * x 3 ^ 2 + 2 * x 0 ^ 2 * x 4 ^ 2 + 2 * x 0 ^ 2 * x 5 ^ 2 + 2 * x 0 ^ 2 * x 6 ^ 2 - 2 * x 0 ^ 2 * x 7 ^ 2 + 8 * x 0 * x 1 * x 6 * x 7 - 8 * x 0 * x 2 * x 5 * x 7 + 8 * x 0 * x 3 * x 4 * x 7 + x 1 ^ 4 + 2 * x 1 ^ 2 * x 2 ^ 2 + 2 * x 1 ^ 2 * x 3 ^ 2 + 2 * x 1 ^ 2 * x 4 ^ 2 + 2 * x 1 ^ 2 * x 5 ^ 2 - 2 * x 1 ^ 2 * x 6 ^ 2 + 2 * x 1 ^ 2 * x 7 ^ 2 + 8 * x 1 * x 2 * x 5 * x 6 - 8 * x 1 * x 3 * x 4 * x 6 + x 2 ^ 4 + 2 * x 2 ^ 2 * x 3 ^ 2 + 2 * x 2 ^ 2 * x 4 ^ 2 - 2 * x 2 ^ 2 * x 5 ^ 2 + 2 * x 2 ^ 2 * x 6 ^ 2 + 2 * x 2 ^ 2 * x 7 ^ 2 + 8 * x 2 * x 3 * x 4 * x 5 + x 3 ^ 4 - 2 * x 3 ^ 2 * x 4 ^ 2 + 2 * x 3 ^ 2 * x 5 ^ 2 + 2 * x 3 ^ 2 * x 6 ^ 2 + 2 * x 3 ^ 2 * x 7 ^ 2 + x 4 ^ 4 + 2 * x 4 ^ 2 * x 5 ^ 2 + 2 * x 4 ^ 2 * x 6 ^ 2 + 2 * x 4 ^ 2 * x 7 ^ 2 + x 5 ^ 4 + 2 * x 5 ^ 2 * x 6 ^ 2 + 2 * x 5 ^ 2 * x 7 ^ 2 + x 6 ^ 4 + 2 * x 6 ^ 2 * x 7 ^ 2 + x 7 ^ 4`\nof the circuit's nonvanishing hypothesis is nonzero. -/\ntheorem nonvanishing (R : Type*) [Field R] :\n    let x",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012597.lean#L241"
     },
     "Circuits.inverseRational_eq_of_mul": {
       "display_name": "Circuits.inverseRational_eq_of_mul",
@@ -4322,7 +5030,7 @@
       "private": false,
       "signature": "Circuits.inverseRational_eq_of_mul.{u_2, u_3} {F : Type u_2} {A : Type u_3} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n  (b : Module.Basis (Fin d) F A) (y : Fin d → OpenTanuki.StraightLine.Division.RatFun d F)\n  (hy :\n    ∀ (o : Fin d),\n      ∑ i,\n          ∑ j,\n            (algebraMap F (OpenTanuki.StraightLine.Division.RatFun d F)) (OpenTanuki.structureTensor b i j o) *\n                OpenTanuki.StraightLine.Division.vars d F i *\n              y j =\n        (algebraMap F (OpenTanuki.StraightLine.Division.RatFun d F)) ((b.repr 1) o)) :\n  Catalogue.inverseRational b = y",
       "source": "/-- The inverse `inverseRational b` of the generic element of a unital algebra with basis `b` is\nthe vector `y` of rational functions as soon as the generic element times the element with\ncoordinates `y` is the identity: `∑ i j, c_ijo X_i y_j = e_o`, where `c_ijo` are the structure\nconstants and `e` the coordinates of `1`. The matrix of left multiplication by the generic element\nis invertible, since at the identity it is the identity matrix. -/\ntheorem inverseRational_eq_of_mul {F A : Type*} [Field F] [Ring A] [Algebra F A] {d : ℕ}\n    (b : Basis (Fin d) F A) (y : Fin d → StraightLine.Division.RatFun d F)\n    (hy : ∀ o, ∑ i, ∑ j, algebraMap F _ (structureTensor b i j o) *\n      StraightLine.Division.vars d F i * y j = algebraMap F _ (b.repr 1 o)) :\n    inverseRational b = y",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/General.lean#L89"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/General.lean#L89"
     },
     "Circuits.repr_one_eq": {
       "display_name": "Circuits.repr_one_eq",
@@ -4334,7 +5042,55 @@
       "private": false,
       "signature": "Circuits.repr_one_eq.{u_1, u_2} {R : Type u_1} [CommRing R] {A : Type u_2} [Ring A] [Algebra R A] {d : ℕ}\n  (b : Module.Basis (Fin d) R A) (e : Fin d → R)\n  (h : ∀ (j k : Fin d), ∑ i, e i * OpenTanuki.structureTensor b i j k = if j = k then 1 else 0) (k : Fin d) :\n  (b.repr 1) k = e k",
       "source": "/-- In a ring with basis `b`, the identity has the coordinates `e` as soon as `∑ i, e_i b_i` is a\nleft identity for the basis, `∑ i, e_i c_ijk = [j = k]` in the structure constants. -/\ntheorem repr_one_eq {A : Type*} [Ring A] [Algebra R A] {d : ℕ} (b : Basis (Fin d) R A)\n    (e : Fin d → R) (h : ∀ j k, ∑ i, e i * structureTensor b i j k = if j = k then 1 else 0)\n    (k : Fin d) : b.repr 1 k = e k",
-      "url": "https://github.com/opentanuki/lean-proofs/blob/105375b1e655532d90c43fed3402c33b5047f87a/circuits/Circuits/Support/General.lean#L151"
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/Support/General.lean#L151"
+    },
+    "_private.Circuits.C012534.0.Circuits.C012534.inverseProduct": {
+      "display_name": "Circuits.C012534.inverseProduct",
+      "doc": null,
+      "kind": "theorem",
+      "line": 2674,
+      "module": "Circuits.C012534",
+      "name": "_private.Circuits.C012534.0.Circuits.C012534.inverseProduct",
+      "private": true,
+      "signature": "Circuits.C012534.inverseProduct✝.{u_1} (K : Type u_1) [Field K] (x : Fin 16 → K)\n  (h : Circuits.C012534.divisors K x 0 ≠ 0) (k : Fin 16) :\n  Circuits.C012534.bladeProduct✝ K x (Circuits.C012534.program K x) k = if k = 0 then 1 else 0",
+      "source": "private theorem inverseProduct (K : Type*) [Field K] (x : Fin 16 → K)\n    (h : divisors K x 0 ≠ 0) (k : Fin 16) :\n    bladeProduct K x (program K x) k = if k = 0 then 1 else 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012534.lean#L2674"
+    },
+    "_private.Circuits.C012534.0.Circuits.C012534.rationalFromRows": {
+      "display_name": "Circuits.C012534.rationalFromRows",
+      "doc": null,
+      "kind": "theorem",
+      "line": 1830,
+      "module": "Circuits.C012534",
+      "name": "_private.Circuits.C012534.0.Circuits.C012534.rationalFromRows",
+      "private": true,
+      "signature": "Circuits.C012534.rationalFromRows✝.{u_1} (K : Type u_1) [Field K]\n  (y : Fin 16 → OpenTanuki.StraightLine.Division.RatFun 16 K)\n  (h :\n    ∀ (k : Fin 16),\n      Circuits.C012534.bladeProduct✝ (OpenTanuki.StraightLine.Division.RatFun 16 K)\n          (OpenTanuki.StraightLine.Division.vars 16 K) y k =\n        if k = 0 then 1 else 0) :\n  Catalogue.inverseRational (Catalogue.CliffordAlgebras.basis 0 4 K) = y",
+      "source": "private theorem rationalFromRows (K : Type*) [Field K] (y : Fin 16 → RatFun 16 K)\n    (h : ∀ k, bladeProduct _ (vars 16 K) y k = if k = 0 then 1 else 0) :\n    inverseRational (CliffordAlgebras.basis 0 4 K) = y",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012534.lean#L1830"
+    },
+    "_private.Circuits.C012597.0.Circuits.C012597.inverseProduct": {
+      "display_name": "Circuits.C012597.inverseProduct",
+      "doc": null,
+      "kind": "theorem",
+      "line": 775,
+      "module": "Circuits.C012597",
+      "name": "_private.Circuits.C012597.0.Circuits.C012597.inverseProduct",
+      "private": true,
+      "signature": "Circuits.C012597.inverseProduct✝.{u_1} (K : Type u_1) [Field K] (x : Fin 8 → K)\n  (h : Circuits.C012597.divisors K x 0 ≠ 0) (k : Fin 8) :\n  Circuits.C012597.bladeProduct✝ K x (Circuits.C012597.program K x) k = if k = 0 then 1 else 0",
+      "source": "private theorem inverseProduct (K : Type*) [Field K] (x : Fin 8 → K)\n    (h : divisors K x 0 ≠ 0) (k : Fin 8) :\n    bladeProduct K x (program K x) k = if k = 0 then 1 else 0",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012597.lean#L775"
+    },
+    "_private.Circuits.C012597.0.Circuits.C012597.rationalFromRows": {
+      "display_name": "Circuits.C012597.rationalFromRows",
+      "doc": null,
+      "kind": "theorem",
+      "line": 551,
+      "module": "Circuits.C012597",
+      "name": "_private.Circuits.C012597.0.Circuits.C012597.rationalFromRows",
+      "private": true,
+      "signature": "Circuits.C012597.rationalFromRows✝.{u_1} (K : Type u_1) [Field K]\n  (y : Fin 8 → OpenTanuki.StraightLine.Division.RatFun 8 K)\n  (h :\n    ∀ (k : Fin 8),\n      Circuits.C012597.bladeProduct✝ (OpenTanuki.StraightLine.Division.RatFun 8 K)\n          (OpenTanuki.StraightLine.Division.vars 8 K) y k =\n        if k = 0 then 1 else 0) :\n  Catalogue.inverseRational (Catalogue.CliffordAlgebras.basis 0 3 K) = y",
+      "source": "private theorem rationalFromRows (K : Type*) [Field K] (y : Fin 8 → RatFun 8 K)\n    (h : ∀ k, bladeProduct _ (vars 8 K) y k = if k = 0 then 1 else 0) :\n    inverseRational (CliffordAlgebras.basis 0 3 K) = y",
+      "url": "https://github.com/opentanuki/lean-proofs/blob/bc98a6a5935e29f7278a119296fb8650826d74e3/circuits/Circuits/C012597.lean#L551"
     }
   },
   "nodes": [
@@ -4552,6 +5308,146 @@
       "witness": "Circuits.C010149.correct",
       "witness_module": "Circuits.C010149",
       "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 4),\n  Eq.{u_1 + 1}\n    (Circuits.C010149.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 4 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 4 R) k)\n    (Catalogue.cliffordInverse.{u_1} 0 2 R k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012534",
+        "R021522"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012534",
+      "informal": "Let $F$ be a field. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_1, \\dots, x_{16})$ of rational functions, outputs the coordinates of $x^{-1}$ in the basis of blades, where $x$ is the element of the Clifford algebra $Cl_{0,4}$ over $F(x_1, \\dots, x_{16})$ with coordinates $x_1, \\dots, x_{16}$ in that basis.",
+      "lemmas": [
+        "Circuits.C012534.divisors_ne_zero",
+        "Circuits.C012534.nonvanishing",
+        "_private.Circuits.C012534.0.Circuits.C012534.inverseProduct",
+        "_private.Circuits.C012534.0.Circuits.C012534.rationalFromRows"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.CliffordAlgebras",
+        "Catalogue.CliffordAlgebras.basis",
+        "Catalogue.CliffordAlgebras.instAlgebra",
+        "Catalogue.CliffordAlgebras.instRing",
+        "Catalogue.CliffordAlgebras.sign",
+        "Catalogue.CliffordAlgebras.tensor",
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "Catalogue.StructAlg.ring",
+        "Catalogue.cliffordInverse",
+        "Catalogue.inverseRational",
+        "Circuits.C012534.correct",
+        "Circuits.C012534.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "OpenTanuki.bilinearTensor",
+        "OpenTanuki.structureTensor",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012534.lean"
+        }
+      ],
+      "statement": "Circuits.C012534.correct",
+      "statement_declaration": "Circuits.C012534.correct",
+      "statement_module": "Circuits.C012534",
+      "statement_sha256": "207a17f256e40d891ea3bc1d0ef46ccf64873ad38baf68c7158c30443b7e19b5",
+      "statement_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 16),\n  Eq.{u_1 + 1}\n    (Circuits.C012534.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 16 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 16 R) k)\n    (Catalogue.cliffordInverse.{u_1} 0 4 R k)",
+      "status": "proved",
+      "title": "Direct Clifford inverse in signature (0,4)",
+      "witness": "Circuits.C012534.correct",
+      "witness_module": "Circuits.C012534",
+      "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 16),\n  Eq.{u_1 + 1}\n    (Circuits.C012534.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 16 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 16 R) k)\n    (Catalogue.cliffordInverse.{u_1} 0 4 R k)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catalogue": [
+        "C012597",
+        "R021673"
+      ],
+      "certificate": null,
+      "certificates": [],
+      "hypotheses": [],
+      "id": "c012597",
+      "informal": "Let $F$ be a field. Then the straight-line program with divisions of the circuit, run at the variables of the field $F(x_1, \\dots, x_{8})$ of rational functions, outputs the coordinates of $x^{-1}$ in the basis of blades, where $x$ is the element of the Clifford algebra $Cl_{0,3}$ over $F(x_1, \\dots, x_{8})$ with coordinates $x_1, \\dots, x_{8}$ in that basis.",
+      "lemmas": [
+        "Circuits.C012597.divisors_ne_zero",
+        "Circuits.C012597.nonvanishing",
+        "_private.Circuits.C012597.0.Circuits.C012597.inverseProduct",
+        "_private.Circuits.C012597.0.Circuits.C012597.rationalFromRows"
+      ],
+      "open_premises": [],
+      "premises": [],
+      "review_declarations": [
+        "Catalogue.CliffordAlgebras",
+        "Catalogue.CliffordAlgebras.basis",
+        "Catalogue.CliffordAlgebras.instAlgebra",
+        "Catalogue.CliffordAlgebras.instRing",
+        "Catalogue.CliffordAlgebras.sign",
+        "Catalogue.CliffordAlgebras.tensor",
+        "Catalogue.StructAlg",
+        "Catalogue.StructAlg.basis",
+        "Catalogue.StructAlg.equivFun",
+        "Catalogue.StructAlg.instAddCommGroup",
+        "Catalogue.StructAlg.instModule",
+        "Catalogue.StructAlg.instMul",
+        "Catalogue.StructAlg.instNonUnitalNonAssocRing",
+        "Catalogue.StructAlg.ring",
+        "Catalogue.cliffordInverse",
+        "Catalogue.inverseRational",
+        "Circuits.C012597.correct",
+        "Circuits.C012597.program",
+        "OpenTanuki.StraightLine.Division.RatFun",
+        "OpenTanuki.StraightLine.Division.vars",
+        "OpenTanuki.Tensor",
+        "OpenTanuki.Tensor.eval",
+        "OpenTanuki.Vec",
+        "OpenTanuki.bilinearTensor",
+        "OpenTanuki.structureTensor",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.add_mul'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_add'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.mul_zero'",
+        "_private.Catalogue.Basic.0.Catalogue.StructAlg.zero_mul'"
+      ],
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012597.lean"
+        }
+      ],
+      "statement": "Circuits.C012597.correct",
+      "statement_declaration": "Circuits.C012597.correct",
+      "statement_module": "Circuits.C012597",
+      "statement_sha256": "ef3c146f202fe9634f84449fe1de83194b7c8e2e027b894e0951a1436079d26d",
+      "statement_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 8),\n  Eq.{u_1 + 1}\n    (Circuits.C012597.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 8 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 8 R) k)\n    (Catalogue.cliffordInverse.{u_1} 0 3 R k)",
+      "status": "proved",
+      "title": "Clifford inverse in signature (0,3) by direct evaluation",
+      "witness": "Circuits.C012597.correct",
+      "witness_module": "Circuits.C012597",
+      "witness_type": "∀ (R : Type u_1) [inst : Field.{u_1} R] (k : Fin 8),\n  Eq.{u_1 + 1}\n    (Circuits.C012597.program.{u_1} (OpenTanuki.StraightLine.Division.RatFun.{u_1} 8 R)\n      (OpenTanuki.StraightLine.Division.vars.{u_1} 8 R) k)\n    (Catalogue.cliffordInverse.{u_1} 0 3 R k)"
     }
   ],
   "reference_evidence": {},

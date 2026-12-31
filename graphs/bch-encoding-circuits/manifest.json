@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "title": "Circuits for bch encoding",
+  "lean": {
+    "project": "../../checkouts/lean-proofs",
+    "modules": [
+      "Circuits.C012461"
+    ],
+    "repository": {
+      "url": "https://github.com/opentanuki/lean-proofs",
+      "rev": "bc98a6a5935e29f7278a119296fb8650826d74e3"
+    }
+  },
+  "nodes": [
+    {
+      "id": "c012461",
+      "title": "BCH encoding with zero products for alpha = x, b = 1, delta = 3, e = 3, h = x^3+x+1, k = 4, n = 7",
+      "informal": "Let $\\alpha$ be the class of $y$ in $\\mathbb{F}_8 \\coloneqq \\mathbb{F}_2[y]/(y^3 + y + 1)$ and let $g$ be the generator polynomial of the binary BCH code of length $7$ with designed distance $3$ and first root $\\alpha$, the least common multiple of the minimal polynomials of $\\alpha$ and $\\alpha^2$ over $\\mathbb{F}_2$. Then for every message $u = (u_0, u_1, u_2, u_3) \\in \\mathbb{F}_2^4$, output $j$ of the straight-line program of the circuit at $u$ is the coefficient of $x^j$ in $u(x)g(x)$, where $u(x) \\coloneqq \\sum_i u_i x^i$.",
+      "statement": "Circuits.C012461.correct",
+      "sources": [
+        {
+          "label": "Lean source circuits/Circuits/C012461.lean"
+        }
+      ],
+      "catalogue": [
+        "C012461",
+        "R021338",
+        "R021339",
+        "R021340"
+      ]
+    }
+  ]
+}
